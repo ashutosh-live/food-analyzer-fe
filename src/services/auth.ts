@@ -1,17 +1,16 @@
+import { fetcher } from '.';
+
 export const login = (username: string, password: string) =>
-  fetch(
-    `http://${process.env.API_HOST}:${process.env.API_PORT}/api/V1/auth/login`,
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json; charset=utf-8',
-      },
-      body: JSON.stringify({
-        email: username,
-        password,
-      }),
-    }
-  )
+  fetcher(`/auth/login`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+    },
+    body: JSON.stringify({
+      email: username,
+      password,
+    }),
+  })
     .then((response) => response.json())
     .then((data) => {
       console.log(data);
