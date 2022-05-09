@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { useLocation, Navigate, Outlet } from 'react-router-dom';
 
-import Box from '@mui/material/Box';
-
 import Copyright from './Copyright';
 import HeaderBar from './HeaderBar';
 import Drawer from './Drawer';
@@ -35,10 +33,10 @@ export const PrivateLayout = () => {
   }
 
   return (
-    <Box sx={{ display: 'flex' }}>
+    <>
       <HeaderBar open={open} toggleDrawer={toggleDrawer} />
       <Drawer open={open} toggleDrawer={toggleDrawer} />
       <Outlet />
-    </Box>
+    </>
   );
 };

@@ -28,5 +28,5 @@ This README would normally document whatever steps are necessary to get your app
 * Repo owner or admin
 * Other community or team contact
 
-thelivegreen-fe % docker build -t thelivegreen-fe:1.0.0-prod .
-docker run --rm -it --name web -p 3000:80 thelivegreen-fe:1.0.0-prod
+food-analyzer-fe % docker build -t food-analyzer-fe:1.0.0-prod .
+docker run --rm -it --name web -p 3000:80 food-analyzer-fe:1.0.0-prod
