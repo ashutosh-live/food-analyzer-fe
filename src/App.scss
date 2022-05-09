@@ -1,0 +1,9 @@
+@import "custom";
+
+$font-stack: 'Open Sans', sans-serif;
+$primary-color: #faf;
+
+body {
+  font: 100% $font-stack;
+  color: $primary-color;
+}
