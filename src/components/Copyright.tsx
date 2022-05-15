@@ -1,13 +1,12 @@
+import Logo from '../assets/logo.png';
+
 const Copyright = () => (
-  <>Copyright</>
-  // <Typography variant="body2" color="text.secondary" align="center">
-  //   {'Copyright © '}
-  //   <Link color="inherit" href="https://mui.com/">
-  //     Your Website
-  //   </Link>{' '}
-  //   {new Date().getFullYear()}
-  //   {'.'}
-  // </Typography>
+  <div className="loginFooter">
+    <div className="logoBottom">
+      <img src={Logo} alt="" />
+    </div>
+    <p>Copyright 2022. Charaka. All Rights Reserved.</p>
+  </div>
 );
 
 export default Copyright;

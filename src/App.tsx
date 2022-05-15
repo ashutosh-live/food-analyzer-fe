@@ -1,7 +1,6 @@
 import './App.scss';
 
 import { Routes, Route, Navigate } from 'react-router-dom';
-import Button from 'react-bootstrap/Button';
 
 import { BaseLayout, PrivateLayout } from './components/Layouts';
 import LogIn from './components/LogIn';
@@ -12,19 +11,9 @@ import AdditivesDashboard from './components/AdditivesDashboard';
 import AdditivesReviews from './components/AdditivesReviews';
 import NotFound from './components/NotFound';
 
-const WorkingRoute = () => (
-  <>
-    Working Route{' '}
-    <Button variant="link" href="/asas">
-      Primary
-    </Button>
-  </>
-);
-
 const App = () => (
   <Routes>
     <Route element={<BaseLayout />}>
-      <Route path="/login" element={<WorkingRoute />} />
       <Route path="/login" element={<LogIn />} />
       <Route path="/forgotPassword" element={<ForgotPassword />} />
       <Route element={<PrivateLayout />}>

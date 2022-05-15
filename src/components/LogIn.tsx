@@ -1,6 +1,10 @@
 import { useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 
+import Background from '../assets/bg-main.jpg';
+import Shape from '../assets/shape.svg';
+
+import Copyright from './Copyright';
 import { useAppSelector, useAppDispatch } from '../hooks';
 import { login, loginFailed, logout, AUTH_STATUS } from '../slices/auth';
 
@@ -30,6 +34,7 @@ const SignIn = () => {
     const email = data.get('email') as string;
     const password = data.get('password') as string;
     const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+    console.log(email, password);
 
     if (!emailRegex.test(email)) {
       dispatch(loginFailed('Please enter a valid email'));
@@ -54,76 +59,51 @@ const SignIn = () => {
   const errorMsg = useAppSelector((state) => state.auth.errorMsg);
 
   return (
-    <>Temp Fix</>
-    // <Container component="main" maxWidth="xs">
-    //   <CssBaseline />
-    //   <Box
-    //     sx={{
-    //       marginTop: 8,
-    //       display: 'flex',
-    //       flexDirection: 'column',
-    //       alignItems: 'center',
-    //     }}
-    //   >
-    //     <Avatar sx={{ m: 1, bgcolor: 'secondary.main' }}>
-    //       <LockOutlinedIcon />
-    //     </Avatar>
-    //     <Typography component="h1" variant="h5">
-    //       Sign in
-    //     </Typography>
-    //     <Box component="form" onSubmit={handleSubmit} noValidate sx={{ mt: 1 }}>
-    //       <TextField
-    //         margin="normal"
-    //         required
-    //         fullWidth
-    //         id="email"
-    //         label="Email Address"
-    //         name="email"
-    //         autoComplete="email"
-    //         autoFocus
-    //       />
-    //       <TextField
-    //         margin="normal"
-    //         required
-    //         fullWidth
-    //         name="password"
-    //         label="Password"
-    //         type="password"
-    //         id="password"
-    //         autoComplete="off"
-    //       />
-    //       <FormControlLabel
-    //         control={<Checkbox value="remember" color="primary" />}
-    //         label="Remember me"
-    //       />
-    //       <br />
-    //       {authStatus === AUTH_STATUS.INPROGRESS && (
-    //         <Typography align="center">
-    //           <CircularProgress />
-    //         </Typography>
-    //       )}
-    //       {errorMsg && authStatus === AUTH_STATUS.FAILED && (
-    //         <Alert severity="error">{errorMsg}!</Alert>
-    //       )}
+    <>
+      <img src={Background} className="fixedBg" alt="" />
+      <div className="loginBg-shapes">
+        <img src={Shape} alt="" />
+      </div>
+      <div className="loginConatiner">
+        <form className="loginSection" onSubmit={handleSubmit}>
+          <h2 className="loginHead">Sign In</h2>
+          <ul className="login-form">
+            <li>
+              <input type="text" name="email" placeholder="Email*" />
+            </li>
+            <li>
+              <input type="password" name="password" placeholder="Password*" />
+              <a href="/forgotPassword" className="forgotPass">
+                Forgot Password?
+              </a>
+            </li>
+            <li>
+              <div className="checkbox">
+                <input type="checkbox" name="" id="one" />
+                <label htmlFor="one">Remember Me</label>
+              </div>
+            </li>
+          </ul>
+          {authStatus === AUTH_STATUS.INPROGRESS && (
+            <div className="spinner-border" role="status">
+              <span className="visually-hidden">Loading...</span>
+            </div>
+          )}
+          {errorMsg && authStatus === AUTH_STATUS.FAILED && (
+            <div className="alert-danger" role="alert">
+              {errorMsg}!
+            </div>
+          )}
 
-    //       <Button
-    //         type="submit"
-    //         fullWidth
-    //         variant="contained"
-    //         sx={{ mt: 3, mb: 2 }}
-    //       >
-    //         Sign In
-    //       </Button>
-    //       <Grid container>
-    //         <Grid item xs>
-    //           <Link href="/forgotPassword" variant="body2">
-    //             Forgot password?
-    //           </Link>
-    //         </Grid>
-    //       </Grid>
-    //     </Box>
-    //   </Box>
-    // </Container>
+          <div className="btnSet">
+            <button type="submit" className="btn btn-big">
+              Log In
+            </button>
+          </div>
+        </form>
+        <Copyright />
+      </div>
+    </>
   );
 };
 
