@@ -1,17 +1,15 @@
 import { useState } from 'react';
 import { useLocation, Navigate, Outlet } from 'react-router-dom';
 
-import Copyright from './Copyright';
 import HeaderBar from './HeaderBar';
 import Drawer from './Drawer';
 import { useAppSelector } from '../hooks';
 import { AUTH_STATUS } from '../slices/auth';
 
 export const BaseLayout = () => (
-  <>
+  <div className="mainBg-Section">
     <Outlet />
-    <Copyright />
-  </>
+  </div>
 );
 
 export const PrivateLayout = () => {
