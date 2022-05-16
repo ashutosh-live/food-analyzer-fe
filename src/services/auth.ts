@@ -13,16 +13,7 @@ export const login = (username: string, password: string) =>
   })
     .then((response) => response.json())
     .then((data) => {
-      console.log(data);
-      return {
-        status: true,
-        userDetails: {
-          name: 'Tulika Goel',
-          email: 'tulika@chetaksoftware.com',
-        },
-        message: '',
-      };
-      // return data;
+      return data;
     })
     .catch((error) => {
       console.error('Error:', error);

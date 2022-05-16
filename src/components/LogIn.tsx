@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 
 import Background from '../assets/bg-main.jpg';
 import Shape from '../assets/shape.svg';
@@ -73,9 +73,9 @@ const SignIn = () => {
             </li>
             <li>
               <input type="password" name="password" placeholder="Password*" />
-              <a href="/forgotPassword" className="forgotPass">
+              <Link to="/forgotPassword" className="forgotPass">
                 Forgot Password?
-              </a>
+              </Link>
             </li>
             <li>
               <div className="checkbox">

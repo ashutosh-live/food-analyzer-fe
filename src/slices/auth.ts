@@ -10,8 +10,12 @@ export enum AUTH_STATUS {
 }
 
 interface UserDetails {
-  name: string;
   email: string;
+  firstName: string;
+  lastName: string;
+  id: number;
+  roleIds: number[];
+  token: string;
 }
 
 // Define a type for the slice state
@@ -40,7 +44,6 @@ export const authSlice = createSlice({
     },
     logout: () => {
       // We do not need to make any changes in state as we remove session storage completely in store.ts
-      // return initialState;
     },
     // Use the PayloadAction type to declare the contents of `action.payload`
     loginFailed: (state, action: PayloadAction<string>) => {
@@ -90,7 +93,7 @@ export const login =
     if (!response.status) {
       dispatch(loginFailed(response.message));
     } else {
-      dispatch(loginSucceeded(response.userDetails));
+      dispatch(loginSucceeded(response.data));
       callback();
     }
   };
