@@ -1,87 +1,22 @@
-import { useState, useEffect, MouseEvent } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useLocation, Link } from 'react-router-dom';
 
-import { DRAWER_WIDTH, PATH_TITLE_MAP } from '../utils/constants';
+import Logo from '../assets/logo.png';
+import Profile from '../assets/profile-big.jpg';
+
+// import { PATH_TITLE_MAP } from '../utils/constants';
 import { useAppSelector, useAppDispatch } from '../hooks';
 import { logout, AUTH_STATUS } from '../slices/auth';
 
-// interface AppBarProps extends MuiAppBarProps {
-//   open?: boolean;
-// }
-
-// const StyledMuiAppBar = styled(MuiAppBar, {
-//   shouldForwardProp: (prop) => prop !== 'open',
-// })<AppBarProps>(({ theme, open }) => ({
-//   zIndex: theme.zIndex.drawer + 1,
-//   transition: theme.transitions.create(['width', 'margin'], {
-//     easing: theme.transitions.easing.sharp,
-//     duration: theme.transitions.duration.leavingScreen,
-//   }),
-//   ...(open && {
-//     marginLeft: DRAWER_WIDTH,
-//     width: `calc(100% - ${DRAWER_WIDTH}px)`,
-//     transition: theme.transitions.create(['width', 'margin'], {
-//       easing: theme.transitions.easing.sharp,
-//       duration: theme.transitions.duration.enteringScreen,
-//     }),
-//   }),
-// }));
-
-interface HeaderBarProps {
-  open?: boolean;
-  toggleDrawer: VoidFunction;
-}
-
-const HeaderBar = ({ open, toggleDrawer }: HeaderBarProps) => {
+const HeaderBar = () => {
   const location = useLocation();
-  const [title, setTitle] = useState<string>('');
 
-  const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null);
   const authStatus = useAppSelector((state) => state.auth.status);
   const userDetails = useAppSelector((state) => state.auth.userDetails);
 
   const dispatch = useAppDispatch();
 
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    setTitle(PATH_TITLE_MAP[location.pathname] || 'Page not found :(');
-  }, [location]);
-
-  const settings = [
-    {
-      label: 'Profile',
-      handleClick: () => {
-        console.log('Profile Clicked');
-      },
-    },
-    {
-      label: 'Account',
-      handleClick: () => {
-        console.log('Account Clicked');
-      },
-    },
-    {
-      label: 'Dashboard',
-      handleClick: () => {
-        console.log('Dashboard Clicked');
-      },
-    },
-    {
-      label: 'Logout',
-      handleClick: () => {
-        dispatch(logout());
-        navigate('/');
-      },
-    },
-  ];
-
-  const handleOpenUserMenu = (event: MouseEvent<HTMLElement>) => {
-    setAnchorElUser(event.currentTarget);
-  };
-
-  const handleCloseUserMenu = () => {
-    setAnchorElUser(null);
+  const handleClick = () => {
+    dispatch(logout());
   };
 
   if (authStatus !== AUTH_STATUS.SUCCESS || !userDetails) {
@@ -89,78 +24,113 @@ const HeaderBar = ({ open, toggleDrawer }: HeaderBarProps) => {
   }
 
   return (
-    <>Temp Fix</>
-    // <StyledMuiAppBar position="absolute" open={open}>
-    //   <Toolbar
-    //     sx={{
-    //       pr: '24px', // keep right padding when drawer closed
-    //     }}
-    //   >
-    //     <IconButton
-    //       edge="start"
-    //       color="inherit"
-    //       aria-label="open drawer"
-    //       onClick={toggleDrawer}
-    //       sx={{
-    //         marginRight: '36px',
-    //         ...(open && { display: 'none' }),
-    //       }}
-    //     >
-    //       <MenuIcon />
-    //     </IconButton>
-    //     <Typography
-    //       component="h1"
-    //       variant="h6"
-    //       color="inherit"
-    //       noWrap
-    //       sx={{ flexGrow: 1 }}
-    //     >
-    //       {title}
-    //     </Typography>
-    //     <IconButton
-    //       color="inherit"
-    //       sx={{
-    //         marginRight: '10px',
-    //       }}
-    //     >
-    //       <Badge badgeContent={4} color="secondary">
-    //         <NotificationsIcon />
-    //       </Badge>
-    //     </IconButton>
-    //     <Box>
-    //       <Tooltip title="Open settings">
-    //         <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-    //           <Avatar
-    //             alt={userDetails?.name}
-    //             src="/static/images/avatar/2.jpg"
-    //           />
-    //         </IconButton>
-    //       </Tooltip>
-    //       <Menu
-    //         sx={{ mt: '45px' }}
-    //         id="menu-appbar"
-    //         anchorEl={anchorElUser}
-    //         anchorOrigin={{
-    //           vertical: 'top',
-    //           horizontal: 'right',
-    //         }}
-    //         keepMounted
-    //         transformOrigin={{
-    //           vertical: 'top',
-    //           horizontal: 'right',
-    //         }}
-    //         open={Boolean(anchorElUser)}
-    //         onClose={handleCloseUserMenu}
-    //       >
-    //         {settings.map((setting) => (
-    //           <MenuItem key={setting.label} onClick={setting.handleClick}>
-    //             <Typography textAlign="center">{setting.label}</Typography>
-    //           </MenuItem>
-    //         ))}
-    //       </Menu>
-    //     </Box>
-    //   </Toolbar>
-    // </StyledMuiAppBar>
+    <header>
+      <div className="headerSection">
+        <div className="container-fluid">
+          <div className="row">
+            <div className="col-xs-12 col-sm-12 col-md-9 col-lg-9 col-xl-9">
+              <div className="header-left">
+                <div className="logo-wrapper">
+                  <Link to="/" title="">
+                    <img src={Logo} alt="" />
+                  </Link>
+                </div>
+                <ul className="nav-list">
+                  <li
+                    className={`list-item ${
+                      location.pathname === '/plants-dashboard' ? 'active' : ''
+                    }`}
+                  >
+                    <Link to="/plants-dashboard">Plants</Link>
+                  </li>
+                  <li
+                    className={`list-item ${
+                      location.pathname === '/additives-dashboard'
+                        ? 'active'
+                        : ''
+                    }`}
+                  >
+                    <Link to="/additives-dashboard">Additives</Link>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div className="col-xs-12 col-sm-12 col-md-3 col-lg-3 col-xl-3">
+              <div className="rightColoum">
+                <div className="userInfo">
+                  <Link to="/account">
+                    <strong>{`${userDetails.firstName} ${userDetails.lastName}`}</strong>
+                    <span>
+                      <img
+                        src={Profile}
+                        className="img-fluid"
+                        alt=""
+                        title=""
+                      />
+                    </span>
+                    <label>
+                      <svg
+                        width="10px"
+                        height="6px"
+                        viewBox="0 0 10 6"
+                        version="1.1"
+                        xmlns="http://www.w3.org/2000/svg"
+                        xmlnsXlink="http://www.w3.org/1999/xlink"
+                      >
+                        <g
+                          id="15-May"
+                          stroke="none"
+                          strokeWidth="1"
+                          fill="none"
+                          fillRule="evenodd"
+                          strokeDasharray="0,0"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <g
+                            id="Plant-Dashboard-Profile-option"
+                            transform="translate(-1395.000000, -70.000000)"
+                            fillRule="nonzero"
+                            stroke="#6F767E"
+                            strokeWidth="2"
+                          >
+                            <g
+                              id="Group-14"
+                              transform="translate(34.000000, 33.000000)"
+                            >
+                              <g
+                                id="Group-2"
+                                transform="translate(1194.500000, 16.000000)"
+                              >
+                                <path
+                                  d="M175.5,22 L171.5,26 L167.5,22"
+                                  id="Arrow-Down"
+                                  transform="translate(171.500000, 24.000000) scale(1, -1) translate(-171.500000, -24.000000) "
+                                ></path>
+                              </g>
+                            </g>
+                          </g>
+                        </g>
+                      </svg>
+                    </label>
+                  </Link>
+                  <ul className="showMenu">
+                    <li>
+                      <Link to="/profile">Profile</Link>
+                    </li>
+                    <li>
+                      <Link to="/" onClick={handleClick}>
+                        Logout
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
   );
 };
 
