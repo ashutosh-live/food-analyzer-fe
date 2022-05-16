@@ -1,4 +1,4 @@
-FROM node:gallium-alpine3.14 AS build
+FROM node:gallium-alpine3.15 AS build
 
 WORKDIR /code
 
