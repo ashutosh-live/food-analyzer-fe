@@ -1,11 +1,18 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import DashboardCount from './DashboardCount';
+import PlantFilter from './PlantFilter';
 
 const PlantsDashboard = () => {
   const [isActive, setActive] = useState(true);
+
   const handleToggle = () => {
     setActive(!isActive);
+  };
+
+  const [isFilterActive, setFilterActive] = useState(true);
+  const handleToggleFilter = () => {
+    setFilterActive(!isFilterActive);
   };
 
   return (
@@ -144,7 +151,7 @@ const PlantsDashboard = () => {
                   </button>
                 </div>
                 <div className="filterBtn">
-                  <button>
+                  <button onClick={handleToggleFilter}>
                     <svg
                       width="24px"
                       height="24px"
@@ -475,45 +482,7 @@ const PlantsDashboard = () => {
                 </ul>
               </div>
             </div>
-            <div className="filter-listing">
-              <ul className="filterType">
-                <li>
-                  <label>Status</label>
-                  <select>
-                    <option>Select</option>
-                  </select>
-                </li>
-                <li>
-                  <label>Last updated by</label>
-                  <select>
-                    <option>Select</option>
-                  </select>
-                </li>
-                <li>
-                  <label>Assigned from:</label>
-                  <select>
-                    <option>Select</option>
-                  </select>
-                </li>
-                <li>
-                  <label>Assigned to:</label>
-                  <select>
-                    <option>Select</option>
-                  </select>
-                </li>
-                <li className="bigCol">
-                  <label>Due date:</label>
-                  <input type="text" name="" placeholder="From date" />
-                  <input type="text" name="" placeholder="To date" />
-                </li>
-                <li>
-                  <label>Source</label>
-                  <select>
-                    <option>Select</option>
-                  </select>
-                </li>
-              </ul>
-            </div>
+            {isFilterActive && <PlantFilter />}
           </div>
         </div>
         <div className="row">
