@@ -77,7 +77,7 @@ const PlantsDashboard = () => {
                 </Link>
               </div>
             </div>
-            {isActive ? <DashboardCount /> : ''}
+            {isActive && <DashboardCount />}
             <div className="filterContainer">
               <div className="filterSection">
                 <div className="main-search">
