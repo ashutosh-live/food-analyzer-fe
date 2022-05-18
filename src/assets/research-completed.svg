@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="26px" height="26px" viewBox="0 0 26 26" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>5AEDED08-2802-43BF-917C-6BECA26ECCE6</title>
+    <g id="5-May" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Plant-Dashboard-1.1-wider" transform="translate(-761.000000, -247.000000)">
+            <g id="Group-8-Copy-2" transform="translate(753.000000, 239.000000)">
+                <g id="Checkmark-(Circle)" transform="translate(8.000000, 8.000000)">
+                    <path d="M26,0 L26,26 L0,26 L0,0 L26,0 Z" id="Vector"></path>
+                    <g id="Group" transform="translate(2.979167, 2.979167)" stroke="#FFFFFF" stroke-dasharray="0,0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65">
+                        <path d="M0,10.0208333 C0,4.48499986 4.48499986,0 10.0208333,0 C15.5566668,0 20.0416667,4.48499986 20.0416667,10.0208333 C20.0416667,15.5566668 15.5566668,20.0416667 10.0208333,20.0416667 C4.48499986,20.0416667 0,15.5566668 0,10.0208333 Z" id="Vector" fill-rule="nonzero"></path>
+                        <g transform="translate(7.615832, 7.919164)" id="Vector">
+                            <line x1="1.90666072" y1="3.81333796" x2="0" y2="1.90667725"></line>
+                            <line x1="5.71999868" y1="0" x2="1.90666072" y2="3.81333796"></line>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

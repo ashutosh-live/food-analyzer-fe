@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="21px" height="15px" viewBox="0 0 21 15" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>028047DD-4BEB-4BCD-B8C4-1EC1574575B1</title>
+    <g id="5-May" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" stroke-dasharray="0,0" stroke-linecap="round" stroke-linejoin="round">
+        <g id="Plant-Dashboard-1.1-wider" transform="translate(-1114.000000, -253.000000)" stroke="#FFFFFF" stroke-width="1.5">
+            <g id="Group-8-Copy-3" transform="translate(1103.000000, 239.000000)">
+                <g id="Group" transform="translate(12.000000, 15.000000)">
+                    <g transform="translate(0.000000, 6.609985)" id="Vector">
+                        <line x1="2.63999939" y1="2.64001465" x2="5.27999926" y2="0"></line>
+                        <line x1="2.63999987" y1="2.64001465" x2="0" y2="0"></line>
+                    </g>
+                    <g transform="translate(13.220001, 4.389984)" id="Vector">
+                        <line x1="2.64000034" y1="0" x2="0" y2="2.64001465"></line>
+                        <line x1="2.63999939" y1="0" x2="5.27999878" y2="2.64001465"></line>
+                    </g>
+                    <path d="M15.8600016,4.88998413 L15.8600016,10.3799744 C15.8600016,11.9399743 14.5900006,13.2099915 13.0300007,13.2099915 L5.47000122,13.2099915" id="Vector" fill-rule="nonzero"></path>
+                    <path d="M2.63999939,8.91998291 L2.63999939,2.82998657 C2.63999939,1.26998663 3.90999985,0 5.46999979,0 L13.0200005,0" id="Vector" fill-rule="nonzero"></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

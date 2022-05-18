@@ -1,7 +1,7 @@
 .middle-wrapper {
     float: left;
     width: 100%;
-    margin-top: 45px;
+    margin-top: 40px;
     padding: 0 30px;
 
     .main-title {
@@ -12,7 +12,7 @@
 
         h1 {
             color: #262726;
-            font-size: 31px;
+            font-size: 1.938rem;
             font-weight: bold;
             letter-spacing: 0;
             line-height: 32px;
@@ -24,7 +24,7 @@
 
             a {
                 color: #6A7587;
-                font-size: 16px;
+                font-size: 1rem;
                 font-weight: bold;
                 letter-spacing: 0;
                 line-height: 20px;
@@ -33,6 +33,37 @@
                 span {
                     float: right;
                     margin-left: 7px;
+
+                    img {
+                        &.imgFirst {
+                            display: inline-block;
+                            opacity: 1;
+                        }
+
+                        &.imghover {
+                            display: none;
+                            opacity: 0;
+                        }
+                    }
+                }
+
+                &:hover,
+                &.active {
+                    color: #6EB724;
+
+                    span {
+                        img {
+                            &.imgFirst {
+                                display: none;
+                                opacity: 0;
+                            }
+
+                            &.imghover {
+                                display: inline-block;
+                                opacity: 1;
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -94,7 +125,7 @@
                     line-height: 12px;
 
                     label {
-                        font-size: 10px;
+                        font-size: 0.625rem;
                         font-weight: bold;
                         letter-spacing: 0;
                         line-height: 13px;
@@ -107,7 +138,7 @@
 
                     span {
                         color: #6C7789;
-                        font-size: 16px;
+                        font-size: 1rem;
                         letter-spacing: 0;
                         line-height: 20px;
                         display: block;
@@ -116,7 +147,7 @@
                     h2 {
                         color: #262726;
                         display: block;
-                        font-size: 39px;
+                        font-size: 2.438rem;
                         font-weight: bold;
                         letter-spacing: 0;
                         line-height: 40px;
@@ -199,8 +230,8 @@
                     width: 322px;
                     height: 48px;
                     color: #6C7789;
-                    font-family: "PT Sans";
-                    font-size: 16px;
+                    font-family: 'pt_sansregular';
+                    font-size: 1rem;
                     letter-spacing: 0;
                     line-height: 27px;
                     font-weight: 400;
@@ -218,7 +249,7 @@
                     line-height: 13px;
 
                     svg {
-                        margin-top: -2px;
+                        margin-top: 0px;
                     }
                 }
             }
@@ -235,29 +266,49 @@
                     border: 2px solid #E9E9E9;
                     border-radius: 8px;
 
-                    svg {
-                        margin-right: 3px;
-                        margin-top: -2px;
-                    }
-
-                    span {
+                    label {
                         color: #6C7789;
-                        font-family: "PT Sans";
-                        font-size: 16px;
+                        font-family: 'pt_sansregular';
+                        font-size: 1rem;
                         font-weight: bold;
                         letter-spacing: 0;
                         line-height: 27px;
+                        cursor: pointer;
+                    }
+
+                    span {
+                        img {
+                            &.imgFirst {
+                                display: inline-block;
+                                opacity: 1;
+                            }
+
+                            &.imghover {
+                                display: none;
+                                opacity: 0;
+                            }
+                        }
                     }
 
                     &:hover {
                         border-color: #7FB541;
 
-                        span {
+                        label {
                             color: #7FB541;
                         }
 
-                        #filterIcon {
-                            stroke: #7FB541;
+                        span {
+                            img {
+                                &.imgFirst {
+                                    display: none;
+                                    opacity: 0;
+                                }
+
+                                &.imghover {
+                                    display: inline-block;
+                                    opacity: 1;
+                                }
+                            }
                         }
                     }
                 }
@@ -268,7 +319,7 @@
 
                 span {
                     color: #262726;
-                    font-size: 25px;
+                    font-size: 1.563rem;
                     font-weight: bold;
                     letter-spacing: 0;
                     line-height: 32px;
@@ -289,8 +340,10 @@
 
                 li {
                     float: left;
-                    margin-right: 15px;
+                    margin-right: 5px;
                     position: relative;
+                    display: flex;
+                    align-items: center;
 
                     &:last-child {
                         margin-right: 0px;
@@ -299,26 +352,33 @@
                     a {
                         display: inline-block;
 
-                        &.downloadIcon {
-                            height: 48px;
-                            border-radius: 100%;
-                            width: 48px;
-                            background-color: #F9F9F9;
-                            position: relative;
+                        span {
+                            img {
+                                &.imgFirst {
+                                    display: inline-block;
+                                    opacity: 1;
+                                }
 
-                            svg {
-                                position: absolute;
-                                left: 50%;
-                                top: 50%;
-                                transform: translate(-50%, -50%);
+                                &.imghover {
+                                    display: none;
+                                    opacity: 0;
+                                }
                             }
+                        }
 
-                            &:hover,
-                            &.active {
-                                background-color: #9198a6;
+                        &:hover,
+                        &.active {
+                            span {
+                                img {
+                                    &.imgFirst {
+                                        display: none;
+                                        opacity: 0;
+                                    }
 
-                                #Plantwider {
-                                    stroke: #fff;
+                                    &.imghover {
+                                        display: inline-block;
+                                        opacity: 1;
+                                    }
                                 }
                             }
                         }
@@ -448,7 +508,7 @@
                                             width: 100%;
                                             background: #fff;
                                             border: none;
-                                            @include border-radius(10px);
+                                            border-radius: 10px;
                                             height: auto;
                                             padding: 0;
                                             display: block !important;
@@ -487,7 +547,7 @@
                                                 align-items: center;
                                                 justify-content: center;
                                                 color: #6C7789;
-                                                font-size: 12px;
+                                                font-size: 0.75rem;
                                                 letter-spacing: 0;
                                                 line-height: 19px;
                                                 text-align: center;
@@ -522,7 +582,7 @@
 
                                                             .dropText {
                                                                 color: #FFFFFF;
-                                                                font-size: 16px;
+                                                                font-size: 1rem;
                                                                 font-weight: 600;
                                                                 letter-spacing: 0;
                                                                 line-height: 39px;
@@ -541,7 +601,7 @@
 
                                                 span {
                                                     color: #6C7789;
-                                                    font-size: 25px;
+                                                    font-size: 1.563rem;
                                                     letter-spacing: 0;
                                                     line-height: 32px;
                                                     text-align: center;
@@ -556,10 +616,10 @@
                     }
 
                     span {
-                        margin: 0 5px;
+                        margin: 0 6px;
                         display: inline-block;
                         color: #6A7587;
-                        font-size: 14px;
+                        font-size: 0.875rem;
                         font-weight: bold;
                         letter-spacing: 0;
                         line-height: 19px;
@@ -621,7 +681,7 @@
                 label {
                     opacity: 0.5;
                     color: #6C7789;
-                    font-size: 16px;
+                    font-size: 1rem;
                     font-weight: bold;
                     letter-spacing: 0;
                     line-height: 27px;
@@ -633,7 +693,7 @@
                     width: 48%;
                     float: left;
                     margin-right: 4%;
-                    font-size: 16px;
+                    font-size: 1rem;
                     font-weight: 400;
                     height: 48px;
                     color: #707070;
@@ -645,7 +705,7 @@
 
                 select {
                     width: 100%;
-                    font-size: 16px;
+                    font-size: 1rem;
                     font-weight: 400;
                     color: #707070;
                     height: 48px;
@@ -673,7 +733,7 @@
 
         label {
             color: #6C7789;
-            font-size: 20px;
+            font-size: 1.25rem;
             font-weight: bold;
             letter-spacing: 0;
             margin-right: 7px;
@@ -685,8 +745,8 @@
             height: 40px;
             width: 104px;
             color: #FF6D3A;
-            font-family: "PT Sans";
-            font-size: 16px;
+            font-family: 'pt_sansregular';
+            font-size: 1rem;
             font-weight: bold;
             letter-spacing: 0;
             line-height: 20px;
@@ -694,6 +754,37 @@
             border: none;
             border-radius: 8px;
             background-color: #FFF7F5;
+        }
+
+        .action-btn {
+            padding: 0px;
+
+            li {
+                float: left;
+                margin-right: 5px;
+
+                &:last-child {
+                    margin-right: 0px;
+                }
+
+                a {
+                    color: #7FB541;
+                    font-size: 1rem;
+                    letter-spacing: 0;
+                    line-height: 29px;
+                    text-align: center;
+                    display: inline-block;
+                    padding: 5px 20px;
+                    height: 40px;
+
+                    &:hover,
+                    &.active {
+                        border-radius: 4px;
+                        background-color: #7FB541;
+                        color: #fff;
+                    }
+                }
+            }
         }
     }
 }

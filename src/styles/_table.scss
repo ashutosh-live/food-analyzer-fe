@@ -1,3 +1,7 @@
+.table>:not(:first-child) {
+    border: none;
+}
+
 .table-wrapper {
     float: left;
     width: 100%;
@@ -67,6 +71,26 @@
 
                     &:first-child {
                         text-align: center;
+                    }
+
+                    a {
+                        color: #6C7789;
+                        font-size: 12px;
+
+                        &.btnSmall {
+                            height: 28px;
+                            width: 67px;
+                            border-radius: 8px;
+                            background-color: #69778B;
+                            color: #FFFFFF;
+                            font-size: 12px;
+                            font-weight: bold;
+                            letter-spacing: 0;
+                            line-height: 27px;
+                            display: inline-block;
+                            text-align: center;
+                            float: right;
+                        }
                     }
 
                     .checkbox {

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>show</title>
+    <g id="Final-Designs" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="SVG-Support" transform="translate(-196.000000, -368.000000)" stroke="#6F767E" stroke-width="1.8">
+            <g id="show" transform="translate(197.000000, 369.000000)">
+                <g id="Vector" transform="translate(6.500000, 6.000000)">
+                    <path d="M8.5,10 L8.5,5 L8.5,10 Z" id="Path" transform="translate(8.500000, 7.500000) rotate(-180.000000) translate(-8.500000, -7.500000) "></path>
+                    <path d="M4.5,10 L4.5,3 L4.5,10 Z" id="Path" transform="translate(4.500000, 6.500000) rotate(-180.000000) translate(-4.500000, -6.500000) "></path>
+                    <path d="M0.5,10 L0.5,0 L0.5,10 Z" id="Path" transform="translate(0.500000, 5.000000) rotate(-180.000000) translate(-0.500000, -5.000000) "></path>
+                </g>
+                <path d="M18.3353153,22 C20.3580297,22 22,20.3589191 22,18.3372974 L22,3.66270261 C22,1.64108093 20.3580297,0 18.3353153,0 L3.6646847,0 C1.64197027,0 0,1.64108093 0,3.66270261 L0,18.3254052 C0,20.3589188 1.64197027,22 3.6646847,22 L18.3353153,22 Z" id="Vector"></path>
+            </g>
+        </g>
+    </g>
+</svg>
