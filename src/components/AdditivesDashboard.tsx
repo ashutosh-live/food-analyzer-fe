@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import AdditiveFilter from './AdditiveFilter';
-import DashboardCount from './DashboardCount';
+import DashboardScore from './DashboardScore';
 
 const AdditivesDashboard = () => {
   const [isActive, setActive] = useState(true);
@@ -83,7 +83,7 @@ const AdditivesDashboard = () => {
                 </Link>
               </div>
             </div>
-            {isActive ? <DashboardCount /> : ''}
+            {isActive && <DashboardScore taskScoreList={[]} />}
             <div className="filterContainer">
               <div className="filterSection">
                 <div className="main-search">

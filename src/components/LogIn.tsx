@@ -6,7 +6,8 @@ import Shape from '../assets/shape.svg';
 
 import Copyright from './Copyright';
 import { useAppSelector, useAppDispatch } from '../hooks';
-import { login, loginFailed, logout, AUTH_STATUS } from '../slices/auth';
+import { login, loginFailed, logout } from '../slices/auth';
+import { SERVICE_STATUS } from '../utils/constants';
 
 type LocationState = {
   from: {
@@ -84,12 +85,12 @@ const SignIn = () => {
               </div>
             </li>
           </ul>
-          {authStatus === AUTH_STATUS.INPROGRESS && (
+          {authStatus === SERVICE_STATUS.INPROGRESS && (
             <div className="spinner-border" role="status">
               <span className="visually-hidden">Loading...</span>
             </div>
           )}
-          {errorMsg && authStatus === AUTH_STATUS.FAILED && (
+          {errorMsg && authStatus === SERVICE_STATUS.FAILED && (
             <div className="alert-danger" role="alert">
               {errorMsg}!
             </div>

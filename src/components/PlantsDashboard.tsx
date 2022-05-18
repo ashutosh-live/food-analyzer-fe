@@ -1,10 +1,23 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import DashboardCount from './DashboardCount';
+
+import DashboardCount from './DashboardScore';
 import PlantFilter from './PlantFilter';
+
+import { useAppSelector, useAppDispatch } from '../hooks';
+import { getPlantScoreList } from '../slices/plant';
 
 const PlantsDashboard = () => {
   const [isActive, setActive] = useState(true);
+  const taskScoreList = useAppSelector((state) => state.plant.taskScoreList);
+
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    // Update the document title using the browser API
+    dispatch(getPlantScoreList());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleToggle = () => {
     setActive(!isActive);
@@ -84,7 +97,7 @@ const PlantsDashboard = () => {
                 </Link>
               </div>
             </div>
-            {isActive && <DashboardCount />}
+            {isActive && <DashboardCount taskScoreList={taskScoreList} />}
             <div className="filterContainer">
               <div className="filterSection">
                 <div className="main-search">

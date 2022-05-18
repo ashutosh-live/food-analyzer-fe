@@ -1,11 +1,7 @@
 import { useEffect } from 'react';
 
-import {
-  forgotPassword,
-  loginFailed,
-  logout,
-  AUTH_STATUS,
-} from '../slices/auth';
+import { forgotPassword, loginFailed, logout } from '../slices/auth';
+import { SERVICE_STATUS } from '../utils/constants';
 import { useAppDispatch, useAppSelector } from '../hooks';
 
 const ForgotPassword = () => {
@@ -67,7 +63,7 @@ const ForgotPassword = () => {
     //           autoComplete="email"
     //           autoFocus
     //         />
-    //         {authStatus === AUTH_STATUS.INPROGRESS && (
+    //         {authStatus === SERVICE_STATUS.INPROGRESS && (
     //           <Typography align="center">
     //             <CircularProgress />
     //           </Typography>

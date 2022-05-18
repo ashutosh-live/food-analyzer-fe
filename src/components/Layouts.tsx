@@ -2,7 +2,7 @@ import { useLocation, Navigate, Outlet } from 'react-router-dom';
 
 import HeaderBar from './HeaderBar';
 import { useAppSelector } from '../hooks';
-import { AUTH_STATUS } from '../slices/auth';
+import { SERVICE_STATUS } from '../utils/constants';
 
 export const BaseLayout = () => (
   <div className="mainBg-Section">
@@ -14,7 +14,7 @@ export const PrivateLayout = () => {
   const authStatus = useAppSelector((state) => state.auth.status);
   const location = useLocation();
 
-  if (authStatus === AUTH_STATUS.FAILED) {
+  if (authStatus === SERVICE_STATUS.FAILED) {
     // Redirect them to the /login page, but save the current location they were
     // trying to go to when they were redirected. This allows us to send them
     // along to that page after they login, which is a nicer user experience

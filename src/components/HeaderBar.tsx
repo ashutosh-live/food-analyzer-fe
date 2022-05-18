@@ -5,7 +5,8 @@ import Profile from '../assets/profile-big.jpg';
 
 // import { PATH_TITLE_MAP } from '../utils/constants';
 import { useAppSelector, useAppDispatch } from '../hooks';
-import { logout, AUTH_STATUS } from '../slices/auth';
+import { logout } from '../slices/auth';
+import { SERVICE_STATUS } from '../utils/constants';
 
 const HeaderBar = () => {
   const location = useLocation();
@@ -19,7 +20,7 @@ const HeaderBar = () => {
     dispatch(logout());
   };
 
-  if (authStatus !== AUTH_STATUS.SUCCESS || !userDetails) {
+  if (authStatus !== SERVICE_STATUS.SUCCESS || !userDetails) {
     return <p />;
   }
 
