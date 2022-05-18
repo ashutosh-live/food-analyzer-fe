@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Filter</title>
+    <g id="Final-Designs" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="SVG-Support" transform="translate(-198.000000, -44.000000)">
+            <g id="Filter" transform="translate(198.000000, 44.000000)">
+                <polygon id="Vector" points="24 0 24 24 0 24 0 0"></polygon>
+                <g id="Vector" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0,0" transform="translate(2.750000, 3.540001)" stroke="#6C7789" stroke-width="1.5">
+                    <path d="M3.52999878,6.84000015 C1.58043361,6.84000015 0,5.30881393 0,3.42000008 C0,1.53118622 1.58043361,0 3.52999878,0 C5.47956395,0 7.05999756,1.53118622 7.05999756,3.42000008 C7.05999756,5.30881393 5.47956395,6.84000015 3.52999878,6.84000015 Z" id="Path"></path>
+                    <line x1="18.5" y1="3.41999817" x2="7.05999756" y2="3.41999817" id="Path"></line>
+                </g>
+                <g id="Vector" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0,0" transform="translate(2.750000, 13.620003)" stroke="#6C7789" stroke-width="1.5">
+                    <path d="M14.9700012,6.8399992 C13.020436,6.8399992 11.4400024,5.30881488 11.4400024,3.42000103 C11.4400024,1.53118718 13.020436,0 14.9700012,0 C16.9195664,0 18.5,1.53118718 18.5,3.42000103 C18.5,5.30881488 16.9195664,6.8399992 14.9700012,6.8399992 Z" id="Path"></path>
+                    <line x1="0" y1="3.41999817" x2="11.4400024" y2="3.41999817" id="Path"></line>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

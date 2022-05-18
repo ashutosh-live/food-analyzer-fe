@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>upload</title>
+    <g id="Final-Designs" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="SVG-Support" transform="translate(-186.000000, -495.000000)">
+            <g id="upload" transform="translate(186.000000, 495.000000)">
+                <g id="Group-16" fill="#F9F9F9">
+                    <circle id="Oval" cx="24" cy="24" r="24"></circle>
+                </g>
+                <g id="Group-24" transform="translate(16.000000, 15.000000)" stroke="#6C7789" stroke-dasharray="0,0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+                    <g id="Group">
+                        <g transform="translate(5.669742, 0.000000)" id="Vector">
+                            <line x1="2.83025793" y1="0" x2="2.83025793" y2="7.56679175"></line>
+                            <line x1="0" y1="2.85018412" x2="2.83025793" y2="0.00918910767"></line>
+                            <line x1="5.66051586" y1="2.85018412" x2="2.83025793" y2="0.00918910767"></line>
+                        </g>
+                        <line x1="7.55351464" y1="13.230393" x2="9.44648536" y2="13.230393" id="Vector"></line>
+                        <path d="M11.3486543,9.44240437 L13.2232567,9.44240437 C15.3092026,9.44240437 17,11.1341265 17,13.2212004 C17,15.3082743 15.3092026,17 13.2232567,17 L3.7767433,17 C1.69079737,17 0,15.3082743 0,13.2212004 C0,11.1341265 1.69079737,9.44240437 3.7767433,9.44240437 L5.67891219,9.44240437" id="Vector" fill-rule="nonzero"></path>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

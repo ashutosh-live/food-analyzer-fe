@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="6px" height="10px" viewBox="0 0 6 10" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Vector</title>
+    <g id="15-May" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" stroke-dasharray="0,0" stroke-linecap="round" stroke-linejoin="round">
+        <g id="Dashboard-Profile" transform="translate(-63.000000, -159.000000)" fill-rule="nonzero" stroke="#6C7789" stroke-width="1.5">
+            <path d="M70,162 L66,166 L62,162" id="Vector" transform="translate(66.000000, 164.000000) rotate(-90.000000) translate(-66.000000, -164.000000) "></path>
+        </g>
+    </g>
+</svg>

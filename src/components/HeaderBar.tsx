@@ -2,10 +2,16 @@ import { useLocation, Link } from 'react-router-dom';
 
 import Logo from '../assets/logo.png';
 import Profile from '../assets/profile-big.jpg';
+import ArrowSVG from '../assets/arrow.svg';
+import ProfileSVG from '../assets/profile.svg';
+import ProfileGreenSVG from '../assets/profile-green.svg';
+import LogoutSVG from '../assets/Logout.svg';
+import LogoutGreenSVG from '../assets/Logout-green.svg';
 
 // import { PATH_TITLE_MAP } from '../utils/constants';
 import { useAppSelector, useAppDispatch } from '../hooks';
-import { logout, AUTH_STATUS } from '../slices/auth';
+import { logout } from '../slices/auth';
+import { SERVICE_STATUS } from '../utils/constants';
 
 const HeaderBar = () => {
   const location = useLocation();
@@ -19,7 +25,7 @@ const HeaderBar = () => {
     dispatch(logout());
   };
 
-  if (authStatus !== AUTH_STATUS.SUCCESS || !userDetails) {
+  if (authStatus !== SERVICE_STATUS.SUCCESS || !userDetails) {
     return <p />;
   }
 
@@ -69,57 +75,50 @@ const HeaderBar = () => {
                       />
                     </span>
                     <label>
-                      <svg
-                        width="10px"
-                        height="6px"
-                        viewBox="0 0 10 6"
-                        version="1.1"
-                        xmlns="http://www.w3.org/2000/svg"
-                        xmlnsXlink="http://www.w3.org/1999/xlink"
-                      >
-                        <g
-                          id="15-May"
-                          stroke="none"
-                          strokeWidth="1"
-                          fill="none"
-                          fillRule="evenodd"
-                          strokeDasharray="0,0"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <g
-                            id="Plant-Dashboard-Profile-option"
-                            transform="translate(-1395.000000, -70.000000)"
-                            fillRule="nonzero"
-                            stroke="#6F767E"
-                            strokeWidth="2"
-                          >
-                            <g
-                              id="Group-14"
-                              transform="translate(34.000000, 33.000000)"
-                            >
-                              <g
-                                id="Group-2"
-                                transform="translate(1194.500000, 16.000000)"
-                              >
-                                <path
-                                  d="M175.5,22 L171.5,26 L167.5,22"
-                                  id="Arrow-Down"
-                                  transform="translate(171.500000, 24.000000) scale(1, -1) translate(-171.500000, -24.000000) "
-                                ></path>
-                              </g>
-                            </g>
-                          </g>
-                        </g>
-                      </svg>
+                      <img
+                        src={ArrowSVG}
+                        className="img-fluid"
+                        alt=""
+                        title=""
+                      />
                     </label>
                   </Link>
                   <ul className="showMenu">
                     <li>
-                      <Link to="/profile">Profile</Link>
+                      <Link to="/profile">
+                        <span>
+                          <img
+                            className="imgFirst img-fluid"
+                            src={ProfileSVG}
+                            alt=""
+                            title=""
+                          />
+                          <img
+                            className="imghover img-fluid"
+                            src={ProfileGreenSVG}
+                            alt=""
+                            title=""
+                          />
+                        </span>
+                        Profile
+                      </Link>
                     </li>
                     <li>
                       <Link to="/" onClick={handleClick}>
+                        <span>
+                          <img
+                            className="imgFirst img-fluid"
+                            src={LogoutSVG}
+                            alt=""
+                            title=""
+                          />
+                          <img
+                            className="imghover img-fluid"
+                            src={LogoutGreenSVG}
+                            alt=""
+                            title=""
+                          />
+                        </span>
                         Logout
                       </Link>
                     </li>

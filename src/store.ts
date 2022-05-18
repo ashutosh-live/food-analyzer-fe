@@ -13,6 +13,7 @@ import {
 
 import type { AnyAction } from 'redux';
 import authReducer from './slices/auth';
+import plantReducer from './slices/plant';
 // ...
 
 const persistConfig = {
@@ -22,6 +23,7 @@ const persistConfig = {
 
 const appReducer = combineReducers({
   auth: authReducer,
+  plant: plantReducer,
 });
 
 const rootReducer = (state: any, action: AnyAction) => {

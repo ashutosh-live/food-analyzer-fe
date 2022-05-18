@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="44px" height="44px" viewBox="0 0 44 44" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>plus</title>
+    <g id="Final-Designs" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="SVG-Support" transform="translate(-186.000000, -272.000000)" stroke="#73788E" stroke-width="2.5">
+            <g id="plus" transform="translate(188.000000, 274.000000)">
+                <g id="Group" transform="translate(19.798990, 19.798990) rotate(45.000000) translate(-19.798990, -19.798990) translate(5.798990, 5.798990)">
+                    <path d="M1.17441749e-16,14 C1.17441749e-16,6.26594574 6.26594574,-8.15369845e-16 14,-8.15369845e-16 C21.7340543,-8.15369845e-16 28,6.26594574 28,14 C28,21.7340543 21.7340543,28 14,28 C6.26594574,28 1.17441749e-16,21.7340543 1.17441749e-16,14 Z" id="Vector"></path>
+                    <g id="Vector" transform="translate(11.000000, 11.000000)">
+                        <line x1="6" y1="0" x2="0" y2="6" id="Path"></line>
+                        <line x1="0" y1="0" x2="6" y2="6" id="Path"></line>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

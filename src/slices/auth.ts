@@ -3,11 +3,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { RootState, AppDispatch } from '../store';
 import * as AuthService from '../services/auth';
 
-export enum AUTH_STATUS {
-  SUCCESS,
-  FAILED,
-  INPROGRESS,
-}
+import { SERVICE_STATUS } from '../utils/constants';
 
 interface UserDetails {
   email: string;
@@ -20,18 +16,18 @@ interface UserDetails {
 
 // Define a type for the slice state
 interface AuthState {
-  status: AUTH_STATUS;
-  userDetails: UserDetails | null;
+  status: SERVICE_STATUS;
   errorMsg: string;
   successMsg: string;
+  userDetails: UserDetails | null;
 }
 
 // Define the initial state using that type
 const initialState: AuthState = {
-  status: AUTH_STATUS.FAILED,
-  userDetails: null,
+  status: SERVICE_STATUS.FAILED,
   errorMsg: '',
   successMsg: '',
+  userDetails: null,
 };
 
 export const authSlice = createSlice({
@@ -49,17 +45,17 @@ export const authSlice = createSlice({
     loginFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.userDetails = null;
-      state.status = AUTH_STATUS.FAILED;
+      state.status = SERVICE_STATUS.FAILED;
     },
     loginSucceeded: (state, action: PayloadAction<UserDetails | null>) => {
       state.userDetails = action.payload;
-      state.status = AUTH_STATUS.SUCCESS;
+      state.status = SERVICE_STATUS.SUCCESS;
     },
-    serviceInProgress: (state) => {
+    loginInProgress: (state) => {
       state.errorMsg = '';
       state.successMsg = '';
       state.userDetails = null;
-      state.status = AUTH_STATUS.INPROGRESS;
+      state.status = SERVICE_STATUS.INPROGRESS;
     },
     forgotPasswordResult: (
       state,
@@ -67,7 +63,7 @@ export const authSlice = createSlice({
     ) => {
       state.successMsg = action.payload.successMsg || '';
       state.errorMsg = action.payload.errorMsg || '';
-      state.status = AUTH_STATUS.FAILED;
+      state.status = SERVICE_STATUS.FAILED;
     },
   },
 });
@@ -77,7 +73,7 @@ export const {
   logout,
   loginFailed,
   loginSucceeded,
-  serviceInProgress,
+  loginInProgress,
   forgotPasswordResult,
 } = authSlice.actions;
 
@@ -88,7 +84,7 @@ export const {
 export const login =
   (username: string, password: string, callback: VoidFunction) =>
   async (dispatch: AppDispatch) => {
-    dispatch(serviceInProgress());
+    dispatch(loginInProgress());
     const response = await AuthService.login(username, password);
     if (!response.status) {
       dispatch(loginFailed(response.message));
@@ -100,7 +96,7 @@ export const login =
 
 export const forgotPassword =
   (email: string) => async (dispatch: AppDispatch) => {
-    dispatch(serviceInProgress());
+    dispatch(loginInProgress());
     const response = await AuthService.forgotPassword(email);
     dispatch(forgotPasswordResult(response));
   };
