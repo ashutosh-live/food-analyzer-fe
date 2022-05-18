@@ -2,16 +2,16 @@ import { useLocation, Link } from 'react-router-dom';
 
 import Logo from '../assets/logo.png';
 import Profile from '../assets/profile-big.jpg';
-
-// import { PATH_TITLE_MAP } from '../utils/constants';
-import { useAppSelector, useAppDispatch } from '../hooks';
-import { logout, AUTH_STATUS } from '../slices/auth';
-
 import ArrowSVG from '../assets/arrow.svg';
 import ProfileSVG from '../assets/profile.svg';
 import ProfileGreenSVG from '../assets/profile-green.svg';
 import LogoutSVG from '../assets/Logout.svg';
 import LogoutGreenSVG from '../assets/Logout-green.svg';
+
+// import { PATH_TITLE_MAP } from '../utils/constants';
+import { useAppSelector, useAppDispatch } from '../hooks';
+import { logout } from '../slices/auth';
+import { SERVICE_STATUS } from '../utils/constants';
 
 const HeaderBar = () => {
   const location = useLocation();
@@ -25,7 +25,7 @@ const HeaderBar = () => {
     dispatch(logout());
   };
 
-  if (authStatus !== AUTH_STATUS.SUCCESS || !userDetails) {
+  if (authStatus !== SERVICE_STATUS.SUCCESS || !userDetails) {
     return <p />;
   }
 

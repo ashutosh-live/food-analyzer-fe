@@ -129,7 +129,11 @@
                         font-weight: bold;
                         letter-spacing: 0;
                         line-height: 13px;
-                        color: #FB745C;
+                        color: #6EB724;
+
+                        &.warn {
+                            color: #FB745C;
+                        }
                     }
                 }
 
@@ -163,12 +167,6 @@
                     .iconSet {
                         background: #9279FF;
                     }
-
-                    .count {
-                        label {
-                            color: #6EB724;
-                        }
-                    }
                 }
             }
 
@@ -179,12 +177,6 @@
                     .iconSet {
                         background: #6EB724;
                     }
-
-                    .count {
-                        label {
-                            color: #6EB724;
-                        }
-                    }
                 }
             }
 
@@ -194,12 +186,6 @@
                 .block-first {
                     .iconSet {
                         background: #EB557B;
-                    }
-
-                    .count {
-                        label {
-                            color: #FB745C;
-                        }
                     }
                 }
             }

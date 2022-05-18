@@ -8,6 +8,7 @@ import ForgotPassword from './components/ForgotPassword';
 import PlantsDashboard from './components/PlantsDashboard';
 import AdditivesDashboard from './components/AdditivesDashboard';
 import NotFound from './components/NotFound';
+import Profile from './components/Profile';
 
 const App = () => (
   <Routes>
@@ -18,6 +19,7 @@ const App = () => (
         <Route path="/" element={<Navigate to="/plants-dashboard" replace />} />
         <Route path="/plants-dashboard" element={<PlantsDashboard />} />
         <Route path="/additives-dashboard" element={<AdditivesDashboard />} />
+        <Route path="/profile" element={<Profile />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Route>

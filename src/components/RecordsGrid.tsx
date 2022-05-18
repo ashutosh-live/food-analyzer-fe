@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Profile from '../assets/profile-big.jpg';
 
 const RecordsGrid = () => {
   return (
@@ -26,7 +27,7 @@ const RecordsGrid = () => {
               <td>
                 <div className="checkbox">
                   <input type="checkbox" name="" id="one" value="" />
-                  <label for="one"></label>
+                  <label htmlFor="one"></label>
                 </div>
               </td>
               <td>Hymenodium crinitus</td>
@@ -38,7 +39,7 @@ const RecordsGrid = () => {
               <td>
                 <div className="userSec">
                   <span>
-                    <img src="assets/profile-big.jpg" alt="" title="" />
+                    <img src={Profile} alt="" title="" />
                   </span>
                   <label>Deepthi</label>
                 </div>
@@ -48,7 +49,7 @@ const RecordsGrid = () => {
               <td>
                 <div className="userSec">
                   <span>
-                    <img src="assets/profile-big.jpg" alt="" title="" />
+                    <img src={Profile} alt="" title="" />
                   </span>
                   <label>Deepthi</label>
                 </div>
@@ -61,7 +62,7 @@ const RecordsGrid = () => {
               <td>
                 <div className="checkbox">
                   <input type="checkbox" name="" id="one1" value="" />
-                  <label for="one1"></label>
+                  <label htmlFor="one1"></label>
                 </div>
               </td>
               <td>Hymenodium crinitus</td>
@@ -73,7 +74,7 @@ const RecordsGrid = () => {
               <td>
                 <div className="userSec">
                   <span>
-                    <img src="assets/profile-big.jpg" alt="" title="" />
+                    <img src={Profile} alt="" title="" />
                   </span>
                   <label>Deepthi</label>
                 </div>
@@ -83,7 +84,7 @@ const RecordsGrid = () => {
               <td>
                 <div className="userSec">
                   <span>
-                    <img src="assets/profile-big.jpg" alt="" title="" />
+                    <img src={Profile} alt="" title="" />
                   </span>
                   <label>Deepthi</label>
                 </div>
