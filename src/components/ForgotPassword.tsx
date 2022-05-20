@@ -1,8 +1,12 @@
 import { useEffect } from 'react';
 
+import Background from '../assets/bg-main.jpg';
+import Shape from '../assets/shape.svg';
+
 import { forgotPassword, loginFailed, logout } from '../slices/auth';
 import { SERVICE_STATUS } from '../utils/constants';
 import { useAppDispatch, useAppSelector } from '../hooks';
+import Copyright from './Copyright';
 
 const ForgotPassword = () => {
   const authStatus = useAppSelector((state) => state.auth.status);
@@ -20,8 +24,9 @@ const ForgotPassword = () => {
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    
     const email = data.get('email') as string;
-
+    console.log(email);
     const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
 
     if (!emailRegex.test(email)) {
@@ -31,63 +36,29 @@ const ForgotPassword = () => {
     }
   };
   return (
-    <>Temp Fix</>
-    // <Container component="main" maxWidth="xs">
-    //     <CssBaseline />
-    //     <Box
-    //       sx={{
-    //         marginTop: 8,
-    //         display: 'flex',
-    //         flexDirection: 'column',
-    //         alignItems: 'center',
-    //       }}
-    //     >
-    //       <Avatar sx={{ m: 1, bgcolor: 'secondary.main' }}>
-    //         <LockOutlinedIcon />
-    //       </Avatar>
-    //       <Typography component="h1" variant="h5">
-    //         Forgot Password
-    //       </Typography>
-    //       <Box component="form" onSubmit={handleSubmit} noValidate sx={{ mt: 1 }}>
-    //         <p>
-    //           Lost your password? Please enter your email address to receive a
-    //           password reset link.
-    //         </p>
-    //         <TextField
-    //           margin="normal"
-    //           required
-    //           fullWidth
-    //           id="email"
-    //           label="Email"
-    //           name="email"
-    //           autoComplete="email"
-    //           autoFocus
-    //         />
-    //         {authStatus === SERVICE_STATUS.INPROGRESS && (
-    //           <Typography align="center">
-    //             <CircularProgress />
-    //           </Typography>
-    //         )}
-    //         {errorMsg !== '' && <Alert severity="error">{errorMsg}!</Alert>}
-    //         {successMsg !== '' && <Alert severity="success">{successMsg}!</Alert>}
-    //         <Button
-    //           type="submit"
-    //           fullWidth
-    //           variant="contained"
-    //           sx={{ mt: 3, mb: 2 }}
-    //         >
-    //           Reset Password
-    //         </Button>
-    //         <Grid container>
-    //           <Grid item xs>
-    //             <Link href="/login" variant="body2">
-    //               Back to Login?
-    //             </Link>
-    //           </Grid>
-    //         </Grid>{' '}
-    //       </Box>
-    //     </Box>
-    //   </Container>
+    <>
+      <div className="mainBg-Section">
+        <img src={Background} className="fixedBg" alt=""/>
+        <div className="loginBg-shapes">
+          <img src={Shape} alt=""/>
+        </div>	
+        <div className="loginConatiner">		
+          <form className="loginSection" onSubmit={handleSubmit}>
+              <h2 className="loginHead">Forgot Password?</h2>
+              <p className="forgotInfo">Please, enter your email address, you will receive a link to create a new password via email.</p>
+              <ul className="login-form">
+                  <li>
+                    <input type="text" name="email" placeholder="Email address"/>
+                  </li> 		       		        
+              </ul>
+              <div className="btnSet">
+                  <button type="submit" className="btn btn-big">Send</button>
+                </div>
+          </form> 
+          <Copyright/>    		 		
+        </div>
+      </div>
+    </>
   );
 };
 
