@@ -1,16 +1,16 @@
 import { FC } from 'react';
 
-import type { GridSettings, GridData } from '../../utils/types';
+import type { GridSettings, GridData, GridCell } from '../../utils/types';
 
 import DataGridTopControls from './DataGridTopControls';
 import DataGridRecords from './DataGridRecords';
 
 interface DataGridBaseProps {
-  stylesMap: GridSettings['stylesMap'];
   headerMap: GridSettings['gridHeaderMap'];
   filterList: GridSettings['filterList'];
   headerList: GridData['headerKeyList'];
   totalRowCount: number;
+  stylesMap?: GridSettings['stylesMap'];
   filterOptionsMap?: GridData['filterOptionsMap'];
   rowList?: GridData['rowList'];
   page?: GridData['page'];
@@ -20,7 +20,7 @@ interface DataGridBaseProps {
   onExport?: (data: any) => void;
   dateFormat?: string;
   customColumns?: {
-    [key: string]: FC;
+    [key: string]: FC<GridCell>;
   };
 }
 interface DataGridPropsTypeOne extends DataGridBaseProps {
@@ -35,19 +35,19 @@ interface DataGridPropsTypeTwo extends DataGridBaseProps {
 type DataGridProps = DataGridPropsTypeOne | DataGridPropsTypeTwo;
 
 const DataGrid = ({
-  headerMap,
-  headerList,
-  totalRowCount,
-  rowList = [],
+  headerMap, // *
+  headerList, // *
+  totalRowCount, // *
+  rowList = [], // *
   filterList = [],
-  filterOptionsMap = {},
+  filterOptionsMap = {}, // opt
   page = 0,
   limit = 50,
   stylesMap = {},
-  onAttrChange,
+  onAttrChange, // opt, sort, search and filter handler (break in to in core component)
   onExport,
-  onRowsSelect,
-  onRowEdit,
+  onRowsSelect, // Only one is possible, either onRowsSelect or onRowEdit
+  onRowEdit, // Only one is possible, either onRowsSelect or onRowEdit
   onRowClick,
   dateFormat = 'MM-DD-YYYY',
   customColumns = {},
@@ -64,6 +64,18 @@ const DataGrid = ({
         stylesMap={stylesMap}
         onAttrChange={onAttrChange}
         onExport={onExport}
+      />
+      <DataGridRecords
+        headerMap={headerMap}
+        headerList={headerList}
+        rowList={rowList}
+        stylesMap={stylesMap}
+        onAttrChange={onAttrChange}
+        onRowsSelect={onRowsSelect}
+        onRowEdit={onRowEdit}
+        onRowClick={onRowClick}
+        dateFormat={dateFormat}
+        customColumns={customColumns}
       />
     </>
   );

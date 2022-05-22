@@ -38,10 +38,10 @@ interface DataGridTopControlsProps {
   stylesMap: GridSettings['stylesMap'];
   filterList: GridSettings['filterList'];
   totalRowCount: number;
-  filterOptionsMap?: GridData['filterOptionsMap'];
+  filterOptionsMap: GridData['filterOptionsMap'];
   currentRowCount: number;
-  page?: number;
-  limit?: number;
+  page: number;
+  limit: number;
   onAttrChange?: () => void;
   onExport?: (data: any) => void;
 }
@@ -49,11 +49,11 @@ interface DataGridTopControlsProps {
 const DataGridTopControls = ({
   totalRowCount,
   currentRowCount,
-  filterList = [],
-  filterOptionsMap = {},
-  page = 0,
-  limit = 50,
-  stylesMap = {},
+  filterList,
+  filterOptionsMap,
+  page,
+  limit,
+  stylesMap,
   onAttrChange,
   onExport,
 }: DataGridTopControlsProps) => {
@@ -104,61 +104,65 @@ const DataGridTopControls = ({
         </div>
         <div className="results-right-side">
           <ul className="rightOption">
-            <li>
-              <Link className="downloadIcon" to="javascript:void(0);">
-                <span>
-                  <ImageLoader
-                    className="imgFirst img-fluid"
-                    name="upload.svg"
-                  />
-                  <ImageLoader
-                    className="imghover img-fluid"
-                    name="upload-green.svg"
-                  />
-                </span>
-              </Link>
-              <ol className="user-image-timeline">
-                <li className="centering-line"></li>
-                <li className="item-timeline">
-                  <div className="inner-content">
-                    <div className="imageDropper">
-                      <div className="dragDrop-img">
-                        <div className="drop-uploadSec">
-                          <div className="drop-uploadBtn-Sec">
-                            <ul>
-                              <li>
-                                <div className="imageDropperNew">
-                                  <Link to="#">
-                                    <div className="dropText">Choose File</div>
-                                  </Link>
-                                  <input
-                                    accept="image/*"
-                                    type="file"
-                                    style={{ display: 'none' }}
-                                  />
-                                </div>
-                              </li>
-                            </ul>
-                          </div>
-                          <div className="divider">
-                            <span>or</span>
-                          </div>
-                          <div className="drop-uploadText">
-                            Drag and drop
-                            <br /> your CSV file here.
+            {onExport && (
+              <li>
+                <Link className="downloadIcon" to="javascript:void(0);">
+                  <span>
+                    <ImageLoader
+                      className="imgFirst img-fluid"
+                      name="upload.svg"
+                    />
+                    <ImageLoader
+                      className="imghover img-fluid"
+                      name="upload-green.svg"
+                    />
+                  </span>
+                </Link>
+                <ol className="user-image-timeline">
+                  <li className="centering-line"></li>
+                  <li className="item-timeline">
+                    <div className="inner-content">
+                      <div className="imageDropper">
+                        <div className="dragDrop-img">
+                          <div className="drop-uploadSec">
+                            <div className="drop-uploadBtn-Sec">
+                              <ul>
+                                <li>
+                                  <div className="imageDropperNew">
+                                    <Link to="#">
+                                      <div className="dropText">
+                                        Choose File
+                                      </div>
+                                    </Link>
+                                    <input
+                                      accept="image/*"
+                                      type="file"
+                                      style={{ display: 'none' }}
+                                    />
+                                  </div>
+                                </li>
+                              </ul>
+                            </div>
+                            <div className="divider">
+                              <span>or</span>
+                            </div>
+                            <div className="drop-uploadText">
+                              Drag and drop
+                              <br /> your CSV file here.
+                            </div>
                           </div>
                         </div>
+                        <input
+                          accept="image/*"
+                          type="file"
+                          style={{ display: 'none' }}
+                        />
                       </div>
-                      <input
-                        accept="image/*"
-                        type="file"
-                        style={{ display: 'none' }}
-                      />
                     </div>
-                  </div>
-                </li>
-              </ol>
-            </li>
+                  </li>
+                </ol>
+              </li>
+            )}
             <li>
               <Link to="" className="">
                 <span>
@@ -206,7 +210,7 @@ const DataGridTopControls = ({
                   </select>
                 </li>
               ) : (
-                <li className="bigCol">
+                <li key={id} className="bigCol">
                   <label>Due date:</label>
                   <input type="text" name="" placeholder="From date" />
                   <input type="text" name="" placeholder="To date" />

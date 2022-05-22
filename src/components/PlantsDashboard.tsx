@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { useAppSelector, useAppDispatch } from '../hooks';
-import { getPlantScoreList } from '../slices/plant';
+// import { getPlantScoreList } from '../slices/plant';
 import { PLANT_GRID_SETTINGS } from '../utils/constants';
 
 import ImageLoader from './ImageLoader';
 import DashboardScore from './DashboardScore';
 import DataGrid from './DataGrid';
+import UserDateCell from './DataGrid/UserDataCell';
 
 import plantsGridData from '../mock-data/plantsGridData.json';
 
@@ -19,7 +20,7 @@ const PlantsDashboard = () => {
 
   useEffect(() => {
     // Update the document title using the browser API
-    dispatch(getPlantScoreList());
+    // dispatch(getPlantScoreList());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -54,24 +55,25 @@ const PlantsDashboard = () => {
           </div>
         </div>
         <DataGrid
-          headerMap={PLANT_GRID_SETTINGS.gridHeaderMap} // *
-          headerList={plantsGridData.headerKeyList} // *
-          totalRowCount={plantsGridData.totalRowCount} // *
-          rowList={plantsGridData.rowList} // *
-          filterOptionsMap={plantsGridData.filterOptionsMap} // opt
-          page={plantsGridData.page} // opt, default=0
-          limit={50} // opt, default = 50
-          stylesMap={PLANT_GRID_SETTINGS.stylesMap} // opt
-          filterList={PLANT_GRID_SETTINGS.filterList} // opt
-          onAttrChange={() => {}} // opt, sort, search and filter handler (break in to in core component)
-          onRowsSelect={(rowIDList) => {}} // opt
-          onRowClick={(rowID) => {}} // opt
-          // onRowEdit={(rowID) => {}} // opt
-          onExport={() => {}} // opt
-          dateFormat="MM-DD-YYYY" // opt
+          headerMap={PLANT_GRID_SETTINGS.gridHeaderMap}
+          headerList={plantsGridData.headerKeyList}
+          totalRowCount={plantsGridData.totalRowCount}
+          rowList={plantsGridData.rowList}
+          filterOptionsMap={plantsGridData.filterOptionsMap}
+          page={plantsGridData.page}
+          limit={50}
+          stylesMap={PLANT_GRID_SETTINGS.stylesMap}
+          filterList={PLANT_GRID_SETTINGS.filterList}
+          onAttrChange={() => {}}
+          onRowsSelect={(rowIDList) => {}}
+          // onRowEdit={(rowID) => {}}
+          onRowClick={(rowID) => {}}
+          onExport={() => {}}
+          dateFormat="MM-DD-YYYY"
           customColumns={{
-            assignedTo: () => <div></div>,
-          }} // opt
+            assignedTo: UserDateCell,
+            lastUpdatedBy: UserDateCell,
+          }}
         />
       </div>
     </section>

@@ -1,112 +1,105 @@
+import { FC } from 'react';
 import { Link } from 'react-router-dom';
+import moment from 'moment';
 
-import ImageLoader from '../ImageLoader';
-import { IMAGE_CATEGORY } from '../../utils/types';
+import type { GridSettings, GridData } from '../../utils/types';
 
-const RecordsGrid = () => {
+const DataGridCell = ({
+  stylesMap,
+  customColumns,
+  headerItem,
+  cellValue,
+  dateFormat,
+}) => {
+  const SpecificStory = customColumns[headerItem];
+  return (
+    <td>
+      {SpecificStory ? (
+        <SpecificStory
+          key={headerItem}
+          dateFormat={dateFormat}
+          {...cellValue}
+        />
+      ) : (
+        <div className={stylesMap[cellValue.id] || ''}>
+          {cellValue.date
+            ? moment(cellValue.date).format(dateFormat)
+            : cellValue.label}
+        </div>
+      )}
+    </td>
+  );
+};
+
+interface DataGridRecordsProps {
+  headerMap: GridSettings['gridHeaderMap'];
+  headerList: GridData['headerKeyList'];
+  stylesMap?: GridSettings['stylesMap'];
+  rowList?: GridData['rowList'];
+  onAttrChange?: () => void;
+  onRowClick?: (rowID: number) => void;
+  dateFormat?: string;
+  customColumns: {
+    [key: string]: FC;
+  };
+}
+const DataGridRecords = ({
+  headerMap,
+  headerList,
+  rowList,
+  stylesMap,
+  onAttrChange,
+  onRowsSelect,
+  onRowEdit,
+  onRowClick,
+  dateFormat,
+  customColumns,
+}: DataGridRecordsProps) => {
   return (
     <div className="row">
       <div className="table-wrapper">
         <table className="table table-formating">
           <thead>
             <tr>
-              <th>
-                <button className="btnSmall">Select All</button>
-              </th>
-              <th>Scientific name</th>
-              <th>Current status</th>
-              <th>Assigned to</th>
-              <th>Due date</th>
-              <th>Assigned at</th>
-              <th>Last updated by</th>
-              <th>Updated at</th>
-              <th>Current comment</th>
-              <th>Source database</th>
+              {onRowsSelect && (
+                <th>
+                  <button className="btnSmall">Select All</button>
+                </th>
+              )}
+              {headerList.map((headerItem) => (
+                <th key={headerItem}>{headerMap[headerItem].label}</th>
+              ))}
+              {onRowEdit && <th />}
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>
-                <div className="checkbox">
-                  <input type="checkbox" name="" id="one" value="" />
-                  <label htmlFor="one"></label>
-                </div>
-              </td>
-              <td>Hymenodium crinitus</td>
-              <td>
-                <Link to="#" className="btn-complete">
-                  Completed
-                </Link>
-              </td>
-              <td>
-                <div className="userSec">
-                  <span>
-                    <ImageLoader
-                      name="type_2.png"
-                      category={IMAGE_CATEGORY.AVATAR256}
-                    />
-                  </span>
-                  <label>Deepthi</label>
-                </div>
-              </td>
-              <td>2022-01-25</td>
-              <td>2022-04-25</td>
-              <td>
-                <div className="userSec">
-                  <span>
-                  <ImageLoader
-                      name="type_4.png"
-                      category={IMAGE_CATEGORY.AVATAR256}
-                    />
-                  </span>
-                  <label>Deepthi</label>
-                </div>
-              </td>
-              <td>2022-04-07</td>
-              <td>Please start plants research</td>
-              <td>Plants Usfda</td>
-            </tr>
-            <tr>
-              <td>
-                <div className="checkbox">
-                  <input type="checkbox" name="" id="one1" value="" />
-                  <label htmlFor="one1"></label>
-                </div>
-              </td>
-              <td>Hymenodium crinitus</td>
-              <td>
-                <Link to="#" className="btn-pending">
-                  Pending
-                </Link>
-              </td>
-              <td>
-                <div className="userSec">
-                  <span>
-                  <ImageLoader
-                      name="type_3.png"
-                      category={IMAGE_CATEGORY.AVATAR256}
-                    />
-                  </span>
-                  <label>Deepthi</label>
-                </div>
-              </td>
-              <td>2022-01-25</td>
-              <td>2022-04-25</td>
-              <td>
-                <div className="userSec">
-                  <span>
-                  <ImageLoader
-                      name="type_10.png"
-                      category={IMAGE_CATEGORY.AVATAR256}
-                    />
-                  </span>
-                  <label>Deepthi</label>
-                </div>
-              </td>
-              <td>2022-04-07</td>
-              <td>Please start plants research</td>
-              <td>Plants Usfda</td>
-            </tr>
+            {rowList?.map((rowItem) => (
+              <tr key={rowItem.id}>
+                {onRowsSelect && (
+                  <td>
+                    <div className="checkbox">
+                      <input type="checkbox" name="" id="one" value="" />
+                      <label htmlFor="one"></label>
+                    </div>
+                  </td>
+                )}
+                {headerList.map((headerItem) => (
+                  <DataGridCell
+                    key={headerItem}
+                    stylesMap={stylesMap}
+                    customColumns={customColumns}
+                    cellValue={rowItem[headerItem].value}
+                    headerItem={headerItem}
+                    dateFormat={dateFormat}
+                  />
+                ))}
+                {onRowEdit && (
+                  <th>
+                    <button className="btnSmall">Edit</button>
+                  </th>
+                )}
+              </tr>
+            ))}
           </tbody>
         </table>
         <div className="pagination-section">
@@ -135,4 +128,4 @@ const RecordsGrid = () => {
     </div>
   );
 };
-export default RecordsGrid;
+export default DataGridRecords;

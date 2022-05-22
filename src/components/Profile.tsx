@@ -9,7 +9,7 @@ const Profile = () => {
           <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
             <ul className="breadcrumb-div">
               <li>
-                <a href="javascript:void(0);">
+                <a href="#">
                   <svg
                     width="18px"
                     height="15px"
@@ -21,15 +21,15 @@ const Profile = () => {
                     <g
                       id="15-May"
                       stroke="none"
-                      stroke-width="1"
+                      strokeWidth="1"
                       fill="none"
-                      fill-rule="evenodd"
+                      fillRule="evenodd"
                     >
                       <g
                         id="Plant-Dashboard-Detail"
                         transform="translate(-34.000000, -155.000000)"
                         fill="#6EB724"
-                        fill-rule="nonzero"
+                        fillRule="nonzero"
                       >
                         <g
                           id="iconfinder_Home_4476910"
@@ -54,7 +54,7 @@ const Profile = () => {
               <div className="rightPanel">
                 <ul className="action-btn">
                   <li>
-                    <a href="javascript:void(0);" className="active">
+                    <a href="#" className="active">
                       Save profile
                     </a>
                   </li>

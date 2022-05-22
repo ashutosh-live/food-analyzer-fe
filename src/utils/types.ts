@@ -63,10 +63,25 @@ export type GridSettings = {
   filterList: GridFilter[];
 };
 
+export type GridCell = {
+  id?: string;
+  avatar?: string;
+  label?: string;
+  date?: number;
+  dateFormat?: string;
+};
+
 export type GridData = {
   headerKeyList: string[];
   filterOptionsMap: GridSelectFilterOptions;
   page: number | undefined;
   totalRowCount: number;
-  rowList: any[];
+  rowList: {
+    [key: string]:
+      | {
+          value: GridCell;
+        }
+      | string
+      | number;
+  }[];
 };

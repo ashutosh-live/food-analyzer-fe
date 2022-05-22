@@ -14,7 +14,7 @@ const getImageEndpoint = (category: IMAGE_CATEGORY) => {
 };
 
 type ImageLoaderProps = {
-  name: string;
+  name?: string;
   category?: IMAGE_CATEGORY;
   className?: string;
   alt?: string;
@@ -27,6 +27,8 @@ const ImageLoader = ({
   alt = '',
   title = '',
 }: ImageLoaderProps) => {
+  if (!name || name === '') return <div />;
+
   const src = require(`../assets${getImageEndpoint(category)}/${name}`);
   return <img src={src} className={className} alt={alt} title={title} />;
 };
