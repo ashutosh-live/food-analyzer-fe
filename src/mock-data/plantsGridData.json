@@ -65,13 +65,55 @@
   "rowList": [
     {
       "scientificName": {
-        "value": "Gaurav"
+        "value": "Hymenodium crinitus"
       },
       "currentStatus": {
-        "value": "pending"
-      }
+        "value": "Completed"
+      },
+      "assignedTo": {
+        "value": {
+          "label": "Deepthi",
+          "date": 1643068800,
+          "avatar": "type_9"
+        }
+      },
+      "lastUpdatedBy": {
+        "value": {
+          "label": "Gaurav",
+          "date": 1649289600,
+          "avatar": "type_2"
+        }
+      },
+      "dueDate": 1650758400,
+      "currentComment": "Please start plants research",
+      "sourceDataBase": "Plants Usfda"
+    },
+    {
+      "scientificName": {
+        "value": "XYZ"
+      },
+      "currentStatus": {
+        "value": "Pending"
+      },
+      "assignedTo": {
+        "value": {
+          "label": "Tulika",
+          "date": 1643068800,
+          "avatar": "type_14"
+        }
+      },
+      "lastUpdatedBy": {
+        "value": {
+          "label": "Gaurav",
+          "date": 1649289600,
+          "avatar": "type_2"
+        }
+      },
+      "dueDate": 1650758400,
+      "currentComment": "Please start plants research",
+      "sourceDataBase": "Plants Usfda"
     }
   ],
-  "page": 4,
-  "totalRows": 232323
+  "page": 3,
+  "totalRowCount": 232323
 }

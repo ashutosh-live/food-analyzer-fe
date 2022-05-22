@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
-import Show from '../assets/show.svg';
-import ShowGreen from '../assets/show-green.svg';
-
 import { useAppSelector, useAppDispatch } from '../hooks';
 import { getPlantScoreList } from '../slices/plant';
 import { PLANT_GRID_SETTINGS } from '../utils/constants';
 
+import ImageLoader from './ImageLoader';
 import DashboardScore from './DashboardScore';
 import DataGrid from './DataGrid';
 
@@ -40,17 +38,13 @@ const PlantsDashboard = () => {
                 <Link to="" className="" onClick={handleToggle}>
                   {isActive ? 'Hide' : 'Show'}
                   <span>
-                    <img
+                    <ImageLoader
+                      name="show.svg"
                       className="imgFirst img-fluid"
-                      src={Show}
-                      alt=""
-                      title=""
                     />
-                    <img
+                    <ImageLoader
+                      name="show-green.svg"
                       className="imghover img-fluid"
-                      src={ShowGreen}
-                      alt=""
-                      title=""
                     />
                   </span>
                 </Link>
@@ -62,7 +56,7 @@ const PlantsDashboard = () => {
         <DataGrid
           headerMap={PLANT_GRID_SETTINGS.gridHeaderMap} // *
           headerList={plantsGridData.headerKeyList} // *
-          totalRows={plantsGridData.totalRows} // *
+          totalRowCount={plantsGridData.totalRowCount} // *
           rowList={plantsGridData.rowList} // *
           filterOptionsMap={plantsGridData.filterOptionsMap} // opt
           page={plantsGridData.page} // opt, default=0

@@ -9,11 +9,6 @@ import {
 // PAGES TITLE
 
 // UI CONSTANTS
-import UnassignedIcon from '../assets/unassigned.svg';
-import ResearchPendingIcon from '../assets/research-pending.svg';
-import ResearchCompletedIcon from '../assets/research-completed.svg';
-import ReworkPendingIcon from '../assets/rework-pending.svg';
-
 export const DRAWER_WIDTH = 240;
 
 export const PATH_TITLE_MAP: StringMap = {
@@ -24,24 +19,24 @@ export const PATH_TITLE_MAP: StringMap = {
 };
 
 export const TASK_STATUS_LIST = [
-  { ID: 1, STATUS: 'Unassigned', TYPE: '', ICON: UnassignedIcon },
+  { ID: 1, STATUS: 'Unassigned', TYPE: '', ICON: 'unassigned.svg' },
   {
     ID: 2,
     STATUS: 'Research Pending',
     TYPE: 'researchPending',
-    ICON: ResearchPendingIcon,
+    ICON: 'research-pending.svg',
   },
   {
     ID: 3,
     STATUS: 'Research Completed',
     TYPE: 'researchComplete',
-    ICON: ResearchCompletedIcon,
+    ICON: 'research-completed.svg',
   },
   {
     ID: 9,
     STATUS: 'Rework Pending',
     TYPE: 'reworkPending',
-    ICON: ReworkPendingIcon,
+    ICON: 'rework-pending.svg',
   },
 ];
 

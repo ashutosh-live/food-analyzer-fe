@@ -1,26 +1,15 @@
 /* eslint-disable eslint-comments/disable-enable-pair */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable jsx-a11y/label-has-associated-control */
-import { FC, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-import SearchIcon from '../assets/search-icon.svg';
-import Filter from '../assets/Filter.svg';
-import FilterGreen from '../assets/Filter-green.svg';
-import UploadSVG from '../assets/upload.svg';
-import UploadGreenSVG from '../assets/upload-green.svg';
-import LeftArrowDeActivateSVG from '../assets/left-arrow-deactive.svg';
-import LeftArrowActivateSVG from '../assets/left-arrow-active.svg';
-import RightArrowDeActivateSVG from '../assets/right-arrow-deactive.svg';
-import RightArrowActivateSVG from '../assets/right-arrow-active.svg';
+import RightArrowDeActivateSVG from '../../assets/right-arrow-deactive.svg';
+import RightArrowActivateSVG from '../../assets/right-arrow-active.svg';
 
-import type {
-  GridSettings,
-  GridData,
-  GridHeader,
-  GridFilter,
-} from '../utils/types';
-import { GRID_FILTER_TYPE } from '../utils/types';
+import ImageLoader from '../ImageLoader';
+import type { GridSettings, GridData, GridFilter } from '../../utils/types';
+import { GRID_FILTER_TYPE } from '../../utils/types';
 
 const computeFilters = (
   filterList: GridSettings['filterList'],
@@ -45,53 +34,29 @@ const computeFilters = (
   return { searchColumnList, filterColumnList };
 };
 
-interface DataGridBaseProps {
+interface DataGridTopControlsProps {
   stylesMap: GridSettings['stylesMap'];
-  headerMap: GridSettings['gridHeaderMap'];
   filterList: GridSettings['filterList'];
-  headerList: GridData['headerKeyList'];
-  totalRows: GridData['totalRows'];
+  totalRowCount: number;
   filterOptionsMap?: GridData['filterOptionsMap'];
-  rowList?: GridData['rowList'];
-  page?: GridData['page'];
+  currentRowCount: number;
+  page?: number;
   limit?: number;
   onAttrChange?: () => void;
-  onRowClick?: (rowID: number) => void;
   onExport?: (data: any) => void;
-  dateFormat?: string;
-  customColumns?: {
-    [key: string]: FC;
-  };
-}
-interface DataGridPropsTypeOne extends DataGridBaseProps {
-  onRowsSelect?: (rowIDList: any) => void;
-  onRowEdit?: never;
-}
-interface DataGridPropsTypeTwo extends DataGridBaseProps {
-  onRowsSelect?: never;
-  onRowEdit?: (rowID: any) => void;
 }
 
-type DataGridProps = DataGridPropsTypeOne | DataGridPropsTypeTwo;
-
-const DataGrid = ({
-  headerMap,
-  headerList,
-  totalRows,
-  rowList = [],
+const DataGridTopControls = ({
+  totalRowCount,
+  currentRowCount,
   filterList = [],
   filterOptionsMap = {},
   page = 0,
   limit = 50,
   stylesMap = {},
   onAttrChange,
-  onRowsSelect,
-  onRowEdit,
-  onRowClick,
   onExport,
-  dateFormat = 'MM-DD-YYYY',
-  customColumns = {},
-}: DataGridProps) => {
+}: DataGridTopControlsProps) => {
   const [isFilterActive, setFilterActive] = useState(true);
   const handleToggleFilter = () => {
     setFilterActive(!isFilterActive);
@@ -115,11 +80,9 @@ const DataGrid = ({
                   .join(', ')}`}
               />
               <button>
-                <img
+                <ImageLoader
                   className="imgFirst img-fluid"
-                  src={SearchIcon}
-                  alt=""
-                  title=""
+                  name="search-icon.svg"
                 />
               </button>
             </div>
@@ -128,15 +91,15 @@ const DataGrid = ({
             <div className="filterBtn">
               <button onClick={handleToggleFilter}>
                 <span>
-                  <img className="imgFirst" src={Filter} alt="" title="" />
-                  <img className="imghover" src={FilterGreen} alt="" title="" />
+                  <ImageLoader className="imgFirst" name="Filter.svg" />
+                  <ImageLoader className="imghover" name="Filter-green.svg" />
                 </span>
                 <label>Filters</label>
               </button>
             </div>
           )}
           <div className="totalResults">
-            <span>{totalRows} Results</span>
+            <span>{totalRowCount} Results</span>
           </div>
         </div>
         <div className="results-right-side">
@@ -144,17 +107,13 @@ const DataGrid = ({
             <li>
               <Link className="downloadIcon" to="javascript:void(0);">
                 <span>
-                  <img
+                  <ImageLoader
                     className="imgFirst img-fluid"
-                    src={UploadSVG}
-                    alt=""
-                    title=""
+                    name="upload.svg"
                   />
-                  <img
+                  <ImageLoader
                     className="imghover img-fluid"
-                    src={UploadGreenSVG}
-                    alt=""
-                    title=""
+                    name="upload-green.svg"
                   />
                 </span>
               </Link>
@@ -203,36 +162,28 @@ const DataGrid = ({
             <li>
               <Link to="" className="">
                 <span>
-                  <img
+                  <ImageLoader
                     className="imgFirst img-fluid"
-                    src={LeftArrowDeActivateSVG}
-                    alt=""
-                    title=""
+                    name="left-arrow-deactive.svg"
                   />
-                  <img
+                  <ImageLoader
                     className="imghover img-fluid"
-                    src={LeftArrowActivateSVG}
-                    alt=""
-                    title=""
+                    name="left-arrow-active.svg"
                   />
                 </span>
               </Link>
               <span>{`${page * limit + 1}-${
-                page * limit + rowList.length
+                page * limit + currentRowCount
               } results`}</span>
               <Link to="" className="">
                 <span>
-                  <img
+                  <ImageLoader
                     className="imgFirst img-fluid"
-                    src={RightArrowDeActivateSVG}
-                    alt=""
-                    title=""
+                    name="right-arrow-deactive.svg"
                   />
-                  <img
+                  <ImageLoader
                     className="imghover img-fluid"
-                    src={RightArrowActivateSVG}
-                    alt=""
-                    title=""
+                    name="right-arrow-active.svg"
                   />
                 </span>
               </Link>
@@ -269,4 +220,4 @@ const DataGrid = ({
   );
 };
 
-export default DataGrid;
+export default DataGridTopControls;

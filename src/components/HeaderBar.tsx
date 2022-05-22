@@ -1,17 +1,10 @@
 import { useLocation, Link } from 'react-router-dom';
 
-import Logo from '../assets/logo.png';
-import Profile from '../assets/profile-big.jpg';
-import ArrowSVG from '../assets/arrow.svg';
-import ProfileSVG from '../assets/profile.svg';
-import ProfileGreenSVG from '../assets/profile-green.svg';
-import LogoutSVG from '../assets/Logout.svg';
-import LogoutGreenSVG from '../assets/Logout-green.svg';
+import ImageLoader from './ImageLoader';
 
-// import { PATH_TITLE_MAP } from '../utils/constants';
 import { useAppSelector, useAppDispatch } from '../hooks';
 import { logout } from '../slices/auth';
-import { SERVICE_STATUS } from '../utils/types';
+import { SERVICE_STATUS, IMAGE_CATEGORY } from '../utils/types';
 
 const HeaderBar = () => {
   const location = useLocation();
@@ -38,7 +31,7 @@ const HeaderBar = () => {
               <div className="header-left">
                 <div className="logo-wrapper">
                   <Link to="/" title="">
-                    <img src={Logo} alt="" />
+                    <ImageLoader name="logo.png" />
                   </Link>
                 </div>
                 <ul className="nav-list">
@@ -67,37 +60,27 @@ const HeaderBar = () => {
                   <Link to="/account">
                     <strong>{`${userDetails.firstName} ${userDetails.lastName}`}</strong>
                     <span>
-                      <img
-                        src={Profile}
+                      <ImageLoader
+                        name="type_3.png"
+                        category={IMAGE_CATEGORY.AVATAR128}
                         className="img-fluid"
-                        alt=""
-                        title=""
                       />
                     </span>
                     <label>
-                      <img
-                        src={ArrowSVG}
-                        className="img-fluid"
-                        alt=""
-                        title=""
-                      />
+                      <ImageLoader name="arrow.svg" className="img-fluid" />
                     </label>
                   </Link>
                   <ul className="showMenu">
                     <li>
                       <Link to="/profile">
                         <span>
-                          <img
+                          <ImageLoader
                             className="imgFirst img-fluid"
-                            src={ProfileSVG}
-                            alt=""
-                            title=""
+                            name="profile.svg"
                           />
-                          <img
+                          <ImageLoader
                             className="imghover img-fluid"
-                            src={ProfileGreenSVG}
-                            alt=""
-                            title=""
+                            name="profile-green.svg"
                           />
                         </span>
                         Profile
@@ -106,17 +89,13 @@ const HeaderBar = () => {
                     <li>
                       <Link to="/" onClick={handleClick}>
                         <span>
-                          <img
+                          <ImageLoader
                             className="imgFirst img-fluid"
-                            src={LogoutSVG}
-                            alt=""
-                            title=""
+                            name="Logout.svg"
                           />
-                          <img
+                          <ImageLoader
                             className="imghover img-fluid"
-                            src={LogoutGreenSVG}
-                            alt=""
-                            title=""
+                            name="Logout-green.svg"
                           />
                         </span>
                         Logout

@@ -9,6 +9,13 @@ export enum SERVICE_STATUS {
   INPROGRESS,
 }
 
+export enum IMAGE_CATEGORY {
+  AVATAR64 = 'AVATAR64',
+  AVATAR128 = 'AVATAR128',
+  AVATAR256 = 'AVATAR256',
+  OTHERS = 'OTHERS',
+}
+
 export enum GRID_FILTER_TYPE {
   SEARCH = 'SEARCH',
   SELECT = 'SELECT',
@@ -60,6 +67,6 @@ export type GridData = {
   headerKeyList: string[];
   filterOptionsMap: GridSelectFilterOptions;
   page: number | undefined;
-  totalRows: number;
+  totalRowCount: number;
   rowList: any[];
 };

@@ -1,4 +1,5 @@
-import ProfileAavatar from '../assets/avataar.png';
+import ImageLoader from './ImageLoader';
+import { IMAGE_CATEGORY } from '../utils/types';
 
 const Profile = () => {
   return (
@@ -68,11 +69,10 @@ const Profile = () => {
               <div className="profileCol-left">
                 <div className="profile-image">
                   <span>
-                    <img
-                      src={ProfileAavatar}
+                    <ImageLoader
+                      name="type_1.png"
+                      category={IMAGE_CATEGORY.AVATAR128}
                       className="img-fluid"
-                      alt=""
-                      title=""
                     />
                   </span>
                 </div>

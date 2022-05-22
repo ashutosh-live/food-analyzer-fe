@@ -14,7 +14,7 @@ import RightArrowDeActivateSVG from '../assets/right-arrow-deactive.svg';
 import RightArrowActivateSVG from '../assets/right-arrow-active.svg';
 
 import DashboardScore from './DashboardScore';
-import RecordsGrid from './RecordsGrid';
+// import RecordsGrid from './DataGrid/RecordsGrid';
 
 import { useAppSelector, useAppDispatch } from '../hooks';
 import { getAdditiveScoreList } from '../slices/additive';
@@ -203,7 +203,7 @@ const AdditivesDashboard = () => {
             {isFilterActive && <div />}
           </div>
         </div>
-        <RecordsGrid />
+        {/* <RecordsGrid /> */}
       </div>
     </section>
   );

@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
-import Profile from '../assets/profile-big.jpg';
+
+import ImageLoader from '../ImageLoader';
+import { IMAGE_CATEGORY } from '../../utils/types';
 
 const RecordsGrid = () => {
   return (
@@ -39,7 +41,10 @@ const RecordsGrid = () => {
               <td>
                 <div className="userSec">
                   <span>
-                    <img src={Profile} alt="" title="" />
+                    <ImageLoader
+                      name="type_2.png"
+                      category={IMAGE_CATEGORY.AVATAR256}
+                    />
                   </span>
                   <label>Deepthi</label>
                 </div>
@@ -49,7 +54,10 @@ const RecordsGrid = () => {
               <td>
                 <div className="userSec">
                   <span>
-                    <img src={Profile} alt="" title="" />
+                  <ImageLoader
+                      name="type_4.png"
+                      category={IMAGE_CATEGORY.AVATAR256}
+                    />
                   </span>
                   <label>Deepthi</label>
                 </div>
@@ -74,7 +82,10 @@ const RecordsGrid = () => {
               <td>
                 <div className="userSec">
                   <span>
-                    <img src={Profile} alt="" title="" />
+                  <ImageLoader
+                      name="type_3.png"
+                      category={IMAGE_CATEGORY.AVATAR256}
+                    />
                   </span>
                   <label>Deepthi</label>
                 </div>
@@ -84,7 +95,10 @@ const RecordsGrid = () => {
               <td>
                 <div className="userSec">
                   <span>
-                    <img src={Profile} alt="" title="" />
+                  <ImageLoader
+                      name="type_10.png"
+                      category={IMAGE_CATEGORY.AVATAR256}
+                    />
                   </span>
                   <label>Deepthi</label>
                 </div>
