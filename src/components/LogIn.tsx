@@ -7,7 +7,7 @@ import Shape from '../assets/shape.svg';
 import Copyright from './Copyright';
 import { useAppSelector, useAppDispatch } from '../hooks';
 import { login, loginFailed, logout } from '../slices/auth';
-import { SERVICE_STATUS } from '../utils/constants';
+import { SERVICE_STATUS } from '../utils/types';
 
 type LocationState = {
   from: {

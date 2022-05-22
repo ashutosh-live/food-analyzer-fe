@@ -11,7 +11,7 @@ import LogoutGreenSVG from '../assets/Logout-green.svg';
 // import { PATH_TITLE_MAP } from '../utils/constants';
 import { useAppSelector, useAppDispatch } from '../hooks';
 import { logout } from '../slices/auth';
-import { SERVICE_STATUS } from '../utils/constants';
+import { SERVICE_STATUS } from '../utils/types';
 
 const HeaderBar = () => {
   const location = useLocation();
