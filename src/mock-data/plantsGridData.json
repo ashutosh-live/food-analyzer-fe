@@ -65,86 +65,62 @@
   "rowList": [
     {
       "id": "2323",
-      "scientificName": {
-        "value": {
+      "data": {
+        "scientificName": {
           "label": "Hymenodium crinitus"
-        }
-      },
-      "currentStatus": {
-        "value": {
+        },
+        "currentStatus": {
           "id": "completed",
           "label": "Completed"
-        }
-      },
-      "assignedTo": {
-        "value": {
+        },
+        "assignedTo": {
           "label": "Deepthi",
           "date": 1643068800000,
           "avatar": "type_9.png"
-        }
-      },
-      "lastUpdatedBy": {
-        "value": {
+        },
+        "lastUpdatedBy": {
           "label": "Gaurav",
           "date": 1649289600000,
           "avatar": "type_2.png"
-        }
-      },
-      "dueDate": {
-        "value": {
+        },
+        "dueDate": {
           "date": 1650758400000
-        }
-      },
-      "currentComment": {
-        "value": {
+        },
+        "currentComment": {
           "label": "Please start plants research"
-        }
-      },
-      "sourceDataBase": {
-        "value": {
+        },
+        "sourceDataBase": {
           "label": "Plants Usfda Test"
         }
       }
     },
     {
       "id": "11",
-      "scientificName": {
-        "value": {
+      "data": {
+        "scientificName": {
           "label": "XYZ"
-        }
-      },
-      "currentStatus": {
-        "value": {
+        },
+        "currentStatus": {
           "id": "pending",
           "label": "Pending"
-        }
-      },
-      "assignedTo": {
-        "value": {
+        },
+        "assignedTo": {
           "label": "Tulika",
           "date": 1643068800000,
           "avatar": "type_13.png"
-        }
-      },
-      "lastUpdatedBy": {
-        "value": {
+        },
+        "lastUpdatedBy": {
           "label": "Gaurav",
           "date": 1649289600000,
           "avatar": "type_14.png"
-        }
-      },
-      "dueDate": {
-        "value": {
+        },
+        "dueDate": {
           "date": 1650758400000
-        }
-      },
-      "currentComment": {
-        "value": {
+        },
+        "currentComment": {
           "label": "Please start plants research"
-        }
-      },
-      "sourceDataBase": {
-        "value": {
+        },
+        "sourceDataBase": {
           "label": "Plants Usfda Test"
         }
       }

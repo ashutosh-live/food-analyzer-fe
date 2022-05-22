@@ -19,9 +19,7 @@ interface DataGridBaseProps {
   onRowClick?: (rowID: number) => void;
   onExport?: (data: any) => void;
   dateFormat?: string;
-  customColumns?: {
-    [key: string]: FC<GridCell>;
-  };
+  customColumns?: Record<string, FC<{ cellData: GridCell }>>;
 }
 interface DataGridPropsTypeOne extends DataGridBaseProps {
   onRowsSelect?: (rowIDList: any) => void;

@@ -2,29 +2,35 @@ import { FC } from 'react';
 import { Link } from 'react-router-dom';
 import moment from 'moment';
 
-import type { GridSettings, GridData } from '../../utils/types';
+import type { GridSettings, GridData, GridCell } from '../../utils/types';
 
+interface DataGridCellProps {
+  stylesMap: GridSettings['stylesMap'];
+  headerItem: string;
+  cellData: GridCell;
+  dateFormat?: string;
+  customColumns: Record<string, FC<{ cellData: GridCell }>>;
+}
 const DataGridCell = ({
   stylesMap,
-  customColumns,
   headerItem,
-  cellValue,
+  cellData,
   dateFormat,
-}) => {
-  const SpecificStory = customColumns[headerItem];
+  customColumns,
+}: DataGridCellProps) => {
+  const SpecificStory: FC<{ cellData: GridCell }> = customColumns[headerItem];
   return (
     <td>
       {SpecificStory ? (
         <SpecificStory
           key={headerItem}
-          dateFormat={dateFormat}
-          {...cellValue}
+          cellData={{ ...cellData, dateFormat }}
         />
       ) : (
-        <div className={stylesMap[cellValue.id] || ''}>
-          {cellValue.date
-            ? moment(cellValue.date).format(dateFormat)
-            : cellValue.label}
+        <div className={stylesMap[cellData.id || ''] || ''}>
+          {cellData.date
+            ? moment(cellData.date).format(dateFormat)
+            : cellData.label}
         </div>
       )}
     </td>
@@ -34,14 +40,14 @@ const DataGridCell = ({
 interface DataGridRecordsProps {
   headerMap: GridSettings['gridHeaderMap'];
   headerList: GridData['headerKeyList'];
-  stylesMap?: GridSettings['stylesMap'];
-  rowList?: GridData['rowList'];
+  stylesMap: GridSettings['stylesMap'];
+  rowList: GridData['rowList'];
   onAttrChange?: () => void;
   onRowClick?: (rowID: number) => void;
-  dateFormat?: string;
-  customColumns: {
-    [key: string]: FC;
-  };
+  onRowsSelect?: (rowIDList: any) => void;
+  onRowEdit?: (rowID: any) => void;
+  dateFormat: string;
+  customColumns: Record<string, FC<{ cellData: GridCell }>>;
 }
 const DataGridRecords = ({
   headerMap,
@@ -88,7 +94,7 @@ const DataGridRecords = ({
                     key={headerItem}
                     stylesMap={stylesMap}
                     customColumns={customColumns}
-                    cellValue={rowItem[headerItem].value}
+                    cellData={rowItem.data[headerItem]}
                     headerItem={headerItem}
                     dateFormat={dateFormat}
                   />

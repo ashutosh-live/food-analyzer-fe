@@ -1,9 +1,4 @@
-import {
-  StringMap,
-  GRID_FILTER_TYPE,
-  GRID_COLUMN_TYPE,
-  GridSettings,
-} from './types';
+import { GRID_FILTER_TYPE, GRID_COLUMN_TYPE, GridSettings } from './types';
 
 // APP TEXT
 // PAGES TITLE
@@ -11,7 +6,7 @@ import {
 // UI CONSTANTS
 export const DRAWER_WIDTH = 240;
 
-export const PATH_TITLE_MAP: StringMap = {
+export const PATH_TITLE_MAP: Record<string, string> = {
   '/plants-dashboard': 'Plants Dashboard',
   '/plants-reviews': 'Plants Reviews',
   '/additives-dashboard': 'Additives Dashboard',

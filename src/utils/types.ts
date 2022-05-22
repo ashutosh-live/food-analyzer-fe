@@ -1,7 +1,3 @@
-export type StringMap = {
-  [key: string]: string;
-};
-
 export enum SERVICE_STATUS {
   IDLE,
   SUCCESS,
@@ -28,24 +24,24 @@ export enum GRID_COLUMN_TYPE {
   CUSTOM = 'CUSTOM',
 }
 
+export type GridFilterValues = {
+  id: string;
+  label: string;
+}[];
+
 export type GridFilter = {
   id: string;
   type: GRID_FILTER_TYPE;
   label: string;
-  values?: {
-    id: string;
-    label: string;
-  }[];
+  values?: GridFilterValues;
 };
 
-export type GridSelectFilterOptions = {
-  [key: string]: {
-    values: {
-      id: string;
-      label: string;
-    }[];
-  };
-};
+export type GridSelectFilterOptions = Record<
+  string,
+  {
+    values: GridFilterValues;
+  }
+>;
 
 export type GridHeader = {
   label: string;
@@ -53,22 +49,23 @@ export type GridHeader = {
   sortKey?: string;
 };
 
-export type GridHeaderMap = {
-  [key: string]: GridHeader;
-};
-
 export type GridSettings = {
-  stylesMap: StringMap;
-  gridHeaderMap: GridHeaderMap;
+  stylesMap: Record<string, string>;
+  gridHeaderMap: Record<string, GridHeader>;
   filterList: GridFilter[];
 };
 
-export type GridCell = {
+export interface GridCell {
   id?: string;
   avatar?: string;
   label?: string;
   date?: number;
   dateFormat?: string;
+}
+
+export type GridRow = {
+  id: string | number;
+  data: Record<string, GridCell>;
 };
 
 export type GridData = {
@@ -76,12 +73,5 @@ export type GridData = {
   filterOptionsMap: GridSelectFilterOptions;
   page: number | undefined;
   totalRowCount: number;
-  rowList: {
-    [key: string]:
-      | {
-          value: GridCell;
-        }
-      | string
-      | number;
-  }[];
+  rowList: GridRow[];
 };

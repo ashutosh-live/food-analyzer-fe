@@ -4,9 +4,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-import RightArrowDeActivateSVG from '../../assets/right-arrow-deactive.svg';
-import RightArrowActivateSVG from '../../assets/right-arrow-active.svg';
-
 import ImageLoader from '../ImageLoader';
 import type { GridSettings, GridData, GridFilter } from '../../utils/types';
 import { GRID_FILTER_TYPE } from '../../utils/types';
