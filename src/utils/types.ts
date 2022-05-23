@@ -1,3 +1,4 @@
+// FE MAPPING
 export enum SERVICE_STATUS {
   IDLE,
   SUCCESS,
@@ -5,6 +6,7 @@ export enum SERVICE_STATUS {
   INPROGRESS,
 }
 
+// FE MAPPING
 export enum IMAGE_CATEGORY {
   AVATAR64 = 'AVATAR64',
   AVATAR128 = 'AVATAR128',
@@ -12,65 +14,75 @@ export enum IMAGE_CATEGORY {
   OTHERS = 'OTHERS',
 }
 
+// FE MAPPING
 export enum GRID_FILTER_TYPE {
   SEARCH = 'SEARCH',
   SELECT = 'SELECT',
   DATE = 'DATE',
 }
 
+// FE MAPPING
 export enum GRID_COLUMN_TYPE {
   TEXT = 'TEXT',
   DATE = 'DATE',
   CUSTOM = 'CUSTOM',
 }
 
-export type GridFilterValues = {
-  id: string;
+// BE MAPPING
+export type GridFilterOptions = {
+  id: string | number;
   label: string;
 }[];
 
+// FE MAPPING
 export type GridFilter = {
   id: string;
   type: GRID_FILTER_TYPE;
   label: string;
-  values?: GridFilterValues;
+  options?: GridFilterOptions;
 };
 
-export type GridSelectFilterOptions = Record<
+// BE MAPPING
+export type GridFilterOptionsMap = Record<
   string,
   {
-    values: GridFilterValues;
+    options: GridFilterOptions;
   }
 >;
 
+// FE MAPPING
 export type GridHeader = {
   label: string;
   columnType: GRID_COLUMN_TYPE;
   sortKey?: string;
 };
 
-export type GridSettings = {
-  stylesMap: Record<string, string>;
-  gridHeaderMap: Record<string, GridHeader>;
-  filterList: GridFilter[];
-};
-
+// BE MAPPING
 export interface GridCell {
-  id?: string;
+  id: string | number;
   avatar?: string;
   label?: string;
   date?: number;
   dateFormat?: string;
 }
 
+// BE MAPPING
 export type GridRow = {
   id: string | number;
   data: Record<string, GridCell>;
 };
 
-export type GridData = {
+// FE MAPPING
+export type GridSettings = {
+  stylesMap: Record<string, string>;
+  gridHeaderMap: Record<string, GridHeader>;
+  filterList: GridFilter[];
   headerKeyList: string[];
-  filterOptionsMap: GridSelectFilterOptions;
+};
+
+// BE MAPPING
+export type GridData = {
+  filterOptionsMap: GridFilterOptionsMap;
   page: number | undefined;
   totalRowCount: number;
   rowList: GridRow[];

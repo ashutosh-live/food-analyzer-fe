@@ -118,4 +118,13 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
   },
+  headerKeyList: [
+    'scientificName',
+    'currentStatus',
+    'assignedTo',
+    'lastUpdatedBy',
+    'dueDate',
+    'currentComment',
+    'sourceDataBase',
+  ],
 };

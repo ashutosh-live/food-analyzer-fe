@@ -8,7 +8,7 @@ import DataGridRecords from './DataGridRecords';
 interface DataGridBaseProps {
   headerMap: GridSettings['gridHeaderMap'];
   filterList: GridSettings['filterList'];
-  headerList: GridData['headerKeyList'];
+  headerList: GridSettings['headerKeyList'];
   totalRowCount: number;
   stylesMap?: GridSettings['stylesMap'];
   filterOptionsMap?: GridData['filterOptionsMap'];

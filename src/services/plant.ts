@@ -6,29 +6,10 @@ export const plantDashboardCount = () =>
   })
     .then((response) => response.json())
     .then((data) => {
-      // return {
-      //   status: data.status,
-      //   data: data.data,
-      //   message: data.message,
-      // };
       return {
-        status: true,
-        code: 'PLANT0033',
-        message: 'Plant Count display Successfully.',
-        data: [
-          {
-            statusId: 1,
-            statusName: 'unassigned',
-            count: 5,
-            percentage: '41.67',
-          },
-          {
-            statusId: 3,
-            statusName: 'research completed',
-            count: 7,
-            percentage: '58.33',
-          },
-        ],
+        status: data.status,
+        data: data.data,
+        message: data.message,
       };
     })
     .catch((error) => {
