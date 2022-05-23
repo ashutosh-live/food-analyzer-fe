@@ -4,7 +4,7 @@ import Background from '../assets/bg-main.jpg';
 import Shape from '../assets/shape.svg';
 
 import { forgotPassword, loginFailed, logout } from '../slices/auth';
-import { SERVICE_STATUS } from '../utils/constants';
+import { SERVICE_STATUS } from '../utils/types';
 import { useAppDispatch, useAppSelector } from '../hooks';
 import Copyright from './Copyright';
 

@@ -6,6 +6,7 @@ export const login = (username: string, password: string) =>
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
     },
+    credentials: 'omit',
     body: JSON.stringify({
       email: username,
       password,
