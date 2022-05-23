@@ -143,6 +143,9 @@
 
                 a {
                     display: inline-block;
+                    &.disable {
+                        cursor:auto;
+                    }
 
                     span {
                         img {
@@ -160,19 +163,22 @@
 
                     &:hover,
                     &.active {
-                        span {
-                            img {
-                                &.imgFirst {
-                                    display: none;
-                                    opacity: 0;
-                                }
+                        &:not(.disable) {
+                            span {
+                                img {
+                                    &.imgFirst {
+                                        display: none;
+                                        opacity: 0;
+                                    }
 
-                                &.imghover {
-                                    display: inline-block;
-                                    opacity: 1;
+                                    &.imghover {
+                                        display: inline-block;
+                                        opacity: 1;
+                                    }
                                 }
                             }
                         }
+
                     }
                 }
 
@@ -447,24 +453,6 @@
             float: left;
             margin-right: 1%;
             width: 14%;
-
-            &.bigCol {
-                width: 25%;
-                position: relative;
-
-                &:after {
-                    content: "";
-                    position: absolute;
-                    left: 50%;
-                    top: 65%;
-                    width: 5px;
-                    background: #707070;
-                    height: 2px;
-                    transform: translate(-50%, -50%);
-                    -webkit-transform: translate(-50%, -50%);
-                    -moz-transform: translate(-50%, -50%);
-                }
-            }
 
             &:last-child {
                 margin-right: 0px;

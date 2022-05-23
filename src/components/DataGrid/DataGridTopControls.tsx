@@ -1,87 +1,58 @@
 /* eslint-disable eslint-comments/disable-enable-pair */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable jsx-a11y/label-has-associated-control */
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import DatePicker from 'react-datepicker';
 
 import ImageLoader from '../ImageLoader';
 import type { GridSettings, GridData, GridFilter } from '../../utils/types';
 import { GRID_FILTER_TYPE } from '../../utils/types';
 
-const computeFilters = (
-  filterList: GridSettings['filterList'],
-  filterOptionsMap: GridData['filterOptionsMap']
-) => {
-  const searchColumnList: GridFilter[] = [];
-  const filterColumnList: GridFilter[] = [];
-  filterList.forEach((filter) => {
-    if (filter.type === GRID_FILTER_TYPE.SEARCH) {
-      searchColumnList.push(filter);
-    } else if (filter.type === GRID_FILTER_TYPE.SELECT) {
-      if (filterOptionsMap[filter.id]?.options?.length > 0) {
-        filterColumnList.push({
-          ...filter,
-          ...filterOptionsMap[filter.id],
-        });
-      }
-    } else {
-      filterColumnList.push(filter);
-    }
-  });
-  return { searchColumnList, filterColumnList };
-};
-
 interface DataGridTopControlsProps {
   stylesMap: GridSettings['stylesMap'];
-  filterList: GridSettings['filterList'];
   totalRowCount: number;
-  filterOptionsMap: GridData['filterOptionsMap'];
   currentRowCount: number;
   page: number;
   limit: number;
-  onAttrChange?: (val: any) => void;
   onExport?: (data: any) => void;
 }
 
 const DataGridTopControls = ({
+  stylesMap,
   totalRowCount,
   currentRowCount,
-  filterList,
-  filterOptionsMap,
   page,
   limit,
-  stylesMap,
-  onAttrChange,
   onExport,
+  searchColumnList,
+  filterColumnList,
+  searchString,
+  filtersActive,
+  filterOptions,
+  toggleFilters,
+  setSearchString,
+  handleAttrChange,
+  handlePageChange,
+  sortable,
 }: DataGridTopControlsProps) => {
-  const [isFilterActive, setFilterActive] = useState(true);
-  const [searchString, setSearchString] = useState('');
-
-  const handleToggleFilter = () => {
-    setFilterActive(!isFilterActive);
-  };
-
-  const { searchColumnList, filterColumnList } = computeFilters(
-    filterList,
-    filterOptionsMap
-  );
-
   const handleSelectChange = (
     e: React.ChangeEvent<HTMLSelectElement>,
     filter: GridFilter
   ) => {
-    onAttrChange({
-      filterValue: e.currentTarget.value,
-      filterList: [filter],
-    });
+    const updatedFilterOptions = {
+      ...filterOptions,
+      [filter.id]: e.currentTarget.value,
+    };
+    handleAttrChange(updatedFilterOptions);
   };
 
-  const handleSearch = () => {
-    onAttrChange({
-      filterValue: searchString,
-      filterList: searchColumnList,
-    });
-    setSearchString('');
+  const handleChange = (dates, filter) => {
+    const [start, end] = dates;
+    const updatedFilterOptions = {
+      ...filterOptions,
+      [filter.id]: { start, end },
+    };
+    handleAttrChange(updatedFilterOptions);
   };
 
   return (
@@ -98,7 +69,7 @@ const DataGridTopControls = ({
                   .join(', ')}`}
                 onChange={(e) => setSearchString(e.currentTarget.value)}
               />
-              <button onClick={handleSearch}>
+              <button onClick={() => handleAttrChange()}>
                 <ImageLoader
                   className="imgFirst img-fluid"
                   name="search-icon.svg"
@@ -108,7 +79,7 @@ const DataGridTopControls = ({
           )}
           {filterColumnList.length > 0 && (
             <div className="filterBtn">
-              <button onClick={handleToggleFilter}>
+              <button onClick={() => toggleFilters(!filtersActive)}>
                 <span>
                   <ImageLoader className="imgFirst" name="Filter.svg" />
                   <ImageLoader className="imghover" name="Filter-green.svg" />
@@ -183,7 +154,11 @@ const DataGridTopControls = ({
               </li>
             )}
             <li>
-              <Link to="">
+              <Link
+                to=""
+                className={page <= 0 ? 'disable' : ''}
+                onClick={() => handlePageChange(page - 1)}
+              >
                 <span>
                   <ImageLoader
                     className="imgFirst img-fluid"
@@ -198,7 +173,15 @@ const DataGridTopControls = ({
               <span>{`${page * limit + 1}-${
                 page * limit + currentRowCount
               } results`}</span>
-              <Link to="">
+              <Link
+                to=""
+                className={
+                  page + 1 <= Math.floor((totalRowCount - 1) / limit)
+                    ? ''
+                    : 'disable'
+                }
+                onClick={() => handlePageChange(page + 1)}
+              >
                 <span>
                   <ImageLoader
                     className="imgFirst img-fluid"
@@ -214,7 +197,7 @@ const DataGridTopControls = ({
           </ul>
         </div>
       </div>
-      {isFilterActive && (
+      {filtersActive && (
         <div className="filter-listing">
           <ul className="filterType">
             {filterColumnList.map((gridFilter: GridFilter) =>
@@ -224,7 +207,10 @@ const DataGridTopControls = ({
                   key={gridFilter.id}
                 >
                   <label>{gridFilter.label}</label>
-                  <select onChange={(e) => handleSelectChange(e, gridFilter)}>
+                  <select
+                    value={filterOptions[gridFilter.id]}
+                    onChange={(e) => handleSelectChange(e, gridFilter)}
+                  >
                     <option value="none">Select</option>
                     {gridFilter.options?.map(
                       ({ id: optionID, label: optionLabel }) => (
@@ -244,11 +230,17 @@ const DataGridTopControls = ({
               ) : (
                 <li
                   key={gridFilter.id}
-                  className={`bigCol ${stylesMap[`f_${gridFilter.id}`] || ''}`}
+                  className={stylesMap[`f_${gridFilter.id}`]}
                 >
                   <label>{gridFilter.label}</label>
-                  <input type="text" name="" placeholder="From date" />
-                  <input type="text" name="" placeholder="To date" />
+                  <DatePicker
+                    selected={filterOptions[gridFilter.id].start}
+                    onChange={(dates) => handleChange(dates, gridFilter)}
+                    startDate={filterOptions[gridFilter.id].start}
+                    endDate={filterOptions[gridFilter.id].end}
+                    maxDate={new Date()}
+                    selectsRange
+                  />
                 </li>
               )
             )}
