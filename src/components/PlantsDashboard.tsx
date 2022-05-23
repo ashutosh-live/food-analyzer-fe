@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 
-import { useAppSelector /*, useAppDispatch*/ } from '../hooks';
-// import { getPlantScoreList } from '../slices/plant';
+import { useAppSelector, useAppDispatch } from '../hooks';
+import { getPlantScoreList } from '../slices/plant';
 import { PLANT_GRID_SETTINGS } from '../utils/constants';
 
 import ImageLoader from './ImageLoader';
@@ -16,12 +16,12 @@ const PlantsDashboard = () => {
   const [isActive, setActive] = useState(true);
   const taskScoreList = useAppSelector((state) => state.plant.taskScoreList);
 
-  // const dispatch = useAppDispatch();
+  const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
   useEffect(() => {
     // Update the document title using the browser API
-    // dispatch(getPlantScoreList());
+    dispatch(getPlantScoreList());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
