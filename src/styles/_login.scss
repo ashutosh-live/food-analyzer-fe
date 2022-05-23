@@ -11,8 +11,7 @@
     label{
         display: inline-block; 
         position: relative;                               
-        color: #6C7789;
-        font-family: 'pt_sansregular';
+        color: #6C7789;        
         font-size: 14px;
         font-weight: bold;
         letter-spacing: 0;
@@ -73,11 +72,20 @@
         right: 0;
         pointer-events: none;
         z-index: -1;
+        width:100%;
     }
     .loginBg-shapes{
         position:fixed;
         bottom:0px;
         right:20px;
+        img{
+            @media screen and (max-width:1600px){
+                width:380px;
+            }
+            @media screen and (max-width:1366px){
+                width:300px;
+            }
+        }
     }    
     .loginConatiner{  
         width: 100%;
@@ -86,6 +94,13 @@
         margin: 164px auto 25px;        
         display: flex;
         flex-flow: wrap;
+        @media screen and (max-width:1600px){
+            margin:110px auto 25px;        
+        }
+        @media screen and (max-width:1366px){
+            margin:70px auto 20px;    
+            max-width:390px;    
+        }
         .loginSection{
             float:left;
             width:100%;              
@@ -97,6 +112,10 @@
                 letter-spacing: 0;
                 line-height: 30px;
                 text-align: center;
+                @media screen and (max-width:1366px){
+                    font-size: 28px;
+                    margin-bottom: 35px;
+                }
             }
             .forgotInfo{
                 color: #262726;
@@ -125,6 +144,9 @@
                         font-weight: 300;
                         letter-spacing: 0;
                         line-height: 22px;
+                        @media screen and (max-width:1366px){
+                            top: 12px;
+                        }
                         &:hover{
                             color:#659d24;
                         }
@@ -201,6 +223,10 @@
                     color:#fff;
                     font-size: 16px;
                     font-weight: bold;
+                    @media screen and (max-width:1366px){
+                        line-height: 30px;
+                        height:44px;   
+                    }
                     &:hover{
                         background:#659d24;                        
                     }
@@ -212,12 +238,21 @@
             width:100%; 
             margin-top: 200px;
             text-align: center;
+            @media screen and (max-width:1600px){
+                margin-top:150px;
+            }
+            @media screen and (max-width:1366px){
+                margin-top:100px;
+            }
             .logoBottom{
                 width: 100%;
                 text-align: center;
                 max-width:83px;
                 margin: 0 auto;
                 display: table;
+                @media screen and (max-width:1366px){
+                    max-width:70px;
+                }
                 img{
                     width:100%;
                 }
@@ -230,6 +265,9 @@
                 margin-bottom: 0px;
                 float: left;
                 width: 100%;
+                @media screen and (max-width:1366px){
+                    font-size: 14px;
+                }
             }
         }
     }
