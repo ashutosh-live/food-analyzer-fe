@@ -1,16 +1,20 @@
-import { FC } from 'react';
 import { Link } from 'react-router-dom';
 import format from 'date-fns/format';
 import { nanoid } from 'nanoid/non-secure';
 
-import type { GridSettings, GridData, GridCell } from '../../utils/types';
+import type {
+  GridSettings,
+  GridData,
+  GridCell,
+  UserDateCellProps,
+} from '../../utils/types';
 
 interface DataGridCellProps {
   className: string;
   headerItem: string;
   cellData: GridCell;
-  dateFormat?: string;
-  customColumns: Record<string, FC<{ cellData: GridCell }>>;
+  dateFormat: string;
+  customColumns: Record<string, UserDateCellProps>;
 }
 const DataGridCell = ({
   className,
@@ -19,11 +23,11 @@ const DataGridCell = ({
   dateFormat,
   customColumns,
 }: DataGridCellProps) => {
-  const SpecificStory: FC<{ cellData: GridCell }> = customColumns[headerItem];
+  const SpecificStory: UserDateCellProps = customColumns[headerItem];
   return (
     <td className={className}>
       {SpecificStory ? (
-        <SpecificStory cellData={{ ...cellData, dateFormat }} />
+        <SpecificStory cellData={cellData} dateFormat={dateFormat} />
       ) : (
         <div>
           {cellData.date
@@ -45,7 +49,7 @@ interface DataGridRecordsProps {
   onRowsSelect?: (rowIDList: any) => void;
   onRowEdit?: (rowID: any) => void;
   dateFormat: string;
-  customColumns: Record<string, FC<{ cellData: GridCell }>>;
+  customColumns: Record<string, UserDateCellProps>;
 }
 const DataGridRecords = ({
   headerMap,

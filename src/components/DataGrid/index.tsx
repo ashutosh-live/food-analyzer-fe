@@ -1,6 +1,8 @@
-import { FC } from 'react';
-
-import type { GridSettings, GridData, GridCell } from '../../utils/types';
+import type {
+  GridSettings,
+  GridData,
+  UserDateCellProps,
+} from '../../utils/types';
 import { DEFAULT_DATE_FORMAT } from '../../utils/constants';
 
 import DataGridTopControls from './DataGridTopControls';
@@ -20,7 +22,7 @@ interface DataGridBaseProps {
   onRowClick?: (data: any) => void;
   onExport?: (data: any) => void;
   dateFormat?: string;
-  customColumns?: Record<string, FC<{ cellData: GridCell }>>;
+  customColumns?: Record<string, UserDateCellProps>;
 }
 interface DataGridPropsTypeOne extends DataGridBaseProps {
   onRowsSelect?: (rowIDList: any) => void;
