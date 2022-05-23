@@ -2,7 +2,7 @@ import { useLocation, Navigate, Outlet } from 'react-router-dom';
 
 import HeaderBar from './HeaderBar';
 import { useAppSelector } from '../hooks';
-import { SERVICE_STATUS } from '../utils/constants';
+import { SERVICE_STATUS } from '../utils/types';
 
 export const BaseLayout = () => (
   <div className="mainBg-Section">

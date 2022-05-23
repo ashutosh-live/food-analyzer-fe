@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 import { forgotPassword, loginFailed, logout } from '../slices/auth';
-import { SERVICE_STATUS } from '../utils/constants';
+import { SERVICE_STATUS } from '../utils/types';
 import { useAppDispatch, useAppSelector } from '../hooks';
 
 const ForgotPassword = () => {

@@ -1,8 +1,7 @@
 import { TASK_STATUS_LIST } from '../utils/constants';
 import type { TaskScoreDetail } from '../slices/plant';
 
-import UpArrow from '../assets/up-arrow.svg';
-import DownArrow from '../assets/down-arrow.svg';
+import ImageLoader from './ImageLoader';
 
 type TaskScoreCardProps = {
   cardType: string;
@@ -26,14 +25,13 @@ const TaskScoreCard = ({
   <div className={`blockSection ${cardType}`}>
     <div className="block-first">
       <div className="iconSet">
-        <img className="imgFirst img-fluid" src={cardIcon} alt="" />
+        <ImageLoader className="imgFirst img-fluid" name={cardIcon} />
       </div>
       <div className="count">
         <span>
-          <img
+          <ImageLoader
             className="imgFirst img-fluid"
-            src={cardProgress < 50 ? DownArrow : UpArrow}
-            alt=""
+            name={`${cardProgress < 50 ? 'down' : 'up'}-arrow.svg`}
           />
         </span>
         <label className={cardProgress < 50 ? 'warn' : ''}>

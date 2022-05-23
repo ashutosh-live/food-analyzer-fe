@@ -1,13 +1,11 @@
 import { useEffect } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 
-import Background from '../assets/bg-main.jpg';
-import Shape from '../assets/shape.svg';
-
 import Copyright from './Copyright';
+import ImageLoader from './ImageLoader';
 import { useAppSelector, useAppDispatch } from '../hooks';
 import { login, loginFailed, logout } from '../slices/auth';
-import { SERVICE_STATUS } from '../utils/constants';
+import { SERVICE_STATUS } from '../utils/types';
 
 type LocationState = {
   from: {
@@ -61,9 +59,9 @@ const SignIn = () => {
 
   return (
     <>
-      <img src={Background} className="fixedBg" alt="" />
+      <ImageLoader name="bg-main.jpg" className="fixedBg" />
       <div className="loginBg-shapes">
-        <img src={Shape} alt="" />
+        <ImageLoader name="shape.svg" />
       </div>
       <div className="loginConatiner">
         <form className="loginSection" onSubmit={handleSubmit}>
