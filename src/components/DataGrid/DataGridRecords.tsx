@@ -80,7 +80,11 @@ const DataGridRecords = ({
           </thead>
           <tbody>
             {rowList?.map((rowItem) => (
-              <tr key={rowItem.id}>
+              <tr
+                key={rowItem.id}
+                className={onRowClick ? 'clickable' : ''}
+                onClick={() => onRowClick && onRowClick(rowItem)}
+              >
                 {onRowsSelect && (
                   <td>
                     <div className="checkbox">

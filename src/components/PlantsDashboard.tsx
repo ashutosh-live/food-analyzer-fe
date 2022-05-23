@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 
-import { useAppSelector, useAppDispatch } from '../hooks';
+import { useAppSelector /*, useAppDispatch*/ } from '../hooks';
 // import { getPlantScoreList } from '../slices/plant';
 import { PLANT_GRID_SETTINGS } from '../utils/constants';
 
@@ -16,7 +16,8 @@ const PlantsDashboard = () => {
   const [isActive, setActive] = useState(true);
   const taskScoreList = useAppSelector((state) => state.plant.taskScoreList);
 
-  const dispatch = useAppDispatch();
+  // const dispatch = useAppDispatch();
+  const navigate = useNavigate();
 
   useEffect(() => {
     // Update the document title using the browser API
@@ -26,6 +27,15 @@ const PlantsDashboard = () => {
 
   const handleToggle = () => {
     setActive(!isActive);
+  };
+
+  const handleGridAttrChange = (val) => {
+    console.log(val);
+  };
+
+  const handleRowClick = (rowItem) => {
+    console.log(rowItem);
+    navigate('/plant-update', { state: rowItem });
   };
 
   return (
@@ -64,10 +74,10 @@ const PlantsDashboard = () => {
           limit={50}
           stylesMap={PLANT_GRID_SETTINGS.stylesMap}
           filterList={PLANT_GRID_SETTINGS.filterList}
-          onAttrChange={() => {}}
+          onAttrChange={handleGridAttrChange}
           onRowsSelect={(rowIDList) => {}}
           // onRowEdit={(rowID) => {}}
-          onRowClick={(rowID) => {}}
+          onRowClick={handleRowClick}
           onExport={() => {}}
           dateFormat="MM-DD-YYYY"
           customColumns={{

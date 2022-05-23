@@ -9,6 +9,7 @@ import PlantsDashboard from './components/PlantsDashboard';
 import AdditivesDashboard from './components/AdditivesDashboard';
 import NotFound from './components/NotFound';
 import Profile from './components/Profile';
+import PlantUpdate from './components/PlantUpdate';
 
 const App = () => (
   <Routes>
@@ -18,6 +19,7 @@ const App = () => (
       <Route element={<PrivateLayout />}>
         <Route path="/" element={<Navigate to="/plants-dashboard" replace />} />
         <Route path="/plants-dashboard" element={<PlantsDashboard />} />
+        <Route path="/plant-update" element={<PlantUpdate />} />
         <Route path="/additives-dashboard" element={<AdditivesDashboard />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="*" element={<NotFound />} />

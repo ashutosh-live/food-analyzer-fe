@@ -15,8 +15,8 @@ interface DataGridBaseProps {
   rowList?: GridData['rowList'];
   page?: GridData['page'];
   limit?: number;
-  onAttrChange?: () => void;
-  onRowClick?: (rowID: number) => void;
+  onAttrChange?: (val: any) => void;
+  onRowClick?: (data: any) => void;
   onExport?: (data: any) => void;
   dateFormat?: string;
   customColumns?: Record<string, FC<{ cellData: GridCell }>>;

@@ -39,7 +39,7 @@ interface DataGridTopControlsProps {
   currentRowCount: number;
   page: number;
   limit: number;
-  onAttrChange?: () => void;
+  onAttrChange?: (val: any) => void;
   onExport?: (data: any) => void;
 }
 
@@ -55,6 +55,8 @@ const DataGridTopControls = ({
   onExport,
 }: DataGridTopControlsProps) => {
   const [isFilterActive, setFilterActive] = useState(true);
+  const [searchString, setSearchString] = useState('');
+
   const handleToggleFilter = () => {
     setFilterActive(!isFilterActive);
   };
@@ -64,6 +66,24 @@ const DataGridTopControls = ({
     filterOptionsMap
   );
 
+  const handleSelectChange = (
+    e: React.ChangeEvent<HTMLSelectElement>,
+    filter: GridFilter
+  ) => {
+    onAttrChange({
+      filterValue: e.currentTarget.value,
+      filterList: [filter],
+    });
+  };
+
+  const handleSearch = () => {
+    onAttrChange({
+      filterValue: searchString,
+      filterList: searchColumnList,
+    });
+    setSearchString('');
+  };
+
   return (
     <>
       <div className="filterContainer">
@@ -72,11 +92,13 @@ const DataGridTopControls = ({
             <div className="main-search">
               <input
                 type="text"
+                value={searchString}
                 placeholder={`Search ${searchColumnList
                   .map((searchColumn: GridFilter) => searchColumn.label)
                   .join(', ')}`}
+                onChange={(e) => setSearchString(e.currentTarget.value)}
               />
-              <button>
+              <button onClick={handleSearch}>
                 <ImageLoader
                   className="imgFirst img-fluid"
                   name="search-icon.svg"
@@ -195,20 +217,24 @@ const DataGridTopControls = ({
       {isFilterActive && (
         <div className="filter-listing">
           <ul className="filterType">
-            {filterColumnList.map(({ id, type, label, values }: GridFilter) =>
-              type === GRID_FILTER_TYPE.SELECT ? (
-                <li key={id}>
-                  <label>{label}</label>
-                  <select>
-                    <option>Select</option>
-                    {values?.map(({ id: optionID, label: optionLabel }) => (
-                      <option key={optionID}>{optionLabel}</option>
-                    ))}
+            {filterColumnList.map((gridFilter: GridFilter) =>
+              gridFilter.type === GRID_FILTER_TYPE.SELECT ? (
+                <li key={gridFilter.id}>
+                  <label>{gridFilter.label}</label>
+                  <select onChange={(e) => handleSelectChange(e, gridFilter)}>
+                    <option value="none">Select</option>
+                    {gridFilter.values?.map(
+                      ({ id: optionID, label: optionLabel }) => (
+                        <option key={optionID} value={optionID}>
+                          {optionLabel}
+                        </option>
+                      )
+                    )}
                   </select>
                 </li>
               ) : (
-                <li key={id} className="bigCol">
-                  <label>Due date:</label>
+                <li key={gridFilter.id} className="bigCol">
+                  <label>{gridFilter.label}</label>
                   <input type="text" name="" placeholder="From date" />
                   <input type="text" name="" placeholder="To date" />
                 </li>

@@ -80,6 +80,11 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
       label: 'Source',
       type: GRID_FILTER_TYPE.SELECT,
     },
+    {
+      id: 'currentComment',
+      label: 'Comments',
+      type: GRID_FILTER_TYPE.SEARCH,
+    },
   ],
   gridHeaderMap: {
     scientificName: {
