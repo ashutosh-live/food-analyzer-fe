@@ -11,6 +11,7 @@ import DataGrid from './DataGrid';
 import UserDateCell from './DataGrid/UserDataCell';
 
 import plantsGridData from '../mock-data/plantsGridData.json';
+import plantsGridFilterOptions from '../mock-data/plantsGridFilterOptions.json';
 
 const PlantsDashboard = () => {
   const [isActive, setActive] = useState(true);
@@ -66,10 +67,10 @@ const PlantsDashboard = () => {
         </div>
         <DataGrid
           headerMap={PLANT_GRID_SETTINGS.gridHeaderMap}
-          headerList={plantsGridData.headerKeyList}
+          headerList={PLANT_GRID_SETTINGS.headerKeyList}
           totalRowCount={plantsGridData.totalRowCount}
           rowList={plantsGridData.rowList}
-          filterOptionsMap={plantsGridData.filterOptionsMap}
+          filterOptionsMap={plantsGridFilterOptions.filterOptionsMap}
           page={plantsGridData.page}
           limit={50}
           stylesMap={PLANT_GRID_SETTINGS.stylesMap}

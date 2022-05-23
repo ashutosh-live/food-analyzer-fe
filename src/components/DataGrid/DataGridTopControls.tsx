@@ -18,7 +18,7 @@ const computeFilters = (
     if (filter.type === GRID_FILTER_TYPE.SEARCH) {
       searchColumnList.push(filter);
     } else if (filter.type === GRID_FILTER_TYPE.SELECT) {
-      if (filterOptionsMap[filter.id]?.values?.length > 0) {
+      if (filterOptionsMap[filter.id]?.options?.length > 0) {
         filterColumnList.push({
           ...filter,
           ...filterOptionsMap[filter.id],
@@ -223,7 +223,7 @@ const DataGridTopControls = ({
                   <label>{gridFilter.label}</label>
                   <select onChange={(e) => handleSelectChange(e, gridFilter)}>
                     <option value="none">Select</option>
-                    {gridFilter.values?.map(
+                    {gridFilter.options?.map(
                       ({ id: optionID, label: optionLabel }) => (
                         <option key={optionID} value={optionID}>
                           {optionLabel}

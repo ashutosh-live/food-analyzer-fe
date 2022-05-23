@@ -39,7 +39,7 @@ const DataGridCell = ({
 
 interface DataGridRecordsProps {
   headerMap: GridSettings['gridHeaderMap'];
-  headerList: GridData['headerKeyList'];
+  headerList: GridSettings['headerKeyList'];
   stylesMap: GridSettings['stylesMap'];
   rowList: GridData['rowList'];
   onAttrChange?: () => void;

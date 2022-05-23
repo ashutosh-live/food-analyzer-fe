@@ -33,7 +33,6 @@ const SignIn = () => {
     const email = data.get('email') as string;
     const password = data.get('password') as string;
     const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
-    console.log(email, password);
 
     if (!emailRegex.test(email)) {
       dispatch(loginFailed('Please enter a valid email'));
