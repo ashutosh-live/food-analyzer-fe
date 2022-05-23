@@ -1,6 +1,7 @@
 import { FC } from 'react';
 
 import type { GridSettings, GridData, GridCell } from '../../utils/types';
+import { DEFAULT_DATE_FORMAT } from '../../utils/constants';
 
 import DataGridTopControls from './DataGridTopControls';
 import DataGridRecords from './DataGridRecords';
@@ -47,7 +48,7 @@ const DataGrid = ({
   onRowsSelect, // Only one is possible, either onRowsSelect or onRowEdit
   onRowEdit, // Only one is possible, either onRowsSelect or onRowEdit
   onRowClick,
-  dateFormat = 'MM-DD-YYYY',
+  dateFormat = DEFAULT_DATE_FORMAT,
   customColumns = {},
 }: DataGridProps) => {
   return (

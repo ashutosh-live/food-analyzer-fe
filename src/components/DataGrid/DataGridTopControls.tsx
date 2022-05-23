@@ -125,7 +125,7 @@ const DataGridTopControls = ({
           <ul className="rightOption">
             {onExport && (
               <li>
-                <Link className="downloadIcon" to="javascript:void(0);">
+                <Link className="downloadIcon" to="#">
                   <span>
                     <ImageLoader
                       className="imgFirst img-fluid"
@@ -183,7 +183,7 @@ const DataGridTopControls = ({
               </li>
             )}
             <li>
-              <Link to="" className="">
+              <Link to="">
                 <span>
                   <ImageLoader
                     className="imgFirst img-fluid"
@@ -198,7 +198,7 @@ const DataGridTopControls = ({
               <span>{`${page * limit + 1}-${
                 page * limit + currentRowCount
               } results`}</span>
-              <Link to="" className="">
+              <Link to="">
                 <span>
                   <ImageLoader
                     className="imgFirst img-fluid"
@@ -219,13 +219,22 @@ const DataGridTopControls = ({
           <ul className="filterType">
             {filterColumnList.map((gridFilter: GridFilter) =>
               gridFilter.type === GRID_FILTER_TYPE.SELECT ? (
-                <li key={gridFilter.id}>
+                <li
+                  className={stylesMap[`f_${gridFilter.id}`]}
+                  key={gridFilter.id}
+                >
                   <label>{gridFilter.label}</label>
                   <select onChange={(e) => handleSelectChange(e, gridFilter)}>
                     <option value="none">Select</option>
                     {gridFilter.options?.map(
                       ({ id: optionID, label: optionLabel }) => (
-                        <option key={optionID} value={optionID}>
+                        <option
+                          key={optionID}
+                          value={optionID}
+                          className={
+                            stylesMap[`f_${gridFilter.id}_${optionLabel}`]
+                          }
+                        >
                           {optionLabel}
                         </option>
                       )
@@ -233,7 +242,10 @@ const DataGridTopControls = ({
                   </select>
                 </li>
               ) : (
-                <li key={gridFilter.id} className="bigCol">
+                <li
+                  key={gridFilter.id}
+                  className={`bigCol ${stylesMap[`f_${gridFilter.id}`] || ''}`}
+                >
                   <label>{gridFilter.label}</label>
                   <input type="text" name="" placeholder="From date" />
                   <input type="text" name="" placeholder="To date" />

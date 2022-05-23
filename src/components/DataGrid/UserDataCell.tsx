@@ -1,4 +1,4 @@
-import moment from 'moment';
+import format from 'date-fns/format';
 
 import ImageLoader from '../ImageLoader';
 import { IMAGE_CATEGORY, GridCell } from '../../utils/types';
@@ -16,7 +16,7 @@ const UserDateCell = ({
     </span>
     <div>
       <div>{label}</div>
-      <div>{moment(date).format(dateFormat)}</div>
+      <div>{date ? format(date, dateFormat || '') : 'N/A'}</div>
     </div>
   </div>
 );

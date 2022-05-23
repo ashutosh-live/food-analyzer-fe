@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 
 import { useAppSelector, useAppDispatch } from '../hooks';
 import { getPlantScoreList } from '../slices/plant';
-import { PLANT_GRID_SETTINGS } from '../utils/constants';
+import { PLANT_GRID_SETTINGS, DEFAULT_DATE_FORMAT } from '../utils/constants';
 
 import ImageLoader from './ImageLoader';
 import DashboardScore from './DashboardScore';
@@ -80,7 +80,7 @@ const PlantsDashboard = () => {
           // onRowEdit={(rowID) => {}}
           onRowClick={handleRowClick}
           onExport={() => {}}
-          dateFormat="MM-DD-YYYY"
+          dateFormat={DEFAULT_DATE_FORMAT}
           customColumns={{
             assignedTo: UserDateCell,
             lastUpdatedBy: UserDateCell,

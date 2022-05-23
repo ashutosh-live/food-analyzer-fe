@@ -1,18 +1,19 @@
 import { FC } from 'react';
 import { Link } from 'react-router-dom';
-import moment from 'moment';
+import format from 'date-fns/format';
+import { nanoid } from 'nanoid/non-secure';
 
 import type { GridSettings, GridData, GridCell } from '../../utils/types';
 
 interface DataGridCellProps {
-  stylesMap: GridSettings['stylesMap'];
+  className: string;
   headerItem: string;
   cellData: GridCell;
   dateFormat?: string;
   customColumns: Record<string, FC<{ cellData: GridCell }>>;
 }
 const DataGridCell = ({
-  stylesMap,
+  className,
   headerItem,
   cellData,
   dateFormat,
@@ -20,16 +21,13 @@ const DataGridCell = ({
 }: DataGridCellProps) => {
   const SpecificStory: FC<{ cellData: GridCell }> = customColumns[headerItem];
   return (
-    <td>
+    <td className={className}>
       {SpecificStory ? (
-        <SpecificStory
-          key={headerItem}
-          cellData={{ ...cellData, dateFormat }}
-        />
+        <SpecificStory cellData={{ ...cellData, dateFormat }} />
       ) : (
-        <div className={stylesMap[cellData.id || ''] || ''}>
+        <div>
           {cellData.date
-            ? moment(cellData.date).format(dateFormat)
+            ? format(cellData.date, dateFormat || '')
             : cellData.label}
         </div>
       )}
@@ -73,7 +71,9 @@ const DataGridRecords = ({
                 </th>
               )}
               {headerList.map((headerItem) => (
-                <th key={headerItem}>{headerMap[headerItem].label}</th>
+                <th key={headerItem} className={stylesMap[headerItem]}>
+                  {headerMap[headerItem].label}
+                </th>
               ))}
               {onRowEdit && <th />}
             </tr>
@@ -95,8 +95,12 @@ const DataGridRecords = ({
                 )}
                 {headerList.map((headerItem) => (
                   <DataGridCell
-                    key={headerItem}
-                    stylesMap={stylesMap}
+                    key={nanoid()}
+                    className={
+                      stylesMap[
+                        `${headerItem}_${rowItem.data[headerItem].label}`
+                      ]
+                    }
                     customColumns={customColumns}
                     cellData={rowItem.data[headerItem]}
                     headerItem={headerItem}

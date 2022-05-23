@@ -59,7 +59,6 @@ export type GridHeader = {
 
 // BE MAPPING
 export interface GridCell {
-  id: string | number;
   avatar?: string;
   label?: string;
   date?: number;
