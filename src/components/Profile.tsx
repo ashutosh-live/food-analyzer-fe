@@ -1,8 +1,13 @@
 import ImageLoader from './ImageLoader';
 import { IMAGE_CATEGORY } from '../utils/types';
 import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
 
 const Profile = () => {
+  useEffect(() => {
+    // Update the document title using the browser API
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
