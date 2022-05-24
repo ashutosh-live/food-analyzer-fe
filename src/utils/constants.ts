@@ -5,6 +5,7 @@ import { GRID_FILTER_TYPE, GRID_COLUMN_TYPE, GridSettings } from './types';
 
 // UI CONSTANTS
 export const DRAWER_WIDTH = 240;
+export const DEFAULT_DATE_FORMAT = 'dd-MM-yyyy';
 
 export const PATH_TITLE_MAP: Record<string, string> = {
   '/plants-dashboard': 'Plants Dashboard',
@@ -14,7 +15,12 @@ export const PATH_TITLE_MAP: Record<string, string> = {
 };
 
 export const TASK_STATUS_LIST = [
-  { ID: 1, STATUS: 'Unassigned', TYPE: '', ICON: 'unassigned.svg' },
+  {
+    ID: 1,
+    STATUS: 'Unassigned',
+    TYPE: '',
+    ICON: 'unassigned.svg',
+  },
   {
     ID: 2,
     STATUS: 'Research Pending',
@@ -35,9 +41,22 @@ export const TASK_STATUS_LIST = [
   },
 ];
 
+// stylesMap :: Style Maps IDs can be:
+// 1. For any filters: f_(FilterID)
+// 2. For any filter's options: f_(FilterID)_(OptionLabel)
+// 3. For any table's headers: (ColumnHeaderID)
+// 4. For any table's cell: (ColumnHeaderID)_(CellLabel)
+// Some Samples:
+// f_assignedTo_Tulika: 'test1',
+// 'sourceDataBase_Plants Usfda': 'test1',
+// f_assignedTo: 'test2',
+// assignedTo: 'test2',
+
 export const PLANT_GRID_SETTINGS: GridSettings = {
   stylesMap: {
-    sampleID: 'scssClass',
+    currentStatus_Completed: 'btn-complete',
+    currentStatus_Pending: 'btn-pending',
+    currentStatus_Unassigned: 'btn-unassigned',
   },
   filterList: [
     {

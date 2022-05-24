@@ -20,3 +20,13 @@ export const plantDashboardCount = () =>
         message: error,
       };
     });
+
+export const plantsFilterOptions = () => {
+  const data = require('../mock-data/plantsGridFilterOptions.json');
+  return { status: true, ...data };
+};
+
+export const plantsGridData = () => {
+  const data = require('../mock-data/plantsGridData.json');
+  return { status: true, ...data };
+};

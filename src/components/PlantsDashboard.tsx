@@ -1,21 +1,27 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import getTime from 'date-fns/getTime';
 
 import { useAppSelector, useAppDispatch } from '../hooks';
-import { getPlantScoreList } from '../slices/plant';
-import { PLANT_GRID_SETTINGS } from '../utils/constants';
+import {
+  getPlantScoreList,
+  getPlantFilters,
+  getPlantsGridData,
+} from '../slices/plant';
+import { PLANT_GRID_SETTINGS, DEFAULT_DATE_FORMAT } from '../utils/constants';
 
 import ImageLoader from './ImageLoader';
 import DashboardScore from './DashboardScore';
 import DataGrid from './DataGrid';
 import UserDateCell from './DataGrid/UserDataCell';
 
-import plantsGridData from '../mock-data/plantsGridData.json';
-import plantsGridFilterOptions from '../mock-data/plantsGridFilterOptions.json';
-
 const PlantsDashboard = () => {
   const [isActive, setActive] = useState(true);
   const taskScoreList = useAppSelector((state) => state.plant.taskScoreList);
+  const plantsGridFilterOptions = useAppSelector(
+    (state) => state.plant.plantsFilterOptions
+  );
+  const plantsGridData = useAppSelector((state) => state.plant.plantsGridData);
 
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
@@ -23,6 +29,8 @@ const PlantsDashboard = () => {
   useEffect(() => {
     // Update the document title using the browser API
     dispatch(getPlantScoreList());
+    dispatch(getPlantFilters());
+    dispatch(getPlantsGridData({}));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -31,7 +39,33 @@ const PlantsDashboard = () => {
   };
 
   const handleGridAttrChange = (val) => {
-    console.log(val);
+    const { page, searchString, searchColumnList, filterOptions } = val;
+    const filters = {
+      page,
+      ...(searchString !== ''
+        ? {
+            searchColumnList: searchColumnList.map(({ id }) => id),
+            searchString,
+          }
+        : {}),
+      ...Object.keys(filterOptions).reduce((acc, filterKey) => {
+        const filterVal = filterOptions[filterKey];
+        if (typeof filterVal === 'string') {
+          return filterVal !== 'none'
+            ? { ...acc, [filterKey]: filterVal }
+            : acc;
+        }
+        return filterVal.start && filterVal.end
+          ? {
+              ...acc,
+              [filterKey]: `${getTime(filterVal.start)}-${getTime(
+                filterVal.end
+              )}`,
+            }
+          : acc;
+      }, {}),
+    };
+    dispatch(getPlantsGridData(filters));
   };
 
   const handleRowClick = (rowItem) => {
@@ -70,7 +104,7 @@ const PlantsDashboard = () => {
           headerList={PLANT_GRID_SETTINGS.headerKeyList}
           totalRowCount={plantsGridData.totalRowCount}
           rowList={plantsGridData.rowList}
-          filterOptionsMap={plantsGridFilterOptions.filterOptionsMap}
+          filterOptionsMap={plantsGridFilterOptions}
           page={plantsGridData.page}
           limit={50}
           stylesMap={PLANT_GRID_SETTINGS.stylesMap}
@@ -80,7 +114,7 @@ const PlantsDashboard = () => {
           // onRowEdit={(rowID) => {}}
           onRowClick={handleRowClick}
           onExport={() => {}}
-          dateFormat="MM-DD-YYYY"
+          dateFormat={DEFAULT_DATE_FORMAT}
           customColumns={{
             assignedTo: UserDateCell,
             lastUpdatedBy: UserDateCell,
