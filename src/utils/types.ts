@@ -1,3 +1,5 @@
+import { FC } from 'react';
+
 // FE MAPPING
 export enum SERVICE_STATUS {
   IDLE,
@@ -28,6 +30,8 @@ export enum GRID_COLUMN_TYPE {
   CUSTOM = 'CUSTOM',
 }
 
+export type UserDateCellProps = FC<{ cellData: GridCell; dateFormat: string }>;
+
 // BE MAPPING
 export type GridFilterOptions = {
   id: string | number;
@@ -39,7 +43,7 @@ export type GridFilter = {
   id: string;
   type: GRID_FILTER_TYPE;
   label: string;
-  options?: GridFilterOptions;
+  options?: GridFilterOptions; //BE MAPPING
 };
 
 // BE MAPPING
@@ -59,11 +63,9 @@ export type GridHeader = {
 
 // BE MAPPING
 export interface GridCell {
-  id: string | number;
   avatar?: string;
   label?: string;
   date?: number;
-  dateFormat?: string;
 }
 
 // BE MAPPING
