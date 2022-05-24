@@ -3,9 +3,6 @@ import { fetcher } from '.';
 export const login = (username: string, password: string) =>
   fetcher(`/auth/login`, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-    },
     body: JSON.stringify({
       email: username,
       password,
