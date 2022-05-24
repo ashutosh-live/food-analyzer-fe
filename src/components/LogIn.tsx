@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 
+import { useAppSelector, useAppDispatch } from '../hooks';
+import { clearError, login, loginFailed, logout } from '../slices/auth';
+import { SERVICE_STATUS } from '../utils/types';
+
 import Copyright from './Copyright';
 import ImageLoader from './ImageLoader';
-import { useAppSelector, useAppDispatch } from '../hooks';
-import auth, { clearError, login, loginFailed, logout } from '../slices/auth';
-import { SERVICE_STATUS } from '../utils/types';
 
 type LocationState = {
   from: {

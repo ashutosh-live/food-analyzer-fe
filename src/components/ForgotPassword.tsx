@@ -6,6 +6,7 @@ import Shape from '../assets/shape.svg';
 import { forgotPassword, loginFailed, logout } from '../slices/auth';
 import { SERVICE_STATUS } from '../utils/types';
 import { useAppDispatch, useAppSelector } from '../hooks';
+
 import Copyright from './Copyright';
 
 const ForgotPassword = () => {
