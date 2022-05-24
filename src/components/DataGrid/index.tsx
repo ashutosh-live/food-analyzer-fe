@@ -124,15 +124,23 @@ const DataGrid = ({
     }
   };
 
-  const handleAttrChange = (updatedFilterOptions) => {
-    onAttrChange({
-      filterOptions: updatedFilterOptions || filterOptions,
-      searchString,
-      searchColumnList,
-      page: 0,
-    });
-    if (updatedFilterOptions) setFilterOptions(updatedFilterOptions);
-    setPage(0);
+  const handleAttrChange = (filterType, filterID, updatedValue) => {
+    const updatedFilterOptions = { ...filterOptions, [filterID]: updatedValue };
+    if (
+      filterType !== GRID_FILTER_TYPE.DATE ||
+      (updatedValue.start && updatedValue.end) ||
+      (!updatedValue.start && !updatedValue.end)
+    ) {
+      onAttrChange({
+        filterOptions: updatedFilterOptions,
+        searchString,
+        searchColumnList,
+        page: 0,
+      });
+      setPage(0);
+    }
+    if (filterType !== GRID_FILTER_TYPE.SEARCH)
+      setFilterOptions(updatedFilterOptions);
   };
 
   return (

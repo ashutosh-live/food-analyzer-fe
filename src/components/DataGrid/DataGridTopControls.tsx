@@ -39,20 +39,19 @@ const DataGridTopControls = ({
     e: React.ChangeEvent<HTMLSelectElement>,
     filter: GridFilter
   ) => {
-    const updatedFilterOptions = {
-      ...filterOptions,
-      [filter.id]: e.currentTarget.value,
-    };
-    handleAttrChange(updatedFilterOptions);
+    handleAttrChange(filter.type, filter.id, e.currentTarget.value);
   };
 
   const handleChange = (dates, filter) => {
-    const [start, end] = dates;
-    const updatedFilterOptions = {
-      ...filterOptions,
-      [filter.id]: { start, end },
-    };
-    handleAttrChange(updatedFilterOptions);
+    const { start, end } = filterOptions[filter.id];
+
+    if (dates || !start || !end) {
+      const [updatedStart, updatedEnd] = dates || [null, null];
+      handleAttrChange(filter.type, filter.id, {
+        start: updatedStart,
+        end: updatedEnd,
+      });
+    }
   };
 
   return (
@@ -69,7 +68,7 @@ const DataGridTopControls = ({
                   .join(', ')}`}
                 onChange={(e) => setSearchString(e.currentTarget.value)}
               />
-              <button onClick={() => handleAttrChange()}>
+              <button onClick={() => handleAttrChange(GRID_FILTER_TYPE.SEARCH)}>
                 <ImageLoader
                   className="imgFirst img-fluid"
                   name="search-icon.svg"
@@ -239,6 +238,8 @@ const DataGridTopControls = ({
                     startDate={filterOptions[gridFilter.id].start}
                     endDate={filterOptions[gridFilter.id].end}
                     maxDate={new Date()}
+                    placeholderText="Select date range"
+                    onCalendarClose={() => handleChange(null, gridFilter)}
                     selectsRange
                   />
                 </li>
