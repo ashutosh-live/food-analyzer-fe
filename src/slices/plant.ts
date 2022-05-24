@@ -18,6 +18,8 @@ interface PlantDashboardDetail {
   errorMsg: string;
   successMsg: string;
   taskScoreList: TaskScoreDetail[];
+  plantsFilterOptions: Record<string, unknown>;
+  plantsGridData: Record<string, unknown>;
 }
 
 // Define the initial state using that type
@@ -26,6 +28,8 @@ const initialState: PlantDashboardDetail = {
   errorMsg: '',
   successMsg: '',
   taskScoreList: [],
+  plantsFilterOptions: {},
+  plantsGridData: {},
 };
 
 export const plantSlice = createSlice({
@@ -42,14 +46,44 @@ export const plantSlice = createSlice({
       state.taskScoreList = [];
       state.status = SERVICE_STATUS.FAILED;
     },
+    plantsFilterOptionsFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.plantsFilterOptions = {};
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    plantsGridDataFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.plantsGridData = {};
+      state.status = SERVICE_STATUS.FAILED;
+    },
     plantScoreSucceeded: (state, action: PayloadAction<TaskScoreDetail[]>) => {
       state.taskScoreList = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    plantsFilterOptionsSucceeded: (state, action) => {
+      state.plantsFilterOptions = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    plantsGridDataSucceeded: (state, action) => {
+      state.plantsGridData = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     plantScoreInProgress: (state) => {
       state.errorMsg = '';
       state.successMsg = '';
       state.taskScoreList = [];
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
+    plantsFilterOptionsInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.plantsFilterOptions = {};
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
+    plantsGridDataInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.plantsGridData = {};
       state.status = SERVICE_STATUS.INPROGRESS;
     },
   },
@@ -60,6 +94,12 @@ export const {
   plantScoreFailed,
   plantScoreSucceeded,
   plantScoreInProgress,
+  plantsFilterOptionsFailed,
+  plantsFilterOptionsSucceeded,
+  plantsFilterOptionsInProgress,
+  plantsGridDataFailed,
+  plantsGridDataSucceeded,
+  plantsGridDataInProgress,
 } = plantSlice.actions;
 
 // The function below is called a thunk and allows us to perform async logic. It
@@ -73,6 +113,27 @@ export const getPlantScoreList = () => async (dispatch: AppDispatch) => {
     dispatch(plantScoreFailed(response.message));
   } else {
     dispatch(plantScoreSucceeded(response.data));
+  }
+};
+
+export const getPlantFilters = () => async (dispatch: AppDispatch) => {
+  dispatch(plantScoreInProgress());
+  const response = await PlantService.plantsFilterOptions();
+  if (!response.status) {
+    dispatch(plantsFilterOptionsFailed(response.message));
+  } else {
+    dispatch(plantsFilterOptionsSucceeded(response.filterOptionsMap));
+  }
+};
+
+export const getPlantsGridData = (filters) => async (dispatch: AppDispatch) => {
+  console.log(filters);
+  dispatch(plantsGridDataInProgress());
+  const response = await PlantService.plantsGridData();
+  if (!response.status) {
+    dispatch(plantsGridDataFailed(response.message));
+  } else {
+    dispatch(plantsGridDataSucceeded(response));
   }
 };
 

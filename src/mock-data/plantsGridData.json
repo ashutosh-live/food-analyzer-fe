@@ -1,40 +1,33 @@
 {
-  "page": 3,
-  "totalRowCount": 232323,
+  "page": 0,
+  "totalRowCount": 51,
   "rowList": [
     {
       "id": "WYEysdU_Aw-YXfrWrN5v4",
       "data": {
         "scientificName": {
-          "id": "9zlv5WNEp6AAyNJzyzTEZ",
           "label": "Hymenodium crinitus"
         },
         "currentStatus": {
-          "id": "Wl-n19ZSNhga_BmifUpmJ",
           "label": "Completed"
         },
         "assignedTo": {
-          "id": "niKxrRny6aYJFbK1RP3g7",
           "label": "Deepthi",
           "date": 1643068800000,
           "avatar": "type_9.png"
         },
         "lastUpdatedBy": {
-          "id": "glZNSVyqtJa6Jc6IqTY1X",
           "label": "Gaurav",
           "date": 1649289600000,
           "avatar": "type_2.png"
         },
         "dueDate": {
-          "id": "Bwosa5h5pDOYWt6pUXQQr",
           "date": 1650758400000
         },
         "currentComment": {
-          "id": "eOmUfKALBPl8R6JEuw75O",
           "label": "Please start plants research"
         },
         "sourceDataBase": {
-          "id": "6N4S13h5g5LkWMObuECEZ",
           "label": "Plants Usfda"
         }
       }
@@ -43,35 +36,28 @@
       "id": "KBasncdqTdnuPNuYhJagZ",
       "data": {
         "scientificName": {
-          "id": "ursHxgIEtiPJ9kHxj0GVK",
           "label": "XYZ"
         },
         "currentStatus": {
-          "id": "Q_QRkIO9rFaMX4PCn1Yye",
           "label": "Pending"
         },
         "assignedTo": {
-          "id": "S2F-7rtjvfRaa2IRL4v5p",
           "label": "Tulika",
           "date": 1643068800000,
           "avatar": "type_13.png"
         },
         "lastUpdatedBy": {
-          "id": "5MadzA_5lgA_bzgG1HAX0",
           "label": "Gaurav",
           "date": 1649289600000,
           "avatar": "type_14.png"
         },
         "dueDate": {
-          "id": "h-XbsdIcuNM5ELXxQV3IG",
           "date": 1650758400000
         },
         "currentComment": {
-          "id": "Y8VaRKNDuY-eNfPth06Yg",
           "label": "Please start plants research"
         },
         "sourceDataBase": {
-          "id": "jG9aJMEw9n5pp1NxD0rNW",
           "label": "Plants Usfda Test"
         }
       }
