@@ -1,15 +1,18 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useAppDispatch } from '../hooks';
+
+import { getPlantData } from '../slices/plantDetail';
 
 import ImageLoader from './ImageLoader';
 
 const PlantUpdate = () => {
   const { state } = useLocation();
+  const dispatch = useAppDispatch();
   useEffect(() => {
     // Update the document title using the browser API
-    //dispatch(getPlantDetail(state.data));
+    dispatch(getPlantData(state.id));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    console.log(state.id);
   }, []);
 
   return (
@@ -599,3 +602,5 @@ const PlantUpdate = () => {
 };
 
 export default PlantUpdate;
+
+
