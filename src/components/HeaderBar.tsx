@@ -57,7 +57,7 @@ const HeaderBar = () => {
             <div className="col-xs-12 col-sm-12 col-md-3 col-lg-3 col-xl-3">
               <div className="rightColoum">
                 <div className="userInfo">
-                  <Link to="/account">
+                  <Link to="#">
                     <strong>{`${userDetails.firstName} ${userDetails.lastName}`}</strong>
                     <span>
                       <ImageLoader
