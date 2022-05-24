@@ -1,9 +1,17 @@
+import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 import ImageLoader from './ImageLoader';
+
 const PlantUpdate = () => {
   const { state } = useLocation();
-  console.log(state.data);
+  useEffect(() => {
+    // Update the document title using the browser API
+    //dispatch(getPlantDetail(state.data));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    console.log(state.id);
+  }, []);
+
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
