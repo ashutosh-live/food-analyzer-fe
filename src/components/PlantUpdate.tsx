@@ -1,20 +1,10 @@
-import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { useAppDispatch } from '../hooks';
-
-import { getPlantData } from '../slices/plantDetail';
 
 import ImageLoader from './ImageLoader';
 
 const PlantUpdate = () => {
   const { state } = useLocation();
-  const dispatch = useAppDispatch();
-  useEffect(() => {
-    // Update the document title using the browser API
-    dispatch(getPlantData(state.id));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
+  console.log(state.data);
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
@@ -602,5 +592,3 @@ const PlantUpdate = () => {
 };
 
 export default PlantUpdate;
-
-
