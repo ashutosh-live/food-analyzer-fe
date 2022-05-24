@@ -3,9 +3,6 @@ import { fetcher } from '.';
 export const additiveDashboardCount = () =>
   fetcher(`/additives/get-plant-count`, {
     method: 'GET',
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-    },
   })
     .then((response) => response.json())
     .then((data) => {

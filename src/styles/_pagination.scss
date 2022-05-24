@@ -1,14 +1,13 @@
-.pagination-section {
+.pagination-section{
     display: flex;
     flex-flow: wrap;
     align-items: center;
     justify-content: space-between;
-
-    .pagination {
-        padding: 0px;
-
-        li {
-            margin-right: 8px;
+    margin-bottom: 20px;
+    .pagination{
+        padding:0px;
+        li{
+            margin-right:8px;
             height: 40px;
             width: 40px;
             border-radius: 4px;
@@ -16,8 +15,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-
-            a {
+            a{                
                 color: #6A7587;
                 font-size: 0.75rem;
                 letter-spacing: 0;
@@ -26,31 +24,25 @@
                 display: block;
                 width: 100%;
                 height: 100%;
-            }
-
-            &.active {
-                background: #6A7587;
-
-                span {
-                    color: #fff;
+            }                        
+            &.active{
+                background:#6A7587;
+                span{
+                    color:#fff;
                     font-size: 0.75rem;
                 }
             }
-
-            &:hover {
-                background: #6A7587;
-
-                a {
-                    color: #fff;
+            &:hover{
+                background:#6A7587;
+                a{
+                    color:#fff;
                 }
             }
         }
     }
-
-    .moreBtn {
-        padding: 0px;
-
-        a {
+    .moreBtn{
+        padding:0px;
+        a{
             height: 40px;
             width: 150px;
             color: #FFFFFF;
@@ -61,12 +53,10 @@
             display: inline-block;
             line-height: 40px;
             border-radius: 4px;
-            background-color: #c4c8cf;
-
-            &:hover,
-            &.active {
-                background: #6A7587;
+            background-color: #c4c8cf;            
+            &:hover, &.active{
+                background:#6A7587;
             }
-        }
+        }        
     }
 }
