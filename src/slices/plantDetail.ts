@@ -5,6 +5,25 @@ import * as PlantDetailService from '../services/plantDetail';
 
 import { SERVICE_STATUS } from '../utils/types';
 
+interface PlantData {
+  id: number;
+  name: string;
+  scientific_name: string;
+  species: string;
+  genus: string;
+  family: string;
+  edible_rating: number;
+  description: string;
+  edible_parts: string;
+  source_database: string;
+  source_database_id: number;
+  status: number;
+  created_at: number;
+  created_by: number;
+  updated_at: number;
+  updated_by: number;
+}
+
 // Define a type for the slice state
 interface PlantDetail {
   status: SERVICE_STATUS;
