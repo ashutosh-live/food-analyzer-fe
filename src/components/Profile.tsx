@@ -3,11 +3,16 @@ import { IMAGE_CATEGORY } from '../utils/types';
 import { Link } from 'react-router-dom';
 import { useEffect } from 'react';
 
+import { useAppSelector, useAppDispatch } from '../hooks';
+
 const Profile = () => {
   useEffect(() => {
     // Update the document title using the browser API
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const userDetails = useAppSelector((state) => state.auth.userDetails);
+
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
@@ -24,7 +29,7 @@ const Profile = () => {
           </div>
           <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
             <div className="main-title">
-              <h1>Ashley Graham</h1>
+              <h1>{userDetails?.firstName || ''} {userDetails?.lastName || ''}</h1>
               <div className="rightPanel">
                 <ul className="action-btn">
                   <li>
@@ -53,15 +58,15 @@ const Profile = () => {
                 <ul className="profile-Listing">
                   <li className="colHalf">
                     <label>First name</label>
-                    <input type="text" name="" />
+                    <input type="text" name="" defaultValue={userDetails?.firstName || ''}/>
                   </li>
                   <li className="colHalf">
                     <label>Last name</label>
-                    <input type="text" name="" />
+                    <input type="text" name="" defaultValue={userDetails?.lastName || ''}/>
                   </li>
                   <li className="colHalf">
                     <label>Email</label>
-                    <input type="text" name="" />
+                    <input type="text" name="" defaultValue={userDetails?.email || ''}/>
                   </li>
                   <li className="colHalf">
                     <label>Phone</label>
