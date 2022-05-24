@@ -1,13 +1,10 @@
 import { useEffect } from 'react';
 
-import Background from '../assets/bg-main.jpg';
-import Shape from '../assets/shape.svg';
-
 import { forgotPassword, loginFailed, logout } from '../slices/auth';
-import { SERVICE_STATUS } from '../utils/types';
 import { useAppDispatch, useAppSelector } from '../hooks';
 
 import Copyright from './Copyright';
+import ImageLoader from './ImageLoader';
 
 const ForgotPassword = () => {
   const authStatus = useAppSelector((state) => state.auth.status);
@@ -38,9 +35,9 @@ const ForgotPassword = () => {
   return (
     <>
       <div className="mainBg-Section">
-        <img src={Background} className="fixedBg" alt=""/>
+      <ImageLoader name="bg-main.jpg" className="fixedBg" />
         <div className="loginBg-shapes">
-          <img src={Shape} alt=""/>
+        <ImageLoader name="shape.svg" />
         </div>	
         <div className="loginConatiner">		
           <form className="loginSection" onSubmit={handleSubmit}>

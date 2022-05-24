@@ -3,7 +3,7 @@ import { IMAGE_CATEGORY } from '../utils/types';
 import { Link } from 'react-router-dom';
 import { useEffect } from 'react';
 
-import { useAppSelector, useAppDispatch } from '../hooks';
+import { useAppSelector } from '../hooks';
 
 const Profile = () => {
   useEffect(() => {
