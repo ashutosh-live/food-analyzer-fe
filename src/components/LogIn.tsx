@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 
+import { useAppSelector, useAppDispatch } from '../hooks';
+import { clearError, login, loginFailed, logout } from '../slices/auth';
+import { SERVICE_STATUS } from '../utils/types';
+
 import Copyright from './Copyright';
 import ImageLoader from './ImageLoader';
-import { useAppSelector, useAppDispatch } from '../hooks';
-import { login, loginFailed, logout } from '../slices/auth';
-import { SERVICE_STATUS } from '../utils/types';
 
 type LocationState = {
   from: {
@@ -53,6 +54,17 @@ const SignIn = () => {
     }
   };
 
+  const handleEmail = (event: React.FocusEvent<HTMLInputElement>) => {
+    let email = event.target.value;
+    const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+
+    if (!emailRegex.test(email)) {
+      dispatch(loginFailed('Please enter a valid email'));
+    } else {
+      dispatch(clearError());
+    }
+  }
+
   const authStatus = useAppSelector((state) => state.auth.status);
   const errorMsg = useAppSelector((state) => state.auth.errorMsg);
 
@@ -67,7 +79,13 @@ const SignIn = () => {
           <h2 className="loginHead">Sign In</h2>
           <ul className="login-form">
             <li>
-              <input type="text" name="email" placeholder="Email*" />
+              <input onBlur={handleEmail} className={errorMsg && authStatus === SERVICE_STATUS.FAILED ? `error-Danger` : ''}  type="text" name="email" placeholder="Email*" />
+              {errorMsg && authStatus === SERVICE_STATUS.FAILED && (
+                <div className="tooltip-custom">
+                  <ImageLoader className="closeIcon" name="cross-white.svg" />
+                  <span className="tooltiptext">{errorMsg}</span>
+                </div>
+              )}
             </li>
             <li>
               <input type="password" name="password" placeholder="Password*" />
@@ -75,21 +93,10 @@ const SignIn = () => {
                 Forgot Password?
               </Link>
             </li>
-            <li>
-              <div className="checkbox">
-                <input type="checkbox" name="" id="one" />
-                <label htmlFor="one">Remember Me</label>
-              </div>
-            </li>
           </ul>
           {authStatus === SERVICE_STATUS.INPROGRESS && (
             <div className="spinner-border" role="status">
               <span className="visually-hidden">Loading...</span>
-            </div>
-          )}
-          {errorMsg && authStatus === SERVICE_STATUS.FAILED && (
-            <div className="alert-danger" role="alert">
-              {errorMsg}!
             </div>
           )}
 

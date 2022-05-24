@@ -22,7 +22,7 @@ export const login = (username: string, password: string) =>
     });
 
 export const forgotPassword = async (email: string) => {
-  const status = email == 'tulika@chetaksoftware.com';
+  const status = email;
   await new Promise((resolve) => setTimeout(resolve, 3000));
   return {
     errorMsg: !status ? 'Email not found' : '',
