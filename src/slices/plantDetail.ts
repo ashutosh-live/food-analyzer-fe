@@ -54,7 +54,7 @@ export const plantDetailSlice = createSlice({
       state.plantsData = {};
       state.status = SERVICE_STATUS.FAILED;
     },
-    getPlantDataSucceeded: (state, action: PayloadAction<PlantData | null>) => {
+    getPlantDataSucceeded: (state, action) => {
       state.plantsData = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
@@ -78,6 +78,8 @@ export const getPlantData =
     console.log(plantId);
     dispatch(getPlantDataInProgress());
     const response = await PlantDetailService.getPlantDetail(plantId);
+    console.log('I am here');
+    console.log(response.data);
     if (!response.status) {
       dispatch(getPlantDataFailed(response.message));
     } else {

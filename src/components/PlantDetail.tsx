@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../hooks';
 import { getPlantData } from '../slices/plantDetail';
@@ -8,14 +8,18 @@ import ImageLoader from './ImageLoader';
 const PlantDetail = () => {
   const { state } = useLocation();
   const plantId = state.id;
-  const dispatch = useAppDispatch();
   const plantsData = useAppSelector((state) => state.plantDetail.plantsData);
-  //console.log(plantsData);
+  const dispatch = useAppDispatch();
+  
   useEffect(() => {
     // Update the document title using the browser API
     dispatch(getPlantData(plantId));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  // };
+
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
@@ -32,12 +36,12 @@ const PlantDetail = () => {
                   />
                 </Link>
               </li>
-              <li>{`${plantsData.name}`}</li>
+              <li>{`${plantsData.name}` || ''}</li>
             </ul>
           </div>
           <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
             <div className="main-title">
-              <h1>{`${plantsData.name}`}</h1>
+              <h1>{`${plantsData.name}` || ''}</h1>
               <div className="rightPanel">
                 <ul className="action-btn">
                   <li>
@@ -100,7 +104,8 @@ const PlantDetail = () => {
                     <input
                       type="text"
                       name=""
-                      defaultValue={`${plantsData.name}`}
+                      value={`${plantsData.name || ''}`}
+                      onChange={() => {}}
                     />
                   </span>
                 </li>
@@ -110,7 +115,8 @@ const PlantDetail = () => {
                     <input
                       type="text"
                       name=""
-                      defaultValue={`${plantsData.family}`}
+                      value={`${plantsData.family || ''}`}
+                      onChange={() => {}}
                     />
                   </span>
                 </li>
@@ -126,7 +132,8 @@ const PlantDetail = () => {
                     <input
                       type="text"
                       name=""
-                      defaultValue={`${plantsData.edible_parts}`}
+                      value={`${plantsData.edible_parts || ''}`}
+                      onChange={() => {}}
                     />
                   </span>
                 </li>
@@ -136,7 +143,8 @@ const PlantDetail = () => {
                     <input
                       type="text"
                       name=""
-                      defaultValue={`${plantsData.edible_parts}`}
+                      value={`${plantsData.edible_parts || ''}`}
+                      onChange={() => {}}
                     />
                   </span>
                 </li>
@@ -146,7 +154,8 @@ const PlantDetail = () => {
                     <input
                       type="text"
                       name=""
-                      defaultValue={`${plantsData.edible_parts}`}
+                      value={`${plantsData.edible_parts || ''}`}
+                      onChange={() => {}}
                     />
                   </span>
                 </li>
@@ -156,7 +165,8 @@ const PlantDetail = () => {
                     <input
                       type="text"
                       name=""
-                      defaultValue={`${plantsData.edible_parts}`}
+                      value={`${plantsData.edible_parts || ''}`}
+                      onChange={() => {}}
                     />
                   </span>
                 </li>
@@ -166,7 +176,8 @@ const PlantDetail = () => {
                     <input
                       type="text"
                       name=""
-                      defaultValue={`${plantsData.edible_parts}`}
+                      value={`${plantsData.edible_parts || ''}`}
+                      onChange={() => {}}
                     />
                   </span>
                 </li>
@@ -178,7 +189,8 @@ const PlantDetail = () => {
                     <input
                       type="text"
                       name=""
-                      defaultValue={`${plantsData.edible_parts}`}
+                      value={`${plantsData.edible_parts || ''}`}
+                      onChange={() => {}}
                     />
                   </span>
                 </li>
@@ -188,7 +200,8 @@ const PlantDetail = () => {
                     <input
                       type="text"
                       name=""
-                      defaultValue={`${plantsData.edible_parts}`}
+                      value={`${plantsData.edible_parts || ''}`}
+                      onChange={() => {}}
                     />
                   </span>
                 </li>
@@ -198,7 +211,8 @@ const PlantDetail = () => {
                     <input
                       type="text"
                       name=""
-                      defaultValue={`${plantsData.edible_parts}`}
+                      value={`${plantsData.edible_parts || ''}`}
+                      onChange={() => {}}
                     />
                   </span>
                 </li>
@@ -208,7 +222,8 @@ const PlantDetail = () => {
                     <input
                       type="text"
                       name=""
-                      defaultValue={`${plantsData.edible_parts}`}
+                      value={`${plantsData.edible_parts || ''}`}
+                      onChange={() => {}}
                     />
                   </span>
                 </li>
@@ -218,7 +233,8 @@ const PlantDetail = () => {
                     <input
                       type="text"
                       name=""
-                      defaultValue={`${plantsData.edible_parts}`}
+                      value={`${plantsData.edible_parts || ''}`}
+                      onChange={() => {}}
                     />
                   </span>
                 </li>
@@ -226,7 +242,9 @@ const PlantDetail = () => {
                   <label>Remarks</label>
                   <span>
                     <textarea
-                      defaultValue={`${plantsData.description}`}
+                      onChange={() => {}}
+                      placeholder="Please start plant research"
+                      value={`${plantsData.description || ''}`}
                     ></textarea>
                   </span>
                 </li>
@@ -234,8 +252,9 @@ const PlantDetail = () => {
                   <label>Comment</label>
                   <span>
                     <textarea
+                      onChange={() => {}}
                       placeholder="Please start plant research"
-                      defaultValue={`${plantsData.description}`}
+                      value={`${plantsData.description || ''}`}
                     ></textarea>
                   </span>
                 </li>
