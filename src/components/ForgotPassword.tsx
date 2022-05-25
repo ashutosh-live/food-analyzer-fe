@@ -5,6 +5,7 @@ import { useAppDispatch, useAppSelector } from '../hooks';
 
 import Copyright from './Copyright';
 import ImageLoader from './ImageLoader';
+import { Link } from 'react-router-dom';
 
 const ForgotPassword = () => {
   const authStatus = useAppSelector((state) => state.auth.status);
@@ -46,6 +47,9 @@ const ForgotPassword = () => {
               <ul className="login-form">
                   <li>
                     <input type="text" name="email" placeholder="Email address"/>
+                  </li>
+                  <li>
+                    <Link to="/login" className="forgotPass" >Back to Login</Link>
                   </li> 		       		        
               </ul>
               <div className="btnSet">

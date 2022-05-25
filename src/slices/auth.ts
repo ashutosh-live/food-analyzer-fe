@@ -10,6 +10,9 @@ interface UserDetails {
   firstName: string;
   lastName: string;
   id: number;
+  phone: number;
+  address: string;
+  avatar: string;
   roleIds: number[];
   token: string;
 }

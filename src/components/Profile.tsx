@@ -70,11 +70,11 @@ const Profile = () => {
                   </li>
                   <li className="colHalf">
                     <label>Phone</label>
-                    <input type="text" name="" />
+                    <input type="text" name="" defaultValue={userDetails?.phone || ''}/>
                   </li>
                   <li>
                     <label>Address</label>
-                    <textarea></textarea>
+                    <textarea defaultValue={userDetails?.address || ''}></textarea>
                   </li>
                 </ul>
               </div>
