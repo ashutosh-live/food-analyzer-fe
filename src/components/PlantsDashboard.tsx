@@ -70,7 +70,7 @@ const PlantsDashboard = () => {
 
   const handleRowClick = (rowItem) => {
     console.log(rowItem);
-    navigate('/plant-update', { state: rowItem });
+    navigate('/plants/detail', { state: rowItem });
   };
 
   return (
