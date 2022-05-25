@@ -1,86 +1,193 @@
-.middle-wrapper{
+.middle-wrapper {
     float: left;
     width: 100%;
-    margin-top:15px;
+    margin-top: 15px;
     padding: 0 30px;
-    .main-title{
+
+    .filterDropdown {
+        position: absolute;
+        width: 100%;
+        padding: 10px 15px;
+        background: #fff;
+        border: 2px solid #E9E9E9;
+        border-radius: 0 0 8px 8px;
+        -webkit-border-radius: 0 0 8px 8px;
+        -moz-border-radius: 0 0 8px 8px;
+        border-top: none;
+        z-index: 9999;
+        top: 42px;
+
+        li {
+            display: block;
+
+            a {
+                color: #6C7789;
+                font-size: 16px;
+                letter-spacing: 0;
+                line-height: 37px;
+                display: block;
+
+                &:hover {
+                    color: #7FB541;
+                }
+            }
+        }
+    }
+
+    .main-title {
         display: flex;
         flex-flow: wrap;
         align-items: center;
         justify-content: space-between;
-        margin-bottom:25px;
-        @media screen and (max-width:1366px){ 
-            margin-bottom:20px;
+        margin-bottom: 25px;
+
+        @media screen and (max-width:1366px) {
+            margin-bottom: 20px;
         }
-        h1{
+
+        h1 {
             color: #262726;
             font-size: 1.938rem;
             font-weight: bold;
             letter-spacing: 0;
             line-height: 32px;
-            margin: 0;            
+            margin: 0;
         }
-        .toggleSwitches{            
-            position:relative; 
-            a{
+
+        .rightPanel {
+            padding: 0px;
+
+            label {
+                color: #6C7789;
+                font-size: 1.25rem;
+                font-weight: bold;
+                letter-spacing: 0;
+                margin-right: 7px;
+                margin-bottom: 0px;
+                line-height: 26px;
+            }
+
+            .btnError {
+                height: 40px;
+                width: 104px;
+                color: #FF6D3A;
+                font-family: 'PT Sans';
+                font-size: 1rem;
+                font-weight: bold;
+                letter-spacing: 0;
+                line-height: 20px;
+                text-align: center;
+                border: none;
+                border-radius: 8px;
+                background-color: #FFF7F5;
+            }
+
+            .action-btn {
+                padding: 0px;
+
+                li {
+                    float: left;
+                    margin-right: 5px;
+
+                    &:last-child {
+                        margin-right: 0px;
+                    }
+
+                    a {
+                        color: #7FB541;
+                        font-size: 1rem;
+                        letter-spacing: 0;
+                        line-height: 29px;
+                        text-align: center;
+                        display: inline-block;
+                        padding: 5px 20px;
+                        height: 40px;
+
+                        &:hover,
+                        &.active {
+                            border-radius: 4px;
+                            background-color: #7FB541;
+                            color: #fff;
+                        }
+                    }
+                }
+            }
+        }
+
+        .toggleSwitches {
+            position: relative;
+
+            a {
                 color: #6A7587;
                 font-size: 1rem;
                 font-weight: bold;
                 letter-spacing: 0;
                 line-height: 20px;
-                text-align: center;                
-                span{
+                text-align: center;
+
+                span {
                     float: right;
-                    margin-left:7px; 
-                    img{
-                        &.imgFirst{
-                            display:inline-block;
-                            opacity:1;
+                    margin-left: 7px;
+
+                    img {
+                        &.imgFirst {
+                            display: inline-block;
+                            opacity: 1;
                         }
-                        &.imghover{
-                            display:none;
-                            opacity:0;
+
+                        &.imghover {
+                            display: none;
+                            opacity: 0;
                         }
                     }
                 }
-                &:hover, &.active{
+
+                &:hover,
+                &.active {
                     color: #6EB724;
-                    span{
-                        img{
-                            &.imgFirst{
-                                display:none;
-                                opacity:0;
+
+                    span {
+                        img {
+                            &.imgFirst {
+                                display: none;
+                                opacity: 0;
                             }
-                            &.imghover{
-                                display:inline-block;
-                                opacity:1;
+
+                            &.imghover {
+                                display: inline-block;
+                                opacity: 1;
                             }
                         }
                     }
-                }        
+                }
             }
-        }        
+        }
     }
-    .dashboard-bar{
+
+    .dashboard-bar {
         display: flex;
         flex-flow: wrap;
         align-items: center;
         justify-content: space-between;
-        margin-top:0px;
+        margin-top: 0px;
         margin-bottom: 40px;
-        &.showBar{
-            display:none;        
+
+        &.showBar {
+            display: none;
         }
-        .blockSection{
-            flex:0 23.3%;
-            border-radius: 8px;    
-            background-color: #F0F4FF;   
-            &.active{
+
+        .blockSection {
+            flex: 0 23.3%;
+            border-radius: 8px;
+            background-color: #F0F4FF;
+
+            &.active {
                 box-shadow: 0px 0px 0px 2px #bdceff inset;
                 -webkit-box-shadow: 0px 0px 0px 2px #bdceff inset;
                 -moz-box-shadow: 0px 0px 0px 2px #bdceff inset;
-            }     
-            .block-first{
+            }
+
+            .block-first {
                 position: relative;
                 padding: 20px;
                 float: left;
@@ -89,19 +196,21 @@
                 align-items: center;
                 justify-content: start;
                 height: 120px;
-                .iconSet{
-                    position:absolute;
-                    left:19px;
-                    top:26px;
-                    width:42px;
-                    height:42px;
-                    background:#004CFF;  
+
+                .iconSet {
+                    position: absolute;
+                    left: 19px;
+                    top: 26px;
+                    width: 42px;
+                    height: 42px;
+                    background: #004CFF;
                     display: flex;
                     justify-content: center;
-                    align-items: center;  
-                    border-radius:100%;                  
+                    align-items: center;
+                    border-radius: 100%;
                 }
-                .count{
+
+                .count {
                     position: absolute;
                     right: 10px;
                     top: 10px;
@@ -111,29 +220,34 @@
                     display: flex;
                     align-items: center;
                     line-height: 12px;
-                    span{
+
+                    span {
                         margin-right: 3px;
                         line-height: 5px;
                     }
-                    label{
+
+                    label {
                         font-size: 0.625rem;
                         font-weight: bold;
                         letter-spacing: 0;
                         line-height: 13px;
-                        color:#FB745C;   
+                        color: #FB745C;
                     }
                 }
-                .blockHead{
-                    padding:0px 0 0px 57px;
+
+                .blockHead {
+                    padding: 0px 0 0px 57px;
                     margin-top: -6px;
-                    span{
+
+                    span {
                         color: #6C7789;
                         font-size: 1rem;
                         letter-spacing: 0;
                         line-height: 20px;
-                        display:block; 
+                        display: block;
                     }
-                    h2{
+
+                    h2 {
                         color: #262726;
                         display: block;
                         font-size: 2.438rem;
@@ -143,1603 +257,55 @@
                         margin: 3px 0 0 0;
                     }
                 }
-            }            
-            &.researchPending{
-                background-color:#F8F6FF;
-                .block-first{
-                    .iconSet{
-                        background:#9279FF;      
+            }
+
+            &.researchPending {
+                background-color: #F8F6FF;
+
+                .block-first {
+                    .iconSet {
+                        background: #9279FF;
                     }
-                    .count{
-                        label{
-                            color:#6EB724;
-                        } 
+
+                    .count {
+                        label {
+                            color: #6EB724;
+                        }
                     }
                 }
             }
-            &.researchComplete{
-                background-color:#F8FEEB;
-                .block-first{
-                    .iconSet{
-                        background:#6EB724;      
+
+            &.researchComplete {
+                background-color: #F8FEEB;
+
+                .block-first {
+                    .iconSet {
+                        background: #6EB724;
                     }
-                    .count{
-                        label{
-                            color:#6EB724;
-                        } 
+
+                    .count {
+                        label {
+                            color: #6EB724;
+                        }
                     }
                 }
             }
-            &.reworkPending{
+
+            &.reworkPending {
                 background-color: #FFF3F6;
-                .block-first{
-                    .iconSet{
-                        background:#EB557B;      
-                    }
-                    .count{
-                        label{
-                            color:#FB745C;
-                        } 
-                    }
-                }
-            }
-        }
-    }
-    .filterContainer{
-        display: flex;
-        flex-flow: wrap;
-        align-items: center;
-        justify-content: space-between;
-        margin-top: 22px;
-        margin-bottom: 40px;   
-        &.MT40{
-            margin-top:40px;
-        }  
-        .filterSection{
-            padding:0px; 
-            display: flex;
-            align-items: center;
-            .main-search{                
-                position:relative;    
-                input[type="text"]{
-                    width:322px;
-                    height:48px;  
-                    color: #6C7789;
-                    font-family: 'PT Sans';
-                    font-size: 1rem;
-                    letter-spacing: 0;
-                    line-height: 27px;       
-                    font-weight: 400;
-                    border-radius:8px;
-                }
-                button{
-                    position: absolute;
-                    top:8px;
-                    right:8px;
-                    height: 32px;
-                    width: 32px;
-                    border-radius: 4px;
-                    background-color: #7FB541;
-                    border: none;
-                    line-height: 13px;
-                    svg{
-                        margin-top:0px;  
-                    }
-                } 
-                .filterDropdown{
-                    position: absolute;
-                    width: 100%;
-                    padding: 10px 15px;
-                    background: #fff;
-                    border: 2px solid #E9E9E9;
-                    border-radius: 0 0 8px 8px;
-                    -webkit-border-radius: 0 0 8px 8px;
-                    -moz-border-radius: 0 0 8px 8px;
-                    border-top: none;
-                    z-index: 9999;
-                    top: 42px;   
-                    li{
-                        display:block;
-                        a{
-                            color: #6C7789;                          
-                            font-size: 16px;
-                            letter-spacing: 0;
-                            line-height: 37px;
-                            display:block;
-                            &:hover{
-                                color:#7FB541;
-                            }
-                        }
-                    }
-                }    
-            }
-            .filterBtn{                
-                position:relative; 
-                margin-left:16px;                      
-                button{
-                    background: #fff;
-                    line-height: 13px;
-                    height: 48px;
-                    width: 105px;
-                    border: 2px solid #E9E9E9;
-                    border-radius: 8px;  
-                    position:relative;                      
-                    label{
-                        color: #6C7789;                        
-                        font-size: 1rem;
-                        font-weight: bold;
-                        letter-spacing: 0;
-                        line-height: 27px;
-                        cursor:pointer;
-                    }
-                    span{
-                        img{
-                            &.imgFirst{
-                                display:inline-block;
-                                opacity:1;
-                            }
-                            &.imghover{
-                                display:none;
-                                opacity:0;
-                            }
-                        } 
-                    }
-                    .clearFilter{
-                        position: absolute;
-                        top: -10px;
-                        right: -10px;
-                        z-index:999; 
-                    }
-                    &:hover, &.active{
-                        border-color: #7FB541;   
-                        background-color: #F9F9F9;                     
-                        label{
-                            color: #7FB541;  
-                        }                        
-                        span{
-                            img{
-                                &.imgFirst{
-                                    display:none;
-                                    opacity:0;
-                                }
-                                &.imghover{
-                                    display:inline-block;
-                                    opacity:1;
-                                }
-                            } 
-                        }
-                    }
-                }    
-            }
-            .totalResults{
-                margin-left:16px;  
-                span{
-                    color: #262726;
-                    font-size: 1.563rem;
-                    font-weight: bold;
-                    letter-spacing: 0;
-                    line-height: 32px;
-                }
-            }
-        }
-        .results-right-side{
-            padding:0px;                         
-            .rightOption{
-                float: left;
-                width: 100%;
-                text-align: right;
-                margin: 0;
-                align-items: center;
-                display: flex;
-                li{
-                    float:left;
-                    margin-right:5px;
-                    position:relative;
-                    display: flex;
-                    align-items: center;
-                    &:last-child{
-                        margin-right:0px;
-                    }
-                    a{
-                        display:inline-block;                                                  
-                        span{
-                            img{
-                                &.imgFirst{
-                                    display:inline-block;
-                                    opacity:1;
-                                }
-                                &.imghover{
-                                    display:none;
-                                    opacity:0;
-                                }
-                            }  
-                        } 
-                        &:hover, &.active{
-                            span{
-                                img{
-                                    &.imgFirst{
-                                        display:none;
-                                        opacity:0;
-                                    }
-                                    &.imghover{
-                                        display:inline-block;
-                                        opacity:1;
-                                    }
-                                } 
-                            }
-                        }                                                                   
-                    }
-                    .user-image-timeline{
-                        opacity: 0;
-                        visibility: hidden;
-                        position: absolute;
-                        padding: 0;
-                        margin: 0;
-                        list-style: none;
-                        top: 60px;
-                        left: 50%;                        
-                        width: 344px;
-                        border-radius: 10px;
-                        z-index: 9999;
-                        transform: translate(-50%, -0%);      
-                        border: 1px solid #CDCFD3;
-                        background: linear-gradient(0deg, #F5F5FA 0%, rgba(254,254,255,0.99) 100%, #FFFFFF 100%);          
-                        -webkit-transition: all 0.3s ease;
-                        -moz-transition: all 0.3s ease;
-                        -ms-transition: all 0.3s ease;
-                        -o-transition: all 0.3s ease;
-                        transition: all 0.3s ease;                                        
-                        li{
-                            width:100%;
-                            &.item-timeline{
-                                &:nth-child(even){
-                                    &:before {
-                                        position: absolute;
-                                        top: -7px;
-                                        left:167px;
-                                        display: inline-block;
-                                        border-top:1px solid #CDCFD3;
-                                        border-right: 1px solid #CDCFD3;
-                                        width: 13px;
-                                        height: 13px;
-                                        transform: rotate(-45deg);
-                                        -webkit-transform: rotate(-45deg);
-                                        -moz-transform: rotate(-45deg);
-                                        background: white;
-                                        z-index: 1;
-                                        content: '';
-                                        @media screen and (max-width:1600px){
-                                            width: 10px;
-                                            height: 10px;
-                                            top: -5px;
-                                        }
-                                        @media screen and (max-width:1140px){
-                                            width: 15px;
-                                            height: 15px;
-                                            top: -8px;
-                                        }
-                                        @media screen and (max-width:480px){
-                                            right:90px;                         
-                                        }
-                                    }           
-                                }
-                                &:nth-child(odd){
-                                    &:before {
-                                        position: absolute;
-                                        top: 50px;
-                                        left: 8px;
-                                        display: inline-block;
-                                        border-top: 12px solid transparent;
-                                        border-right: 12px solid #fff;
-                                        border-bottom: 12px solid transparent;
-                                        border-right-color: #808080;
-                                        content: '';
-                                    }
-                                }       
-                            }
-                            .inner-content {
-                                margin: 0px;
-                                padding: 20px;
-                                float: left;
-                                width: 100%;
-                                .closeUpload{
-                                    display: block;
-                                    width: 26px;
-                                    right: 9px;
-                                    position: absolute;
-                                    z-index: 99999;
-                                    top: 9px;
-                                    @media screen and (max-width:1600px){
-                                        width: 20px;
-                                        right: 9px;                     
-                                        top: 7px;
-                                    }
-                                    img{
-                                        @media screen and (max-width:1600px){
-                                            width:20px;
-                                        }
-                                        @media screen and (max-width:1280px){
-                                            width:18px;
-                                        }
-                                    }
-                                }
-                                .imageDropper {
-                                    border-radius: 0;
-                                    float: left;
-                                    border: 0px;
-                                    text-align: center;
-                                    margin:0px 0;
-                                    width: 100%;
-                                    .dragDrop-img {
-                                        width: 100%;
-                                        float: left;
-                                        position: relative;                     
-                                        display: block !important;
-                                        .drop-uploadSec {
-                                            width: 100%;
-                                            background: #fff;
-                                            border: none;
-                                            border-radius:10px;
-                                            height: auto;
-                                            padding: 0;
-                                            display: block !important;
-                                            .dragImg-new{
-                                                width: 100%;
-                                                display: block;
-                                                margin-top: 15px;
-                                                @media screen and (max-width:1280px){
-                                                    margin-top: 10px;
-                                                }
-                                                img{
-                                                    @media screen and (max-width:1600px){
-                                                        width:90px;
-                                                    }
-                                                    @media screen and (max-width:1280px){
-                                                        width:80px;
-                                                    }
-                                                }
-                                            }
-                                            .drop-uploadText {
-                                                width: 100%;
-                                                float: left;                                          
-                                                text-align: center;                                                
-                                                opacity: 1;
-                                                line-height: 18px;                                                
-                                                border: 1px dashed #979797;
-                                                border-radius: 8px;
-                                                background-color: #FFFFFF;
-                                                height: 118px;
-                                                display: flex;
-                                                align-items: center;
-                                                justify-content: center;  
-                                                color: #6C7789;
-                                                font-size: 0.75rem;
-                                                letter-spacing: 0;
-                                                line-height: 19px;
-                                                text-align: center;                      
-                                            }
-                                            .drop-uploadBtn-Sec {
-                                                width: 100%;
-                                                float: left;
-                                                text-align: center;
-                                                ul{
-                                                    li{                                                        
-                                                        margin: 0px;
-                                                        text-align: center;
-                                                        width: 100%;
-                                                        float: left;
-                                                        .imageDropperNew{
-                                                            margin:15px 0px;
-                                                            float:left;
-                                                            width:100%;
-                                                        }
-                                                        a{                                                            
-                                                            border: none;
-                                                            width: 150px;
-                                                            height: 40px;
-                                                            padding: 0;
-                                                            border-radius: 4px;
-                                                            line-height: 40px;
-                                                            background: #7FB541;                                 
-                                                            .dropText{
-                                                                color: #FFFFFF;
-                                                                font-size: 1rem;
-                                                                font-weight: 600;
-                                                                letter-spacing: 0;
-                                                                line-height:39px;
-                                                                text-align: center;
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                            .divider{   
-                                                float: left;
-                                                width: 100%;
-                                                margin-bottom: 20px;
-                                                margin-top:0px;
-                                                span{
-                                                    color: #6C7789;
-                                                    font-size: 1.563rem;
-                                                    letter-spacing: 0;
-                                                    line-height: 32px;
-                                                    text-align: center;
-                                                    font-weight:400;
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    span{
-                        margin:0 6px;
-                        display:inline-block;   
-                        color: #6A7587;
-                        font-size: 0.875rem;
-                        font-weight: bold;
-                        letter-spacing: 0;
-                        line-height: 19px;                     
-                    }
-                    &:hover{
-                        .user-image-timeline{
-                            opacity:1; 
-                            visibility: visible;
-                            -webkit-transition: all 0.3s ease;
-                            -moz-transition: all 0.3s ease;
-                            -ms-transition: all 0.3s ease;
-                            -o-transition: all 0.3s ease;
-                            transition: all 0.3s ease;
-                        }
-                    }
-                }
-            }
-        }
-    }
-    .filter-listing{
-        float:left;
-        width:100%;
-        margin-bottom: 40px;
-        .filterType{
-            padding: 0px;
-            width: 100%;
-            margin:0px;
-            float:left;
-            li{
-                float: left;
-                margin-right: 1%;
-                width: 14%;                
-                &.bigCol{
-                  width:25%;  
-                  position:relative;
-                  &:after{
-                        content: "";
-                        position: absolute;
-                        left: 50%;
-                        top: 65%;
-                        width: 5px;
-                        background: #707070;
-                        height: 2px;
-                        transform: translate(-50%, -50%);  
-                        -webkit-transform: translate(-50%, -50%);  
-                        -moz-transform: translate(-50%, -50%);          
-                    }
-                }
-                &:last-child{
-                    margin-right:0px;
-                }
-                label{
-                    opacity: 0.5;
-                    color: #6C7789;
-                    font-size: 1rem;
-                    font-weight: bold;
-                    letter-spacing: 0;
-                    line-height:30px;
-                    float: left;
-                    width: 100%;
-                }
-                input[type="text"]{
-                    width: 48%;
-                    float: left;
-                    margin-right: 4%;
-                    font-size: 1rem;
-                    font-weight: 400;
-                    height:48px;
-                    color: #707070;
-                    border-radius:8px;
-                    -webkit-border-radius:8px;
-                    -moz-border-radius:8px;
-                    &:last-child{
-                        margin-right:0px;
-                    }
-                }
-                select{
-                    width: 100%;
-                    font-size: 1rem;
-                    font-weight: 400;
-                    color: #707070;
-                    height:48px;
-                    border-radius:8px;
-                    -webkit-border-radius:8px;
-                    -moz-border-radius:8px;
-                }                
-            }
-            &.additives-filter{
-                margin-top:32px; 
-                li{
-                    .reworkBtn{
-                        height: 48px;
-                        width: 164px;
-                        border: 2px solid #E9E9E9;
-                        border-radius: 8px;
-                        background-color: #F9F9F9;
-                        color: #262726;
-                        font-size: 16px;
-                        font-weight: bold;
-                        letter-spacing: 0;
-                        line-height: 27px;
-                        border-radius:8px;
-                        -webkit-border-radius:8px;
-                        -moz-border-radius:8px;
-                        text-align: center;
-                        &:hover{
-                            background-color:#7FB541;
-                            color:#fff;
-                            border-color:#7FB541;
-                        }
-                    }
-                }               
-            }
-        }
-    }
-    .bulk-uplaodType{
-        padding:0px;
-        display:flex;
-        align-items: center;
-        h1{
-            margin-right:25px;
-        }
-        .radio-panel{
-            padding:0px;
-        }
-    }
-    .rightPanel{
-        padding:0px;
-        label{
-            color: #6C7789;
-            font-size: 1.25rem;
-            font-weight: bold;
-            letter-spacing: 0;
-            margin-right:7px;
-            margin-bottom:0px;
-            line-height: 26px;
-        }
-        .btnError{
-            height: 40px;
-            width: 104px;
-            color: #FF6D3A;
-            font-family: 'PT Sans';
-            font-size: 1rem;
-            font-weight: bold;
-            letter-spacing: 0;
-            line-height: 20px;
-            text-align: center;
-            border:none;
-            border-radius: 8px;
-            background-color: #FFF7F5;
-        }
-        .action-btn{
-            padding:0px;
-            li{
-                float:left;
-                margin-right:5px;
-                &:last-child{
-                    margin-right:0px;
-                }
-                a{
-                    color: #7FB541;
-                    font-size: 1rem;
-                    letter-spacing: 0;
-                    line-height: 29px;
-                    text-align: center;
-                    display: inline-block;
-                    padding: 5px 20px;
-                    height: 40px;
-                    &:hover, &.active{
-                        border-radius: 4px;
-                        background-color: #7FB541;
-                        color:#fff;
-                    }
-                }
-            }
-        }
-    }
-}
 
+                .block-first {
+                    .iconSet {
+                        background: #EB557B;
+                    }
 
-.dashboard-form-container{
-    float:left;
-    width:100%;    
-    .plantsForm{
-        float:left;
-        width:100%;
-        display: flex;
-        .plantsSection{
-            float:left;
-            width:100%;            
-            &.colSmall{
-                flex: 0 46.5%;
-            }
-            &.colBig{
-                flex: 0 53.5%;
-            }
-            li{
-                float:left;
-                width:100%;
-                display: flex;
-                position: relative;
-                align-items: center;
-                margin-bottom: 25px;
-                label{
-                    width:110px;
-                    position:absolute;
-                    left:0px;      
-                    color: #73788E;                    
-                    font-size: 0.75rem;
-                    letter-spacing: 0;
-                    line-height: 20px;
-                    text-align: right;              
-                }
-                span{
-                    margin-left:130px;
-                    width: 100%;
-                    .galleryView{
-                        padding: 0px;
-                        position: relative;
-                        max-width: 204px;
-                        float: left;
-                        width: 100%;
-                        .addBtn{
-                            position: absolute;
-                            right: -55px;
-                            top: -6px;
-                            span{
-                                img{
-                                    &.imgFirst{
-                                        display:inline-block;
-                                        opacity:1;
-                                    }
-                                    &.imghover{
-                                        display:none;
-                                        opacity:0;
-                                    }
-                                }  
-                            }
-                            &:hover{
-                                span{
-                                    img{
-                                        &.imgFirst{
-                                            display:none;
-                                            opacity:0;
-                                        }
-                                        &.imghover{
-                                            display:inline-block;
-                                            opacity:1;
-                                        }
-                                    }   
-                                }
-                            }
-
-                        }
-                        .plants-bigPhoto{
-                            padding:0px;
-                            float:left;
-                            width:100%;
-                            margin-bottom:15px;
-                            img{
-                                width: 100%;
-                                max-width: 204px;
-                                border-radius: 5px;
-                                max-height: 128px;
-                            }
-                        }
-                        .plants-thumbnail{
-                            padding:0px;
-                            float:left;
-                            width:100%;
-                            margin-bottom:0px;
-                            span{
-                                width: 28.66%;
-                                margin-left: 0px;                                
-                                margin-right:7%;
-                                float: left;
-                                &:last-child{
-                                    margin-right:0px;
-                                }
-                                img{
-                                    width: 100%;
-                                    border-radius: 5px;
-                                    height: 54px;
-                                }
-                            }
+                    .count {
+                        label {
+                            color: #FB745C;
                         }
                     }
-                    input[type="text"], 
-                    input[type="email"],  
-                    input[type="password"]{
-                        width: 100%;
-                        max-width: 321px;
-                        height:38px;
-                        box-shadow: none;
-                        -webkit-box-shadow: none;
-                        -moz-box-shadow: none;
-                        font-size: 0.75rem;
-                        font-weight: bold;
-                        letter-spacing: 0;
-                        color:#73788E;
-                        line-height: 20px;
-                        border-radius:4px;
-                        -webkit-border-radius:4px;
-                        -moz-border-radius:4px;
-                        border:none;  
-                        display: block;                                            
-                        padding:5px 15px;                        
-                        box-sizing: border-box;
-                        background-color: #F5F5FA;
-                        outline:none;
-                        &:focus{                            
-                            color:#73788E; 
-                        }
-                        &:focus::placeholder{                            
-                            color:#73788E; 
-                        }
-                        &:focus:-ms-input-placeholder{                            
-                            color:#73788E; 
-                        }
-                        &:focus::-ms-input-placeholder{                            
-                            color:#73788E; 
-                        } 
-                    } 
-                    textarea{
-                        box-shadow: none;
-                        -webkit-box-shadow: none;
-                        -moz-box-shadow: none;
-                        color: #7FB541;    
-                        font-size: 0.75rem;
-                        max-width:555px;
-                        font-family: 'PT Sans';
-                        font-weight:700; 
-                        border-radius:4px;
-                        -webkit-border-radius:4px;
-                        -moz-border-radius:4px;
-                        border:none;  
-                        display: block;
-                        width: 100%;
-                        height:175px;
-                        padding:10px 15px;
-                        background: #F5F5FA;
-                        box-sizing: border-box;
-                        outline:none;  
-                        resize: none;
-                    }                      
-                }
-                &.topAlign{
-                    align-items: start;
                 }
             }
         }
     }
-}
-.small-title{
-    float:left;
-    width:100%;       
-    h2{
-        color: #262726;
-        margin:0px;          
-        font-size: 1.563rem;
-        font-weight: bold;
-        letter-spacing: 0.3px;
-        line-height: 32px;
-    }
-}
-.plantsParts-container{
-    float:left;
-    width:100%;      
-    .add-functionalities{
-        float: left;
-        width: 100%;
-        margin: 40px 0 120px;   
-        &.additivesFunctionalities{
-            margin: 40px 0 40px;   
-        }    
-        .small-title{
-            float:left;
-            width:100%;                   
-            h2{
-                color: #262726;
-                margin:0px;          
-                font-size: 1.25rem;
-                font-weight: bold;
-                letter-spacing: 0.3px;
-                line-height: 24px;
-                display: inline-block;
-                margin-right: 5px;
-            }
-            .addBtn{
-                display:inline-block;
-                span{
-                    img{
-                        &.imgFirst{
-                            display:inline-block;
-                            opacity:1;
-                        }
-                        &.imghover{
-                            display:none;
-                            opacity:0;
-                        }
-                    }  
-                }
-                &:hover{
-                    span{
-                        img{
-                            &.imgFirst{
-                                display:none;
-                                opacity:0;
-                            }
-                            &.imghover{
-                                display:inline-block;
-                                opacity:1;
-                            }
-                        }   
-                    }
-                }
-
-            }
-        } 
-        .formListing-block{
-            float:left;
-            width:100%;      
-            margin-top:30px;
-            .formSection-New{
-                display:flex; 
-                flex-flow: wrap;
-                .formListing{
-                    flex: 0 46.5%;
-                    li{
-                        float:left;
-                        width:100%;
-                        display: flex;
-                        position: relative;
-                        align-items: center;
-                        margin-bottom: 25px;
-                        label{
-                            width:110px;
-                            position:absolute;
-                            left:0px;      
-                            color: #73788E;
-                            font-family: 'PT Sans';
-                            font-size: 0.75rem;
-                            letter-spacing: 0;
-                            line-height: 20px;
-                            text-align: right;     
-                            &.lineHeight{
-                                line-height: 15px;
-                            }         
-                        }
-                        span{
-                            margin-left:130px;
-                            width: 100%;                        
-                            input[type="text"], 
-                            input[type="email"],  
-                            input[type="password"]{
-                                width: 100%;
-                                max-width: 321px;
-                                height:38px;
-                                box-shadow: none;
-                                -webkit-box-shadow: none;
-                                -moz-box-shadow: none;
-                                font-size: 0.75rem;
-                                font-weight: bold;
-                                letter-spacing: 0;
-                                color:#73788E;
-                                line-height: 20px;
-                                border-radius:4px;
-                                -webkit-border-radius:4px;
-                                -moz-border-radius:4px;
-                                border:none;  
-                                display: block;                                            
-                                padding:5px 15px;                        
-                                box-sizing: border-box;
-                                background-color: #F5F5FA;
-                                outline:none;
-                                &:focus{                            
-                                    color:#73788E; 
-                                }
-                                &:focus::placeholder{                            
-                                    color:#73788E; 
-                                }
-                                &:focus:-ms-input-placeholder{                            
-                                    color:#73788E; 
-                                }
-                                &:focus::-ms-input-placeholder{                            
-                                    color:#73788E; 
-                                } 
-                            } 
-                            textarea{
-                                box-shadow: none;
-                                -webkit-box-shadow: none;
-                                -moz-box-shadow: none;
-                                color: #73788E;    
-                                font-size: 0.75rem;
-                                max-width:555px;
-                                font-family: 'PT Sans';
-                                font-weight:700; 
-                                border-radius:4px;
-                                -webkit-border-radius:4px;
-                                -moz-border-radius:4px;
-                                border:none;  
-                                display: block;
-                                width: 100%;
-                                height:175px;
-                                padding:10px 15px;
-                                background: #F5F5FA;
-                                box-sizing: border-box;
-                                outline:none;  
-                                resize: none;
-                            }
-                            select{
-                                box-shadow: none;
-                                -webkit-box-shadow: none;
-                                -moz-box-shadow: none;
-                                color: #73788E;    
-                                font-size: 0.75rem;
-                                font-family: 'PT Sans';
-                                font-weight:700; 
-                                border-radius:4px;
-                                -webkit-border-radius:4px;
-                                -moz-border-radius:4px;
-                                border:none;  
-                                display: block;
-                                width: 100%;
-                                max-width: 321px;
-                                height:38px;
-                                padding:5px 35px 5px 15px ;
-                                background:#F5F5FA url(assets/down-arrow.png) no-repeat 95% 16px;
-                                background-size: 10px;
-                                box-sizing: border-box;
-                                outline:none;
-                                appearance: none;
-                                -webkit-appearance: none;
-                                -moz-appearance: none;
-                                &:focus{                            
-                                    color:#73788E; 
-                                }
-                                &:focus::placeholder{                                
-                                    color:#73788E; 
-                                }
-                                &:focus:-ms-input-placeholder{                                
-                                    color:#73788E; 
-                                }
-                                &:focus::-ms-input-placeholder{                                
-                                    color:#73788E; 
-                                }
-                            }                      
-                        }
-                        &.topAlign{
-                            align-items: start;
-                        }
-                    }
-                }   
-            }              
-            .action-btn{
-                margin-right: 287px;
-                margin-top: 15px;
-                display: flex;
-                margin-bottom: 80px;
-                justify-content: end;
-                li{
-                    float:left;
-                    margin-right:5px;
-                    &:last-child{
-                        margin-right:0px;
-                    }
-                    a{
-                        color: #7FB541;
-                        font-size: 1rem;
-                        letter-spacing: 0;
-                        line-height: 29px;
-                        text-align: center;
-                        display: inline-block;
-                        padding: 5px 20px;
-                        height: 40px;
-                        &:hover, &.active{
-                            border-radius: 4px;
-                            background-color: #7FB541;
-                            color:#fff;
-                        }
-                    }
-                }
-            }
-        }        
-    }                  
-}
-.plantsTabs-container{
-    float:left;
-    width:100%;
-    margin-top:55px;
-    background:#F5F7FB;
-    border-radius: 16px;
-    padding-bottom: 65px;
-    .plantsListing{
-        float: left;
-        width: 100%;
-        margin:52px 0;        
-        padding: 0 56px;
-        li{
-            margin-right:10px;  
-            float:left;               
-            &:last-child{
-                margin-right:0px; 
-            }
-            a{
-                border:none;
-                padding:2px 10px;  
-                min-width:95px;   
-                background:#EBF0F7;    
-                cursor: pointer;  
-                border-radius:80px;
-                -webkit-border-radius:80px;
-                -moz-border-radius:80px;
-                -ms-border-radius:80px;
-                -o-border-radius:80px;
-                height:45px;                
-                display: inline-block;
-                transition: none;
-                text-decoration: none;   
-                color: #73788E;
-                font-size:0.8rem;
-                font-weight: bold;
-                letter-spacing: 0.15px;
-                line-height:41px;      
-                position:relative;              
-                text-align: center;
-                &:hover{
-                    background:#FFFFFF; 
-                    color:#69778B;   
-                } 
-                &.active{
-                    padding:2px 5px 2px 20px;
-                    background:#FFFFFF; 
-                    color:#69778B;  
-                    &:after{
-                        content: "";
-                        width:17px;
-                        margin-left: 0;
-                        height: 17px;
-                        background: url(assets/greentick.svg) no-repeat 0px 0px;                       
-                        background-size: 100%;                      
-                        left:20px;
-                        top: 14px;
-                         position: absolute;  
-                        transition: all 0.5s ease;
-                        -webkit-transition: all 0.5s ease;
-                        -moz-transition: all 0.5s ease;
-                        -ms-transition: all 0.5s ease;
-                        -o-transition: all 0.5s ease;
-                    } 
-                } 
-            }
-        }
-    }     
-} 
-.plantsTabs{
-    float: left;
-    width: 94%;
-    margin: 0 3%;
-    .nav{
-        display: flex;
-        flex-wrap: wrap;
-        padding-left: 0;
-        margin-bottom: 0;
-        list-style: none;                    
-        justify-content: center;
-        border: none;
-        .nav-link{
-            color: #69778B;
-            font-size: 16px;
-            letter-spacing: 0;
-            line-height: 20px;
-            text-align: center;
-            padding:25px 50px;
-            border-radius: 16px 16px 0 0;
-            border: none;
-            &.active{
-                font-weight:bold;
-            }
-        }
-    }
-    .tab-content{
-        background: #fff;
-        border-radius: 16px;
-        float: left;
-        width: 100%;
-        padding: 56px 48px;
-        .tabsDetail-container{
-            float: left;
-            width: 100%;      
-            display: flex;
-            justify-content: space-between;                 
-            .tabsListing{
-                flex: 0 49%; 
-                li{
-                    float:left;
-                    width:100%;
-                    position: relative;                    
-                    margin-bottom:28px;
-                    &:last-child{
-                        margin-bottom:0px;     
-                    }                                
-                    label{
-                        color: #73788E;
-                        font-family: 'PT Sans';
-                        font-size: 12px;
-                        letter-spacing: 0;
-                        line-height: 20px;
-                        text-align: left;
-                        width: 100%;
-                        margin-bottom:10px;                                                 
-                    }                                        
-                    input[type="text"], 
-                    input[type="email"],  
-                    input[type="password"]{
-                        width: 100%;                        
-                        height:38px;
-                        box-shadow: none;
-                        -webkit-box-shadow: none;
-                        -moz-box-shadow: none;
-                        font-size: 12px;
-                        font-weight: bold;
-                        letter-spacing: 0;
-                        color:#73788E;
-                        line-height: 20px;
-                        border-radius:4px;
-                        -webkit-border-radius:4px;
-                        -moz-border-radius:4px;
-                        border:none;  
-                        display: block;                                            
-                        padding:5px 15px;                        
-                        box-sizing: border-box;
-                        background-color: #F5F5FA;
-                        outline:none;
-                        &:focus{                            
-                            color:#73788E; 
-                        }
-                        &:focus::placeholder{                            
-                            color:#73788E; 
-                        }
-                        &:focus:-ms-input-placeholder{                            
-                            color:#73788E; 
-                        }
-                        &:focus::-ms-input-placeholder{                            
-                            color:#73788E; 
-                        } 
-                    } 
-                    textarea{
-                        box-shadow: none;
-                        -webkit-box-shadow: none;
-                        -moz-box-shadow: none;
-                        color: #73788E;    
-                        font-size: 14px;                        
-                        font-family: 'PT Sans';
-                        font-weight:700; 
-                        border-radius:4px;
-                        -webkit-border-radius:4px;
-                        -moz-border-radius:4px;
-                        border:none;  
-                        display: block;
-                        width: 100%;
-                        height:93px;
-                        padding:10px 15px;
-                        background: #F5F5FA;
-                        box-sizing: border-box;
-                        outline:none;  
-                        resize: none;
-                        &.longInput{
-                            height:253px;
-                        }
-                    }
-                    select{
-                        box-shadow: none;
-                        -webkit-box-shadow: none;
-                        -moz-box-shadow: none;
-                        color: #73788E;    
-                        font-size: 14px;
-                        font-family: 'PT Sans';
-                        font-weight:700; 
-                        border-radius:4px;
-                        -webkit-border-radius:4px;
-                        -moz-border-radius:4px;
-                        border:none;  
-                        display: block;
-                        width: 100%;                        
-                        height:38px;
-                        padding:5px 35px 5px 15px ;
-                        background:#F5F5FA url(assets/down-arrow.png) no-repeat 95% 16px;
-                        background-size: 10px;
-                        box-sizing: border-box;
-                        outline:none;
-                        appearance: none;
-                        -webkit-appearance: none;
-                        -moz-appearance: none;
-                        &:focus{                            
-                            color:#73788E; 
-                        }
-                        &:focus::placeholder{                                
-                            color:#73788E; 
-                        }
-                        &:focus:-ms-input-placeholder{                                
-                            color:#73788E; 
-                        }
-                        &:focus::-ms-input-placeholder{                                
-                            color:#73788E; 
-                        }
-                    }                                          
-                    &.topAlign{
-                        align-items: start;
-                    }
-                    .pagination{
-                        padding:0px;
-                        li{
-                            margin-right:8px;
-                            height: 40px;
-                            width: 40px;
-                            border-radius: 4px;
-                            margin-bottom:0px;
-                            background-color: #F4F7F6;
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            a{                
-                                color: #6A7587;
-                                font-size: 0.75rem;
-                                letter-spacing: 0;
-                                line-height: 40px;
-                                text-align: center;
-                                display: block;
-                                width: 100%;
-                                height: 100%;
-                            }                        
-                            &.active{
-                                background:#6A7587;
-                                span{
-                                    color:#fff;
-                                    font-size: 0.75rem;
-                                }
-                            }
-                            &:hover{
-                                background:#6A7587;
-                                a{
-                                    color:#fff;
-                                }
-                            }
-                        }
-                    }
-                }                         
-            }
-        }
-    }
-}
-.additiveDetails-tabs{
-    float:left;
-    width:100%;   
-    .plantsTabs{
-        float: left;
-        width: 100%;
-        margin: 0;
-        .nav{
-            justify-content: left;
-            .nav-link{
-                font-size:20px;   
-                &.active{
-                    background:#F5F7FB;
-                    font-size:20px;     
-                }
-            }
-        }        
-        .tab-content{
-            background: #F5F7FB;
-            border-radius: 0 16px 16px 16px;
-            padding: 40px 54px 60px;
-            .plantsSection{
-                float:left;
-                width:100%;            
-                &.colSmall{
-                    flex: 0 40%;
-                }
-                &.colBig{
-                    flex: 0 60%;
-                }
-                li{
-                    float:left;
-                    width:100%;
-                    display: flex;
-                    position: relative;
-                    align-items: center;
-                    margin-bottom: 25px;
-                    &:last-child{
-                        margin-bottom:0px;     
-                    }
-                    label{
-                        width:110px;
-                        position:absolute;
-                        left:0px;      
-                        color: #73788E;                    
-                        font-size: 0.75rem;
-                        letter-spacing: 0;
-                        line-height: 20px;
-                        text-align: right;              
-                    }
-                    span{
-                        margin-left:130px;
-                        width: 100%;                        
-                        input[type="text"], 
-                        input[type="email"],  
-                        input[type="password"]{
-                            width: 100%;
-                            max-width: 321px;
-                            height:38px;
-                            box-shadow: none;
-                            -webkit-box-shadow: none;
-                            -moz-box-shadow: none;
-                            font-size: 0.75rem;
-                            font-weight: bold;
-                            letter-spacing: 0;
-                            color:#73788E;
-                            line-height: 20px;
-                            border-radius:4px;
-                            -webkit-border-radius:4px;
-                            -moz-border-radius:4px;
-                            border:none;  
-                            display: block;                                            
-                            padding:5px 15px;                        
-                            box-sizing: border-box;
-                            background-color: #fff;
-                            outline:none;
-                            &:focus{                            
-                                color:#73788E; 
-                            }
-                            &:focus::placeholder{                            
-                                color:#73788E; 
-                            }
-                            &:focus:-ms-input-placeholder{                            
-                                color:#73788E; 
-                            }
-                            &:focus::-ms-input-placeholder{                            
-                                color:#73788E; 
-                            } 
-                        } 
-                        textarea{
-                            box-shadow: none;
-                            -webkit-box-shadow: none;
-                            -moz-box-shadow: none;
-                            color: #73788E;    
-                            font-size: 0.75rem;
-                            max-width:555px;
-                            font-family: 'PT Sans';
-                            font-weight:700; 
-                            border-radius:4px;
-                            -webkit-border-radius:4px;
-                            -moz-border-radius:4px;
-                            border:none;  
-                            display: block;
-                            width: 100%;
-                            height:225px;
-                            padding:10px 15px;
-                            background: #fff;
-                            box-sizing: border-box;
-                            outline:none;  
-                            resize: none;
-                        }                      
-                    }
-                    &.topAlign{
-                        align-items: start;
-                    }
-                }
-            }
-        }        
-    } 
-} 
-.additivesContanier{
-    margin-bottom:50px;
-    .add-functionalities{
-        margin: 40px 0 40px;
-        .small-title{
-            margin-bottom: 30px;      
-        }   
-    }
-    .plantsTabs-container{
-        margin-top: 0;
-        margin-bottom: 48px;
-        padding: 45px 58px 58px 58px;
-        .plantsListing-block{
-            float:left;
-            width:100%;              
-            margin-top: 20px;
-            .block-Section{
-                float:left;
-                width:100%;  
-                margin-bottom:48px;
-                h3{
-                    color: #262726;
-                    font-size: 1rem;
-                    font-weight: bold;
-                    letter-spacing: 0;
-                    line-height: 32px;
-                    margin: 0 0 10px;  
-                    float:left;
-                    width:100%;                
-                }
-                .plantsListing{
-                    margin: 0;
-                    padding: 0;       
-                }
-            }
-            .plantsTabs {
-                float: left;
-                width: 100%;
-                margin: 0;
-                .rightbtn-Section{
-                    padding: 0px;
-                    float: right;
-                    margin-top: 50px;
-                    width: 100%;
-                    text-align: right;                    
-                    .action-btn{
-                        padding:0px;
-                        display:inline-block;     
-                        li{
-                            float:left;
-                            margin-right:5px;
-                            &:last-child{
-                                margin-right:0px;
-                            }
-                            a{
-                                color: #7FB541;
-                                font-size: 1rem;
-                                letter-spacing: 0;
-                                line-height: 29px;
-                                text-align: center;
-                                display: inline-block;
-                                padding: 5px 20px;
-                                height: 40px;
-                                &:hover, &.active{
-                                    border-radius: 4px;
-                                    background-color: #7FB541;
-                                    color:#fff;
-                                }
-                            }
-                        }
-                    }
-                } 
-            }
-        } 
-        .table-wrapper{
-            .table-formating{
-                &.tableSmall{
-                    width: 100%;
-                    thead{
-                        tr{
-                            th{
-                                &:first-child{
-                                    padding: 10px 30px;
-                                    width:auto;
-                                }         
-                            }
-                        } 
-                    }
-                    tbody{
-                        tr{
-                            td{
-                                &:first-child{
-                                    text-align:left;
-                                    padding: 10px 30px;
-                                } 
-                                border-bottom:1px solid rgba(233,233,233,0.4);        
-                            }
-                        } 
-                    } 
-                }
-            }    
-        } 
-    }
-} 
-.plantReplacement-Block{
-    margin-top: 15px;
-    margin-bottom: 55px;
-    float: left;
-    width: 100%;
-    .filterSection{
-        padding:0px; 
-        display: flex;
-        align-items: center;
-        h2{
-            color: #262726;            
-            font-size: 20px;
-            font-weight: bold;
-            letter-spacing: 0;
-            margin-right: 15px;
-            margin-bottom: 0px;
-            line-height: 26px;
-        }
-        .main-search{                
-            position:relative;    
-            input[type="text"]{
-                width:322px;
-                height:48px;  
-                color: #6C7789;
-                font-family: 'PT Sans';
-                font-size: 1rem;
-                letter-spacing: 0;
-                line-height: 27px;       
-                font-weight: 400;
-                border-radius:8px;
-            }
-            button{
-                position: absolute;
-                top:8px;
-                right:8px;
-                height: 32px;
-                width: 32px;
-                border-radius: 4px;
-                background-color: #7FB541;
-                border: none;
-                line-height: 13px;
-                svg{
-                    margin-top:0px;  
-                }
-            } 
-            .filterDropdown{
-                position: absolute;
-                width: 100%;
-                padding: 10px 15px;
-                background: #fff;
-                border: 2px solid #E9E9E9;
-                border-radius: 0 0 8px 8px;
-                -webkit-border-radius: 0 0 8px 8px;
-                -moz-border-radius: 0 0 8px 8px;
-                border-top: none;
-                z-index: 9999;
-                top: 42px;   
-                li{
-                    display:block;
-                    a{
-                        color: #6C7789;                          
-                        font-size: 16px;
-                        letter-spacing: 0;
-                        line-height: 37px;
-                        display:block;
-                        &:hover{
-                            color:#7FB541;
-                        }
-                    }
-                }
-            }    
-        }
-        .categorySelect{
-            padding:0px;
-            margin-left:15px; 
-            select{
-                width: 100%;
-                min-width:231px;   
-                font-size: 1rem;
-                font-weight: 400;
-                color: #707070;
-                height: 48px;
-                border-radius: 8px;
-                -webkit-border-radius: 8px;
-                -moz-border-radius: 8px;
-            } 
-        }
-    }    
 }
