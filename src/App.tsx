@@ -17,10 +17,10 @@ const App = () => (
       <Route path="/login" element={<LogIn />} />
       <Route path="/forgotPassword" element={<ForgotPassword />} />
       <Route element={<PrivateLayout />}>
-        <Route path="/" element={<Navigate to="/plants-dashboard" replace />} />
-        <Route path="/plants-dashboard" element={<PlantsDashboard />} />
-        <Route path="/plant-update" element={<PlantUpdate />} />
-        <Route path="/additives-dashboard" element={<AdditivesDashboard />} />
+        <Route path="/" element={<Navigate to="/plants/dashboard" replace />} />
+        <Route path="/plants/dashboard" element={<PlantsDashboard />} />
+        <Route path="/plants/detail" element={<PlantUpdate />} />
+        <Route path="/additives/dashboard" element={<AdditivesDashboard />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="*" element={<NotFound />} />
       </Route>
