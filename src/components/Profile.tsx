@@ -29,7 +29,9 @@ const Profile = () => {
           </div>
           <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
             <div className="main-title">
-              <h1>{userDetails?.firstName || ''} {userDetails?.lastName || ''}</h1>
+              <h1>
+                {userDetails?.firstName || ''} {userDetails?.lastName || ''}
+              </h1>
               <div className="rightPanel">
                 <ul className="action-btn">
                   <li>
@@ -58,23 +60,41 @@ const Profile = () => {
                 <ul className="profile-Listing">
                   <li className="colHalf">
                     <label>First name</label>
-                    <input type="text" name="" defaultValue={userDetails?.firstName || ''}/>
+                    <input
+                      type="text"
+                      name=""
+                      defaultValue={userDetails?.firstName || ''}
+                    />
                   </li>
                   <li className="colHalf">
                     <label>Last name</label>
-                    <input type="text" name="" defaultValue={userDetails?.lastName || ''}/>
+                    <input
+                      type="text"
+                      name=""
+                      defaultValue={userDetails?.lastName || ''}
+                    />
                   </li>
                   <li className="colHalf">
                     <label>Email</label>
-                    <input type="text" name="" defaultValue={userDetails?.email || ''}/>
+                    <input
+                      type="text"
+                      name=""
+                      defaultValue={userDetails?.email || ''}
+                    />
                   </li>
                   <li className="colHalf">
                     <label>Phone</label>
-                    <input type="text" name="" defaultValue={userDetails?.phone || ''}/>
+                    <input
+                      type="text"
+                      name=""
+                      defaultValue={userDetails?.phone || ''}
+                    />
                   </li>
                   <li>
                     <label>Address</label>
-                    <textarea defaultValue={userDetails?.address || ''}></textarea>
+                    <textarea
+                      defaultValue={userDetails?.address || ''}
+                    ></textarea>
                   </li>
                 </ul>
               </div>
