@@ -12,16 +12,16 @@ interface PlantData {
   species: string;
   genus: string;
   family: string;
-  edible_rating: number;
+  edibleRating: string;
   description: string;
   edible_parts: string;
-  source_database: string;
-  source_database_id: number;
+  sourceDatabase: string;
+  sourceDatabase_id: number;
   status: number;
-  created_at: number;
-  created_by: number;
-  updated_at: number;
-  updated_by: number;
+  createdAt: number;
+  createdBy: number;
+  updatedAt: number;
+  updatedBy: number;
 }
 
 // Define a type for the slice state
@@ -29,7 +29,7 @@ interface PlantDetail {
   status: SERVICE_STATUS;
   errorMsg: string;
   successMsg: string;
-  plantsData: Record<string, unknown>;
+  plantsData: PlantData | Record<string, unknown>;
 }
 
 // Define the initial state using that type
@@ -54,7 +54,7 @@ export const plantDetailSlice = createSlice({
       state.plantsData = {};
       state.status = SERVICE_STATUS.FAILED;
     },
-    getPlantDataSucceeded: (state, action) => {
+    getPlantDataSucceeded: (state, action: PayloadAction<PlantData | null>) => {
       state.plantsData = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
@@ -81,7 +81,7 @@ export const getPlantData =
     if (!response.status) {
       dispatch(getPlantDataFailed(response.message));
     } else {
-      dispatch(getPlantDataSucceeded(response));
+      dispatch(getPlantDataSucceeded(response.data));
     }
   };
 
