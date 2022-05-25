@@ -127,9 +127,9 @@ export const getPlantFilters = () => async (dispatch: AppDispatch) => {
 };
 
 export const getPlantsGridData = (filters) => async (dispatch: AppDispatch) => {
-  console.log(filters);
   dispatch(plantsGridDataInProgress());
   const response = await PlantService.plantsGridData();
+  console.log(response);
   if (!response.status) {
     dispatch(plantsGridDataFailed(response.message));
   } else {

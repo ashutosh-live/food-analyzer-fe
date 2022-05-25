@@ -30,9 +30,9 @@ const DataGridCell = ({
         <SpecificStory cellData={cellData} dateFormat={dateFormat} />
       ) : (
         <div>
-          {cellData.date
+          {cellData?.date
             ? format(cellData.date, dateFormat || '')
-            : cellData.label}
+            : cellData?.label || ''}
         </div>
       )}
     </td>
@@ -102,7 +102,7 @@ const DataGridRecords = ({
                     key={nanoid()}
                     className={
                       stylesMap[
-                        `${headerItem}_${rowItem.data[headerItem].label}`
+                        `${headerItem}_${rowItem.data[headerItem]?.label} `
                       ]
                     }
                     customColumns={customColumns}

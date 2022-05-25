@@ -95,7 +95,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
       type: GRID_FILTER_TYPE.DATE,
     },
     {
-      id: 'sourceDataBase',
+      id: 'sourceDatabase',
       label: 'Source',
       type: GRID_FILTER_TYPE.SELECT,
     },
