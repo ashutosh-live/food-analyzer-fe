@@ -1,0 +1,488 @@
+.additiveDetails-tabs{
+    float:left;
+    width:100%;   
+    .plantsTabs{
+        float: left;
+        width: 100%;
+        margin: 0;
+        .nav{
+            justify-content: left;
+            .nav-link{
+                font-size:20px;   
+                &.active{
+                    background:#F5F7FB;
+                    font-size:20px;     
+                }
+            }
+        }        
+        .tab-content{
+            background: #F5F7FB;
+            border-radius: 0 16px 16px 16px;
+            padding: 40px 54px 60px;
+            .plantsSection{
+                float:left;
+                width:100%;            
+                &.colSmall{
+                    flex: 0 40%;
+                }
+                &.colBig{
+                    flex: 0 60%;
+                }
+                li{
+                    float:left;
+                    width:100%;
+                    display: flex;
+                    position: relative;
+                    align-items: center;
+                    margin-bottom: 25px;
+                    &:last-child{
+                        margin-bottom:0px;     
+                    }
+                    label{
+                        width:110px;
+                        position:absolute;
+                        left:0px;      
+                        color: #73788E;                    
+                        font-size: 0.75rem;
+                        letter-spacing: 0;
+                        line-height: 20px;
+                        text-align: right;              
+                    }
+                    span{
+                        margin-left:130px;
+                        width: 100%;                        
+                        input[type="text"], 
+                        input[type="email"],  
+                        input[type="password"]{
+                            width: 100%;
+                            max-width: 321px;
+                            height:38px;
+                            box-shadow: none;
+                            -webkit-box-shadow: none;
+                            -moz-box-shadow: none;
+                            font-size: 0.75rem;
+                            font-weight: bold;
+                            letter-spacing: 0;
+                            color:#73788E;
+                            line-height: 20px;
+                            border-radius:4px;
+                            -webkit-border-radius:4px;
+                            -moz-border-radius:4px;
+                            border:none;  
+                            display: block;                                            
+                            padding:5px 15px;                        
+                            box-sizing: border-box;
+                            background-color: #fff;
+                            outline:none;
+                            &:focus{                            
+                                color:#73788E; 
+                            }
+                            &:focus::placeholder{                            
+                                color:#73788E; 
+                            }
+                            &:focus:-ms-input-placeholder{                            
+                                color:#73788E; 
+                            }
+                            &:focus::-ms-input-placeholder{                            
+                                color:#73788E; 
+                            } 
+                        } 
+                        textarea{
+                            box-shadow: none;
+                            -webkit-box-shadow: none;
+                            -moz-box-shadow: none;
+                            color: #73788E;    
+                            font-size: 0.75rem;
+                            max-width:555px;
+                            font-family: 'PT Sans';
+                            font-weight:700; 
+                            border-radius:4px;
+                            -webkit-border-radius:4px;
+                            -moz-border-radius:4px;
+                            border:none;  
+                            display: block;
+                            width: 100%;
+                            height:225px;
+                            padding:10px 15px;
+                            background: #fff;
+                            box-sizing: border-box;
+                            outline:none;  
+                            resize: none;
+                        }                      
+                    }
+                    &.topAlign{
+                        align-items: start;
+                    }
+                }
+            }
+        }        
+    } 
+} 
+.additivesContanier{
+    margin-bottom:50px;
+    .add-functionalities{
+        margin: 40px 0 40px;
+        .small-title{
+            margin-bottom: 30px;      
+        }   
+    }
+    .plantsTabs-container{
+        margin-top: 0;
+        margin-bottom: 48px;
+        padding: 45px 58px 58px 58px;
+        .plantsListing-block{
+            float:left;
+            width:100%;              
+            margin-top: 20px;
+            .block-Section{
+                float:left;
+                width:100%;  
+                margin-bottom:48px;
+                h3{
+                    color: #262726;
+                    font-size: 1rem;
+                    font-weight: bold;
+                    letter-spacing: 0;
+                    line-height: 32px;
+                    margin: 0 0 10px;  
+                    float:left;
+                    width:100%;                
+                }
+                .plantsListing{
+                    margin: 0;
+                    padding: 0;       
+                }
+            }
+            .plantsTabs {
+                float: left;
+                width: 100%;
+                margin: 0;
+                .rightbtn-Section{
+                    padding: 0px;
+                    float: right;
+                    margin-top: 50px;
+                    width: 100%;
+                    text-align: right;                    
+                    .action-btn{
+                        padding:0px;
+                        display:inline-block;     
+                        li{
+                            float:left;
+                            margin-right:5px;
+                            &:last-child{
+                                margin-right:0px;
+                            }
+                            a{
+                                color: #7FB541;
+                                font-size: 1rem;
+                                letter-spacing: 0;
+                                line-height: 29px;
+                                text-align: center;
+                                display: inline-block;
+                                padding: 5px 20px;
+                                height: 40px;
+                                &:hover, &.active{
+                                    border-radius: 4px;
+                                    background-color: #7FB541;
+                                    color:#fff;
+                                }
+                            }
+                        }
+                    }
+                } 
+            }
+        } 
+        .table-wrapper{
+            .table-formating{
+                &.tableSmall{
+                    width: 100%;
+                    thead{
+                        tr{
+                            th{
+                                &:first-child{
+                                    padding: 10px 30px;
+                                    width:auto;
+                                }         
+                            }
+                        } 
+                    }
+                    tbody{
+                        tr{
+                            td{
+                                &:first-child{
+                                    text-align:left;
+                                    padding: 10px 30px;
+                                } 
+                                border-bottom:1px solid rgba(233,233,233,0.4);        
+                            }
+                        } 
+                    } 
+                }
+            }    
+        } 
+    }
+} 
+.plantReplacement-Block{
+    margin-top: 15px;
+    margin-bottom: 55px;
+    float: left;
+    width: 100%;
+    .filterSection{
+        padding:0px; 
+        display: flex;
+        align-items: center;
+        h2{
+            color: #262726;            
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 0;
+            margin-right: 15px;
+            margin-bottom: 0px;
+            line-height: 26px;
+        }
+        .main-search{                
+            position:relative;    
+            input[type="text"]{
+                width:322px;
+                height:48px;  
+                color: #6C7789;
+                font-family: 'PT Sans';
+                font-size: 1rem;
+                letter-spacing: 0;
+                line-height: 27px;       
+                font-weight: 400;
+                border-radius:8px;
+            }
+            button{
+                position: absolute;
+                top:8px;
+                right:8px;
+                height: 32px;
+                width: 32px;
+                border-radius: 4px;
+                background-color: #7FB541;
+                border: none;
+                line-height: 13px;
+                svg{
+                    margin-top:0px;  
+                }
+            } 
+            .filterDropdown{
+                position: absolute;
+                width: 100%;
+                padding: 10px 15px;
+                background: #fff;
+                border: 2px solid #E9E9E9;
+                border-radius: 0 0 8px 8px;
+                -webkit-border-radius: 0 0 8px 8px;
+                -moz-border-radius: 0 0 8px 8px;
+                border-top: none;
+                z-index: 9999;
+                top: 42px;   
+                li{
+                    display:block;
+                    a{
+                        color: #6C7789;                          
+                        font-size: 16px;
+                        letter-spacing: 0;
+                        line-height: 37px;
+                        display:block;
+                        &:hover{
+                            color:#7FB541;
+                        }
+                    }
+                }
+            }    
+        }
+        .categorySelect{
+            padding:0px;
+            margin-left:15px; 
+            select{
+                width: 100%;
+                min-width:231px;   
+                font-size: 1rem;
+                font-weight: 400;
+                color: #707070;
+                height: 48px;
+                border-radius: 8px;
+                -webkit-border-radius: 8px;
+                -moz-border-radius: 8px;
+            } 
+        }
+    }    
+}
+.addPlant-block{    
+    float:left;
+    width:100%;        
+    margin-top: 25px;
+    .plant-formSection{
+        display:flex;
+        .formFields{
+            flex: 0 46.5%;
+            li{
+                float:left;
+                width:100%;
+                display: flex;
+                position: relative;
+                align-items: center;
+                margin-bottom: 25px;
+                label{
+                    width:110px;
+                    position:absolute;
+                    left:0px;      
+                    color: #73788E;
+                    font-family: 'PT Sans';
+                    font-size: 0.75rem;
+                    letter-spacing: 0;
+                    line-height: 20px;
+                    text-align: right;     
+                    &.lineHeight{
+                        line-height: 15px;
+                    }         
+                }
+                span{
+                    margin-left:130px;
+                    width: 100%;                        
+                    input[type="text"], 
+                    input[type="email"],  
+                    input[type="password"]{
+                        width: 100%;
+                        max-width: 321px;
+                        height:38px;
+                        box-shadow: none;
+                        -webkit-box-shadow: none;
+                        -moz-box-shadow: none;
+                        font-size: 0.75rem;
+                        font-weight: bold;
+                        letter-spacing: 0;
+                        color:#73788E;
+                        line-height: 20px;
+                        border-radius:4px;
+                        -webkit-border-radius:4px;
+                        -moz-border-radius:4px;
+                        border:none;  
+                        display: block;                                            
+                        padding:5px 15px;                        
+                        box-sizing: border-box;
+                        background-color: #F5F5FA;
+                        outline:none;
+                        &:focus{                            
+                            color:#73788E; 
+                        }
+                        &:focus::placeholder{                            
+                            color:#73788E; 
+                        }
+                        &:focus:-ms-input-placeholder{                            
+                            color:#73788E; 
+                        }
+                        &:focus::-ms-input-placeholder{                            
+                            color:#73788E; 
+                        } 
+                    } 
+                    textarea{
+                        box-shadow: none;
+                        -webkit-box-shadow: none;
+                        -moz-box-shadow: none;
+                        color: #73788E;    
+                        font-size: 0.75rem;
+                        max-width:555px;
+                        font-family: 'PT Sans';
+                        font-weight:700; 
+                        border-radius:4px;
+                        -webkit-border-radius:4px;
+                        -moz-border-radius:4px;
+                        border:none;  
+                        display: block;
+                        width: 100%;
+                        height:175px;
+                        padding:10px 15px;
+                        background: #F5F5FA;
+                        box-sizing: border-box;
+                        outline:none;  
+                        resize: none;
+                    }
+                    select{
+                        box-shadow: none;
+                        -webkit-box-shadow: none;
+                        -moz-box-shadow: none;
+                        color: #73788E;    
+                        font-size: 0.75rem;
+                        font-family: 'PT Sans';
+                        font-weight:700; 
+                        border-radius:4px;
+                        -webkit-border-radius:4px;
+                        -moz-border-radius:4px;
+                        border:none;  
+                        display: block;
+                        width: 100%;
+                        max-width: 321px;
+                        height:38px;
+                        padding:5px 35px 5px 15px ;
+                        background:#F5F5FA url(assets/down-arrow.png) no-repeat 95% 16px;
+                        background-size: 10px;
+                        box-sizing: border-box;
+                        outline:none;
+                        appearance: none;
+                        -webkit-appearance: none;
+                        -moz-appearance: none;
+                        &:focus{                            
+                            color:#73788E; 
+                        }
+                        &:focus::placeholder{                                
+                            color:#73788E; 
+                        }
+                        &:focus:-ms-input-placeholder{                                
+                            color:#73788E; 
+                        }
+                        &:focus::-ms-input-placeholder{                                
+                            color:#73788E; 
+                        }
+                    } 
+                    .filterDropdown{
+                        top:37px;
+                        width:321px;   
+                        border: 1px solid #E9E9E9;
+                        li{
+                            margin-right:0px;
+                            width:100%;  
+                            margin-bottom: 0;       
+                        }
+                    }                      
+                }
+                &.topAlign{
+                    align-items: start;
+                }
+            }
+        }
+    }
+    .action-btn{
+        margin-right: 297px;
+        margin-top: 15px;
+        display: flex;
+        margin-bottom: 80px;
+        justify-content: end;
+        li{
+            float:left;
+            margin-right:5px;
+            &:last-child{
+                margin-right:0px;
+            }
+            a{
+                color: #7FB541;
+                font-size: 1rem;
+                letter-spacing: 0;
+                line-height: 29px;
+                text-align: center;
+                display: inline-block;
+                padding: 5px 20px;
+                height: 40px;
+                &:hover, &.active{
+                    border-radius: 4px;
+                    background-color: #7FB541;
+                    color:#fff;
+                }
+            }
+        }
+    }
+}
+

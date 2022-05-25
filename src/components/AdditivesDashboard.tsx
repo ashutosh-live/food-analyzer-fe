@@ -1,23 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
-import Show from '../assets/show.svg';
-import ShowGreen from '../assets/show-green.svg';
-import SearchIcon from '../assets/search-icon.svg';
-import Filter from '../assets/Filter.svg';
-import FilterGreen from '../assets/Filter-green.svg';
-import UploadSVG from '../assets/upload.svg';
-import UploadGreenSVG from '../assets/upload-green.svg';
-import LeftArrowDeActivateSVG from '../assets/left-arrow-deactive.svg';
-import LeftArrowActivateSVG from '../assets/left-arrow-active.svg';
-import RightArrowDeActivateSVG from '../assets/right-arrow-deactive.svg';
-import RightArrowActivateSVG from '../assets/right-arrow-active.svg';
-
 import DashboardScore from './DashboardScore';
 // import RecordsGrid from './DataGrid/RecordsGrid';
 
 import { useAppSelector, useAppDispatch } from '../hooks';
 import { getAdditiveScoreList } from '../slices/additive';
+import ImageLoader from './ImageLoader';
 
 const AdditivesDashboard = () => {
   const [isActive, setActive] = useState(true);
@@ -51,17 +40,13 @@ const AdditivesDashboard = () => {
                 <Link to="" className="" onClick={handleToggle}>
                   {isActive ? 'Hide' : 'Show'}
                   <span>
-                    <img
+                    <ImageLoader
                       className="imgFirst img-fluid"
-                      src={Show}
-                      alt=""
-                      title=""
+                      name="show.svg"
                     />
-                    <img
+                    <ImageLoader
                       className="imghover img-fluid"
-                      src={ShowGreen}
-                      alt=""
-                      title=""
+                      name="show-green.svg"
                     />
                   </span>
                 </Link>
@@ -73,23 +58,19 @@ const AdditivesDashboard = () => {
                 <div className="main-search">
                   <input type="text" placeholder="Search" />
                   <button>
-                    <img
+                    <ImageLoader
                       className="imgFirst img-fluid"
-                      src={SearchIcon}
-                      alt=""
-                      title=""
+                      name="search-icon.svg"
                     />
                   </button>
                 </div>
                 <div className="filterBtn">
                   <button onClick={handleToggleFilter}>
                     <span>
-                      <img className="imgFirst" src={Filter} alt="" title="" />
-                      <img
+                      <ImageLoader className="imgFirst" name="Filter.svg" />
+                      <ImageLoader
                         className="imghover"
-                        src={FilterGreen}
-                        alt=""
-                        title=""
+                        name="Filter-green.svg"
                       />
                     </span>
                     <label>Filters</label>
@@ -104,17 +85,13 @@ const AdditivesDashboard = () => {
                   <li>
                     <Link className="downloadIcon" to="javascript:void(0);">
                       <span>
-                        <img
+                        <ImageLoader
                           className="imgFirst img-fluid"
-                          src={UploadSVG}
-                          alt=""
-                          title=""
+                          name="upload.svg"
                         />
-                        <img
+                        <ImageLoader
                           className="imghover img-fluid"
-                          src={UploadGreenSVG}
-                          alt=""
-                          title=""
+                          name="upload-green.svg"
                         />
                       </span>
                     </Link>
@@ -165,34 +142,26 @@ const AdditivesDashboard = () => {
                   <li>
                     <Link to="" className="">
                       <span>
-                        <img
+                        <ImageLoader
                           className="imgFirst img-fluid"
-                          src={LeftArrowDeActivateSVG}
-                          alt=""
-                          title=""
+                          name="left-arrow-deactive.svg"
                         />
-                        <img
+                        <ImageLoader
                           className="imghover img-fluid"
-                          src={LeftArrowActivateSVG}
-                          alt=""
-                          title=""
+                          name="left-arrow-active.svg"
                         />
                       </span>
                     </Link>
                     <span>1-50 results</span>
                     <Link to="" className="">
                       <span>
-                        <img
+                        <ImageLoader
                           className="imgFirst img-fluid"
-                          src={RightArrowDeActivateSVG}
-                          alt=""
-                          title=""
+                          name="right-arrow-deactive.svg"
                         />
-                        <img
+                        <ImageLoader
                           className="imghover img-fluid"
-                          src={RightArrowActivateSVG}
-                          alt=""
-                          title=""
+                          name="right-arrow-active.svg"
                         />
                       </span>
                     </Link>

@@ -1,7 +1,7 @@
 .headerSection {
     float: left;
     width: 100%;
-    padding: 45px 30px 0px;
+    padding: 15px 30px 15px;
 
     .header-left {
         float: left;
@@ -29,6 +29,10 @@
                 float: left;
                 list-style: none;
                 margin-right: 55px;
+
+                @media screen and (max-width:1366px) {
+                    margin-right: 45px;
+                }
 
                 a {
                     display: block;
@@ -304,6 +308,15 @@
             padding: 37px 0;
             cursor: pointer;
             position: relative;
+
+            &:after {
+                position: absolute;
+                height: 15px;
+                content: "";
+                left: 0px;
+                width: 100%;
+                top: -10px;
+            }
 
             strong {
                 padding: 0px;

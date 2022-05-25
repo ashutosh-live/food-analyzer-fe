@@ -1,20 +1,9 @@
-/* The following block can be included in a custom.scss */
-
-/* make the customizations */
-// $theme-colors: (
-//     "info": tomato,
-//     "danger": tomato
-// );
-
-/* import bootstrap to set changes */
-@import 'bootstrap/scss/bootstrap';
-
 /* All Fonts Family Starts Here */
 @font-face {
   font-family: 'PT Sans';
   src: url('assets/fonts/PTSans-Regular.woff2') format('woff2'),
-      url('assets/fonts/PTSans-Regular.woff') format('woff'),
-      url('assets/fonts/PTSans-Regular.ttf') format('truetype');
+    url('assets/fonts/PTSans-Regular.woff') format('woff'),
+    url('assets/fonts/PTSans-Regular.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -23,8 +12,8 @@
 @font-face {
   font-family: 'PT Sans';
   src: url('assets/fonts/PTSans-Italic.woff2') format('woff2'),
-      url('assets/fonts/PTSans-Italic.woff') format('woff'),
-      url('assets/fonts/PTSans-Italic.ttf') format('truetype');
+    url('assets/fonts/PTSans-Italic.woff') format('woff'),
+    url('assets/fonts/PTSans-Italic.ttf') format('truetype');
   font-weight: normal;
   font-style: italic;
   font-display: swap;
@@ -33,9 +22,9 @@
 @font-face {
   font-family: 'PT Sans';
   src: url('assets/fonts/PTSans-BoldItalic.woff2') format('woff2'),
-      url('assets/fonts/PTSans-BoldItalic.woff') format('woff'),
-      url('assets/fonts/PTSans-BoldItalic.ttf') format('truetype');
-  font-weight: bold; 
+    url('assets/fonts/PTSans-BoldItalic.woff') format('woff'),
+    url('assets/fonts/PTSans-BoldItalic.ttf') format('truetype');
+  font-weight: bold;
   font-style: italic;
   font-display: swap;
 }
@@ -43,68 +32,97 @@
 @font-face {
   font-family: 'PT Sans';
   src: url('assets/fonts/PTSans-Bold.woff2') format('woff2'),
-      url('assets/fonts/PTSans-Bold.woff') format('woff'),
-      url('assets/fonts/PTSans-Bold.ttf') format('truetype');
+    url('assets/fonts/PTSans-Bold.woff') format('woff'),
+    url('assets/fonts/PTSans-Bold.ttf') format('truetype');
   font-weight: bold;
   font-style: normal;
   font-display: swap;
 }
-html{
-  font-size:16px;
+
+/* All Fonts Family End Here */
+
+html {
+  font-size: 16px;
 }
-body {  
+
+body {
   font-family: 'PT Sans';
-  font-weight:400;  
-  font-size:1.6rem; 
-  padding:0px;
-  margin:0px;
-  color:#262726;    
-  line-height:18px; 
+  font-weight: 400;
+  font-size: 1.6rem;
+  padding: 0px;
+  margin: 0px;
+  color: #262726;
+  line-height: 18px;
 }
 
 a {
-  color:#6A7587;
-  text-decoration:none;  
+  color: #6A7587;
+  text-decoration: none;
 }
 
 ol,
 ul {
-  padding-left:0rem;
-  margin:0px;
+  padding-left: 0rem;
+  margin: 0px;
 }
 
-li{
-  list-style:none;
+li {
+  list-style: none;
 }
 
-input, button, select, optgroup, textarea{
+.small-title {
+  float: left;
+  width: 100%;
+
+  h2 {
+    color: #262726;
+    margin: 0px;
+    font-size: 1.563rem;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+    line-height: 32px;
+  }
+}
+
+input,
+button,
+select,
+optgroup,
+textarea {
   font-family: 'PT Sans';
 }
-.error-Danger{
-  border-color:#D41C26 !important;
-  color:#D41C26 !important;
-  &:focus{
-    border-color:#D41C26 !important; 
-    color:#D41C26 !important; 
+
+.error-Danger {
+  border-color: #D41C26 !important;
+  color: #D41C26 !important;
+
+  &:focus {
+    border-color: #D41C26 !important;
+    color: #D41C26 !important;
   }
-  &:focus::placeholder{
-    border-color:#D41C26 !important; 
-     color:#D41C26 !important; 
+
+  &:focus::placeholder {
+    border-color: #D41C26 !important;
+    color: #D41C26 !important;
   }
-  &::placeholder{
-    border-color:#D41C26 !important; 
-    color:#D41C26 !important; 
+
+  &::placeholder {
+    border-color: #D41C26 !important;
+    color: #D41C26 !important;
   }
-  &:focus:-ms-input-placeholder{
-    border-color:#D41C26 !important; 
-    color:#D41C26 !important; 
+
+  &:focus:-ms-input-placeholder {
+    border-color: #D41C26 !important;
+    color: #D41C26 !important;
   }
-  &:focus::-ms-input-placeholder{
-    border-color:#D41C26 !important; 
-    color:#D41C26 !important; 
+
+  &:focus::-ms-input-placeholder {
+    border-color: #D41C26 !important;
+    color: #D41C26 !important;
   }
 }
-.tooltip-custom{
+
+.tooltip-custom {
   position: absolute;
   background-color: #D41C26;
   height: 34px;
@@ -115,18 +133,21 @@ input, button, select, optgroup, textarea{
   z-index: 99999;
   display: flex;
   align-items: center;
-  @media screen and (max-width:1366px){ 
-    top:8px;
+
+  @media screen and (max-width:1366px) {
+    top: 8px;
   }
-  .closeIcon{    
+
+  .closeIcon {
     position: absolute;
     left: 7px;
     top: 5px;
   }
-  .tooltiptext{        
+
+  .tooltiptext {
     color: #fff;
-    text-align: center;    
-    padding:5px 15px 5px 35px;
+    text-align: center;
+    padding: 5px 15px 5px 35px;
     color: #FFFFFF;
     font-size: 12px;
     font-weight: bold;
@@ -134,6 +155,7 @@ input, button, select, optgroup, textarea{
     line-height: 22px;
     width: 100%;
     float: left;
+
     &:after {
       content: "";
       position: absolute;
@@ -144,123 +166,204 @@ input, button, select, optgroup, textarea{
       border-style: solid;
       border-color: transparent #D41C26 transparent transparent;
     }
-    &:hover{
+
+    &:hover {
       tooltiptext {
         visibility: visible;
       }
     }
-  }  
-}     
-
-input[type="text"], 
-input[type="email"],  
-input[type="password"]{
-  box-shadow: none;
-  -webkit-box-shadow: none;
-  -moz-box-shadow: none;
-  color: #7FB541;    
-  font-size: 0.875rem;
-  font-family: 'PT Sans';
-  font-weight:700; 
-  border-radius:4px;
-  -webkit-border-radius:4px;
-  -moz-border-radius:4px;
-  border: 2px solid #E9E9E9;  
-  display: block;
-  width: 100%;
-  height:56px;
-  padding:5px 15px;
-  background: #fff;
-  box-sizing: border-box;
-  outline:none;
-  &:focus{
-    border-color:#7FB541; 
-    color:#7FB541; 
-  }
-  &:placeholder{
-    border-color:#7FB541; 
-    color:#7FB541; 
-  }
-  &:focus::placeholder{
-      border-color:#7FB541; 
-      color:#7FB541; 
-  }
-  &:focus:-ms-input-placeholder{
-      border-color:#7FB541; 
-      color:#7FB541; 
-  }
-  &:focus::-ms-input-placeholder{
-      border-color:#7FB541; 
-      color:#7FB541; 
-  }
-  @media screen and (max-width:1366px){
-    height:48px; 
   }
 }
 
-textarea{
+input[type="text"],
+input[type="email"],
+input[type="password"] {
   box-shadow: none;
   -webkit-box-shadow: none;
   -moz-box-shadow: none;
-  color: #7FB541;    
+  color: #7FB541;
   font-size: 0.875rem;
   font-family: 'PT Sans';
-  font-weight:700; 
-  border-radius:4px;
-  -webkit-border-radius:4px;
-  -moz-border-radius:4px;
-  border: 2px solid #E9E9E9;  
+  font-weight: 700;
+  border-radius: 4px;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  border: 2px solid #E9E9E9;
   display: block;
   width: 100%;
-  height:150px;
-  padding:10px 15px;
+  height: 56px;
+  padding: 5px 15px;
   background: #fff;
   box-sizing: border-box;
-  outline:none;  
+  outline: none;
+
+  &:focus {
+    border-color: #7FB541;
+    color: #7FB541;
+  }
+
+  &:placeholder {
+    border-color: #7FB541;
+    color: #7FB541;
+  }
+
+  &:focus::placeholder {
+    border-color: #7FB541;
+    color: #7FB541;
+  }
+
+  &:focus:-ms-input-placeholder {
+    border-color: #7FB541;
+    color: #7FB541;
+  }
+
+  &:focus::-ms-input-placeholder {
+    border-color: #7FB541;
+    color: #7FB541;
+  }
+
+  @media screen and (max-width:1366px) {
+    height: 48px;
+  }
 }
 
-select{
+textarea {
   box-shadow: none;
   -webkit-box-shadow: none;
   -moz-box-shadow: none;
-  color: #7FB541;    
+  color: #7FB541;
   font-size: 0.875rem;
   font-family: 'PT Sans';
-  font-weight:700; 
-  border-radius:4px;
-  -webkit-border-radius:4px;
-  -moz-border-radius:4px;
-  border: 2px solid #E9E9E9;  
+  font-weight: 700;
+  border-radius: 4px;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  border: 2px solid #E9E9E9;
   display: block;
   width: 100%;
-  height:56px;
-  padding:5px 35px 5px 15px ;
-  background:#fff url(assets/down-arrow.png) no-repeat 94% 19px;
+  height: 150px;
+  padding: 10px 15px;
+  background: #fff;
+  box-sizing: border-box;
+  outline: none;
+}
+
+select {
+  box-shadow: none;
+  -webkit-box-shadow: none;
+  -moz-box-shadow: none;
+  color: #7FB541;
+  font-size: 0.875rem;
+  font-family: 'PT Sans';
+  font-weight: 700;
+  border-radius: 4px;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  border: 2px solid #E9E9E9;
+  display: block;
+  width: 100%;
+  height: 56px;
+  padding: 5px 35px 5px 15px;
+  background: #fff url(assets/down-arrow.png) no-repeat 94% 19px;
   background-size: 10px;
   box-sizing: border-box;
-  outline:none;
+  outline: none;
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
-  &:focus{
-    border-color:#7FB541; 
-    color:#7FB541; 
+
+  &:focus {
+    border-color: #7FB541;
+    color: #7FB541;
   }
-  &:focus::placeholder{
-      border-color:#7FB541; 
-      color:#7FB541; 
+
+  &:focus::placeholder {
+    border-color: #7FB541;
+    color: #7FB541;
   }
-  &:focus:-ms-input-placeholder{
-      border-color:#7FB541; 
-      color:#7FB541; 
+
+  &:focus:-ms-input-placeholder {
+    border-color: #7FB541;
+    color: #7FB541;
   }
-  &:focus::-ms-input-placeholder{
-      border-color:#7FB541; 
-      color:#7FB541; 
+
+  &:focus::-ms-input-placeholder {
+    border-color: #7FB541;
+    color: #7FB541;
   }
-  @media screen and (max-width:1366px){
-    height:48px; 
+
+  @media screen and (max-width:1366px) {
+    height: 48px;
   }
 }
 
 
+.radio-panel {
+  display: inline-block;
+
+  p {
+    display: inline-block;
+    margin-right: 20px;
+    margin-bottom: 0px;
+
+    &:last-child {
+      margin-right: 0px;
+    }
+  }
+
+  label {
+    display: inline-block;
+    position: relative;
+    color: #6C7789;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0;
+    line-height: 19px;
+
+    &:before {
+      content: "";
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 1px solid rgba(108, 119, 137, 0.5);
+      background-color: #fff;
+      border-radius: 100%;
+      -webkit-border-radius: 100%;
+      -moz-border-radius: 100%;
+      float: left;
+      margin-right: 7px;
+      cursor: pointer;
+    }
+
+    &:after {
+      display: inline-block;
+      width: 20px;
+      line-height: 23px;
+      cursor: pointer;
+      height: 20px;
+      float: left;
+      border: 1px solid rgba(108, 119, 137, 0.5);
+      margin-right: 7px;
+      border-radius: 100%;
+      -webkit-border-radius: 100%;
+      -moz-border-radius: 100%;
+    }
+  }
+
+  input[type="radio"] {
+    opacity: 0;
+    display: none;
+  }
+
+  input[type="radio"]:checked+label::after {
+    background: #96BE4F url(assets/tick-white.svg) no-repeat;
+    content: "";
+    border-color: #96BE4F;
+    background-position: center;
+    background-size: 14px;
+  }
+
+  input[type="radio"]:checked+label::before {
+    display: none;
+  }
+}
