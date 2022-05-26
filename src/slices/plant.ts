@@ -119,21 +119,21 @@ export const getPlantScoreList = () => async (dispatch: AppDispatch) => {
 export const getPlantFilters = () => async (dispatch: AppDispatch) => {
   dispatch(plantScoreInProgress());
   const response = await PlantService.plantsFilterOptions();
-  if (!response.status) {
+  if (!response.status || !response.data) {
     dispatch(plantsFilterOptionsFailed(response.message));
   } else {
-    dispatch(plantsFilterOptionsSucceeded(response.filterOptionsMap));
+    dispatch(plantsFilterOptionsSucceeded(response.data.filterOptionsMap));
   }
 };
 
 export const getPlantsGridData = (filters) => async (dispatch: AppDispatch) => {
-  console.log(filters);
   dispatch(plantsGridDataInProgress());
-  const response = await PlantService.plantsGridData();
+  const response = await PlantService.plantsGridData(filters);
+  console.log(response);
   if (!response.status) {
     dispatch(plantsGridDataFailed(response.message));
   } else {
-    dispatch(plantsGridDataSucceeded(response));
+    dispatch(plantsGridDataSucceeded(response.data));
   }
 };
 
