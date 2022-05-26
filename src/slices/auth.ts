@@ -77,10 +77,10 @@ export const authSlice = createSlice({
       state,
       action: PayloadAction<UserDetails | null>
     ) => {
-      const existingUserDetails = JSON.parse(JSON.stringify(state.userDetails));
+      const prevState = JSON.parse(JSON.stringify(state.userDetails));
       const user = action.payload;
       const updatedUserDetails = {
-        ...existingUserDetails, 
+        ...prevState, 
         'firstName': user?.firstName,
         'lastName': user?.lastName,
         'phone': user?.phone,
@@ -137,6 +137,7 @@ export const updateProfile =
     } else {
       dispatch(profileUpdateSucceeded(updateDetails));
     }
+    //left to update state
   };
 
 // Other code such as selectors can use the imported `RootState` type
