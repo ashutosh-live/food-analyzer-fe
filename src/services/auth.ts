@@ -32,12 +32,10 @@ export const forgotPassword = async (email: string) => {
   };
 };
 
-export const updateProfile = (updateDetails) =>
+export const updateProfile = (updateDetails: object) =>
   fetcher(`/auth/edit-profile`, {
     method: 'PUT',
-    body: JSON.stringify({
-      updateDetails
-    }),
+    body: JSON.stringify(updateDetails),
   })
     .then((response) => response.json())
     .then((data) => {

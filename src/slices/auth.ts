@@ -10,7 +10,7 @@ interface UserDetails {
   firstName: string;
   lastName: string;
   id: number;
-  phone: number;
+  phone: number | string;
   address: string;
   avatar: string;
   roleIds: number[];
@@ -68,6 +68,18 @@ export const authSlice = createSlice({
       state.errorMsg = action.payload.errorMsg || '';
       state.status = SERVICE_STATUS.FAILED;
     },
+    profileUpdateFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.userDetails = null;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    profileUpdateSucceeded: (
+      state,
+      action: PayloadAction<UserDetails | null>
+    ) => {
+      state.userDetails = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 
@@ -78,6 +90,8 @@ export const {
   loginSucceeded,
   loginInProgress,
   forgotPasswordResult,
+  profileUpdateSucceeded,
+  profileUpdateFailed,
 } = authSlice.actions;
 
 // The function below is called a thunk and allows us to perform async logic. It
@@ -105,9 +119,13 @@ export const forgotPassword =
   };
 
 export const updateProfile =
-  (updateDetails) => async (dispatch: AppDispatch) => {
-    console.log(updateDetails);
+  (updateDetails: UserDetails) => async (dispatch: AppDispatch) => {
     const response = await AuthService.updateProfile(updateDetails);
+    if (!response.status) {
+      dispatch(profileUpdateFailed(response.message));
+    } else {
+      dispatch(profileUpdateSucceeded(response));
+    }
     //left to update state
   };
 

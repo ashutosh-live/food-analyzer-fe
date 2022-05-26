@@ -15,35 +15,39 @@ const Profile = () => {
   const userDetails = useAppSelector((state) => state.auth.userDetails);
   console.log(userDetails);
   const [showAvatarBar, setShowAvatarBar] = useState(false);
-  const [currentAvatar, setCurrentAvatar] = useState(userDetails?.avatar || 'type_1.png');
+  const [currentAvatar, setCurrentAvatar] = useState(
+    userDetails?.avatar || 'type_1.png'
+  );
 
-  function setAvatar(avatarName: string){
+  function setAvatar(avatarName: string) {
     setCurrentAvatar(avatarName);
   }
 
   const handleProfileUpdate = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const updateDetails = {
-      firstName : data.get('firstName') as string,
-      lastName : data.get('lastName') as string,
-      phone : data.get('phone') as string,
-      address : data.get('address') as string,
-      avatar : currentAvatar
+    const userDetails = {
+      firstName: data.get('firstName') as string,
+      lastName: data.get('lastName') as string,
+      phone: data.get('phone') as number | string,
+      address: data.get('address') as string,
+      avatar: currentAvatar,
+    };
+    dispatch(updateProfile(userDetails));
+  };
 
-    }
-    dispatch(updateProfile(updateDetails));
-    console.log(updateDetails);
-  }
+  const avatarList = [];
 
-  const avatarList = []
-
-  for (let i = 1; i <= 16 ; i++) {
+  for (let i = 1; i <= 16; i++) {
     avatarList.push(
       <li key={i} onClick={() => setAvatar(`type_${i}.png`)}>
-        <ImageLoader name={`type_${i}.png`} category={IMAGE_CATEGORY.AVATAR64} className="img-fluid"/>
+        <ImageLoader
+          name={`type_${i}.png`}
+          category={IMAGE_CATEGORY.AVATAR64}
+          className="img-fluid"
+        />
       </li>
-    )
+    );
   }
 
   return (
@@ -62,75 +66,95 @@ const Profile = () => {
           </div>
         </div>
         <div className="profile-container">
-            <div className="profileCol-left">
-              <div className="profileFullSection">
-                  <div className="profile-image">
-                      <span onClick={() => setShowAvatarBar(!showAvatarBar)}>
-                      <ImageLoader
-                          name={currentAvatar}
-                          category={IMAGE_CATEGORY.AVATAR128}
-                          className="img-fluid current-avatar"
-                      />
-                      </span>
-                      
-                      { showAvatarBar ?
-                        <div className='avatarBlock'> 
-                          <ImageLoader name="closeCart.png" />							
-                          <ul className="avatar-profile">
-                            { avatarList }						
-                          </ul>
-                        </div>
-                        : null
-                      }
-                  </div>		
+          <div className="profileCol-left">
+            <div className="profileFullSection">
+              <div className="profile-image">
+                <span onClick={() => setShowAvatarBar(!showAvatarBar)}>
+                  <ImageLoader
+                    name={currentAvatar}
+                    category={IMAGE_CATEGORY.AVATAR128}
+                    className="img-fluid current-avatar"
+                  />
+                </span>
+
+                {showAvatarBar ? (
+                  <div className="avatarBlock">
+                    <ImageLoader name="closeCart.png" />
+                    <ul className="avatar-profile">{avatarList}</ul>
+                  </div>
+                ) : null}
               </div>
-              <form onSubmit={handleProfileUpdate}>	
+            </div>
+            <form onSubmit={handleProfileUpdate}>
               <ul className="profile-Listing">
                 <li className="colHalf">
                   <label>First name</label>
-                  <input type="text" name="firstName" defaultValue={userDetails?.firstName || ''}/>
+                  <input
+                    type="text"
+                    name="firstName"
+                    defaultValue={userDetails?.firstName || ''}
+                  />
                 </li>
                 <li className="colHalf">
                   <label>Last name</label>
-                  <input type="text" name="lastName" defaultValue={userDetails?.lastName || ''}/>
+                  <input
+                    type="text"
+                    name="lastName"
+                    defaultValue={userDetails?.lastName || ''}
+                  />
                 </li>
                 <li className="colHalf">
                   <label>Email</label>
-                  <input type="text" name="email" defaultValue={userDetails?.email || ''}/>
+                  <input
+                    type="text"
+                    name="email"
+                    defaultValue={userDetails?.email || ''}
+                  />
                 </li>
                 <li className="colHalf">
                   <label>Phone</label>
-                  <input type="text" name="phone" defaultValue={userDetails?.phone || ''}/>
+                  <input
+                    type="number"
+                    name="phone"
+                    defaultValue={userDetails?.phone || ''}
+                  />
                 </li>
                 <li>
                   <label>Address</label>
-                  <textarea name="address" defaultValue={userDetails?.address || ''}></textarea>
+                  <textarea
+                    name="address"
+                    defaultValue={userDetails?.address || ''}
+                  ></textarea>
                 </li>
               </ul>
               <div className="profile-action-btn">
-                  <button className="btn btnSmall" type="submit">Save profile</button>
+                <button className="btn btnSmall" type="submit">
+                  Save profile
+                </button>
               </div>
-              </form>
+            </form>
+          </div>
+          <div className="profileCol-right">
+            <h2>Change Password</h2>
+            <ul className="profile-Listing">
+              <li>
+                <label>Old Password</label>
+                <input type="text" name="" />
+              </li>
+              <li>
+                <label>New Password</label>
+                <input type="text" name="" />
+              </li>
+              <li>
+                <label>Confirm New Password</label>
+                <input type="text" name="" />
+              </li>
+            </ul>
+            <div className="profile-action-btn">
+              <button className="btn btnSmall" value="" type="button">
+                Update Password
+              </button>
             </div>
-            <div className="profileCol-right">
-              <h2>Change Password</h2>
-              <ul className="profile-Listing">
-                <li>
-                  <label>Old Password</label>
-                  <input type="text" name="" />
-                </li>
-                <li>
-                  <label>New Password</label>
-                  <input type="text" name="" />
-                </li>
-                <li>
-                  <label>Confirm New Password</label>
-                  <input type="text" name="" />
-                </li>
-              </ul>
-              <div className="profile-action-btn">
-                  <button className="btn btnSmall" value="" type="button">Update Password</button>
-              </div>
           </div>
         </div>
       </div>
