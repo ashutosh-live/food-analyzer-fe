@@ -69,15 +69,26 @@ export const authSlice = createSlice({
       state.status = SERVICE_STATUS.FAILED;
     },
     profileUpdateFailed: (state, action: PayloadAction<string>) => {
-      state.errorMsg = action.payload;
-      state.userDetails = null;
-      state.status = SERVICE_STATUS.FAILED;
+      // state.errorMsg = action.payload;
+      // state.userDetails = null;
+      // state.status = SERVICE_STATUS.FAILED;
     },
     profileUpdateSucceeded: (
       state,
       action: PayloadAction<UserDetails | null>
     ) => {
-      state.userDetails = action.payload;
+      const existingUserDetails = JSON.parse(JSON.stringify(state.userDetails));
+      const user = action.payload;
+      const updatedUserDetails = {
+        ...existingUserDetails, 
+        'firstName': user?.firstName,
+        'lastName': user?.lastName,
+        'phone': user?.phone,
+        'address': user?.address,
+        'avatar': user?.avatar  
+      };
+
+      state.userDetails = updatedUserDetails;
       state.status = SERVICE_STATUS.SUCCESS;
     },
   },
@@ -124,9 +135,8 @@ export const updateProfile =
     if (!response.status) {
       dispatch(profileUpdateFailed(response.message));
     } else {
-      dispatch(profileUpdateSucceeded(response));
+      dispatch(profileUpdateSucceeded(updateDetails));
     }
-    //left to update state
   };
 
 // Other code such as selectors can use the imported `RootState` type

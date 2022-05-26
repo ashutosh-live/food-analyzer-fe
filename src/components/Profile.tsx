@@ -13,7 +13,7 @@ const Profile = () => {
   }, []);
   const dispatch = useAppDispatch();
   const userDetails = useAppSelector((state) => state.auth.userDetails);
-  console.log(userDetails);
+
   const [showAvatarBar, setShowAvatarBar] = useState(false);
   const [currentAvatar, setCurrentAvatar] = useState(
     userDetails?.avatar || 'type_1.png'
