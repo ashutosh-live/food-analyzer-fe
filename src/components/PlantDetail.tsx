@@ -1,10 +1,25 @@
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useAppDispatch, useAppSelector } from '../hooks';
+import { getPlantData } from '../slices/plantDetail';
 
 import ImageLoader from './ImageLoader';
 
-const PlantUpdate = () => {
+const PlantDetail = () => {
   const { state } = useLocation();
-  console.log(state.data);
+  const plantId = state.id;
+  const plantsData = useAppSelector((state) => state.plantDetail.plantsData);
+  const dispatch = useAppDispatch();
+  
+  useEffect(() => {
+    // Update the document title using the browser API
+    dispatch(getPlantData(plantId));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  // };
+
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
@@ -21,12 +36,12 @@ const PlantUpdate = () => {
                   />
                 </Link>
               </li>
-              <li>Hymenodium crinitus</li>
+              <li>{`${plantsData.name}` || ''}</li>
             </ul>
           </div>
           <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
             <div className="main-title">
-              <h1>Hymenodium crinitus</h1>
+              <h1>{`${plantsData.name}` || ''}</h1>
               <div className="rightPanel">
                 <ul className="action-btn">
                   <li>
@@ -86,13 +101,23 @@ const PlantUpdate = () => {
                 <li>
                   <label>Common name</label>
                   <span>
-                    <input type="text" name="" />
+                    <input
+                      type="text"
+                      name=""
+                      value={`${plantsData.name || ''}`}
+                      onChange={() => {}}
+                    />
                   </span>
                 </li>
                 <li>
                   <label>Family</label>
                   <span>
-                    <input type="text" name="" />
+                    <input
+                      type="text"
+                      name=""
+                      value={`${plantsData.family || ''}`}
+                      onChange={() => {}}
+                    />
                   </span>
                 </li>
                 <li>
@@ -104,31 +129,56 @@ const PlantUpdate = () => {
                 <li>
                   <label>Editable uses</label>
                   <span>
-                    <input type="text" name="" />
+                    <input
+                      type="text"
+                      name=""
+                      value={`${plantsData.edible_parts || ''}`}
+                      onChange={() => {}}
+                    />
                   </span>
                 </li>
                 <li>
                   <label>Use</label>
                   <span>
-                    <input type="text" name="" />
+                    <input
+                      type="text"
+                      name=""
+                      value={`${plantsData.edible_parts || ''}`}
+                      onChange={() => {}}
+                    />
                   </span>
                 </li>
                 <li>
                   <label>Editable parts</label>
                   <span>
-                    <input type="text" name="" />
+                    <input
+                      type="text"
+                      name=""
+                      value={`${plantsData.edible_parts || ''}`}
+                      onChange={() => {}}
+                    />
                   </span>
                 </li>
                 <li>
                   <label>Plant location</label>
                   <span>
-                    <input type="text" name="" />
+                    <input
+                      type="text"
+                      name=""
+                      value={`${plantsData.edible_parts || ''}`}
+                      onChange={() => {}}
+                    />
                   </span>
                 </li>
                 <li>
                   <label>Plant part</label>
                   <span>
-                    <input type="text" name="" />
+                    <input
+                      type="text"
+                      name=""
+                      value={`${plantsData.edible_parts || ''}`}
+                      onChange={() => {}}
+                    />
                   </span>
                 </li>
               </ul>
@@ -136,43 +186,76 @@ const PlantUpdate = () => {
                 <li>
                   <label>Category</label>
                   <span>
-                    <input type="text" name="" />
+                    <input
+                      type="text"
+                      name=""
+                      value={`${plantsData.edible_parts || ''}`}
+                      onChange={() => {}}
+                    />
                   </span>
                 </li>
                 <li>
                   <label>Sub category</label>
                   <span>
-                    <input type="text" name="" />
+                    <input
+                      type="text"
+                      name=""
+                      value={`${plantsData.edible_parts || ''}`}
+                      onChange={() => {}}
+                    />
                   </span>
                 </li>
                 <li>
                   <label>Scientific name</label>
                   <span>
-                    <input type="text" name="" />
+                    <input
+                      type="text"
+                      name=""
+                      value={`${plantsData.edible_parts || ''}`}
+                      onChange={() => {}}
+                    />
                   </span>
                 </li>
                 <li>
                   <label>Food group</label>
                   <span>
-                    <input type="text" name="" />
+                    <input
+                      type="text"
+                      name=""
+                      value={`${plantsData.edible_parts || ''}`}
+                      onChange={() => {}}
+                    />
                   </span>
                 </li>
                 <li>
                   <label>Source database</label>
                   <span>
-                    <input type="text" name="" />
+                    <input
+                      type="text"
+                      name=""
+                      value={`${plantsData.edible_parts || ''}`}
+                      onChange={() => {}}
+                    />
                   </span>
                 </li>
                 <li className="topAlign">
                   <label>Remarks</label>
                   <span>
-                    <textarea></textarea>
+                    <textarea
+                      onChange={() => {}}
+                      placeholder="Please start plant research"
+                      value={`${plantsData.description || ''}`}
+                    ></textarea>
                   </span>
                 </li>
                 <li className="topAlign">
                   <label>Comment</label>
                   <span>
-                    <textarea placeholder="Please start plant research"></textarea>
+                    <textarea
+                      onChange={() => {}}
+                      placeholder="Please start plant research"
+                      value={`${plantsData.description || ''}`}
+                    ></textarea>
                   </span>
                 </li>
               </ul>
@@ -591,4 +674,4 @@ const PlantUpdate = () => {
   );
 };
 
-export default PlantUpdate;
+export default PlantDetail;
