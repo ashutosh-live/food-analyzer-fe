@@ -52,7 +52,7 @@
         }
       ]
     },
-    "sourceDataBase": {
+    "sourceDatabase": {
       "options": [
         {
           "id": 1,

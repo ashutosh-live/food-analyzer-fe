@@ -32,11 +32,7 @@ export const plantsFilterOptions = () =>
   })
     .then((response) => response.json())
     .then((data) => {
-      return {
-        status: data.status,
-        filterOptionsMap: data.data.filterOptionsMap,
-        message: data.message,
-      };
+      return data;
     })
     .catch((error) => {
       console.error('Error:', error);
@@ -50,17 +46,15 @@ export const plantsFilterOptions = () =>
 // const data = require('../mock-data/plantsGridData.json');
 // return { status: true, ...data };
 
-export const plantsGridData = () =>
+export const plantsGridData = (filters: []) =>
   fetcher(`/plants/get-plant-list`, {
     method: 'POST',
+    body: JSON.stringify(filters),
   })
     .then((response) => response.json())
     .then((data) => {
-      return {
-        status: data.status,
-        rowList: data.data.rowList,
-        message: data.message,
-      };
+      console.log(data);
+      return data;
     })
     .catch((error) => {
       console.error('Error:', error);

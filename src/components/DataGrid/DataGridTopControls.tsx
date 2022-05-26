@@ -10,7 +10,7 @@ import { GRID_FILTER_TYPE } from '../../utils/types';
 
 interface DataGridTopControlsProps {
   stylesMap: GridSettings['stylesMap'];
-  totalRowCount: number;
+  totalResultCount: number;
   currentRowCount: number;
   page: number;
   limit: number;
@@ -19,7 +19,7 @@ interface DataGridTopControlsProps {
 
 const DataGridTopControls = ({
   stylesMap,
-  totalRowCount,
+  totalResultCount,
   currentRowCount,
   page,
   limit,
@@ -88,7 +88,7 @@ const DataGridTopControls = ({
             </div>
           )}
           <div className="totalResults">
-            <span>{totalRowCount} Results</span>
+            <span>{totalResultCount} Results</span>
           </div>
         </div>
         <div className="results-right-side">
@@ -175,7 +175,7 @@ const DataGridTopControls = ({
               <Link
                 to=""
                 className={
-                  page + 1 <= Math.floor((totalRowCount - 1) / limit)
+                  page + 1 <= Math.floor((totalResultCount - 1) / limit)
                     ? ''
                     : 'disable'
                 }

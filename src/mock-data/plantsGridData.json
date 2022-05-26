@@ -1,6 +1,6 @@
 {
   "page": 0,
-  "totalRowCount": 51,
+  "totalResultCount": 51,
   "rowList": [
     {
       "id": 663,
@@ -27,7 +27,7 @@
         "currentComment": {
           "label": "Please start plants research"
         },
-        "sourceDataBase": {
+        "sourceDatabase": {
           "label": "Plants Usfda"
         }
       }
@@ -57,7 +57,7 @@
         "currentComment": {
           "label": "Please start plants research"
         },
-        "sourceDataBase": {
+        "sourceDatabase": {
           "label": "Plants Usfda Test"
         }
       }
