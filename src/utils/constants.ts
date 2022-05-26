@@ -9,9 +9,7 @@ export const DEFAULT_DATE_FORMAT = 'dd-MM-yyyy';
 
 export const PATH_TITLE_MAP: Record<string, string> = {
   '/plants-dashboard': 'Plants Dashboard',
-  '/plants-reviews': 'Plants Reviews',
-  '/additives-dashboard': 'Additives Dashboard',
-  '/additives-reviews': 'Additives Reviews',
+  '/additives': 'Additives Dashboard',
 };
 
 export const TASK_STATUS_LIST = [

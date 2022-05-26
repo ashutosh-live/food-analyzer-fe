@@ -41,3 +41,7 @@ export const getPlantFunctionalities = (plantId: number) =>
         message: error,
       };
     });
+
+export const savePlantDetail = (plantData) => {
+  console.log('In Plant detail service::', plantData);
+}

@@ -1,29 +1,49 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../hooks';
-import { getPlantData, getPlantFunctionalities } from '../slices/plantDetail';
+import {
+  getPlantData,
+  getPlantFunctionalities,
+  savePlantData,
+} from '../slices/plantDetail';
 
 import ImageLoader from './ImageLoader';
 
 const PlantDetail = () => {
-  const { state } = useLocation();
-  const plantId = state?.id;
+  const { plantId } = useParams();
   const dispatch = useAppDispatch();
+
+  const { plantsData } = useAppSelector((state) => state.plantDetail);
+
   const [addFunctionality, setAddFunctionality] = useState(false);
-  const plantsData = useAppSelector((state) => state.plantDetail.plantsData);
+  const [plantsFormData, setPlantsFormData] = useState({ ...plantsData });
 
   useEffect(() => {
+    const plantIdNum = +(plantId || 0);
     // Update the document title using the browser API
-    dispatch(getPlantData(plantId));
-    dispatch(getPlantFunctionalities(plantId));
+    dispatch(getPlantData(plantIdNum));
+    dispatch(getPlantFunctionalities(plantIdNum));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [plantId]);
 
-  // const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-  // };
   const handleToggle = () => {
     setAddFunctionality(!addFunctionality);
   };
+
+  const handleFormChange = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setPlantsFormData({
+      ...plantsFormData,
+      [event.currentTarget.name]: event.currentTarget.value,
+    });
+  };
+
+  const saveRecord = () => {
+    dispatch(savePlantData(plantsFormData));
+  };
+
+  if (!plantsData || !plantsData.commonName) return <div />;
 
   return (
     <section className="middle-wrapper">
@@ -53,7 +73,7 @@ const PlantDetail = () => {
                     <Link to="javascript:void(0);">Mark complete</Link>
                   </li>
                   <li>
-                    <Link to="javascript:void(0);" className="active">
+                    <Link to="#" className="active" onClick={saveRecord}>
                       Save record
                     </Link>
                   </li>
@@ -67,7 +87,7 @@ const PlantDetail = () => {
             <div className="plantsForm">
               <ul className="plantsSection colSmall">
                 <li className="topAlign">
-                  <label>Plant photo</label>
+                  <label htmlFor="plus">Plant photo</label>
                   <span>
                     <div className="galleryView">
                       <Link to="javascript:void(0);" className="addBtn">
@@ -104,140 +124,142 @@ const PlantDetail = () => {
                   </span>
                 </li>
                 <li>
-                  <label>Common name</label>
+                  <label htmlFor="commonName">Common name</label>
                   <span>
                     <input
                       type="text"
-                      name=""
-                      value={plantsData.commonName || ''}
-                      onChange={() => {}}
+                      name="commonName"
+                      value={plantsFormData.commonName || ''}
+                      onChange={handleFormChange}
                     />
                   </span>
                 </li>
                 <li>
-                  <label>Family</label>
+                  <label htmlFor="family">Family</label>
                   <span>
                     <input
                       type="text"
-                      name=""
-                      value={plantsData.family || ''}
-                      onChange={() => {}}
+                      name="family"
+                      defaultValue={plantsFormData.family || ''}
+                      onChange={handleFormChange}
                     />
                   </span>
                 </li>
                 <li>
-                  <label>Editable rating</label>
+                  <label htmlFor="rating-img">Editable rating</label>
                   <span>
                     <ImageLoader name="rating-img.png" />
                   </span>
                 </li>
                 <li>
-                  <label>Editable uses</label>
+                  <label htmlFor="edibleUse">Editable uses</label>
                   <span>
                     <input
                       type="text"
-                      name=""
-                      value={plantsData.edibleUse || ''}
-                      onChange={() => {}}
+                      name="edibleUse"
+                      value={plantsFormData.edibleUse || ''}
+                      onChange={handleFormChange}
                     />
                   </span>
                 </li>
                 <li>
-                  <label>Use</label>
+                  <label htmlFor="use">Use</label>
                   <span>
                     <input
                       type="text"
-                      name=""
-                      value={plantsData.use || ''}
-                      onChange={() => {}}
+                      name="use"
+                      value={plantsFormData.use || ''}
+                      onChange={handleFormChange}
                     />
                   </span>
                 </li>
                 <li>
-                  <label>Editable parts</label>
+                  <label htmlFor="edibleParts">Editable parts</label>
                   <span>
                     <input
                       type="text"
-                      name=""
-                      value={plantsData.edibleParts || ''}
-                      onChange={() => {}}
+                      name="edibleParts"
+                      value={plantsFormData.edibleParts || ''}
+                      onChange={handleFormChange}
                     />
                   </span>
                 </li>
                 <li>
-                  <label>Plant location</label>
+                  <label htmlFor="plantLocation">Plant location</label>
                   <span>
                     <input
                       type="text"
-                      name=""
-                      value={plantsData.plantLocation || ''}
-                      onChange={() => {}}
+                      name="plantLocation"
+                      value={plantsFormData.plantLocation || ''}
+                      onChange={handleFormChange}
                     />
                   </span>
                 </li>
               </ul>
               <ul className="plantsSection colBig">
                 <li>
-                  <label>Plant part</label>
+                  <label htmlFor="plantPart">Plant part</label>
                   <span>
                     <input
                       type="text"
-                      name=""
-                      value={plantsData.plantPart || ''}
-                      onChange={() => {}}
+                      name="plantPart"
+                      value={plantsFormData.plantPart || ''}
+                      onChange={handleFormChange}
                     />
                   </span>
                 </li>
                 <li>
-                  <label>Scientific name</label>
+                  <label htmlFor="scientificName">Scientific name</label>
                   <span>
                     <input
                       type="text"
-                      name=""
-                      value={plantsData.scientificName || ''}
-                      onChange={() => {}}
+                      name="scientificName"
+                      value={plantsFormData.scientificName || ''}
+                      onChange={handleFormChange}
                     />
                   </span>
                 </li>
                 <li>
-                  <label>Food group</label>
+                  <label htmlFor="foodGroup">Food group</label>
                   <span>
                     <input
                       type="text"
-                      name=""
-                      value={plantsData.foodGroup || ''}
-                      onChange={() => {}}
+                      name="foodGroup"
+                      value={plantsFormData.foodGroup || ''}
+                      onChange={handleFormChange}
                     />
                   </span>
                 </li>
                 <li>
-                  <label>Source database</label>
+                  <label htmlFor="sourceDatabase">Source database</label>
                   <span>
                     <input
                       type="text"
-                      name=""
-                      value={plantsData.sourceDatabase || ''}
-                      onChange={() => {}}
+                      name="sourceDatabase"
+                      value={plantsFormData.sourceDatabase || ''}
+                      onChange={handleFormChange}
                     />
                   </span>
                 </li>
                 <li className="topAlign">
-                  <label>Remarks</label>
+                  <label htmlFor="remarks">Remarks</label>
                   <span>
                     <textarea
-                      onChange={() => {}}
+                      name="remarks"
                       placeholder="Please start plant research"
-                      value={plantsData.remarks || ''}
+                      value={plantsFormData.remarks || ''}
+                      onChange={handleFormChange}
                     ></textarea>
                   </span>
                 </li>
                 <li className="topAlign">
-                  <label>Comment</label>
+                  <label htmlFor="comment">Comment</label>
                   <span>
                     <textarea
-                      onChange={() => {}}
+                      name="comment"
                       placeholder="Please start plant research"
-                      value={plantsData.comment || ''}
+                      value={plantsFormData.comment || ''}
+                      onChange={handleFormChange}
                     ></textarea>
                   </span>
                 </li>
@@ -272,49 +294,49 @@ const PlantDetail = () => {
                   <div className="formSection-New">
                     <ul className="formListing">
                       <li>
-                        <label>Functionality</label>
+                        <label htmlFor="functionality">Functionality</label>
                         <span>
-                          <select>
+                          <select name="functionality">
                             <option>Select</option>
                           </select>
                         </span>
                       </li>
                       <li className="topAlign">
-                        <label>Explanation</label>
+                        <label htmlFor="explanation">Explanation</label>
                         <span>
-                          <textarea></textarea>
+                          <textarea name="explanation"></textarea>
                         </span>
                       </li>
                       <li>
-                        <label className="lineHeight">
+                        <label className="lineHeight" htmlFor="bio-active">
                           Bio Active
                           <br />
                           Component
                         </label>
                         <span>
-                          <input type="text" name="" />
+                          <input type="text" name="bio-active" />
                         </span>
                       </li>
                     </ul>
                     <ul className="formListing">
                       <li>
-                        <label>Source</label>
+                        <label htmlFor="source">Source</label>
                         <span>
-                          <select>
+                          <select name="source">
                             <option>Select</option>
                           </select>
                         </span>
                       </li>
                       <li>
-                        <label>Source link</label>
+                        <label htmlFor="source-link">Source link</label>
                         <span>
-                          <input type="text" name="" />
+                          <input type="text" name="source-link" />
                         </span>
                       </li>
                       <li className="topAlign">
-                        <label>Comment</label>
+                        <label htmlFor="comment">Comment</label>
                         <span>
-                          <textarea></textarea>
+                          <textarea name="comment"></textarea>
                         </span>
                       </li>
                     </ul>
@@ -520,20 +542,22 @@ const PlantDetail = () => {
                       <div className="tabsDetail-container">
                         <ul className="tabsListing">
                           <li>
-                            <label>Form / Shape & Size</label>
-                            <textarea></textarea>
+                            <label htmlFor="shape-size">
+                              Form / Shape & Size
+                            </label>
+                            <textarea name="shape-size"></textarea>
                           </li>
                           <li>
-                            <label>Texture</label>
-                            <textarea></textarea>
+                            <label htmlFor="texture">Texture</label>
+                            <textarea name="texture"></textarea>
                           </li>
                           <li>
-                            <label>Smell</label>
-                            <textarea></textarea>
+                            <label htmlFor="smell">Smell</label>
+                            <textarea name="smell"></textarea>
                           </li>
                           <li>
-                            <label>Juiciness</label>
-                            <ol className="pagination">
+                            <label htmlFor="juiciness1">Juiciness</label>
+                            <ol className="pagination" id="juiciness1">
                               <li className="active">
                                 <span>1</span>
                               </li>
@@ -552,8 +576,8 @@ const PlantDetail = () => {
                             </ol>
                           </li>
                           <li>
-                            <label>Juiciness</label>
-                            <ol className="pagination">
+                            <label htmlFor="juiciness2">Juiciness</label>
+                            <ol className="pagination" id="juiciness2">
                               <li className="active">
                                 <span>1</span>
                               </li>
@@ -572,8 +596,8 @@ const PlantDetail = () => {
                             </ol>
                           </li>
                           <li>
-                            <label>Juiciness</label>
-                            <ol className="pagination">
+                            <label htmlFor="juiciness3">Juiciness</label>
+                            <ol className="pagination" id="juiciness3">
                               <li className="active">
                                 <span>1</span>
                               </li>
@@ -594,20 +618,27 @@ const PlantDetail = () => {
                         </ul>
                         <ul className="tabsListing">
                           <li>
-                            <label>Taste, including Purge & Trap</label>
-                            <textarea></textarea>
+                            <label htmlFor="purge-trap">
+                              Taste, including Purge & Trap
+                            </label>
+                            <textarea name="purge-trap"></textarea>
                           </li>
                           <li>
-                            <label>Plasticity</label>
-                            <textarea></textarea>
+                            <label htmlFor="plasticity">Plasticity</label>
+                            <textarea name="plasticity"></textarea>
                           </li>
                           <li>
-                            <label>Sound</label>
-                            <textarea></textarea>
+                            <label htmlFor="sound">Sound</label>
+                            <textarea name="sound"></textarea>
                           </li>
                           <li>
-                            <label>Color and Appearance</label>
-                            <textarea className="longInput"></textarea>
+                            <label htmlFor="color-appearance">
+                              Color and Appearance
+                            </label>
+                            <textarea
+                              name="color-appearance"
+                              className="longInput"
+                            ></textarea>
                           </li>
                         </ul>
                       </div>
