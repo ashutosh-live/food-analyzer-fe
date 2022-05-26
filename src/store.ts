@@ -1,6 +1,6 @@
 import { combineReducers } from 'redux';
 import { configureStore } from '@reduxjs/toolkit';
-import sessionStorage from 'redux-persist/lib/storage/session';
+import storage from 'redux-persist/lib/storage';
 import {
   persistReducer,
   FLUSH,
@@ -20,7 +20,7 @@ import plantDetailReducer from './slices/plantDetail';
 
 const persistConfig = {
   key: 'root',
-  storage: sessionStorage,
+  storage,
 };
 
 const appReducer = combineReducers({
@@ -33,7 +33,7 @@ const appReducer = combineReducers({
 const rootReducer = (state: any, action: AnyAction) => {
   if (action.type === 'auth/logout') {
     // for all keys defined in your persistConfig(s)
-    sessionStorage.removeItem('persist:root');
+    localStorage.removeItem('persist:root');
 
     return appReducer(undefined, action);
   }

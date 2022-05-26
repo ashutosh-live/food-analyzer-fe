@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../hooks';
-import { getPlantData } from '../slices/plantDetail';
+import { getPlantData, getPlantFunctionalities } from '../slices/plantDetail';
 
 import ImageLoader from './ImageLoader';
 
@@ -9,17 +9,21 @@ const PlantDetail = () => {
   const { state } = useLocation();
   const plantId = state?.id;
   const dispatch = useAppDispatch();
-
+  const [addFunctionality, setAddFunctionality] = useState(false);
   const plantsData = useAppSelector((state) => state.plantDetail.plantsData);
 
   useEffect(() => {
     // Update the document title using the browser API
     dispatch(getPlantData(plantId));
+    dispatch(getPlantFunctionalities(plantId));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
   // };
+  const handleToggle = () => {
+    setAddFunctionality(!addFunctionality);
+  };
 
   return (
     <section className="middle-wrapper">
@@ -116,7 +120,7 @@ const PlantDetail = () => {
                     <input
                       type="text"
                       name=""
-                      value={`${plantsData.family || ''}`}
+                      value={plantsData.family || ''}
                       onChange={() => {}}
                     />
                   </span>
@@ -133,7 +137,7 @@ const PlantDetail = () => {
                     <input
                       type="text"
                       name=""
-                      value={`${plantsData.edible_parts || ''}`}
+                      value={plantsData.edibleUse || ''}
                       onChange={() => {}}
                     />
                   </span>
@@ -144,7 +148,7 @@ const PlantDetail = () => {
                     <input
                       type="text"
                       name=""
-                      value={`${plantsData.edible_parts || ''}`}
+                      value={plantsData.use || ''}
                       onChange={() => {}}
                     />
                   </span>
@@ -155,7 +159,7 @@ const PlantDetail = () => {
                     <input
                       type="text"
                       name=""
-                      value={`${plantsData.edible_parts || ''}`}
+                      value={plantsData.edibleParts || ''}
                       onChange={() => {}}
                     />
                   </span>
@@ -166,18 +170,7 @@ const PlantDetail = () => {
                     <input
                       type="text"
                       name=""
-                      value={`${plantsData.edible_parts || ''}`}
-                      onChange={() => {}}
-                    />
-                  </span>
-                </li>
-                <li>
-                  <label>Plant part</label>
-                  <span>
-                    <input
-                      type="text"
-                      name=""
-                      value={`${plantsData.edible_parts || ''}`}
+                      value={plantsData.plantLocation || ''}
                       onChange={() => {}}
                     />
                   </span>
@@ -185,23 +178,12 @@ const PlantDetail = () => {
               </ul>
               <ul className="plantsSection colBig">
                 <li>
-                  <label>Category</label>
+                  <label>Plant part</label>
                   <span>
                     <input
                       type="text"
                       name=""
-                      value={`${plantsData.edible_parts || ''}`}
-                      onChange={() => {}}
-                    />
-                  </span>
-                </li>
-                <li>
-                  <label>Sub category</label>
-                  <span>
-                    <input
-                      type="text"
-                      name=""
-                      value={`${plantsData.edible_parts || ''}`}
+                      value={plantsData.plantPart || ''}
                       onChange={() => {}}
                     />
                   </span>
@@ -212,7 +194,7 @@ const PlantDetail = () => {
                     <input
                       type="text"
                       name=""
-                      value={`${plantsData.edible_parts || ''}`}
+                      value={plantsData.scientificName || ''}
                       onChange={() => {}}
                     />
                   </span>
@@ -223,7 +205,7 @@ const PlantDetail = () => {
                     <input
                       type="text"
                       name=""
-                      value={`${plantsData.edible_parts || ''}`}
+                      value={plantsData.foodGroup || ''}
                       onChange={() => {}}
                     />
                   </span>
@@ -234,7 +216,7 @@ const PlantDetail = () => {
                     <input
                       type="text"
                       name=""
-                      value={`${plantsData.edible_parts || ''}`}
+                      value={plantsData.sourceDatabase || ''}
                       onChange={() => {}}
                     />
                   </span>
@@ -245,7 +227,7 @@ const PlantDetail = () => {
                     <textarea
                       onChange={() => {}}
                       placeholder="Please start plant research"
-                      value={`${plantsData.description || ''}`}
+                      value={plantsData.remarks || ''}
                     ></textarea>
                   </span>
                 </li>
@@ -255,7 +237,7 @@ const PlantDetail = () => {
                     <textarea
                       onChange={() => {}}
                       placeholder="Please start plant research"
-                      value={`${plantsData.description || ''}`}
+                      value={plantsData.comment || ''}
                     ></textarea>
                   </span>
                 </li>
@@ -268,7 +250,11 @@ const PlantDetail = () => {
             <div className="add-functionalities">
               <div className="small-title">
                 <h2>Plant Functionalities</h2>
-                <Link to="javascript:void(0);" className="addBtn">
+                <Link
+                  to="javascript:void(0);"
+                  className="addBtn"
+                  onClick={handleToggle}
+                >
                   <span>
                     <ImageLoader
                       className="imgFirst img-fluid"
@@ -281,68 +267,70 @@ const PlantDetail = () => {
                   </span>
                 </Link>
               </div>
-              <div className="formListing-block">
-                <div className="formSection-New">
-                  <ul className="formListing">
+              {addFunctionality && (
+                <div className="formListing-block">
+                  <div className="formSection-New">
+                    <ul className="formListing">
+                      <li>
+                        <label>Functionality</label>
+                        <span>
+                          <select>
+                            <option>Select</option>
+                          </select>
+                        </span>
+                      </li>
+                      <li className="topAlign">
+                        <label>Explanation</label>
+                        <span>
+                          <textarea></textarea>
+                        </span>
+                      </li>
+                      <li>
+                        <label className="lineHeight">
+                          Bio Active
+                          <br />
+                          Component
+                        </label>
+                        <span>
+                          <input type="text" name="" />
+                        </span>
+                      </li>
+                    </ul>
+                    <ul className="formListing">
+                      <li>
+                        <label>Source</label>
+                        <span>
+                          <select>
+                            <option>Select</option>
+                          </select>
+                        </span>
+                      </li>
+                      <li>
+                        <label>Source link</label>
+                        <span>
+                          <input type="text" name="" />
+                        </span>
+                      </li>
+                      <li className="topAlign">
+                        <label>Comment</label>
+                        <span>
+                          <textarea></textarea>
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+                  <ul className="action-btn">
                     <li>
-                      <label>Functionality</label>
-                      <span>
-                        <select>
-                          <option>Select</option>
-                        </select>
-                      </span>
-                    </li>
-                    <li className="topAlign">
-                      <label>Explanation</label>
-                      <span>
-                        <textarea></textarea>
-                      </span>
+                      <Link to="javascript:void(0);">Cancel</Link>
                     </li>
                     <li>
-                      <label className="lineHeight">
-                        Bio Active
-                        <br />
-                        Component
-                      </label>
-                      <span>
-                        <input type="text" name="" />
-                      </span>
-                    </li>
-                  </ul>
-                  <ul className="formListing">
-                    <li>
-                      <label>Source</label>
-                      <span>
-                        <select>
-                          <option>Select</option>
-                        </select>
-                      </span>
-                    </li>
-                    <li>
-                      <label>Source link</label>
-                      <span>
-                        <input type="text" name="" />
-                      </span>
-                    </li>
-                    <li className="topAlign">
-                      <label>Comment</label>
-                      <span>
-                        <textarea></textarea>
-                      </span>
+                      <Link to="javascript:void(0);" className="active">
+                        Add Functionaliy
+                      </Link>
                     </li>
                   </ul>
                 </div>
-                <ul className="action-btn">
-                  <li>
-                    <Link to="javascript:void(0);">Cancel</Link>
-                  </li>
-                  <li>
-                    <Link to="javascript:void(0);" className="active">
-                      Add Functionaliy
-                    </Link>
-                  </li>
-                </ul>
-              </div>
+              )}
               <div className="table-wrapper">
                 <table className="table table-formating tableBulk-upload">
                   <thead>
