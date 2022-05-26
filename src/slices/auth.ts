@@ -104,6 +104,13 @@ export const forgotPassword =
     dispatch(forgotPasswordResult(response));
   };
 
+export const updateProfile =
+  (updateDetails) => async (dispatch: AppDispatch) => {
+    console.log(updateDetails);
+    const response = await AuthService.updateProfile(updateDetails);
+    //left to update state
+  };
+
 // Other code such as selectors can use the imported `RootState` type
 export const selectAuthStatus = (state: RootState) => state.auth.status;
 

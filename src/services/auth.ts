@@ -31,3 +31,24 @@ export const forgotPassword = async (email: string) => {
       : '',
   };
 };
+
+export const updateProfile = (updateDetails) =>
+  fetcher(`/auth/edit-profile`, {
+    method: 'PUT',
+    body: JSON.stringify({
+      updateDetails
+    }),
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      console.log(data);
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        userDetails: null,
+        message: error,
+      };
+    });
