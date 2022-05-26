@@ -125,7 +125,10 @@ const DataGrid = ({
   };
 
   const handleAttrChange = (filterType, filterID, updatedValue) => {
-    const updatedFilterOptions = { ...filterOptions, [filterID]: updatedValue };
+    const updatedFilterOptions = filterID
+      ? { ...filterOptions, [filterID]: updatedValue }
+      : filterOptions;
+
     if (
       filterType !== GRID_FILTER_TYPE.DATE ||
       (updatedValue.start && updatedValue.end) ||

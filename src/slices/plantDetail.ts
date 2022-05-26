@@ -29,12 +29,23 @@ interface PlantData {
   updatedBy: number;
 }
 
+interface PlantFunctionlity {
+  functionality: number;
+  explanation: string;
+  bioActiveComponent: string;
+  plantPart: number;
+  source: number;
+  sourceLink: string;
+  comment: string;
+}
+
 // Define a type for the slice state
 interface PlantDetail {
   status: SERVICE_STATUS;
   errorMsg: string;
   successMsg: string;
   plantsData: Partial<PlantData>;
+  plantFunctionalities: PlantFunctionlity[];
 }
 
 // Define the initial state using that type
@@ -43,6 +54,7 @@ const initialState: PlantDetail = {
   errorMsg: '',
   successMsg: '',
   plantsData: {},
+  plantFunctionalities: [],
 };
 
 export const plantDetailSlice = createSlice({
@@ -69,6 +81,18 @@ export const plantDetailSlice = createSlice({
       state.plantsData = {};
       state.status = SERVICE_STATUS.INPROGRESS;
     },
+    getFunctionalitiesFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.plantFunctionalities = [];
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    getFunctionalitiesSucceeded: (
+      state,
+      action: PayloadAction<PlantFunctionlity[]>
+    ) => {
+      state.plantFunctionalities = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 export const {
@@ -76,19 +100,31 @@ export const {
   getPlantDataFailed,
   getPlantDataSucceeded,
   getPlantDataInProgress,
+  getFunctionalitiesFailed,
+  getFunctionalitiesSucceeded,
 } = plantDetailSlice.actions;
 
 export const getPlantData =
   (plantId: number) => async (dispatch: AppDispatch) => {
-    console.log(plantId);
     dispatch(getPlantDataInProgress());
     const response = await PlantDetailService.getPlantDetail(plantId);
-    console.log('I am here');
-    console.log(response.data);
     if (!response.status) {
       dispatch(getPlantDataFailed(response.message));
     } else {
       dispatch(getPlantDataSucceeded(response.data));
+    }
+  };
+
+export const getPlantFunctionalities =
+  (plantId: number) => async (dispatch: AppDispatch) => {
+    console.log(plantId);
+    const response = await PlantDetailService.getPlantFunctionalities(plantId);
+    console.log('I am here');
+    console.log(response.data);
+    if (!response.status) {
+      dispatch(getFunctionalitiesFailed(response.message));
+    } else {
+      dispatch(getFunctionalitiesSucceeded(response.data));
     }
   };
 
