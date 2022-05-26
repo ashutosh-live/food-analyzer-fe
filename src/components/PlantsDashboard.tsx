@@ -102,7 +102,7 @@ const PlantsDashboard = () => {
         <DataGrid
           headerMap={PLANT_GRID_SETTINGS.gridHeaderMap}
           headerList={PLANT_GRID_SETTINGS.headerKeyList}
-          totalRowCount={plantsGridData.totalRowCount}
+          totalResultCount={plantsGridData.totalResultCount}
           rowList={plantsGridData.rowList}
           filterOptionsMap={plantsGridFilterOptions}
           page={plantsGridData.page}

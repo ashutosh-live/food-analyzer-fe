@@ -7,10 +7,11 @@ import ImageLoader from './ImageLoader';
 
 const PlantDetail = () => {
   const { state } = useLocation();
-  const plantId = state.id;
-  const plantsData = useAppSelector((state) => state.plantDetail.plantsData);
+  const plantId = state?.id;
   const dispatch = useAppDispatch();
-  
+
+  const plantsData = useAppSelector((state) => state.plantDetail.plantsData);
+
   useEffect(() => {
     // Update the document title using the browser API
     dispatch(getPlantData(plantId));
@@ -36,12 +37,12 @@ const PlantDetail = () => {
                   />
                 </Link>
               </li>
-              <li>{`${plantsData.name}` || ''}</li>
+              <li>{plantsData.commonName || ''}</li>
             </ul>
           </div>
           <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
             <div className="main-title">
-              <h1>{`${plantsData.name}` || ''}</h1>
+              <h1>{plantsData.commonName || ''}</h1>
               <div className="rightPanel">
                 <ul className="action-btn">
                   <li>
@@ -104,7 +105,7 @@ const PlantDetail = () => {
                     <input
                       type="text"
                       name=""
-                      value={`${plantsData.name || ''}`}
+                      value={plantsData.commonName || ''}
                       onChange={() => {}}
                     />
                   </span>

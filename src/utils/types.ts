@@ -86,6 +86,6 @@ export type GridSettings = {
 export type GridData = {
   filterOptionsMap: GridFilterOptionsMap;
   page: number | undefined;
-  totalRowCount: number;
+  totalResultCount: number;
   rowList: GridRow[];
 };

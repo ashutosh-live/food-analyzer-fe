@@ -48,7 +48,7 @@ export const TASK_STATUS_LIST = [
 // 4. For any table's cell: (ColumnHeaderID)_(CellLabel)
 // Some Samples:
 // f_assignedTo_Tulika: 'test1',
-// 'sourceDataBase_Plants Usfda': 'test1',
+// 'sourceDatabase_Plants Usfda': 'test1',
 // f_assignedTo: 'test2',
 // assignedTo: 'test2',
 
@@ -59,6 +59,11 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     currentStatus_Unassigned: 'btn-unassigned',
   },
   filterList: [
+    {
+      id: 'commonName',
+      label: 'Common Name',
+      type: GRID_FILTER_TYPE.SEARCH,
+    },
     {
       id: 'scientificName',
       label: 'Scientific Name',
@@ -95,17 +100,16 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
       type: GRID_FILTER_TYPE.DATE,
     },
     {
-      id: 'sourceDataBase',
+      id: 'sourceDatabase',
       label: 'Source',
       type: GRID_FILTER_TYPE.SELECT,
     },
-    {
-      id: 'currentComment',
-      label: 'Comments',
-      type: GRID_FILTER_TYPE.SEARCH,
-    },
   ],
   gridHeaderMap: {
+    commonName: {
+      label: 'Common Name',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
     scientificName: {
       label: 'Scientific Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
@@ -132,18 +136,19 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
       label: 'Current Comment',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    sourceDataBase: {
+    sourceDatabase: {
       label: 'Source Database',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
   },
   headerKeyList: [
+    'commonName',
     'scientificName',
     'currentStatus',
     'assignedTo',
     'lastUpdatedBy',
     'dueDate',
     'currentComment',
-    'sourceDataBase',
+    'sourceDatabase',
   ],
 };

@@ -7,17 +7,22 @@ import { SERVICE_STATUS } from '../utils/types';
 
 interface PlantData {
   id: number;
-  name: string;
-  scientific_name: string;
-  species: string;
-  genus: string;
+  commonName: string;
   family: string;
   edibleRating: string;
-  description: string;
-  edible_parts: string;
+  use: string;
+  edibleParts: string;
+  plantLocation: string;
+  plantPart: string;
+  scientificName: string;
+  foodGroup: string;
+  remarks: string;
+  comments: string;
   sourceDatabase: string;
   sourceDatabase_id: number;
   status: number;
+  species: string;
+  genus: string;
   createdAt: number;
   createdBy: number;
   updatedAt: number;
@@ -29,7 +34,7 @@ interface PlantDetail {
   status: SERVICE_STATUS;
   errorMsg: string;
   successMsg: string;
-  plantsData: PlantData | Record<string, unknown>;
+  plantsData: Partial<PlantData>;
 }
 
 // Define the initial state using that type

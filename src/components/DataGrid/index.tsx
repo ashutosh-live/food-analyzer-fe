@@ -54,7 +54,7 @@ interface DataGridBaseProps {
   headerMap: GridSettings['gridHeaderMap'];
   filterList: GridSettings['filterList'];
   headerList: GridSettings['headerKeyList'];
-  totalRowCount: number;
+  totalResultCount: number;
   stylesMap?: GridSettings['stylesMap'];
   filterOptionsMap?: GridData['filterOptionsMap'];
   rowList?: GridData['rowList'];
@@ -81,7 +81,7 @@ type DataGridProps = DataGridPropsTypeOne | DataGridPropsTypeTwo;
 const DataGrid = ({
   headerMap, // *
   headerList, // *
-  totalRowCount, // *
+  totalResultCount, // *
   rowList = [], // *
   filterList = [],
   filterOptionsMap = {}, // opt
@@ -112,7 +112,7 @@ const DataGrid = ({
   const handlePageChange = (updatedPage) => {
     if (
       updatedPage >= 0 &&
-      updatedPage <= Math.floor((totalRowCount - 1) / limit)
+      updatedPage <= Math.floor((totalResultCount - 1) / limit)
     ) {
       onAttrChange({
         filterOptions,
@@ -146,7 +146,7 @@ const DataGrid = ({
   return (
     <>
       <DataGridTopControls
-        totalRowCount={totalRowCount}
+        totalResultCount={totalResultCount}
         currentRowCount={rowList.length}
         filterList={filterList}
         filterOptionsMap={filterOptionsMap}
