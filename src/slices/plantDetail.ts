@@ -128,4 +128,9 @@ export const getPlantFunctionalities =
     }
   };
 
+export const savePlantData =
+  (plantData: PlantData) => async (dispatch: AppDispatch) => {
+    await PlantDetailService.savePlantDetail(plantData);
+  };
+
 export default plantDetailSlice.reducer;

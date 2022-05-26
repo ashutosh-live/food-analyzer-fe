@@ -42,16 +42,14 @@ const HeaderBar = () => {
                         : ''
                     }`}
                   >
-                    <Link to="/plants-dashboard">Plants</Link>
+                    <Link to="/plants">Plants</Link>
                   </li>
                   <li
                     className={`list-item ${
-                      location.pathname === '/additives-dashboard'
-                        ? 'active'
-                        : ''
+                      location.pathname === '/additives' ? 'active' : ''
                     }`}
                   >
-                    <Link to="/additives-dashboard">Additives</Link>
+                    <Link to="/additives">Additives</Link>
                   </li>
                 </ul>
               </div>
