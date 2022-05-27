@@ -42,9 +42,8 @@ const DataGridTopControls = ({
     handleAttrChange(filter.type, filter.id, e.currentTarget.value);
   };
 
-  const handleChange = (dates, filter) => {
+  const handleDateChange = (dates, filter) => {
     const { start, end } = filterOptions[filter.id];
-
     if (dates || !start || !end) {
       const [updatedStart, updatedEnd] = dates || [null, null];
       handleAttrChange(filter.type, filter.id, {
@@ -78,12 +77,23 @@ const DataGridTopControls = ({
           )}
           {filterColumnList.length > 0 && (
             <div className="filterBtn">
-              <button onClick={() => toggleFilters(!filtersActive)}>
+              <button
+                className={filtersActive ? 'active' : ''}
+                onClick={() => toggleFilters(!filtersActive)}
+              >
                 <span>
                   <ImageLoader className="imgFirst" name="Filter.svg" />
                   <ImageLoader className="imghover" name="Filter-green.svg" />
                 </span>
                 <label>Filters</label>
+                {filtersActive && (
+                  <Link to="#" className="clearFilter">
+                    <ImageLoader
+                      className="imgFirst img-fluid"
+                      name="clear-filters.svg"
+                    />
+                  </Link>
+                )}
               </button>
             </div>
           )}
@@ -210,7 +220,9 @@ const DataGridTopControls = ({
                     value={filterOptions[gridFilter.id]}
                     onChange={(e) => handleSelectChange(e, gridFilter)}
                   >
-                    <option value="none">Select</option>
+                    <option value="none" key="ssdsds">
+                      Select
+                    </option>
                     {gridFilter.options?.map(
                       ({ id: optionID, label: optionLabel }) => (
                         <option
@@ -234,12 +246,12 @@ const DataGridTopControls = ({
                   <label>{gridFilter.label}</label>
                   <DatePicker
                     selected={filterOptions[gridFilter.id].start}
-                    onChange={(dates) => handleChange(dates, gridFilter)}
+                    onChange={(dates) => handleDateChange(dates, gridFilter)}
                     startDate={filterOptions[gridFilter.id].start}
                     endDate={filterOptions[gridFilter.id].end}
                     maxDate={new Date()}
                     placeholderText="Select date range"
-                    onCalendarClose={() => handleChange(null, gridFilter)}
+                    onCalendarClose={() => handleDateChange(null, gridFilter)}
                     selectsRange
                   />
                 </li>

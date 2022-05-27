@@ -104,7 +104,7 @@ const DataGrid = ({
 
   const [page, setPage] = useState(serverPage);
   const [searchString, setSearchString] = useState('');
-  const [filtersActive, toggleFilters] = useState(true);
+  const [filtersActive, toggleFilters] = useState(false);
   const [filterOptions, setFilterOptions] = useState(
     setInitialFilterOptions(filterColumnList)
   );
@@ -125,7 +125,10 @@ const DataGrid = ({
   };
 
   const handleAttrChange = (filterType, filterID, updatedValue) => {
-    const updatedFilterOptions = { ...filterOptions, [filterID]: updatedValue };
+    const updatedFilterOptions = filterID
+      ? { ...filterOptions, [filterID]: updatedValue }
+      : filterOptions;
+
     if (
       filterType !== GRID_FILTER_TYPE.DATE ||
       (updatedValue.start && updatedValue.end) ||
