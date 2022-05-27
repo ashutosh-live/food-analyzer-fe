@@ -1,30 +1,17 @@
-import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../hooks';
-import {
-  getPlantData,
-  getPlantFunctionalities,
-  savePlantData,
-} from '../slices/plantDetail';
+import { savePlantData } from '../slices/plantDetail';
 
 import ImageLoader from './ImageLoader';
 
 const PlantDetail = () => {
-  const { plantId } = useParams();
   const dispatch = useAppDispatch();
 
   const { plantsData } = useAppSelector((state) => state.plantDetail);
 
   const [addFunctionality, setAddFunctionality] = useState(false);
   const [plantsFormData, setPlantsFormData] = useState({ ...plantsData });
-
-  useEffect(() => {
-    const plantIdNum = +(plantId || 0);
-    // Update the document title using the browser API
-    dispatch(getPlantData(plantIdNum));
-    dispatch(getPlantFunctionalities(plantIdNum));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [plantId]);
 
   const handleToggle = () => {
     setAddFunctionality(!addFunctionality);
@@ -52,7 +39,7 @@ const PlantDetail = () => {
           <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
             <ul className="breadcrumb-div">
               <li>
-                <Link to="javascript:void(0);">
+                <Link to="/">
                   <ImageLoader
                     className="imgFirst img-fluid"
                     name="home.svg"

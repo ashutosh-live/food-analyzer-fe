@@ -86,12 +86,14 @@ const DataGridTopControls = ({
                   <ImageLoader className="imghover" name="Filter-green.svg" />
                 </span>
                 <label>Filters</label>
-                <Link to="#" className="clearFilter">
-                  <ImageLoader
-                    className="imgFirst img-fluid"
-                    name="clear-filters.svg"
-                  />
-                </Link>
+                {filtersActive && (
+                  <Link to="#" className="clearFilter">
+                    <ImageLoader
+                      className="imgFirst img-fluid"
+                      name="clear-filters.svg"
+                    />
+                  </Link>
+                )}
               </button>
             </div>
           )}
