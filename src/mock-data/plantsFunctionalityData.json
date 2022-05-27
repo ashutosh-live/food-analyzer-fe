@@ -1,0 +1,39 @@
+{
+    "page": 0,
+    "totalResultCount": 51,
+    "rowList": [
+      {
+        "id": "Planty_Functionality_ID",
+        "data": {
+          "bioActiveCompounds": {
+            "label": "Avocado"
+          },
+          "comment": {
+            "label": "Completed"
+          },
+          "explanation": {
+            "label": "Gaurav",
+            "date": 1649289600000,
+            "avatar": "type_2.png"
+          },
+          "functionality": {
+            "id": 2,
+            "label": "Deepthi"
+          },
+          "plantPart": {
+            "id": 3,
+            "label": "Leaf"
+          },
+          "sourceDatabase": {
+            "id": 3,
+            "label": "Plants Usfda"
+          },
+          "sourceLink" :
+          {
+            "label": "Plants Usfda"
+          }
+        }
+      }
+      
+    ]
+  }
