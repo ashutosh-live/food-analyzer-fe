@@ -79,7 +79,9 @@ const Profile = () => {
 
                 {showAvatarBar ? (
                   <div className="avatarBlock">
-                    <ImageLoader name="closeCart.png" />
+                    <span onClick={()=> setShowAvatarBar(!showAvatarBar)}>
+                      <ImageLoader name="closeCart.png" />
+                    </span>
                     <ul className="avatar-profile">{avatarList}</ul>
                   </div>
                 ) : null}
