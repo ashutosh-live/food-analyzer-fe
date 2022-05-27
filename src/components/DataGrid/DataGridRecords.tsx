@@ -66,7 +66,7 @@ const DataGridRecords = ({
   return (
     <div className="row">
       <div className="table-wrapper">
-        <table className="table table-formating">
+        <table className="table table-formating tableBulk-upload">
           <thead>
             <tr>
               {onRowsSelect && (
@@ -112,9 +112,11 @@ const DataGridRecords = ({
                   />
                 ))}
                 {onRowEdit && (
-                  <th>
-                    <button className="btnSmall">Edit</button>
-                  </th>
+                  <td>
+                    <Link to="" className="btnSmall">
+                      Edit
+                    </Link>
+                  </td>
                 )}
               </tr>
             ))}

@@ -150,3 +150,52 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     'sourceDatabase',
   ],
 };
+export const PLANT_FUNCTIONALITIES_GRID_SETTINGS: GridSettings = {
+  stylesMap: {
+    currentStatus_Completed: 'btn-complete',
+    currentStatus_Pending: 'btn-pending',
+    currentStatus_Unassigned: 'btn-unassigned',
+  },
+  filterList: [],
+  gridHeaderMap: {
+    functionality: {
+      label: 'Functionality',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plantPart: {
+      label: 'Plant Part',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    explanation: {
+      label: 'Explanation',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    bioActiveCompounds: {
+      label: 'Bio Active Component',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    sourceDatabase: {
+      label: 'Source',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+      sortKey: 'Source',
+    },
+    sourceLink: {
+      label: 'Source Link',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+      sortKey: 'assignedTo',
+    },
+    comment: {
+      label: 'Comment',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+  },
+  headerKeyList: [
+    'functionality',
+    'plantPart',
+    'explanation',
+    'bioActiveCompounds',
+    'sourceDatabase',
+    'sourceLink',
+    'comment',
+  ],
+};

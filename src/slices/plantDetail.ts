@@ -3,31 +3,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as PlantDetailService from '../services/plantDetail';
 
-import { SERVICE_STATUS } from '../utils/types';
-
-interface PlantData {
-  id: number;
-  commonName: string;
-  family: string;
-  edibleRating: string;
-  use: string;
-  edibleParts: string;
-  plantLocation: string;
-  plantPart: string;
-  scientificName: string;
-  foodGroup: string;
-  remarks: string;
-  comments: string;
-  sourceDatabase: string;
-  sourceDatabase_id: number;
-  status: number;
-  species: string;
-  genus: string;
-  createdAt: number;
-  createdBy: number;
-  updatedAt: number;
-  updatedBy: number;
-}
+import { SERVICE_STATUS, PlantData } from '../utils/types';
 
 interface PlantFunctionlity {
   functionality: number;
@@ -117,20 +93,22 @@ export const getPlantData =
 
 export const getPlantFunctionalities =
   (plantId: number) => async (dispatch: AppDispatch) => {
-    console.log(plantId);
     const response = await PlantDetailService.getPlantFunctionalities(plantId);
-    console.log('I am here');
-    console.log(response.data);
     if (!response.status) {
       dispatch(getFunctionalitiesFailed(response.message));
     } else {
-      dispatch(getFunctionalitiesSucceeded(response.data));
+      dispatch(getFunctionalitiesSucceeded(response));
     }
   };
 
 export const savePlantData =
   (plantData: PlantData) => async (dispatch: AppDispatch) => {
-    await PlantDetailService.savePlantDetail(plantData);
+    const response = await PlantDetailService.savePlantDetail(plantData);
+    if (!response.status) {
+      dispatch(getPlantDataFailed(response.message));
+    } else {
+      dispatch(getPlantDataSucceeded(response.data));
+    }
   };
 
 export default plantDetailSlice.reducer;
