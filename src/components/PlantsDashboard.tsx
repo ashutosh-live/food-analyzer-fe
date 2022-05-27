@@ -8,7 +8,6 @@ import {
   getPlantFilters,
   getPlantsGridData,
 } from '../slices/plant';
-import { getPlantData, getPlantFunctionalities } from '../slices/plantDetail';
 
 import { PLANT_GRID_SETTINGS, DEFAULT_DATE_FORMAT } from '../utils/constants';
 
@@ -71,11 +70,7 @@ const PlantsDashboard = () => {
   };
 
   const handleRowClick = (rowItem) => {
-    console.log(rowItem);
-    dispatch(getPlantData(rowItem.id));
-    dispatch(getPlantFunctionalities(rowItem.id));
-
-    navigate(`/plants/details`);
+    navigate(`/plants/${rowItem.id}`);
   };
 
   return (
