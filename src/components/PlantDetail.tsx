@@ -1,17 +1,35 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../hooks';
-import { savePlantData } from '../slices/plantDetail';
+import {
+  getPlantData,
+  getPlantFunctionalities,
+  savePlantData,
+} from '../slices/plantDetail';
+import { PLANT_FUNCTIONALITIES_GRID_SETTINGS } from '../utils/constants';
+import DataGrid from './DataGrid';
 
 import ImageLoader from './ImageLoader';
 
 const PlantDetail = () => {
+  const { plantId } = useParams();
   const dispatch = useAppDispatch();
 
-  const { plantsData } = useAppSelector((state) => state.plantDetail);
+  const { plantsData, plantFunctionalities } = useAppSelector(
+    (state) => state.plantDetail
+  );
 
   const [addFunctionality, setAddFunctionality] = useState(false);
   const [plantsFormData, setPlantsFormData] = useState({ ...plantsData });
+
+  useEffect(() => {
+    const plantIdNum = +(plantId || 0);
+
+    dispatch(getPlantData(plantIdNum));
+    dispatch(getPlantFunctionalities(plantIdNum));
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [plantId]);
 
   const handleToggle = () => {
     setAddFunctionality(!addFunctionality);
@@ -341,7 +359,16 @@ const PlantDetail = () => {
                 </div>
               )}
               <div className="table-wrapper">
-                <table className="table table-formating tableBulk-upload">
+                <DataGrid
+                  headerMap={PLANT_FUNCTIONALITIES_GRID_SETTINGS.gridHeaderMap}
+                  headerList={PLANT_FUNCTIONALITIES_GRID_SETTINGS.headerKeyList}
+                  totalResultCount={plantFunctionalities.totalResultCount}
+                  rowList={plantFunctionalities.rowList}
+                  stylesMap={PLANT_FUNCTIONALITIES_GRID_SETTINGS.stylesMap}
+                  //onRowsSelect={(rowIDList) => {}}
+                  onRowEdit={(rowID) => {}}
+                />
+                {/* <table className="table table-formating tableBulk-upload">
                   <thead>
                     <tr>
                       <th>Functionality</th>
@@ -397,7 +424,7 @@ const PlantDetail = () => {
                       </td>
                     </tr>
                   </tbody>
-                </table>
+                </table> */}
               </div>
               <div className="plantsTabs-container">
                 <ul className="plantsListing">

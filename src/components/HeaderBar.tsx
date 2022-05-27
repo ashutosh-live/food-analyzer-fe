@@ -37,16 +37,14 @@ const HeaderBar = () => {
                 <ul className="nav-list">
                   <li
                     className={`list-item ${
-                      location.pathname.indexOf('/plants-') === 0
-                        ? 'active'
-                        : ''
+                      location.pathname.includes('/plants') ? 'active' : ''
                     }`}
                   >
                     <Link to="/plants">Plants</Link>
                   </li>
                   <li
                     className={`list-item ${
-                      location.pathname === '/additives' ? 'active' : ''
+                      location.pathname.includes('/additives') ? 'active' : ''
                     }`}
                   >
                     <Link to="/additives">Additives</Link>
