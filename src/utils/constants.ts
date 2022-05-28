@@ -1,4 +1,15 @@
-import { GRID_FILTER_TYPE, GRID_COLUMN_TYPE, GridSettings } from './types';
+import {
+  GRID_FILTER_TYPE,
+  GRID_COLUMN_TYPE,
+  GridSettings,
+  TabPaneSettings,
+} from './types';
+
+import Test from '../components/Test';
+import Copyright from '../components/Copyright';
+
+// APP TEXT
+// PAGES TITLE
 
 // UI CONSTANTS
 export const DEFAULT_DATE_FORMAT = 'dd-MM-yyyy';
@@ -182,7 +193,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     'sourceDatabase',
   ],
 };
-export const PLANT_FUNCTIONALITIES_GRID_SETTINGS: GridSettings = {
+export const PLANT_DETAIL_GRID_SETTINGS: GridSettings = {
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_Pending: 'btn-pending',
@@ -230,3 +241,36 @@ export const PLANT_FUNCTIONALITIES_GRID_SETTINGS: GridSettings = {
     'comment',
   ],
 };
+
+export const PLANT_DETAIL_TABS: TabPaneSettings = [
+  {
+    ID: 'physicoChemical',
+    LABELS: ['Physico Chemical', 'Mechanical Properties'],
+    COMPONENT: Test,
+  },
+  {
+    ID: 'organoleptic',
+    LABELS: ['Organoleptic/', 'Sensory Properties'],
+    COMPONENT: Copyright,
+  },
+  {
+    ID: 'nutrional',
+    LABELS: ['Nutrional', 'Information'],
+    COMPONENT: Test,
+  },
+  {
+    ID: 'toxicology',
+    LABELS: ['Toxicology'],
+    COMPONENT: Test,
+  },
+  {
+    ID: 'sustainability',
+    LABELS: ['Sustainability'],
+    COMPONENT: Test,
+  },
+  {
+    ID: 'ayurveda',
+    LABELS: ['Ayurveda'],
+    COMPONENT: Test,
+  },
+];

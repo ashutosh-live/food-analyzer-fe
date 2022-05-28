@@ -145,7 +145,7 @@ export const getPlantsGridData = (filters) => async (dispatch: AppDispatch) => {
   if (!response.status) {
     dispatch(plantsGridDataFailed(response.message));
   } else {
-    dispatch(plantsGridDataSucceeded(response.data));
+    dispatch(plantsGridDataSucceeded(response));
   }
 };
 
