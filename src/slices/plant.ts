@@ -3,7 +3,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as PlantService from '../services/plant';
 
-import { SERVICE_STATUS } from '../utils/types';
+import { SERVICE_STATUS, GridData, GridFilterOptionsMap } from '../utils/types';
 
 export interface TaskScoreDetail {
   statusId: number;
@@ -18,8 +18,8 @@ interface PlantDashboardDetail {
   errorMsg: string;
   successMsg: string;
   taskScoreList: TaskScoreDetail[];
-  plantsFilterOptions: Record<string, unknown>;
-  plantsGridData: Record<string, unknown>;
+  plantsFilterOptions: GridFilterOptionsMap;
+  plantsGridData: GridData;
 }
 
 // Define the initial state using that type
@@ -29,7 +29,11 @@ const initialState: PlantDashboardDetail = {
   successMsg: '',
   taskScoreList: [],
   plantsFilterOptions: {},
-  plantsGridData: {},
+  plantsGridData: {
+    page: 0,
+    totalResultCount: 0,
+    rowList: [],
+  },
 };
 
 export const plantSlice = createSlice({
@@ -53,7 +57,11 @@ export const plantSlice = createSlice({
     },
     plantsGridDataFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
-      state.plantsGridData = {};
+      state.plantsGridData = {
+        page: 0,
+        totalResultCount: 0,
+        rowList: [],
+      };
       state.status = SERVICE_STATUS.FAILED;
     },
     plantScoreSucceeded: (state, action: PayloadAction<TaskScoreDetail[]>) => {
@@ -83,7 +91,11 @@ export const plantSlice = createSlice({
     plantsGridDataInProgress: (state) => {
       state.errorMsg = '';
       state.successMsg = '';
-      state.plantsGridData = {};
+      state.plantsGridData = {
+        page: 0,
+        totalResultCount: 0,
+        rowList: [],
+      };
       state.status = SERVICE_STATUS.INPROGRESS;
     },
   },

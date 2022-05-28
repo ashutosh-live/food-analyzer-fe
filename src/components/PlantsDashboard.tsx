@@ -100,21 +100,14 @@ const PlantsDashboard = () => {
           </div>
         </div>
         <DataGrid
-          headerMap={PLANT_GRID_SETTINGS.gridHeaderMap}
-          headerList={PLANT_GRID_SETTINGS.headerKeyList}
-          totalResultCount={plantsGridData.totalResultCount}
-          rowList={plantsGridData.rowList}
+          dataGridSettings={PLANT_GRID_SETTINGS}
+          gridData={plantsGridData}
           filterOptionsMap={plantsGridFilterOptions}
-          page={plantsGridData.page}
-          limit={50}
-          stylesMap={PLANT_GRID_SETTINGS.stylesMap}
-          filterList={PLANT_GRID_SETTINGS.filterList}
           onAttrChange={handleGridAttrChange}
           onRowsSelect={(rowIDList) => {}}
           // onRowEdit={(rowID) => {}}
           onRowClick={handleRowClick}
           onExport={() => {}}
-          dateFormat={DEFAULT_DATE_FORMAT}
           customColumns={{
             assignedTo: UserDateCell,
             lastUpdatedBy: UserDateCell,

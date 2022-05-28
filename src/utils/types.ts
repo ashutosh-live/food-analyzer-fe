@@ -16,11 +16,13 @@ export enum IMAGE_CATEGORY {
   OTHERS = 'OTHERS',
 }
 
+// [IMPORTANT]: FILTER can be used for grid top filters as well as on select row setting options.
 // FE MAPPING
 export enum GRID_FILTER_TYPE {
   SEARCH = 'SEARCH',
   SELECT = 'SELECT',
   DATE = 'DATE',
+  TEXT = 'TEXT',
 }
 
 // FE MAPPING
@@ -43,6 +45,7 @@ export type GridFilter = {
   id: string;
   type: GRID_FILTER_TYPE;
   label: string;
+  iconMap?: Record<string, string>;
   options?: GridFilterOptions; //BE MAPPING
 };
 
@@ -59,6 +62,7 @@ export type GridHeader = {
   label: string;
   columnType: GRID_COLUMN_TYPE;
   sortKey?: string;
+  sortable?: boolean;
 };
 
 // BE MAPPING
@@ -76,16 +80,18 @@ export type GridRow = {
 
 // FE MAPPING
 export type GridSettings = {
-  stylesMap: Record<string, string>;
-  gridHeaderMap: Record<string, GridHeader>;
-  filterList: GridFilter[];
   headerKeyList: string[];
+  gridHeaderMap: Record<string, GridHeader>;
+  stylesMap?: Record<string, string>;
+  limit?: number;
+  dateFormat?: string;
+  filterList?: GridFilter[];
+  rowSelectSettingList?: GridFilter[];
 };
 
 // BE MAPPING
 export type GridData = {
-  filterOptionsMap: GridFilterOptionsMap;
-  page: number | undefined;
+  page: number;
   totalResultCount: number;
   rowList: GridRow[];
 };
@@ -112,4 +118,4 @@ export interface PlantData {
   createdBy: number;
   updatedAt: number;
   updatedBy: number;
-};
+}

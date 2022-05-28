@@ -5,6 +5,7 @@ import type {
   GridData,
   UserDateCellProps,
   GridFilter,
+  GridFilterOptionsMap,
 } from '../../utils/types';
 import { GRID_FILTER_TYPE } from '../../utils/types';
 import { DEFAULT_DATE_FORMAT } from '../../utils/constants';
@@ -12,9 +13,29 @@ import { DEFAULT_DATE_FORMAT } from '../../utils/constants';
 import DataGridTopControls from './DataGridTopControls';
 import DataGridRecords from './DataGridRecords';
 
+interface DataGridBaseProps {
+  dataGridSettings: GridSettings;
+  gridData: GridData;
+  filterOptionsMap?: GridFilterOptionsMap;
+  customColumns?: Record<string, UserDateCellProps>;
+  onAttrChange?: (val: any) => void;
+  onRowClick?: (data: any) => void;
+  onExport?: (data: any) => void;
+}
+interface DataGridPropsTypeOne extends DataGridBaseProps {
+  onRowsSelect?: (rowIDList: any) => void;
+  onRowEdit?: never;
+}
+interface DataGridPropsTypeTwo extends DataGridBaseProps {
+  onRowsSelect?: never;
+  onRowEdit?: (rowID: any) => void;
+}
+
+type DataGridProps = DataGridPropsTypeOne | DataGridPropsTypeTwo;
+
 const computeFilters = (
-  filterList: GridSettings['filterList'],
-  filterOptionsMap: GridData['filterOptionsMap']
+  filterList: GridSettings['filterList'] = [],
+  filterOptionsMap: GridFilterOptionsMap
 ) => {
   const searchColumnList: GridFilter[] = [];
   const filterColumnList: GridFilter[] = [];
@@ -50,52 +71,27 @@ const setInitialFilterOptions = (filterColumnList) =>
     {}
   );
 
-interface DataGridBaseProps {
-  headerMap: GridSettings['gridHeaderMap'];
-  filterList: GridSettings['filterList'];
-  headerList: GridSettings['headerKeyList'];
-  totalResultCount: number;
-  stylesMap?: GridSettings['stylesMap'];
-  filterOptionsMap?: GridData['filterOptionsMap'];
-  rowList?: GridData['rowList'];
-  page?: GridData['page'];
-  limit?: number;
-  onAttrChange?: (val: any) => void;
-  onRowClick?: (data: any) => void;
-  onExport?: (data: any) => void;
-  dateFormat?: string;
-  sortable?: boolean;
-  customColumns?: Record<string, UserDateCellProps>;
-}
-interface DataGridPropsTypeOne extends DataGridBaseProps {
-  onRowsSelect?: (rowIDList: any) => void;
-  onRowEdit?: never;
-}
-interface DataGridPropsTypeTwo extends DataGridBaseProps {
-  onRowsSelect?: never;
-  onRowEdit?: (rowID: any) => void;
-}
-
-type DataGridProps = DataGridPropsTypeOne | DataGridPropsTypeTwo;
-
 const DataGrid = ({
-  headerMap, // *
-  headerList, // *
-  totalResultCount, // *
-  rowList = [], // *
-  filterList = [],
+  dataGridSettings: {
+    gridHeaderMap: headerMap, // *
+    headerKeyList: headerList, // *
+    limit = 50,
+    dateFormat = DEFAULT_DATE_FORMAT,
+    stylesMap = {},
+    filterList,
+  },
+  gridData: {
+    totalResultCount, // *
+    rowList = [], // *
+    page: serverPage,
+  },
   filterOptionsMap = {}, // opt
-  page: serverPage = 0,
-  limit = 50,
-  stylesMap = {},
+  customColumns = {},
   onAttrChange, // opt: sort, search and filter handler (break it in core component), make page 0
   onExport,
   onRowsSelect, // Only one is possible, either onRowsSelect or onRowEdit
   onRowEdit, // Only one is possible, either onRowsSelect or onRowEdit
   onRowClick,
-  dateFormat = DEFAULT_DATE_FORMAT,
-  customColumns = {},
-  sortable = false,
 }: DataGridProps) => {
   const { searchColumnList, filterColumnList } = computeFilters(
     filterList,
@@ -166,7 +162,6 @@ const DataGrid = ({
         setSearchString={setSearchString}
         handleAttrChange={handleAttrChange}
         handlePageChange={handlePageChange}
-        sortable={sortable}
       />
       <DataGridRecords
         headerMap={headerMap}
