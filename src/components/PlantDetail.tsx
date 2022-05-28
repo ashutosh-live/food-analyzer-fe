@@ -6,10 +6,11 @@ import {
   getPlantFunctionalities,
   savePlantData,
 } from '../slices/plantDetail';
-import { PLANT_FUNCTIONALITIES_GRID_SETTINGS } from '../utils/constants';
+import { PLANT_DETAIL_GRID_SETTINGS, PLANT_DETAIL_TABS } from '../utils/constants';
 import DataGrid from './DataGrid';
 
 import ImageLoader from './ImageLoader';
+import TabPaneGrid from './TabPaneGrid';
 
 const PlantDetail = () => {
   const { plantId } = useParams();
@@ -185,7 +186,7 @@ const PlantDetail = () => {
                 </li>
               </ul>
               <ul className="plantsSection colBig">
-              <li>
+                <li>
                   <label htmlFor="plantPart">Plant part</label>
                   <span>
                     <input
@@ -310,11 +311,11 @@ const PlantDetail = () => {
               )}
               <div className="table-wrapper">
                 <DataGrid
-                  headerMap={PLANT_FUNCTIONALITIES_GRID_SETTINGS.gridHeaderMap}
-                  headerList={PLANT_FUNCTIONALITIES_GRID_SETTINGS.headerKeyList}
+                  headerMap={PLANT_DETAIL_GRID_SETTINGS.gridHeaderMap}
+                  headerList={PLANT_DETAIL_GRID_SETTINGS.headerKeyList}
                   totalResultCount={plantFunctionalities.totalResultCount}
                   rowList={plantFunctionalities.rowList}
-                  stylesMap={PLANT_FUNCTIONALITIES_GRID_SETTINGS.stylesMap}
+                  stylesMap={PLANT_DETAIL_GRID_SETTINGS.stylesMap}
                   onRowEdit={(rowID) => {}}
                 />
               </div>
@@ -338,259 +339,7 @@ const PlantDetail = () => {
                     <Link to="javascript:void(0);">Seeds</Link>
                   </li>
                 </ul>
-                <ul className="plantsTabs">
-                  <nav>
-                    <div className="nav nav-tabs" id="nav-tab" role="tablist">
-                      <button
-                        className="nav-link"
-                        id="nav-physicoChemical-tab"
-                        data-bs-toggle="tab"
-                        data-bs-target="#nav-physicoChemical"
-                        type="button"
-                        role="tab"
-                        aria-controls="nav-home"
-                        aria-selected="true"
-                      >
-                        PhysicoChemical
-                        <br />& Mechanical Properties
-                      </button>
-                      <button
-                        className="nav-link active"
-                        id="nav-organoleptic-tab"
-                        data-bs-toggle="tab"
-                        data-bs-target="#nav-organoleptic"
-                        type="button"
-                        role="tab"
-                        aria-controls="nav-profile"
-                        aria-selected="false"
-                      >
-                        Organoleptic/Sensory
-                      </button>
-                      <button
-                        className="nav-link"
-                        id="nav-nutrional-tab"
-                        data-bs-toggle="tab"
-                        data-bs-target="#nav-nutrional"
-                        type="button"
-                        role="tab"
-                        aria-controls="nav-contact"
-                        aria-selected="false"
-                      >
-                        Nutrional
-                        <br />
-                        Information
-                      </button>
-                      <button
-                        className="nav-link"
-                        id="nav-toxicology-tab"
-                        data-bs-toggle="tab"
-                        data-bs-target="#nav-toxicology"
-                        type="button"
-                        role="tab"
-                        aria-controls="nav-contact"
-                        aria-selected="false"
-                      >
-                        Toxicology
-                      </button>
-                      <button
-                        className="nav-link"
-                        id="nav-sustainability-tab"
-                        data-bs-toggle="tab"
-                        data-bs-target="#nav-sustainability"
-                        type="button"
-                        role="tab"
-                        aria-controls="nav-contact"
-                        aria-selected="false"
-                      >
-                        Sustainability
-                      </button>
-                      <button
-                        className="nav-link"
-                        id="nav-ayurveda-tab"
-                        data-bs-toggle="tab"
-                        data-bs-target="#nav-ayurveda"
-                        type="button"
-                        role="tab"
-                        aria-controls="nav-contact"
-                        aria-selected="false"
-                      >
-                        Ayurveda
-                      </button>
-                      <button
-                        className="nav-link"
-                        id="nav-Comment-tab"
-                        data-bs-toggle="tab"
-                        data-bs-target="#nav-Comment"
-                        type="button"
-                        role="tab"
-                        aria-controls="nav-contact"
-                        aria-selected="false"
-                      >
-                        Comment
-                      </button>
-                    </div>
-                  </nav>
-                  <div className="tab-content" id="nav-tabContent">
-                    <div
-                      className="tab-pane fade"
-                      id="nav-physicoChemical"
-                      role="tabpanel"
-                      aria-labelledby="nav-physicoChemical-tab"
-                    >
-                      1
-                    </div>
-                    <div
-                      className="tab-pane fade show active"
-                      id="nav-organoleptic"
-                      role="tabpanel"
-                      aria-labelledby="nav-organoleptic-tab"
-                    >
-                      <div className="tabsDetail-container">
-                        <ul className="tabsListing">
-                          <li>
-                            <label htmlFor="shape-size">
-                              Form / Shape & Size
-                            </label>
-                            <textarea name="shape-size"></textarea>
-                          </li>
-                          <li>
-                            <label htmlFor="texture">Texture</label>
-                            <textarea name="texture"></textarea>
-                          </li>
-                          <li>
-                            <label htmlFor="smell">Smell</label>
-                            <textarea name="smell"></textarea>
-                          </li>
-                          <li>
-                            <label htmlFor="juiciness1">Juiciness</label>
-                            <ol className="pagination" id="juiciness1">
-                              <li className="active">
-                                <span>1</span>
-                              </li>
-                              <li>
-                                <Link to="#">2</Link>
-                              </li>
-                              <li>
-                                <Link to="#">3</Link>
-                              </li>
-                              <li>
-                                <Link to="#">4</Link>
-                              </li>
-                              <li>
-                                <Link to="#">5</Link>
-                              </li>
-                            </ol>
-                          </li>
-                          <li>
-                            <label htmlFor="juiciness2">Juiciness</label>
-                            <ol className="pagination" id="juiciness2">
-                              <li className="active">
-                                <span>1</span>
-                              </li>
-                              <li>
-                                <Link to="#">2</Link>
-                              </li>
-                              <li>
-                                <Link to="#">3</Link>
-                              </li>
-                              <li>
-                                <Link to="#">4</Link>
-                              </li>
-                              <li>
-                                <Link to="#">5</Link>
-                              </li>
-                            </ol>
-                          </li>
-                          <li>
-                            <label htmlFor="juiciness3">Juiciness</label>
-                            <ol className="pagination" id="juiciness3">
-                              <li className="active">
-                                <span>1</span>
-                              </li>
-                              <li>
-                                <Link to="#">2</Link>
-                              </li>
-                              <li>
-                                <Link to="#">3</Link>
-                              </li>
-                              <li>
-                                <Link to="#">4</Link>
-                              </li>
-                              <li>
-                                <Link to="#">5</Link>
-                              </li>
-                            </ol>
-                          </li>
-                        </ul>
-                        <ul className="tabsListing">
-                          <li>
-                            <label htmlFor="purge-trap">
-                              Taste, including Purge & Trap
-                            </label>
-                            <textarea name="purge-trap"></textarea>
-                          </li>
-                          <li>
-                            <label htmlFor="plasticity">Plasticity</label>
-                            <textarea name="plasticity"></textarea>
-                          </li>
-                          <li>
-                            <label htmlFor="sound">Sound</label>
-                            <textarea name="sound"></textarea>
-                          </li>
-                          <li>
-                            <label htmlFor="color-appearance">
-                              Color and Appearance
-                            </label>
-                            <textarea
-                              name="color-appearance"
-                              className="longInput"
-                            ></textarea>
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                    <div
-                      className="tab-pane fade"
-                      id="nav-nutrional"
-                      role="tabpanel"
-                      aria-labelledby="nav-nutrional-tab"
-                    >
-                      3
-                    </div>
-                    <div
-                      className="tab-pane fade"
-                      id="nav-toxicology"
-                      role="tabpanel"
-                      aria-labelledby="nav-toxicology-tab"
-                    >
-                      4
-                    </div>
-                    <div
-                      className="tab-pane fade"
-                      id="nav-sustainability"
-                      role="tabpanel"
-                      aria-labelledby="nav-sustainability-tab"
-                    >
-                      5
-                    </div>
-                    <div
-                      className="tab-pane fade"
-                      id="nav-ayurveda"
-                      role="tabpanel"
-                      aria-labelledby="nav-ayurveda-tab"
-                    >
-                      6
-                    </div>
-                    <div
-                      className="tab-pane fade"
-                      id="nav-Comment"
-                      role="tabpanel"
-                      aria-labelledby="nav-Comment-tab"
-                    >
-                      7
-                    </div>
-                  </div>
-                </ul>
+                <TabPaneGrid tabList={PLANT_DETAIL_TABS} />
               </div>
             </div>
           </div>

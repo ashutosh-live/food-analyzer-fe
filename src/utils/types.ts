@@ -112,4 +112,10 @@ export interface PlantData {
   createdBy: number;
   updatedAt: number;
   updatedBy: number;
-};
+}
+
+export type TabPaneSettings = {
+  ID: string;
+  LABELS: string[];
+  COMPONENT: FC<{ tabID: string }>;
+}[];
