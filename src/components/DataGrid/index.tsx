@@ -33,6 +33,38 @@ interface DataGridPropsTypeTwo extends DataGridBaseProps {
 
 type DataGridProps = DataGridPropsTypeOne | DataGridPropsTypeTwo;
 
+const pickPageNums = (
+  currentPage,
+  paginationLimit,
+  totalResultCount,
+  limit,
+  selectedPage = 1
+) => {
+  const totalPages = Math.ceil(totalResultCount / limit);
+
+  if (totalPages <= paginationLimit)
+    return Array.from(Array(totalPages), (e, i) => i + 1);
+
+  if (selectedPage <= currentPage) {
+    if (selectedPage - paginationLimit < 1)
+      return Array.from(Array(paginationLimit), (e, i) => i + 1);
+
+    return Array.from(
+      Array(paginationLimit),
+      (e, i) => i + selectedPage - paginationLimit + 2
+    );
+  }
+
+  return Array.from(
+    Array(
+      selectedPage + paginationLimit - 1 > totalPages
+        ? totalPages - selectedPage + 2
+        : paginationLimit
+    ),
+    (e, i) => i + selectedPage - 1
+  );
+};
+
 const computeFilters = (
   filterList: GridSettings['filterList'] = [],
   filterOptionsMap: GridFilterOptionsMap
@@ -78,7 +110,9 @@ const DataGrid = ({
     limit = 50,
     dateFormat = DEFAULT_DATE_FORMAT,
     stylesMap = {},
-    filterList,
+    filterList = [],
+    paginationLimit = 5,
+    showResults = true,
   },
   gridData: {
     totalResultCount, // *
@@ -104,11 +138,15 @@ const DataGrid = ({
   const [filterOptions, setFilterOptions] = useState(
     setInitialFilterOptions(filterColumnList)
   );
+  const [pageNums, setPageNums] = useState(
+    pickPageNums(page + 1, paginationLimit, totalResultCount, limit)
+  );
 
   const handlePageChange = (updatedPage) => {
     if (
       updatedPage >= 0 &&
-      updatedPage <= Math.floor((totalResultCount - 1) / limit)
+      updatedPage <= Math.floor((totalResultCount - 1) / limit) &&
+      updatedPage !== page
     ) {
       onAttrChange({
         filterOptions,
@@ -116,6 +154,15 @@ const DataGrid = ({
         searchColumnList,
         page: updatedPage,
       });
+      setPageNums(
+        pickPageNums(
+          page + 1,
+          paginationLimit,
+          totalResultCount,
+          limit,
+          updatedPage + 1
+        )
+      );
       setPage(updatedPage);
     }
   };
@@ -136,6 +183,9 @@ const DataGrid = ({
         searchColumnList,
         page: 0,
       });
+      setPageNums(
+        pickPageNums(page + 1, paginationLimit, totalResultCount, limit)
+      );
       setPage(0);
     }
     if (filterType !== GRID_FILTER_TYPE.SEARCH)
@@ -151,6 +201,7 @@ const DataGrid = ({
         filterOptionsMap={filterOptionsMap}
         page={page}
         limit={limit}
+        showResults={showResults}
         stylesMap={stylesMap}
         onExport={onExport}
         searchColumnList={searchColumnList}
@@ -174,6 +225,11 @@ const DataGrid = ({
         onRowClick={onRowClick}
         dateFormat={dateFormat}
         customColumns={customColumns}
+        page={page}
+        pageNums={pageNums}
+        limit={limit}
+        totalResultCount={totalResultCount}
+        handlePageChange={handlePageChange}
       />
     </>
   );

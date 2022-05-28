@@ -23,6 +23,7 @@ const DataGridTopControls = ({
   currentRowCount,
   page,
   limit,
+  showResults,
   onExport,
   searchColumnList,
   filterColumnList,
@@ -97,9 +98,11 @@ const DataGridTopControls = ({
               </button>
             </div>
           )}
-          <div className="totalResults">
-            <span>{totalResultCount} Results</span>
-          </div>
+          {showResults && (
+            <div className="totalResults">
+              <span>{totalResultCount} Results</span>
+            </div>
+          )}
         </div>
         <div className="results-right-side">
           <ul className="rightOption">
@@ -162,47 +165,49 @@ const DataGridTopControls = ({
                 </ol>
               </li>
             )}
-            <li>
-              <Link
-                to=""
-                className={page <= 0 ? 'disable' : ''}
-                onClick={() => handlePageChange(page - 1)}
-              >
-                <span>
-                  <ImageLoader
-                    className="imgFirst img-fluid"
-                    name="left-arrow-deactive.svg"
-                  />
-                  <ImageLoader
-                    className="imghover img-fluid"
-                    name="left-arrow-active.svg"
-                  />
-                </span>
-              </Link>
-              <span>{`${page * limit + 1}-${
-                page * limit + currentRowCount
-              } results`}</span>
-              <Link
-                to=""
-                className={
-                  page + 1 <= Math.floor((totalResultCount - 1) / limit)
-                    ? ''
-                    : 'disable'
-                }
-                onClick={() => handlePageChange(page + 1)}
-              >
-                <span>
-                  <ImageLoader
-                    className="imgFirst img-fluid"
-                    name="right-arrow-deactive.svg"
-                  />
-                  <ImageLoader
-                    className="imghover img-fluid"
-                    name="right-arrow-active.svg"
-                  />
-                </span>
-              </Link>
-            </li>
+            {totalResultCount > limit && (
+              <li>
+                <Link
+                  to=""
+                  className={page <= 0 ? 'disable' : ''}
+                  onClick={() => handlePageChange(page - 1)}
+                >
+                  <span>
+                    <ImageLoader
+                      className="imgFirst img-fluid"
+                      name="left-arrow-deactive.svg"
+                    />
+                    <ImageLoader
+                      className="imghover img-fluid"
+                      name="left-arrow-active.svg"
+                    />
+                  </span>
+                </Link>
+                <span>{`${page * limit + 1}-${
+                  page * limit + currentRowCount
+                } results`}</span>
+                <Link
+                  to=""
+                  className={
+                    page + 1 <= Math.floor((totalResultCount - 1) / limit)
+                      ? ''
+                      : 'disable'
+                  }
+                  onClick={() => handlePageChange(page + 1)}
+                >
+                  <span>
+                    <ImageLoader
+                      className="imgFirst img-fluid"
+                      name="right-arrow-deactive.svg"
+                    />
+                    <ImageLoader
+                      className="imghover img-fluid"
+                      name="right-arrow-active.svg"
+                    />
+                  </span>
+                </Link>
+              </li>
+            )}
           </ul>
         </div>
       </div>

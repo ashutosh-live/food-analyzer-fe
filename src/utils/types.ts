@@ -85,6 +85,8 @@ export type GridSettings = {
   stylesMap?: Record<string, string>;
   limit?: number;
   dateFormat?: string;
+  paginationLimit?: number;
+  showResults?: boolean;
   filterList?: GridFilter[];
   rowSelectSettingList?: GridFilter[];
 };

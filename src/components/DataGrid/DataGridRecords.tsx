@@ -62,6 +62,11 @@ const DataGridRecords = ({
   onRowClick,
   dateFormat,
   customColumns,
+  page,
+  pageNums,
+  totalResultCount,
+  limit,
+  handlePageChange,
 }: DataGridRecordsProps) => {
   return (
     <div className="row">
@@ -122,28 +127,29 @@ const DataGridRecords = ({
             ))}
           </tbody>
         </table>
-        <div className="pagination-section">
-          <ul className="pagination">
-            <li className="active">
-              <span>1</span>
-            </li>
-            <li>
-              <Link to="#">2</Link>
-            </li>
-            <li>
-              <Link to="#">3</Link>
-            </li>
-            <li>
-              <Link to="#">4</Link>
-            </li>
-            <li>
-              <Link to="#">5</Link>
-            </li>
-          </ul>
-          <div className="moreBtn">
-            <Link to="javascript:void(0)">Show More</Link>
+        {totalResultCount > limit && (
+          <div className="pagination-section">
+            <ul className="pagination">
+              {pageNums.map((pageNum) => (
+                /* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */
+                <li
+                  className={page + 1 === pageNum ? 'active' : ''}
+                  onClick={() => handlePageChange(pageNum - 1)}
+                  key={pageNum}
+                >
+                  {page + 1 === pageNum ? (
+                    <span>{pageNum}</span>
+                  ) : (
+                    <Link to="#">{pageNum}</Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+            {/* <div className="moreBtn">
+              <Link to="javascript:void(0)">Show More</Link>
+            </div> */}
           </div>
-        </div>
+        )}
       </div>
     </div>
   );
