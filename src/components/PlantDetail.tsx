@@ -140,6 +140,17 @@ const PlantDetail = () => {
                   </span>
                 </li>
                 <li>
+                  <label htmlFor="scientificName">Scientific name</label>
+                  <span>
+                    <input
+                      type="text"
+                      name="scientificName"
+                      value={plantsFormData.scientificName || ''}
+                      onChange={handleFormChange}
+                    />
+                  </span>
+                </li>
+                <li>
                   <label htmlFor="family">Family</label>
                   <span>
                     <input
@@ -151,29 +162,12 @@ const PlantDetail = () => {
                   </span>
                 </li>
                 <li>
-                  <label htmlFor="rating-img">Editable rating</label>
-                  <span>
-                    <ImageLoader name="rating-img.png" />
-                  </span>
-                </li>
-                <li>
                   <label htmlFor="edibleUse">Editable uses</label>
                   <span>
                     <input
                       type="text"
                       name="edibleUse"
                       value={plantsFormData.edibleUse || ''}
-                      onChange={handleFormChange}
-                    />
-                  </span>
-                </li>
-                <li>
-                  <label htmlFor="use">Use</label>
-                  <span>
-                    <input
-                      type="text"
-                      name="use"
-                      value={plantsFormData.use || ''}
                       onChange={handleFormChange}
                     />
                   </span>
@@ -189,59 +183,15 @@ const PlantDetail = () => {
                     />
                   </span>
                 </li>
-                <li>
-                  <label htmlFor="plantLocation">Plant location</label>
-                  <span>
-                    <input
-                      type="text"
-                      name="plantLocation"
-                      value={plantsFormData.plantLocation || ''}
-                      onChange={handleFormChange}
-                    />
-                  </span>
-                </li>
               </ul>
               <ul className="plantsSection colBig">
-                <li>
+              <li>
                   <label htmlFor="plantPart">Plant part</label>
                   <span>
                     <input
                       type="text"
                       name="plantPart"
                       value={plantsFormData.plantPart || ''}
-                      onChange={handleFormChange}
-                    />
-                  </span>
-                </li>
-                <li>
-                  <label htmlFor="scientificName">Scientific name</label>
-                  <span>
-                    <input
-                      type="text"
-                      name="scientificName"
-                      value={plantsFormData.scientificName || ''}
-                      onChange={handleFormChange}
-                    />
-                  </span>
-                </li>
-                <li>
-                  <label htmlFor="foodGroup">Food group</label>
-                  <span>
-                    <input
-                      type="text"
-                      name="foodGroup"
-                      value={plantsFormData.foodGroup || ''}
-                      onChange={handleFormChange}
-                    />
-                  </span>
-                </li>
-                <li>
-                  <label htmlFor="sourceDatabase">Source database</label>
-                  <span>
-                    <input
-                      type="text"
-                      name="sourceDatabase"
-                      value={plantsFormData.sourceDatabase || ''}
                       onChange={handleFormChange}
                     />
                   </span>
@@ -365,66 +315,8 @@ const PlantDetail = () => {
                   totalResultCount={plantFunctionalities.totalResultCount}
                   rowList={plantFunctionalities.rowList}
                   stylesMap={PLANT_FUNCTIONALITIES_GRID_SETTINGS.stylesMap}
-                  //onRowsSelect={(rowIDList) => {}}
                   onRowEdit={(rowID) => {}}
                 />
-                {/* <table className="table table-formating tableBulk-upload">
-                  <thead>
-                    <tr>
-                      <th>Functionality</th>
-                      <th>Explanation</th>
-                      <th>Bio Active Component</th>
-                      <th>Source</th>
-                      <th>Source Link</th>
-                      <th>Comment</th>
-                      <th>&nbsp;</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>Antioxidant</td>
-                      <td>They have found use…</td>
-                      <td>Lycopodium Alkaloic…</td>
-                      <td>
-                        <Link to="javascript:void(0);">
-                          https://link.springet…
-                        </Link>
-                      </td>
-                      <td>
-                        <Link to="javascript:void(0);">
-                          https://link.springet…
-                        </Link>
-                      </td>
-                      <td>Cannont find into about…</td>
-                      <td>
-                        <Link className="btnSmall" to="javascript:void(0);">
-                          Edit
-                        </Link>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Antioxidant</td>
-                      <td>They have found use…</td>
-                      <td>Lycopodium Alkaloic…</td>
-                      <td>
-                        <Link to="javascript:void(0);">
-                          https://link.springet…
-                        </Link>
-                      </td>
-                      <td>
-                        <Link to="javascript:void(0);">
-                          https://link.springet…
-                        </Link>
-                      </td>
-                      <td>Cannont find into about…</td>
-                      <td>
-                        <Link className="btnSmall" to="javascript:void(0);">
-                          Edit
-                        </Link>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table> */}
               </div>
               <div className="plantsTabs-container">
                 <ul className="plantsListing">
