@@ -71,8 +71,9 @@
                 }
 
                 span {
-                    display:inline-block;
-                    margin-right:5px;       
+                    display: inline-block;
+                    margin-right: 5px;
+
                     img {
                         &.imgFirst {
                             display: inline-block;
@@ -456,7 +457,8 @@
         width: 100%;
         margin: 0px;
         float: left;
-        display:flex; 
+        display: flex;
+
         li {
             float: left;
             margin-right: 1%;
@@ -504,6 +506,7 @@
                 border-radius: 8px;
                 -webkit-border-radius: 8px;
                 -moz-border-radius: 8px;
+
                 &:last-child {
                     margin-right: 0px;
                 }
@@ -661,6 +664,15 @@
                     border-bottom: 1px solid #E9E9E9;
                     border-top: 1px solid #E9E9E9;
 
+                    &.sortable {
+                        cursor: pointer;
+                    }
+
+                    img {
+                        height: 10px;
+                        margin: 0 0 2px 3px;
+                    }
+
                     &:first-child {
                         padding-left: 0px;
                         width: 100px;
@@ -744,6 +756,9 @@
 
         tbody {
             tr {
+                &.clickable {
+                    cursor: pointer;
+                }
                 td {
                     color: #6C7789;
                     font-size: 12px;

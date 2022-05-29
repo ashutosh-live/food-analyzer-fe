@@ -5,16 +5,69 @@ import type {
   GridData,
   UserDateCellProps,
   GridFilter,
+  GridFilterOptionsMap,
 } from '../../utils/types';
-import { GRID_FILTER_TYPE } from '../../utils/types';
+import { GRID_FILTER_TYPE, SORT_ORDER } from '../../utils/types';
 import { DEFAULT_DATE_FORMAT } from '../../utils/constants';
 
 import DataGridTopControls from './DataGridTopControls';
 import DataGridRecords from './DataGridRecords';
 
+interface DataGridBaseProps {
+  dataGridSettings: GridSettings;
+  gridData: GridData;
+  filterOptionsMap?: GridFilterOptionsMap;
+  customColumns?: Record<string, UserDateCellProps>;
+  onAttrChange?: (val: any) => void;
+  onRowClick?: (data: any) => void;
+  onExport?: (data: any) => void;
+}
+interface DataGridPropsTypeOne extends DataGridBaseProps {
+  onRowsSelect?: (rowIDList: any) => void;
+  onRowEdit?: never;
+}
+interface DataGridPropsTypeTwo extends DataGridBaseProps {
+  onRowsSelect?: never;
+  onRowEdit?: (rowID: any) => void;
+}
+
+type DataGridProps = DataGridPropsTypeOne | DataGridPropsTypeTwo;
+
+const pickPageNums = (
+  paginationLimit,
+  totalResultCount,
+  limit,
+  currentPage = 1,
+  selectedPage = 1
+) => {
+  const totalPages = Math.ceil(totalResultCount / limit);
+
+  if (totalPages <= paginationLimit)
+    return Array.from(Array(totalPages), (e, i) => i + 1);
+
+  if (selectedPage <= currentPage) {
+    if (selectedPage - paginationLimit < 1)
+      return Array.from(Array(paginationLimit), (e, i) => i + 1);
+
+    return Array.from(
+      Array(paginationLimit),
+      (e, i) => i + selectedPage - paginationLimit + 2
+    );
+  }
+
+  return Array.from(
+    Array(
+      selectedPage + paginationLimit - 1 > totalPages
+        ? totalPages - selectedPage + 2
+        : paginationLimit
+    ),
+    (e, i) => i + selectedPage - 1
+  );
+};
+
 const computeFilters = (
-  filterList: GridSettings['filterList'],
-  filterOptionsMap: GridData['filterOptionsMap']
+  filterList: GridSettings['filterList'] = [],
+  filterOptionsMap: GridFilterOptionsMap
 ) => {
   const searchColumnList: GridFilter[] = [];
   const filterColumnList: GridFilter[] = [];
@@ -50,52 +103,29 @@ const setInitialFilterOptions = (filterColumnList) =>
     {}
   );
 
-interface DataGridBaseProps {
-  headerMap: GridSettings['gridHeaderMap'];
-  filterList: GridSettings['filterList'];
-  headerList: GridSettings['headerKeyList'];
-  totalResultCount: number;
-  stylesMap?: GridSettings['stylesMap'];
-  filterOptionsMap?: GridData['filterOptionsMap'];
-  rowList?: GridData['rowList'];
-  page?: GridData['page'];
-  limit?: number;
-  onAttrChange?: (val: any) => void;
-  onRowClick?: (data: any) => void;
-  onExport?: (data: any) => void;
-  dateFormat?: string;
-  sortable?: boolean;
-  customColumns?: Record<string, UserDateCellProps>;
-}
-interface DataGridPropsTypeOne extends DataGridBaseProps {
-  onRowsSelect?: (rowIDList: any) => void;
-  onRowEdit?: never;
-}
-interface DataGridPropsTypeTwo extends DataGridBaseProps {
-  onRowsSelect?: never;
-  onRowEdit?: (rowID: any) => void;
-}
-
-type DataGridProps = DataGridPropsTypeOne | DataGridPropsTypeTwo;
-
 const DataGrid = ({
-  headerMap, // *
-  headerList, // *
-  totalResultCount, // *
-  rowList = [], // *
-  filterList = [],
+  dataGridSettings: {
+    gridHeaderMap: headerMap, // *
+    headerKeyList: headerList, // *
+    limit = 50,
+    dateFormat = DEFAULT_DATE_FORMAT,
+    stylesMap = {},
+    filterList = [],
+    paginationLimit = 5,
+    showResults = true,
+  },
+  gridData: {
+    totalResultCount, // *
+    rowList = [], // *
+    page: serverPage,
+  },
   filterOptionsMap = {}, // opt
-  page: serverPage = 0,
-  limit = 50,
-  stylesMap = {},
+  customColumns = {},
   onAttrChange, // opt: sort, search and filter handler (break it in core component), make page 0
   onExport,
   onRowsSelect, // Only one is possible, either onRowsSelect or onRowEdit
   onRowEdit, // Only one is possible, either onRowsSelect or onRowEdit
   onRowClick,
-  dateFormat = DEFAULT_DATE_FORMAT,
-  customColumns = {},
-  sortable = false,
 }: DataGridProps) => {
   const { searchColumnList, filterColumnList } = computeFilters(
     filterList,
@@ -108,20 +138,51 @@ const DataGrid = ({
   const [filterOptions, setFilterOptions] = useState(
     setInitialFilterOptions(filterColumnList)
   );
+  const [pageNums, setPageNums] = useState(
+    pickPageNums(paginationLimit, totalResultCount, limit, page + 1)
+  );
+  const [sortOrder, setSortOrder] = useState(SORT_ORDER.NONE);
+  const [sortKey, setSortKey] = useState(null);
 
   const handlePageChange = (updatedPage) => {
     if (
       updatedPage >= 0 &&
-      updatedPage <= Math.floor((totalResultCount - 1) / limit)
+      updatedPage <= Math.floor((totalResultCount - 1) / limit) &&
+      updatedPage !== page
     ) {
       onAttrChange({
+        page: updatedPage,
         filterOptions,
         searchString,
         searchColumnList,
-        page: updatedPage,
+        ...(sortKey ? { sortKey, sortOrder } : {}),
       });
+      setPageNums(
+        pickPageNums(
+          paginationLimit,
+          totalResultCount,
+          limit,
+          page + 1,
+          updatedPage + 1
+        )
+      );
       setPage(updatedPage);
     }
+  };
+
+  const clearAllFilters = (e) => {
+    e.stopPropagation();
+    const updatedFilterOptions = setInitialFilterOptions(filterColumnList);
+    onAttrChange({
+      filterOptions: updatedFilterOptions,
+      searchString,
+      searchColumnList,
+      page: 0,
+      ...(sortKey ? { sortKey, sortOrder } : {}),
+    });
+    setPageNums(pickPageNums(paginationLimit, totalResultCount, limit));
+    setPage(0);
+    setFilterOptions(updatedFilterOptions);
   };
 
   const handleAttrChange = (filterType, filterID, updatedValue) => {
@@ -139,11 +200,29 @@ const DataGrid = ({
         searchString,
         searchColumnList,
         page: 0,
+        ...(sortKey ? { sortKey, sortOrder } : {}),
       });
+      setPageNums(pickPageNums(paginationLimit, totalResultCount, limit));
       setPage(0);
     }
     if (filterType !== GRID_FILTER_TYPE.SEARCH)
       setFilterOptions(updatedFilterOptions);
+  };
+
+  const handleColumnSort = (updatedSortKey, updatedSortOrder) => {
+    onAttrChange({
+      ...(updatedSortKey
+        ? { sortKey: updatedSortKey, sortOrder: updatedSortOrder }
+        : {}),
+      filterOptions,
+      searchString,
+      searchColumnList,
+      page: 0,
+    });
+    setSortKey(updatedSortKey);
+    setSortOrder(updatedSortOrder);
+    setPageNums(pickPageNums(paginationLimit, totalResultCount, limit));
+    setPage(0);
   };
 
   return (
@@ -155,6 +234,7 @@ const DataGrid = ({
         filterOptionsMap={filterOptionsMap}
         page={page}
         limit={limit}
+        showResults={showResults}
         stylesMap={stylesMap}
         onExport={onExport}
         searchColumnList={searchColumnList}
@@ -166,7 +246,7 @@ const DataGrid = ({
         setSearchString={setSearchString}
         handleAttrChange={handleAttrChange}
         handlePageChange={handlePageChange}
-        sortable={sortable}
+        clearAllFilters={clearAllFilters}
       />
       <DataGridRecords
         headerMap={headerMap}
@@ -179,6 +259,14 @@ const DataGrid = ({
         onRowClick={onRowClick}
         dateFormat={dateFormat}
         customColumns={customColumns}
+        page={page}
+        pageNums={pageNums}
+        limit={limit}
+        totalResultCount={totalResultCount}
+        handlePageChange={handlePageChange}
+        sortKey={sortKey}
+        sortOrder={sortOrder}
+        handleColumnSort={handleColumnSort}
       />
     </>
   );
