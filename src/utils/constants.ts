@@ -7,11 +7,11 @@ import {
 
 import Test from '../components/Test';
 import Copyright from '../components/Copyright';
+
 // APP TEXT
 // PAGES TITLE
 
 // UI CONSTANTS
-export const DRAWER_WIDTH = 240;
 export const DEFAULT_DATE_FORMAT = 'dd-MM-yyyy';
 
 export const PATH_TITLE_MAP: Record<string, string> = {
@@ -63,6 +63,35 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     currentStatus_Pending: 'btn-pending',
     currentStatus_Unassigned: 'btn-unassigned',
   },
+  rowSelectSettingList: [
+    {
+      id: 'status',
+      label: 'Change Status',
+      type: GRID_FILTER_TYPE.SELECT,
+      iconMap: { unSelected: 'status.svg', selected: 'status-green.svg' },
+    },
+    {
+      id: 'assignedTo',
+      label: 'Assigned To',
+      type: GRID_FILTER_TYPE.SELECT,
+      iconMap: {
+        unSelected: 'assigned-to.svg',
+        selected: 'assigned-to-green.svg',
+      },
+    },
+    {
+      id: 'dueDate',
+      label: 'Due Date',
+      type: GRID_FILTER_TYPE.DATE,
+      iconMap: { unSelected: 'calendar.svg', selected: 'calendar-green.svg' },
+    },
+    {
+      id: 'comment',
+      label: 'Comment',
+      type: GRID_FILTER_TYPE.TEXT,
+      iconMap: { unSelected: 'comment.svg', selected: 'comment-green.svg' },
+    },
+  ],
   filterList: [
     {
       id: 'commonName',
@@ -114,28 +143,34 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     commonName: {
       label: 'Common Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
+      sortable: true,
     },
     scientificName: {
       label: 'Scientific Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
+      sortable: true,
     },
     currentStatus: {
       label: 'Current Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
+      sortable: true,
     },
     assignedTo: {
       label: 'Assigned To',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
       sortKey: 'assignedTo',
+      sortable: true,
     },
     lastUpdatedBy: {
       label: 'Last Updated By',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
-      sortKey: 'assignedTo',
+      sortKey: 'lastUpdatedBy',
+      sortable: true,
     },
     dueDate: {
       label: 'Due Date',
       columnType: GRID_COLUMN_TYPE.DATE,
+      sortable: true,
     },
     currentComment: {
       label: 'Current Comment',
@@ -144,6 +179,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     sourceDatabase: {
       label: 'Source Database',
       columnType: GRID_COLUMN_TYPE.TEXT,
+      sortable: true,
     },
   },
   headerKeyList: [
@@ -163,7 +199,6 @@ export const PLANT_DETAIL_GRID_SETTINGS: GridSettings = {
     currentStatus_Pending: 'btn-pending',
     currentStatus_Unassigned: 'btn-unassigned',
   },
-  filterList: [],
   gridHeaderMap: {
     functionality: {
       label: 'Functionality',
@@ -216,8 +251,7 @@ export const PLANT_DETAIL_TABS: TabPaneSettings = [
   {
     ID: 'organoleptic',
     LABELS: ['Organoleptic/', 'Sensory Properties'],
-    COMPONENT: Test,
-    // COMPONENT: Copyright,
+    COMPONENT: Copyright,
   },
   {
     ID: 'nutrional',
