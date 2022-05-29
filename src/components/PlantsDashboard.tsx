@@ -40,9 +40,17 @@ const PlantsDashboard = () => {
   };
 
   const handleGridAttrChange = (val) => {
-    const { page, searchString, searchColumnList, filterOptions } = val;
+    const {
+      page,
+      sortKey,
+      sortOrder,
+      searchString,
+      searchColumnList,
+      filterOptions,
+    } = val;
     const filters = {
       page,
+      ...(sortKey ? { sortKey, sortOrder } : {}),
       ...(searchString !== ''
         ? {
             searchColumnList: searchColumnList.map(({ id }) => id),

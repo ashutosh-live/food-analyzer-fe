@@ -16,6 +16,12 @@ export enum IMAGE_CATEGORY {
   OTHERS = 'OTHERS',
 }
 
+export enum SORT_ORDER {
+  ASC = 'ASC',
+  DESC = 'DESC',
+  NONE = 'NONE',
+}
+
 // [IMPORTANT]: FILTER can be used for grid top filters as well as on select row setting options.
 // FE MAPPING
 export enum GRID_FILTER_TYPE {

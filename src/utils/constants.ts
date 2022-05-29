@@ -58,7 +58,6 @@ export const TASK_STATUS_LIST = [
 // assignedTo: 'test2',
 
 export const PLANT_GRID_SETTINGS: GridSettings = {
-  showResults: false,
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_Pending: 'btn-pending',

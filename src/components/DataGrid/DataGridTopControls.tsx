@@ -3,6 +3,7 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
 import { Link } from 'react-router-dom';
 import DatePicker from 'react-datepicker';
+import { nanoid } from 'nanoid/non-secure';
 
 import ImageLoader from '../ImageLoader';
 import type { GridSettings, GridData, GridFilter } from '../../utils/types';
@@ -25,6 +26,7 @@ const DataGridTopControls = ({
   limit,
   showResults,
   onExport,
+  clearAllFilters,
   searchColumnList,
   filterColumnList,
   searchString,
@@ -87,8 +89,12 @@ const DataGridTopControls = ({
                   <ImageLoader className="imghover" name="Filter-green.svg" />
                 </span>
                 <label>Filters</label>
-                {filtersActive && (
-                  <Link to="#" className="clearFilter">
+                {Object.keys(filterOptions).length > 0 && (
+                  <Link
+                    to="#"
+                    className="clearFilter"
+                    onClick={clearAllFilters}
+                  >
                     <ImageLoader
                       className="imgFirst img-fluid"
                       name="clear-filters.svg"
@@ -231,7 +237,7 @@ const DataGridTopControls = ({
                     {gridFilter.options?.map(
                       ({ id: optionID, label: optionLabel }) => (
                         <option
-                          key={optionID}
+                          key={nanoid()}
                           value={optionID}
                           className={
                             stylesMap[`f_${gridFilter.id}_${optionLabel}`]

@@ -2,12 +2,16 @@ import { Link } from 'react-router-dom';
 import format from 'date-fns/format';
 import { nanoid } from 'nanoid/non-secure';
 
+import ImageLoader from '../ImageLoader';
+
 import type {
   GridSettings,
   GridData,
   GridCell,
   UserDateCellProps,
 } from '../../utils/types';
+
+import { SORT_ORDER } from '../../utils/types';
 
 interface DataGridCellProps {
   className: string;
@@ -67,7 +71,22 @@ const DataGridRecords = ({
   totalResultCount,
   limit,
   handlePageChange,
+  sortOrder,
+  sortKey,
+  handleColumnSort,
 }: DataGridRecordsProps) => {
+  const onColumnSort = (headerKey, sortable) => {
+    if (sortable) {
+      if (sortKey !== headerKey) {
+        handleColumnSort(headerKey, SORT_ORDER.ASC);
+      } else if (sortOrder === SORT_ORDER.ASC) {
+        handleColumnSort(headerKey, SORT_ORDER.DESC);
+      } else {
+        handleColumnSort(null, SORT_ORDER.NONE);
+      }
+    }
+  };
+
   return (
     <div className="row">
       <div className="table-wrapper">
@@ -80,8 +99,29 @@ const DataGridRecords = ({
                 </th>
               )}
               {headerList.map((headerItem) => (
-                <th key={headerItem} className={stylesMap[headerItem]}>
+                <th
+                  key={headerItem}
+                  className={`${stylesMap[headerItem]} ${
+                    headerMap[headerItem].sortable ? 'sortable' : ''
+                  }`}
+                  onClick={() =>
+                    onColumnSort(
+                      headerMap[headerItem].sortKey || headerItem,
+                      headerMap[headerItem].sortable
+                    )
+                  }
+                >
                   {headerMap[headerItem].label}
+                  {(sortKey === headerMap[headerItem].sortKey ||
+                    sortKey === headerItem) && (
+                    <ImageLoader
+                      name={
+                        sortOrder === SORT_ORDER.ASC
+                          ? 'up-arrow-black.svg'
+                          : 'down-arrow-black.svg'
+                      }
+                    />
+                  )}
                 </th>
               ))}
               {onRowEdit && <th />}
