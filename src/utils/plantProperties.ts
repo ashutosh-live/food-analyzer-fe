@@ -1,97 +1,92 @@
 export const PHYSICO_CHEMICAL_PROPERTIES = [
   {
     ID: 'melting_freezing_point',
-    Label: 'melting_freezing_point',
+    Label: 'Melting Freezing Point',
     Type: 'textarea',
   },
   {
     ID: 'boiling_point',
-    Label: 'boiling_point',
+    Label: 'Boiling Point',
     Type: 'textarea',
   },
   {
     ID: 'pka',
-    Label: 'pka',
+    Label: 'PKA',
     Type: 'textarea',
   },
   {
     ID: 'ph_maximum_concentration',
-    Label: 'ph_maximum_concentration',
+    Label: 'Ph Maximum Concentration',
     Type: 'textarea',
   },
   {
     ID: 'ec',
-    Label: 'ec',
+    Label: 'EC',
     Type: 'textarea',
   },
   {
     ID: 'moisture',
-    Label: 'moisture',
+    Label: 'Moisture',
     Type: 'textarea',
   },
   {
     ID: 'coefficent_of_expansion',
-    Label: 'coefficent_of_expansion',
+    Label: 'Coefficent Of Expansion',
     Type: 'textarea',
   },
   {
     ID: 'porosity',
-    Label: 'porosity',
+    Label: 'Porosity',
     Type: 'textarea',
   },
   {
     ID: 'density',
-    Label: 'density',
+    Label: 'Density',
     Type: 'textarea',
   },
   {
     ID: 'flammability',
-    Label: 'flammability',
+    Label: 'Flammability',
     Type: 'textarea',
   },
   {
     ID: 'thermal_stability',
-    Label: 'thermal_stability',
+    Label: 'Thermal Stability',
     Type: 'textarea',
   },
   {
     ID: 'viscosity',
-    Label: 'viscosity',
+    Label: 'Ciscosity',
     Type: 'textarea',
   },
   {
     ID: 'gelification_emulsification',
-    Label: 'gelification_emulsification',
+    Label: 'Gelification Emulsification',
     Type: 'textarea',
   },
   {
     ID: 'crystallization',
-    Label: 'crystallization',
+    Label: 'Crystallization',
     Type: 'textarea',
   },
   {
     ID: 'leavening_power',
-    Label: 'leavening_power',
+    Label: 'Leavening Power',
     Type: 'textarea',
   },
   {
     ID: 'mic_mlc_microbial',
-    Label: 'mic_mlc_microbial',
+    Label: 'Mic Mlc Microbial',
     Type: 'textarea',
   },
   {
     ID: 'oxidation',
-    Label: 'oxidation',
+    Label: 'Oxidation',
     Type: 'textarea',
   },
   {
     ID: 'impact',
-    Label: 'impact',
-    Type: 'textarea',
-  },
-  {
-    ID: 'others',
-    Label: 'others',
+    Label: 'Impact',
     Type: 'textarea',
   },
   {
@@ -101,252 +96,257 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
   },
   {
     ID: 'adhesive_strength',
-    Label: 'adhesive_strength',
+    Label: 'Adhesive Strength',
     Type: 'number',
   },
   {
     ID: 'cohesive_strength',
-    Label: 'cohesive_strength',
+    Label: 'Cohesive Strength',
     Type: 'number',
   },
   {
     ID: 'compressive_strength',
-    Label: 'compressive_strength',
+    Label: 'Compressive Strength',
     Type: 'number',
   },
   {
     ID: 'tensile_strength',
-    Label: 'tensile_strength',
+    Label: 'Tensile Strength',
     Type: 'number',
   },
   {
     ID: 'shear_resistance',
-    Label: 'shear_resistance',
+    Label: 'Shear Resistance',
     Type: 'number',
+  },
+  {
+    ID: 'others',
+    Label: 'Others',
+    Type: 'textarea',
   },
 ];
 export const ORGANOLETIC_SENSORY_PROPERTIES = [
   {
     ID: 'form_shape_size  ',
-    Label: 'form_shape_size',
+    Label: 'Form Shape Size',
     Type: 'textarea',
   },
   {
     ID: 'taste_purge_trap',
-    Label: 'taste_purge_trap',
+    Label: 'Taste Purge Trap',
     Type: 'textarea',
   },
   {
-    ID: 'juiciness',
-    Label: 'juiciness',
-    Type: 'number',
-  },
-  {
-    ID: 'greasiness',
-    Label: 'greasiness',
-    Type: 'number',
-  },
-  {
-    ID: 'texture',
-    Label: 'texture',
-    Type: 'number',
-  },
-  {
-    ID: 'hardness',
-    Label: 'hardness',
-    Type: 'number',
-  },
-  {
-    ID: 'plasticity',
-    Label: 'plasticity',
-    Type: 'number',
-  },
-  {
-    ID: 'elasticity',
-    Label: 'elasticity',
-    Type: 'number',
-  },
-  {
     ID: 'smell',
-    Label: 'smell',
+    Label: 'Smell',
     Type: 'textarea',
   },
   {
     ID: 'sound',
-    Label: 'sound',
+    Label: 'Sound',
     Type: 'textarea',
   },
   {
     ID: 'color_appearance',
-    Label: 'color_appearance',
+    Label: 'Color Appearance',
     Type: 'textarea',
+  },
+  {
+    ID: 'juiciness',
+    Label: 'Juiciness',
+    Type: 'number',
+  },
+  {
+    ID: 'greasiness',
+    Label: 'Greasiness',
+    Type: 'number',
+  },
+  {
+    ID: 'texture',
+    Label: 'Texture',
+    Type: 'number',
+  },
+  {
+    ID: 'hardness',
+    Label: 'Hardness',
+    Type: 'number',
+  },
+  {
+    ID: 'plasticity',
+    Label: 'Plasticity',
+    Type: 'number',
+  },
+  {
+    ID: 'elasticity',
+    Label: 'Elasticity',
+    Type: 'number',
   },
 ];
 export const NUTRIONAL_PROPERTIES = [
   {
     ID: 'calories  ',
-    Label: 'calories',
+    Label: 'Calories',
     Type: 'textarea',
   },
   {
     ID: 'proteins',
-    Label: 'proteins',
+    Label: 'Proteins',
     Type: 'textarea',
   },
   {
     ID: 'net_carbohydrates',
-    Label: 'net_carbohydrates',
+    Label: 'Net Carbohydrates',
     Type: 'textarea',
   },
   {
     ID: 'free_sugars',
-    Label: 'free_sugars',
+    Label: 'Free Sugars',
     Type: 'textarea',
   },
   {
     ID: 'sodium',
-    Label: 'sodium',
+    Label: 'Sodium',
     Type: 'textarea',
   },
   {
     ID: 'total_fats',
-    Label: 'total_fats',
+    Label: 'Total Fats',
     Type: 'textarea',
   },
   {
     ID: 'saturated_fats',
-    Label: 'saturated_fats',
+    Label: 'Saturated Fats',
     Type: 'textarea',
   },
   {
     ID: 'mono_insaturated_fats',
-    Label: 'mono_insaturated_fats',
+    Label: 'Mono Insaturated Fats',
     Type: 'textarea',
   },
   {
     ID: 'poly_insaturated_fats',
-    Label: 'poly_insaturated_fats',
+    Label: 'Poly Insaturated Fats',
     Type: 'textarea',
   },
   {
     ID: 'trans_fats',
-    Label: 'trans_fats',
+    Label: 'Trans Fats',
     Type: 'textarea',
   },
   {
     ID: 'cholesterol',
-    Label: 'cholesterol',
+    Label: 'Cholesterol',
     Type: 'textarea',
   },
   {
     ID: 'total_fiber',
-    Label: 'poly_insaturated_fats',
+    Label: 'Poly Insaturated Fats',
     Type: 'textarea',
   },
   {
     ID: 'soluble_fiber',
-    Label: 'soluble_fiber',
+    Label: 'Soluble Fiber',
     Type: 'textarea',
   },
   {
     ID: 'vitamins',
-    Label: 'vitamins',
+    Label: 'Vitamins',
     Type: 'textarea',
   },
   {
     ID: 'minerals',
-    Label: 'minerals',
+    Label: 'Minerals',
     Type: 'textarea',
   },
 ];
 export const SUSTAINABILITIES_PROPERTIES = [
   {
     ID: 'zone_availability  ',
-    Label: 'zone_availability',
+    Label: 'Zone Availability',
     Type: 'textarea',
   },
   {
     ID: 'land_consumption',
-    Label: 'land_consumption',
+    Label: 'Land Consumption',
     Type: 'textarea',
   },
   {
     ID: 'water_consumption',
-    Label: 'water_consumption',
+    Label: 'Water Consumption',
     Type: 'textarea',
   },
   {
     ID: 'energy_consumption',
-    Label: 'energy_consumption',
+    Label: 'Energy Consumption',
     Type: 'textarea',
   },
   {
     ID: 'time_consumption',
-    Label: 'time_consumption',
+    Label: 'Time Consumption',
     Type: 'textarea',
   },
   {
     ID: 'carbon_footprint',
-    Label: 'carbon_footprint',
+    Label: 'Carbon Footprint',
     Type: 'textarea',
   },
   {
     ID: 'social_concerns',
-    Label: 'social_concerns',
+    Label: 'Social Concerns',
     Type: 'textarea',
   },
   {
     ID: 'social_concerns_explanation',
-    Label: 'social_concerns_explanation',
+    Label: 'Social Concerns Explanation',
     Type: 'textarea',
   },
   {
     ID: 'Sources_of_info',
-    Label: 'Sources_of_info',
+    Label: 'Sources Of Information',
     Type: 'textarea',
   },
 ];
 export const AYURVEDAS_PROPERTIES = [
   {
     ID: 'rasa',
-    Label: 'rasa',
+    Label: 'Rasa',
     Type: 'textarea',
   },
   {
     ID: 'guna',
-    Label: 'guna',
+    Label: 'Guna',
     Type: 'textarea',
   },
   {
     ID: 'dosha',
-    Label: 'dosha',
+    Label: 'Dosha',
     Type: 'textarea',
   },
   {
     ID: 'panchabuta',
-    Label: 'panchabuta',
+    Label: 'Panchabuta',
     Type: 'textarea',
   },
   {
     ID: 'temperature',
-    Label: 'temperature',
+    Label: 'Temperature',
     Type: 'textarea',
   },
 ];
 export const TOXICITY_PROPERTIES = [
   {
     ID: 'toxicity',
-    Label: 'toxicity',
+    Label: 'Toxicity',
     Type: 'textarea',
   },
   {
     ID: 'health_related_concern',
-    Label: 'health_related_concern',
+    Label: 'Health Related Concern',
     Type: 'textarea',
   },
   {
     ID: 'explanation',
-    Label: 'explanation',
+    Label: 'Explanation',
     Type: 'textarea',
   },
 ];
