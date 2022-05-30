@@ -107,7 +107,7 @@ const DataGrid = ({
   dataGridSettings: {
     gridHeaderMap: headerMap, // *
     headerKeyList: headerList, // *
-    limit = 50,
+    limit = 10,
     dateFormat = DEFAULT_DATE_FORMAT,
     stylesMap = {},
     filterList = [],
