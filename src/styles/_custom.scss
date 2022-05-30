@@ -91,7 +91,9 @@ optgroup,
 textarea {
   font-family: 'PT Sans';
 }
-
+.btn-check:focus + .btn, .btn:focus{
+  box-shadow:none;
+}
 .error-Danger {
   border-color: #D41C26 !important;
   color: #D41C26 !important;
