@@ -43,24 +43,25 @@ export const plantsFilterOptions = () =>
       };
     });
 
-// const data = require('../mock-data/plantsGridData.json');
-// return { status: true, ...data };
-
-export const plantsGridData = (filters: []) =>
-  fetcher(`/plants/get-plant-list`, {
-    method: 'POST',
-    body: JSON.stringify(filters),
-  })
-    .then((response) => response.json())
-    .then((data) => {
-      console.log(data);
-      return data;
-    })
-    .catch((error) => {
-      console.error('Error:', error);
-      return {
-        status: false,
-        data: [],
-        message: error,
-      };
-    });
+export const plantsGridData = (filters: []) => {
+  const data = require('../mock-data/plantsGridData.json');
+  return { status: true, ...data };
+};
+// export const plantsGridData = (filters: []) =>
+// fetcher(`/plants/get-plant-list`, {
+//   method: 'POST',
+//   body: JSON.stringify(filters),
+// })
+//   .then((response) => response.json())
+//   .then((data) => {
+//     console.log(data);
+//     return data;
+//   })
+//   .catch((error) => {
+//     console.error('Error:', error);
+//     return {
+//       status: false,
+//       data: [],
+//       message: error,
+//     };
+//   });

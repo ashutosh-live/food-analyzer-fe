@@ -10,7 +10,7 @@ interface UserDetails {
   firstName: string;
   lastName: string;
   id: number;
-  phone: number;
+  phone: number | string;
   address: string;
   avatar: string;
   roleIds: number[];
@@ -68,6 +68,29 @@ export const authSlice = createSlice({
       state.errorMsg = action.payload.errorMsg || '';
       state.status = SERVICE_STATUS.FAILED;
     },
+    profileUpdateFailed: (state, action: PayloadAction<string>) => {
+      // state.errorMsg = action.payload;
+      // state.userDetails = null;
+      // state.status = SERVICE_STATUS.FAILED;
+    },
+    profileUpdateSucceeded: (
+      state,
+      action: PayloadAction<UserDetails | null>
+    ) => {
+      const prevState = JSON.parse(JSON.stringify(state.userDetails));
+      const user = action.payload;
+      const updatedUserDetails = {
+        ...prevState, 
+        'firstName': user?.firstName,
+        'lastName': user?.lastName,
+        'phone': user?.phone,
+        'address': user?.address,
+        'avatar': user?.avatar  
+      };
+
+      state.userDetails = updatedUserDetails;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 
@@ -78,6 +101,8 @@ export const {
   loginSucceeded,
   loginInProgress,
   forgotPasswordResult,
+  profileUpdateSucceeded,
+  profileUpdateFailed,
 } = authSlice.actions;
 
 // The function below is called a thunk and allows us to perform async logic. It
@@ -102,6 +127,17 @@ export const forgotPassword =
     dispatch(loginInProgress());
     const response = await AuthService.forgotPassword(email);
     dispatch(forgotPasswordResult(response));
+  };
+
+export const updateProfile =
+  (updateDetails: UserDetails) => async (dispatch: AppDispatch) => {
+    const response = await AuthService.updateProfile(updateDetails);
+    if (!response.status) {
+      dispatch(profileUpdateFailed(response.message));
+    } else {
+      dispatch(profileUpdateSucceeded(updateDetails));
+    }
+    //left to update state
   };
 
 // Other code such as selectors can use the imported `RootState` type

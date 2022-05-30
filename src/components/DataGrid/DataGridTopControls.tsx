@@ -3,6 +3,7 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
 import { Link } from 'react-router-dom';
 import DatePicker from 'react-datepicker';
+import { nanoid } from 'nanoid/non-secure';
 
 import ImageLoader from '../ImageLoader';
 import type { GridSettings, GridData, GridFilter } from '../../utils/types';
@@ -23,7 +24,9 @@ const DataGridTopControls = ({
   currentRowCount,
   page,
   limit,
+  showResults,
   onExport,
+  clearAllFilters,
   searchColumnList,
   filterColumnList,
   searchString,
@@ -86,8 +89,12 @@ const DataGridTopControls = ({
                   <ImageLoader className="imghover" name="Filter-green.svg" />
                 </span>
                 <label>Filters</label>
-                {filtersActive && (
-                  <Link to="#" className="clearFilter">
+                {Object.keys(filterOptions).length > 0 && (
+                  <Link
+                    to="#"
+                    className="clearFilter"
+                    onClick={clearAllFilters}
+                  >
                     <ImageLoader
                       className="imgFirst img-fluid"
                       name="clear-filters.svg"
@@ -97,9 +104,11 @@ const DataGridTopControls = ({
               </button>
             </div>
           )}
-          <div className="totalResults">
-            <span>{totalResultCount} Results</span>
-          </div>
+          {showResults && (
+            <div className="totalResults">
+              <span>{totalResultCount} Results</span>
+            </div>
+          )}
         </div>
         <div className="results-right-side">
           <ul className="rightOption">
@@ -162,47 +171,49 @@ const DataGridTopControls = ({
                 </ol>
               </li>
             )}
-            <li>
-              <Link
-                to=""
-                className={page <= 0 ? 'disable' : ''}
-                onClick={() => handlePageChange(page - 1)}
-              >
-                <span>
-                  <ImageLoader
-                    className="imgFirst img-fluid"
-                    name="left-arrow-deactive.svg"
-                  />
-                  <ImageLoader
-                    className="imghover img-fluid"
-                    name="left-arrow-active.svg"
-                  />
-                </span>
-              </Link>
-              <span>{`${page * limit + 1}-${
-                page * limit + currentRowCount
-              } results`}</span>
-              <Link
-                to=""
-                className={
-                  page + 1 <= Math.floor((totalResultCount - 1) / limit)
-                    ? ''
-                    : 'disable'
-                }
-                onClick={() => handlePageChange(page + 1)}
-              >
-                <span>
-                  <ImageLoader
-                    className="imgFirst img-fluid"
-                    name="right-arrow-deactive.svg"
-                  />
-                  <ImageLoader
-                    className="imghover img-fluid"
-                    name="right-arrow-active.svg"
-                  />
-                </span>
-              </Link>
-            </li>
+            {totalResultCount > limit && (
+              <li>
+                <Link
+                  to=""
+                  className={page <= 0 ? 'disable' : ''}
+                  onClick={() => handlePageChange(page - 1)}
+                >
+                  <span>
+                    <ImageLoader
+                      className="imgFirst img-fluid"
+                      name="left-arrow-deactive.svg"
+                    />
+                    <ImageLoader
+                      className="imghover img-fluid"
+                      name="left-arrow-active.svg"
+                    />
+                  </span>
+                </Link>
+                <span>{`${page * limit + 1}-${
+                  page * limit + currentRowCount
+                } results`}</span>
+                <Link
+                  to=""
+                  className={
+                    page + 1 <= Math.floor((totalResultCount - 1) / limit)
+                      ? ''
+                      : 'disable'
+                  }
+                  onClick={() => handlePageChange(page + 1)}
+                >
+                  <span>
+                    <ImageLoader
+                      className="imgFirst img-fluid"
+                      name="right-arrow-deactive.svg"
+                    />
+                    <ImageLoader
+                      className="imghover img-fluid"
+                      name="right-arrow-active.svg"
+                    />
+                  </span>
+                </Link>
+              </li>
+            )}
           </ul>
         </div>
       </div>
@@ -226,7 +237,7 @@ const DataGridTopControls = ({
                     {gridFilter.options?.map(
                       ({ id: optionID, label: optionLabel }) => (
                         <option
-                          key={optionID}
+                          key={nanoid()}
                           value={optionID}
                           className={
                             stylesMap[`f_${gridFilter.id}_${optionLabel}`]

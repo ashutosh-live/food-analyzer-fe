@@ -2,12 +2,16 @@ import { Link } from 'react-router-dom';
 import format from 'date-fns/format';
 import { nanoid } from 'nanoid/non-secure';
 
+import ImageLoader from '../ImageLoader';
+
 import type {
   GridSettings,
   GridData,
   GridCell,
   UserDateCellProps,
 } from '../../utils/types';
+
+import { SORT_ORDER } from '../../utils/types';
 
 interface DataGridCellProps {
   className: string;
@@ -62,7 +66,27 @@ const DataGridRecords = ({
   onRowClick,
   dateFormat,
   customColumns,
+  page,
+  pageNums,
+  totalResultCount,
+  limit,
+  handlePageChange,
+  sortOrder,
+  sortKey,
+  handleColumnSort,
 }: DataGridRecordsProps) => {
+  const onColumnSort = (headerKey, sortable) => {
+    if (sortable) {
+      if (sortKey !== headerKey) {
+        handleColumnSort(headerKey, SORT_ORDER.ASC);
+      } else if (sortOrder === SORT_ORDER.ASC) {
+        handleColumnSort(headerKey, SORT_ORDER.DESC);
+      } else {
+        handleColumnSort(null, SORT_ORDER.NONE);
+      }
+    }
+  };
+
   return (
     <div className="row">
       <div className="table-wrapper">
@@ -75,8 +99,29 @@ const DataGridRecords = ({
                 </th>
               )}
               {headerList.map((headerItem) => (
-                <th key={headerItem} className={stylesMap[headerItem]}>
+                <th
+                  key={headerItem}
+                  className={`${stylesMap[headerItem]} ${
+                    headerMap[headerItem].sortable ? 'sortable' : ''
+                  }`}
+                  onClick={() =>
+                    onColumnSort(
+                      headerMap[headerItem].sortKey || headerItem,
+                      headerMap[headerItem].sortable
+                    )
+                  }
+                >
                   {headerMap[headerItem].label}
+                  {(sortKey === headerMap[headerItem].sortKey ||
+                    sortKey === headerItem) && (
+                    <ImageLoader
+                      name={
+                        sortOrder === SORT_ORDER.ASC
+                          ? 'up-arrow-black.svg'
+                          : 'down-arrow-black.svg'
+                      }
+                    />
+                  )}
                 </th>
               ))}
               {onRowEdit && <th />}
@@ -122,28 +167,29 @@ const DataGridRecords = ({
             ))}
           </tbody>
         </table>
-        <div className="pagination-section">
-          <ul className="pagination">
-            <li className="active">
-              <span>1</span>
-            </li>
-            <li>
-              <Link to="#">2</Link>
-            </li>
-            <li>
-              <Link to="#">3</Link>
-            </li>
-            <li>
-              <Link to="#">4</Link>
-            </li>
-            <li>
-              <Link to="#">5</Link>
-            </li>
-          </ul>
-          <div className="moreBtn">
-            <Link to="javascript:void(0)">Show More</Link>
+        {totalResultCount > limit && (
+          <div className="pagination-section">
+            <ul className="pagination">
+              {pageNums.map((pageNum) => (
+                /* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */
+                <li
+                  className={page + 1 === pageNum ? 'active' : ''}
+                  onClick={() => handlePageChange(pageNum - 1)}
+                  key={pageNum}
+                >
+                  {page + 1 === pageNum ? (
+                    <span>{pageNum}</span>
+                  ) : (
+                    <Link to="#">{pageNum}</Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+            {/* <div className="moreBtn">
+              <Link to="javascript:void(0)">Show More</Link>
+            </div> */}
           </div>
-        </div>
+        )}
       </div>
     </div>
   );
