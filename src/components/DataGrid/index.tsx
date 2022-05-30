@@ -117,7 +117,6 @@ const DataGrid = ({
   gridData: {
     totalResultCount, // *
     rowList = [], // *
-    page: serverPage,
   },
   filterOptionsMap = {}, // opt
   customColumns = {},
@@ -132,14 +131,14 @@ const DataGrid = ({
     filterOptionsMap
   );
 
-  const [page, setPage] = useState(serverPage);
+  const [page, setPage] = useState(0);
   const [searchString, setSearchString] = useState('');
   const [filtersActive, toggleFilters] = useState(false);
   const [filterOptions, setFilterOptions] = useState(
     setInitialFilterOptions(filterColumnList)
   );
   const [pageNums, setPageNums] = useState(
-    pickPageNums(paginationLimit, totalResultCount, limit, page + 1)
+    pickPageNums(paginationLimit, totalResultCount, limit, 1)
   );
   const [sortOrder, setSortOrder] = useState(SORT_ORDER.NONE);
   const [sortKey, setSortKey] = useState(null);

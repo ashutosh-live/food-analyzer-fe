@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../hooks';
+import { Carousel } from 'react-responsive-carousel';
+import Slider1 from '../assets/slider-1.jpg';
 
 import {
   getPlantData,
@@ -52,7 +54,6 @@ const PlantDetail = () => {
   const saveRecord = () => {
     dispatch(savePlantData(plantsFormData));
   };
-
   if (!plantsData || !plantsData.commonName) return <div />;
 
   return (
@@ -99,8 +100,8 @@ const PlantDetail = () => {
                 <li className="topAlign">
                   <label htmlFor="plus">Plant photo</label>
                   <span>
-                    <div className="galleryView">
-                      <Link to="javascript:void(0);" className="addBtn">
+                    <div className="">
+                      <Link to="" className="addBtn">
                         <span>
                           <ImageLoader
                             className="imgFirst img-fluid"
@@ -117,12 +118,28 @@ const PlantDetail = () => {
                         </span>
                       </Link>
                       <div className="plants-bigPhoto">
-                        <ImageLoader name="slider-1.jpg" />
+                        <Carousel width={100}>
+                          <div>
+                            <img src={Slider1} />
+                          </div>
+                          <div>
+                            <img src={Slider1} />
+                          </div>
+                          <div>
+                            <img src={Slider1} />
+                          </div>
+                          <div>
+                            <img src={Slider1} />
+                          </div>
+                          <div>
+                            <img src={Slider1} />
+                          </div>
+                        </Carousel>
                       </div>
                       <div className="plants-thumbnail">
                         <div className="flexslider carousel">
                           <ul className="slides">
-                            <li>
+                            {/* <li>
                               <ImageLoader name="slider-2.jpg" />
                             </li>
                             <li>
@@ -130,22 +147,7 @@ const PlantDetail = () => {
                             </li>
                             <li>
                               <ImageLoader name="slider-2.jpg" />
-                            </li>
-                            <li>
-                              <ImageLoader name="slider-2.jpg" />
-                            </li>
-                            <li>
-                              <ImageLoader name="slider-2.jpg" />
-                            </li>
-                            <li>
-                              <ImageLoader name="slider-2.jpg" />
-                            </li>
-                            <li>
-                              <ImageLoader name="slider-2.jpg" />
-                            </li>
-                            <li>
-                              <ImageLoader name="slider-2.jpg" />
-                            </li>
+                            </li> */}
                           </ul>
                         </div>
                       </div>
