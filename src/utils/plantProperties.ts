@@ -55,11 +55,6 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'textarea',
   },
   {
-    ID: 'Juiciness',
-    Label: 'Juiciness',
-    Type: 'number',
-  },
-  {
     ID: 'viscosity',
     Label: 'viscosity',
     Type: 'textarea',
@@ -73,16 +68,6 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     ID: 'crystallization',
     Label: 'crystallization',
     Type: 'textarea',
-  },
-  {
-    ID: 'adhesive_strength',
-    Label: 'adhesive_strength',
-    Type: 'number',
-  },
-  {
-    ID: 'cohesive_strength',
-    Label: 'cohesive_strength',
-    Type: 'number',
   },
   {
     ID: 'leavening_power',
@@ -100,6 +85,31 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'textarea',
   },
   {
+    ID: 'impact',
+    Label: 'impact',
+    Type: 'textarea',
+  },
+  {
+    ID: 'others',
+    Label: 'others',
+    Type: 'textarea',
+  },
+  {
+    ID: 'Juiciness',
+    Label: 'Juiciness',
+    Type: 'number',
+  },
+  {
+    ID: 'adhesive_strength',
+    Label: 'adhesive_strength',
+    Type: 'number',
+  },
+  {
+    ID: 'cohesive_strength',
+    Label: 'cohesive_strength',
+    Type: 'number',
+  },
+  {
     ID: 'compressive_strength',
     Label: 'compressive_strength',
     Type: 'number',
@@ -113,16 +123,6 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     ID: 'shear_resistance',
     Label: 'shear_resistance',
     Type: 'number',
-  },
-  {
-    ID: 'impact',
-    Label: 'impact',
-    Type: 'textarea',
-  },
-  {
-    ID: 'others',
-    Label: 'others',
-    Type: 'textarea',
   },
 ];
 export const ORGANOLETIC_SENSORY_PROPERTIES = [
@@ -308,7 +308,7 @@ export const SUSTAINABILITIES_PROPERTIES = [
 ];
 export const AYURVEDAS_PROPERTIES = [
   {
-    ID: 'rasa  ',
+    ID: 'rasa',
     Label: 'rasa',
     Type: 'textarea',
   },
@@ -335,7 +335,7 @@ export const AYURVEDAS_PROPERTIES = [
 ];
 export const TOXICITY_PROPERTIES = [
   {
-    ID: 'toxicity  ',
+    ID: 'toxicity',
     Label: 'toxicity',
     Type: 'textarea',
   },
