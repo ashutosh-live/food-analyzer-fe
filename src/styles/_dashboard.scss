@@ -52,6 +52,12 @@
             letter-spacing: 0;
             line-height: 32px;
             margin: 0;
+            @media screen and (max-width:1440px){
+                font-size:1.75rem;    
+            }
+            @media screen and (max-width:1366px){
+                font-size:1.60rem;    
+            }
         }
 
         .rightPanel {
@@ -196,7 +202,10 @@
                 align-items: center;
                 justify-content: start;
                 height: 120px;
-
+                @media screen and (max-width:1440px){
+                    height: 110px;
+                    padding: 15px 18px;
+                }
                 .iconSet {
                     position: absolute;
                     left: 19px;
@@ -245,6 +254,9 @@
                         letter-spacing: 0;
                         line-height: 20px;
                         display: block;
+                        @media screen and (max-width:1440px){
+                            font-size:0.938rem;
+                        }
                     }
 
                     h2 {
@@ -255,6 +267,14 @@
                         letter-spacing: 0;
                         line-height: 40px;
                         margin: 3px 0 0 0;
+                        @media screen and (max-width:1440px){
+                            font-size:2.25rem;    
+                            line-height:36px;
+                        }
+                        @media screen and (max-width:1366px){
+                            font-size:2rem;    
+                            line-height:30px;
+                        }
                     }
                 }
             }

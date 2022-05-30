@@ -622,21 +622,17 @@
             float: left;
             width: 100%;
             display: flex;
-            justify-content: space-between;
-
             .tabsListing {
-                flex: 0 49%;
-
-                li {
-                    float: left;
-                    width: 100%;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                li{
                     position: relative;
                     margin-bottom: 28px;
-
+                    flex: 0 48%;
                     &:last-child {
                         margin-bottom: 0px;
-                    }
-
+                    }                       
                     label {
                         color: #73788E;
                         font-family: 'PT Sans';
@@ -668,7 +664,7 @@
                         display: block;
                         padding: 5px 15px;
                         box-sizing: border-box;
-                        background-color: #F5F5FA;
+                        background-color: #F5F5FA; 
                         outline: none;
 
                         &:focus {
@@ -709,9 +705,9 @@
                         outline: none;
                         resize: none;
 
-                        &.longInput {
+                        /*&.longInput {
                             height: 253px;
-                        }
+                        }*/
                     }
 
                     select {
