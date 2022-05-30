@@ -6,7 +6,10 @@ import {
   getPlantFunctionalities,
   savePlantData,
 } from '../slices/plantDetail';
-import { PLANT_DETAIL_GRID_SETTINGS, PLANT_DETAIL_TABS } from '../utils/constants';
+import {
+  PLANT_DETAIL_GRID_SETTINGS,
+  PLANT_DETAIL_TABS,
+} from '../utils/constants';
 import DataGrid from './DataGrid';
 
 import ImageLoader from './ImageLoader';
@@ -116,15 +119,34 @@ const PlantDetail = () => {
                         <ImageLoader name="slider-1.jpg" />
                       </div>
                       <div className="plants-thumbnail">
-                        <span>
-                          <ImageLoader name="slider-2.jpg" />
-                        </span>
-                        <span>
-                          <ImageLoader name="slider-3.jpg" />
-                        </span>
-                        <span>
-                          <ImageLoader name="slider-4.jpg" />
-                        </span>
+                        <div className="flexslider carousel">
+                          <ul className="slides">
+                            <li>
+                              <ImageLoader name="slider-2.jpg" />
+                            </li>
+                            <li>
+                              <ImageLoader name="slider-2.jpg" />
+                            </li>
+                            <li>
+                              <ImageLoader name="slider-2.jpg" />
+                            </li>
+                            <li>
+                              <ImageLoader name="slider-2.jpg" />
+                            </li>
+                            <li>
+                              <ImageLoader name="slider-2.jpg" />
+                            </li>
+                            <li>
+                              <ImageLoader name="slider-2.jpg" />
+                            </li>
+                            <li>
+                              <ImageLoader name="slider-2.jpg" />
+                            </li>
+                            <li>
+                              <ImageLoader name="slider-2.jpg" />
+                            </li>
+                          </ul>
+                        </div>
                       </div>
                     </div>
                   </span>
@@ -311,11 +333,15 @@ const PlantDetail = () => {
               )}
               <div className="table-wrapper">
                 <DataGrid
-                  headerMap={PLANT_DETAIL_GRID_SETTINGS.gridHeaderMap}
-                  headerList={PLANT_DETAIL_GRID_SETTINGS.headerKeyList}
-                  totalResultCount={plantFunctionalities.totalResultCount}
-                  rowList={plantFunctionalities.rowList}
-                  stylesMap={PLANT_DETAIL_GRID_SETTINGS.stylesMap}
+                  dataGridSettings={{
+                    ...PLANT_DETAIL_GRID_SETTINGS,
+                    limit: plantFunctionalities.length,
+                    showResults: false,
+                  }}
+                  gridData={{
+                    ...plantFunctionalities,
+                    totalResultCount: plantFunctionalities.length,
+                  }}
                   onRowEdit={(rowID) => {}}
                 />
               </div>
