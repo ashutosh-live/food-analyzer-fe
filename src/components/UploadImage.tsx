@@ -1,6 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import Slider1 from '../assets/slider-1.jpg';
 import ImageLoader from './ImageLoader';
 
 const UploadImage = () => {
@@ -14,10 +12,12 @@ const UploadImage = () => {
     <>
       <input
         type="file"
-        multiple={false}
+        multiple={true}
         id="formFile"
         style={{ display: 'none' }}
         onChange={uploadImage}
+        max={5}
+        accept="image/*"
       />
       <label className="addBtn" htmlFor="formFile">
         <ImageLoader

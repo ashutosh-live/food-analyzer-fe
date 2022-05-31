@@ -122,6 +122,7 @@ export interface PlantData {
   status: number;
   species: string;
   genus: string;
+  plantsImages: string[];
   createdAt: number;
   createdBy: number;
   updatedAt: number;

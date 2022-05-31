@@ -102,7 +102,8 @@ const PlantDetail = () => {
                   <label htmlFor="plus">Plant photo</label>
                   <span>
                     <div className="">
-                      <UploadImage />
+
+                <UploadImage />
                       {/* <Link to="" className="addBtn">
                         <span>
                           <ImageLoader
@@ -121,6 +122,21 @@ const PlantDetail = () => {
                       </Link> */}
                       <div className="plants-bigPhoto">
                         <Carousel width={100}>
+                          <div>
+                            <img src={Slider1} />
+                          </div>
+                          <div>
+                            <img src={Slider1} />
+                          </div>
+                          <div>
+                            <img src={Slider1} />
+                          </div>
+                          <div>
+                            <img src={Slider1} />
+                          </div>
+                          <div>
+                            <img src={Slider1} />
+                          </div>
                           <div>
                             <img src={Slider1} />
                           </div>
