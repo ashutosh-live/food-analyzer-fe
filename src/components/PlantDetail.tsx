@@ -1,8 +1,8 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../hooks';
 import { Carousel } from 'react-responsive-carousel';
-import Slider1 from '../assets/slider-1.jpg';
+import { nanoid } from 'nanoid/non-secure';
 
 import {
   getPlantData,
@@ -17,7 +17,6 @@ import DataGrid from './DataGrid';
 
 import ImageLoader from './ImageLoader';
 import TabPaneGrid from './TabPaneGrid';
-import UploadImage from './UploadImage';
 
 const PlantDetail = () => {
   const { plantId } = useParams();
@@ -137,36 +136,14 @@ const PlantDetail = () => {
                   </label>
                   <div className="plants-bigPhoto">
                     <Carousel width={204} showArrows={false} thumbWidth={58}>
-                      <div>
-                        <img src={Slider1} />
-                      </div>
-                      <div>
-                        <img src={Slider1} />
-                      </div>
-                      <div>
-                        <img src={Slider1} />
-                      </div>
-                      <div>
-                        <img src={Slider1} />
-                      </div>
-                      <div>
-                        <img src={Slider1} />
-                      </div>
-                      <div>
-                        <img src={Slider1} />
-                      </div>
-                      <div>
-                        <img src={Slider1} />
-                      </div>
-                      <div>
-                        <img src={Slider1} />
-                      </div>
-                      <div>
-                        <img src={Slider1} />
-                      </div>
-                      <div>
-                        <img src={Slider1} />
-                      </div>
+                      {plantsData.plantsImages?.map((plantImage) => (
+                        <div key={nanoid()}>
+                          <img
+                            src={`https://charaka-dev.s3.amazonaws.com/plants/images/${plantsData.id}/${plantImage.filePath}`}
+                            alt={plantImage.fileName}
+                          />
+                        </div>
+                      ))}
                     </Carousel>
                   </div>
                   <div className="plants-thumbnail">
