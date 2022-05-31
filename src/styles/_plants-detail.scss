@@ -230,7 +230,7 @@
                         box-shadow: none;
                         -webkit-box-shadow: none;
                         -moz-box-shadow: none;
-                        color: #7FB541;
+                        color: #73788E;
                         font-size: 0.75rem;
                         max-width: 555px;
                         font-family: 'PT Sans';
@@ -614,7 +614,11 @@
             padding: 25px 50px;
             border-radius: 16px 16px 0 0;
             border: none;
-
+            @media screen and (max-width:1440px){ 
+                font-size: 14px;
+                line-height: 18px;
+                padding: 22px 45px;
+            }
             &.active {
                 font-weight: bold;
             }
@@ -700,7 +704,7 @@
                         -webkit-box-shadow: none;
                         -moz-box-shadow: none;
                         color: #73788E;
-                        font-size: 14px;
+                        font-size: 0.75rem;
                         font-family: 'PT Sans';
                         font-weight: 700;
                         border-radius: 4px;
