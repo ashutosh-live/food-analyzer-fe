@@ -96,82 +96,82 @@ const PlantDetail = () => {
         </div>
         <div className="row">
           <div className="dashboard-form-container">
-            <div className="plantsForm">
-              <ul className="plantsSection colSmall">
-                <li className="topAlign">
-                  <label htmlFor="plus">Plant photo</label>
-                  <span>
-                    <div className="">
+            <div className="sliderCustom">
+              <label htmlFor="plus">Plant photo</label>
+              <span>
+                <div className="galleryView">
 
-                <UploadImage />
-                      {/* <Link to="" className="addBtn">
-                        <span>
-                          <ImageLoader
-                            className="imgFirst img-fluid"
-                            name="plus.svg"
-                            alt=""
-                            title=""
-                          />
-                          <ImageLoader
-                            className="imghover img-fluid"
-                            name="plus-green.svg"
-                            alt=""
-                            title=""
-                          />
-                        </span>
-                      </Link> */}
-                      <div className="plants-bigPhoto">
-                        <Carousel width={100}>
-                          <div>
-                            <img src={Slider1} />
-                          </div>
-                          <div>
-                            <img src={Slider1} />
-                          </div>
-                          <div>
-                            <img src={Slider1} />
-                          </div>
-                          <div>
-                            <img src={Slider1} />
-                          </div>
-                          <div>
-                            <img src={Slider1} />
-                          </div>
-                          <div>
-                            <img src={Slider1} />
-                          </div>
-                          <div>
-                            <img src={Slider1} />
-                          </div>
-                          <div>
-                            <img src={Slider1} />
-                          </div>
-                          <div>
-                            <img src={Slider1} />
-                          </div>
-                          <div>
-                            <img src={Slider1} />
-                          </div>
-                        </Carousel>
+            <UploadImage />
+                  {/* <Link to="" className="addBtn">
+                    <span>
+                      <ImageLoader
+                        className="imgFirst img-fluid"
+                        name="plus.svg"
+                        alt=""
+                        title=""
+                      />
+                      <ImageLoader
+                        className="imghover img-fluid"
+                        name="plus-green.svg"
+                        alt=""
+                        title=""
+                      />
+                    </span>
+                  </Link> */}
+                  <div className="plants-bigPhoto">
+                    <Carousel width={204} showArrows={false} thumbWidth={58}>
+                      <div>
+                        <img src={Slider1} />
                       </div>
-                      <div className="plants-thumbnail">
-                        <div className="flexslider carousel">
-                          <ul className="slides">
-                            {/* <li>
-                              <ImageLoader name="slider-2.jpg" />
-                            </li>
-                            <li>
-                              <ImageLoader name="slider-2.jpg" />
-                            </li>
-                            <li>
-                              <ImageLoader name="slider-2.jpg" />
-                            </li> */}
-                          </ul>
-                        </div>
+                      <div>
+                        <img src={Slider1} />
                       </div>
+                      <div>
+                        <img src={Slider1} />
+                      </div>
+                      <div>
+                        <img src={Slider1} />
+                      </div>
+                      <div>
+                        <img src={Slider1} />
+                      </div>
+                      <div>
+                        <img src={Slider1} />
+                      </div>
+                      <div>
+                        <img src={Slider1} />
+                      </div>
+                      <div>
+                        <img src={Slider1} />
+                      </div>
+                      <div>
+                        <img src={Slider1} />
+                      </div>
+                      <div>
+                        <img src={Slider1} />
+                      </div>
+                    </Carousel>
+                  </div>
+                  <div className="plants-thumbnail">
+                    <div className="flexslider carousel">
+                      <ul className="slides">
+                        {/* <li>
+                          <ImageLoader name="slider-2.jpg" />
+                        </li>
+                        <li>
+                          <ImageLoader name="slider-2.jpg" />
+                        </li>
+                        <li>
+                          <ImageLoader name="slider-2.jpg" />
+                        </li> */}
+                      </ul>
                     </div>
-                  </span>
-                </li>
+                  </div>
+                </div>
+              </span>
+            </div>
+            <div className="plantsForm">              
+              <ul className="plantsSection colSmall">                
                 <li>
                   <label htmlFor="commonName">Common name</label>
                   <span>
