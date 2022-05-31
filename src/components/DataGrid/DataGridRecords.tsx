@@ -90,7 +90,7 @@ const DataGridRecords = ({
   return (
     <div className="row">
       <div className="table-wrapper">
-        <table className="table table-formating tableBulk-upload">
+        <table className="table table-formating">
           <thead>
             <tr>
               {onRowsSelect && (

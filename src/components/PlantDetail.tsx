@@ -57,6 +57,18 @@ const PlantDetail = () => {
   };
   if (!plantsData || !plantsData.commonName) return <div />;
 
+  const uploadImage = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    console.log('I am in upload');
+    setPlantsFormData({
+      ...plantsFormData,
+      [event.currentTarget.name]: event.currentTarget.value,
+    });
+    console.log('I am out');
+    console.log(plantsFormData);
+  };
+
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
@@ -100,24 +112,29 @@ const PlantDetail = () => {
               <label htmlFor="plus">Plant photo</label>
               <span>
                 <div className="galleryView">
-
-            <UploadImage />
-                  {/* <Link to="" className="addBtn">
-                    <span>
-                      <ImageLoader
-                        className="imgFirst img-fluid"
-                        name="plus.svg"
-                        alt=""
-                        title=""
-                      />
-                      <ImageLoader
-                        className="imghover img-fluid"
-                        name="plus-green.svg"
-                        alt=""
-                        title=""
-                      />
-                    </span>
-                  </Link> */}
+                  <input
+                    type="file"
+                    multiple={true}
+                    id="formFile"
+                    style={{ display: 'none' }}
+                    onChange={uploadImage}
+                    max={5}
+                    accept="image/*"
+                  />
+                  <label className="addBtn" htmlFor="formFile">
+                    <ImageLoader
+                      className="imgFirst img-fluid"
+                      name="plus.svg"
+                      alt=""
+                      title=""
+                    />
+                    <ImageLoader
+                      className="imghover img-fluid"
+                      name="plus-green.svg"
+                      alt=""
+                      title=""
+                    />
+                  </label>
                   <div className="plants-bigPhoto">
                     <Carousel width={204} showArrows={false} thumbWidth={58}>
                       <div>
@@ -170,8 +187,8 @@ const PlantDetail = () => {
                 </div>
               </span>
             </div>
-            <div className="plantsForm">              
-              <ul className="plantsSection colSmall">                
+            <div className="plantsForm">
+              <ul className="plantsSection colSmall">
                 <li>
                   <label htmlFor="commonName">Common name</label>
                   <span>

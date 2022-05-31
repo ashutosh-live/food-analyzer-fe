@@ -5,9 +5,11 @@ const UploadImage = () => {
   const uploadImage = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    event.currentTarget.value;
+    setPlantsFormData({
+      ...plantsFormData,
+      [event.currentTarget.name]: event.currentTarget.value,
+    });
   };
-
   return (
     <>
       <input
