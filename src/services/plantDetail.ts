@@ -8,7 +8,6 @@ export const getPlantDetail = (plantId: number) =>
   })
     .then((response) => response.json())
     .then((data) => {
-      console.log(data.data);
       return {
         status: data.status,
         data: data.data,
