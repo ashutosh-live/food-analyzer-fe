@@ -17,6 +17,7 @@ import DataGrid from './DataGrid';
 
 import ImageLoader from './ImageLoader';
 import TabPaneGrid from './TabPaneGrid';
+import UploadImage from './UploadImage';
 
 const PlantDetail = () => {
   const { plantId } = useParams();
@@ -101,7 +102,8 @@ const PlantDetail = () => {
                   <label htmlFor="plus">Plant photo</label>
                   <span>
                     <div className="">
-                      <Link to="" className="addBtn">
+                      <UploadImage />
+                      {/* <Link to="" className="addBtn">
                         <span>
                           <ImageLoader
                             className="imgFirst img-fluid"
@@ -116,7 +118,7 @@ const PlantDetail = () => {
                             title=""
                           />
                         </span>
-                      </Link>
+                      </Link> */}
                       <div className="plants-bigPhoto">
                         <Carousel width={100}>
                           <div>
