@@ -7,13 +7,7 @@ export const getPlantDetail = (plantId: number) =>
     method: 'GET',
   })
     .then((response) => response.json())
-    .then((data) => {
-      return {
-        status: data.status,
-        data: data.data,
-        message: data.message,
-      };
-    })
+    .then((data) => data)
     .catch((error) => {
       console.error('Error:', error);
       return {
@@ -32,13 +26,7 @@ export const getPlantFunctionalities = (plantId: number) => {
 //     method: 'GET',
 //   })
 //     .then((response) => response.json())
-//     .then((data) => {
-//       return {
-//         status: data.status,
-//         data: data.data,
-//         message: data.message,
-//       };
-//     })
+//     .then((data) => data)
 //     .catch((error) => {
 //       console.error('Error:', error);
 //       return {
@@ -48,14 +36,30 @@ export const getPlantFunctionalities = (plantId: number) => {
 //       };
 //     });
 
-export const savePlantDetail = (plantData: PlantData) => {
-  fetcher(`/plants/update/${plantData.id}`, {
-    method: 'POST',
+export const savePlantDetail = (plantData: PlantData, plantId: number) =>
+  fetcher(`/plants/update/${plantId}`, {
+    method: 'PUT',
     body: JSON.stringify(plantData),
   })
     .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+
+export const savePlantImages = (uploadPlantImages: FormData, plantId: number) =>
+  fetcher(`/plants/save-files/${plantId}`, {
+    method: 'POST',
+    headers: {},
+    body: uploadPlantImages,
+  })
+    .then((response) => response.json())
     .then((data) => {
-      console.log(data);
       return data;
     })
     .catch((error) => {
@@ -66,4 +70,3 @@ export const savePlantDetail = (plantData: PlantData) => {
         message: error,
       };
     });
-};

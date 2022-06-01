@@ -132,6 +132,7 @@ const Profile = () => {
 
   const avatarList = [];
 
+  /* need to optimise and fix this code */
   for (let i = 1; i <= 16; i++) {
     avatarList.push(
       <li key={i} onClick={() => setAvatar(`type_${i}.png`)}>

@@ -104,28 +104,22 @@ export type GridData = {
   rowList: GridRow[];
 };
 
+export interface PlantImage {
+  default: number;
+  fileName: string;
+  filePath: string;
+}
 export interface PlantData {
   id: number;
   commonName: string;
-  family: string;
-  edibleRating: string;
-  use: string;
-  edibleParts: string;
-  plantLocation: string;
-  plantPart: string;
   scientificName: string;
-  foodGroup: string;
+  edibleUse: string;
+  edibleParts: string;
+  family: string;
   remarks: string;
   comments: string;
-  sourceDatabase: string;
-  sourceDatabase_id: number;
   status: number;
-  species: string;
-  genus: string;
-  createdAt: number;
-  createdBy: number;
-  updatedAt: number;
-  updatedBy: number;
+  plantsImages: PlantImage[];
 }
 
 export type TabPaneSettings = {
