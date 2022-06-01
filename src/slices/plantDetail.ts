@@ -114,7 +114,7 @@ export const getPlantFunctionalities =
     if (!response.status) {
       dispatch(getFunctionalitiesFailed(response.message));
     } else {
-      dispatch(getFunctionalitiesSucceeded(response));
+      dispatch(getFunctionalitiesSucceeded(response.data));
     }
   };
 
