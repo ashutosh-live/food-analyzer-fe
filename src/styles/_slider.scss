@@ -35,16 +35,38 @@
     }
     .slider{
         .carousel.carousel-slider{
-            width:100%!important
+            width:100%!important;
+            overflow: visible;
         }
         .carousel .slide{
-            width:100%!important
+            width:100%!important;
+        }
+        .carousel.carousel-slider .control-arrow:hover{
+            background:none;
         }    
+        .carousel.carousel-slider .control-arrow{
+            width: 40px;
+            height: 40px;
+            padding: 0px;
+            left:auto;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            -webkit-transform: translate(-50%, -50%);
+            -moz-transform: translate(-50%, -50%);
+            border: 1px solid #606060;
+            border-radius: 50%;
+        } 
+        .carousel .control-prev.control-arrow{
+            left: -42px;
+        }       
+        .carousel .control-next.control-arrow{
+            right: -82px;
+        }                    
         .control-dots{
-            display:none!important 
+            display:none!important;
         }
         .carousel .thumbs-wrapper {
-            margin: 16px 0 0 0!important;                    
+            margin: 25px 0 0 0!important;                    
         }
         .carousel .thumb.selected, .carousel .thumb:hover{
             border:none!important;  
@@ -65,34 +87,47 @@
             border:none;
             position: absolute;
             content: "";
-            top:3px;
+            top:50%;
+            left:50%;
+            margin:0px;
             height:18px;
-            width:10px;
+            width:12px;
+            transform: translate(-50%, -50%);
+            -webkit-transform: translate(-50%, -50%);
+            -moz-transform: translate(-50%, -50%);
             background: url(assets/previous_icon.png) no-repeat;    
-            background-position: 0px 0px;
-            left:-30px;                    
-            @media screen and (max-width:1440px){ 
-                height: 12px;
-                width:8px;      
-                background-size: 7px;
-            }
+            background-position: 0px 0px;                        
         }
+
         .carousel .control-next.control-arrow:before{
             border:none;
             position: absolute;
             content: "";
-            top:3px;
+            top:50%;
             height:18px;
-            width: 10px;
+            width: 12px;
+            margin:0px;
             background: url(assets/next_icon.png) no-repeat;    
-            background-position: 0px 0px;     
-            right:-30px;               
-            @media screen and (max-width:1440px){ 
-                height: 12px;
-                width:8px;      
-                background-size: 7px;
-            }
+            background-position: 2px 0px;     
+            left:50%;               
+            transform: translate(-50%, -50%);
+            -webkit-transform: translate(-50%, -50%);
+            -moz-transform: translate(-50%, -50%);            
         }
+        .carousel .control-arrow{
+            border: 1px solid #606060;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+        }
+        .carousel .thumbs-wrapper .control-prev.control-arrow{
+            left: -62px;
+            top: 55px;
+        }       
+        .carousel .thumbs-wrapper .control-next.control-arrow{
+            right: -62px;
+            top: 55px;
+        } 
     }
     .tagsSet{
         position: absolute;

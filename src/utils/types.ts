@@ -112,21 +112,13 @@ export interface PlantImage {
 export interface PlantData {
   id: number;
   commonName: string;
-  family: string;
-  edibleRating: string;
-  use: string;
-  edibleParts: string;
-  plantLocation: string;
-  plantPart: string;
   scientificName: string;
-  foodGroup: string;
+  edibleUse: string;
+  edibleParts: string;
+  family: string;
   remarks: string;
   comments: string;
-  sourceDatabase: string;
-  sourceDatabase_id: number;
   status: number;
-  species: string;
-  genus: string;
   plantsImages: PlantImage[];
 }
 

@@ -69,6 +69,9 @@ export const plantDetailSlice = createSlice({
       state.plantFunctionalities = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    updatePlantDataSucceeded: (state) => {
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
     uploadPlantImagesFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
@@ -89,6 +92,7 @@ export const {
   getPlantDataInProgress,
   getFunctionalitiesFailed,
   getFunctionalitiesSucceeded,
+  updatePlantDataSucceeded,
   uploadPlantImagesFailed,
   uploadPlantImagesSucceeded,
 } = plantDetailSlice.actions;
@@ -115,12 +119,15 @@ export const getPlantFunctionalities =
   };
 
 export const savePlantData =
-  (plantData: PlantData) => async (dispatch: AppDispatch) => {
-    const response = await PlantDetailService.savePlantDetail(plantData);
+  (plantData: PlantData, plantId: number) => async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.savePlantDetail(
+      plantData,
+      plantId
+    );
     if (!response.status) {
       dispatch(getPlantDataFailed(response.message));
     } else {
-      dispatch(getPlantDataSucceeded(response.data));
+      dispatch(updatePlantDataSucceeded(response.data));
     }
   };
 
