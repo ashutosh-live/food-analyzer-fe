@@ -5,6 +5,9 @@ import * as PlantDetailService from '../services/plantDetail';
 
 import { SERVICE_STATUS, PlantData } from '../utils/types';
 
+interface UploadPlantImage {
+  image: FormData;
+}
 interface PlantFunctionlity {
   functionality: number;
   explanation: string;
@@ -22,6 +25,7 @@ interface PlantDetail {
   successMsg: string;
   plantsData: Partial<PlantData>;
   plantFunctionalities: PlantFunctionlity[];
+  uploadPlantImages: UploadPlantImage[];
 }
 
 // Define the initial state using that type
@@ -31,6 +35,7 @@ const initialState: PlantDetail = {
   successMsg: '',
   plantsData: {},
   plantFunctionalities: [],
+  uploadPlantImages: [],
 };
 
 export const plantDetailSlice = createSlice({
@@ -111,4 +116,15 @@ export const savePlantData =
     }
   };
 
+export const savePlantImages =
+  (uploadPlantImages: FormData) => async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.savePlantImages(
+      uploadPlantImages
+    );
+    if (!response.status) {
+      dispatch(getPlantDataFailed(response.message));
+    } else {
+      dispatch(getPlantDataSucceeded(response.data));
+    }
+  };
 export default plantDetailSlice.reducer;

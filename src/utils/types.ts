@@ -104,7 +104,7 @@ export type GridData = {
   rowList: GridRow[];
 };
 
-export interface PlantImages {
+export interface PlantImage {
   default: number;
   fileName: string;
   filePath: string;
@@ -127,7 +127,7 @@ export interface PlantData {
   status: number;
   species: string;
   genus: string;
-  plantsImages: PlantImages[];
+  plantsImages: PlantImage[];
   createdAt: number;
   createdBy: number;
   updatedAt: number;

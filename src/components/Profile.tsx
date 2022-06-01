@@ -80,7 +80,7 @@ const Profile = () => {
 
                 {showAvatarBar ? (
                   <div className="avatarBlock">
-                    <span onClick={()=> setShowAvatarBar(!showAvatarBar)}>
+                    <span onClick={() => setShowAvatarBar(!showAvatarBar)}>
                       <ImageLoader name="closeCart.png" />
                     </span>
                     <ul className="avatar-profile">{avatarList}</ul>

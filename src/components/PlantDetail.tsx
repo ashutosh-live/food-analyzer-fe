@@ -3,11 +3,13 @@ import { Link, useParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../hooks';
 import { Carousel } from 'react-responsive-carousel';
 import { nanoid } from 'nanoid/non-secure';
+import _ from 'lodash';
 
 import {
   getPlantData,
   getPlantFunctionalities,
   savePlantData,
+  savePlantImages,
 } from '../slices/plantDetail';
 import {
   PLANT_DETAIL_GRID_SETTINGS,
@@ -54,18 +56,21 @@ const PlantDetail = () => {
   const saveRecord = () => {
     dispatch(savePlantData(plantsFormData));
   };
+
   if (!plantsData || !plantsData.commonName) return <div />;
 
   const uploadImage = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    console.log('I am in upload');
-    setPlantsFormData({
-      ...plantsFormData,
-      [event.currentTarget.name]: event.currentTarget.value,
+    const formdata = new FormData();
+    const arrayFiles = Array.from(event.target.files);
+    // formdata.append('images1', arrayFiles[0]);
+    // formdata.append('images2', arrayFiles[1]);
+    _.map(arrayFiles, async (imageFile: File, i) => {
+      console.log(+i);
+      formdata.append(`images${+i}`, imageFile);
     });
-    console.log('I am out');
-    console.log(plantsFormData);
+    dispatch(savePlantImages(formdata));
   };
 
   return (
@@ -139,7 +144,7 @@ const PlantDetail = () => {
                       {plantsData.plantsImages?.map((plantImage) => (
                         <div key={nanoid()}>
                           <img
-                            src={`https://charaka-dev.s3.amazonaws.com/plants/images/${plantsData.id}/${plantImage.filePath}`}
+                            src={`${process.env.IMAGE_PATH}${plantsData.id}/${plantImage.filePath}`}
                             alt={plantImage.fileName}
                           />
                         </div>
