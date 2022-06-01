@@ -11,9 +11,6 @@ const ForgotPassword = () => {
   const authStatus = useAppSelector((state) => state.auth.status);
   const errorMsg = useAppSelector((state) => state.auth.errorMsg);
   const successMsg = useAppSelector((state) => state.auth.successMsg);
-  console.log(errorMsg);
-  console.log(authStatus);
-  console.log(successMsg);
   const dispatch = useAppDispatch();
 
   useEffect(() => {
@@ -39,9 +36,7 @@ const ForgotPassword = () => {
   const handleEmail = (event: React.FocusEvent<HTMLInputElement>) => {
     let email = event.target.value;
     const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
-    console.log(email);
     if (!emailRegex.test(email)) {
-      console.log('hee');
       dispatch(loginFailed('Please enter a valid email'));
     } else {
       dispatch(clearError());
