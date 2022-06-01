@@ -19,11 +19,11 @@ export const login = (username: string, password: string) =>
       };
     });
 
-export const forgotPassword =  (email: string) =>
+export const forgotPassword = (email: string) =>
   fetcher(`/auth/forgot-password`, {
     method: 'POST',
     body: JSON.stringify({
-      email
+      email,
     }),
   })
     .then((response) => response.json())
