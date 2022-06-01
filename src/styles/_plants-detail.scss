@@ -26,7 +26,7 @@
                 width: 100%;
                 .carousel.carousel-slider{
                     width:100%!important;   
-                    height: 204px;
+                    height: 241px;
                 }
                 .control-dots{
                     display:none!important 
@@ -38,10 +38,11 @@
                     border:none!important;  
                 }
                 .carousel .thumb{
-                    border:none!important; 
-                    padding:0px!important; 
-                    margin-right: 15px!important;
-                    height:54px!important;  
+                    border: none !important;
+                    padding: 0px !important;
+                    margin-right: 10px !important;
+                    height: 40px !important;
+                    width: 52px!important; 
                 }
                 .carousel .thumb:focus{
                     border:none!important  
