@@ -16,24 +16,24 @@ export const getPlantDetail = (plantId: number) =>
         message: error,
       };
     });
-export const getPlantFunctionalities = (plantId: number) => {
-  const data = require('../mock-data/plantsFunctionalityData.json');
-  return { status: true, ...data };
-};
-// export const getPlantFunctionalities = (plantId: number) =>
-//   fetcher(`/plants/get-functionalities-list/${plantId}`, {
-//     method: 'GET',
-//   })
-//     .then((response) => response.json())
-//     .then((data) => data)
-//     .catch((error) => {
-//       console.error('Error:', error);
-//       return {
-//         status: false,
-//         data: [],
-//         message: error,
-//       };
-//     });
+// export const getPlantFunctionalities = (plantId: number) => {
+//   const data = require('../mock-data/plantsFunctionalityData.json');
+//   return { status: true, ...data };
+// };
+export const getPlantFunctionalities = (plantId: number) =>
+  fetcher(`/plants/get-functionalities-list/${plantId}`, {
+    method: 'POST',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
 
 export const savePlantDetail = (plantData: PlantData, plantId: number) =>
   fetcher(`/plants/update/${plantId}`, {
