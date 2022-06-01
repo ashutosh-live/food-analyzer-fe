@@ -112,7 +112,7 @@ const DataGridTopControls = ({
         </div>
         <div className="results-right-side">
           <ul className="rightOption">
-            {onExport && (
+            {/* {onExport && (
               <li>
                 <Link className="downloadIcon" to="#">
                   <span>
@@ -170,7 +170,7 @@ const DataGridTopControls = ({
                   </li>
                 </ol>
               </li>
-            )}
+            )} */}
             {totalResultCount > limit && (
               <li>
                 <Link

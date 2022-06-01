@@ -100,15 +100,31 @@
                     z-index: 999;
                 }
 
-                &:hover,
-                &.active {
-                    border-color: #7FB541;
-                    background-color: #F9F9F9;
-
+                &:hover{
+                    border-color: #7FB541;                    
                     label {
                         color: #7FB541;
                     }
+                    span {
+                        img {
+                            &.imgFirst {
+                                display: none;
+                                opacity: 0;
+                            }
 
+                            &.imghover {
+                                display: inline-block;
+                                opacity: 1;
+                            }
+                        }
+                    }
+                }
+                &.active{
+                    border-color: #7FB541;
+                    background-color: #F9F9F9;
+                    label {
+                        color: #7FB541;
+                    }
                     span {
                         img {
                             &.imgFirst {
@@ -125,7 +141,6 @@
                 }
             }
         }
-
         .totalResults {
             margin-left: 16px;
 
@@ -369,6 +384,9 @@
                                             letter-spacing: 0;
                                             line-height: 19px;
                                             text-align: center;
+                                            @media screen and (max-width:1440px){
+                                                height:98px;
+                                            }
                                         }
 
                                         .drop-uploadBtn-Sec {
@@ -387,6 +405,9 @@
                                                         margin: 15px 0px;
                                                         float: left;
                                                         width: 100%;
+                                                        @media screen and (max-width:1440px){
+                                                            margin:10px 0px;
+                                                        }
                                                     }
 
                                                     a {
@@ -397,7 +418,10 @@
                                                         border-radius: 4px;
                                                         line-height: 40px;
                                                         background: #7FB541;
-
+                                                        @media screen and (max-width:1440px){     
+                                                            width: 140px;
+                                                            height: 38px;
+                                                        }
                                                         .dropText {
                                                             color: #FFFFFF;
                                                             font-size: 1rem;
@@ -405,6 +429,10 @@
                                                             letter-spacing: 0;
                                                             line-height: 39px;
                                                             text-align: center;
+                                                            @media screen and (max-width:1440px){                                                                
+                                                                font-size:0.9rem;
+                                                                line-height: 37px;
+                                                            }
                                                         }
                                                     }
                                                 }
@@ -424,6 +452,9 @@
                                                 line-height: 32px;
                                                 text-align: center;
                                                 font-weight: 400;
+                                                @media screen and (max-width:1440px){
+                                                    font-size: 1.50rem;
+                                                }
                                             }
                                         }
                                     }

@@ -111,7 +111,7 @@ const PlantsDashboard = () => {
           dataGridSettings={PLANT_GRID_SETTINGS}
           gridData={{
             ...plantsGridData,
-            totalResultCount: plantsGridData.TotalResultCount,
+            totalResultCount: plantsGridData.totalResultCount,
             page: plantsGridData.page - 1,
           }}
           filterOptionsMap={plantsGridFilterOptions}

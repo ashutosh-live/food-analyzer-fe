@@ -9,9 +9,7 @@ export const login = (username: string, password: string) =>
     }),
   })
     .then((response) => response.json())
-    .then((data) => {
-      return data;
-    })
+    .then((data) => data)
     .catch((error) => {
       console.error('Error:', error);
       return {
@@ -38,10 +36,7 @@ export const updateProfile = (updateDetails: object) =>
     body: JSON.stringify(updateDetails),
   })
     .then((response) => response.json())
-    .then((data) => {
-      console.log(data);
-      return data;
-    })
+    .then((data) => data)
     .catch((error) => {
       console.error('Error:', error);
       return {
