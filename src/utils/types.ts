@@ -131,5 +131,6 @@ export interface PlantData {
 export type TabPaneSettings = {
   ID: string;
   LABELS: string[];
+  PROPERTIES: Record<string, string>[];
   COMPONENT: FC<{ tabID: string }>;
 }[];

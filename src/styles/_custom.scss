@@ -91,7 +91,9 @@ optgroup,
 textarea {
   font-family: 'PT Sans';
 }
-
+.btn-check:focus + .btn, .btn:focus{
+  box-shadow:none;
+}
 .error-Danger {
   border-color: #D41C26 !important;
   color: #D41C26 !important;
@@ -121,7 +123,58 @@ textarea {
     color: #D41C26 !important;
   }
 }
-
+.messagePopup{
+  float:left;
+  width:343px;
+  min-height: 48px;  
+  border-radius: 3px;  
+  position: fixed;
+  right: -550px;
+  top: 120px;
+  display: flex;
+  transition: all ease 1s;
+  -webkit-transition: all ease 1s; 
+  -moz-transition: all ease 1s;
+  -ms-transition: all ease 1s;
+  -o-transition: all ease 1s;
+}
+.showMessage{
+  right:15px; 
+  transition: all ease 0.5s;
+  -webkit-transition: all ease 1s; 
+  -moz-transition: all ease 1s;
+  -ms-transition: all ease 1s;
+  -o-transition: all ease 1s;
+}
+.successMessage{
+  background-color:#6EB724;
+}
+.helpMessage{
+  background-color:#FF9138; 
+}
+.warningMessage{
+  background-color:#F46363;  
+}
+.popContent{
+  float:left;
+  width:100%;  
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding:10px 45px 10px 10px;
+}
+.popContent span{
+  color: #FFFFFF;  
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 0.2px;
+  padding-left:10px;  
+}  
+.popContent .closePop{
+  position:absolute;
+  right:13px;
+  top:12px;  
+}
 .tooltip-custom {
   position: absolute;
   background-color: #D41C26;
