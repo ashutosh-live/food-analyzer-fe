@@ -25,7 +25,8 @@
                 float: left;
                 width: 100%;
                 .carousel.carousel-slider{
-                    width:100%!important   
+                    width:100%!important;   
+                    height: 204px;
                 }
                 .control-dots{
                     display:none!important 
@@ -114,11 +115,10 @@
                     float: left;
                     width: 100%;
                     margin-bottom: 15px;
-
                     img {
                         width: 100%;
-                        border-radius: 5px;
-                        height:100%;  
+                        border-radius: 5px;    
+                        height:100%;                    
                     }
                 }
                 .plants-thumbnail {
@@ -149,6 +149,11 @@
     .plantsForm {
         float: left;
         width: 100%;
+        display: -webkit-box;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: -moz-flex;
+        display: -webkit-flex;
         display: flex;
         .plantsSection {
             float: left;
@@ -166,6 +171,11 @@
             li {
                 float: left;
                 width: 100%;
+                display: -webkit-box;
+                display: -moz-box;
+                display: -ms-flexbox;
+                display: -moz-flex;
+                display: -webkit-flex;
                 display: flex;
                 position: relative;
                 align-items: center;
@@ -328,6 +338,11 @@
             margin-top: 30px;
 
             .formSection-New {
+                display: -webkit-box;
+                display: -moz-box;
+                display: -ms-flexbox;
+                display: -moz-flex;
+                display: -webkit-flex;
                 display: flex;
                 flex-flow: wrap;
 
@@ -337,6 +352,11 @@
                     li {
                         float: left;
                         width: 100%;
+                        display: -webkit-box;
+                        display: -moz-box;
+                        display: -ms-flexbox;
+                        display: -moz-flex;
+                        display: -webkit-flex;
                         display: flex;
                         position: relative;
                         align-items: center;
@@ -479,6 +499,11 @@
             .action-btn {
                 margin-right: 287px;
                 margin-top: 15px;
+                display: -webkit-box;
+                display: -moz-box;
+                display: -ms-flexbox;
+                display: -moz-flex;
+                display: -webkit-flex;
                 display: flex;
                 margin-bottom: 80px;
                 justify-content: end;
@@ -597,6 +622,11 @@
     margin: 0 3%;
 
     .nav {
+        display: -webkit-box;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: -moz-flex;
+        display: -webkit-flex;
         display: flex;
         flex-wrap: wrap;
         padding-left: 0;
@@ -635,8 +665,18 @@
         .tabsDetail-container {
             float: left;
             width: 100%;
+            display: -webkit-box;
+            display: -moz-box;
+            display: -ms-flexbox;
+            display: -moz-flex;
+            display: -webkit-flex;
             display: flex;
             .tabsListing {
+                display: -webkit-box;
+                display: -moz-box;
+                display: -ms-flexbox;
+                display: -moz-flex;
+                display: -webkit-flex;
                 display: flex;
                 flex-wrap: wrap;
                 justify-content: space-between;
@@ -780,6 +820,11 @@
                             border-radius: 4px;
                             margin-bottom: 0px;
                             background-color: #F4F7F6;
+                            display: -webkit-box;
+                            display: -moz-box;
+                            display: -ms-flexbox;
+                            display: -moz-flex;
+                            display: -webkit-flex;
                             display: flex;
                             align-items: center;
                             justify-content: center;
