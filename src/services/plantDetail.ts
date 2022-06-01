@@ -17,7 +17,6 @@ export const getPlantDetail = (plantId: number) =>
       };
     });
 export const getPlantFunctionalities = (plantId: number) => {
-  console.log(plantId);
   const data = require('../mock-data/plantsFunctionalityData.json');
   return { status: true, ...data };
 };
