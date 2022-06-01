@@ -69,8 +69,6 @@ const PlantDetail = () => {
       ...plantsFormData,
       [event.currentTarget.name]: event.currentTarget.value,
     });
-    console.log('I am in handleFormChange');
-    console.log(plantsFormData);
   };
 
   const saveRecord = () => {
@@ -413,7 +411,7 @@ const PlantDetail = () => {
             <section className="slider">
               <div id="slider" className="flexslider">
                 <ul className="slides">
-                  <Carousel width={204} showArrows={true} thumbWidth={58}>
+                  <Carousel width={204} thumbWidth={167}>
                     {plantsData.plantsImages?.map((plantImage) => (
                       <li key={nanoid()}>
                         <img
