@@ -1,7 +1,7 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 import type { RootState, AppDispatch } from '../store';
-import * as ProfileService from '../services/profile';
+import * as ProfileService from '../services/password';
 
 import { SERVICE_STATUS } from '../utils/types';
 
@@ -26,7 +26,7 @@ const initialState: ProfileInfo = {
 };
 
 export const profileSlice = createSlice({
-  name: 'profile',
+  name: 'password',
   // `createSlice` will infer the state type from the `initialState` argument
   initialState,
   reducers: {

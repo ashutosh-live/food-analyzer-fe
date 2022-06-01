@@ -4,14 +4,14 @@ import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 
 import { useAppDispatch, useAppSelector } from '../hooks';
-import { changePassword, changePasswordFailed } from '../slices/profile';
+import { changePassword, changePasswordFailed } from '../slices/password';
 import { updateProfile } from '../slices/auth';
 
 const Profile = () => {
   
   const dispatch = useAppDispatch();
   const userDetails = useAppSelector((state) => state.auth.userDetails);
-  const passErrorMsg = useAppSelector((state) => state.profile.passwordErrors ? state.profile.passwordErrors : '');
+  const passErrorMsg = useAppSelector((state) => state.password.passwordErrors ? state.password.passwordErrors : '');
 
   const [showAvatarBar, setShowAvatarBar] = useState(false);
   const [currentAvatar, setCurrentAvatar] = useState(
