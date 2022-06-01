@@ -115,12 +115,18 @@ export const getPlantFunctionalities =
   };
 
 export const savePlantData =
-  (plantData: PlantData) => async (dispatch: AppDispatch) => {
-    const response = await PlantDetailService.savePlantDetail(plantData);
+  (plantData: PlantData, plantId: number) => async (dispatch: AppDispatch) => {
+    // console.log('in slice');
+    // console.log(plantData);
+    const response = await PlantDetailService.savePlantDetail(
+      plantData,
+      plantId
+    );
     if (!response.status) {
       dispatch(getPlantDataFailed(response.message));
     } else {
-      dispatch(getPlantDataSucceeded(response.data));
+      console.log(response.data);
+      //dispatch(getPlantDataSucceeded(response.data));
     }
   };
 
