@@ -128,10 +128,6 @@ export interface PlantData {
   species: string;
   genus: string;
   plantsImages: PlantImage[];
-  createdAt: number;
-  createdBy: number;
-  updatedAt: number;
-  updatedBy: number;
 }
 
 export type TabPaneSettings = {

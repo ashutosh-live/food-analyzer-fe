@@ -3,7 +3,6 @@ import { Link, useParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../hooks';
 import { Carousel } from 'react-responsive-carousel';
 import { nanoid } from 'nanoid/non-secure';
-import _ from 'lodash';
 
 import {
   getPlantData,
@@ -28,6 +27,7 @@ const PlantDetail = () => {
     (state) => state.plantDetail
   );
 
+  const [showModal, setShowModal] = useState(false);
   const [addFunctionality, setAddFunctionality] = useState(false);
   const [plantsFormData, setPlantsFormData] = useState({ ...plantsData });
 
@@ -69,325 +69,361 @@ const PlantDetail = () => {
     dispatch(savePlantImages(formdata, plantId));
   };
 
+  const consthandleToggleModal = () => {
+    console.log(showModal);
+    setShowModal(!showModal);
+  };
+
   return (
-    <section className="middle-wrapper">
-      <div className="container-fluid">
-        <div className="row">
-          <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
-            <ul className="breadcrumb-div">
-              <li>
-                <Link to="/">
-                  <ImageLoader
-                    className="imgFirst img-fluid"
-                    name="home.svg"
-                    alt=""
-                    title=""
-                  />
-                </Link>
-              </li>
-              <li>{plantsData.commonName || ''}</li>
-            </ul>
-          </div>
-          <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
-            <div className="main-title">
-              <h1>{plantsData.commonName || ''}</h1>
-              <div className="rightPanel">
-                <ul className="action-btn">
-                  <li>
-                    <Link to="javascript:void(0);">Mark complete</Link>
-                  </li>
-                  <li>
-                    <Link to="#" className="active" onClick={saveRecord}>
-                      Save record
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="row">
-          <div className="dashboard-form-container">
-            <div className="sliderCustom">
-              <label htmlFor="plus">Plant photo</label>
-              <span>
-                <div className="galleryView">
-                  <input
-                    type="file"
-                    multiple={true}
-                    id="formFile"
-                    style={{ display: 'none' }}
-                    onChange={uploadImage}
-                    max={5}
-                    accept="image/*"
-                  />
-                  <label className="addBtn" htmlFor="formFile">
+    <>
+      <section className="middle-wrapper">
+        <div className="container-fluid">
+          <div className="row">
+            <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+              <ul className="breadcrumb-div">
+                <li>
+                  <Link to="/">
                     <ImageLoader
                       className="imgFirst img-fluid"
-                      name="plus.svg"
+                      name="home.svg"
                       alt=""
                       title=""
                     />
-                    <ImageLoader
-                      className="imghover img-fluid"
-                      name="plus-green.svg"
-                      alt=""
-                      title=""
-                    />
-                  </label>
-                  <div className="plants-bigPhoto">
-                    <Carousel width={204} showArrows={false} thumbWidth={58}>
-                      {plantsData.plantsImages?.map((plantImage) => (
-                        <div key={nanoid()}>
-                          <img
-                            src={`${process.env.IMAGE_PATH}${plantsData.id}/${plantImage.filePath}`}
-                            alt={plantImage.fileName}
-                          />
-                        </div>
-                      ))}
-                    </Carousel>
-                  </div>
-                  <div className="plants-thumbnail">
-                    <div className="flexslider carousel">
-                      <ul className="slides">
-                        {/* <li>
-                          <ImageLoader name="slider-2.jpg" />
-                        </li>
-                        <li>
-                          <ImageLoader name="slider-2.jpg" />
-                        </li>
-                        <li>
-                          <ImageLoader name="slider-2.jpg" />
-                        </li> */}
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </span>
-            </div>
-            <div className="plantsForm">
-              <ul className="plantsSection colSmall">
-                <li>
-                  <label htmlFor="commonName">Common name</label>
-                  <span>
-                    <input
-                      type="text"
-                      name="commonName"
-                      value={plantsFormData.commonName || ''}
-                      onChange={handleFormChange}
-                    />
-                  </span>
+                  </Link>
                 </li>
-                <li>
-                  <label htmlFor="scientificName">Scientific name</label>
-                  <span>
-                    <input
-                      type="text"
-                      name="scientificName"
-                      value={plantsFormData.scientificName || ''}
-                      onChange={handleFormChange}
-                    />
-                  </span>
-                </li>
-                <li>
-                  <label htmlFor="family">Family</label>
-                  <span>
-                    <input
-                      type="text"
-                      name="family"
-                      defaultValue={plantsFormData.family || ''}
-                      onChange={handleFormChange}
-                    />
-                  </span>
-                </li>
-                <li>
-                  <label htmlFor="edibleUse">Editable uses</label>
-                  <span>
-                    <input
-                      type="text"
-                      name="edibleUse"
-                      value={plantsFormData.edibleUse || ''}
-                      onChange={handleFormChange}
-                    />
-                  </span>
-                </li>
-                <li>
-                  <label htmlFor="edibleParts">Editable parts</label>
-                  <span>
-                    <input
-                      type="text"
-                      name="edibleParts"
-                      value={plantsFormData.edibleParts || ''}
-                      onChange={handleFormChange}
-                    />
-                  </span>
-                </li>
-              </ul>
-              <ul className="plantsSection colBig">
-                <li>
-                  <label htmlFor="plantPart">Plant part</label>
-                  <span>
-                    <input
-                      type="text"
-                      name="plantPart"
-                      value={plantsFormData.plantPart || ''}
-                      onChange={handleFormChange}
-                    />
-                  </span>
-                </li>
-                <li className="topAlign">
-                  <label htmlFor="remarks">Remarks</label>
-                  <span>
-                    <textarea
-                      name="remarks"
-                      placeholder="Please start plant research"
-                      value={plantsFormData.remarks || ''}
-                      onChange={handleFormChange}
-                    ></textarea>
-                  </span>
-                </li>
-                <li className="topAlign">
-                  <label htmlFor="comment">Comment</label>
-                  <span>
-                    <textarea
-                      name="comment"
-                      placeholder="Please start plant research"
-                      value={plantsFormData.comment || ''}
-                      onChange={handleFormChange}
-                    ></textarea>
-                  </span>
-                </li>
+                <li>{plantsData.commonName || ''}</li>
               </ul>
             </div>
-          </div>
-        </div>
-        <div className="row">
-          <div className="plantsParts-container">
-            <div className="add-functionalities">
-              <div className="small-title">
-                <h2>Plant Functionalities</h2>
-                <Link
-                  to="javascript:void(0);"
-                  className="addBtn"
-                  onClick={handleToggle}
-                >
-                  <span>
-                    <ImageLoader
-                      className="imgFirst img-fluid"
-                      name="plus.svg"
-                    />
-                    <ImageLoader
-                      className="imghover img-fluid"
-                      name="plus-green.svg"
-                    />
-                  </span>
-                </Link>
-              </div>
-              {addFunctionality && (
-                <div className="formListing-block">
-                  <div className="formSection-New">
-                    <ul className="formListing">
-                      <li>
-                        <label htmlFor="functionality">Functionality</label>
-                        <span>
-                          <select name="functionality">
-                            <option>Select</option>
-                          </select>
-                        </span>
-                      </li>
-                      <li className="topAlign">
-                        <label htmlFor="explanation">Explanation</label>
-                        <span>
-                          <textarea name="explanation"></textarea>
-                        </span>
-                      </li>
-                      <li>
-                        <label className="lineHeight" htmlFor="bio-active">
-                          Bio Active
-                          <br />
-                          Component
-                        </label>
-                        <span>
-                          <input type="text" name="bio-active" />
-                        </span>
-                      </li>
-                    </ul>
-                    <ul className="formListing">
-                      <li>
-                        <label htmlFor="source">Source</label>
-                        <span>
-                          <select name="source">
-                            <option>Select</option>
-                          </select>
-                        </span>
-                      </li>
-                      <li>
-                        <label htmlFor="source-link">Source link</label>
-                        <span>
-                          <input type="text" name="source-link" />
-                        </span>
-                      </li>
-                      <li className="topAlign">
-                        <label htmlFor="comment">Comment</label>
-                        <span>
-                          <textarea name="comment"></textarea>
-                        </span>
-                      </li>
-                    </ul>
-                  </div>
+            <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+              <div className="main-title">
+                <h1>{plantsData.commonName || ''}</h1>
+                <div className="rightPanel">
                   <ul className="action-btn">
                     <li>
-                      <Link to="javascript:void(0);">Cancel</Link>
+                      <Link to="javascript:void(0);">Mark complete</Link>
                     </li>
                     <li>
-                      <Link to="javascript:void(0);" className="active">
-                        Add Functionaliy
+                      <Link to="#" className="active" onClick={saveRecord}>
+                        Save record
                       </Link>
                     </li>
                   </ul>
                 </div>
-              )}
-              <div className="table-wrapper">
-                <DataGrid
-                  dataGridSettings={{
-                    ...PLANT_DETAIL_GRID_SETTINGS,
-                    limit: plantFunctionalities.length,
-                    showResults: false,
-                  }}
-                  gridData={{
-                    ...plantFunctionalities,
-                    totalResultCount: plantFunctionalities.length,
-                  }}
-                  onRowEdit={(rowID) => {}}
-                />
               </div>
-              <div className="plantsTabs-container">
-                <ul className="plantsListing">
+            </div>
+          </div>
+          <div className="row">
+            <div className="dashboard-form-container">
+              <div className="sliderCustom">
+                <label htmlFor="plus">Plant photo</label>
+                <span>
+                  <div className="galleryView">
+                    <input
+                      type="file"
+                      multiple={true}
+                      id="formFile"
+                      style={{ display: 'none' }}
+                      onChange={uploadImage}
+                      max={5}
+                      accept="image/*"
+                    />
+                    {plantsData.plantsImages.length <= 10 && (
+                      <label className="addBtn" htmlFor="formFile">
+                        <ImageLoader
+                          className="imgFirst img-fluid"
+                          name="plus.svg"
+                          alt=""
+                          title=""
+                        />
+                        <ImageLoader
+                          className="imghover img-fluid"
+                          name="plus-green.svg"
+                          alt=""
+                          title=""
+                        />
+                      </label>
+                    )}
+                    <div className="plants-bigPhoto">
+                      <Carousel
+                        width={204}
+                        showArrows={false}
+                        thumbWidth={58}
+                        onClickItem={consthandleToggleModal}
+                      >
+                        {plantsData.plantsImages?.map((plantImage) => (
+                          <div key={nanoid()}>
+                            <img
+                              src={`${process.env.IMAGE_PATH}${plantsData.id}/${plantImage.filePath}`}
+                              alt={plantImage.fileName}
+                            />
+                          </div>
+                        ))}
+                      </Carousel>
+                    </div>
+                  </div>
+                </span>
+              </div>
+              <div className="plantsForm">
+                <ul className="plantsSection colSmall">
                   <li>
-                    <Link to="javascript:void(0);">Fruit</Link>
+                    <label htmlFor="commonName">Common name</label>
+                    <span>
+                      <input
+                        type="text"
+                        name="commonName"
+                        value={plantsFormData.commonName || ''}
+                        onChange={handleFormChange}
+                      />
+                    </span>
                   </li>
                   <li>
-                    <Link className="active" to="javascript:void(0);">
-                      Leaf
-                    </Link>
+                    <label htmlFor="scientificName">Scientific name</label>
+                    <span>
+                      <input
+                        type="text"
+                        name="scientificName"
+                        value={plantsFormData.scientificName || ''}
+                        onChange={handleFormChange}
+                      />
+                    </span>
                   </li>
                   <li>
-                    <Link to="javascript:void(0);">Stem</Link>
+                    <label htmlFor="family">Family</label>
+                    <span>
+                      <input
+                        type="text"
+                        name="family"
+                        defaultValue={plantsFormData.family || ''}
+                        onChange={handleFormChange}
+                      />
+                    </span>
                   </li>
                   <li>
-                    <Link to="javascript:void(0);">Roots</Link>
+                    <label htmlFor="edibleUse">Editable uses</label>
+                    <span>
+                      <input
+                        type="text"
+                        name="edibleUse"
+                        value={plantsFormData.edibleUse || ''}
+                        onChange={handleFormChange}
+                      />
+                    </span>
                   </li>
                   <li>
-                    <Link to="javascript:void(0);">Seeds</Link>
+                    <label htmlFor="edibleParts">Editable parts</label>
+                    <span>
+                      <input
+                        type="text"
+                        name="edibleParts"
+                        value={plantsFormData.edibleParts || ''}
+                        onChange={handleFormChange}
+                      />
+                    </span>
                   </li>
                 </ul>
-                <TabPaneGrid tabList={PLANT_DETAIL_TABS} />
+                <ul className="plantsSection colBig">
+                  <li>
+                    <label htmlFor="plantPart">Plant part</label>
+                    <span>
+                      <input
+                        type="text"
+                        name="plantPart"
+                        value={plantsFormData.plantPart || ''}
+                        onChange={handleFormChange}
+                      />
+                    </span>
+                  </li>
+                  <li className="topAlign">
+                    <label htmlFor="remarks">Remarks</label>
+                    <span>
+                      <textarea
+                        name="remarks"
+                        placeholder="Please start plant research"
+                        value={plantsFormData.remarks || ''}
+                        onChange={handleFormChange}
+                      ></textarea>
+                    </span>
+                  </li>
+                  <li className="topAlign">
+                    <label htmlFor="comment">Comment</label>
+                    <span>
+                      <textarea
+                        name="comment"
+                        placeholder="Please start plant research"
+                        value={plantsFormData.comment || ''}
+                        onChange={handleFormChange}
+                      ></textarea>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div className="row">
+            <div className="plantsParts-container">
+              <div className="add-functionalities">
+                <div className="small-title">
+                  <h2>Plant Functionalities</h2>
+                  <Link
+                    to="javascript:void(0);"
+                    className="addBtn"
+                    onClick={handleToggle}
+                  >
+                    <span>
+                      <ImageLoader
+                        className="imgFirst img-fluid"
+                        name="plus.svg"
+                      />
+                      <ImageLoader
+                        className="imghover img-fluid"
+                        name="plus-green.svg"
+                      />
+                    </span>
+                  </Link>
+                </div>
+                {addFunctionality && (
+                  <div className="formListing-block">
+                    <div className="formSection-New">
+                      <ul className="formListing">
+                        <li>
+                          <label htmlFor="functionality">Functionality</label>
+                          <span>
+                            <select name="functionality">
+                              <option>Select</option>
+                            </select>
+                          </span>
+                        </li>
+                        <li className="topAlign">
+                          <label htmlFor="explanation">Explanation</label>
+                          <span>
+                            <textarea name="explanation"></textarea>
+                          </span>
+                        </li>
+                        <li>
+                          <label className="lineHeight" htmlFor="bio-active">
+                            Bio Active
+                            <br />
+                            Component
+                          </label>
+                          <span>
+                            <input type="text" name="bio-active" />
+                          </span>
+                        </li>
+                      </ul>
+                      <ul className="formListing">
+                        <li>
+                          <label htmlFor="source">Source</label>
+                          <span>
+                            <select name="source">
+                              <option>Select</option>
+                            </select>
+                          </span>
+                        </li>
+                        <li>
+                          <label htmlFor="source-link">Source link</label>
+                          <span>
+                            <input type="text" name="source-link" />
+                          </span>
+                        </li>
+                        <li className="topAlign">
+                          <label htmlFor="comment">Comment</label>
+                          <span>
+                            <textarea name="comment"></textarea>
+                          </span>
+                        </li>
+                      </ul>
+                    </div>
+                    <ul className="action-btn">
+                      <li>
+                        <Link to="javascript:void(0);">Cancel</Link>
+                      </li>
+                      <li>
+                        <Link to="javascript:void(0);" className="active">
+                          Add Functionaliy
+                        </Link>
+                      </li>
+                    </ul>
+                  </div>
+                )}
+                <div className="table-wrapper">
+                  <DataGrid
+                    dataGridSettings={{
+                      ...PLANT_DETAIL_GRID_SETTINGS,
+                      limit: plantFunctionalities.length,
+                      showResults: false,
+                    }}
+                    gridData={{
+                      ...plantFunctionalities,
+                      totalResultCount: plantFunctionalities.length,
+                    }}
+                    onRowEdit={(rowID) => {}}
+                  />
+                </div>
+                <div className="plantsTabs-container">
+                  <ul className="plantsListing">
+                    <li>
+                      <Link to="javascript:void(0);">Fruit</Link>
+                    </li>
+                    <li>
+                      <Link className="active" to="javascript:void(0);">
+                        Leaf
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="javascript:void(0);">Stem</Link>
+                    </li>
+                    <li>
+                      <Link to="javascript:void(0);">Roots</Link>
+                    </li>
+                    <li>
+                      <Link to="javascript:void(0);">Seeds</Link>
+                    </li>
+                  </ul>
+                  <TabPaneGrid tabList={PLANT_DETAIL_TABS} />
+                </div>
               </div>
             </div>
           </div>
         </div>
+      </section>
+      <div
+        className={showModal ? 'customModal modalOpen' : 'customModal'}
+        id="sliderModal"
+      >
+        <ImageLoader name="bg-slider.jpg" className="fixedBg" alt="" />
+        <span className="closeBtn">
+          <Link to="#" onClick={consthandleToggleModal}>
+            <ImageLoader name="close-icon.png" alt="" />
+          </Link>
+        </span>
+        <div className="sliderSection">
+          <div id="sliderMain" role="main">
+            <section className="slider">
+              <div id="slider" className="flexslider">
+                <ul className="slides">
+                  <Carousel width={204} showArrows={false} thumbWidth={58}>
+                    {plantsData.plantsImages?.map((plantImage) => (
+                      <li key={nanoid()}>
+                        <img
+                          src={`${process.env.IMAGE_PATH}${plantsData.id}/${plantImage.filePath}`}
+                          alt={plantImage.fileName}
+                        />
+                        <div className="tagsSet">
+                          <Link to="javascript:void(0)">Remove</Link>
+                          <Link to="javascript:void(0)" className="defaultBtn">
+                            Set as default
+                          </Link>
+                        </div>
+                      </li>
+                    ))}
+                  </Carousel>
+                </ul>
+              </div>
+            </section>
+          </div>
+        </div>
       </div>
-    </section>
+    </>
   );
 };
 
