@@ -5,13 +5,7 @@ export const plantDashboardCount = () =>
     method: 'GET',
   })
     .then((response) => response.json())
-    .then((data) => {
-      return {
-        status: data.status,
-        data: data.data,
-        message: data.message,
-      };
-    })
+    .then((data) => data)
     .catch((error) => {
       console.error('Error:', error);
       return {
@@ -31,9 +25,7 @@ export const plantsFilterOptions = () =>
     method: 'GET',
   })
     .then((response) => response.json())
-    .then((data) => {
-      return data;
-    })
+    .then((data) => data)
     .catch((error) => {
       console.error('Error:', error);
       return {
@@ -53,9 +45,7 @@ export const plantsGridData = (filters: []) =>
     body: JSON.stringify(filters),
   })
     .then((response) => response.json())
-    .then((data) => {
-      return data;
-    })
+    .then((data) => data)
     .catch((error) => {
       console.error('Error:', error);
       return {

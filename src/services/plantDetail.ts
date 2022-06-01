@@ -7,13 +7,7 @@ export const getPlantDetail = (plantId: number) =>
     method: 'GET',
   })
     .then((response) => response.json())
-    .then((data) => {
-      return {
-        status: data.status,
-        data: data.data,
-        message: data.message,
-      };
-    })
+    .then((data) => data)
     .catch((error) => {
       console.error('Error:', error);
       return {
@@ -32,13 +26,7 @@ export const getPlantFunctionalities = (plantId: number) =>
     method: 'GET',
   })
     .then((response) => response.json())
-    .then((data) => {
-      return {
-        status: data.status,
-        data: data.data,
-        message: data.message,
-      };
-    })
+    .then((data) => data)
     .catch((error) => {
       console.error('Error:', error);
       return {
@@ -48,16 +36,13 @@ export const getPlantFunctionalities = (plantId: number) =>
       };
     });
 
-export const savePlantDetail = (plantData: PlantData) => {
+export const savePlantDetail = (plantData: PlantData) =>
   fetcher(`/plants/update/${plantData.id}`, {
     method: 'POST',
     body: JSON.stringify(plantData),
   })
     .then((response) => response.json())
-    .then((data) => {
-      console.log(data);
-      return data;
-    })
+    .then((data) => data)
     .catch((error) => {
       console.error('Error:', error);
       return {
@@ -66,12 +51,11 @@ export const savePlantDetail = (plantData: PlantData) => {
         message: error,
       };
     });
-};
-export const savePlantImages = (uploadPlantImages: FormData) => {
-  console.log(uploadPlantImages);
-  fetcher(`/plants/save-files/642`, {
+
+export const savePlantImages = (uploadPlantImages: FormData, plantId: number) =>
+  fetcher(`/plants/save-files/${plantId}`, {
     method: 'POST',
-    // headers: { 'Content-Type': 'multipart/form-data' },
+    headers: {},
     body: uploadPlantImages,
   })
     .then((response) => response.json())
@@ -87,4 +71,3 @@ export const savePlantImages = (uploadPlantImages: FormData) => {
         message: error,
       };
     });
-};

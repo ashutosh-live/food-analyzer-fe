@@ -63,14 +63,10 @@ const PlantDetail = () => {
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const formdata = new FormData();
-    const arrayFiles = Array.from(event.target.files);
-    // formdata.append('images1', arrayFiles[0]);
-    // formdata.append('images2', arrayFiles[1]);
-    _.map(arrayFiles, async (imageFile: File, i) => {
-      console.log(+i);
-      formdata.append(`images${+i}`, imageFile);
+    [...event.currentTarget.files].forEach((file) => {
+      formdata.append('images', file);
     });
-    dispatch(savePlantImages(formdata));
+    dispatch(savePlantImages(formdata, plantId));
   };
 
   return (

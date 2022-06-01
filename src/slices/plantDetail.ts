@@ -5,9 +5,6 @@ import * as PlantDetailService from '../services/plantDetail';
 
 import { SERVICE_STATUS, PlantData } from '../utils/types';
 
-interface UploadPlantImage {
-  image: FormData;
-}
 interface PlantFunctionlity {
   functionality: number;
   explanation: string;
@@ -25,7 +22,6 @@ interface PlantDetail {
   successMsg: string;
   plantsData: Partial<PlantData>;
   plantFunctionalities: PlantFunctionlity[];
-  uploadPlantImages: UploadPlantImage[];
 }
 
 // Define the initial state using that type
@@ -35,7 +31,6 @@ const initialState: PlantDetail = {
   successMsg: '',
   plantsData: {},
   plantFunctionalities: [],
-  uploadPlantImages: [],
 };
 
 export const plantDetailSlice = createSlice({
@@ -74,6 +69,17 @@ export const plantDetailSlice = createSlice({
       state.plantFunctionalities = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    uploadPlantImagesFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    uploadPlantImagesSucceeded: (state, action: PayloadAction<string>) => {
+      state.plantsData.plantsImages = [
+        ...state.plantsData.plantsImages,
+        ...action.payload,
+      ];
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 export const {
@@ -83,6 +89,8 @@ export const {
   getPlantDataInProgress,
   getFunctionalitiesFailed,
   getFunctionalitiesSucceeded,
+  uploadPlantImagesFailed,
+  uploadPlantImagesSucceeded,
 } = plantDetailSlice.actions;
 
 export const getPlantData =
@@ -117,14 +125,16 @@ export const savePlantData =
   };
 
 export const savePlantImages =
-  (uploadPlantImages: FormData) => async (dispatch: AppDispatch) => {
+  (uploadPlantImages: FormData, plantId: number) =>
+  async (dispatch: AppDispatch) => {
     const response = await PlantDetailService.savePlantImages(
-      uploadPlantImages
+      uploadPlantImages,
+      plantId
     );
     if (!response.status) {
-      dispatch(getPlantDataFailed(response.message));
+      dispatch(uploadPlantImagesFailed(response.message));
     } else {
-      dispatch(getPlantDataSucceeded(response.data));
+      dispatch(uploadPlantImagesSucceeded(response.data));
     }
   };
 export default plantDetailSlice.reducer;
