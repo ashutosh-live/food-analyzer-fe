@@ -9,9 +9,7 @@ export const login = (username: string, password: string) =>
     }),
   })
     .then((response) => response.json())
-    .then((data) => {
-      return data;
-    })
+    .then((data) => data)
     .catch((error) => {
       console.error('Error:', error);
       return {
@@ -21,11 +19,11 @@ export const login = (username: string, password: string) =>
       };
     });
 
-export const forgotPassword =  (email: string) =>
+export const forgotPassword = (email: string) =>
   fetcher(`/auth/forgot-password`, {
     method: 'POST',
     body: JSON.stringify({
-      email
+      email,
     }),
   })
     .then((response) => response.json())
@@ -47,9 +45,7 @@ export const updateProfile = (updateDetails: object) =>
     body: JSON.stringify(updateDetails),
   })
     .then((response) => response.json())
-    .then((data) => {
-      return data;
-    })
+    .then((data) => data)
     .catch((error) => {
       console.error('Error:', error);
       return {
