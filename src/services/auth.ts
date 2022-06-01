@@ -21,16 +21,25 @@ export const login = (username: string, password: string) =>
       };
     });
 
-export const forgotPassword = async (email: string) => {
-  const status = email;
-  await new Promise((resolve) => setTimeout(resolve, 3000));
-  return {
-    errorMsg: !status ? 'Email not found' : '',
-    successMsg: status
-      ? 'Please check your email for password reset link.'
-      : '',
-  };
-};
+export const forgotPassword =  (email: string) =>
+  fetcher(`/auth/forgot-password`, {
+    method: 'POST',
+    body: JSON.stringify({
+      email
+    }),
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        userDetails: null,
+        message: error,
+      };
+    });
 
 export const updateProfile = (updateDetails: object) =>
   fetcher(`/auth/edit-profile`, {
@@ -39,7 +48,6 @@ export const updateProfile = (updateDetails: object) =>
   })
     .then((response) => response.json())
     .then((data) => {
-      console.log(data);
       return data;
     })
     .catch((error) => {
