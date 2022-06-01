@@ -162,7 +162,7 @@ const PlantDetail = () => {
                     )}
                     <div className="plants-bigPhoto">
                       {plantsData.plantsImages?.length == 0 || '' ? (
-                        <ImageLoader name="image-not-available.jpg" />
+                        <ImageLoader name="image-not-available.jpg" />                        
                       ) : (
                         <Carousel
                           width={204}
@@ -413,7 +413,7 @@ const PlantDetail = () => {
                 <ul className="slides">
                   <Carousel width={204} thumbWidth={167}>
                     {plantsData.plantsImages?.map((plantImage) => (
-                      <li key={nanoid()}>
+                      <div key={nanoid()}>
                         <img
                           src={`${process.env.IMAGE_PATH}${plantsData.id}/${plantImage.filePath}`}
                           alt={plantImage.fileName}
@@ -424,7 +424,7 @@ const PlantDetail = () => {
                             Set as default
                           </Link>
                         </div>
-                      </li>
+                      </div>
                     ))}
                   </Carousel>
                 </ul>
