@@ -108,15 +108,17 @@ const Functionalities = ({ plantId }: FunctionlitiesProp) => {
         <div className="add-functionalities">
           <div className="small-title">
             <h2>Plant Functionalities</h2>
-            <Link to="#" className="addBtn" onClick={handleToggle}>
-              <span>
-                <ImageLoader className="imgFirst img-fluid" name="plus.svg" />
-                <ImageLoader
-                  className="imghover img-fluid"
-                  name="plus-green.svg"
-                />
-              </span>
-            </Link>
+            {!showAddFunctionality && (
+              <Link to="#" className="addBtn" onClick={handleToggle}>
+                <span>
+                  <ImageLoader className="imgFirst img-fluid" name="plus.svg" />
+                  <ImageLoader
+                    className="imghover img-fluid"
+                    name="plus-green.svg"
+                  />
+                </span>
+              </Link>
+            )}
           </div>
           {showAddFunctionality && (
             <div className="formListing-block">
@@ -222,7 +224,9 @@ const Functionalities = ({ plantId }: FunctionlitiesProp) => {
               </div>
               <ul className="action-btn">
                 <li>
-                  <Link to="#" onClick={handleToggle}>Cancel</Link>
+                  <Link to="#" onClick={handleToggle}>
+                    Cancel
+                  </Link>
                 </li>
                 <li>
                   <Link to="#" className="active" onClick={saveRecord}>
