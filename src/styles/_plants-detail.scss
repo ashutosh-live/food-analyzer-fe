@@ -273,16 +273,14 @@
     .add-functionalities {
         float: left;
         width: 100%;
-        margin: 40px 0 120px;
-
+        margin: 40px 0 40px;
         &.additivesFunctionalities {
             margin: 40px 0 40px;
         }
-
         .small-title {
             float: left;
             width: 100%;
-
+            margin-bottom: 30px;
             h2 {
                 color: #262726;
                 margin: 0px;
@@ -540,17 +538,16 @@
 .plantsTabs-container {
     float: left;
     width: 100%;
-    margin-top: 55px;
+    margin-top:55px;
+    margin-bottom:55px;
     background: #F5F7FB;
     border-radius: 16px;
     padding-bottom: 65px;
-
     .plantsListing {
         float: left;
         width: 100%;
         margin: 52px 0;
         padding: 0 56px;
-
         li {
             margin-right: 10px;
             float: left;
