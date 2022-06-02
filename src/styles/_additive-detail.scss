@@ -31,6 +31,11 @@
                 li{
                     float:left;
                     width:100%;
+                    display: -webkit-box;
+                    display: -moz-box;
+                    display: -ms-flexbox;
+                    display: -moz-flex;
+                    display: -webkit-flex;
                     display: flex;
                     position: relative;
                     align-items: center;
@@ -229,6 +234,11 @@
     width: 100%;
     .filterSection{
         padding:0px; 
+        display: -webkit-box;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: -moz-flex;
+        display: -webkit-flex;
         display: flex;
         align-items: center;
         h2{
@@ -322,6 +332,11 @@
             li{
                 float:left;
                 width:100%;
+                display: -webkit-box;
+                display: -moz-box;
+                display: -ms-flexbox;
+                display: -moz-flex;
+                display: -webkit-flex;
                 display: flex;
                 position: relative;
                 align-items: center;
@@ -458,6 +473,11 @@
     .action-btn{
         margin-right: 297px;
         margin-top: 15px;
+        display: -webkit-box;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: -moz-flex;
+        display: -webkit-flex;
         display: flex;
         margin-bottom: 80px;
         justify-content: end;
