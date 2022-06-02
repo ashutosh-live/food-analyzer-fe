@@ -122,6 +122,16 @@ export interface PlantData {
   plantsImages: PlantImage[];
 }
 
+export interface PlantFunctionlity {
+  functionality: number;
+  explanation: string;
+  bioActiveCompounds: string;
+  plantPart: number;
+  source: number;
+  sourceLink: string;
+  comment: string;
+}
+
 export type TabPaneSettings = {
   ID: string;
   LABELS: string[];

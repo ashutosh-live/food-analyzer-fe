@@ -3,17 +3,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as PlantDetailService from '../services/plantDetail';
 
-import { SERVICE_STATUS, PlantData } from '../utils/types';
-
-interface PlantFunctionlity {
-  functionality: number;
-  explanation: string;
-  bioActiveComponent: string;
-  plantPart: number;
-  source: number;
-  sourceLink: string;
-  comment: string;
-}
+import { SERVICE_STATUS, PlantData, PlantFunctionlity } from '../utils/types';
 
 // Define a type for the slice state
 interface PlantDetail {

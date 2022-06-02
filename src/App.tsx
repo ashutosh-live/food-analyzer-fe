@@ -10,7 +10,7 @@ import PlantsDashboard from './components/PlantsDashboard';
 import AdditivesDashboard from './components/AdditivesDashboard';
 import NotFound from './components/NotFound';
 import Profile from './components/Profile';
-import PlantDetail from './components/PlantDetail';
+import PlantDetail from './components/Plant/index';
 
 const App = () => (
   <Routes>
