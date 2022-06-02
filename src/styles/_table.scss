@@ -1,4 +1,9 @@
 .filterContainer {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -moz-flex;
+    display: -webkit-flex;
     display: flex;
     flex-flow: wrap;
     align-items: center;
@@ -12,6 +17,11 @@
 
     .filterSection {
         padding: 0px;
+        display: -webkit-box;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: -moz-flex;
+        display: -webkit-flex;
         display: flex;
         align-items: center;
 
@@ -169,12 +179,22 @@
             text-align: right;
             margin: 0;
             align-items: center;
+            display: -webkit-box;
+            display: -moz-box;
+            display: -ms-flexbox;
+            display: -moz-flex;
+            display: -webkit-flex;
             display: flex;
 
             li {
                 float: left;
                 margin-right: 5px;
                 position: relative;
+                display: -webkit-box;
+                display: -moz-box;
+                display: -ms-flexbox;
+                display: -moz-flex;
+                display: -webkit-flex;
                 display: flex;
                 align-items: center;
 
@@ -376,6 +396,11 @@
                                             border-radius: 8px;
                                             background-color: #FFFFFF;
                                             height: 118px;
+                                            display: -webkit-box;
+                                            display: -moz-box;
+                                            display: -ms-flexbox;
+                                            display: -moz-flex;
+                                            display: -webkit-flex;
                                             display: flex;
                                             align-items: center;
                                             justify-content: center;
@@ -500,8 +525,12 @@
         width: 100%;
         margin: 0px;
         float: left;
+        display: -webkit-box;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: -moz-flex;
+        display: -webkit-flex;
         display: flex;
-
         li {
             float: left;
             margin-right: 1%;
@@ -609,6 +638,11 @@
 
 .bulk-uplaodType {
     padding: 0px;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -moz-flex;
+    display: -webkit-flex;
     display: flex;
     align-items: center;
 
@@ -630,6 +664,11 @@
     width: 100%;
 
     .table-title {
+        display: -webkit-box;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: -moz-flex;
+        display: -webkit-flex;
         display: flex;
         flex-flow: wrap;
         align-items: center;
@@ -936,6 +975,11 @@
                     }
 
                     .userSec {
+                        display: -webkit-box;
+                        display: -moz-box;
+                        display: -ms-flexbox;
+                        display: -moz-flex;
+                        display: -webkit-flex;
                         display: flex;
                         align-items: center;
 

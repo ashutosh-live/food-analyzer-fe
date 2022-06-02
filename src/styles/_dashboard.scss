@@ -35,6 +35,11 @@
     }
 
     .main-title {
+        display: -webkit-box;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: -moz-flex;
+        display: -webkit-flex;
         display: flex;
         flex-flow: wrap;
         align-items: center;
@@ -171,6 +176,11 @@
     }
 
     .dashboard-bar {
+        display: -webkit-box;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: -moz-flex;
+        display: -webkit-flex;
         display: flex;
         flex-flow: wrap;
         align-items: center;
@@ -198,6 +208,11 @@
                 padding: 20px;
                 float: left;
                 width: 100%;
+                display: -webkit-box;
+                display: -moz-box;
+                display: -ms-flexbox;
+                display: -moz-flex;
+                display: -webkit-flex;
                 display: flex;
                 align-items: center;
                 justify-content: start;
@@ -213,6 +228,11 @@
                     width: 42px;
                     height: 42px;
                     background: #004CFF;
+                    display: -webkit-box;
+                    display: -moz-box;
+                    display: -ms-flexbox;
+                    display: -moz-flex;
+                    display: -webkit-flex;
                     display: flex;
                     justify-content: center;
                     align-items: center;
@@ -226,6 +246,11 @@
                     border-radius: 4px;
                     background-color: #FFFFFF;
                     padding: 5px 9px;
+                    display: -webkit-box;
+                    display: -moz-box;
+                    display: -ms-flexbox;
+                    display: -moz-flex;
+                    display: -webkit-flex;
                     display: flex;
                     align-items: center;
                     line-height: 12px;
