@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-import { forgotPassword, loginFailed, logout } from '../slices/auth';
+import { clearError, forgotPassword, loginFailed, logout } from '../slices/auth';
 import { useAppDispatch, useAppSelector } from '../hooks';
 
 import Copyright from './Copyright';
@@ -11,7 +11,6 @@ const ForgotPassword = () => {
   const authStatus = useAppSelector((state) => state.auth.status);
   const errorMsg = useAppSelector((state) => state.auth.errorMsg);
   const successMsg = useAppSelector((state) => state.auth.successMsg);
-
   const dispatch = useAppDispatch();
 
   useEffect(() => {
@@ -33,6 +32,17 @@ const ForgotPassword = () => {
       dispatch(forgotPassword(email));
     }
   };
+
+  const handleEmail = (event: React.FocusEvent<HTMLInputElement>) => {
+    let email = event.target.value;
+    const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+    if (!emailRegex.test(email)) {
+      dispatch(loginFailed('Please enter a valid email'));
+    } else {
+      dispatch(clearError());
+    }
+  };
+
   return (
     <>
       <div className="mainBg-Section">
@@ -46,7 +56,24 @@ const ForgotPassword = () => {
               <p className="forgotInfo">Please, enter your email address, you will receive a link to create a new password via email.</p>
               <ul className="login-form">
                   <li>
-                    <input type="text" name="email" placeholder="Email address"/>
+                    <input 
+                    className={
+                      errorMsg 
+                      ? `error-Danger`
+                      : ''
+                    } 
+                    type="text" 
+                    name="email"
+                    placeholder="Email address" 
+                    onBlur={handleEmail}
+                  />
+
+                  {errorMsg && (
+                    <div className="tooltip-custom">
+                      <ImageLoader className="closeIcon" name="cross-white.svg" />
+                      <span className="tooltiptext">{errorMsg}</span>
+                    </div>
+                  )}
                   </li>
                   <li>
                     <Link to="/login" className="forgotPass" >Back to Login</Link>

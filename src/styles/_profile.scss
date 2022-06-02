@@ -2,7 +2,12 @@
     float:left;
     width:100%;    
     margin-top:85px;   
-    display: flex;      
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -moz-flex;
+    display: -webkit-flex;
+    display: flex;  
     @media screen and (max-width:1600px){ 
         margin-top:65px;         
     }
@@ -23,9 +28,11 @@
         }
         @media screen and (max-width:1440px){ 
             padding:70px 70px 40px;
+            flex: 0 48%;
         }
         @media screen and (max-width:1366px){ 
             padding:60px 70px 40px;
+            flex: 0 47%;
         }
         .profileFullSection{
             float:left;
@@ -105,6 +112,11 @@
                     width: 36px;
                     height: 36px;
                     z-index: 999999;                    
+                    display: -webkit-box;
+                    display: -moz-box;
+                    display: -ms-flexbox;
+                    display: -moz-flex;
+                    display: -webkit-flex;
                     display: flex;
                     align-items: center;
                     justify-content: center;
@@ -121,23 +133,59 @@
                 }
                 .avatarBlock{ 
                     position: absolute;
-                    top: -30px;                    
+                    top: -10px;                    
                     background: #fff;
                     box-shadow: rgb(60 64 67 / 30%) 0px 1px 2px 0px, rgb(60 64 67 / 15%) 0px 2px 6px 2px;
                     border: none;
                     padding: 15px;
                     border-radius: 15px;
-                    left:146px;
+                    left:157px;
                     z-index: 999; 
+                    width:600px;
+                    border: 1px solid #ccc;
                     @media screen and (max-width:1600px){ 
-                        left:110px;                        
+                        left:122px;   
+                        width:475px;     
+                        padding: 10px;                
                     }
                     @media screen and (max-width:1440px){ 
-                        left:96px;                        
+                        left:108px;  
+                        width:440px;                        
                     }
                     @media screen and (max-width:1366px){ 
-                        left:80px;                        
+                        left:87px;                        
+                        width:410px;
                     }
+                    &:after, &:before {
+                        right: 100%;
+                        top: 50%;
+                        border: solid transparent;
+                        content: "";
+                        height: 0;
+                        width: 0;
+                        position: absolute;
+                        pointer-events: none;
+                    }
+                    &:after {
+                        border-color: rgba(255, 255, 255, 0);
+                        border-right-color: #fff;
+                        border-width: 15px;
+                        margin-top: -15px;
+                        @media screen and (max-width:1440px){ 
+                            border-width: 10px;
+                            margin-top: -10px;
+                        }
+                    }
+                    &:before {
+                        border-color: rgba(204, 204, 204, 0);
+                        border-right-color: #ccc;
+                        border-width: 16px;
+                        margin-top: -16px;
+                        @media screen and (max-width:1440px){ 
+                            border-width: 11px;
+                            margin-top: -11px;
+                        }
+                    }                    
                     label{
                         position: absolute;
                         right: -7px;
@@ -149,7 +197,20 @@
                     .avatar-profile{
                         float:left;
                         width:100%;
+                        display: -webkit-box;
+                        display: -moz-box;
+                        display: -ms-flexbox;
+                        display: -moz-flex;
+                        display: -webkit-flex;
                         display: flex;
+                        flex-flow: wrap;
+                        justify-content: center;
+                        row-gap: 10px;
+                        column-gap: 10px;
+                        @media screen and (max-width:1600px){ 
+                            row-gap:6px;
+                            column-gap:8px;
+                        }
                         li{
                             float: left;
                             width:60px;
@@ -159,23 +220,23 @@
                             background: #efefef;
                             border-radius: 100%;
                             -webkit-border-radius: 100%;
-                            -moz-border-radius: 100%;
-                            margin-right: 10px;
+                            -moz-border-radius: 100%;                                                    
                             cursor:pointer;
                             @media screen and (max-width:1600px){ 
-                               width:54px;
-                               height:54px;       
-                            }
-                            @media screen and (max-width:1366px){ 
                                width:48px;
                                height:48px;       
                             }
+                            @media screen and (max-width:1440px){ 
+                               width:44px;
+                               height:44px;       
+                            }
+                            @media screen and (max-width:1366px){ 
+                               width:40px;
+                               height:40px;       
+                            }
                             img{
                                 width:100%;   
-                            }
-                            &:last-child{
-                                margin-right:0px;
-                            }
+                            }                            
                         }
                     }
                 }     
@@ -220,6 +281,7 @@
         } 
         @media screen and (max-width:1440px){ 
             padding:70px 70px 40px;
+            flex: 0 38%;
         } 
         @media screen and (max-width:1366px){ 
             padding: 60px 70px 40px;            
@@ -337,10 +399,11 @@
                 box-shadow: none;
                 -webkit-box-shadow: none;
                 -moz-box-shadow: none;
-                color: #73788E;    
-                font-size: 14px;                        
+                font-size: 12px;
+                font-weight: bold;
+                letter-spacing: 0;
+                color: #73788E;                   
                 font-family: 'PT Sans';
-                font-weight:700; 
                 border-radius:4px;
                 -webkit-border-radius:4px;
                 -moz-border-radius:4px;
@@ -359,7 +422,7 @@
                 -webkit-box-shadow: none;
                 -moz-box-shadow: none;
                 color: #73788E;    
-                font-size: 14px;
+                font-size: 12px;
                 font-family: 'PT Sans';
                 font-weight:700; 
                 border-radius:4px;

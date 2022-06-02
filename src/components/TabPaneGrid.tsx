@@ -16,7 +16,9 @@ const TabPaneGrid = ({ tabList }: TabPaneGridProps) => {
     if (!currentTab) <div />;
 
     const { COMPONENT } = currentTab;
-    return <COMPONENT tabID={activeTabID} />;
+    return (
+      <COMPONENT tabID={activeTabID} tabProperties={currentTab?.PROPERTIES} />
+    );
   };
 
   return (

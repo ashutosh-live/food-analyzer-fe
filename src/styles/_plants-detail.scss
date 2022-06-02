@@ -1,18 +1,165 @@
 .dashboard-form-container {
     float: left;
     width: 100%;
+    position:relative;
+    .sliderCustom{
+        position:absolute;
+        left:0px;
+        top:0px;
+        label{
+            width: 110px;
+            float:left; 
+            color: #73788E; 
+            font-size: 0.75rem;
+            letter-spacing: 0;
+            line-height: 20px;
+            text-align: right;
+            margin-right: 30px;
+        }
+        span{
+            float:left;
+            .galleryView {
+                padding: 0px;
+                position: relative;
+                max-width:322px;
+                float: left;
+                width: 100%;
+                .carousel.carousel-slider{
+                    width:100%!important;   
+                    height: 241px;
+                }
+                .control-dots{
+                    display:none!important 
+                }
+                .carousel .thumbs-wrapper {
+                    margin: 16px 0 0 0!important;                    
+                }
+                .carousel .thumb.selected, .carousel .thumb:hover{
+                    border:none!important;  
+                }
+                .carousel .thumb{
+                    border: none !important;
+                    padding: 0px !important;                    
+                }
+                .carousel .thumb:focus{
+                    border:none!important  
+                }
+                .carousel .control-prev.control-arrow:before{
+                    border:none;
+                    position: absolute;
+                    content: "";
+                    top:3px;
+                    height:18px;
+                    width:10px;
+                    background: url(assets/previous_icon.png) no-repeat;    
+                    background-position: 0px 0px;
+                    left:-30px;                    
+                    @media screen and (max-width:1440px){ 
+                      height: 12px;
+                      width:8px;      
+                      background-size: 7px;
+                    }
+                }
+                .carousel .control-next.control-arrow:before{
+                    border:none;
+                    position: absolute;
+                    content: "";
+                    top:3px;
+                    height:18px;
+                    width: 10px;
+                    background: url(assets/next_icon.png) no-repeat;    
+                    background-position: 0px 0px;     
+                    right:-30px;               
+                    @media screen and (max-width:1440px){ 
+                      height: 12px;
+                      width:8px;      
+                      background-size: 7px;
+                    }
+                }
+                .addBtn {
+                    position: absolute;
+                    right: -55px;
+                    top: -6px;
+                    cursor: pointer;
+                    width: auto;
+                    margin: 0;              
+                    img {
+                        &.imgFirst {
+                            display: inline-block;
+                            opacity: 1;
+                        }
 
+                        &.imghover {
+                            display: none;
+                            opacity: 0;
+                        }
+                    }
+                    &:hover {
+                        img {
+                            &.imgFirst {
+                                display: none;
+                                opacity: 0;
+                            }
+
+                            &.imghover {
+                                display: inline-block;
+                                opacity: 1;
+                            }
+                        }                        
+                    }
+                }
+                .plants-bigPhoto {
+                    padding: 0px;
+                    float: left;
+                    width: 100%;
+                    margin-bottom: 15px;
+                    img {
+                        width: 100%;
+                        border-radius: 5px;    
+                        height:100%;                    
+                    }
+                }
+                .plants-thumbnail {
+                    padding: 0px;
+                    float: left;
+                    width: 100%;
+                    margin-bottom: 0px;
+
+                    span {
+                        width: 28.66%;
+                        margin-left: 0px;
+                        margin-right: 7%;
+                        float: left;
+                        &:last-child {
+                            margin-right: 0px;
+                        }
+
+                        img {
+                            width: 100%;
+                            border-radius: 5px;
+                            height: 54px;
+                        }
+                    }                    
+                }
+            }
+        }
+    }
     .plantsForm {
         float: left;
         width: 100%;
+        display: -webkit-box;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: -moz-flex;
+        display: -webkit-flex;
         display: flex;
-
         .plantsSection {
             float: left;
             width: 100%;
 
             &.colSmall {
                 flex: 0 46.5%;
+                margin-top:340px;
             }
 
             &.colBig {
@@ -22,6 +169,11 @@
             li {
                 float: left;
                 width: 100%;
+                display: -webkit-box;
+                display: -moz-box;
+                display: -ms-flexbox;
+                display: -moz-flex;
+                display: -webkit-flex;
                 display: flex;
                 position: relative;
                 align-items: center;
@@ -40,141 +192,7 @@
 
                 span {
                     margin-left: 130px;
-                    width: 100%;
-
-                    .galleryView {
-                        padding: 0px;
-                        position: relative;
-                        max-width: 204px;
-                        float: left;
-                        width: 100%;
-
-                        .addBtn {
-                            position: absolute;
-                            right: -55px;
-                            top: -6px;
-
-                            span {
-                                img {
-                                    &.imgFirst {
-                                        display: inline-block;
-                                        opacity: 1;
-                                    }
-
-                                    &.imghover {
-                                        display: none;
-                                        opacity: 0;
-                                    }
-                                }
-                            }
-
-                            &:hover {
-                                span {
-                                    img {
-                                        &.imgFirst {
-                                            display: none;
-                                            opacity: 0;
-                                        }
-
-                                        &.imghover {
-                                            display: inline-block;
-                                            opacity: 1;
-                                        }
-                                    }
-                                }
-                            }
-
-                        }
-
-                        .plants-bigPhoto {
-                            padding: 0px;
-                            float: left;
-                            width: 100%;
-                            margin-bottom: 15px;
-
-                            img {
-                                width: 100%;
-                                max-width: 204px;
-                                border-radius: 5px;
-                                max-height: 128px;
-                            }
-                        }
-
-                        .plants-thumbnail {
-                            padding: 0px;
-                            float: left;
-                            width: 100%;
-                            margin-bottom: 0px;
-
-                            span {
-                                width: 28.66%;
-                                margin-left: 0px;
-                                margin-right: 7%;
-                                float: left;
-                                &:last-child {
-                                    margin-right: 0px;
-                                }
-
-                                img {
-                                    width: 100%;
-                                    border-radius: 5px;
-                                    height: 54px;
-                                }
-                            }
-                             .flex-direction-nav a{ 
-                                width:25px; 
-                                height:26px;    
-                            }   
-                            .flex-direction-nav a.flex-next:before{ 
-                                background-size:7px;    
-                                height: 14px;   
-                                width: 8px; 
-                            }           
-                            .flex-direction-nav .flex-next:hover:before{    
-                                background-size:7px;    
-                            }   
-                            .flex-direction-nav a.flex-prev:before{ 
-                                background-size:7px;    
-                                height: 14px;   
-                                width: 8px; 
-                            }           
-                            .flex-direction-nav .flex-prev:hover:before{    
-                                background-size:7px;    
-                            }                                           
-                            .flex-viewport{ 
-                                border-radius:0px;  
-                            }   
-                            .flex-direction-nav {   
-                                margin: -40px 0 0 0;    
-                            }       
-                            .flex-direction-nav .flex-next {    
-                                right: -30px;   
-                                text-indent:0px;                                    
-                                margin: 0px;    
-                                border: none;   
-                                border-radius: 0px; 
-                            }       
-                            .flex-direction-nav .flex-prev {    
-                                left: -30px;    
-                                text-indent: 0; 
-                                margin:0px; 
-                                border: none;   
-                                border-radius: 0px; 
-                            }                           
-                            .flexslider{    
-                                margin: 0;  
-                                li{ 
-                                    margin-bottom:0px;  
-                                }   
-                                .slides img {   
-                                    height: 58px;   
-                                    -moz-user-select: none; 
-                                    border-radius: 5px; 
-                                }   
-                            } 
-                        }
-                    }
-
+                    width: 100%;                    
                     input[type="text"],
                     input[type="email"],
                     input[type="password"] {
@@ -220,7 +238,7 @@
                         box-shadow: none;
                         -webkit-box-shadow: none;
                         -moz-box-shadow: none;
-                        color: #7FB541;
+                        color: #73788E;
                         font-size: 0.75rem;
                         max-width: 555px;
                         font-family: 'PT Sans';
@@ -318,6 +336,11 @@
             margin-top: 30px;
 
             .formSection-New {
+                display: -webkit-box;
+                display: -moz-box;
+                display: -ms-flexbox;
+                display: -moz-flex;
+                display: -webkit-flex;
                 display: flex;
                 flex-flow: wrap;
 
@@ -327,6 +350,11 @@
                     li {
                         float: left;
                         width: 100%;
+                        display: -webkit-box;
+                        display: -moz-box;
+                        display: -ms-flexbox;
+                        display: -moz-flex;
+                        display: -webkit-flex;
                         display: flex;
                         position: relative;
                         align-items: center;
@@ -469,6 +497,11 @@
             .action-btn {
                 margin-right: 287px;
                 margin-top: 15px;
+                display: -webkit-box;
+                display: -moz-box;
+                display: -ms-flexbox;
+                display: -moz-flex;
+                display: -webkit-flex;
                 display: flex;
                 margin-bottom: 80px;
                 justify-content: end;
@@ -587,6 +620,11 @@
     margin: 0 3%;
 
     .nav {
+        display: -webkit-box;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: -moz-flex;
+        display: -webkit-flex;
         display: flex;
         flex-wrap: wrap;
         padding-left: 0;
@@ -604,7 +642,11 @@
             padding: 25px 50px;
             border-radius: 16px 16px 0 0;
             border: none;
-
+            @media screen and (max-width:1440px){ 
+                font-size: 14px;
+                line-height: 18px;
+                padding: 22px 45px;
+            }
             &.active {
                 font-weight: bold;
             }
@@ -621,8 +663,18 @@
         .tabsDetail-container {
             float: left;
             width: 100%;
+            display: -webkit-box;
+            display: -moz-box;
+            display: -ms-flexbox;
+            display: -moz-flex;
+            display: -webkit-flex;
             display: flex;
             .tabsListing {
+                display: -webkit-box;
+                display: -moz-box;
+                display: -ms-flexbox;
+                display: -moz-flex;
+                display: -webkit-flex;
                 display: flex;
                 flex-wrap: wrap;
                 justify-content: space-between;
@@ -690,7 +742,7 @@
                         -webkit-box-shadow: none;
                         -moz-box-shadow: none;
                         color: #73788E;
-                        font-size: 14px;
+                        font-size: 0.75rem;
                         font-family: 'PT Sans';
                         font-weight: 700;
                         border-radius: 4px;
@@ -762,10 +814,15 @@
                         li {
                             margin-right: 8px;
                             height: 40px;
-                            width: 40px;
+                            flex:0 40px;
                             border-radius: 4px;
                             margin-bottom: 0px;
                             background-color: #F4F7F6;
+                            display: -webkit-box;
+                            display: -moz-box;
+                            display: -ms-flexbox;
+                            display: -moz-flex;
+                            display: -webkit-flex;
                             display: flex;
                             align-items: center;
                             justify-content: center;

@@ -1,4 +1,9 @@
 .pagination-section {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -moz-flex;
+    display: -webkit-flex;
     display: flex;
     flex-flow: wrap;
     align-items: center;

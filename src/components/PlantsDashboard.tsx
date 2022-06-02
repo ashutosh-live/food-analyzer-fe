@@ -109,7 +109,11 @@ const PlantsDashboard = () => {
         </div>
         <DataGrid
           dataGridSettings={PLANT_GRID_SETTINGS}
-          gridData={plantsGridData}
+          gridData={{
+            ...plantsGridData,
+            totalResultCount: plantsGridData.totalResultCount,
+            page: plantsGridData.page - 1,
+          }}
           filterOptionsMap={plantsGridFilterOptions}
           onAttrChange={handleGridAttrChange}
           onRowsSelect={(rowIDList) => {}}

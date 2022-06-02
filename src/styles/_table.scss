@@ -1,4 +1,9 @@
 .filterContainer {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -moz-flex;
+    display: -webkit-flex;
     display: flex;
     flex-flow: wrap;
     align-items: center;
@@ -12,6 +17,11 @@
 
     .filterSection {
         padding: 0px;
+        display: -webkit-box;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: -moz-flex;
+        display: -webkit-flex;
         display: flex;
         align-items: center;
 
@@ -100,15 +110,31 @@
                     z-index: 999;
                 }
 
-                &:hover,
-                &.active {
-                    border-color: #7FB541;
-                    background-color: #F9F9F9;
-
+                &:hover{
+                    border-color: #7FB541;                    
                     label {
                         color: #7FB541;
                     }
+                    span {
+                        img {
+                            &.imgFirst {
+                                display: none;
+                                opacity: 0;
+                            }
 
+                            &.imghover {
+                                display: inline-block;
+                                opacity: 1;
+                            }
+                        }
+                    }
+                }
+                &.active{
+                    border-color: #7FB541;
+                    background-color: #F9F9F9;
+                    label {
+                        color: #7FB541;
+                    }
                     span {
                         img {
                             &.imgFirst {
@@ -125,7 +151,6 @@
                 }
             }
         }
-
         .totalResults {
             margin-left: 16px;
 
@@ -154,12 +179,22 @@
             text-align: right;
             margin: 0;
             align-items: center;
+            display: -webkit-box;
+            display: -moz-box;
+            display: -ms-flexbox;
+            display: -moz-flex;
+            display: -webkit-flex;
             display: flex;
 
             li {
                 float: left;
                 margin-right: 5px;
                 position: relative;
+                display: -webkit-box;
+                display: -moz-box;
+                display: -ms-flexbox;
+                display: -moz-flex;
+                display: -webkit-flex;
                 display: flex;
                 align-items: center;
 
@@ -361,6 +396,11 @@
                                             border-radius: 8px;
                                             background-color: #FFFFFF;
                                             height: 118px;
+                                            display: -webkit-box;
+                                            display: -moz-box;
+                                            display: -ms-flexbox;
+                                            display: -moz-flex;
+                                            display: -webkit-flex;
                                             display: flex;
                                             align-items: center;
                                             justify-content: center;
@@ -369,6 +409,9 @@
                                             letter-spacing: 0;
                                             line-height: 19px;
                                             text-align: center;
+                                            @media screen and (max-width:1440px){
+                                                height:98px;
+                                            }
                                         }
 
                                         .drop-uploadBtn-Sec {
@@ -387,6 +430,9 @@
                                                         margin: 15px 0px;
                                                         float: left;
                                                         width: 100%;
+                                                        @media screen and (max-width:1440px){
+                                                            margin:10px 0px;
+                                                        }
                                                     }
 
                                                     a {
@@ -397,7 +443,10 @@
                                                         border-radius: 4px;
                                                         line-height: 40px;
                                                         background: #7FB541;
-
+                                                        @media screen and (max-width:1440px){     
+                                                            width: 140px;
+                                                            height: 38px;
+                                                        }
                                                         .dropText {
                                                             color: #FFFFFF;
                                                             font-size: 1rem;
@@ -405,6 +454,10 @@
                                                             letter-spacing: 0;
                                                             line-height: 39px;
                                                             text-align: center;
+                                                            @media screen and (max-width:1440px){                                                                
+                                                                font-size:0.9rem;
+                                                                line-height: 37px;
+                                                            }
                                                         }
                                                     }
                                                 }
@@ -424,6 +477,9 @@
                                                 line-height: 32px;
                                                 text-align: center;
                                                 font-weight: 400;
+                                                @media screen and (max-width:1440px){
+                                                    font-size: 1.50rem;
+                                                }
                                             }
                                         }
                                     }
@@ -469,8 +525,12 @@
         width: 100%;
         margin: 0px;
         float: left;
+        display: -webkit-box;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: -moz-flex;
+        display: -webkit-flex;
         display: flex;
-
         li {
             float: left;
             margin-right: 1%;
@@ -578,6 +638,11 @@
 
 .bulk-uplaodType {
     padding: 0px;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -moz-flex;
+    display: -webkit-flex;
     display: flex;
     align-items: center;
 
@@ -599,6 +664,11 @@
     width: 100%;
 
     .table-title {
+        display: -webkit-box;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: -moz-flex;
+        display: -webkit-flex;
         display: flex;
         flex-flow: wrap;
         align-items: center;
@@ -905,6 +975,11 @@
                     }
 
                     .userSec {
+                        display: -webkit-box;
+                        display: -moz-box;
+                        display: -ms-flexbox;
+                        display: -moz-flex;
+                        display: -webkit-flex;
                         display: flex;
                         align-items: center;
 

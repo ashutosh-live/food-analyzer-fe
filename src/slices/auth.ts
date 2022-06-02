@@ -62,10 +62,10 @@ export const authSlice = createSlice({
     },
     forgotPasswordResult: (
       state,
-      action: PayloadAction<Partial<AuthState>>
+      action: PayloadAction<string>
     ) => {
-      state.successMsg = action.payload.successMsg || '';
-      state.errorMsg = action.payload.errorMsg || '';
+      state.successMsg = action.payload || '';
+      state.errorMsg = action.payload || '';
       state.status = SERVICE_STATUS.FAILED;
     },
     profileUpdateFailed: (state, action: PayloadAction<string>) => {
@@ -81,11 +81,11 @@ export const authSlice = createSlice({
       const user = action.payload;
       const updatedUserDetails = {
         ...prevState, 
-        'firstName': user?.firstName,
-        'lastName': user?.lastName,
-        'phone': user?.phone,
-        'address': user?.address,
-        'avatar': user?.avatar  
+        'firstName': user?.firstName || prevState.firstName,
+        'lastName': user?.lastName || prevState.lastName,
+        'phone': user?.phone || prevState.phone,
+        'address': user?.address || prevState.address,
+        'avatar': user?.avatar || prevState.avatar
       };
 
       state.userDetails = updatedUserDetails;
@@ -126,7 +126,11 @@ export const forgotPassword =
   (email: string) => async (dispatch: AppDispatch) => {
     dispatch(loginInProgress());
     const response = await AuthService.forgotPassword(email);
-    dispatch(forgotPasswordResult(response));
+    if (!response.status) {
+      dispatch(loginFailed(response.message));
+    } else {
+      // dispatch(forgotPasswordResult(response));
+    }
   };
 
 export const updateProfile =
@@ -137,7 +141,6 @@ export const updateProfile =
     } else {
       dispatch(profileUpdateSucceeded(updateDetails));
     }
-    //left to update state
   };
 
 // Other code such as selectors can use the imported `RootState` type
