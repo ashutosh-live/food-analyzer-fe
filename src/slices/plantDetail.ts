@@ -121,10 +121,10 @@ export const savePlantData =
       plantData,
       plantId
     );
-    if (response.status) {
+    if (!response.status) {
       dispatch(getPlantDataFailed(response.message));
     } else {
-      dispatch(updatePlantDataSucceeded(response.data));
+      dispatch(updatePlantDataSucceeded());
     }
   };
 
@@ -141,6 +141,7 @@ export const savePlantImages =
       dispatch(uploadPlantImagesSucceeded(response.data));
     }
   };
+
 export const getLookUp = () => async (dispatch: AppDispatch) => {
   const response = await PlantDetailService.getLookUp();
   if (!response.status) {
@@ -157,9 +158,6 @@ export const savePlantFuncationlity =
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
-    console.log('I am in Service');
-    console.log(functionalityFormData);
-    console.log(plantFunctionalityId);
     const response = await PlantDetailService.savePlantFunctionality(
       functionalityFormData,
       plantFunctionalityId
@@ -167,7 +165,7 @@ export const savePlantFuncationlity =
     if (!response.status) {
       dispatch(getPlantDataFailed(response.message));
     } else {
-      dispatch(updatePlantDataSucceeded(response.data));
+      dispatch(updatePlantDataSucceeded());
       callback();
     }
   };
