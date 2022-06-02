@@ -5,7 +5,7 @@ import {
   TabPaneSettings,
 } from './types';
 
-import PlantProperties from '../components/PlantProperties';
+import PlantProperties from '../components/Plant/PlantProperties';
 import {
   PHYSICO_CHEMICAL_PROPERTIES,
   ORGANOLETIC_SENSORY_PROPERTIES,

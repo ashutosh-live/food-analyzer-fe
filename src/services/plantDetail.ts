@@ -1,4 +1,4 @@
-import { PlantData } from '../utils/types';
+import { PlantData, PlantFunctionality } from '../utils/types';
 
 import { fetcher } from '.';
 
@@ -59,6 +59,33 @@ export const savePlantImages = (uploadPlantImages: FormData, plantId: number) =>
   })
     .then((response) => response.json())
     .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+
+export const getLookUp = () => {
+  const data = require('../mock-data/plantFunctionlitiesLookUp.json');
+  return { status: true, ...data };
+};
+
+export const savePlantFunctionality = (
+  functionalityFormData: PlantFunctionality,
+  plantFunctionalityId: number
+) =>
+  fetcher(`/plants/update-functionalities/${plantFunctionalityId}`, {
+    method: 'PUT',
+    body: JSON.stringify(functionalityFormData),
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      console.log(data);
       return data;
     })
     .catch((error) => {
