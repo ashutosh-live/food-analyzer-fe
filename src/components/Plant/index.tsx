@@ -8,15 +8,10 @@ const Plant = () => {
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
-        <PlantDetail plantId={Number(plantId)} />;
-        <div className="row">
-          <div className="plantsParts-container">
-            <div className="add-functionalities">
-              <Functionalities plantId={Number(plantId)} />
-              <PlantPropertiesTab plantId={Number(plantId)} />
-            </div>
-          </div>
-        </div>
+        <PlantDetail plantId={Number(plantId)} />
+        <Functionalities plantId={Number(plantId)} />
+        {/* <Functionalities plantId={Number(plantId)} /> */}
+        <PlantPropertiesTab plantId={Number(plantId)} />
       </div>
     </section>
   );

@@ -64,9 +64,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
 
   if (!plantsData || !plantsData.commonName) return <div />;
 
-  const uploadImage = (
-    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
+  const uploadImage = (event: React.ChangeEvent<HTMLInputElement>) => {
     const formdata = new FormData();
     [...event.currentTarget.files].forEach((file) => {
       formdata.append('images', file);
@@ -146,7 +144,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                   </label>
                 )}
                 <div className="plants-bigPhoto">
-                  {plantsData.plantsImages?.length == 0 || '' ? (
+                  {plantsData.plantsImages?.length <= 0 ? (
                     <ImageLoader name="image-not-available.jpg" />
                   ) : (
                     <Carousel
@@ -156,7 +154,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                       onClickItem={consthandleToggleModal}
                     >
                       {plantsData.plantsImages?.map((plantImage) => (
-                        <div key={nanoid()}>
+                        <div key={plantImage.filePath}>
                           <img
                             src={`${process.env.IMAGE_PATH}${plantsData.id}/${plantImage.filePath}`}
                             alt={plantImage.fileName}
@@ -177,7 +175,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                   <input
                     type="text"
                     name="commonName"
-                    defaultValue={plantsFormData.commonName || ''}
+                    value={plantsFormData.commonName || ''}
                     onChange={handleFormChange}
                   />
                 </span>
@@ -188,7 +186,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                   <input
                     type="text"
                     name="scientificName"
-                    defaultValue={plantsFormData.scientificName || ''}
+                    value={plantsFormData.scientificName || ''}
                     onChange={handleFormChange}
                   />
                 </span>
@@ -199,7 +197,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                   <input
                     type="text"
                     name="family"
-                    defaultValue={plantsFormData.family || ''}
+                    value={plantsFormData.family || ''}
                     onChange={handleFormChange}
                   />
                 </span>
@@ -212,7 +210,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                   <input
                     type="text"
                     name="edibleUse"
-                    defaultValue={plantsFormData.edibleUse || ''}
+                    value={plantsFormData.edibleUse || ''}
                     onChange={handleFormChange}
                   />
                 </span>
@@ -223,7 +221,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                   <input
                     type="text"
                     name="edibleParts"
-                    defaultValue={plantsFormData.edibleParts || ''}
+                    value={plantsFormData.edibleParts || ''}
                     onChange={handleFormChange}
                   />
                 </span>
@@ -234,7 +232,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                   <textarea
                     name="remarks"
                     placeholder="Please start plant research"
-                    defaultValue={plantsFormData.remarks || ''}
+                    value={plantsFormData.remarks || ''}
                     onChange={handleFormChange}
                   ></textarea>
                 </span>
@@ -245,7 +243,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                   <textarea
                     name="comment"
                     placeholder="Please start plant research"
-                    defaultValue={plantsFormData.comment || ''}
+                    value={plantsFormData.comment || ''}
                     onChange={handleFormChange}
                   ></textarea>
                 </span>
@@ -271,7 +269,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                 <ul className="slides">
                   <Carousel width={204} thumbWidth={167}>
                     {plantsData.plantsImages?.map((plantImage) => (
-                      <div key={nanoid()}>
+                      <div key={plantImage.filePath}>
                         <img
                           src={`${process.env.IMAGE_PATH}${plantsData.id}/${plantImage.filePath}`}
                           alt={plantImage.fileName}

@@ -60,10 +60,7 @@ export const authSlice = createSlice({
       state.userDetails = null;
       state.status = SERVICE_STATUS.INPROGRESS;
     },
-    forgotPasswordResult: (
-      state,
-      action: PayloadAction<string>
-    ) => {
+    forgotPasswordResult: (state, action: PayloadAction<string>) => {
       state.successMsg = action.payload || '';
       state.errorMsg = action.payload || '';
       state.status = SERVICE_STATUS.FAILED;
@@ -80,12 +77,12 @@ export const authSlice = createSlice({
       const prevState = JSON.parse(JSON.stringify(state.userDetails));
       const user = action.payload;
       const updatedUserDetails = {
-        ...prevState, 
-        'firstName': user?.firstName || prevState.firstName,
-        'lastName': user?.lastName || prevState.lastName,
-        'phone': user?.phone || prevState.phone,
-        'address': user?.address || prevState.address,
-        'avatar': user?.avatar || prevState.avatar
+        ...prevState,
+        firstName: user?.firstName || prevState.firstName,
+        lastName: user?.lastName || prevState.lastName,
+        phone: user?.phone || prevState.phone,
+        address: user?.address || prevState.address,
+        avatar: user?.avatar || prevState.avatar,
       };
 
       state.userDetails = updatedUserDetails;

@@ -1,0 +1,29 @@
+{
+    "data": [
+      {
+        "value": 8,
+        "label": "Vitamins"
+      },
+      {
+        "value": 9,
+        "label": "Carbonating agent"
+      },
+      {
+        "value": 10,
+        "label": "Thickener"
+      },
+      {
+        "value": 11,
+        "label": "Preservative"
+      },
+      {
+        "value": 12,
+        "label": "Foaming agent"
+      },
+      {
+        "value": 13,
+        "label": "Antioxidant"
+      }
+      
+    ]
+  }

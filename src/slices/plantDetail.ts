@@ -3,7 +3,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as PlantDetailService from '../services/plantDetail';
 
-import { SERVICE_STATUS, PlantData, PlantFunctionlity } from '../utils/types';
+import { SERVICE_STATUS, PlantData, PlantFunctionality } from '../utils/types';
 
 // Define a type for the slice state
 interface PlantDetail {
@@ -11,7 +11,8 @@ interface PlantDetail {
   errorMsg: string;
   successMsg: string;
   plantsData: Partial<PlantData>;
-  plantFunctionalities: PlantFunctionlity[];
+  plantFunctionalities: PlantFunctionality[];
+  plantFunctionalitiesLookup: [];
 }
 
 // Define the initial state using that type
@@ -21,6 +22,7 @@ const initialState: PlantDetail = {
   successMsg: '',
   plantsData: {},
   plantFunctionalities: [],
+  plantFunctionalitiesLookup: [],
 };
 
 export const plantDetailSlice = createSlice({
@@ -54,9 +56,13 @@ export const plantDetailSlice = createSlice({
     },
     getFunctionalitiesSucceeded: (
       state,
-      action: PayloadAction<PlantFunctionlity[]>
+      action: PayloadAction<PlantFunctionality[]>
     ) => {
       state.plantFunctionalities = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getfunctionalitiesLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      state.plantFunctionalitiesLookup = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     updatePlantDataSucceeded: (state) => {
@@ -82,6 +88,7 @@ export const {
   getPlantDataInProgress,
   getFunctionalitiesFailed,
   getFunctionalitiesSucceeded,
+  getfunctionalitiesLookUpSucceeded,
   updatePlantDataSucceeded,
   uploadPlantImagesFailed,
   uploadPlantImagesSucceeded,
@@ -114,7 +121,7 @@ export const savePlantData =
       plantData,
       plantId
     );
-    if (!response.status) {
+    if (response.status) {
       dispatch(getPlantDataFailed(response.message));
     } else {
       dispatch(updatePlantDataSucceeded(response.data));
@@ -134,4 +141,35 @@ export const savePlantImages =
       dispatch(uploadPlantImagesSucceeded(response.data));
     }
   };
+export const getLookUp = () => async (dispatch: AppDispatch) => {
+  const response = await PlantDetailService.getLookUp();
+  if (!response.status) {
+    dispatch(uploadPlantImagesFailed(response.message));
+  } else {
+    dispatch(getfunctionalitiesLookUpSucceeded(response.data));
+  }
+};
+
+export const savePlantFuncationlity =
+  (
+    functionalityFormData: PlantFunctionality,
+    plantFunctionalityId: number,
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    console.log('I am in Service');
+    console.log(functionalityFormData);
+    console.log(plantFunctionalityId);
+    const response = await PlantDetailService.savePlantFunctionality(
+      functionalityFormData,
+      plantFunctionalityId
+    );
+    if (!response.status) {
+      dispatch(getPlantDataFailed(response.message));
+    } else {
+      dispatch(updatePlantDataSucceeded(response.data));
+      callback();
+    }
+  };
+
 export default plantDetailSlice.reducer;
