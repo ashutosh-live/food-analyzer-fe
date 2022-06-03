@@ -96,3 +96,18 @@ export const savePlantFunctionality = (
         message: error,
       };
     });
+
+export const deletePlantImage = (imageId: string) =>
+  fetcher(`/plants/plant-image/${imageId}`, {
+    method: 'DELETE',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });

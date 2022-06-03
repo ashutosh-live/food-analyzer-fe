@@ -5,6 +5,7 @@ import { Carousel } from 'react-responsive-carousel';
 import { nanoid } from 'nanoid/non-secure';
 
 import {
+  deletePlantImage,
   getPlantData,
   savePlantData,
   savePlantImages,
@@ -76,6 +77,10 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
     setShowModal(!showModal);
   };
 
+  const deleteImage = (imageId : string) => {
+    console.log(imageId);
+    dispatch(deletePlantImage(imageId));
+  }
   return (
     <>
       <div className="row">
@@ -275,7 +280,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                           alt={plantImage.fileName}
                         />
                         <div className="tagsSet">
-                          <Link to="#">Remove</Link>
+                          <Link to="#" onClick={() => deleteImage('12345')}>Remove</Link>
                           <Link to="#" className="defaultBtn">
                             Set as default
                           </Link>

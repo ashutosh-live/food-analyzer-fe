@@ -170,4 +170,13 @@ export const savePlantFuncationlity =
     }
   };
 
+export const deletePlantImage = (imageId: string) => async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.deletePlantImage();
+    if (!response.status) {
+      //
+    } else {
+      //
+    }
+  };
+
 export default plantDetailSlice.reducer;
