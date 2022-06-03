@@ -844,7 +844,7 @@
                 td {
                     color: #6C7789;
                     font-size: 12px;
-                    font-weight: bold;
+                    font-weight: 400;
                     letter-spacing: 0;
                     line-height: 15px;
                     vertical-align: middle;
@@ -1004,7 +1004,65 @@
                 }
             }
         }
-
+        &.plant-dashboard-grid{
+            table-layout: fixed;
+            thead{
+                th{
+                    &:nth-child(2){
+                        width: 180px;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;      
+                        padding-right: 15px;              
+                    }
+                    &:nth-child(3){
+                        width: 180px;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;               
+                        padding-right: 15px;     
+                    }
+                    &:nth-child(8){
+                        width: 180px;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;      
+                        padding-right: 15px;              
+                    }
+                }
+            }
+            tbody{
+                td{
+                    &:nth-child(2){
+                        div{
+                            width: 180px;
+                            white-space: nowrap;
+                            overflow: hidden;
+                            text-overflow: ellipsis;  
+                            padding-right: 15px;                  
+                        }
+                    }
+                    &:nth-child(3){
+                        div{
+                            width: 180px;
+                            white-space: nowrap;
+                            overflow: hidden;
+                            text-overflow: ellipsis;    
+                            padding-right: 15px;                
+                        }
+                    }
+                    &:nth-child(8){
+                        div{
+                            width: 180px;
+                            white-space: nowrap;
+                            overflow: hidden;
+                            text-overflow: ellipsis;  
+                            padding-right: 15px;                  
+                        }
+                    }                    
+                }
+            }
+        }
         &.table-additives {
             thead {
                 tr {
