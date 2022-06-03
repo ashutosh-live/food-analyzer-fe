@@ -1,4 +1,7 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useAppDispatch, useAppSelector } from '../../hooks';
+import { getPhysicoChemicalProps } from '../../slices/plantDetail';
 import { PLANT_DETAIL_TABS } from '../../utils/constants';
 import TabPaneGrid from '../TabPaneGrid';
 
@@ -7,7 +10,17 @@ interface PlantPropertiesTabProps {
 }
 
 const PlantPropertiesTab = ({ plantId }: PlantPropertiesTabProps) => {
-  console.log(plantId);
+  const dispatch = useAppDispatch();
+  const { physicoChemicalProps } = useAppSelector((state) => state.plantDetail);
+  console.log(physicoChemicalProps);
+
+  useEffect(() => {
+    const plantIdNum = +(plantId || 0);
+    dispatch(getPhysicoChemicalProps(plantIdNum, 64));
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [plantId]);
+
   return (
     <div className="row">
       <div className="plantsTabs-container">

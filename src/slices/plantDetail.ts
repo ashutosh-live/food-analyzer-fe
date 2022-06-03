@@ -5,6 +5,8 @@ import * as PlantDetailService from '../services/plantDetail';
 
 import { SERVICE_STATUS, PlantData, PlantFunctionality } from '../utils/types';
 
+import { PhysicoChemical } from '../utils/plantProperties';
+
 // Define a type for the slice state
 interface PlantDetail {
   status: SERVICE_STATUS;
@@ -13,6 +15,7 @@ interface PlantDetail {
   plantsData: Partial<PlantData>;
   plantFunctionalities: PlantFunctionality[];
   plantFunctionalitiesLookup: [];
+  physicoChemicalProps: Partial<PhysicoChemical>;
 }
 
 // Define the initial state using that type
@@ -23,6 +26,7 @@ const initialState: PlantDetail = {
   plantsData: {},
   plantFunctionalities: [],
   plantFunctionalitiesLookup: [],
+  physicoChemicalProps: {},
 };
 
 export const plantDetailSlice = createSlice({
@@ -79,6 +83,14 @@ export const plantDetailSlice = createSlice({
       ];
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    getPhysicoChemicalFailedProps: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    getPhysicoChemicalSuccessProps: (state, action: PhysicoChemical) => {
+      state.physicoChemicalProps = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 export const {
@@ -92,6 +104,8 @@ export const {
   updatePlantDataSucceeded,
   uploadPlantImagesFailed,
   uploadPlantImagesSucceeded,
+  getPhysicoChemicalSuccessProps,
+  getPhysicoChemicalFailedProps,
 } = plantDetailSlice.actions;
 
 export const getPlantData =
@@ -165,8 +179,20 @@ export const savePlantFuncationlity =
     if (!response.status) {
       dispatch(getPlantDataFailed(response.message));
     } else {
-      dispatch(updatePlantDataSucceeded());
+      dispatch(updatePlantDataSucceeded(response.message));
       callback();
+    }
+  };
+export const getPhysicoChemicalProps =
+  (plantId: number, plantPartId: number) => async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.getPhysicoChemicalProps(
+      plantId,
+      plantPartId
+    );
+    if (!response.status) {
+      dispatch(getPhysicoChemicalFailedProps(response.message));
+    } else {
+      dispatch(getPhysicoChemicalSuccessProps(response.data));
     }
   };
 

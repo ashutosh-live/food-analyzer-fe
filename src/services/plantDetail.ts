@@ -96,3 +96,21 @@ export const savePlantFunctionality = (
         message: error,
       };
     });
+
+export const getPhysicoChemicalProps = (plantId: number, plantPartId: number) =>
+  fetcher(
+    `/plants/get-physico-chemical-detail-by-plantpart/${plantId}/${plantPartId}`,
+    {
+      method: 'GET',
+    }
+  )
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });

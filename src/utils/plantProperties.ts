@@ -1,3 +1,33 @@
+export interface PhysicoChemical {
+  id: number;
+  plantId: number;
+  plantPartId: number;
+  meltingFreezingPoint?: string;
+  boilingPoint?: string;
+  pka?: string;
+  phMaximumConcentration?: string;
+  ec?: string;
+  moisture?: string;
+  coefficent_of_expansion?: string;
+  porosity?: string;
+  density?: string;
+  flammability?: string;
+  thermalStability?: string;
+  viscosity?: string;
+  gelificationEmulsification?: string;
+  crystallization?: string;
+  adhesiveStrength?: string;
+  cohesiveStrength?: string;
+  leaveningPower?: string;
+  micMlcMicrobial?: string;
+  oxidation?: string;
+  compressiveStrength?: string;
+  tensileStrength?: string;
+  shearResistance?: string;
+  impact?: string;
+  others?: string;
+}
+
 export const PHYSICO_CHEMICAL_PROPERTIES = [
   {
     ID: 'melting_freezing_point',
@@ -70,6 +100,16 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'textarea',
   },
   {
+    ID: 'adhesive_strength',
+    Label: 'Adhesive Strength',
+    Type: 'number',
+  },
+  {
+    ID: 'cohesive_strength',
+    Label: 'Cohesive Strength',
+    Type: 'number',
+  },
+  {
     ID: 'leavening_power',
     Label: 'Leavening Power',
     Type: 'textarea',
@@ -85,39 +125,24 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'textarea',
   },
   {
-    ID: 'impact',
-    Label: 'Impact',
-    Type: 'textarea',
-  },
-  {
-    ID: 'Juiciness',
-    Label: 'Juiciness',
-    Type: 'number',
-  },
-  {
-    ID: 'adhesive_strength',
-    Label: 'Adhesive Strength',
-    Type: 'number',
-  },
-  {
-    ID: 'cohesive_strength',
-    Label: 'Cohesive Strength',
-    Type: 'number',
-  },
-  {
     ID: 'compressive_strength',
     Label: 'Compressive Strength',
-    Type: 'number',
+    Type: 'textarea',
   },
   {
     ID: 'tensile_strength',
     Label: 'Tensile Strength',
-    Type: 'number',
+    Type: 'textarea',
   },
   {
     ID: 'shear_resistance',
     Label: 'Shear Resistance',
-    Type: 'number',
+    Type: 'textarea',
+  },
+  {
+    ID: 'impact',
+    Label: 'Impact',
+    Type: 'textarea',
   },
   {
     ID: 'others',
