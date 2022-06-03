@@ -21,17 +21,16 @@ export const toastSlice = createSlice({
       state.data = {};
     },
     notify: (state, action: PayloadAction<object>) => {
-      state.toastType = '';
-      state.toastClass = '';
+      state.toastType = 'notify';
+      state.toastClass = 'success';
       state.data = action.payload;
     },
   },
 });
 export const { clearState, notify } = toastSlice.actions;
-export const getNotify =
-  (toastClass: string, data: object) => async (dispatch: AppDispatch) => {
-    dispatch(notify(data));
-  };
+export const getNotify = (data: object) => async (dispatch: AppDispatch) => {
+  dispatch(notify(data));
+};
 export const removeNotification = () => async (dispatch: AppDispatch) => {
   dispatch(clearState());
 };

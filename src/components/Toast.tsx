@@ -1,16 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { ToastContainer, toast } from 'react-toastify';
-import { useAppDispatch } from '../hooks';
+import { useAppDispatch, useAppSelector } from '../hooks';
 import { removeNotification } from '../slices/toast';
 
 const ToastNotification = () => {
   const dispatch = useAppDispatch();
-  const [toast, setToast] = useState((state) => state.toast);
+  const toastState = useAppSelector((state) => state.toast);
   useEffect(() => {
     dispatch(removeNotification());
   });
   toast.dismiss();
-  toast[`{toast.toastClass}`](toast.data);
+  if (toastState.toatType == 'notify') {
+    toast.success(toastState.data);
+  }
   return (
     <div>
       <ToastContainer className="" autoClose={7000} />

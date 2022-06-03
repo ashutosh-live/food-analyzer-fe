@@ -4,7 +4,6 @@ import { BrowserRouter } from 'react-router-dom';
 import { PersistGate } from 'redux-persist/integration/react';
 import { persistStore } from 'redux-persist';
 import { Provider } from 'react-redux';
-import { ToastContainer } from 'react-toastify';
 
 import { store } from './store';
 import App from './App';
@@ -22,7 +21,6 @@ root.render(
       <PersistGate loading={null} persistor={persistor}>
         <BrowserRouter>
           <App />
-          <ToastContainer autoClose={5000} />
         </BrowserRouter>
       </PersistGate>
     </Provider>

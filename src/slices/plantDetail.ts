@@ -5,6 +5,7 @@ import * as PlantDetailService from '../services/plantDetail';
 
 import { SERVICE_STATUS, PlantData, PlantFunctionality } from '../utils/types';
 import { toast } from 'react-toastify';
+import { getNotify } from './toast';
 
 // Define a type for the slice state
 interface PlantDetail {
@@ -172,6 +173,7 @@ export const savePlantFuncationlity =
     } else {
       dispatch(updatePlantDataSucceeded(response));
       callback();
+      dispatch(getNotify(response.message));
     }
   };
 
