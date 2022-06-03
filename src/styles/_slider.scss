@@ -31,6 +31,7 @@
         }
         @media screen and (max-width:1366px){ 
             width:520px;    
+            margin:60px auto 0;
         }
     }
     .slider{
@@ -75,6 +76,12 @@
             border: none !important;
             padding: 0px !important;                    
             border-radius: 10px;
+            @media screen and (max-width:1440px){ 
+                width: 147px!important;
+            }
+            @media screen and (max-width:1366px){ 
+                width: 135px!important;
+            }
         }
         .carousel .thumb:focus{
             border:none!important  
@@ -122,10 +129,22 @@
         .carousel .thumbs-wrapper .control-prev.control-arrow{
             left: -62px;
             top: 55px;
+            @media screen and (max-width:1440px){ 
+                top:50px;
+            }
+            @media screen and (max-width:1366px){ 
+                top:43px;
+            }
         }       
         .carousel .thumbs-wrapper .control-next.control-arrow{
             right: -62px;
             top: 55px;
+            @media screen and (max-width:1440px){ 
+                top:50px;
+            }
+            @media screen and (max-width:1366px){ 
+                top:43px;
+            }
         } 
     }
     .tagsSet{

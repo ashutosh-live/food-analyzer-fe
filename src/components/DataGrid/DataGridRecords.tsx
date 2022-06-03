@@ -158,7 +158,11 @@ const DataGridRecords = ({
                 ))}
                 {onRowEdit && (
                   <td>
-                    <Link to="" className="btnSmall">
+                    <Link
+                      to=""
+                      className="btnSmall"
+                      onClick={() => onRowEdit(rowItem)}
+                    >
                       Edit
                     </Link>
                   </td>

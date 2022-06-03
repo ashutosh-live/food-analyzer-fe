@@ -76,6 +76,8 @@ export interface GridCell {
   avatar?: string;
   label?: string;
   date?: number;
+  id?: string | number;
+  value?: string | number;
 }
 
 // BE MAPPING
@@ -120,6 +122,16 @@ export interface PlantData {
   comments: string;
   status: number;
   plantsImages: PlantImage[];
+}
+
+export interface PlantFunctionality {
+  functionality: { id: string };
+  explanation: string;
+  bioActiveCompounds: string;
+  plantPart: number;
+  source: number;
+  sourceLink: string;
+  comment: string;
 }
 
 export type TabPaneSettings = {
