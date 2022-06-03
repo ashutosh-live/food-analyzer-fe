@@ -21,7 +21,7 @@ const SignIn = () => {
   const location = useLocation();
 
   const from = (location.state as LocationState)?.from?.pathname || '/';
-  const [ showPassword, setShowPassword ] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
     // Update the document title using the browser API
@@ -103,7 +103,11 @@ const SignIn = () => {
               )}
             </li>
             <li>
-              <input type={showPassword ? 'text' : 'password'} name="password" placeholder="Password*" />
+              <input
+                type={showPassword ? 'text' : 'password'}
+                name="password"
+                placeholder="Password*"
+              />
               <img
                 onClick={passwordToggle}
                 className="eye-icon"
