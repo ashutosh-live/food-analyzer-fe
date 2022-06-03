@@ -2,6 +2,7 @@ import ImageLoader from './ImageLoader';
 import { IMAGE_CATEGORY } from '../utils/types';
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
+import { ToastContainer, toast } from 'react-toastify';
 
 import { useAppDispatch, useAppSelector } from '../hooks';
 import { changePassword, changePasswordFailed } from '../slices/password';
@@ -23,7 +24,17 @@ const Profile = () => {
     newPassword: '',
     confirmPassword: ''
   });
- 
+
+  const [passwordError, setPasswordError] = useState({
+    currentPassword: '',
+    newPassword: '',
+    confirmPassword: ''
+  })
+
+ //toast defined
+  const notify = (message: string, type: string = 'default') => toast(message, {type: type});
+  
+
   const onInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
     setInput(prev => ({
@@ -35,65 +46,68 @@ const Profile = () => {
  
   const validateInput = (event: React.ChangeEvent<HTMLInputElement> | React.FocusEvent<HTMLInputElement>) => {
     let { name, value } = event.target;
-    const stateObj = { ...passErrorMsg, [name]: "" };
-  
-    switch (name) {
-      case "currentPassword":
-        if (!value) {
-          stateObj['currentPassword'] = "current password can't be empty.";
-        }
-        break;
+    setPasswordError(prev => {
+      const stateObj = { ...prev, [name]: "" };
+    
+      switch (name) {
+        case "currentPassword":
+          if (!value) {
+            stateObj['currentPassword'] = "current password can't be empty.";
+          }
+          break;
 
-      case "newPassword":
-        const alphabetRegExp      = /(?=.*?[a-zA-Z])/;
-        const digitsRegExp        = /(?=.*?[0-9])/;
-        const specialCharRegExp   = /(?=.*?[@$.!%*#?&])/;
-        const minLengthRegExp     = /.{6,}/;
-        const passwordLength      = value.length;
-        const alphabetPassword    = alphabetRegExp.test(value);
-        const digitsPassword      = digitsRegExp.test(value);
-        const specialCharPassword = specialCharRegExp.test(value);
-        const minLengthPassword   = minLengthRegExp.test(value);
+        case "newPassword":
+          const alphabetRegExp      = /(?=.*?[a-zA-Z])/;
+          const digitsRegExp        = /(?=.*?[0-9])/;
+          const specialCharRegExp   = /(?=.*?[@$.!%*#?&])/;
+          const minLengthRegExp     = /.{6,}/;
+          const passwordLength      = value.length;
+          const alphabetPassword    = alphabetRegExp.test(value);
+          const digitsPassword      = digitsRegExp.test(value);
+          const specialCharPassword = specialCharRegExp.test(value);
+          const minLengthPassword   = minLengthRegExp.test(value);
 
-        let errorMsg ="";
-        if(passwordLength===0){
-            errorMsg="Please enter Password.";
-        } else if(!alphabetPassword){
-            errorMsg="At least one Alphabet";
-        } else if(!digitsPassword){
-            errorMsg="At least one digit";
-        } else if(!specialCharPassword){
-            errorMsg="At least one Special Character @$.!%*#?&";
-        } else if(!minLengthPassword){
-            errorMsg="At least minumum 6 characters";
-        } else if (input.confirmPassword && value !== input.confirmPassword) {
-            stateObj["confirmPassword"] = "Password and Confirm Password does not match.";
-        } else {
-            stateObj["confirmPassword"] = input.confirmPassword ? "" : passErrorMsg && passErrorMsg.confirmPassword;
-        } 
+          let errorMsg ="";
+          if(passwordLength===0){
+              errorMsg="Please enter Password.";
+          } else if(!alphabetPassword){
+              errorMsg="At least one Alphabet";
+          } else if(!digitsPassword){
+              errorMsg="At least one digit";
+          } else if(!specialCharPassword){
+              errorMsg="At least one Special Character @$.!%*#?&";
+          } else if(!minLengthPassword){
+              errorMsg="At least minumum 6 characters";
+          } else if (input.confirmPassword && value !== input.confirmPassword) {
+              stateObj["confirmPassword"] = "Password and Confirm Password does not match.";
+          } else {
+              stateObj["confirmPassword"] = input.confirmPassword ? "" : passwordError && passwordError.confirmPassword;
+          } 
 
-        stateObj['newPassword'] = errorMsg;
-        if(input.currentPassword){
-          stateObj['currentPassword'] = ''
-        }
-        break;
+          stateObj['newPassword'] = errorMsg;
+          if(input.currentPassword){
+            stateObj['currentPassword'] = ''
+          }
+          break;
 
-      case "confirmPassword":
-        if (!value) {
-          stateObj['confirmPassword'] = "Please enter Confirm Password.";
-        } else if (input.newPassword && value !== input.newPassword) {
-          stateObj['confirmPassword'] = "Password and Confirm Password does not match.";
-        }
-        if(input.currentPassword){
-          stateObj['currentPassword'] = ''
-        }
-        break;
+        case "confirmPassword":
+          if (!value) {
+            stateObj['confirmPassword'] = "Please enter Confirm Password.";
+          } else if (input.newPassword && value !== input.newPassword) {
+            stateObj['confirmPassword'] = "Password and Confirm Password does not match.";
+          }
+          if(input.currentPassword){
+            stateObj['currentPassword'] = ''
+          }
+          break;
 
-      default:
-        break;
-    }
-      
-    dispatch(changePasswordFailed(stateObj));
+        default:
+          break;
+      }
+
+    return stateObj;
+  });
+    
   }
 
   function setAvatar(avatarName: string) {
@@ -115,8 +129,36 @@ const Profile = () => {
 
   const handleChangePassword = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if(passErrorMsg && 
-      (passErrorMsg.currentPassword || passErrorMsg.newPassword || passErrorMsg.confirmPassword)){
+    let isEmptyFound = false;
+
+    for (let key of Object.keys(input)) {
+      let msg = '';
+      
+      switch(key){
+        case 'currentPassword':
+          msg = 'current password'
+          break;
+        case 'newPassword':
+          msg = 'new password'
+          break;
+        case 'confirmPassword':
+          msg = 'confirm password'
+          break;
+        default:
+          break;
+      } 
+      if(!input[key]){
+        isEmptyFound =  true;
+        setPasswordError(prevState => ({
+          ...prevState,
+          [key] : `${msg} can't be empty!`
+       }));
+      } 
+    }
+    if(isEmptyFound) return false;
+    
+    if(passwordError && 
+      (passwordError.currentPassword || passwordError.newPassword || passwordError.confirmPassword)){
         return false;
     }
 
@@ -126,6 +168,7 @@ const Profile = () => {
       newPassword: data.get('newPassword') as string,
       confirmPassword: data.get('confirmPassword') as string,
     };
+    notify('submitting', 'success');
     dispatch(changePassword(passwordObj));
     
   };
@@ -146,15 +189,14 @@ const Profile = () => {
   }
 
   useEffect(() => {
-    const userDetails = {'avatar' : currentAvatar};
-    dispatch(updateProfile(userDetails));
+    if(currentAvatar != userDetails?.avatar){
+      const updateDetails = {'avatar' : currentAvatar};
+      dispatch(updateProfile(updateDetails));
+    }
     // Update the document title using the browser API
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAvatar]);
-  useEffect(()=>{
-    dispatch(changePasswordFailed({}));
-  },[]);
-  
+
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
@@ -255,10 +297,10 @@ const Profile = () => {
                     onChange={onInputChange}
                     onBlur={validateInput}
                   />
-                  { passErrorMsg && passErrorMsg.currentPassword &&
+                  { passwordError && passwordError.currentPassword &&
                     <div className="tooltip-custom">
                       <ImageLoader className="closeIcon" name="cross-white.svg" />
-                      <span className="tooltiptext">{passErrorMsg.currentPassword}</span>
+                      <span className="tooltiptext">{passwordError.currentPassword}</span>
                     </div>
                   }
                 </li>
@@ -271,10 +313,10 @@ const Profile = () => {
                     onChange={onInputChange}
                     onBlur={validateInput}
                   />
-                  { passErrorMsg && passErrorMsg.newPassword &&
+                  { passwordError && passwordError.newPassword &&
                     <div className="tooltip-custom">
                       <ImageLoader className="closeIcon" name="cross-white.svg" />
-                      <span className="tooltiptext">{passErrorMsg.newPassword}</span>
+                      <span className="tooltiptext">{passwordError.newPassword}</span>
                     </div>
                   }
                 </li>
@@ -287,10 +329,10 @@ const Profile = () => {
                     onChange={onInputChange}
                     onBlur={validateInput}
                   />
-                  { passErrorMsg && passErrorMsg.confirmPassword &&
+                  { passwordError && passwordError.confirmPassword &&
                     <div className="tooltip-custom">
                       <ImageLoader className="closeIcon" name="cross-white.svg" />
-                      <span className="tooltiptext">{passErrorMsg.confirmPassword}</span>
+                      <span className="tooltiptext">{passwordError.confirmPassword}</span>
                     </div>
                   }
                 </li>
@@ -304,6 +346,7 @@ const Profile = () => {
           </div>
         </div>
       </div>
+      <ToastContainer autoClose={3000}/>
     </section>
   );
 };

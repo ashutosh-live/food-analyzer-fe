@@ -1,4 +1,5 @@
 import 'react-responsive-carousel/lib/styles/carousel.min.css'; // requires a loader
+import 'react-toastify/dist/ReactToastify.css';
 import './App.scss';
 
 import { Routes, Route, Navigate } from 'react-router-dom';
