@@ -14,7 +14,7 @@ const UserDateCell: UserDateCellProps = ({
     </span>
     <div>
       <div>{label}</div>
-      <div>{date ? format(date, dateFormat) : 'N/A'}</div>
+      <div>{date ? format(+date, dateFormat) : 'N/A'}</div>
     </div>
   </div>
 );

@@ -4,6 +4,7 @@ import type { AppDispatch } from '../store';
 import * as PlantDetailService from '../services/plantDetail';
 
 import { SERVICE_STATUS, PlantData, PlantFunctionality } from '../utils/types';
+import { toast } from 'react-toastify';
 
 // Define a type for the slice state
 interface PlantDetail {
@@ -64,9 +65,12 @@ export const plantDetailSlice = createSlice({
     getfunctionalitiesLookUpSucceeded: (state, action: PayloadAction<[]>) => {
       state.plantFunctionalitiesLookup = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
+      toast.success(action.payload);
     },
-    updatePlantDataSucceeded: (state) => {
+    updatePlantDataSucceeded: (state, action: PayloadAction<string>) => {
       state.status = SERVICE_STATUS.SUCCESS;
+      toast.success(action.payload);
+      console.log('I am twice');
     },
     uploadPlantImagesFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
@@ -75,9 +79,10 @@ export const plantDetailSlice = createSlice({
     uploadPlantImagesSucceeded: (state, action: PayloadAction<string>) => {
       state.plantsData.plantsImages = [
         ...state.plantsData.plantsImages,
-        ...action.payload,
+        ...action.payload.data,
       ];
       state.status = SERVICE_STATUS.SUCCESS;
+      toast.success(action.payload.message);
     },
   },
 });
@@ -124,7 +129,7 @@ export const savePlantData =
     if (!response.status) {
       dispatch(getPlantDataFailed(response.message));
     } else {
-      dispatch(updatePlantDataSucceeded());
+      dispatch(updatePlantDataSucceeded(response.message));
     }
   };
 
@@ -138,7 +143,7 @@ export const savePlantImages =
     if (!response.status) {
       dispatch(uploadPlantImagesFailed(response.message));
     } else {
-      dispatch(uploadPlantImagesSucceeded(response.data));
+      dispatch(uploadPlantImagesSucceeded(response));
     }
   };
 
@@ -165,7 +170,7 @@ export const savePlantFuncationlity =
     if (!response.status) {
       dispatch(getPlantDataFailed(response.message));
     } else {
-      dispatch(updatePlantDataSucceeded());
+      dispatch(updatePlantDataSucceeded(response));
       callback();
     }
   };
