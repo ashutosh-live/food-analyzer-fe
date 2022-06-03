@@ -275,8 +275,8 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                           alt={plantImage.fileName}
                         />
                         <div className="tagsSet">
-                          <Link to="javascript:void(0)">Remove</Link>
-                          <Link to="javascript:void(0)" className="defaultBtn">
+                          <Link to="#">Remove</Link>
+                          <Link to="#" className="defaultBtn">
                             Set as default
                           </Link>
                         </div>
