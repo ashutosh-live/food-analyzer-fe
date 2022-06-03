@@ -4,8 +4,7 @@ import type { AppDispatch } from '../store';
 import * as PlantDetailService from '../services/plantDetail';
 
 import { SERVICE_STATUS, PlantData, PlantFunctionality } from '../utils/types';
-import { toast } from 'react-toastify';
-import { getNotify } from './toast';
+import { toastNotify } from './toast';
 
 // Define a type for the slice state
 interface PlantDetail {
@@ -66,12 +65,9 @@ export const plantDetailSlice = createSlice({
     getfunctionalitiesLookUpSucceeded: (state, action: PayloadAction<[]>) => {
       state.plantFunctionalitiesLookup = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
-      toast.success(action.payload);
     },
-    updatePlantDataSucceeded: (state, action: PayloadAction<string>) => {
+    updatePlantDataSucceeded: (state) => {
       state.status = SERVICE_STATUS.SUCCESS;
-      toast.success(action.payload);
-      console.log('I am twice');
     },
     uploadPlantImagesFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
@@ -83,7 +79,6 @@ export const plantDetailSlice = createSlice({
         ...action.payload.data,
       ];
       state.status = SERVICE_STATUS.SUCCESS;
-      toast.success(action.payload.message);
     },
   },
 });
@@ -130,7 +125,8 @@ export const savePlantData =
     if (!response.status) {
       dispatch(getPlantDataFailed(response.message));
     } else {
-      dispatch(updatePlantDataSucceeded(response.message));
+      dispatch(updatePlantDataSucceeded());
+      dispatch(toastNotify(response));
     }
   };
 
@@ -171,9 +167,9 @@ export const savePlantFuncationlity =
     if (!response.status) {
       dispatch(getPlantDataFailed(response.message));
     } else {
-      dispatch(updatePlantDataSucceeded(response));
+      dispatch(updatePlantDataSucceeded());
       callback();
-      dispatch(getNotify(response.message));
+      dispatch(toastNotify(response));
     }
   };
 

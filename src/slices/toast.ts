@@ -1,37 +1,49 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import Toast from '../components/Toast';
+import type { AppDispatch } from '../store';
+import Toast from '../components/ToastNotification';
 
-interface Toast {
+interface ToastNotification {
   toastType: string;
   toastClass: string;
   data: object;
 }
+interface Toast {
+  toastState: ToastNotification;
+}
 const initialState: Toast = {
-  toastType: '',
-  toastClass: '',
-  data: {},
+  toastState: {
+    toastClass: '',
+    toastType: '',
+    data: {},
+  },
 };
 export const toastSlice = createSlice({
   name: 'toast',
   initialState,
   reducers: {
     clearState: (state) => {
-      state.toastType = '';
-      state.toastClass = '';
-      state.data = {};
+      state.toastState.toastType = '';
+      state.toastState.toastClass = '';
+      state.toastState.data = {};
     },
-    notify: (state, action: PayloadAction<object>) => {
-      state.toastType = 'notify';
-      state.toastClass = 'success';
-      state.data = action.payload;
+    notifySuccess: (state, action: PayloadAction<object>) => {
+      state.toastState.toastType = 'notify';
+      state.toastState.toastClass = 'success';
+      state.toastState.data = action.payload;
+    },
+    notifyError: (state, action: PayloadAction<object>) => {
+      state.toastState.toastType = 'notify';
+      state.toastState.toastClass = 'error';
+      state.toastState.data = action.payload;
     },
   },
 });
-export const { clearState, notify } = toastSlice.actions;
-export const getNotify = (data: object) => async (dispatch: AppDispatch) => {
-  dispatch(notify(data));
+export const { clearState, notifySuccess, notifyError } = toastSlice.actions;
+export const toastNotify = (data: object) => (dispatch: AppDispatch) => {
+  console.log('I am here');
+  dispatch(notifySuccess(data));
 };
-export const removeNotification = () => async (dispatch: AppDispatch) => {
+export const removeNotification = () => (dispatch: AppDispatch) => {
   dispatch(clearState());
 };
-export default Toast;
+export default toastSlice.reducer;

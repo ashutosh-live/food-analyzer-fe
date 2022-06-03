@@ -4,18 +4,20 @@ import { useAppDispatch, useAppSelector } from '../hooks';
 import { removeNotification } from '../slices/toast';
 
 const ToastNotification = () => {
+  const toastState = useAppSelector((state) => state.toast.toastState);
   const dispatch = useAppDispatch();
-  const toastState = useAppSelector((state) => state.toast);
+
   useEffect(() => {
-    dispatch(removeNotification());
-  });
-  toast.dismiss();
-  if (toastState.toatType == 'notify') {
-    toast.success(toastState.data);
-  }
+    if (toastState.toastType === 'notify') {
+      toast.success(toastState.data.message, {
+        onClose: () => dispatch(removeNotification()),
+      });
+    }
+  }, [dispatch, toastState]);
+
   return (
     <div>
-      <ToastContainer className="" autoClose={7000} />
+      <ToastContainer className="" autoClose={5000} />
     </div>
   );
 };
