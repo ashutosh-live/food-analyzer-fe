@@ -755,9 +755,9 @@
                         margin: 0 0 2px 3px;
                     }
 
-                    &:first-child {
-                        padding-left: 0px;
+                    &:first-child {                        
                         width: 100px;
+                        text-align:center;  
                     }
 
                     .btnSmall {
@@ -852,11 +852,6 @@
                     box-shadow: none;
                     border-bottom: 1px solid #f7f7f7;
                     height: 63px;
-
-                    &:first-child {
-                        text-align: center;
-                    }
-
                     a {
                         color: #6C7789;
                         font-size: 12px;
@@ -876,11 +871,10 @@
                             float: right;
                         }
                     }
-
-                    .checkbox {
-                        float: left;
-                        margin-left: 20px;
-
+                    &:first-child{
+                        text-align:center;  
+                    }
+                    .checkbox {                        
                         label {
                             display: inline-block;
                             position: relative;
