@@ -35,7 +35,7 @@ const DataGridCell = ({
       ) : (
         <div>
           {cellData?.date
-            ? format(cellData.date, dateFormat || '')
+            ? format(+cellData.date, dateFormat || '')
             : cellData?.label || ''}
         </div>
       )}
