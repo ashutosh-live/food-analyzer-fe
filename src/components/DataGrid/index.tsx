@@ -88,17 +88,20 @@ const computeFilters = (
   return { searchColumnList, filterColumnList };
 };
 
-const setInitialFilterOptions = (filterColumnList) =>
+const getDefaultFilterSelections = (filterColumnList) =>
   filterColumnList.reduce(
     (acc, filter) => ({
       ...acc,
-      [filter.id]:
-        filter.type === GRID_FILTER_TYPE.DATE
-          ? {
-              start: null,
-              end: null,
-            }
-          : 'none',
+      [filter.id]: {
+        type: filter.type,
+        value:
+          filter.type === GRID_FILTER_TYPE.DATE
+            ? {
+                start: null,
+                end: null,
+              }
+            : null,
+      },
     }),
     {}
   );
@@ -134,8 +137,8 @@ const DataGrid = ({
   const [page, setPage] = useState(0);
   const [searchString, setSearchString] = useState('');
   const [filtersActive, toggleFilters] = useState(false);
-  const [filterOptions, setFilterOptions] = useState(
-    setInitialFilterOptions(filterColumnList)
+  const [selectedFilters, setSelectedFilters] = useState(
+    getDefaultFilterSelections(filterColumnList)
   );
   const [pageNums, setPageNums] = useState(
     pickPageNums(paginationLimit, totalResultCount, limit, 1)
@@ -151,7 +154,7 @@ const DataGrid = ({
     ) {
       onAttrChange({
         page: updatedPage,
-        filterOptions,
+        selectedFilters,
         searchString,
         searchColumnList,
         ...(sortKey ? { sortKey, sortOrder } : {}),
@@ -171,9 +174,10 @@ const DataGrid = ({
 
   const clearAllFilters = (e) => {
     e.stopPropagation();
-    const updatedFilterOptions = setInitialFilterOptions(filterColumnList);
+    const defaultFilterSelections =
+      getDefaultFilterSelections(filterColumnList);
     onAttrChange({
-      filterOptions: updatedFilterOptions,
+      selectedFilters: defaultFilterSelections,
       searchString,
       searchColumnList,
       page: 0,
@@ -181,13 +185,16 @@ const DataGrid = ({
     });
     setPageNums(pickPageNums(paginationLimit, totalResultCount, limit));
     setPage(0);
-    setFilterOptions(updatedFilterOptions);
+    setSelectedFilters(defaultFilterSelections);
   };
 
   const handleAttrChange = (filterType, filterID, updatedValue) => {
-    const updatedFilterOptions = filterID
-      ? { ...filterOptions, [filterID]: updatedValue }
-      : filterOptions;
+    const updatedFilterSelections = filterID
+      ? {
+          ...selectedFilters,
+          [filterID]: { type: filterType, value: updatedValue },
+        }
+      : selectedFilters;
 
     if (
       filterType !== GRID_FILTER_TYPE.DATE ||
@@ -195,7 +202,7 @@ const DataGrid = ({
       (!updatedValue.start && !updatedValue.end)
     ) {
       onAttrChange({
-        filterOptions: updatedFilterOptions,
+        selectedFilters: updatedFilterSelections,
         searchString,
         searchColumnList,
         page: 0,
@@ -205,7 +212,7 @@ const DataGrid = ({
       setPage(0);
     }
     if (filterType !== GRID_FILTER_TYPE.SEARCH)
-      setFilterOptions(updatedFilterOptions);
+      setSelectedFilters(updatedFilterSelections);
   };
 
   const handleColumnSort = (updatedSortKey, updatedSortOrder) => {
@@ -213,7 +220,7 @@ const DataGrid = ({
       ...(updatedSortKey
         ? { sortKey: updatedSortKey, sortOrder: updatedSortOrder }
         : {}),
-      filterOptions,
+      selectedFilters,
       searchString,
       searchColumnList,
       page: 0,
@@ -240,7 +247,7 @@ const DataGrid = ({
         filterColumnList={filterColumnList}
         searchString={searchString}
         filtersActive={filtersActive}
-        filterOptions={filterOptions}
+        selectedFilters={selectedFilters}
         toggleFilters={toggleFilters}
         setSearchString={setSearchString}
         handleAttrChange={handleAttrChange}

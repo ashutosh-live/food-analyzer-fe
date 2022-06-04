@@ -3,7 +3,7 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
 import { Link } from 'react-router-dom';
 import DatePicker from 'react-datepicker';
-import { nanoid } from 'nanoid/non-secure';
+import Select from 'react-select';
 
 import ImageLoader from '../ImageLoader';
 import type { GridSettings, GridData, GridFilter } from '../../utils/types';
@@ -31,22 +31,18 @@ const DataGridTopControls = ({
   filterColumnList,
   searchString,
   filtersActive,
-  filterOptions,
+  selectedFilters,
   toggleFilters,
   setSearchString,
   handleAttrChange,
   handlePageChange,
-  sortable,
 }: DataGridTopControlsProps) => {
-  const handleSelectChange = (
-    e: React.ChangeEvent<HTMLSelectElement>,
-    filter: GridFilter
-  ) => {
-    handleAttrChange(filter.type, filter.id, e.currentTarget.value);
+  const handleSelectChange = (option, filter: GridFilter) => {
+    handleAttrChange(filter.type, filter.id, option);
   };
 
   const handleDateChange = (dates, filter) => {
-    const { start, end } = filterOptions[filter.id];
+    const { start, end } = selectedFilters[filter.id].value;
     if (dates || !start || !end) {
       const [updatedStart, updatedEnd] = dates || [null, null];
       handleAttrChange(filter.type, filter.id, {
@@ -89,7 +85,7 @@ const DataGridTopControls = ({
                   <ImageLoader className="imghover" name="Filter-green.svg" />
                 </span>
                 <label>Filters</label>
-                {Object.keys(filterOptions).length > 0 && (
+                {Object.keys(selectedFilters).length > 0 && (
                   <Link
                     to="#"
                     className="clearFilter"
@@ -227,27 +223,15 @@ const DataGridTopControls = ({
                   key={gridFilter.id}
                 >
                   <label>{gridFilter.label}</label>
-                  <select
-                    value={filterOptions[gridFilter.id]}
-                    onChange={(e) => handleSelectChange(e, gridFilter)}
-                  >
-                    <option value="none" key="ssdsds">
-                      Select
-                    </option>
-                    {gridFilter.options?.map(
-                      ({ id: optionID, label: optionLabel }) => (
-                        <option
-                          key={nanoid()}
-                          value={optionID}
-                          className={
-                            stylesMap[`f_${gridFilter.id}_${optionLabel}`]
-                          }
-                        >
-                          {optionLabel}
-                        </option>
-                      )
-                    )}
-                  </select>
+                  <Select
+                    options={gridFilter.options}
+                    onChange={(selectedOption) =>
+                      handleSelectChange(selectedOption, gridFilter)
+                    }
+                    value={selectedFilters[gridFilter.id].value}
+                    isClearable
+                    isSearchable={false}
+                  />
                 </li>
               ) : (
                 <li
@@ -256,10 +240,10 @@ const DataGridTopControls = ({
                 >
                   <label>{gridFilter.label}</label>
                   <DatePicker
-                    selected={filterOptions[gridFilter.id].start}
+                    selected={selectedFilters[gridFilter.id].value.start}
                     onChange={(dates) => handleDateChange(dates, gridFilter)}
-                    startDate={filterOptions[gridFilter.id].start}
-                    endDate={filterOptions[gridFilter.id].end}
+                    startDate={selectedFilters[gridFilter.id].value.start}
+                    endDate={selectedFilters[gridFilter.id].value.end}
                     maxDate={new Date()}
                     placeholderText="Select date range"
                     onCalendarClose={() => handleDateChange(null, gridFilter)}

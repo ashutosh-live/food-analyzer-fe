@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import format from 'date-fns/format';
-import { nanoid } from 'nanoid/non-secure';
 
 import ImageLoader from '../ImageLoader';
 
@@ -144,7 +143,7 @@ const DataGridRecords = ({
                 )}
                 {headerList.map((headerItem) => (
                   <DataGridCell
-                    key={nanoid()}
+                    key={headerItem}
                     className={
                       stylesMap[
                         `${headerItem}_${rowItem.data[headerItem]?.label} `

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import getTime from 'date-fns/getTime';
+
 import { useAppSelector, useAppDispatch } from '../../hooks';
 import {
   getPlantScoreList,
@@ -12,6 +13,20 @@ import DashboardScore from '../DashboardScore';
 import DataGrid from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
 import ImageLoader from '../ImageLoader';
+
+import { GRID_FILTER_TYPE } from '../../utils/types';
+
+const addValueKeyTmp = (fObj) =>
+  Object.keys(fObj).reduce(
+    (acc, k) => ({
+      ...acc,
+      [k]: {
+        ...fObj[k],
+        options: fObj[k].options.map((o) => ({ ...o, value: o.id })),
+      },
+    }),
+    {}
+  );
 
 const PlantsDashboard = () => {
   const [isActive, setActive] = useState(true);
@@ -43,7 +58,7 @@ const PlantsDashboard = () => {
       sortOrder,
       searchString,
       searchColumnList,
-      filterOptions,
+      selectedFilters,
     } = val;
     const filters = {
       page,
@@ -54,12 +69,11 @@ const PlantsDashboard = () => {
             searchString,
           }
         : {}),
-      ...Object.keys(filterOptions).reduce((acc, filterKey) => {
-        const filterVal = filterOptions[filterKey];
-        if (typeof filterVal === 'string') {
-          return filterVal !== 'none'
-            ? { ...acc, [filterKey]: filterVal }
-            : acc;
+      ...Object.keys(selectedFilters).reduce((acc, filterKey) => {
+        const { type: filterType, value: filterVal } =
+          selectedFilters[filterKey];
+        if (filterType === GRID_FILTER_TYPE.SELECT) {
+          return filterVal ? { ...acc, [filterKey]: filterVal.value } : acc;
         }
         return filterVal.start && filterVal.end
           ? {
@@ -111,7 +125,7 @@ const PlantsDashboard = () => {
             totalResultCount: plantsGridData.totalResultCount,
             page: plantsGridData.page - 1,
           }}
-          filterOptionsMap={plantsGridFilterOptions}
+          filterOptionsMap={addValueKeyTmp(plantsGridFilterOptions)}
           onAttrChange={handleGridAttrChange}
           onRowsSelect={(rowIDList) => {}}
           // onRowEdit={(rowID) => {}}
