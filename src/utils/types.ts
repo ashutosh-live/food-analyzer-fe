@@ -28,7 +28,7 @@ export enum GRID_FILTER_TYPE {
   SEARCH = 'SEARCH',
   SELECT = 'SELECT',
   DATE = 'DATE',
-  TEXT = 'TEXT',
+  TEXT = 'TEXT', //TEXT was created to use for selected row popover save feature.
 }
 
 // FE MAPPING
@@ -88,13 +88,15 @@ export type GridRow = {
 
 // FE MAPPING
 export type GridSettings = {
+  clearSettingsOnReload?: boolean;
+  dataGridID: string;
   headerKeyList: string[];
   gridHeaderMap: Record<string, GridHeader>;
   stylesMap?: Record<string, string>;
   limit?: number;
   dateFormat?: string;
   paginationLimit?: number;
-  showResults?: boolean;
+  showResult?: boolean;
   filterList?: GridFilter[];
   rowSelectSettingList?: GridFilter[];
 };

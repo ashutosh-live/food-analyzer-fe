@@ -18,6 +18,7 @@ import additiveReducer from './slices/additive';
 import plantDetailReducer from './slices/plantDetail';
 import passwordReducer from './slices/password';
 import toastReducer from './slices/toast';
+import dataGridReducer from './slices/dataGrid';
 // ...
 
 const persistConfig = {
@@ -32,6 +33,7 @@ const appReducer = combineReducers({
   plantDetail: plantDetailReducer,
   password: passwordReducer,
   toast: toastReducer,
+  dataGrid: dataGridReducer,
 });
 
 const rootReducer = (state: any, action: AnyAction) => {

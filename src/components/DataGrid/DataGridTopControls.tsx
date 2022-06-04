@@ -15,7 +15,7 @@ interface DataGridTopControlsProps {
   currentRowCount: number;
   page: number;
   limit: number;
-  onExport?: (data: any) => void;
+  // onExport?: (data: any) => void;
 }
 
 const DataGridTopControls = ({
@@ -24,13 +24,13 @@ const DataGridTopControls = ({
   currentRowCount,
   page,
   limit,
-  showResults,
-  onExport,
+  showResult,
+  showFilters,
+  // onExport,
   clearAllFilters,
   searchColumnList,
   filterColumnList,
   searchString,
-  filtersActive,
   selectedFilters,
   toggleFilters,
   setSearchString,
@@ -77,8 +77,8 @@ const DataGridTopControls = ({
           {filterColumnList.length > 0 && (
             <div className="filterBtn">
               <button
-                className={filtersActive ? 'active' : ''}
-                onClick={() => toggleFilters(!filtersActive)}
+                className={showFilters ? 'active' : ''}
+                onClick={toggleFilters}
               >
                 <span>
                   <ImageLoader className="imgFirst" name="Filter.svg" />
@@ -100,7 +100,7 @@ const DataGridTopControls = ({
               </button>
             </div>
           )}
-          {showResults && (
+          {showResult && (
             <div className="totalResults">
               <span>{totalResultCount} Results</span>
             </div>
@@ -171,7 +171,7 @@ const DataGridTopControls = ({
               <li>
                 <Link
                   to=""
-                  className={page <= 0 ? 'disable' : ''}
+                  className={page <= 1 ? 'disable' : ''}
                   onClick={() => handlePageChange(page - 1)}
                 >
                   <span>
@@ -185,13 +185,13 @@ const DataGridTopControls = ({
                     />
                   </span>
                 </Link>
-                <span>{`${page * limit + 1}-${
-                  page * limit + currentRowCount
+                <span>{`${(page - 1) * limit + 1}-${
+                  (page - 1) * limit + currentRowCount
                 } results`}</span>
                 <Link
                   to=""
                   className={
-                    page + 1 <= Math.floor((totalResultCount - 1) / limit)
+                    page <= Math.floor((totalResultCount - 1) / limit)
                       ? ''
                       : 'disable'
                   }
@@ -213,7 +213,7 @@ const DataGridTopControls = ({
           </ul>
         </div>
       </div>
-      {filtersActive && (
+      {showFilters && (
         <div className="filter-listing">
           <ul className="filterType">
             {filterColumnList.map((gridFilter: GridFilter) =>

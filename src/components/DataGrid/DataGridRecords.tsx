@@ -47,7 +47,6 @@ interface DataGridRecordsProps {
   headerList: GridSettings['headerKeyList'];
   stylesMap: GridSettings['stylesMap'];
   rowList: GridData['rowList'];
-  onAttrChange?: () => void;
   onRowClick?: (rowID: number) => void;
   onRowsSelect?: (rowIDList: any) => void;
   onRowEdit?: (rowID: any) => void;
@@ -59,7 +58,6 @@ const DataGridRecords = ({
   headerList,
   rowList,
   stylesMap,
-  onAttrChange,
   onRowsSelect,
   onRowEdit,
   onRowClick,
@@ -176,11 +174,11 @@ const DataGridRecords = ({
               {pageNums.map((pageNum) => (
                 /* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */
                 <li
-                  className={page + 1 === pageNum ? 'active' : ''}
-                  onClick={() => handlePageChange(pageNum - 1)}
+                  className={page === pageNum ? 'active' : ''}
+                  onClick={() => handlePageChange(pageNum)}
                   key={pageNum}
                 >
-                  {page + 1 === pageNum ? (
+                  {page === pageNum ? (
                     <span>{pageNum}</span>
                   ) : (
                     <Link to="#">{pageNum}</Link>

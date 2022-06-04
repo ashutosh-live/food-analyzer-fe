@@ -102,7 +102,7 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
             dataGridSettings={{
               ...PLANT_DETAIL_GRID_SETTINGS,
               limit: plantFunctionalities.length,
-              showResults: false,
+              showResult: false,
             }}
             gridData={{
               ...plantFunctionalities,

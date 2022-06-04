@@ -30,7 +30,7 @@ const initialState: PlantDashboardDetail = {
   taskScoreList: [],
   plantsFilterOptions: {},
   plantsGridData: {
-    page: 0,
+    page: 1,
     totalResultCount: 0,
     rowList: [],
   },
@@ -58,7 +58,7 @@ export const plantSlice = createSlice({
     plantsGridDataFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.plantsGridData = {
-        page: 0,
+        page: 1,
         totalResultCount: 0,
         rowList: [],
       };
@@ -92,8 +92,8 @@ export const plantSlice = createSlice({
       state.errorMsg = '';
       state.successMsg = '';
       state.plantsGridData = {
-        page: 0,
-        totalResultCount: 0,
+        page: 1,
+        totalResultCount: state.plantsGridData.totalResultCount,
         rowList: [],
       };
       state.status = SERVICE_STATUS.INPROGRESS;

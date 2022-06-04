@@ -65,6 +65,7 @@ export const TASK_STATUS_LIST = [
 // assignedTo: 'test2',
 
 export const PLANT_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'plant-dashboard-data-grid',
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_Pending: 'btn-pending',
