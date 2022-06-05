@@ -170,7 +170,17 @@ const DataGridRecords = ({
                     </tr>
                   ))
                 ) : (
-                  <div>No Records found</div>
+                  <tr>
+                    <td
+                      colSpan={
+                        headerList.length +
+                        (onRowsSelect ? 1 : 0) +
+                        (onRowEdit ? 1 : 0)
+                      }
+                    >
+                      No Records found
+                    </td>
+                  </tr>
                 )}
               </>
             )}

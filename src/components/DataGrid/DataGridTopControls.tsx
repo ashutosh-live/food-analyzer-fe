@@ -13,9 +13,13 @@ import { GRID_FILTER_TYPE } from '../../utils/types';
 interface DataGridTopControlsProps {
   stylesMap: GridSettings['stylesMap'];
   totalResultCount: number;
-  currentRowCount: number;
   page: number;
   limit: number;
+  showResult: boolean;
+  showFilters: boolean;
+  searchString: string;
+  searchColumnList: GridFilter[];
+  filterColumnList: GridFilter[];
   // onExport?: (data: any) => void;
 }
 
@@ -33,17 +37,16 @@ const areFiltersSelected = (selectedFilters) =>
 const DataGridTopControls = ({
   stylesMap,
   totalResultCount,
-  currentRowCount,
   page,
   limit,
   showResult,
   showFilters,
+  searchString,
+  searchColumnList,
+  selectedFilters,
   // onExport,
   clearAllFilters,
-  searchColumnList,
   filterColumnList,
-  searchString,
-  selectedFilters,
   toggleFilters,
   setSearchString,
   handleAttrChange,

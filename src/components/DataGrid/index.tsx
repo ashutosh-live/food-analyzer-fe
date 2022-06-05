@@ -238,18 +238,17 @@ const DataGrid = ({
   return (
     <>
       <DataGridTopControls
+        stylesMap={stylesMap}
         totalResultCount={totalResultCount}
-        currentRowCount={rowList.length}
         page={page}
         limit={limit}
         showResult={showResult}
-        stylesMap={stylesMap}
-        onExport={onExport}
+        showFilters={showFilters}
+        searchString={searchString}
         searchColumnList={searchColumnList}
         filterColumnList={filterColumnList}
-        searchString={searchString}
-        showFilters={showFilters}
         selectedFilters={selectedFilters}
+        onExport={onExport}
         toggleFilters={toggleFilters}
         setSearchString={setSearchString}
         handleAttrChange={handleAttrChange}
