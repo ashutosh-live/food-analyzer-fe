@@ -29,11 +29,7 @@ const initialState: PlantDashboardDetail = {
   successMsg: '',
   taskScoreList: [],
   plantsFilterOptions: {},
-  plantsGridData: {
-    page: 1,
-    totalResultCount: 0,
-    rowList: [],
-  },
+  plantsGridData: {},
 };
 
 export const plantSlice = createSlice({
@@ -57,11 +53,7 @@ export const plantSlice = createSlice({
     },
     plantsGridDataFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
-      state.plantsGridData = {
-        page: 1,
-        totalResultCount: 0,
-        rowList: [],
-      };
+      state.plantsGridData = {};
       state.status = SERVICE_STATUS.FAILED;
     },
     plantScoreSucceeded: (state, action: PayloadAction<TaskScoreDetail[]>) => {
@@ -91,11 +83,7 @@ export const plantSlice = createSlice({
     plantsGridDataInProgress: (state) => {
       state.errorMsg = '';
       state.successMsg = '';
-      state.plantsGridData = {
-        page: 1,
-        totalResultCount: state.plantsGridData.totalResultCount,
-        rowList: [],
-      };
+      // state.plantsGridData = {};
       state.status = SERVICE_STATUS.INPROGRESS;
     },
   },

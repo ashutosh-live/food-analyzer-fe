@@ -15,7 +15,10 @@ import DataGridRecords from './DataGridRecords';
 
 import { useAppSelector, useAppDispatch } from '../../hooks';
 
-import { setGridSelections } from '../../slices/dataGrid';
+import {
+  setGridSelections,
+  manageResultCountUpdate,
+} from '../../slices/dataGrid';
 
 interface DataGridBaseProps {
   dataGridSettings: GridSettings;
@@ -60,29 +63,12 @@ const computeFilters = (
   return { searchColumnList, filterColumnList };
 };
 
-const getDefaultFilterSelections = (filterColumnList) =>
-  filterColumnList.reduce(
-    (acc, filter) => ({
-      ...acc,
-      [filter.id]: {
-        type: filter.type,
-        value:
-          filter.type === GRID_FILTER_TYPE.DATE
-            ? {
-                start: null,
-                end: null,
-              }
-            : null,
-      },
-    }),
-    {}
-  );
-
-const getDefaultSelections = (filterColumnList) => ({
+const getDefaultSelections = () => ({
   page: 1,
+  totalResultCount: 0,
   searchString: '',
   showFilters: false,
-  selectedFilters: getDefaultFilterSelections(filterColumnList),
+  selectedFilters: {},
   sortKey: null,
   sortOrder: SORT_ORDER.NONE,
 });
@@ -132,30 +118,29 @@ const DataGrid = ({
 
   useEffect(() => {
     if (!page || clearSettingsOnReload) {
-      const defaultSelections = getDefaultSelections(filterColumnList);
-      dispatchUpdatedSelections(defaultSelections);
+      dispatchUpdatedSelections(getDefaultSelections());
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filterColumnList]);
+  }, []);
 
   useEffect(() => {
-    if (totalResultCount) {
-      console.log('Totalcount updated');
-      dispatchUpdatedSelections({ page: 1 }, totalResultCount);
-    }
+    dispatch(
+      manageResultCountUpdate({
+        dataGridID,
+        paginationLimit,
+        limit,
+        totalResultCount,
+      })
+    );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [totalResultCount]);
 
-  const dispatchUpdatedSelections = (
-    updatedSelections,
-    updatedResultCount?: number
-  ) =>
+  const dispatchUpdatedSelections = (updatedSelections) =>
     dispatch(
       setGridSelections({
         dataGridID,
         paginationLimit,
         limit,
-        totalResultCount: updatedResultCount || totalResultCount,
         updatedSelections,
       })
     );
@@ -185,10 +170,8 @@ const DataGrid = ({
 
   const clearAllFilters = (e) => {
     e.stopPropagation();
-    const defaultFilterSelections =
-      getDefaultFilterSelections(filterColumnList);
     onAttrChange({
-      selectedFilters: defaultFilterSelections,
+      selectedFilters: {},
       searchString,
       searchColumnList,
       page: 1,
@@ -196,7 +179,7 @@ const DataGrid = ({
     });
     dispatchUpdatedSelections({
       page: 1,
-      selectedFilters: defaultFilterSelections,
+      selectedFilters: {},
     });
   };
 
@@ -209,6 +192,8 @@ const DataGrid = ({
           }
         : selectedFilters;
 
+    // This complete comdition is added because react-datepicker triggers for both start and end date selection
+    // and we do not want to notify the parent component if only one date is selected.
     if (
       filterType !== GRID_FILTER_TYPE.DATE ||
       (updatedValue.start && updatedValue.end) ||

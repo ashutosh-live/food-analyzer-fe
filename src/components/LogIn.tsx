@@ -94,6 +94,7 @@ const SignIn = () => {
                 type="text"
                 name="email"
                 placeholder="Email*"
+                autoComplete="email"
               />
               {errorMsg && authStatus === SERVICE_STATUS.FAILED && (
                 <div className="tooltip-custom">
@@ -107,6 +108,7 @@ const SignIn = () => {
                 type={showPassword ? 'text' : 'password'}
                 name="password"
                 placeholder="Password*"
+                autoComplete="current-password"
               />
               <img
                 onClick={passwordToggle}

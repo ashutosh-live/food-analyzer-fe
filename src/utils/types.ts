@@ -102,11 +102,13 @@ export type GridSettings = {
 };
 
 // BE MAPPING
-export type GridData = {
-  page: number;
-  totalResultCount: number;
-  rowList: GridRow[];
-};
+export type GridData =
+  | {
+      page: number;
+      totalResultCount: number;
+      rowList: GridRow[];
+    }
+  | Record<string, never>;
 
 export interface PlantImage {
   default: number;

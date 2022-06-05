@@ -125,47 +125,56 @@ const DataGridRecords = ({
             </tr>
           </thead>
           <tbody>
-            {rowList?.map((rowItem) => (
-              <tr
-                key={rowItem.id}
-                className={onRowClick ? 'clickable' : ''}
-                onClick={() => onRowClick && onRowClick(rowItem)}
-              >
-                {onRowsSelect && (
-                  <td>
-                    <div className="checkbox">
-                      <input type="checkbox" name="" id="one" value="" />
-                      <label htmlFor="one"></label>
-                    </div>
-                  </td>
-                )}
-                {headerList.map((headerItem) => (
-                  <DataGridCell
-                    key={headerItem}
-                    className={
-                      stylesMap[
-                        `${headerItem}_${rowItem.data[headerItem]?.label} `
-                      ]
-                    }
-                    customColumns={customColumns}
-                    cellData={rowItem.data[headerItem]}
-                    headerItem={headerItem}
-                    dateFormat={dateFormat}
-                  />
-                ))}
-                {onRowEdit && (
-                  <td>
-                    <Link
-                      to=""
-                      className="btnSmall"
-                      onClick={() => onRowEdit(rowItem)}
+            {rowList && (
+              <>
+                {rowList.length > 0 ? (
+                  rowList?.map((rowItem, index) => (
+                    <tr
+                      key={`${rowItem.id}-${index}`}
+                      className={onRowClick ? 'clickable' : ''}
+                      onClick={() => onRowClick && onRowClick(rowItem)}
                     >
-                      Edit
-                    </Link>
-                  </td>
+                      {onRowsSelect && (
+                        <td>
+                          <div className="checkbox">
+                            <input type="checkbox" name="" id="one" value="" />
+                            <label htmlFor="one"></label>
+                          </div>
+                        </td>
+                      )}
+                      {headerList.map((headerItem) => (
+                        <DataGridCell
+                          key={headerItem}
+                          className={
+                            stylesMap[
+                              `${headerItem}_${rowItem.data[headerItem]?.label} `
+                            ]
+                          }
+                          customColumns={customColumns}
+                          cellData={rowItem.data[headerItem]}
+                          headerItem={headerItem}
+                          dateFormat={dateFormat}
+                        />
+                      ))}
+                      {onRowEdit && (
+                        <td>
+                          <Link
+                            to=""
+                            className="btnSmall"
+                            onClick={() => onRowEdit(rowItem)}
+                          >
+                            Edit
+                          </Link>
+                        </td>
+                      )}
+                    </tr>
+                  ))
+                ) : (
+                  <div>No Records found</div>
                 )}
-              </tr>
-            ))}
+              </>
+            )}
+            {}
           </tbody>
         </table>
         {totalResultCount > limit && (

@@ -5,9 +5,9 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { GRID_FILTER_TYPE, SORT_ORDER } from '../utils/types';
 
 const pickPageNums = (
-  paginationLimit,
-  totalResultCount,
-  limit,
+  paginationLimit: number,
+  totalResultCount = 0,
+  limit: number,
   currentPage = 1,
   selectedPage = 1
 ) => {
@@ -39,6 +39,7 @@ const pickPageNums = (
 type SingleDataGridState = {
   page: number;
   pageNums: number[];
+  totalResultCount: number;
   searchString: string;
   showFilters: boolean;
   selectedFilters: Record<
@@ -69,7 +70,31 @@ export const dataGridSlice = createSlice({
   initialState,
   reducers: {
     removeGridSelections: (state, action: PayloadAction<string>) => {
-      delete state[action.payload]; // action.payload -> dataGridID
+      delete state[action.payload]; // action.payload -> dataGridID, not used as pf now.
+    },
+    manageResultCountUpdate: (state, action) => {
+      const { dataGridID, paginationLimit, limit, totalResultCount } =
+        action.payload;
+      if (
+        totalResultCount > -1 &&
+        state[dataGridID] &&
+        totalResultCount !== state[dataGridID].totalResultCount
+      ) {
+        const page = 1;
+        const pageNums = pickPageNums(
+          paginationLimit,
+          state[dataGridID]?.totalResultCount || totalResultCount,
+          limit,
+          state[dataGridID]?.page,
+          page
+        );
+        state[dataGridID] = {
+          ...state[dataGridID],
+          page,
+          pageNums,
+          totalResultCount,
+        };
+      }
     },
     setGridSelections: (state, action) => {
       const {
@@ -79,15 +104,13 @@ export const dataGridSlice = createSlice({
         dataGridID,
         updatedSelections,
       } = action.payload;
-      if (updatedSelections.page) {
-        updatedSelections.pageNums = pickPageNums(
-          paginationLimit,
-          totalResultCount,
-          limit,
-          state[dataGridID]?.page,
-          updatedSelections.page
-        );
-      }
+      updatedSelections.pageNums = pickPageNums(
+        paginationLimit,
+        state[dataGridID]?.totalResultCount || totalResultCount,
+        limit,
+        state[dataGridID]?.page,
+        updatedSelections.page
+      );
 
       state[dataGridID] = {
         ...(state[dataGridID] || {}),
@@ -97,7 +120,7 @@ export const dataGridSlice = createSlice({
   },
 });
 
-export const { removeGridSelections, setGridSelections } =
+export const { manageResultCountUpdate, setGridSelections } =
   dataGridSlice.actions;
 
 // The function below is called a thunk and allows us to perform async logic. It

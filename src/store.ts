@@ -19,7 +19,6 @@ import plantDetailReducer from './slices/plantDetail';
 import passwordReducer from './slices/password';
 import toastReducer from './slices/toast';
 import dataGridReducer from './slices/dataGrid';
-// ...
 
 const persistConfig = {
   key: 'root',

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import getTime from 'date-fns/getTime';
 
 import { useAppSelector, useAppDispatch } from '../../hooks';
 import {
@@ -43,7 +42,11 @@ const PlantsDashboard = () => {
     // Update the document title using the browser API
     dispatch(getPlantScoreList());
     dispatch(getPlantFilters());
-    dispatch(getPlantsGridData({}));
+    dispatch(
+      getPlantsGridData(
+        PLANT_GRID_SETTINGS.limit ? { limit: PLANT_GRID_SETTINGS.limit } : {}
+      )
+    );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -62,6 +65,9 @@ const PlantsDashboard = () => {
     } = val;
     const filters = {
       page,
+      ...(PLANT_GRID_SETTINGS.limit
+        ? { limit: PLANT_GRID_SETTINGS.limit }
+        : {}),
       ...(sortKey ? { sortKey, sortOrder } : {}),
       ...(searchString !== ''
         ? {
@@ -78,9 +84,7 @@ const PlantsDashboard = () => {
         return filterVal.start && filterVal.end
           ? {
               ...acc,
-              [filterKey]: `${getTime(filterVal.start)}-${getTime(
-                filterVal.end
-              )}`,
+              [filterKey]: `${filterVal.start}-${filterVal.end}`,
             }
           : acc;
       }, {}),

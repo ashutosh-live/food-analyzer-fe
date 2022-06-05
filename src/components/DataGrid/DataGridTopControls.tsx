@@ -4,9 +4,10 @@
 import { Link } from 'react-router-dom';
 import DatePicker from 'react-datepicker';
 import Select from 'react-select';
+import getTime from 'date-fns/getTime';
 
 import ImageLoader from '../ImageLoader';
-import type { GridSettings, GridData, GridFilter } from '../../utils/types';
+import type { GridSettings, GridFilter } from '../../utils/types';
 import { GRID_FILTER_TYPE } from '../../utils/types';
 
 interface DataGridTopControlsProps {
@@ -17,6 +18,17 @@ interface DataGridTopControlsProps {
   limit: number;
   // onExport?: (data: any) => void;
 }
+
+const areFiltersSelected = (selectedFilters) =>
+  !!Object.keys(selectedFilters).find((filterKey) => {
+    const { type, value } = selectedFilters[filterKey] || {};
+    if (type === GRID_FILTER_TYPE.SELECT && value) return true;
+
+    if (type === GRID_FILTER_TYPE.DATE && value?.start && value?.end)
+      return true;
+
+    return false;
+  });
 
 const DataGridTopControls = ({
   stylesMap,
@@ -42,12 +54,12 @@ const DataGridTopControls = ({
   };
 
   const handleDateChange = (dates, filter) => {
-    const { start, end } = selectedFilters[filter.id].value;
+    const { start, end } = selectedFilters[filter.id]?.value || {};
     if (dates || !start || !end) {
       const [updatedStart, updatedEnd] = dates || [null, null];
       handleAttrChange(filter.type, filter.id, {
-        start: updatedStart,
-        end: updatedEnd,
+        start: updatedStart ? getTime(updatedStart) : updatedStart,
+        end: updatedEnd ? getTime(updatedEnd) : updatedEnd,
       });
     }
   };
@@ -85,7 +97,7 @@ const DataGridTopControls = ({
                   <ImageLoader className="imghover" name="Filter-green.svg" />
                 </span>
                 <label>Filters</label>
-                {Object.keys(selectedFilters).length > 0 && (
+                {areFiltersSelected(selectedFilters) && (
                   <Link
                     to="#"
                     className="clearFilter"
@@ -100,7 +112,7 @@ const DataGridTopControls = ({
               </button>
             </div>
           )}
-          {showResult && (
+          {showResult && totalResultCount > -1 && (
             <div className="totalResults">
               <span>{totalResultCount} Results</span>
             </div>
@@ -228,7 +240,7 @@ const DataGridTopControls = ({
                     onChange={(selectedOption) =>
                       handleSelectChange(selectedOption, gridFilter)
                     }
-                    value={selectedFilters[gridFilter.id].value}
+                    value={selectedFilters[gridFilter.id]?.value || null}
                     isClearable
                     isSearchable={false}
                   />
@@ -240,14 +252,15 @@ const DataGridTopControls = ({
                 >
                   <label>{gridFilter.label}</label>
                   <DatePicker
-                    selected={selectedFilters[gridFilter.id].value.start}
+                    selected={selectedFilters[gridFilter.id]?.value?.start}
                     onChange={(dates) => handleDateChange(dates, gridFilter)}
-                    startDate={selectedFilters[gridFilter.id].value.start}
-                    endDate={selectedFilters[gridFilter.id].value.end}
+                    startDate={selectedFilters[gridFilter.id]?.value?.start}
+                    endDate={selectedFilters[gridFilter.id]?.value?.end}
                     maxDate={new Date()}
                     placeholderText="Select date range"
                     onCalendarClose={() => handleDateChange(null, gridFilter)}
                     selectsRange
+                    isClearable
                   />
                 </li>
               )
