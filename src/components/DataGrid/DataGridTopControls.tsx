@@ -198,7 +198,9 @@ const DataGridTopControls = ({
                   </span>
                 </Link>
                 <span>{`${(page - 1) * limit + 1}-${
-                  (page - 1) * limit + currentRowCount
+                  page * limit > totalResultCount
+                    ? totalResultCount
+                    : page * limit
                 } results`}</span>
                 <Link
                   to=""
