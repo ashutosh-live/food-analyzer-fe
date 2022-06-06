@@ -8,6 +8,7 @@ import {
   getPlantData,
   savePlantData,
   savePlantImages,
+  setDefaultPlantImage,
 } from '../../slices/plantDetail';
 
 import ImageLoader from '../ImageLoader';
@@ -58,12 +59,14 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
     });
   };
 
+  //Function to update plant details
   const saveRecord = () => {
     dispatch(savePlantData(plantsFormData, plantId));
   };
 
   if (!plantsData || !plantsData.commonName) return <div />;
 
+  //Function to upload plant images
   const uploadImage = (event: React.ChangeEvent<HTMLInputElement>) => {
     const formdata = new FormData();
     [...event.currentTarget.files].forEach((file) => {
@@ -76,10 +79,22 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
     setShowModal(!showModal);
   };
 
-  const deleteImage = (imageId : string) => {
-    console.log(imageId);
-    dispatch(deletePlantImage(imageId));
-  }
+  //Function to delete plant image
+  const deleteImage = (imageId: number) => {
+    const plantIdNum = +(plantId || 0);
+    dispatch(
+      deletePlantImage(imageId, () => {
+        dispatch(getPlantData(plantIdNum));
+      })
+    );
+  };
+
+  //Function to set default plant image
+  const setDefaultImage = () => {
+    const plantIdNum = +(plantId || 0);
+    dispatch(setDefaultPlantImage(plantIdNum, imageId));
+  };
+
   return (
     <>
       <div className="row">
@@ -273,14 +288,25 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                 <ul className="slides">
                   <Carousel width={204} thumbWidth={167}>
                     {plantsData.plantsImages?.map((plantImage) => (
-                      <div key={plantImage.filePath}>
+                      <div key={plantImage.plantImageId}>
                         <img
                           src={`${process.env.IMAGE_PATH}${plantsData.id}/${plantImage.filePath}`}
                           alt={plantImage.fileName}
                         />
                         <div className="tagsSet">
-                          <Link to="#" onClick={() => deleteImage('12345')}>Remove</Link>
-                          <Link to="#" className="defaultBtn">
+                          <Link
+                            to="#"
+                            onClick={() => deleteImage(plantImage.plantImageId)}
+                          >
+                            Remove
+                          </Link>
+                          <Link
+                            to="#"
+                            className="defaultBtn"
+                            onClick={() =>
+                              setDefaultImage(plantImage.plantImageId)
+                            }
+                          >
                             Set as default
                           </Link>
                         </div>
