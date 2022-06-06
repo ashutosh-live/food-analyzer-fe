@@ -9,11 +9,11 @@ import {
 } from '../../slices/plant';
 import { PLANT_GRID_SETTINGS } from '../../utils/constants';
 import DashboardScore from '../DashboardScore';
-import DataGrid from '../DataGrid';
+import DataGrid, { computeFilters } from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
 import ImageLoader from '../ImageLoader';
 
-import { GRID_FILTER_TYPE } from '../../utils/types';
+import { GRID_FILTER_TYPE, SORT_ORDER } from '../../utils/types';
 
 const addValueKeyTmp = (fObj) =>
   Object.keys(fObj).reduce(
@@ -27,6 +27,41 @@ const addValueKeyTmp = (fObj) =>
     {}
   );
 
+const getGridFilterSelection = ({
+  page = 1,
+  sortKey = null,
+  sortOrder = SORT_ORDER.NONE,
+  searchString = '',
+  selectedFilters = {},
+  searchColumnList = computeFilters(PLANT_GRID_SETTINGS.filterList)
+    .searchColumnList,
+}) => {
+  const filters = {
+    page,
+    ...(PLANT_GRID_SETTINGS.limit ? { limit: PLANT_GRID_SETTINGS.limit } : {}),
+    ...(sortKey ? { sortKey, sortOrder } : {}),
+    ...(searchString !== ''
+      ? {
+          searchColumnList: searchColumnList.map(({ id }) => id),
+          searchString,
+        }
+      : {}),
+    ...Object.keys(selectedFilters).reduce((acc, filterKey) => {
+      const { type: filterType, value: filterVal } = selectedFilters[filterKey];
+      if (filterType === GRID_FILTER_TYPE.SELECT) {
+        return filterVal ? { ...acc, [filterKey]: filterVal.value } : acc;
+      }
+      return filterVal.start && filterVal.end
+        ? {
+            ...acc,
+            [filterKey]: `${filterVal.start}-${filterVal.end}`,
+          }
+        : acc;
+    }, {}),
+  };
+  return filters;
+};
+
 const PlantsDashboard = () => {
   const [isActive, setActive] = useState(true);
   const taskScoreList = useAppSelector((state) => state.plant.taskScoreList);
@@ -34,6 +69,9 @@ const PlantsDashboard = () => {
     (state) => state.plant.plantsFilterOptions
   );
   const plantsGridData = useAppSelector((state) => state.plant.plantsGridData);
+  const dataGridSelections =
+    useAppSelector((state) => state.dataGrid[PLANT_GRID_SETTINGS.dataGridID]) ||
+    {};
 
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
@@ -42,11 +80,7 @@ const PlantsDashboard = () => {
     // Update the document title using the browser API
     dispatch(getPlantScoreList());
     dispatch(getPlantFilters());
-    dispatch(
-      getPlantsGridData(
-        PLANT_GRID_SETTINGS.limit ? { limit: PLANT_GRID_SETTINGS.limit } : {}
-      )
-    );
+    dispatch(getPlantsGridData(getGridFilterSelection(dataGridSelections)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -55,41 +89,7 @@ const PlantsDashboard = () => {
   };
 
   const handleGridAttrChange = (val) => {
-    const {
-      page,
-      sortKey,
-      sortOrder,
-      searchString,
-      searchColumnList,
-      selectedFilters,
-    } = val;
-    const filters = {
-      page,
-      ...(PLANT_GRID_SETTINGS.limit
-        ? { limit: PLANT_GRID_SETTINGS.limit }
-        : {}),
-      ...(sortKey ? { sortKey, sortOrder } : {}),
-      ...(searchString !== ''
-        ? {
-            searchColumnList: searchColumnList.map(({ id }) => id),
-            searchString,
-          }
-        : {}),
-      ...Object.keys(selectedFilters).reduce((acc, filterKey) => {
-        const { type: filterType, value: filterVal } =
-          selectedFilters[filterKey];
-        if (filterType === GRID_FILTER_TYPE.SELECT) {
-          return filterVal ? { ...acc, [filterKey]: filterVal.value } : acc;
-        }
-        return filterVal.start && filterVal.end
-          ? {
-              ...acc,
-              [filterKey]: `${filterVal.start}-${filterVal.end}`,
-            }
-          : acc;
-      }, {}),
-    };
-    dispatch(getPlantsGridData(filters));
+    dispatch(getPlantsGridData(getGridFilterSelection(val)));
   };
 
   const handleRowClick = (rowItem) => {

@@ -202,6 +202,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
   ],
 };
 export const PLANT_DETAIL_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'plant-detail-data-grid',
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_Pending: 'btn-pending',

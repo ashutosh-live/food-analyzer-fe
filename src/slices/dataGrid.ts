@@ -2,7 +2,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 // import type { RootState, AppDispatch } from '../store';
 
-import { GRID_FILTER_TYPE, SORT_ORDER } from '../utils/types';
+import { GRID_FILTER_TYPE, SORT_ORDER, GridFilter } from '../utils/types';
 
 const pickPageNums = (
   paginationLimit: number,
@@ -42,6 +42,7 @@ type SingleDataGridState = {
   totalResultCount: number;
   searchString: string;
   showFilters: boolean;
+  searchColumnList: GridFilter[];
   selectedFilters: Record<
     string,
     {
@@ -83,7 +84,7 @@ export const dataGridSlice = createSlice({
         const page = 1;
         const pageNums = pickPageNums(
           paginationLimit,
-          state[dataGridID]?.totalResultCount || totalResultCount,
+          totalResultCount,
           limit,
           state[dataGridID]?.page,
           page

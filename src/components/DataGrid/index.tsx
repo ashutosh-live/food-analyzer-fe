@@ -40,9 +40,9 @@ interface DataGridPropsTypeTwo extends DataGridBaseProps {
 
 type DataGridProps = DataGridPropsTypeOne | DataGridPropsTypeTwo;
 
-const computeFilters = (
+export const computeFilters = (
   filterList: GridSettings['filterList'] = [],
-  filterOptionsMap: GridFilterOptionsMap
+  filterOptionsMap: GridFilterOptionsMap = {}
 ) => {
   const searchColumnList: GridFilter[] = [];
   const filterColumnList: GridFilter[] = [];
