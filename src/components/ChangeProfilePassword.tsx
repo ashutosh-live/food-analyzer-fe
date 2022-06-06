@@ -133,7 +133,6 @@ const ChangeProfilePassword = () => {
             />
             {passwordError && passwordError.currentPassword && (
               <div className="tooltip-custom">
-                <ImageLoader className="closeIcon" name="cross-white.svg" />
                 <span className="tooltiptext">
                   {passwordError.currentPassword}
                 </span>
@@ -151,7 +150,6 @@ const ChangeProfilePassword = () => {
             />
             {passwordError && passwordError.newPassword && (
               <div className="tooltip-custom">
-                <ImageLoader className="closeIcon" name="cross-white.svg" />
                 <span className="tooltiptext">{passwordError.newPassword}</span>
               </div>
             )}
@@ -167,7 +165,6 @@ const ChangeProfilePassword = () => {
             />
             {passwordError && passwordError.confirmPassword && (
               <div className="tooltip-custom">
-                <ImageLoader className="closeIcon" name="cross-white.svg" />
                 <span className="tooltiptext">
                   {passwordError.confirmPassword}
                 </span>
