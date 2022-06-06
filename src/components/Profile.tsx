@@ -100,7 +100,7 @@ const Profile = () => {
             <form onSubmit={handleProfileUpdate}>
               <ul className="profile-Listing">
                 <li className="colHalf">
-                  <label>First name</label>
+                  <label htmlFor="firstName">First name</label>
                   <input
                     type="text"
                     name="firstName"
@@ -108,7 +108,7 @@ const Profile = () => {
                   />
                 </li>
                 <li className="colHalf">
-                  <label>Last name</label>
+                  <label htmlFor="lastName">Last name</label>
                   <input
                     type="text"
                     name="lastName"
@@ -116,7 +116,7 @@ const Profile = () => {
                   />
                 </li>
                 <li className="colHalf">
-                  <label>Email</label>
+                  <label htmlFor="email">Email</label>
                   <input
                     type="text"
                     name="email"
@@ -125,7 +125,7 @@ const Profile = () => {
                   />
                 </li>
                 <li className="colHalf">
-                  <label>Phone</label>
+                  <label htmlFor="phone">Phone</label>
                   <input
                     type="number"
                     name="phone"
@@ -133,7 +133,7 @@ const Profile = () => {
                   />
                 </li>
                 <li>
-                  <label>Address</label>
+                  <label htmlFor="address">Address</label>
                   <textarea
                     name="address"
                     defaultValue={userDetails?.address || ''}
