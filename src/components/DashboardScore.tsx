@@ -8,7 +8,7 @@ type TaskScoreCardProps = {
   cardStatus: string;
   cardIcon: string;
   cardScore: number;
-  cardProgress: string | number;
+  //cardProgress: string | number;
 };
 
 type DashboardScoreProps = {
@@ -20,7 +20,7 @@ const TaskScoreCard = ({
   cardStatus,
   cardIcon,
   cardScore,
-  cardProgress,
+  //cardProgress,
 }: TaskScoreCardProps) => (
   <div className={`blockSection ${cardType}`}>
     <div className="block-first">
@@ -57,7 +57,7 @@ const DashboardScore = ({ taskScoreList }: DashboardScoreProps) => (
           cardStatus={STATUS}
           cardIcon={ICON}
           cardScore={dataItem?.count || 0}
-          cardProgress={dataItem?.percentage || 0}
+          //cardProgress={dataItem?.percentage || 0}
         />
       );
     })}
