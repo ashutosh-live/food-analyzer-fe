@@ -111,6 +111,7 @@ export type GridData =
   | Record<string, never>;
 
 export interface PlantImage {
+  plantImageId: number;
   default: number;
   fileName: string;
   filePath: string;
