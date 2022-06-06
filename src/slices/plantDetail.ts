@@ -157,11 +157,32 @@ export const getLookUp = () => async (dispatch: AppDispatch) => {
 export const savePlantFuncationlity =
   (
     functionalityFormData: PlantFunctionality,
+    plantId: number,
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    functionalityFormData.plantId = plantId;
+    const response = await PlantDetailService.savePlantFunctionality(
+      functionalityFormData
+    );
+    if (!response.status) {
+      dispatch(getPlantDataFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(updatePlantDataSucceeded());
+      callback();
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
+
+export const updatePlantFuncationlity =
+  (
+    functionalityFormData: PlantFunctionality,
     plantFunctionalityId: number,
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
-    const response = await PlantDetailService.savePlantFunctionality(
+    const response = await PlantDetailService.updatePlantFunctionality(
       functionalityFormData,
       plantFunctionalityId
     );
@@ -174,5 +195,4 @@ export const savePlantFuncationlity =
       dispatch(toastNotifySucess(response.message));
     }
   };
-
 export default plantDetailSlice.reducer;

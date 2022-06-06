@@ -12,6 +12,7 @@ import {
   getPlantFunctionalities,
   getLookUp,
   savePlantFuncationlity,
+  updatePlantFuncationlity,
 } from '../../slices/plantDetail';
 
 interface FunctionlitiesProp {
@@ -64,6 +65,7 @@ const Functionalities = ({ plantId }: FunctionlitiesProp) => {
 
   const handleToggle = () => {
     setShowAddFunctionality(!showAddFunctionality);
+    setFunctionalityFormData('');
   };
 
   const handleEditClick = (rowItem: GridRow) => {
@@ -80,8 +82,6 @@ const Functionalities = ({ plantId }: FunctionlitiesProp) => {
       ...functionalityFormData,
       [selectID]: selectedOption.value,
     });
-    console.log('1');
-    console.log(functionalityFormData);
   };
   const handleFormChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -92,11 +92,24 @@ const Functionalities = ({ plantId }: FunctionlitiesProp) => {
     });
   };
 
-  //Save/Update Plant Functionality
-  const saveRecord = () => {
+  //Save-Update Plant Functionality
+  const updateFunctionality = () => {
     const plantIdNum = +(plantId || 0);
     dispatch(
-      savePlantFuncationlity(functionalityFormData, plantFunctionlityId, () => {
+      updatePlantFuncationlity(
+        functionalityFormData,
+        plantFunctionlityId,
+        () => {
+          dispatch(getPlantFunctionalities(plantIdNum));
+          handleToggle();
+        }
+      )
+    );
+  };
+  const savePlantFunctionality = () => {
+    const plantIdNum = +(plantId || 0);
+    dispatch(
+      savePlantFuncationlity(functionalityFormData, plantIdNum, () => {
         dispatch(getPlantFunctionalities(plantIdNum));
         handleToggle();
       })
@@ -140,50 +153,6 @@ const Functionalities = ({ plantId }: FunctionlitiesProp) => {
                       />
                     </span>
                   </li>
-                  <li className="topAlign">
-                    <label htmlFor="explanation">Explanation</label>
-                    <span>
-                      <textarea
-                        name="explanation"
-                        value={functionalityFormData?.explanation || ''}
-                        onChange={handleFormChange}
-                      ></textarea>
-                    </span>
-                  </li>
-                  <li>
-                    <label className="lineHeight" htmlFor="bio-active">
-                      Bio Active
-                      <br />
-                      Component
-                    </label>
-                    <span>
-                      <input
-                        type="text"
-                        name="bio-active"
-                        defaultValue={
-                          functionalityFormData?.bioActiveCompounds || ''
-                        }
-                        onChange={handleFormChange}
-                      />
-                    </span>
-                  </li>
-                  <li>
-                    <label htmlFor="plantPart">Plant Part</label>
-                    <span>
-                      <Select
-                        name="plantPart"
-                        options={plantPartOptions}
-                        onChange={(selectedOption) =>
-                          handleSelectChange('plantPart', selectedOption)
-                        }
-                        value={plantPartOptions.filter(
-                          (obj) => obj.value === functionalityFormData.plantPart
-                        )}
-                      />
-                    </span>
-                  </li>
-                </ul>
-                <ul className="formListing">
                   <li>
                     <label htmlFor="source">Source</label>
                     <span>
@@ -200,11 +169,55 @@ const Functionalities = ({ plantId }: FunctionlitiesProp) => {
                     </span>
                   </li>
                   <li>
-                    <label htmlFor="source-link">Source link</label>
+                    <label className="lineHeight" htmlFor="bioActiveCompounds">
+                      Bio Active
+                      <br />
+                      Compounds
+                    </label>
                     <span>
                       <input
                         type="text"
-                        name="source-link"
+                        name="bioActiveCompounds"
+                        defaultValue={
+                          functionalityFormData?.bioActiveCompounds || ''
+                        }
+                        onChange={handleFormChange}
+                      />
+                    </span>
+                  </li>
+                  <li className="topAlign">
+                    <label htmlFor="explanation">Explanation</label>
+                    <span>
+                      <textarea
+                        name="explanation"
+                        value={functionalityFormData?.explanation || ''}
+                        onChange={handleFormChange}
+                      ></textarea>
+                    </span>
+                  </li>
+                </ul>
+                <ul className="formListing">
+                  <li>
+                    <label htmlFor="plantPart">Plant Part</label>
+                    <span>
+                      <Select
+                        name="plantPart"
+                        options={plantPartOptions}
+                        onChange={(selectedOption) =>
+                          handleSelectChange('plantPart', selectedOption)
+                        }
+                        value={plantPartOptions.filter(
+                          (obj) => obj.value === functionalityFormData.plantPart
+                        )}
+                      />
+                    </span>
+                  </li>
+                  <li>
+                    <label htmlFor="sourceLink">Source link</label>
+                    <span>
+                      <input
+                        type="text"
+                        name="sourceLink"
                         defaultValue={functionalityFormData?.sourceLink || ''}
                         onChange={handleFormChange}
                       />
@@ -229,7 +242,15 @@ const Functionalities = ({ plantId }: FunctionlitiesProp) => {
                   </Link>
                 </li>
                 <li>
-                  <Link to="#" className="active" onClick={saveRecord}>
+                  <Link
+                    to="#"
+                    className="active"
+                    onClick={
+                      plantFunctionlityId
+                        ? updateFunctionality
+                        : savePlantFunctionality
+                    }
+                  >
                     Add Functionaliy
                   </Link>
                 </li>
