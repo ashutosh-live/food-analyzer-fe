@@ -1,16 +1,22 @@
 import { useEffect } from 'react';
 
-import { clearError, forgotPassword, loginFailed, logout } from '../slices/auth';
+import {
+  clearError,
+  forgotPassword,
+  loginFailed,
+  logout,
+} from '../slices/auth';
 import { useAppDispatch, useAppSelector } from '../hooks';
 
 import Copyright from './Copyright';
 import ImageLoader from './ImageLoader';
 import { Link } from 'react-router-dom';
+import { validateEmail } from '../utils/validation';
 
 const ForgotPassword = () => {
-  const authStatus = useAppSelector((state) => state.auth.status);
+  // const authStatus = useAppSelector((state) => state.auth.status);
   const errorMsg = useAppSelector((state) => state.auth.errorMsg);
-  const successMsg = useAppSelector((state) => state.auth.successMsg);
+  // const successMsg = useAppSelector((state) => state.auth.successMsg);
   const dispatch = useAppDispatch();
 
   useEffect(() => {
@@ -24,9 +30,7 @@ const ForgotPassword = () => {
     const data = new FormData(event.currentTarget);
     const email = data.get('email') as string;
 
-    const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
-
-    if (!emailRegex.test(email)) {
+    if (!validateEmail(email)) {
       dispatch(loginFailed('Please enter a valid email'));
     } else {
       dispatch(forgotPassword(email));
@@ -34,9 +38,8 @@ const ForgotPassword = () => {
   };
 
   const handleEmail = (event: React.FocusEvent<HTMLInputElement>) => {
-    let email = event.target.value;
-    const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
-    if (!emailRegex.test(email)) {
+    const email = event.target.value;
+    if (!validateEmail(email)) {
       dispatch(loginFailed('Please enter a valid email'));
     } else {
       dispatch(clearError());
@@ -46,44 +49,47 @@ const ForgotPassword = () => {
   return (
     <>
       <div className="mainBg-Section">
-      <ImageLoader name="bg-main.jpg" className="fixedBg" />
+        <ImageLoader name="bg-main.jpg" className="fixedBg" />
         <div className="loginBg-shapes">
-        <ImageLoader name="shape.svg" />
-        </div>	
-        <div className="loginConatiner">		
+          <ImageLoader name="shape.svg" />
+        </div>
+        <div className="loginConatiner">
           <form className="loginSection" onSubmit={handleSubmit}>
-              <h2 className="loginHead">Forgot Password?</h2>
-              <p className="forgotInfo">Please, enter your email address, you will receive a link to create a new password via email.</p>
-              <ul className="login-form">
-                  <li>
-                    <input 
-                    className={
-                      errorMsg 
-                      ? `error-Danger`
-                      : ''
-                    } 
-                    type="text" 
-                    name="email"
-                    placeholder="Email address" 
-                    onBlur={handleEmail}
-                  />
+            <h2 className="loginHead">Forgot Password?</h2>
+            <p className="forgotInfo">
+              Please, enter your email address, you will receive a link to
+              create a new password via email.
+            </p>
+            <ul className="login-form">
+              <li>
+                <input
+                  className={errorMsg ? `error-Danger` : ''}
+                  type="text"
+                  name="email"
+                  placeholder="Email address"
+                  onBlur={handleEmail}
+                />
 
-                  {errorMsg && (
-                    <div className="tooltip-custom">
-                      <ImageLoader className="closeIcon" name="cross-white.svg" />
-                      <span className="tooltiptext">{errorMsg}</span>
-                    </div>
-                  )}
-                  </li>
-                  <li>
-                    <Link to="/login" className="forgotPass" >Back to Login</Link>
-                  </li> 		       		        
-              </ul>
-              <div className="btnSet">
-                  <button type="submit" className="btn btn-big">Send</button>
-                </div>
-          </form> 
-          <Copyright/>    		 		
+                {errorMsg && (
+                  <div className="tooltip-custom">
+                    <ImageLoader className="closeIcon" name="cross-white.svg" />
+                    <span className="tooltiptext">{errorMsg}</span>
+                  </div>
+                )}
+              </li>
+              <li>
+                <Link to="/login" className="forgotPass">
+                  Back to Login
+                </Link>
+              </li>
+            </ul>
+            <div className="btnSet">
+              <button type="submit" className="btn btn-big">
+                Send
+              </button>
+            </div>
+          </form>
+          <Copyright />
         </div>
       </div>
     </>

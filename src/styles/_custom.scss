@@ -94,7 +94,7 @@ textarea {
     box-shadow:none;
 }
 .error-Danger {
-    border-color: #D41C26 !important;
+    border: 2px solid #D41C27 !important;
     color: #D41C26 !important;
     &:focus {
         border-color: #D41C26 !important;
@@ -204,7 +204,7 @@ textarea {
     .tooltiptext {
         color: #fff;
         text-align: left;
-        padding: 5px 15px 5px 35px;
+        padding: 5px 15px 5px 15px;
         color: #FFFFFF;
         font-size: 12px;
         font-weight: bold;
@@ -413,4 +413,95 @@ select {
     input[type="radio"]:checked+label::before {
         display: none;
     }
+}
+
+.css-b62m3t-container{
+    width:322px;
+}
+.css-1s2u09g-control, .css-1pahdxg-control{
+    width: 100%!important;
+    max-width: 321px!important;
+    min-height: 38px!important;
+    height: 38px!important;
+    box-shadow: none!important;
+    -webkit-box-shadow: none!important;
+    -moz-box-shadow: none!important;
+    font-size: 0.75rem!important;
+    font-weight: bold!important;
+    letter-spacing: 0!important;
+    color: #73788E!important;
+    line-height: 20px!important;
+    border-radius: 4px!important;
+    -webkit-border-radius: 4px!important;
+    -moz-border-radius: 4px!important;
+    border: none!important;    
+    padding:0px!important;
+    box-sizing: border-box!important;
+    background-color: #F5F5FA!important;
+    outline: none!important;
+}
+.css-319lph-ValueContainer{
+    height: 38px!important; 
+    padding:0px 10px!important;
+}
+.css-1okebmr-indicatorSeparator{
+    margin-left: 0px!important;
+    width: 1px!important;
+}
+.css-1f43avz-a11yText-A11yText{
+    margin-left: 0px!important;
+    width: 1px!important;   
+}
+.css-14el2xx-placeholder{
+    margin:0px!important;
+}
+.css-6j8wv5-Input {
+    margin: 0!important;
+    padding-bottom: 0!important;
+    padding-top: 0!important;
+    color: #73788E!important;
+}
+.css-1okebmr-indicatorSeparator{
+    display:none!important; 
+}
+.css-6j8wv5-Input input{
+   color: #73788E!important; 
+}
+.css-qc6sy-singleValue{
+   color: #73788E!important;    
+}
+.css-26l3qy-menu{
+    margin-top:0px!important;
+    border: 1px solid #E9E9E9!important;  
+    border-radius: 0 0 4px 4px!important;
+    box-shadow:none!important;  
+    border-top:none!important;  
+}
+.css-1n7v3ny-option{ 
+    color: #6EB724!important;
+    font-size: 16px!important;
+    letter-spacing: 0!important;
+    line-height: 20px!important;
+    display: block!important;
+    background-color: #fff!important;
+    cursor:pointer!important;
+}
+.css-yt9ioa-option{
+    color: #6C7789!important;
+    cursor:pointer!important;
+    font-size: 16px!important;
+    letter-spacing: 0!important;
+    line-height: 20px!important;
+    display: block!important;
+    background-color: #fff!important;   
+}
+.css-4ljt47-MenuList{
+    max-height: 300px!important;
+    overflow-y: auto!important;
+    padding-bottom: 0!important;
+    padding-top: 0!important;
+}
+.css-9gakcf-option{
+    background:#7FB541!important;
+    color: #fff!important;
 }

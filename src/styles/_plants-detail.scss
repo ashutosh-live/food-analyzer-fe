@@ -178,7 +178,14 @@
                 position: relative;
                 align-items: center;
                 margin-bottom: 25px;
-
+                .tooltip-custom{
+                    position: absolute;
+                    right: 180px;
+                    top: 0;
+                    span{
+                        margin:0px;
+                    }
+                }
                 label {
                     width: 110px;
                     position: absolute;
