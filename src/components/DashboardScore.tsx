@@ -8,7 +8,7 @@ type TaskScoreCardProps = {
   cardStatus: string;
   cardIcon: string;
   cardScore: number;
-  cardProgress: string | number;
+  //cardProgress: string | number;
 };
 
 type DashboardScoreProps = {
@@ -20,14 +20,14 @@ const TaskScoreCard = ({
   cardStatus,
   cardIcon,
   cardScore,
-  cardProgress,
+  //cardProgress,
 }: TaskScoreCardProps) => (
   <div className={`blockSection ${cardType}`}>
     <div className="block-first">
       <div className="iconSet">
         <ImageLoader className="imgFirst img-fluid" name={cardIcon} />
       </div>
-      <div className="count">
+      {/* <div className="count">
         <span>
           <ImageLoader
             className="imgFirst img-fluid"
@@ -37,7 +37,7 @@ const TaskScoreCard = ({
         <label className={cardProgress < 50 ? 'warn' : ''}>
           {cardProgress}%
         </label>
-      </div>
+      </div> */}
       <div className="blockHead">
         <span>{cardStatus}</span>
         <h2>{cardScore}</h2>
@@ -57,7 +57,7 @@ const DashboardScore = ({ taskScoreList }: DashboardScoreProps) => (
           cardStatus={STATUS}
           cardIcon={ICON}
           cardScore={dataItem?.count || 0}
-          cardProgress={dataItem?.percentage || 0}
+          //cardProgress={dataItem?.percentage || 0}
         />
       );
     })}
