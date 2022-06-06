@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { useEffect, useCallback } from 'react';
+import _debounce from 'lodash/debounce';
 
 import type {
   GridSettings,
@@ -148,8 +149,20 @@ const DataGrid = ({
   const toggleFilters = () =>
     dispatchUpdatedSelections({ showFilters: !showFilters });
 
-  const setSearchString = (updatedSearchString: string) =>
-    dispatchUpdatedSelections({ searchString: updatedSearchString });
+  const handleSearch = useCallback(
+    _debounce((updatedSearchString: string) => {
+      dispatchUpdatedSelections({ searchString: updatedSearchString, page: 1 });
+
+      onAttrChange({
+        selectedFilters,
+        searchString: updatedSearchString,
+        searchColumnList,
+        page: 1,
+        ...(sortKey ? { sortKey, sortOrder } : {}),
+      });
+    }, 100),
+    []
+  );
 
   const handlePageChange = (updatedPage: number) => {
     if (
@@ -184,15 +197,12 @@ const DataGrid = ({
   };
 
   const handleAttrChange = (filterType, filterID, updatedValue) => {
-    const updatedFilterSelections =
-      filterType !== GRID_FILTER_TYPE.SEARCH
-        ? {
-            ...selectedFilters,
-            [filterID]: { type: filterType, value: updatedValue },
-          }
-        : selectedFilters;
+    const updatedFilterSelections = {
+      ...selectedFilters,
+      [filterID]: { type: filterType, value: updatedValue },
+    };
 
-    // This complete comdition is added because react-datepicker triggers for both start and end date selection
+    // This complete condition is added because react-datepicker triggers for both start and end date selection
     // and we do not want to notify the parent component if only one date is selected.
     if (
       filterType !== GRID_FILTER_TYPE.DATE ||
@@ -209,8 +219,7 @@ const DataGrid = ({
 
       dispatchUpdatedSelections({ page: 1 });
     }
-    if (filterType !== GRID_FILTER_TYPE.SEARCH)
-      dispatchUpdatedSelections({ selectedFilters: updatedFilterSelections });
+    dispatchUpdatedSelections({ selectedFilters: updatedFilterSelections });
   };
 
   const handleColumnSort = (
@@ -250,7 +259,7 @@ const DataGrid = ({
         selectedFilters={selectedFilters}
         onExport={onExport}
         toggleFilters={toggleFilters}
-        setSearchString={setSearchString}
+        handleSearch={handleSearch}
         handleAttrChange={handleAttrChange}
         handlePageChange={handlePageChange}
         clearAllFilters={clearAllFilters}

@@ -48,7 +48,7 @@ const DataGridTopControls = ({
   clearAllFilters,
   filterColumnList,
   toggleFilters,
-  setSearchString,
+  handleSearch,
   handleAttrChange,
   handlePageChange,
 }: DataGridTopControlsProps) => {
@@ -79,14 +79,26 @@ const DataGridTopControls = ({
                 placeholder={`Search ${searchColumnList
                   .map((searchColumn: GridFilter) => searchColumn.label)
                   .join(', ')}`}
-                onChange={(e) => setSearchString(e.currentTarget.value)}
+                onChange={(e) => handleSearch(e.currentTarget.value)}
               />
-              <button onClick={() => handleAttrChange(GRID_FILTER_TYPE.SEARCH)}>
+              {searchString && (
+                <button
+                  onClick={() => handleSearch('')}
+                  // style={{ marginRight: 35 }}
+                >
+                  <ImageLoader
+                    className="imgFirst img-fluid"
+                    name="close-icon.png"
+                  />
+                </button>
+              )}
+
+              {/* <button onClick={() => handleAttrChange(GRID_FILTER_TYPE.SEARCH)}>
                 <ImageLoader
                   className="imgFirst img-fluid"
                   name="search-icon.svg"
                 />
-              </button>
+              </button> */}
             </div>
           )}
           {filterColumnList.length > 0 && (
