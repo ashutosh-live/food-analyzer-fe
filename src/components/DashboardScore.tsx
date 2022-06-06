@@ -27,7 +27,7 @@ const TaskScoreCard = ({
       <div className="iconSet">
         <ImageLoader className="imgFirst img-fluid" name={cardIcon} />
       </div>
-      <div className="count">
+      {/* <div className="count">
         <span>
           <ImageLoader
             className="imgFirst img-fluid"
@@ -37,7 +37,7 @@ const TaskScoreCard = ({
         <label className={cardProgress < 50 ? 'warn' : ''}>
           {cardProgress}%
         </label>
-      </div>
+      </div> */}
       <div className="blockHead">
         <span>{cardStatus}</span>
         <h2>{cardScore}</h2>
