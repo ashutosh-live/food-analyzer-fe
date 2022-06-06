@@ -4,17 +4,15 @@ import Toast from '../components/ToastNotification';
 
 interface ToastNotification {
   toastType: string;
-  toastClass: string;
-  data: object;
+  content: string;
 }
 interface Toast {
   toastState: ToastNotification;
 }
 const initialState: Toast = {
   toastState: {
-    toastClass: '',
     toastType: '',
-    data: {},
+    content: '',
   },
 };
 export const toastSlice = createSlice({
@@ -23,25 +21,24 @@ export const toastSlice = createSlice({
   reducers: {
     clearState: (state) => {
       state.toastState.toastType = '';
-      state.toastState.toastClass = '';
-      state.toastState.data = {};
+      state.toastState.content = '';
     },
-    notifySuccess: (state, action: PayloadAction<object>) => {
-      state.toastState.toastType = 'notify';
-      state.toastState.toastClass = 'success';
-      state.toastState.data = action.payload;
+    notifySuccess: (state, action: PayloadAction<string>) => {
+      state.toastState.toastType = 'success';
+      state.toastState.content = action.payload;
     },
-    notifyError: (state, action: PayloadAction<object>) => {
-      state.toastState.toastType = 'notify';
-      state.toastState.toastClass = 'error';
-      state.toastState.data = action.payload;
+    notifyError: (state, action: PayloadAction<string>) => {
+      state.toastState.toastType = 'error';
+      state.toastState.content = action.payload;
     },
   },
 });
 export const { clearState, notifySuccess, notifyError } = toastSlice.actions;
-export const toastNotify = (data: object) => (dispatch: AppDispatch) => {
-  console.log('I am here');
+export const toastNotifySucess = (data: string) => (dispatch: AppDispatch) => {
   dispatch(notifySuccess(data));
+};
+export const toastNotifyError = (data: string) => (dispatch: AppDispatch) => {
+  dispatch(notifyError(data));
 };
 export const removeNotification = () => (dispatch: AppDispatch) => {
   dispatch(clearState());

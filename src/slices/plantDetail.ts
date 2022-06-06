@@ -4,7 +4,7 @@ import type { AppDispatch } from '../store';
 import * as PlantDetailService from '../services/plantDetail';
 
 import { SERVICE_STATUS, PlantData, PlantFunctionality } from '../utils/types';
-import { toastNotify } from './toast';
+import { toastNotifySucess, toastNotifyError } from './toast';
 
 // Define a type for the slice state
 interface PlantDetail {
@@ -80,6 +80,20 @@ export const plantDetailSlice = createSlice({
       ];
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    deletPlantImagesSucceeded: (state) => {
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    deletPlantImagesFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    defaultPlantImageSucceeded: (state) => {
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    defaultPlantImageFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
   },
 });
 export const {
@@ -93,6 +107,10 @@ export const {
   updatePlantDataSucceeded,
   uploadPlantImagesFailed,
   uploadPlantImagesSucceeded,
+  deletPlantImagesSucceeded,
+  deletPlantImagesFailed,
+  defaultPlantImageSucceeded,
+  defaultPlantImageFailed,
 } = plantDetailSlice.actions;
 
 export const getPlantData =
@@ -124,9 +142,10 @@ export const savePlantData =
     );
     if (!response.status) {
       dispatch(getPlantDataFailed(response.message));
+      dispatch(toastNotifyError(response.message));
     } else {
       dispatch(updatePlantDataSucceeded());
-      dispatch(toastNotify(response));
+      dispatch(toastNotifySucess(response.message));
     }
   };
 
@@ -141,6 +160,7 @@ export const savePlantImages =
       dispatch(uploadPlantImagesFailed(response.message));
     } else {
       dispatch(uploadPlantImagesSucceeded(response));
+      dispatch(toastNotifySucess(response.message));
     }
   };
 
@@ -166,11 +186,41 @@ export const savePlantFuncationlity =
     );
     if (!response.status) {
       dispatch(getPlantDataFailed(response.message));
+      dispatch(toastNotifyError(response.message));
     } else {
       dispatch(updatePlantDataSucceeded());
       callback();
-      dispatch(toastNotify(response));
+      dispatch(toastNotifySucess(response.message));
     }
   };
 
+export const deletePlantImage =
+  (imageId: number, callback: VoidFunction) =>
+  async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.deletePlantImage(imageId);
+    if (!response.status) {
+      dispatch(deletPlantImagesFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(deletPlantImagesSucceeded());
+      callback();
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
+
+export const setDefaultPlantImage =
+  (plantId: number, imageId: number) => async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.setDefaultPlantImage(
+      plantId,
+      imageId
+    );
+    console.log(response);
+    if (!response.status) {
+      dispatch(defaultPlantImageFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(defaultPlantImageSucceeded());
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
 export default plantDetailSlice.reducer;
