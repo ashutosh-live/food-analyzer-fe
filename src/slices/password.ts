@@ -1,9 +1,10 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 import type { RootState, AppDispatch } from '../store';
-import * as ProfileService from '../services/password';
+import * as PasswordService from '../services/password';
 
 import { SERVICE_STATUS } from '../utils/types';
+import { notifyError, toastNotifySucess } from './toast';
 
 interface PasswordError {
   currentPassword: string;
@@ -35,10 +36,10 @@ export const profileSlice = createSlice({
     },
     // Use the PayloadAction type to declare the contents of `action.payload`
     changePasswordFailed: (state, action: PayloadAction<any>) => {
-        state.errorMsg = '';
-        state.successMsg = '';
-        state.passwordErrors = action.payload;
-        state.status = SERVICE_STATUS.FAILED;
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.passwordErrors = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
     },
     changePasswordSucceeded: (state, action: PayloadAction<string>) => {
       state.errorMsg = '';
@@ -59,25 +60,25 @@ export const { clearError, changePasswordFailed, changePasswordSucceeded } =
 
 export const changePassword =
   (password: object) => async (dispatch: AppDispatch) => {
-    const response = await ProfileService.changePassword(password);
-    if (!response.status) {
-      if (response.data) {
-        let changePasswordErrors = {
-          currentPassword: '',
-          newPassword: '',
-          confirmPassword: '',
-        };
-        response.data.forEach((errorMsg) => {
-          changePasswordErrors[errorMsg.param] = errorMsg.msg;
-        });
-        dispatch(changePasswordFailed(changePasswordErrors));
-      }
+    const response = await PasswordService.changePassword(password);
+    if (!response.status && response.data) {
+      const changePasswordErrors = {
+        currentPassword: '',
+        newPassword: '',
+        confirmPassword: '',
+      };
+      response.data.forEach((errorMsg) => {
+        changePasswordErrors[errorMsg.param] = errorMsg.msg;
+        dispatch(notifyError(errorMsg.msg));
+      });
+      dispatch(changePasswordFailed(changePasswordErrors));
     } else {
       dispatch(changePasswordSucceeded(response.message));
+      dispatch(toastNotifySucess(response.message));
     }
   };
 
 // Other code such as selectors can use the imported `RootState` type
-export const selectProfileStatus = (state: RootState) => state.profile.status;
+export const selectProfileStatus = (state: RootState) => state.password.status;
 
 export default profileSlice.reducer;
