@@ -65,6 +65,7 @@ export const TASK_STATUS_LIST = [
 // assignedTo: 'test2',
 
 export const PLANT_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'plant-dashboard-data-grid',
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_Pending: 'btn-pending',
@@ -150,34 +151,34 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     commonName: {
       label: 'Common Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
-      sortable: true,
+      sortable: false,
     },
     scientificName: {
       label: 'Scientific Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
-      sortable: true,
+      sortable: false,
     },
     currentStatus: {
       label: 'Current Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
-      sortable: true,
+      sortable: false,
     },
     assignedTo: {
       label: 'Assigned To',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
       sortKey: 'assignedTo',
-      sortable: true,
+      sortable: false,
     },
     lastUpdatedBy: {
       label: 'Last Updated By',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
       sortKey: 'lastUpdatedBy',
-      sortable: true,
+      sortable: false,
     },
     dueDate: {
       label: 'Due Date',
       columnType: GRID_COLUMN_TYPE.DATE,
-      sortable: true,
+      sortable: false,
     },
     currentComment: {
       label: 'Current Comment',
@@ -186,7 +187,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     sourceDatabase: {
       label: 'Source Database',
       columnType: GRID_COLUMN_TYPE.TEXT,
-      sortable: true,
+      sortable: false,
     },
   },
   headerKeyList: [
@@ -201,6 +202,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
   ],
 };
 export const PLANT_DETAIL_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'plant-detail-data-grid',
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_Pending: 'btn-pending',

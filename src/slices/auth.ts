@@ -4,6 +4,7 @@ import type { RootState, AppDispatch } from '../store';
 import * as AuthService from '../services/auth';
 
 import { SERVICE_STATUS } from '../utils/types';
+import { notifyError, notifySuccess } from './toast';
 
 interface UserDetails {
   email: string;
@@ -135,8 +136,10 @@ export const updateProfile =
     const response = await AuthService.updateProfile(updateDetails);
     if (!response.status) {
       dispatch(profileUpdateFailed(response.message));
+      dispatch(notifyError(response.data[0].msg));
     } else {
       dispatch(profileUpdateSucceeded(updateDetails));
+      dispatch(notifySuccess(response.message));
     }
   };
 

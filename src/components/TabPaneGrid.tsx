@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { nanoid } from 'nanoid/non-secure';
 
 import type { TabPaneSettings } from '../utils/types';
 
@@ -40,7 +39,7 @@ const TabPaneGrid = ({ tabList }: TabPaneGridProps) => {
                 onClick={() => setActiveTabID(ID)}
               >
                 {LABELS.map((label) => (
-                  <div key={nanoid()}>
+                  <div key={label}>
                     {label} <br />
                   </div>
                 ))}
