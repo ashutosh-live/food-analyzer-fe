@@ -37,7 +37,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
   const [plantsFormData, setPlantsFormData] = useState(
     getPlantFormData(plantsData)
   );
-
+  const [commonNameError, setCommonNameError] = useState('');
   useEffect(() => {
     setPlantsFormData(getPlantFormData(plantsData));
   }, [plantsData]);
@@ -53,15 +53,30 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
   const handleFormChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
+    validateFormField(event);
     setPlantsFormData({
       ...plantsFormData,
       [event.currentTarget.name]: event.currentTarget.value,
     });
   };
 
+  const validateFormField = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setCommonNameError('');
+    if (
+      event.target.name === 'commonName' &&
+      event.currentTarget.value === ''
+    ) {
+      setCommonNameError('Please enter the common name');
+    }
+  };
+
   //Function to update plant details
   const saveRecord = () => {
-    dispatch(savePlantData(plantsFormData, plantId));
+    if (commonNameError == '') {
+      dispatch(savePlantData(plantsFormData, plantId));
+    }
   };
 
   if (!plantsData || !plantsData.commonName) return <div />;
@@ -198,6 +213,11 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                     onChange={handleFormChange}
                   />
                 </span>
+                {commonNameError != '' && (
+                  <div className="tooltip-custom">
+                    <span className="tooltiptext">{commonNameError}</span>
+                  </div>
+                )}
               </li>
               <li>
                 <label htmlFor="scientificName">Scientific name</label>
