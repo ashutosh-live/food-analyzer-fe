@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
-import { useAppDispatch, useAppSelector } from '../hooks';
-import { changePassword, changePasswordFailed } from '../slices/password';
+import { useAppDispatch } from '../hooks';
+import { changePassword } from '../slices/password';
 import { validatePassword } from '../utils/validation';
 import ImageLoader from './ImageLoader';
 
@@ -19,7 +19,9 @@ const ChangeProfilePassword = () => {
     confirmPassword: '',
   });
 
-  const onInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const onInputPasswordChange = (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
     const { name, value } = event.target;
     setInput((prev) => ({ ...prev, [name]: value }));
     validateInput(event);
@@ -42,9 +44,6 @@ const ChangeProfilePassword = () => {
           break;
 
         case 'newPassword':
-          validatePassword(value);
-          console.log(name);
-
           const validPass = validatePassword(value);
           if (!validPass.isValidPassword) {
             stateObj['newPassword'] = validPass.passwordErrorMsg;
@@ -88,7 +87,7 @@ const ChangeProfilePassword = () => {
     let isEmptyFound = false;
 
     Object.keys(input).map(function (key) {
-      let errMsg = key.split(/(?=[A-Z])/);
+      const errMsg = key.split(/(?=[A-Z])/);
       if (!input[key]) {
         isEmptyFound = true;
         setPasswordError((prevState) => ({
@@ -124,12 +123,12 @@ const ChangeProfilePassword = () => {
         <h2>Change Password</h2>
         <ul className="profile-Listing">
           <li>
-            <label>Old Password</label>
+            <label htmlFor="currentPassword">Current Password</label>
             <input
               type="text"
               name="currentPassword"
               value={input.currentPassword}
-              onChange={onInputChange}
+              onChange={onInputPasswordChange}
               onBlur={validateInput}
             />
             {passwordError && passwordError.currentPassword && (
@@ -142,12 +141,12 @@ const ChangeProfilePassword = () => {
             )}
           </li>
           <li>
-            <label>New Password</label>
+            <label htmlFor="newPassword">New Password</label>
             <input
               type="text"
               name="newPassword"
               value={input.newPassword}
-              onChange={onInputChange}
+              onChange={onInputPasswordChange}
               onBlur={validateInput}
             />
             {passwordError && passwordError.newPassword && (
@@ -158,12 +157,12 @@ const ChangeProfilePassword = () => {
             )}
           </li>
           <li>
-            <label>Confirm New Password</label>
+            <label htmlFor="confirmPassword">Confirm New Password</label>
             <input
               type="text"
               name="confirmPassword"
               value={input.confirmPassword}
-              onChange={onInputChange}
+              onChange={onInputPasswordChange}
               onBlur={validateInput}
             />
             {passwordError && passwordError.confirmPassword && (

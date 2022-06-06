@@ -4,6 +4,7 @@ import type { RootState, AppDispatch } from '../store';
 import * as PasswordService from '../services/password';
 
 import { SERVICE_STATUS } from '../utils/types';
+import { notifyError, toastNotifySucess } from './toast';
 
 interface PasswordError {
   currentPassword: string;
@@ -68,10 +69,12 @@ export const changePassword =
       };
       response.data.forEach((errorMsg) => {
         changePasswordErrors[errorMsg.param] = errorMsg.msg;
+        dispatch(notifyError(errorMsg.msg));
       });
       dispatch(changePasswordFailed(changePasswordErrors));
     } else {
       dispatch(changePasswordSucceeded(response.message));
+      dispatch(toastNotifySucess(response.message));
     }
   };
 
