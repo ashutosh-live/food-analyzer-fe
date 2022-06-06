@@ -4,7 +4,7 @@ import type { AppDispatch } from '../store';
 import * as PlantDetailService from '../services/plantDetail';
 
 import { SERVICE_STATUS, PlantData, PlantFunctionality } from '../utils/types';
-import { toastNotify } from './toast';
+import { toastNotifySucess, toastNotifyError } from './toast';
 
 // Define a type for the slice state
 interface PlantDetail {
@@ -124,9 +124,10 @@ export const savePlantData =
     );
     if (!response.status) {
       dispatch(getPlantDataFailed(response.message));
+      dispatch(toastNotifyError(response.message));
     } else {
       dispatch(updatePlantDataSucceeded());
-      dispatch(toastNotify(response));
+      dispatch(toastNotifySucess(response.message));
     }
   };
 
@@ -166,10 +167,11 @@ export const savePlantFuncationlity =
     );
     if (!response.status) {
       dispatch(getPlantDataFailed(response.message));
+      dispatch(toastNotifyError(response.message));
     } else {
       dispatch(updatePlantDataSucceeded());
       callback();
-      dispatch(toastNotify(response));
+      dispatch(toastNotifySucess(response.message));
     }
   };
 
