@@ -28,7 +28,7 @@
         }
         @media screen and (max-width:1440px){ 
             padding:70px 70px 40px;
-            flex: 0 48%;
+            flex: 0 48%; 
         }
         @media screen and (max-width:1366px){ 
             padding:60px 70px 40px;
@@ -190,9 +190,12 @@
                         position: absolute;
                         right: -7px;
                         top: -10px;
-                        width: auto;
-                        height: auto;
+                        width: 24px;
+                        height: 24px;
                         cursor:pointer;
+                        img{
+                            width:100%; 
+                        }
                     }                 
                     .avatar-profile{
                         float:left;

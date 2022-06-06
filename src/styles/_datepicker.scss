@@ -335,12 +335,12 @@
           }
 
           &--selected {
-            background-color: $datepicker__selected-color;
+            background-color: #7FB541;
             color: white;
             font-weight: bold;
 
             &:hover {
-              background-color: $datepicker__selected-color;
+              background-color: #7FB541;
             }
           }
 
@@ -402,11 +402,11 @@
   &--in-selecting-range,
   &--in-range {
     border-radius: $datepicker__border-radius;
-    background-color: $datepicker__selected-color;
+    background-color: #7FB541;
     color: #fff;
 
     &:hover {
-      background-color: darken($datepicker__selected-color, 5%);
+      background-color: darken(#7FB541, 5%);
     }
   }
 
@@ -458,26 +458,26 @@
   &--in-selecting-range,
   &--in-range {
     border-radius: $datepicker__border-radius;
-    background-color: $datepicker__selected-color;
+    background-color: #7FB541;
     color: #fff;
 
     &:hover {
-      background-color: darken($datepicker__selected-color, 5%);
+      background-color: #7FB541;
     }
   }
 
   &--keyboard-selected {
     border-radius: $datepicker__border-radius;
-    background-color: lighten($datepicker__selected-color, 5%);
+    background-color:#7FB541;
     color: #fff;
 
     &:hover {
-      background-color: darken($datepicker__selected-color, 5%);
+      background-color: #7FB541;
     }
   }
 
   &--in-selecting-range:not(&--in-range) {
-    background-color: rgba($datepicker__selected-color, 0.5);
+    background-color: #7FB541;
   }
 
   &--in-range:not(&--in-selecting-range) {
@@ -504,7 +504,7 @@
   &.react-datepicker__quarter--selected,
   &.react-datepicker__quarter--in-range {
     &:hover {
-      background-color: $datepicker__selected-color;
+      background-color: #7FB541;
     }
   }
 
@@ -603,7 +603,7 @@
   }
 
   &--selected {
-    position: absolute;
+    position: absolute; 
     left: 15px;
   }
 }
@@ -623,7 +623,7 @@
 
   &::after {
     cursor: pointer;
-    background-color: $datepicker__selected-color;
+    background-color: #7FB541;
     color: #fff;
     border-radius: 50%;
     height: 16px;
