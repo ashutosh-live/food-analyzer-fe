@@ -75,7 +75,7 @@ export const getLookUp = () => {
   return { status: true, ...data };
 };
 
-export const savePlantFunctionality = (
+export const updatePlantFunctionality = (
   functionalityFormData: PlantFunctionality,
   plantFunctionalityId: number
 ) =>
@@ -115,6 +115,26 @@ export const setDefaultPlantImage = (plantId: number, imageId: number) =>
   fetcher(`/plants/set-default-image`, {
     method: 'PUT',
     body: JSON.stringify({ plantId: plantId, plantImageId: imageId }),
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      console.log(data);
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const savePlantFunctionality = (
+  functionalityFormData: PlantFunctionality
+) =>
+  fetcher(`/plants/add-functionalities`, {
+    method: 'POST',
+    body: JSON.stringify(functionalityFormData),
   })
     .then((response) => response.json())
     .then((data) => {
