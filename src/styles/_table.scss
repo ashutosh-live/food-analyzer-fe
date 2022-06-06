@@ -1205,6 +1205,82 @@
                         padding-right: 15px;              
                     }
                 }
+            }
+            tbody{
+                td{
+                    &:nth-child(2){
+                        div{
+                            width: 180px;
+                            white-space: nowrap;
+                            overflow: hidden;
+                            text-overflow: ellipsis;      
+                            padding-right: 15px;              
+                        }
+                    }
+                    &:nth-child(3){
+                        div{
+                            width: 180px;
+                            white-space: nowrap;
+                            overflow: hidden;
+                            text-overflow: ellipsis;               
+                            padding-right: 15px;     
+                        }
+                    }
+                    &:nth-child(4){
+                        div{
+                            width: 150px;
+                            white-space: nowrap; 
+                            overflow: hidden;
+                            text-overflow: ellipsis;               
+                            padding-right: 15px;     
+                        }
+                    }
+                    &:nth-child(5){
+                        div{
+                            width:220px;
+                            white-space: nowrap;
+                            overflow: hidden;
+                            text-overflow: ellipsis;               
+                            padding-right: 15px;     
+                        }
+                    }
+                    &:nth-child(6){
+                        div{
+                            width:220px;
+                            white-space: nowrap;
+                            overflow: hidden;
+                            text-overflow: ellipsis;               
+                            padding-right: 15px;
+                        }     
+                    }
+                    &:nth-child(7){
+                        div{
+                            width:100px;
+                            white-space: nowrap;
+                            overflow: hidden;
+                            text-overflow: ellipsis;               
+                            padding-right: 15px;     
+                        }
+                    }
+                    &:nth-child(8){
+                        div{
+                            width:240px;
+                            white-space: nowrap;
+                            overflow: hidden;
+                            text-overflow: ellipsis;      
+                            padding-right: 15px; 
+                        }             
+                    }
+                    &:last-child{
+                        div{
+                            width: 180px;
+                            white-space: nowrap;
+                            overflow: hidden;
+                            text-overflow: ellipsis;      
+                            padding-right: 15px;              
+                        }
+                    }
+                }
             }            
         }
     }        
@@ -1215,6 +1291,26 @@
             table-layout: fixed;
             thead{
                 th{                    
+                    width: 100px;
+                    &:nth-child(3){           
+                        width:200px;
+                    }
+                    &:nth-child(4){           
+                        width:180px;
+                    }
+                    &:nth-child(5){           
+                        width:180px;
+                    }
+                    &:nth-child(6){           
+                        width:180px;
+                    }
+                    &:nth-child(7){           
+                        width:180px;
+                    }
+                }                                
+            } 
+            thead{
+                td{                    
                     width: 100px;
                     &:nth-child(3){           
                         width:200px;
