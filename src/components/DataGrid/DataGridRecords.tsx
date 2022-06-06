@@ -147,7 +147,7 @@ const DataGridRecords = ({
                           key={headerItem}
                           className={
                             stylesMap[
-                              `${headerItem}_${rowItem.data[headerItem]?.label} `
+                              `${headerItem}_${rowItem.data[headerItem]?.label}`
                             ]
                           }
                           customColumns={customColumns}

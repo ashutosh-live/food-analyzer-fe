@@ -55,14 +55,13 @@ export const TASK_STATUS_LIST = [
 
 // stylesMap :: Style Maps IDs can be:
 // 1. For any filters: f_(FilterID)
+//        e.g f_assignedTo: 'test2',
 // 2. For any filter's options: f_(FilterID)_(OptionLabel)
+//        e.g. f_assignedTo_Tulika: 'test1',
 // 3. For any table's headers: (ColumnHeaderID)
+//        e.g. assignedTo: 'test2',
 // 4. For any table's cell: (ColumnHeaderID)_(CellLabel)
-// Some Samples:
-// f_assignedTo_Tulika: 'test1',
-// 'sourceDatabase_Plants Usfda': 'test1',
-// f_assignedTo: 'test2',
-// assignedTo: 'test2',
+//        e.g. 'sourceDatabase_Plants Usfda': 'test1',
 
 export const PLANT_GRID_SETTINGS: GridSettings = {
   dataGridID: 'plant-dashboard-data-grid',
