@@ -8,8 +8,13 @@ const ToastNotification = () => {
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-    if (toastState.toastType === 'notify') {
-      toast.success(toastState.data.message, {
+    if (toastState.toastType === 'success') {
+      toast.success(toastState.content, {
+        onClose: () => dispatch(removeNotification()),
+      });
+    }
+    if (toastState.toastType === 'error') {
+      toast.error(toastState.content, {
         onClose: () => dispatch(removeNotification()),
       });
     }
