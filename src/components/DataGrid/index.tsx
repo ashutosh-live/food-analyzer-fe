@@ -236,7 +236,7 @@ const DataGrid = ({
   if (!page) return <div />;
 
   return (
-    <>
+    <div id={dataGridID}>
       <DataGridTopControls
         stylesMap={stylesMap}
         totalResultCount={totalResultCount}
@@ -274,7 +274,7 @@ const DataGrid = ({
         sortOrder={sortOrder}
         handleColumnSort={handleColumnSort}
       />
-    </>
+    </div>
   );
 };
 
