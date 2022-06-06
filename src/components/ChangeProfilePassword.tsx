@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { useAppDispatch, useAppSelector } from '../hooks';
 import { changePassword, changePasswordFailed } from '../slices/password';
+import { validatePassword } from '../utils/validation';
 import ImageLoader from './ImageLoader';
 
 const ChangeProfilePassword = () => {
@@ -20,10 +21,7 @@ const ChangeProfilePassword = () => {
 
   const onInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
-    setInput((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setInput((prev) => ({ ...prev, [name]: value }));
     validateInput(event);
   };
 
@@ -39,32 +37,17 @@ const ChangeProfilePassword = () => {
       switch (name) {
         case 'currentPassword':
           if (!value) {
-            stateObj['currentPassword'] = "current password can't be empty.";
+            stateObj['currentPassword'] = 'Please enter current password';
           }
           break;
 
         case 'newPassword':
-          const alphabetRegExp = /(?=.*?[a-zA-Z])/;
-          const digitsRegExp = /(?=.*?[0-9])/;
-          const specialCharRegExp = /(?=.*?[@$.!%*#?&])/;
-          const minLengthRegExp = /.{6,}/;
-          const passwordLength = value.length;
-          const alphabetPassword = alphabetRegExp.test(value);
-          const digitsPassword = digitsRegExp.test(value);
-          const specialCharPassword = specialCharRegExp.test(value);
-          const minLengthPassword = minLengthRegExp.test(value);
+          validatePassword(value);
+          console.log(name);
 
-          let errorMsg = '';
-          if (passwordLength === 0) {
-            errorMsg = 'Please enter Password.';
-          } else if (!alphabetPassword) {
-            errorMsg = 'At least one Alphabet';
-          } else if (!digitsPassword) {
-            errorMsg = 'At least one digit';
-          } else if (!specialCharPassword) {
-            errorMsg = 'At least one Special Character @$.!%*#?&';
-          } else if (!minLengthPassword) {
-            errorMsg = 'At least minumum 6 characters';
+          const validPass = validatePassword(value);
+          if (!validPass.isValidPassword) {
+            stateObj['newPassword'] = validPass.passwordErrorMsg;
           } else if (input.confirmPassword && value !== input.confirmPassword) {
             stateObj['confirmPassword'] =
               'Password and Confirm Password does not match.';
@@ -74,7 +57,7 @@ const ChangeProfilePassword = () => {
               : passwordError && passwordError.confirmPassword;
           }
 
-          stateObj['newPassword'] = errorMsg;
+          stateObj['newPassword'] = validPass.passwordErrorMsg;
           if (input.currentPassword) {
             stateObj['currentPassword'] = '';
           }
@@ -104,30 +87,17 @@ const ChangeProfilePassword = () => {
     event.preventDefault();
     let isEmptyFound = false;
 
-    for (const key of Object.keys(input)) {
-      let msg = '';
-
-      switch (key) {
-        case 'currentPassword':
-          msg = 'current password';
-          break;
-        case 'newPassword':
-          msg = 'new password';
-          break;
-        case 'confirmPassword':
-          msg = 'confirm password';
-          break;
-        default:
-          break;
-      }
+    Object.keys(input).map(function (key) {
+      let errMsg = key.split(/(?=[A-Z])/);
       if (!input[key]) {
         isEmptyFound = true;
         setPasswordError((prevState) => ({
           ...prevState,
-          [key]: `${msg} can't be empty!`,
+          [key]: `Please enter ${errMsg[0]} ${errMsg[1].toLowerCase()}.`,
         }));
       }
-    }
+    });
+
     if (isEmptyFound) return false;
 
     if (

@@ -41,7 +41,7 @@ const Profile = () => {
   /* need to optimise and fix this code */
   for (let i = 1; i <= 16; i++) {
     avatarList.push(
-      <li key={i} onClick={() => setAvatar(`type_${i}.png`)}>
+      <li aria-hidden="true" key={i} onClick={() => setAvatar(`type_${i}.png`)}>
         <ImageLoader
           name={`type_${i}.png`}
           category={IMAGE_CATEGORY.AVATAR64}

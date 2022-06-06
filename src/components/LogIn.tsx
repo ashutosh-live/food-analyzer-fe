@@ -4,6 +4,7 @@ import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAppSelector, useAppDispatch } from '../hooks';
 import { clearError, login, loginFailed, logout } from '../slices/auth';
 import { SERVICE_STATUS } from '../utils/types';
+import { validatePassword } from '../utils/validation';
 
 import Copyright from './Copyright';
 import ImageLoader from './ImageLoader';
@@ -21,7 +22,7 @@ const SignIn = () => {
   const location = useLocation();
 
   const from = (location.state as LocationState)?.from?.pathname || '/';
-  const [ showPassword, setShowPassword ] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
     // Update the document title using the browser API
@@ -56,10 +57,9 @@ const SignIn = () => {
   };
 
   const handleEmail = (event: React.FocusEvent<HTMLInputElement>) => {
-    let email = event.target.value;
-    const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+    const email = event.target.value;
 
-    if (!emailRegex.test(email)) {
+    if (!validatePassword(email)) {
       dispatch(loginFailed('Please enter a valid email'));
     } else {
       dispatch(clearError());
@@ -103,13 +103,14 @@ const SignIn = () => {
               )}
             </li>
             <li>
-              <input type={showPassword ? 'text' : 'password'} name="password" placeholder="Password*" />
-              <img
-                onClick={passwordToggle}
-                className="eye-icon"
-                src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjIiIGhlaWdodD0iMTUiIHZpZXdCb3g9IjAgMCAyMiAxNSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEwLjk3NjUgMy4xMjVDMTAuNTc5OCAzLjEzMTQ3IDEwLjE4NjEgMy4xOTcyNCA5LjgwNzMzIDMuMzIwMzFDOS45ODI1NCAzLjY0MTkyIDEwLjA3NTggNC4wMDUwNCAxMC4wNzgzIDQuMzc1QzEwLjA3ODMgNC42NjIyNyAxMC4wMjQxIDQuOTQ2NzIgOS45MTg3NSA1LjIxMjEyQzkuODEzNDMgNS40Nzc1MiA5LjY1OTA2IDUuNzE4NjcgOS40NjQ0NSA1LjkyMThDOS4yNjk4NCA2LjEyNDkyIDkuMDM4OCA2LjI4NjA1IDguNzg0NTMgNi4zOTU5OUM4LjUzMDI2IDYuNTA1OTIgOC4yNTc3MyA2LjU2MjUgNy45ODI1MSA2LjU2MjVDNy42MjgwNyA2LjU1OTkzIDcuMjgwMTcgNi40NjI1NiA2Ljk3MjA1IDYuMjc5NjlDNi43Mjg5NSA3LjE1OTY5IDYuNzU3MjkgOC4wOTcyMSA3LjA1MzA0IDguOTU5NDdDNy4zNDg3OSA5LjgyMTcyIDcuODk2OTYgMTAuNTY1IDguNjE5OTEgMTEuMDg0QzkuMzQyODYgMTEuNjAzIDEwLjIwMzkgMTEuODcxNCAxMS4wODEyIDExLjg1MTNDMTEuOTU4NCAxMS44MzExIDEyLjgwNzMgMTEuNTIzMyAxMy41MDc3IDEwLjk3MTZDMTQuMjA4IDEwLjQxOTkgMTQuNzI0MyA5LjY1MjEyIDE0Ljk4MzQgOC43NzcxQzE1LjI0MjUgNy45MDIwOSAxNS4yMzEyIDYuOTY0MTcgMTQuOTUxMiA2LjA5NjJDMTQuNjcxMiA1LjIyODIzIDE0LjEzNjcgNC40NzQyMSAxMy40MjMzIDMuOTQwOTZDMTIuNzA5OSAzLjQwNzcgMTEuODUzOSAzLjEyMjI0IDEwLjk3NjUgMy4xMjVaTTIxLjYyNDUgNi45Mjk2OUMxOS41OTUgMi43OTY0OCAxNS41NzcxIDAgMTAuOTc2NSAwQzYuMzc1ODggMCAyLjM1Njg3IDIuNzk4NDQgMC4zMjg0NTkgNi45MzAwOEMwLjI0Mjg0NyA3LjEwNjg0IDAuMTk4MjQyIDcuMzAyMTMgMC4xOTgyNDIgNy41MDAyQzAuMTk4MjQyIDcuNjk4MjYgMC4yNDI4NDcgNy44OTM1NSAwLjMyODQ1OSA4LjA3MDMxQzIuMzU3OTkgMTIuMjAzNSA2LjM3NTg4IDE1IDEwLjk3NjUgMTVDMTUuNTc3MSAxNSAxOS41OTYxIDEyLjIwMTYgMjEuNjI0NSA4LjA2OTkyQzIxLjcxMDEgNy44OTMxNiAyMS43NTQ3IDcuNjk3ODcgMjEuNzU0NyA3LjQ5OThDMjEuNzU0NyA3LjMwMTc0IDIxLjcxMDEgNy4xMDY0NSAyMS42MjQ1IDYuOTI5NjlaTTEwLjk3NjUgMTMuMTI1QzcuMjg0NTUgMTMuMTI1IDMuODk5ODggMTAuOTc2NiAyLjA3MjA3IDcuNUMzLjg5OTg4IDQuMDIzNDQgNy4yODQxNyAxLjg3NSAxMC45NzY1IDEuODc1QzE0LjY2ODggMS44NzUgMTguMDUzMSA0LjAyMzQ0IDE5Ljg4MDkgNy41QzE4LjA1MzQgMTAuOTc2NiAxNC42Njg4IDEzLjEyNSAxMC45NzY1IDEzLjEyNVoiIGZpbGw9IiNCREJEQkQiLz4KPC9zdmc+Cg=="
-                alt=""
-              ></img>
+              <input
+                type={showPassword ? 'text' : 'password'}
+                name="password"
+                placeholder="Password*"
+              />
+              <label htmlFor='' onClick={passwordToggle}>
+                <ImageLoader className="eye-icon" name="eye-icon.svg" />
+              </label>
             </li>
             <li>
               <Link to="/forgotPassword" className="forgotPass">

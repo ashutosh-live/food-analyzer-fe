@@ -4,6 +4,7 @@ import type { AppDispatch } from '../store';
 import * as PlantDetailService from '../services/plantDetail';
 
 import { SERVICE_STATUS, PlantData, PlantFunctionality } from '../utils/types';
+import { toastNotify } from './toast';
 
 // Define a type for the slice state
 interface PlantDetail {
@@ -75,7 +76,7 @@ export const plantDetailSlice = createSlice({
     uploadPlantImagesSucceeded: (state, action: PayloadAction<string>) => {
       state.plantsData.plantsImages = [
         ...state.plantsData.plantsImages,
-        ...action.payload,
+        ...action.payload.data,
       ];
       state.status = SERVICE_STATUS.SUCCESS;
     },
@@ -125,6 +126,7 @@ export const savePlantData =
       dispatch(getPlantDataFailed(response.message));
     } else {
       dispatch(updatePlantDataSucceeded());
+      dispatch(toastNotify(response));
     }
   };
 
@@ -138,7 +140,7 @@ export const savePlantImages =
     if (!response.status) {
       dispatch(uploadPlantImagesFailed(response.message));
     } else {
-      dispatch(uploadPlantImagesSucceeded(response.data));
+      dispatch(uploadPlantImagesSucceeded(response));
     }
   };
 
@@ -167,6 +169,7 @@ export const savePlantFuncationlity =
     } else {
       dispatch(updatePlantDataSucceeded());
       callback();
+      dispatch(toastNotify(response));
     }
   };
 

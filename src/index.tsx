@@ -9,6 +9,7 @@ import { store } from './store';
 import App from './App';
 
 import reportWebVitals from './reportWebVitals';
+import ToastNotification from './components/ToastNotification';
 
 const container = document.getElementById('root');
 // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
@@ -21,6 +22,7 @@ root.render(
       <PersistGate loading={null} persistor={persistor}>
         <BrowserRouter>
           <App />
+          <ToastNotification />
         </BrowserRouter>
       </PersistGate>
     </Provider>

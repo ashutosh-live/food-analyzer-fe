@@ -11,6 +11,7 @@ import { useAppDispatch, useAppSelector } from '../hooks';
 import Copyright from './Copyright';
 import ImageLoader from './ImageLoader';
 import { Link } from 'react-router-dom';
+import { validateEmail } from '../utils/validation';
 
 const ForgotPassword = () => {
   // const authStatus = useAppSelector((state) => state.auth.status);
@@ -29,9 +30,7 @@ const ForgotPassword = () => {
     const data = new FormData(event.currentTarget);
     const email = data.get('email') as string;
 
-    const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
-
-    if (!emailRegex.test(email)) {
+    if (!validateEmail(email)) {
       dispatch(loginFailed('Please enter a valid email'));
     } else {
       dispatch(forgotPassword(email));
@@ -40,8 +39,7 @@ const ForgotPassword = () => {
 
   const handleEmail = (event: React.FocusEvent<HTMLInputElement>) => {
     const email = event.target.value;
-    const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
-    if (!emailRegex.test(email)) {
+    if (!validateEmail(email)) {
       dispatch(loginFailed('Please enter a valid email'));
     } else {
       dispatch(clearError());
