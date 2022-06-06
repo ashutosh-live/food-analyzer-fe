@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import format from 'date-fns/format';
-import { nanoid } from 'nanoid/non-secure';
 
 import ImageLoader from '../ImageLoader';
 
@@ -35,7 +34,7 @@ const DataGridCell = ({
       ) : (
         <div>
           {cellData?.date
-            ? format(cellData.date, dateFormat || '')
+            ? format(+cellData.date, dateFormat || '')
             : cellData?.label || ''}
         </div>
       )}
@@ -48,7 +47,6 @@ interface DataGridRecordsProps {
   headerList: GridSettings['headerKeyList'];
   stylesMap: GridSettings['stylesMap'];
   rowList: GridData['rowList'];
-  onAttrChange?: () => void;
   onRowClick?: (rowID: number) => void;
   onRowsSelect?: (rowIDList: any) => void;
   onRowEdit?: (rowID: any) => void;
@@ -60,7 +58,6 @@ const DataGridRecords = ({
   headerList,
   rowList,
   stylesMap,
-  onAttrChange,
   onRowsSelect,
   onRowEdit,
   onRowClick,
@@ -128,47 +125,66 @@ const DataGridRecords = ({
             </tr>
           </thead>
           <tbody>
-            {rowList?.map((rowItem) => (
-              <tr
-                key={rowItem.id}
-                className={onRowClick ? 'clickable' : ''}
-                onClick={() => onRowClick && onRowClick(rowItem)}
-              >
-                {onRowsSelect && (
-                  <td>
-                    <div className="checkbox">
-                      <input type="checkbox" name="" id="one" value="" />
-                      <label htmlFor="one"></label>
-                    </div>
-                  </td>
-                )}
-                {headerList.map((headerItem) => (
-                  <DataGridCell
-                    key={nanoid()}
-                    className={
-                      stylesMap[
-                        `${headerItem}_${rowItem.data[headerItem]?.label} `
-                      ]
-                    }
-                    customColumns={customColumns}
-                    cellData={rowItem.data[headerItem]}
-                    headerItem={headerItem}
-                    dateFormat={dateFormat}
-                  />
-                ))}
-                {onRowEdit && (
-                  <td>
-                    <Link
-                      to=""
-                      className="btnSmall"
-                      onClick={() => onRowEdit(rowItem)}
+            {rowList && (
+              <>
+                {rowList.length > 0 ? (
+                  rowList?.map((rowItem, index) => (
+                    <tr
+                      key={`${rowItem.id}-${index}`}
+                      className={onRowClick ? 'clickable' : ''}
+                      onClick={() => onRowClick && onRowClick(rowItem)}
                     >
-                      Edit
-                    </Link>
-                  </td>
+                      {onRowsSelect && (
+                        <td>
+                          <div className="checkbox">
+                            <input type="checkbox" name="" id="one" value="" />
+                            <label htmlFor="one"></label>
+                          </div>
+                        </td>
+                      )}
+                      {headerList.map((headerItem) => (
+                        <DataGridCell
+                          key={headerItem}
+                          className={
+                            stylesMap[
+                              `${headerItem}_${rowItem.data[headerItem]?.label} `
+                            ]
+                          }
+                          customColumns={customColumns}
+                          cellData={rowItem.data[headerItem]}
+                          headerItem={headerItem}
+                          dateFormat={dateFormat}
+                        />
+                      ))}
+                      {onRowEdit && (
+                        <td>
+                          <Link
+                            to=""
+                            className="btnSmall"
+                            onClick={() => onRowEdit(rowItem)}
+                          >
+                            Edit
+                          </Link>
+                        </td>
+                      )}
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td
+                      colSpan={
+                        headerList.length +
+                        (onRowsSelect ? 1 : 0) +
+                        (onRowEdit ? 1 : 0)
+                      }
+                    >
+                      No Records found
+                    </td>
+                  </tr>
                 )}
-              </tr>
-            ))}
+              </>
+            )}
+            {}
           </tbody>
         </table>
         {totalResultCount > limit && (
@@ -177,11 +193,11 @@ const DataGridRecords = ({
               {pageNums.map((pageNum) => (
                 /* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */
                 <li
-                  className={page + 1 === pageNum ? 'active' : ''}
-                  onClick={() => handlePageChange(pageNum - 1)}
+                  className={page === pageNum ? 'active' : ''}
+                  onClick={() => handlePageChange(pageNum)}
                   key={pageNum}
                 >
-                  {page + 1 === pageNum ? (
+                  {page === pageNum ? (
                     <span>{pageNum}</span>
                   ) : (
                     <Link to="#">{pageNum}</Link>

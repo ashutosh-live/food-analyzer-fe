@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { Carousel } from 'react-responsive-carousel';
-import { nanoid } from 'nanoid/non-secure';
 
 import {
   deletePlantImage,

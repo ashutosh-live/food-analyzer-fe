@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect } from 'react';
 
 import type {
   GridSettings,
@@ -12,6 +12,13 @@ import { DEFAULT_DATE_FORMAT } from '../../utils/constants';
 
 import DataGridTopControls from './DataGridTopControls';
 import DataGridRecords from './DataGridRecords';
+
+import { useAppSelector, useAppDispatch } from '../../hooks';
+
+import {
+  setGridSelections,
+  manageResultCountUpdate,
+} from '../../slices/dataGrid';
 
 interface DataGridBaseProps {
   dataGridSettings: GridSettings;
@@ -33,41 +40,9 @@ interface DataGridPropsTypeTwo extends DataGridBaseProps {
 
 type DataGridProps = DataGridPropsTypeOne | DataGridPropsTypeTwo;
 
-const pickPageNums = (
-  paginationLimit,
-  totalResultCount,
-  limit,
-  currentPage = 1,
-  selectedPage = 1
-) => {
-  const totalPages = Math.ceil(totalResultCount / limit);
-
-  if (totalPages <= paginationLimit)
-    return Array.from(Array(totalPages), (e, i) => i + 1);
-
-  if (selectedPage <= currentPage) {
-    if (selectedPage - paginationLimit < 1)
-      return Array.from(Array(paginationLimit), (e, i) => i + 1);
-
-    return Array.from(
-      Array(paginationLimit),
-      (e, i) => i + selectedPage - paginationLimit + 2
-    );
-  }
-
-  return Array.from(
-    Array(
-      selectedPage + paginationLimit - 1 > totalPages
-        ? totalPages - selectedPage + 2
-        : paginationLimit
-    ),
-    (e, i) => i + selectedPage - 1
-  );
-};
-
-const computeFilters = (
+export const computeFilters = (
   filterList: GridSettings['filterList'] = [],
-  filterOptionsMap: GridFilterOptionsMap
+  filterOptionsMap: GridFilterOptionsMap = {}
 ) => {
   const searchColumnList: GridFilter[] = [];
   const filterColumnList: GridFilter[] = [];
@@ -88,23 +63,20 @@ const computeFilters = (
   return { searchColumnList, filterColumnList };
 };
 
-const setInitialFilterOptions = (filterColumnList) =>
-  filterColumnList.reduce(
-    (acc, filter) => ({
-      ...acc,
-      [filter.id]:
-        filter.type === GRID_FILTER_TYPE.DATE
-          ? {
-              start: null,
-              end: null,
-            }
-          : 'none',
-    }),
-    {}
-  );
+const getDefaultSelections = () => ({
+  page: 1,
+  totalResultCount: 0,
+  searchString: '',
+  showFilters: false,
+  selectedFilters: {},
+  sortKey: null,
+  sortOrder: SORT_ORDER.NONE,
+});
 
 const DataGrid = ({
   dataGridSettings: {
+    dataGridID,
+    clearSettingsOnReload,
     gridHeaderMap: headerMap, // *
     headerKeyList: headerList, // *
     limit = 10,
@@ -112,7 +84,7 @@ const DataGrid = ({
     stylesMap = {},
     filterList = [],
     paginationLimit = 5,
-    showResults = true,
+    showResult = true,
   },
   gridData: {
     totalResultCount, // *
@@ -120,127 +92,163 @@ const DataGrid = ({
   },
   filterOptionsMap = {}, // opt
   customColumns = {},
-  onAttrChange, // opt: sort, search and filter handler (break it in core component), make page 0
+  // eslint-disable-next-line @typescript-eslint/no-empty-function
+  onAttrChange = () => {}, // opt: sort, search and filter handler (break it in core component), make page 0
   onExport,
   onRowsSelect, // Only one is possible, either onRowsSelect or onRowEdit
   onRowEdit, // Only one is possible, either onRowsSelect or onRowEdit
   onRowClick,
 }: DataGridProps) => {
+  const dispatch = useAppDispatch();
+
   const { searchColumnList, filterColumnList } = computeFilters(
     filterList,
     filterOptionsMap
   );
 
-  const [page, setPage] = useState(0);
-  const [searchString, setSearchString] = useState('');
-  const [filtersActive, toggleFilters] = useState(false);
-  const [filterOptions, setFilterOptions] = useState(
-    setInitialFilterOptions(filterColumnList)
-  );
-  const [pageNums, setPageNums] = useState(
-    pickPageNums(paginationLimit, totalResultCount, limit, 1)
-  );
-  const [sortOrder, setSortOrder] = useState(SORT_ORDER.NONE);
-  const [sortKey, setSortKey] = useState(null);
+  const {
+    page,
+    pageNums,
+    searchString,
+    showFilters,
+    selectedFilters,
+    sortKey,
+    sortOrder,
+  } = useAppSelector((state) => state.dataGrid[dataGridID] || {});
 
-  const handlePageChange = (updatedPage) => {
+  useEffect(() => {
+    if (!page || clearSettingsOnReload) {
+      dispatchUpdatedSelections(getDefaultSelections());
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    dispatch(
+      manageResultCountUpdate({
+        dataGridID,
+        paginationLimit,
+        limit,
+        totalResultCount,
+      })
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [totalResultCount]);
+
+  const dispatchUpdatedSelections = (updatedSelections) =>
+    dispatch(
+      setGridSelections({
+        dataGridID,
+        paginationLimit,
+        limit,
+        updatedSelections,
+      })
+    );
+
+  const toggleFilters = () =>
+    dispatchUpdatedSelections({ showFilters: !showFilters });
+
+  const setSearchString = (updatedSearchString: string) =>
+    dispatchUpdatedSelections({ searchString: updatedSearchString });
+
+  const handlePageChange = (updatedPage: number) => {
     if (
-      updatedPage >= 0 &&
-      updatedPage <= Math.floor((totalResultCount - 1) / limit) &&
+      updatedPage >= 1 &&
+      updatedPage <= Math.floor((totalResultCount - 1) / limit) + 1 &&
       updatedPage !== page
     ) {
       onAttrChange({
         page: updatedPage,
-        filterOptions,
+        selectedFilters,
         searchString,
         searchColumnList,
         ...(sortKey ? { sortKey, sortOrder } : {}),
       });
-      setPageNums(
-        pickPageNums(
-          paginationLimit,
-          totalResultCount,
-          limit,
-          page + 1,
-          updatedPage + 1
-        )
-      );
-      setPage(updatedPage);
+      dispatchUpdatedSelections({ page: updatedPage });
     }
   };
 
   const clearAllFilters = (e) => {
     e.stopPropagation();
-    const updatedFilterOptions = setInitialFilterOptions(filterColumnList);
     onAttrChange({
-      filterOptions: updatedFilterOptions,
+      selectedFilters: {},
       searchString,
       searchColumnList,
-      page: 0,
+      page: 1,
       ...(sortKey ? { sortKey, sortOrder } : {}),
     });
-    setPageNums(pickPageNums(paginationLimit, totalResultCount, limit));
-    setPage(0);
-    setFilterOptions(updatedFilterOptions);
+    dispatchUpdatedSelections({
+      page: 1,
+      selectedFilters: {},
+    });
   };
 
   const handleAttrChange = (filterType, filterID, updatedValue) => {
-    const updatedFilterOptions = filterID
-      ? { ...filterOptions, [filterID]: updatedValue }
-      : filterOptions;
+    const updatedFilterSelections =
+      filterType !== GRID_FILTER_TYPE.SEARCH
+        ? {
+            ...selectedFilters,
+            [filterID]: { type: filterType, value: updatedValue },
+          }
+        : selectedFilters;
 
+    // This complete comdition is added because react-datepicker triggers for both start and end date selection
+    // and we do not want to notify the parent component if only one date is selected.
     if (
       filterType !== GRID_FILTER_TYPE.DATE ||
       (updatedValue.start && updatedValue.end) ||
       (!updatedValue.start && !updatedValue.end)
     ) {
       onAttrChange({
-        filterOptions: updatedFilterOptions,
+        selectedFilters: updatedFilterSelections,
         searchString,
         searchColumnList,
-        page: 0,
+        page: 1,
         ...(sortKey ? { sortKey, sortOrder } : {}),
       });
-      setPageNums(pickPageNums(paginationLimit, totalResultCount, limit));
-      setPage(0);
+
+      dispatchUpdatedSelections({ page: 1 });
     }
     if (filterType !== GRID_FILTER_TYPE.SEARCH)
-      setFilterOptions(updatedFilterOptions);
+      dispatchUpdatedSelections({ selectedFilters: updatedFilterSelections });
   };
 
-  const handleColumnSort = (updatedSortKey, updatedSortOrder) => {
+  const handleColumnSort = (
+    updatedSortKey: string,
+    updatedSortOrder: SORT_ORDER
+  ) => {
     onAttrChange({
       ...(updatedSortKey
         ? { sortKey: updatedSortKey, sortOrder: updatedSortOrder }
         : {}),
-      filterOptions,
+      selectedFilters,
       searchString,
       searchColumnList,
-      page: 0,
+      page: 1,
     });
-    setSortKey(updatedSortKey);
-    setSortOrder(updatedSortOrder);
-    setPageNums(pickPageNums(paginationLimit, totalResultCount, limit));
-    setPage(0);
+    dispatchUpdatedSelections({
+      sortKey: updatedSortKey,
+      sortOrder: updatedSortOrder,
+      page: 1,
+    });
   };
 
+  if (!page) return <div />;
+
   return (
-    <>
+    <div id={dataGridID}>
       <DataGridTopControls
+        stylesMap={stylesMap}
         totalResultCount={totalResultCount}
-        currentRowCount={rowList.length}
-        filterList={filterList}
-        filterOptionsMap={filterOptionsMap}
         page={page}
         limit={limit}
-        showResults={showResults}
-        stylesMap={stylesMap}
-        onExport={onExport}
+        showResult={showResult}
+        showFilters={showFilters}
+        searchString={searchString}
         searchColumnList={searchColumnList}
         filterColumnList={filterColumnList}
-        searchString={searchString}
-        filtersActive={filtersActive}
-        filterOptions={filterOptions}
+        selectedFilters={selectedFilters}
+        onExport={onExport}
         toggleFilters={toggleFilters}
         setSearchString={setSearchString}
         handleAttrChange={handleAttrChange}
@@ -252,7 +260,6 @@ const DataGrid = ({
         headerList={headerList}
         rowList={rowList}
         stylesMap={stylesMap}
-        onAttrChange={onAttrChange}
         onRowsSelect={onRowsSelect}
         onRowEdit={onRowEdit}
         onRowClick={onRowClick}
@@ -267,7 +274,7 @@ const DataGrid = ({
         sortOrder={sortOrder}
         handleColumnSort={handleColumnSort}
       />
-    </>
+    </div>
   );
 };
 

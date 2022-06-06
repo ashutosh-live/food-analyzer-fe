@@ -21,7 +21,7 @@ const SignIn = () => {
   const location = useLocation();
 
   const from = (location.state as LocationState)?.from?.pathname || '/';
-  const [ showPassword, setShowPassword ] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
     // Update the document title using the browser API
@@ -94,6 +94,7 @@ const SignIn = () => {
                 type="text"
                 name="email"
                 placeholder="Email*"
+                autoComplete="email"
               />
               {errorMsg && authStatus === SERVICE_STATUS.FAILED && (
                 <div className="tooltip-custom">
@@ -103,7 +104,12 @@ const SignIn = () => {
               )}
             </li>
             <li>
-              <input type={showPassword ? 'text' : 'password'} name="password" placeholder="Password*" />
+              <input
+                type={showPassword ? 'text' : 'password'}
+                name="password"
+                placeholder="Password*"
+                autoComplete="current-password"
+              />
               <img
                 onClick={passwordToggle}
                 className="eye-icon"
