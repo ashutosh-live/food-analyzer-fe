@@ -35,10 +35,10 @@ export const profileSlice = createSlice({
     },
     // Use the PayloadAction type to declare the contents of `action.payload`
     changePasswordFailed: (state, action: PayloadAction<any>) => {
-      state.errorMsg = action.payload.errorMsg;
-      state.successMsg = '';
-      state.passwordErrors = action.payload;
-      state.status = SERVICE_STATUS.FAILED;
+        state.errorMsg = '';
+        state.successMsg = '';
+        state.passwordErrors = action.payload;
+        state.status = SERVICE_STATUS.FAILED;
     },
     changePasswordSucceeded: (state, action: PayloadAction<string>) => {
       state.errorMsg = '';
