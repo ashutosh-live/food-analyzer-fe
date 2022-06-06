@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { Carousel } from 'react-responsive-carousel';
-import { nanoid } from 'nanoid/non-secure';
 
 import {
   getPlantData,
@@ -275,8 +274,8 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                           alt={plantImage.fileName}
                         />
                         <div className="tagsSet">
-                          <Link to="javascript:void(0)">Remove</Link>
-                          <Link to="javascript:void(0)" className="defaultBtn">
+                          <Link to="#">Remove</Link>
+                          <Link to="#" className="defaultBtn">
                             Set as default
                           </Link>
                         </div>

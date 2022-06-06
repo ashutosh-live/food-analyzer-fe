@@ -569,7 +569,101 @@
                 float: left;
                 width: 100%;
             }
-
+            .css-b62m3t-container{
+                width:100%;
+            }
+            .css-1s2u09g-control, .css-1pahdxg-control{
+                font-size: 1rem!important;
+                font-weight: 400!important;
+                border: 2px solid #E9E9E9!important;
+                height: 48px!important;
+                color: #707070!important;
+                border-radius: 8px!important;
+                -webkit-border-radius: 8px!important;
+                -moz-border-radius: 8px!important;
+                width: 100%!important;
+                min-height:48px!important;
+                box-shadow: none!important;
+                -webkit-box-shadow: none!important;
+                -moz-box-shadow: none!important;
+                padding:0px!important;
+                box-sizing: border-box!important;
+                background-color: #ffffff!important;
+                outline: none!important;
+                max-width: inherit!important;
+            }
+            .css-tlfecz-indicatorContainer{
+                padding: 8px 8px 8px 0px!important;
+            }
+            .css-1gtu0rj-indicatorContainer{
+                padding: 8px 8px 8px 0px!important;
+            }
+            .css-319lph-ValueContainer{
+                height: 42px!important; 
+                padding:0px 15px!important;
+            }
+            .css-1okebmr-indicatorSeparator{
+                margin-left: 0px!important;
+                width: 1px!important;
+            }
+            .css-1f43avz-a11yText-A11yText{
+                margin-left: 0px!important;
+                width: 1px!important;   
+            }
+            .css-14el2xx-placeholder{
+                margin:0px!important;
+            }
+            .css-6j8wv5-Input {
+                margin: 0!important;
+                padding-bottom: 0!important;
+                padding-top: 0!important;
+                color: #73788E!important;
+            }
+            .css-1okebmr-indicatorSeparator{
+                display:none!important; 
+            }
+            .css-6j8wv5-Input input{
+               color: #73788E!important; 
+            }
+            .css-qc6sy-singleValue{
+               color: #73788E!important;    
+               margin:0px!important;
+            }
+            .css-26l3qy-menu{
+                margin-top:0px!important;
+                border: 1px solid #E9E9E9!important;  
+                border-radius: 0 0 4px 4px!important;
+                box-shadow:none!important;  
+                border-top:none!important;  
+            }
+            .css-1n7v3ny-option{
+                color: #6EB724!important;
+                font-size: 16px!important;
+                letter-spacing: 0!important;
+                line-height: 20px!important;
+                display: block!important;
+                background-color: #fff!important;
+                cursor:pointer!important;
+            }
+            .css-yt9ioa-option{
+                color: #6C7789!important;
+                cursor:pointer!important;
+                font-size: 16px!important;
+                letter-spacing: 0!important;
+                line-height: 20px!important;
+                display: block!important;
+                background-color: #fff!important;   
+            }
+            .css-4ljt47-MenuList{
+                max-height: 300px!important;
+                overflow-y: auto!important;
+                padding-bottom: 0!important;
+                padding-top: 0!important;
+            }
+            .css-9gakcf-option{
+                background:#7FB541!important;
+                color: #fff!important;
+            }
             input[type="text"] {
                 font-size: 1rem;
                 font-weight: 400;
@@ -852,6 +946,7 @@
                     box-shadow: none;
                     border-bottom: 1px solid #f7f7f7;
                     height: 63px;
+                    word-break: break-word;
                     a {
                         color: #6C7789;
                         font-size: 12px;
@@ -979,19 +1074,23 @@
 
                         span {
                             width: 20px;
-                            height: 20px;
-                            display: inline-block;
+                            height: 20px;                            
                             margin-right: 5px;
                             overflow: hidden;
-
+                            flex: 0 20px;
                             img {
                                 border-radius: 10px;
                                 width: 100%;
                             }
                         }
 
-                        label {
-                            display: inline-block;
+                        label {                            
+                            flex: 1;
+                            width: 180px;
+                            white-space: nowrap;
+                            overflow: hidden;
+                            text-overflow: ellipsis;
+                            padding-right: 15px;
                         }
                     }
                 }
@@ -1003,66 +1102,7 @@
                     }
                 }
             }
-        }
-        &.plant-dashboard-grid{
-            table-layout: fixed;
-            thead{
-                th{
-                    &:nth-child(2){
-                        width: 180px;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;      
-                        padding-right: 15px;              
-                    }
-                    &:nth-child(3){
-                        width: 180px;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;               
-                        padding-right: 15px;     
-                    }
-                    &:nth-child(8){
-                        width: 180px;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;      
-                        padding-right: 15px;              
-                    }
-                }
-            }
-            tbody{
-                td{
-                    &:nth-child(2){
-                        div{
-                            width: 180px;
-                            white-space: nowrap;
-                            overflow: hidden;
-                            text-overflow: ellipsis;  
-                            padding-right: 15px;                  
-                        }
-                    }
-                    &:nth-child(3){
-                        div{
-                            width: 180px;
-                            white-space: nowrap;
-                            overflow: hidden;
-                            text-overflow: ellipsis;    
-                            padding-right: 15px;                
-                        }
-                    }
-                    &:nth-child(8){
-                        div{
-                            width: 180px;
-                            white-space: nowrap;
-                            overflow: hidden;
-                            text-overflow: ellipsis;  
-                            padding-right: 15px;                  
-                        }
-                    }                    
-                }
-            }
-        }
+        }        
         &.table-additives {
             thead {
                 tr {
@@ -1101,4 +1141,98 @@
             }
         }
     }
+}
+#plant-dashboard-data-grid{
+    .table-wrapper{
+        .table-formating{
+            table-layout: fixed;
+            thead{
+                th{
+                    &:nth-child(2){
+                        width: 180px;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;      
+                        padding-right: 15px;              
+                    }
+                    &:nth-child(3){
+                        width: 180px;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;               
+                        padding-right: 15px;     
+                    }
+                    &:nth-child(4){
+                        width: 150px;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;               
+                        padding-right: 15px;     
+                    }
+                    &:nth-child(5){
+                        width:220px;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;               
+                        padding-right: 15px;     
+                    }
+                    &:nth-child(6){
+                        width:220px;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;               
+                        padding-right: 15px;     
+                    }
+                    &:nth-child(7){
+                        width:100px;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;               
+                        padding-right: 15px;     
+                    }
+                    &:nth-child(8){
+                        width:240px;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;      
+                        padding-right: 15px;              
+                    }
+                    &:last-child{
+                        width: 180px;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;      
+                        padding-right: 15px;              
+                    }
+                }
+            }            
+        }
+    }        
+}
+#plant-detail-data-grid{
+    .table-wrapper{
+        .table-formating{
+            table-layout: fixed;
+            thead{
+                th{                    
+                    width: 100px;
+                    &:nth-child(3){           
+                        width:200px;
+                    }
+                    &:nth-child(4){           
+                        width:180px;
+                    }
+                    &:nth-child(5){           
+                        width:180px;
+                    }
+                    &:nth-child(6){           
+                        width:180px;
+                    }
+                    &:nth-child(7){           
+                        width:180px;
+                    }
+                }                                
+            }            
+        }
+    }        
 }
