@@ -4,9 +4,11 @@ import { useAppDispatch, useAppSelector } from '../../hooks';
 import { Carousel } from 'react-responsive-carousel';
 
 import {
+  deletePlantImage,
   getPlantData,
   savePlantData,
   savePlantImages,
+  setDefaultPlantImage,
 } from '../../slices/plantDetail';
 
 import ImageLoader from '../ImageLoader';
@@ -35,7 +37,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
   const [plantsFormData, setPlantsFormData] = useState(
     getPlantFormData(plantsData)
   );
-
+  const [commonNameError, setCommonNameError] = useState('');
   useEffect(() => {
     setPlantsFormData(getPlantFormData(plantsData));
   }, [plantsData]);
@@ -51,18 +53,35 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
   const handleFormChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
+    validateFormField(event);
     setPlantsFormData({
       ...plantsFormData,
       [event.currentTarget.name]: event.currentTarget.value,
     });
   };
 
+  const validateFormField = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setCommonNameError('');
+    if (
+      event.target.name === 'commonName' &&
+      event.currentTarget.value === ''
+    ) {
+      setCommonNameError('Please enter the common name');
+    }
+  };
+
+  //Function to update plant details
   const saveRecord = () => {
-    dispatch(savePlantData(plantsFormData, plantId));
+    if (commonNameError == '') {
+      dispatch(savePlantData(plantsFormData, plantId));
+    }
   };
 
   if (!plantsData || !plantsData.commonName) return <div />;
 
+  //Function to upload plant images
   const uploadImage = (event: React.ChangeEvent<HTMLInputElement>) => {
     const formdata = new FormData();
     [...event.currentTarget.files].forEach((file) => {
@@ -73,6 +92,22 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
 
   const consthandleToggleModal = () => {
     setShowModal(!showModal);
+  };
+
+  //Function to delete plant image
+  const deleteImage = (imageId: number) => {
+    const plantIdNum = +(plantId || 0);
+    dispatch(
+      deletePlantImage(imageId, () => {
+        dispatch(getPlantData(plantIdNum));
+      })
+    );
+  };
+
+  //Function to set default plant image
+  const setDefaultImage = () => {
+    const plantIdNum = +(plantId || 0);
+    dispatch(setDefaultPlantImage(plantIdNum, imageId));
   };
 
   return (
@@ -178,6 +213,11 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                     onChange={handleFormChange}
                   />
                 </span>
+                {commonNameError != '' && (
+                  <div className="tooltip-custom">
+                    <span className="tooltiptext">{commonNameError}</span>
+                  </div>
+                )}
               </li>
               <li>
                 <label htmlFor="scientificName">Scientific name</label>
@@ -268,14 +308,25 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                 <ul className="slides">
                   <Carousel width={204} thumbWidth={167}>
                     {plantsData.plantsImages?.map((plantImage) => (
-                      <div key={plantImage.filePath}>
+                      <div key={plantImage.plantImageId}>
                         <img
                           src={`${process.env.IMAGE_PATH}${plantsData.id}/${plantImage.filePath}`}
                           alt={plantImage.fileName}
                         />
                         <div className="tagsSet">
-                          <Link to="javascript:void(0)">Remove</Link>
-                          <Link to="javascript:void(0)" className="defaultBtn">
+                          <Link
+                            to="#"
+                            onClick={() => deleteImage(plantImage.plantImageId)}
+                          >
+                            Remove
+                          </Link>
+                          <Link
+                            to="#"
+                            className="defaultBtn"
+                            onClick={() =>
+                              setDefaultImage(plantImage.plantImageId)
+                            }
+                          >
                             Set as default
                           </Link>
                         </div>

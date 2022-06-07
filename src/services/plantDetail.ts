@@ -75,12 +75,65 @@ export const getLookUp = () => {
   return { status: true, ...data };
 };
 
-export const savePlantFunctionality = (
+export const updatePlantFunctionality = (
   functionalityFormData: PlantFunctionality,
   plantFunctionalityId: number
 ) =>
   fetcher(`/plants/update-functionalities/${plantFunctionalityId}`, {
     method: 'PUT',
+    body: JSON.stringify(functionalityFormData),
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+
+export const deletePlantImage = (imageId: number) =>
+  fetcher(`/plants/plant-image/${imageId}`, {
+    method: 'DELETE',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+
+export const setDefaultPlantImage = (plantId: number, imageId: number) =>
+  fetcher(`/plants/set-default-image`, {
+    method: 'PUT',
+    body: JSON.stringify({ plantId: plantId, plantImageId: imageId }),
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      console.log(data);
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const savePlantFunctionality = (
+  functionalityFormData: PlantFunctionality
+) =>
+  fetcher(`/plants/add-functionalities`, {
+    method: 'POST',
     body: JSON.stringify(functionalityFormData),
   })
     .then((response) => response.json())
@@ -98,12 +151,9 @@ export const savePlantFunctionality = (
     });
 
 export const getPhysicoChemicalProps = (plantId: number, plantPartId: number) =>
-  fetcher(
-    `/plants/get-physico-chemical-detail-by-plantpart/${plantId}/${plantPartId}`,
-    {
-      method: 'GET',
-    }
-  )
+  fetcher(`/plants/get-physico-chemical-detail-by-plantpart/6041/64`, {
+    method: 'GET',
+  })
     .then((response) => response.json())
     .then((data) => data)
     .catch((error) => {

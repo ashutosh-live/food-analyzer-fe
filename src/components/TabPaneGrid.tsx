@@ -1,23 +1,28 @@
 import { useState } from 'react';
-import { nanoid } from 'nanoid/non-secure';
 
 import type { TabPaneSettings } from '../utils/types';
 
 interface TabPaneGridProps {
   tabList: TabPaneSettings;
+  activeTab: string;
+  propsValues: Record<string, string>;
 }
 
-const TabPaneGrid = ({ tabList }: TabPaneGridProps) => {
-  const [activeTabID, setActiveTabID] = useState('physicoChemical');
+const TabPaneGrid = ({ tabList, activeTab, propsValues }: TabPaneGridProps) => {
+  const [activeTabID, setActiveTabID] = useState(activeTab);
 
   const renderTab = () => {
     const currentTab = tabList.find(({ ID }) => ID === activeTabID);
 
     if (!currentTab) <div />;
 
-    const { COMPONENT } = currentTab;
+    const { COMPONENT } = currentTab || {};
     return (
-      <COMPONENT tabID={activeTabID} tabProperties={currentTab?.PROPERTIES} />
+      <COMPONENT
+        tabID={activeTabID}
+        tabProps={currentTab?.PROPERTIES}
+        tabPropsValues={propsValues}
+      />
     );
   };
 
@@ -40,7 +45,7 @@ const TabPaneGrid = ({ tabList }: TabPaneGridProps) => {
                 onClick={() => setActiveTabID(ID)}
               >
                 {LABELS.map((label) => (
-                  <div key={nanoid()}>
+                  <div key={label}>
                     {label} <br />
                   </div>
                 ))}

@@ -4,8 +4,6 @@ import {
   GridSettings,
   TabPaneSettings,
 } from './types';
-
-import PlantProperties from '../components/Plant/PlantProperties';
 import {
   PHYSICO_CHEMICAL_PROPERTIES,
   ORGANOLETIC_SENSORY_PROPERTIES,
@@ -14,6 +12,7 @@ import {
   AYURVEDAS_PROPERTIES,
   TOXICITY_PROPERTIES,
 } from './plantProperties';
+import TabPaneProperties from '../components/TabPaneProperties';
 
 // APP TEXT
 // PAGES TITLE
@@ -55,16 +54,17 @@ export const TASK_STATUS_LIST = [
 
 // stylesMap :: Style Maps IDs can be:
 // 1. For any filters: f_(FilterID)
+//        e.g f_assignedTo: 'test2',
 // 2. For any filter's options: f_(FilterID)_(OptionLabel)
+//        e.g. f_assignedTo_Tulika: 'test1',
 // 3. For any table's headers: (ColumnHeaderID)
+//        e.g. assignedTo: 'test2',
 // 4. For any table's cell: (ColumnHeaderID)_(CellLabel)
-// Some Samples:
-// f_assignedTo_Tulika: 'test1',
-// 'sourceDatabase_Plants Usfda': 'test1',
-// f_assignedTo: 'test2',
-// assignedTo: 'test2',
+//        e.g. 'sourceDatabase_Plants Usfda': 'test1',
 
 export const PLANT_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'plant-dashboard-data-grid',
+  limit: 50,
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_Pending: 'btn-pending',
@@ -150,34 +150,34 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     commonName: {
       label: 'Common Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
-      sortable: true,
+      sortable: false,
     },
     scientificName: {
       label: 'Scientific Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
-      sortable: true,
+      sortable: false,
     },
     currentStatus: {
       label: 'Current Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
-      sortable: true,
+      sortable: false,
     },
     assignedTo: {
       label: 'Assigned To',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
       sortKey: 'assignedTo',
-      sortable: true,
+      sortable: false,
     },
     lastUpdatedBy: {
       label: 'Last Updated By',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
       sortKey: 'lastUpdatedBy',
-      sortable: true,
+      sortable: false,
     },
     dueDate: {
       label: 'Due Date',
       columnType: GRID_COLUMN_TYPE.DATE,
-      sortable: true,
+      sortable: false,
     },
     currentComment: {
       label: 'Current Comment',
@@ -186,7 +186,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     sourceDatabase: {
       label: 'Source Database',
       columnType: GRID_COLUMN_TYPE.TEXT,
-      sortable: true,
+      sortable: false,
     },
   },
   headerKeyList: [
@@ -201,6 +201,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
   ],
 };
 export const PLANT_DETAIL_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'plant-detail-data-grid',
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_Pending: 'btn-pending',
@@ -253,37 +254,37 @@ export const PLANT_DETAIL_TABS: TabPaneSettings = [
   {
     ID: 'physicoChemical',
     LABELS: ['Physico Chemical', 'Mechanical Properties'],
-    COMPONENT: PlantProperties,
+    COMPONENT: TabPaneProperties,
     PROPERTIES: PHYSICO_CHEMICAL_PROPERTIES,
   },
   {
     ID: 'organoleptic',
     LABELS: ['Organoleptic/', 'Sensory Properties'],
-    COMPONENT: PlantProperties,
+    COMPONENT: TabPaneProperties,
     PROPERTIES: ORGANOLETIC_SENSORY_PROPERTIES,
   },
   {
     ID: 'nutrional',
     LABELS: ['Nutrional', 'Information'],
-    COMPONENT: PlantProperties,
+    COMPONENT: TabPaneProperties,
     PROPERTIES: NUTRIONAL_PROPERTIES,
   },
   {
     ID: 'toxicology',
     LABELS: ['Toxicology'],
-    COMPONENT: PlantProperties,
+    COMPONENT: TabPaneProperties,
     PROPERTIES: TOXICITY_PROPERTIES,
   },
   {
     ID: 'sustainability',
     LABELS: ['Sustainability'],
-    COMPONENT: PlantProperties,
+    COMPONENT: TabPaneProperties,
     PROPERTIES: SUSTAINABILITIES_PROPERTIES,
   },
   {
     ID: 'ayurveda',
     LABELS: ['Ayurveda'],
-    COMPONENT: PlantProperties,
+    COMPONENT: TabPaneProperties,
     PROPERTIES: AYURVEDAS_PROPERTIES,
   },
 ];
