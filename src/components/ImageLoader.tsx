@@ -29,7 +29,7 @@ const ImageLoader = ({
 }: ImageLoaderProps) => {
   if (!name || name === '') return <div />;
 
-  const src = require(`../assets${getImageEndpoint(category)}/${name}`);
+  const src = require(`../assets/images${getImageEndpoint(category)}/${name}`);
   return <img src={src} className={className} alt={alt} title={title} />;
 };
 
