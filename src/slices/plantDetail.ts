@@ -6,7 +6,7 @@ import * as PlantDetailService from '../services/plantDetail';
 import { SERVICE_STATUS, PlantData, PlantFunctionality } from '../utils/types';
 import { toastNotifySucess, toastNotifyError } from './toast';
 
-import { PhysicoChemical } from '../utils/plantProperties';
+//import { PhysicoChemical } from '../utils/plantProperties';
 
 // Define a type for the slice state
 interface PlantDetail {
@@ -16,7 +16,7 @@ interface PlantDetail {
   plantsData: Partial<PlantData>;
   plantFunctionalities: PlantFunctionality[];
   plantFunctionalitiesLookup: [];
-  physicoChemicalProps: Partial<PhysicoChemical>;
+  plantProps: object;
 }
 
 // Define the initial state using that type
@@ -27,7 +27,7 @@ const initialState: PlantDetail = {
   plantsData: {},
   plantFunctionalities: [],
   plantFunctionalitiesLookup: [],
-  physicoChemicalProps: {},
+  plantProps: {},
 };
 
 export const plantDetailSlice = createSlice({
@@ -84,12 +84,12 @@ export const plantDetailSlice = createSlice({
       ];
       state.status = SERVICE_STATUS.SUCCESS;
     },
-    getPhysicoChemicalFailedProps: (state, action: PayloadAction<string>) => {
+    getPropsValueFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
-    getPhysicoChemicalSuccessProps: (state, action: PhysicoChemical) => {
-      state.physicoChemicalProps = action.payload;
+    getPropsValueSucceeded: (state, action) => {
+      state.plantProps = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     deletPlantImagesSucceeded: (state) => {
@@ -106,6 +106,13 @@ export const plantDetailSlice = createSlice({
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
+    plantPropertySucceeded: (state) => {
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    plantPropertyFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
   },
 });
 export const {
@@ -119,12 +126,14 @@ export const {
   updatePlantDataSucceeded,
   uploadPlantImagesFailed,
   uploadPlantImagesSucceeded,
-  getPhysicoChemicalSuccessProps,
-  getPhysicoChemicalFailedProps,
+  getPropsValueSucceeded,
+  getPropsValueFailed,
   deletPlantImagesSucceeded,
   deletPlantImagesFailed,
   defaultPlantImageSucceeded,
   defaultPlantImageFailed,
+  plantPropertySucceeded,
+  plantPropertyFailed,
 } = plantDetailSlice.actions;
 
 export const getPlantData =
@@ -228,16 +237,77 @@ export const updatePlantFuncationlity =
       dispatch(toastNotifySucess(response.message));
     }
   };
-export const getPhysicoChemicalProps =
-  (plantId: number, plantPartId: number) => async (dispatch: AppDispatch) => {
-    const response = await PlantDetailService.getPhysicoChemicalProps(
-      plantId,
-      plantPartId
-    );
-    if (!response.status) {
-      dispatch(getPhysicoChemicalFailedProps(response.message));
-    } else {
-      dispatch(getPhysicoChemicalSuccessProps(response.data));
+export const getTabPropsValues =
+  (tabId: string, plantId: number, plantPartId: number) =>
+  async (dispatch: AppDispatch) => {
+    console.log('I am in slice');
+    console.log(tabId);
+    if (tabId === 'physicoChemical') {
+      const response = await PlantDetailService.getPhysicoChemicalProps(
+        plantId,
+        plantPartId
+      );
+      console.log(response);
+      if (!response.status) {
+        dispatch(getPropsValueFailed(response.message));
+      } else {
+        dispatch(getPropsValueSucceeded(response.data));
+      }
+    }
+    if (tabId === 'organoleptic') {
+      const response = await PlantDetailService.getOrganolepticProps(
+        plantId,
+        plantPartId
+      );
+      if (!response.status) {
+        dispatch(getPropsValueFailed(response.message));
+      } else {
+        dispatch(getPropsValueSucceeded(response.data));
+      }
+    }
+    if (tabId === 'nutrional') {
+      const response = await PlantDetailService.getNutrionalProps(
+        plantId,
+        plantPartId
+      );
+      if (!response.status) {
+        dispatch(getPropsValueFailed(response.message));
+      } else {
+        dispatch(getPropsValueSucceeded(response.data));
+      }
+    }
+    if (tabId === 'toxicology') {
+      const response = await PlantDetailService.getToxicologyProps(
+        plantId,
+        plantPartId
+      );
+      if (!response.status) {
+        dispatch(getPropsValueFailed(response.message));
+      } else {
+        dispatch(getPropsValueSucceeded(response.data));
+      }
+    }
+    if (tabId === 'sustainability') {
+      const response = await PlantDetailService.getSustainabilityProps(
+        plantId,
+        plantPartId
+      );
+      if (!response.status) {
+        dispatch(getPropsValueFailed(response.message));
+      } else {
+        dispatch(getPropsValueSucceeded(response.data));
+      }
+    }
+    if (tabId === 'ayurveda') {
+      const response = await PlantDetailService.getAyurvedaProps(
+        plantId,
+        plantPartId
+      );
+      if (!response.status) {
+        dispatch(getPropsValueFailed(response.message));
+      } else {
+        dispatch(getPropsValueSucceeded(response.data));
+      }
     }
   };
 
@@ -268,6 +338,38 @@ export const setDefaultPlantImage =
     } else {
       dispatch(defaultPlantImageSucceeded());
       dispatch(toastNotifySucess(response.message));
+    }
+  };
+
+export const updatePlantProp =
+  (
+    propertyType: string,
+    plantId: number,
+    plantPartId: number,
+    propertyName: string,
+    propertyValue: string
+  ) =>
+  async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.updatePlantProp(
+      propertyType,
+      plantId,
+      plantPartId,
+      propertyName,
+      propertyValue
+    );
+    console.log(
+      JSON.stringify({
+        propertyType: propertyType,
+        plantId: plantId,
+        plantPartId: plantPartId,
+        propertyName: propertyName,
+        propertyValue: propertyValue,
+      })
+    );
+    if (!response.status) {
+      dispatch(plantPropertyFailed(response.message));
+    } else {
+      dispatch(plantPropertySucceeded());
     }
   };
 export default plantDetailSlice.reducer;

@@ -8,7 +8,7 @@ interface TabPaneGridProps {
   propsValues: Record<string, string>;
 }
 
-const TabPaneGrid = ({ tabList, activeTab, propsValues }: TabPaneGridProps) => {
+const TabPaneGrid = ({ tabList, activeTab, plantId }: TabPaneGridProps) => {
   const [activeTabID, setActiveTabID] = useState(activeTab);
 
   const renderTab = () => {
@@ -21,7 +21,7 @@ const TabPaneGrid = ({ tabList, activeTab, propsValues }: TabPaneGridProps) => {
       <COMPONENT
         tabID={activeTabID}
         tabProps={currentTab?.PROPERTIES}
-        tabPropsValues={propsValues}
+        plantId={plantId}
       />
     );
   };

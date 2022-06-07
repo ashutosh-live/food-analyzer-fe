@@ -148,7 +148,7 @@ export type TabPaneSettings = {
     FC<{
       tabID: string;
       tabProps: string[];
-      tabPropsValues: Record<string, string>[];
+      plantId: number;
     }>
   >;
 }[];

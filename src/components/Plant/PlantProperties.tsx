@@ -10,16 +10,14 @@ interface PlantPropertiesProps {
 }
 
 const PlantProperties = ({ plantId }: PlantPropertiesProps) => {
-  const dispatch = useAppDispatch();
-  const { physicoChemicalProps } = useAppSelector((state) => state.plantDetail);
-  console.log(physicoChemicalProps);
+  // const dispatch = useAppDispatch();
+  // const { physicoChemicalProps } = useAppSelector((state) => state.plantDetail);
+  // useEffect(() => {
+  //   const plantIdNum = +(plantId || 0);
+  //   dispatch(getPhysicoChemicalProps(plantIdNum, 64));
 
-  useEffect(() => {
-    const plantIdNum = +(plantId || 0);
-    dispatch(getPhysicoChemicalProps(plantIdNum, 64));
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [plantId]);
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [plantId]);
 
   return (
     <div className="row">
@@ -49,7 +47,7 @@ const PlantProperties = ({ plantId }: PlantPropertiesProps) => {
         <TabPaneGrid
           tabList={PLANT_DETAIL_TABS}
           activeTab="physicoChemical"
-          propsValues={physicoChemicalProps}
+          plantId={plantId}
         />
       </div>
     </div>
