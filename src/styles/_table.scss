@@ -1072,6 +1072,7 @@
                         line-height: 28px;
                         display: inline-block;
                         text-align: center;
+                        padding-right: 0!important;
                     }
 
                     .btn-pending {
@@ -1086,6 +1087,7 @@
                         line-height: 28px;
                         display: inline-block;
                         text-align: center;
+                        padding-right: 0!important;
                     }
 
                     .btn-unassigned {
@@ -1100,6 +1102,7 @@
                         line-height: 28px;
                         display: inline-block;
                         text-align: center;
+                        padding-right: 0!important;
                     }
 
                     .userSec {
@@ -1291,6 +1294,9 @@
                             padding-right: 10px; 
                         }
                     } 
+                    .checkbox{
+                        padding-right:0px;    
+                    }
                     &:first-child{                        
                         width: 120px;
                         text-align:center;                          
