@@ -4,19 +4,25 @@ import type { TabPaneSettings } from '../utils/types';
 
 interface TabPaneGridProps {
   tabList: TabPaneSettings;
+  activeTab: string;
+  plantId: number;
 }
 
-const TabPaneGrid = ({ tabList }: TabPaneGridProps) => {
-  const [activeTabID, setActiveTabID] = useState('physicoChemical');
+const TabPaneGrid = ({ tabList, activeTab, plantId }: TabPaneGridProps) => {
+  const [activeTabID, setActiveTabID] = useState(activeTab);
 
   const renderTab = () => {
     const currentTab = tabList.find(({ ID }) => ID === activeTabID);
 
     if (!currentTab) <div />;
 
-    const { COMPONENT } = currentTab;
+    const { COMPONENT } = currentTab || {};
     return (
-      <COMPONENT tabID={activeTabID} tabProperties={currentTab?.PROPERTIES} />
+      <COMPONENT
+        tabID={activeTabID}
+        tabProps={currentTab?.PROPERTIES}
+        plantId={plantId}
+      />
     );
   };
 

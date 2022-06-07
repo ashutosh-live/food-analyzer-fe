@@ -11,6 +11,8 @@ import { PLANT_DETAIL_GRID_SETTINGS } from '../../utils/constants';
 import {
   getPlantFunctionalities,
   getLookUp,
+  getPlantPartsLookUp,
+  getSourceLookUp,
   savePlantFuncationlity,
   updatePlantFuncationlity,
 } from '../../slices/plantDetail';
@@ -34,32 +36,24 @@ const getEditFuncFormData = (
 const Functionalities = ({ plantId }: FunctionlitiesProp) => {
   const dispatch = useAppDispatch();
 
-  const { plantFunctionalities, plantFunctionalitiesLookup } = useAppSelector(
-    (state) => state.plantDetail
-  );
+  const {
+    plantFunctionalities,
+    plantFunctionalitiesLookup,
+    plantPartsLookUp,
+    sourceLookup,
+  } = useAppSelector((state) => state.plantDetail);
   const [showAddFunctionality, setShowAddFunctionality] = useState(false);
   const [functionalityFormData, setFunctionalityFormData] = useState(
     getEditFuncFormData()
   );
   const [plantFunctionlityId, setPlantFunctionlityId] = useState(0);
 
-  const plantPartOptions = [
-    { value: 1, label: 'Fruit' },
-    { value: 2, label: 'Leaf' },
-    { value: 3, label: 'Stem' },
-    { value: 1, label: 'Root' },
-    { value: 1, label: 'Seeds' },
-  ];
-  const sourceOptions = [
-    { value: 1, label: 'food_db' },
-    { value: 2, label: 'practical_plants' },
-    { value: 3, label: 'pfaf_plants' },
-  ];
-
   useEffect(() => {
     const plantIdNum = +(plantId || 0);
     dispatch(getPlantFunctionalities(plantIdNum));
     dispatch(getLookUp());
+    dispatch(getPlantPartsLookUp());
+    dispatch(getSourceLookUp());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
 
@@ -139,34 +133,60 @@ const Functionalities = ({ plantId }: FunctionlitiesProp) => {
                 <ul className="formListing">
                   <li>
                     <label htmlFor="functionality">Functionality</label>
-                    <span>
+                    <strong>
                       <Select
                         name="functionality"
                         options={plantFunctionalitiesLookup}
                         onChange={(selectedOption) =>
                           handleSelectChange('functionality', selectedOption)
                         }
-                        value={plantFunctionalitiesLookup.filter(
+                        value={plantFunctionalitiesLookup.find(
                           (obj) =>
                             obj.value === functionalityFormData.functionality
                         )}
                       />
-                    </span>
+                    </strong>
+                  </li>
+                  <li>
+                    <label htmlFor="plantPart">Plant Part</label>
+                    <strong>
+                      <Select
+                        name="plantPart"
+                        options={plantPartsLookUp}
+                        onChange={(selectedOption) =>
+                          handleSelectChange('plantPart', selectedOption)
+                        }
+                        value={plantPartsLookUp.filter(
+                          (obj) => obj.value === functionalityFormData.plantPart
+                        )}
+                      />
+                    </strong>
                   </li>
                   <li>
                     <label htmlFor="source">Source</label>
-                    <span>
+                    <strong>
                       <Select
                         name="source"
-                        options={sourceOptions}
+                        options={sourceLookup}
                         onChange={(selectedOption) =>
                           handleSelectChange('source', selectedOption)
                         }
-                        value={sourceOptions.filter(
+                        value={sourceLookup.filter(
                           (obj) => obj.value === functionalityFormData.source
                         )}
                       />
-                    </span>
+                    </strong>
+                  </li>
+                  <li>
+                    <label htmlFor="sourceLink">Source link</label>
+                    <strong>
+                      <input
+                        type="text"
+                        name="sourceLink"
+                        defaultValue={functionalityFormData?.sourceLink || ''}
+                        onChange={handleFormChange}
+                      />
+                    </strong>
                   </li>
                   <li>
                     <label className="lineHeight" htmlFor="bioActiveCompounds">
@@ -174,64 +194,34 @@ const Functionalities = ({ plantId }: FunctionlitiesProp) => {
                       <br />
                       Compounds
                     </label>
-                    <span>
-                      <input
-                        type="text"
-                        name="bioActiveCompounds"
-                        defaultValue={
-                          functionalityFormData?.bioActiveCompounds || ''
-                        }
+                    <strong>
+                      <textarea
+                        name="explanation"
+                        value={functionalityFormData?.bioActiveCompounds || ''}
                         onChange={handleFormChange}
-                      />
-                    </span>
+                      ></textarea>
+                    </strong>
                   </li>
                   <li className="topAlign">
                     <label htmlFor="explanation">Explanation</label>
-                    <span>
+                    <strong>
                       <textarea
                         name="explanation"
                         value={functionalityFormData?.explanation || ''}
                         onChange={handleFormChange}
                       ></textarea>
-                    </span>
+                    </strong>
                   </li>
-                </ul>
-                <ul className="formListing">
-                  <li>
-                    <label htmlFor="plantPart">Plant Part</label>
-                    <span>
-                      <Select
-                        name="plantPart"
-                        options={plantPartOptions}
-                        onChange={(selectedOption) =>
-                          handleSelectChange('plantPart', selectedOption)
-                        }
-                        value={plantPartOptions.filter(
-                          (obj) => obj.value === functionalityFormData.plantPart
-                        )}
-                      />
-                    </span>
-                  </li>
-                  <li>
-                    <label htmlFor="sourceLink">Source link</label>
-                    <span>
-                      <input
-                        type="text"
-                        name="sourceLink"
-                        defaultValue={functionalityFormData?.sourceLink || ''}
-                        onChange={handleFormChange}
-                      />
-                    </span>
-                  </li>
+
                   <li className="topAlign">
                     <label htmlFor="comment">Comment</label>
-                    <span>
+                    <strong>
                       <textarea
                         name="comment"
                         defaultValue={functionalityFormData?.comment || ''}
                         onChange={handleFormChange}
                       ></textarea>
-                    </span>
+                    </strong>
                   </li>
                 </ul>
               </div>

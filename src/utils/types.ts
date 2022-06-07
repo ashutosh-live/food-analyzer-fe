@@ -143,5 +143,12 @@ export type TabPaneSettings = {
   ID: string;
   LABELS: string[];
   PROPERTIES: Record<string, string>[];
-  COMPONENT: FC<{ tabID: string }>;
+  COMPONENT: Record<
+    string,
+    FC<{
+      tabID: string;
+      tabProps: string[];
+      plantId: number;
+    }>
+  >;
 }[];
