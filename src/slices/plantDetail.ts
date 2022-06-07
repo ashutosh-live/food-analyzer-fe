@@ -16,6 +16,8 @@ interface PlantDetail {
   plantsData: Partial<PlantData>;
   plantFunctionalities: PlantFunctionality[];
   plantFunctionalitiesLookup: [];
+  plantPartsLookUp: [];
+  sourceLookup: [];
   plantProps: object;
 }
 
@@ -27,6 +29,8 @@ const initialState: PlantDetail = {
   plantsData: {},
   plantFunctionalities: [],
   plantFunctionalitiesLookup: [],
+  plantPartsLookUp: [],
+  sourceLookup: [],
   plantProps: {},
 };
 
@@ -68,6 +72,14 @@ export const plantDetailSlice = createSlice({
     },
     getfunctionalitiesLookUpSucceeded: (state, action: PayloadAction<[]>) => {
       state.plantFunctionalitiesLookup = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getPlantPartsLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      state.plantPartsLookUp = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getSourceLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      state.sourceLookup = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     updatePlantDataSucceeded: (state) => {
@@ -134,6 +146,8 @@ export const {
   defaultPlantImageFailed,
   plantPropertySucceeded,
   plantPropertyFailed,
+  getPlantPartsLookUpSucceeded,
+  getSourceLookUpSucceeded,
 } = plantDetailSlice.actions;
 
 export const getPlantData =
@@ -193,6 +207,22 @@ export const getLookUp = () => async (dispatch: AppDispatch) => {
     dispatch(uploadPlantImagesFailed(response.message));
   } else {
     dispatch(getfunctionalitiesLookUpSucceeded(response.data));
+  }
+};
+export const getPlantPartsLookUp = () => async (dispatch: AppDispatch) => {
+  const response = await PlantDetailService.getPlantPartsLookUp();
+  if (!response.status) {
+    dispatch(uploadPlantImagesFailed(response.message));
+  } else {
+    dispatch(getPlantPartsLookUpSucceeded(response.data));
+  }
+};
+export const getSourceLookUp = () => async (dispatch: AppDispatch) => {
+  const response = await PlantDetailService.getSourceLookUp();
+  if (!response.status) {
+    dispatch(uploadPlantImagesFailed(response.message));
+  } else {
+    dispatch(getSourceLookUpSucceeded(response.data));
   }
 };
 

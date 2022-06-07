@@ -74,6 +74,39 @@ export const getLookUp = () => {
   const data = require('../mock-data/plantFunctionlitiesLookUp.json');
   return { status: true, ...data };
 };
+// export const getPlantPartsLookUp = () =>
+//   fetcher(`/plants/detail`, {
+//     method: 'GET',
+//   })
+//     .then((response) => response.json())
+//     .then((data) => data)
+//     .catch((error) => {
+//       console.error('Error:', error);
+//       return {
+//         status: false,
+//         data: [],
+//         message: error,
+//       };
+//     });
+
+export const getPlantPartsLookUp = () => {
+  const data = require('../mock-data/plantPartsLookUp.json');
+  return { status: true, ...data };
+};
+export const getSourceLookUp = () =>
+  fetcher(`/plants/source-list`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
 
 export const updatePlantFunctionality = (
   functionalityFormData: PlantFunctionality,
