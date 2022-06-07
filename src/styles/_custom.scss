@@ -330,7 +330,7 @@ select {
     width: 100%;
     height: 56px;
     padding: 5px 35px 5px 15px;
-    background: #fff url(assets/down-arrow.png) no-repeat 94% 19px;
+    background: #fff url(assets/images/down-arrow.png) no-repeat 94% 19px;
     background-size: 10px;
     box-sizing: border-box;
     outline: none;
@@ -415,7 +415,7 @@ select {
         display: none;
     }
     input[type="radio"]:checked+label::after {
-        background: #96BE4F url(assets/tick-white.svg) no-repeat;
+        background: #96BE4F url(assets/images/tick-white.svg) no-repeat;
         content: "";
         border-color: #96BE4F;
         background-position: center;

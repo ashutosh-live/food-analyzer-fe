@@ -51,7 +51,7 @@
                     top:3px;
                     height:18px;
                     width:10px;
-                    background: url(assets/previous_icon.png) no-repeat;    
+                    background: url(assets/images/previous_icon.png) no-repeat;    
                     background-position: 0px 0px;
                     left:-30px;                    
                     @media screen and (max-width:1440px){ 
@@ -67,7 +67,7 @@
                     top:3px;
                     height:18px;
                     width: 10px;
-                    background: url(assets/next_icon.png) no-repeat;    
+                    background: url(assets/images/next_icon.png) no-repeat;    
                     background-position: 0px 0px;     
                     right:-30px;               
                     @media screen and (max-width:1440px){ 
@@ -466,7 +466,7 @@
                                 max-width: 321px;
                                 height: 38px;
                                 padding: 5px 35px 5px 15px;
-                                background: #F5F5FA url(assets/down-arrow.png) no-repeat 95% 16px;
+                                background: #F5F5FA url(assets/images/down-arrow.png) no-repeat 95% 16px;
                                 background-size: 10px;
                                 box-sizing: border-box;
                                 outline: none;
@@ -599,7 +599,7 @@
                         width: 17px;
                         margin-left: 0;
                         height: 17px;
-                        background: url(assets/greentick.svg) no-repeat 0px 0px;
+                        background: url(assets/images/greentick.svg) no-repeat 0px 0px;
                         background-size: 100%;
                         left: 20px;
                         top: 14px;
@@ -781,7 +781,7 @@
                         width: 100%;
                         height: 38px;
                         padding: 5px 35px 5px 15px;
-                        background: #F5F5FA url(assets/down-arrow.png) no-repeat 95% 16px;
+                        background: #F5F5FA url(assets/images/down-arrow.png) no-repeat 95% 16px;
                         background-size: 10px;
                         box-sizing: border-box;
                         outline: none;
