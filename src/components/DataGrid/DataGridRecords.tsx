@@ -28,11 +28,11 @@ const DataGridCell = ({
 }: DataGridCellProps) => {
   const SpecificStory: UserDateCellProps = customColumns[headerItem];
   return (
-    <td className={className}>
+    <td>
       {SpecificStory ? (
         <SpecificStory cellData={cellData} dateFormat={dateFormat} />
       ) : (
-        <div>
+        <div className={className}>
           {cellData?.date
             ? format(+cellData.date, dateFormat || '')
             : cellData?.label || ''}
