@@ -914,7 +914,7 @@
                             display: none;
 
                             &:checked+label::after {
-                                background: #96BE4F url(assets/tick-white.svg) no-repeat;
+                                background: #96BE4F url(assets/images/tick-white.svg) no-repeat;
                                 content: "";
                                 border-color: #96BE4F;
                                 background-position: center;
@@ -1008,7 +1008,7 @@
                             display: none;
 
                             &:checked+label::after {
-                                background: #96BE4F url(assets/tick-white.svg) no-repeat;
+                                background: #96BE4F url(assets/images/tick-white.svg) no-repeat;
                                 content: "";
                                 border-color: #96BE4F;
                                 background-position: center;
