@@ -5,7 +5,7 @@ import type { TabPaneSettings } from '../utils/types';
 interface TabPaneGridProps {
   tabList: TabPaneSettings;
   activeTab: string;
-  propsValues: Record<string, string>;
+  plantId: number;
 }
 
 const TabPaneGrid = ({ tabList, activeTab, plantId }: TabPaneGridProps) => {
