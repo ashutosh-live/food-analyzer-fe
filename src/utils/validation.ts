@@ -1,19 +1,23 @@
 export const validatePassword = (password: string) => {
-  console.log(password);
   const alphabetRegExp = /(?=.*?[a-zA-Z])/;
   const digitsRegExp = /(?=.*?[0-9])/;
   const specialCharRegExp = /(?=.*?[@$.!%*#?&])/;
   const minLengthRegExp = /.{6,}/;
+  const whiteSpaceRegExp = /\s/g;
   const passwordLength = password.length;
   const alphabetPassword = alphabetRegExp.test(password);
   const digitsPassword = digitsRegExp.test(password);
   const specialCharPassword = specialCharRegExp.test(password);
   const minLengthPassword = minLengthRegExp.test(password);
+  const whiteSpacePassword = whiteSpaceRegExp.test(password);
 
   let passwordErrorMsg = '';
   let isValidPassword = false;
+
   if (passwordLength === 0) {
     passwordErrorMsg = 'Please enter Password.';
+  } else if (whiteSpacePassword) {
+    passwordErrorMsg = 'Empty spaces are not allowed';
   } else if (!alphabetPassword) {
     passwordErrorMsg = 'At least one Alphabet';
   } else if (!digitsPassword) {

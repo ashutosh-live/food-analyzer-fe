@@ -4,7 +4,7 @@ import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAppSelector, useAppDispatch } from '../hooks';
 import { clearError, login, loginFailed, logout } from '../slices/auth';
 import { SERVICE_STATUS } from '../utils/types';
-import { validatePassword } from '../utils/validation';
+import { validateEmail } from '../utils/validation';
 
 import Copyright from './Copyright';
 import ImageLoader from './ImageLoader';
@@ -58,8 +58,7 @@ const SignIn = () => {
 
   const handleEmail = (event: React.FocusEvent<HTMLInputElement>) => {
     const email = event.target.value;
-
-    if (!validatePassword(email)) {
+    if (!validateEmail(email)) {
       dispatch(loginFailed('Please enter a valid email'));
     } else {
       dispatch(clearError());
@@ -97,10 +96,7 @@ const SignIn = () => {
                 autoComplete="email"
               />
               {errorMsg && authStatus === SERVICE_STATUS.FAILED && (
-                <div className="tooltip-custom">
-                  <ImageLoader className="closeIcon" name="cross-white.svg" />
-                  <span className="tooltiptext">{errorMsg}</span>
-                </div>
+                <p className="error-msz">{errorMsg}</p>
               )}
             </li>
             <li>

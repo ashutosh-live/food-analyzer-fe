@@ -70,12 +70,7 @@ const ForgotPassword = () => {
                   onBlur={handleEmail}
                 />
 
-                {errorMsg && (
-                  <div className="tooltip-custom">
-                    <ImageLoader className="closeIcon" name="cross-white.svg" />
-                    <span className="tooltiptext">{errorMsg}</span>
-                  </div>
-                )}
+                {errorMsg && <p className="error-msz">{errorMsg}</p>}
               </li>
               <li>
                 <Link to="/login" className="forgotPass">

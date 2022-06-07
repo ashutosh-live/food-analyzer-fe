@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { useAppDispatch } from '../hooks';
 import { changePassword } from '../slices/password';
 import { validatePassword } from '../utils/validation';
-import ImageLoader from './ImageLoader';
 
 const ChangeProfilePassword = () => {
   const dispatch = useAppDispatch();
@@ -130,13 +129,12 @@ const ChangeProfilePassword = () => {
               value={input.currentPassword}
               onChange={onInputPasswordChange}
               onBlur={validateInput}
+              className={
+                passwordError && passwordError.currentPassword && 'error-Danger'
+              }
             />
             {passwordError && passwordError.currentPassword && (
-              <div className="tooltip-custom">
-                <span className="tooltiptext">
-                  {passwordError.currentPassword}
-                </span>
-              </div>
+              <p className="error-msz">{passwordError.currentPassword}</p>
             )}
           </li>
           <li>
@@ -147,11 +145,12 @@ const ChangeProfilePassword = () => {
               value={input.newPassword}
               onChange={onInputPasswordChange}
               onBlur={validateInput}
+              className={
+                passwordError && passwordError.newPassword && 'error-Danger'
+              }
             />
             {passwordError && passwordError.newPassword && (
-              <div className="tooltip-custom">
-                <span className="tooltiptext">{passwordError.newPassword}</span>
-              </div>
+              <p className="error-msz">{passwordError.newPassword}</p>
             )}
           </li>
           <li>
@@ -162,13 +161,12 @@ const ChangeProfilePassword = () => {
               value={input.confirmPassword}
               onChange={onInputPasswordChange}
               onBlur={validateInput}
+              className={
+                passwordError && passwordError.confirmPassword && 'error-Danger'
+              }
             />
             {passwordError && passwordError.confirmPassword && (
-              <div className="tooltip-custom">
-                <span className="tooltiptext">
-                  {passwordError.confirmPassword}
-                </span>
-              </div>
+              <p className="error-msz">{passwordError.confirmPassword}</p>
             )}
           </li>
         </ul>
