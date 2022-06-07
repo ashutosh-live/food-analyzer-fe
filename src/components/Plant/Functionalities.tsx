@@ -188,7 +188,7 @@ const Functionalities = ({ plantId }: FunctionlitiesProp) => {
                       />
                     </strong>
                   </li>
-                  <li>
+                  <li className="topAlign">
                     <label className="lineHeight" htmlFor="bioActiveCompounds">
                       Bio Active
                       <br />
