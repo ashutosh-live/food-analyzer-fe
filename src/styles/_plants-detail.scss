@@ -280,9 +280,9 @@
     .add-functionalities {
         float: left;
         width: 100%;
-        margin: 40px 0 40px;
+        margin: 40px 0 0px;
         &.additivesFunctionalities {
-            margin: 40px 0 40px;
+            margin: 40px 0 0px;
         }
         .small-title {
             float: left;
@@ -363,7 +363,7 @@
                         display: flex;
                         position: relative;
                         align-items: center;
-                        margin-bottom: 25px;
+                        margin-bottom:30px;
 
                         label {
                             width: 110px;
@@ -384,7 +384,7 @@
                         span {
                             margin-left: 130px;
                             width: 100%;
-
+                            position:relative;    
                             input[type="text"],
                             input[type="email"],
                             input[type="password"] {
