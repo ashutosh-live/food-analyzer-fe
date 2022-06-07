@@ -82,23 +82,13 @@ const DataGridTopControls = ({
                 onChange={(e) => handleSearch(e.currentTarget.value)}
               />
               {searchString && (
-                <button
-                  onClick={() => handleSearch('')}
-                  // style={{ marginRight: 35 }}
-                >
+                <button onClick={() => handleSearch('')}>
                   <ImageLoader
                     className="imgFirst img-fluid"
                     name="close-icon.png"
                   />
                 </button>
               )}
-
-              {/* <button onClick={() => handleAttrChange(GRID_FILTER_TYPE.SEARCH)}>
-                <ImageLoader
-                  className="imgFirst img-fluid"
-                  name="search-icon.svg"
-                />
-              </button> */}
             </div>
           )}
           {filterColumnList.length > 0 && (
