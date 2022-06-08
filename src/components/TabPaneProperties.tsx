@@ -1,21 +1,30 @@
-import { useEffect, useCallback } from 'react';
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import _debounce from 'lodash/debounce';
 
 import { useAppDispatch, useAppSelector } from '../hooks';
 import { getTabPropsValues, updatePlantProp } from '../slices/plantDetail';
+interface TabPaneProps {
+  tabID: string;
+  tabProps: Record<string, string>[];
+  plantId: number;
+  plantExtractionId: number;
+}
 
-const TabPaneProperties = ({ tabID, tabProps, plantId }) => {
+const TabPaneProperties = ({
+  tabID,
+  tabProps,
+  plantId,
+  plantExtractionId,
+}: TabPaneProps) => {
   const dispatch = useAppDispatch();
   const tabPropsValues = useAppSelector(
     (state) => state.plantDetail.plantProps
   );
-  const plantIdNum = +(plantId || 0);
-  const plantExtractionId = +(plantExtractionId || 0);
 
   useEffect(() => {
     console.log(tabID);
-    dispatch(getTabPropsValues(tabID, plantIdNum, plantExtractionId));
+    dispatch(getTabPropsValues(tabID, plantId, plantExtractionId));
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tabID]);
@@ -29,9 +38,7 @@ const TabPaneProperties = ({ tabID, tabProps, plantId }) => {
   //   []
   // );
   const handleChange = (propertyName: string, propertyValue: string) => {
-    dispatch(
-      updatePlantProp(tabID, plantIdNum, 64, propertyName, propertyValue)
-    );
+    dispatch(updatePlantProp(tabID, plantId, 64, propertyName, propertyValue));
   };
   //console.log('*******');
   // console.log(tabPropsValues);
