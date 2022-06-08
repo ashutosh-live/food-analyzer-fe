@@ -15,18 +15,6 @@ import ImageLoader from '../ImageLoader';
 
 import { GRID_FILTER_TYPE, SORT_ORDER } from '../../utils/types';
 
-// const addValueKeyTmp = (fObj) =>
-//   Object.keys(fObj).reduce(
-//     (acc, k) => ({
-//       ...acc,
-//       [k]: {
-//         ...fObj[k],
-//         options: fObj[k].options.map((o) => ({ ...o, value: o.id })),
-//       },
-//     }),
-//     {}
-//   );
-
 const getGridFilterSelection = ({
   page = 1,
   sortKey = null,

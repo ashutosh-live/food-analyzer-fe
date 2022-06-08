@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Carousel } from 'react-responsive-carousel';
 
@@ -19,6 +19,14 @@ const ImageSlider = ({
   handleDefaultImageChange,
 }: ImageSliderProp) => {
   const [sliderImages, setSliderImages] = useState<ImageData[]>(imagesList);
+  const [selectedImageIdx, setSelectedImageIdx] = useState(0);
+
+  useEffect(() => {
+    if (selectedImageIdx === sliderImages.length) {
+      setSelectedImageIdx(sliderImages.length - 1);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sliderImages]);
 
   //Function to delete image
   const deleteImage = (updatedImageId: number) => {
@@ -42,11 +50,16 @@ const ImageSlider = ({
     ];
     handleDefaultImageChange(updatedImageId, updatedSliderImages, () => {
       if (updatedSliderImages.length > 0) {
+        setSelectedImageIdx(0);
         setSliderImages(updatedSliderImages);
       } else {
         handleClose();
       }
     });
+  };
+
+  const updateSelectedImage = (index: number) => {
+    if (selectedImageIdx !== index) setSelectedImageIdx(index);
   };
 
   return (
@@ -62,7 +75,12 @@ const ImageSlider = ({
           <section className="slider">
             <div id="slider" className="flexslider">
               <ul className="slides">
-                <Carousel width={204} thumbWidth={167}>
+                <Carousel
+                  width={204}
+                  thumbWidth={167}
+                  selectedItem={selectedImageIdx}
+                  onChange={updateSelectedImage}
+                >
                   {sliderImages?.map((imageData, index) => (
                     <div key={`${imageData.imageId}-${index}`}>
                       <img
