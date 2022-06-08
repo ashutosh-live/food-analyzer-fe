@@ -18,6 +18,7 @@ const ImageSlider = ({
 }: ImageSliderProp) => {
   const dispatch = useAppDispatch();
   const [sliderImages, setSliderImages] = useState(plantsImages);
+  const plantIdNum = +(plantId || 0);
 
   //Function to delete plant image
   const deleteImage = (imageId: number) => {
@@ -36,9 +37,21 @@ const ImageSlider = ({
   };
 
   //Function to set default plant image
-  const setDefaultImage = (imageId: number) => {
-    const plantIdNum = +(plantId || 0);
-    dispatch(setDefaultPlantImage(plantIdNum, imageId));
+  const setDefaultImage = (imageId: number, plantImage: object) => {
+    console.log(sliderImages);
+    const updatedSliderImages = [
+      plantImage,
+      ...sliderImages.filter(({ plantImageId }) => plantImageId !== imageId),
+    ];
+    dispatch(
+      setDefaultPlantImage(plantIdNum, imageId, updatedSliderImages, () => {
+        if (updatedSliderImages.length > 0) {
+          setSliderImages(updatedSliderImages);
+        } else {
+          handleClose();
+        }
+      })
+    );
   };
 
   return (
@@ -55,8 +68,8 @@ const ImageSlider = ({
             <div id="slider" className="flexslider">
               <ul className="slides">
                 <Carousel width={204} thumbWidth={167}>
-                  {sliderImages?.map((plantImage) => (
-                    <div key={plantImage.plantImageId}>
+                  {sliderImages?.map((plantImage, index) => (
+                    <div key={plantImage.fileName}>
                       <img
                         src={`${process.env.IMAGE_PATH}${plantId}/${plantImage.filePath}`}
                         alt={plantImage.fileName}
@@ -64,7 +77,12 @@ const ImageSlider = ({
                       <div className="tagsSet">
                         <Link
                           to="#"
-                          onClick={() => deleteImage(plantImage.plantImageId)}
+                          onClick={() =>
+                            deleteImage(
+                              plantImage.plantImageId,
+                              plantImage.fileName
+                            )
+                          }
                         >
                           Remove
                         </Link>
@@ -72,7 +90,7 @@ const ImageSlider = ({
                           to="#"
                           className="defaultBtn"
                           onClick={() =>
-                            setDefaultImage(plantImage.plantImageId)
+                            setDefaultImage(plantImage.plantImageId, plantImage)
                           }
                         >
                           Set as default
