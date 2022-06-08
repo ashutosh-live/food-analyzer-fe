@@ -16,6 +16,21 @@ export const getPlantDetail = (plantId: number) =>
         message: error,
       };
     });
+export const getPlantImages = (plantId: number) =>
+  fetcher(`/plants/plant-image-list/${plantId}/1`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+
 // export const getPlantFunctionalities = (plantId: number) => {
 //   const data = require('../mock-data/plantsFunctionalityData.json');
 //   return { status: true, ...data };
@@ -151,7 +166,6 @@ export const setDefaultPlantImage = (plantId: number, imageId: number) =>
   })
     .then((response) => response.json())
     .then((data) => {
-      console.log(data);
       return data;
     })
     .catch((error) => {
