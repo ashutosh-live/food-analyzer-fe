@@ -1,57 +1,52 @@
-import { useEffect, useState, memo } from 'react';
-import { Carousel } from 'react-responsive-carousel';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useAppDispatch } from '../hooks';
-import { deletePlantImage, setDefaultPlantImage } from '../slices/plantDetail';
-import { PlantImage } from '../utils/types';
+import { Carousel } from 'react-responsive-carousel';
+
+import { ImageData } from '../utils/types';
 import ImageLoader from './ImageLoader';
 
 interface ImageSliderProp {
-  plantId: number | string;
-  plantsImages: PlantImage[];
+  sliderID: number | string;
+  imagesList: ImageData[];
+  handleClose: VoidFunction;
 }
 
 const ImageSlider = ({
-  plantId,
-  plantsImages,
+  sliderID,
+  imagesList,
   handleClose,
+  handleDeleteImage,
+  handleDefaultImageChange,
 }: ImageSliderProp) => {
-  const dispatch = useAppDispatch();
-  const [sliderImages, setSliderImages] = useState(plantsImages);
-  const plantIdNum = +(plantId || 0);
+  const [sliderImages, setSliderImages] = useState<ImageData[]>(imagesList);
 
-  //Function to delete plant image
-  const deleteImage = (imageId: number) => {
+  //Function to delete image
+  const deleteImage = (updatedImageId: number) => {
     const updatedSliderImages = sliderImages.filter(
-      ({ plantImageId }) => plantImageId !== imageId
+      ({ imageId }) => imageId !== updatedImageId
     );
-    dispatch(
-      deletePlantImage(imageId, () => {
-        if (updatedSliderImages.length > 0) {
-          setSliderImages(updatedSliderImages);
-        } else {
-          handleClose();
-        }
-      })
-    );
+    handleDeleteImage(updatedImageId, () => {
+      if (updatedSliderImages.length > 0) {
+        setSliderImages(updatedSliderImages);
+      } else {
+        handleClose();
+      }
+    });
   };
 
-  //Function to set default plant image
-  const setDefaultImage = (imageId: number, plantImage: object) => {
-    console.log(sliderImages);
+  //Function to set default image
+  const setDefaultImage = (updatedImageId: number, imageData: ImageData) => {
     const updatedSliderImages = [
-      plantImage,
-      ...sliderImages.filter(({ plantImageId }) => plantImageId !== imageId),
+      imageData,
+      ...sliderImages.filter(({ imageId }) => imageId !== updatedImageId),
     ];
-    dispatch(
-      setDefaultPlantImage(plantIdNum, imageId, updatedSliderImages, () => {
-        if (updatedSliderImages.length > 0) {
-          setSliderImages(updatedSliderImages);
-        } else {
-          handleClose();
-        }
-      })
-    );
+    handleDefaultImageChange(updatedImageId, updatedSliderImages, () => {
+      if (updatedSliderImages.length > 0) {
+        setSliderImages(updatedSliderImages);
+      } else {
+        handleClose();
+      }
+    });
   };
 
   return (
@@ -68,33 +63,30 @@ const ImageSlider = ({
             <div id="slider" className="flexslider">
               <ul className="slides">
                 <Carousel width={204} thumbWidth={167}>
-                  {sliderImages?.map((plantImage, index) => (
-                    <div key={plantImage.fileName}>
+                  {sliderImages?.map((imageData, index) => (
+                    <div key={`${imageData.imageId}-${index}`}>
                       <img
-                        src={`${process.env.IMAGE_PATH}${plantId}/${plantImage.filePath}`}
-                        alt={plantImage.fileName}
+                        src={`${process.env.IMAGE_PATH}${sliderID}/${imageData.filePath}`}
+                        alt={imageData.fileName}
                       />
                       <div className="tagsSet">
                         <Link
                           to="#"
-                          onClick={() =>
-                            deleteImage(
-                              plantImage.plantImageId,
-                              plantImage.fileName
-                            )
-                          }
+                          onClick={() => deleteImage(imageData.imageId)}
                         >
                           Remove
                         </Link>
-                        <Link
-                          to="#"
-                          className="defaultBtn"
-                          onClick={() =>
-                            setDefaultImage(plantImage.plantImageId, plantImage)
-                          }
-                        >
-                          Set as default
-                        </Link>
+                        {index !== 0 && (
+                          <Link
+                            to="#"
+                            className="defaultBtn"
+                            onClick={() =>
+                              setDefaultImage(imageData.imageId, imageData)
+                            }
+                          >
+                            Set as default
+                          </Link>
+                        )}
                       </div>
                     </div>
                   ))}

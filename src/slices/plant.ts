@@ -3,14 +3,12 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as PlantService from '../services/plant';
 
-import { SERVICE_STATUS, GridData, GridFilterOptionsMap } from '../utils/types';
-
-export interface TaskScoreDetail {
-  statusId: number;
-  statusName: string;
-  count: number;
-  percentage: string | number;
-}
+import {
+  SERVICE_STATUS,
+  GridData,
+  GridFilterOptionsMap,
+  TaskScoreDetail,
+} from '../utils/types';
 
 // Define a type for the slice state
 interface PlantDashboardDetail {
