@@ -1,0 +1,24 @@
+{
+    "data": [
+        {
+            "value": 1,
+            "label": "Fruit"
+        },
+        {
+            "value": 2,
+            "label": "Leaf"
+        },
+        {
+            "value": 3,
+            "label": "Stem"
+        },
+        {
+            "value": 4,
+            "label": "Root"
+        },
+        {
+            "value": 5,
+            "label": "Seeds"
+        }
+    ]
+}

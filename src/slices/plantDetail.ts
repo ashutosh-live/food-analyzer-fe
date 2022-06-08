@@ -6,6 +6,8 @@ import * as PlantDetailService from '../services/plantDetail';
 import { SERVICE_STATUS, PlantData, PlantFunctionality } from '../utils/types';
 import { toastNotifySucess, toastNotifyError } from './toast';
 
+//import { PhysicoChemical } from '../utils/plantProperties';
+
 // Define a type for the slice state
 interface PlantDetail {
   status: SERVICE_STATUS;
@@ -14,6 +16,9 @@ interface PlantDetail {
   plantsData: Partial<PlantData>;
   plantFunctionalities: PlantFunctionality[];
   plantFunctionalitiesLookup: [];
+  plantPartsLookUp: [];
+  sourceLookup: [];
+  plantProps: object;
 }
 
 // Define the initial state using that type
@@ -24,6 +29,9 @@ const initialState: PlantDetail = {
   plantsData: {},
   plantFunctionalities: [],
   plantFunctionalitiesLookup: [],
+  plantPartsLookUp: [],
+  sourceLookup: [],
+  plantProps: {},
 };
 
 export const plantDetailSlice = createSlice({
@@ -66,6 +74,14 @@ export const plantDetailSlice = createSlice({
       state.plantFunctionalitiesLookup = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    getPlantPartsLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      state.plantPartsLookUp = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getSourceLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      state.sourceLookup = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
     updatePlantDataSucceeded: (state) => {
       state.status = SERVICE_STATUS.SUCCESS;
     },
@@ -78,6 +94,14 @@ export const plantDetailSlice = createSlice({
         ...state.plantsData.plantsImages,
         ...action.payload.data,
       ];
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getPropsValueFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    getPropsValueSucceeded: (state, action) => {
+      state.plantProps = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     deletPlantImagesSucceeded: (state) => {
@@ -94,6 +118,13 @@ export const plantDetailSlice = createSlice({
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
+    plantPropertySucceeded: (state) => {
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    plantPropertyFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
   },
 });
 export const {
@@ -107,10 +138,16 @@ export const {
   updatePlantDataSucceeded,
   uploadPlantImagesFailed,
   uploadPlantImagesSucceeded,
+  getPropsValueSucceeded,
+  getPropsValueFailed,
   deletPlantImagesSucceeded,
   deletPlantImagesFailed,
   defaultPlantImageSucceeded,
   defaultPlantImageFailed,
+  plantPropertySucceeded,
+  plantPropertyFailed,
+  getPlantPartsLookUpSucceeded,
+  getSourceLookUpSucceeded,
 } = plantDetailSlice.actions;
 
 export const getPlantData =
@@ -172,6 +209,22 @@ export const getLookUp = () => async (dispatch: AppDispatch) => {
     dispatch(getfunctionalitiesLookUpSucceeded(response.data));
   }
 };
+export const getPlantPartsLookUp = () => async (dispatch: AppDispatch) => {
+  const response = await PlantDetailService.getPlantPartsLookUp();
+  if (!response.status) {
+    dispatch(uploadPlantImagesFailed(response.message));
+  } else {
+    dispatch(getPlantPartsLookUpSucceeded(response.data));
+  }
+};
+export const getSourceLookUp = () => async (dispatch: AppDispatch) => {
+  const response = await PlantDetailService.getSourceLookUp();
+  if (!response.status) {
+    dispatch(uploadPlantImagesFailed(response.message));
+  } else {
+    dispatch(getSourceLookUpSucceeded(response.data));
+  }
+};
 
 export const savePlantFuncationlity =
   (
@@ -209,9 +262,82 @@ export const updatePlantFuncationlity =
       dispatch(getPlantDataFailed(response.message));
       dispatch(toastNotifyError(response.message));
     } else {
-      dispatch(updatePlantDataSucceeded());
+      dispatch(updatePlantDataSucceeded(response.message));
       callback();
       dispatch(toastNotifySucess(response.message));
+    }
+  };
+export const getTabPropsValues =
+  (tabId: string, plantId: number, plantPartId: number) =>
+  async (dispatch: AppDispatch) => {
+    console.log('I am in slice');
+    console.log(tabId);
+    if (tabId === 'physicoChemical') {
+      const response = await PlantDetailService.getPhysicoChemicalProps(
+        plantId,
+        plantPartId
+      );
+      console.log(response);
+      if (!response.status) {
+        dispatch(getPropsValueFailed(response.message));
+      } else {
+        dispatch(getPropsValueSucceeded(response.data));
+      }
+    }
+    if (tabId === 'organoleptic') {
+      const response = await PlantDetailService.getOrganolepticProps(
+        plantId,
+        plantPartId
+      );
+      if (!response.status) {
+        dispatch(getPropsValueFailed(response.message));
+      } else {
+        dispatch(getPropsValueSucceeded(response.data));
+      }
+    }
+    if (tabId === 'nutrional') {
+      const response = await PlantDetailService.getNutrionalProps(
+        plantId,
+        plantPartId
+      );
+      if (!response.status) {
+        dispatch(getPropsValueFailed(response.message));
+      } else {
+        dispatch(getPropsValueSucceeded(response.data));
+      }
+    }
+    if (tabId === 'toxicology') {
+      const response = await PlantDetailService.getToxicologyProps(
+        plantId,
+        plantPartId
+      );
+      if (!response.status) {
+        dispatch(getPropsValueFailed(response.message));
+      } else {
+        dispatch(getPropsValueSucceeded(response.data));
+      }
+    }
+    if (tabId === 'sustainability') {
+      const response = await PlantDetailService.getSustainabilityProps(
+        plantId,
+        plantPartId
+      );
+      if (!response.status) {
+        dispatch(getPropsValueFailed(response.message));
+      } else {
+        dispatch(getPropsValueSucceeded(response.data));
+      }
+    }
+    if (tabId === 'ayurveda') {
+      const response = await PlantDetailService.getAyurvedaProps(
+        plantId,
+        plantPartId
+      );
+      if (!response.status) {
+        dispatch(getPropsValueFailed(response.message));
+      } else {
+        dispatch(getPropsValueSucceeded(response.data));
+      }
     }
   };
 
@@ -242,6 +368,38 @@ export const setDefaultPlantImage =
     } else {
       dispatch(defaultPlantImageSucceeded());
       dispatch(toastNotifySucess(response.message));
+    }
+  };
+
+export const updatePlantProp =
+  (
+    propertyType: string,
+    plantId: number,
+    plantPartId: number,
+    propertyName: string,
+    propertyValue: string
+  ) =>
+  async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.updatePlantProp(
+      propertyType,
+      plantId,
+      plantPartId,
+      propertyName,
+      propertyValue
+    );
+    console.log(
+      JSON.stringify({
+        propertyType: propertyType,
+        plantId: plantId,
+        plantPartId: plantPartId,
+        propertyName: propertyName,
+        propertyValue: propertyValue,
+      })
+    );
+    if (!response.status) {
+      dispatch(plantPropertyFailed(response.message));
+    } else {
+      dispatch(plantPropertySucceeded());
     }
   };
 export default plantDetailSlice.reducer;

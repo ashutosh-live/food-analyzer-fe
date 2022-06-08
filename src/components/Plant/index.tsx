@@ -1,6 +1,6 @@
 import PlantDetail from './PlantDetail';
 import Functionalities from './Functionalities';
-import PlantPropertiesTab from './PlantPropertiesTab';
+import PlantPropertiesTab from './PlantProperties';
 import { useParams } from 'react-router-dom';
 
 const Plant = () => {

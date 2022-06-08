@@ -1,0 +1,86 @@
+import { useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
+import _debounce from 'lodash/debounce';
+
+import { useAppDispatch, useAppSelector } from '../hooks';
+import { getTabPropsValues, updatePlantProp } from '../slices/plantDetail';
+
+const TabPaneProperties = ({ tabID, tabProps, plantId }) => {
+  const dispatch = useAppDispatch();
+  const tabPropsValues = useAppSelector(
+    (state) => state.plantDetail.plantProps
+  );
+  const plantIdNum = +(plantId || 0);
+  useEffect(() => {
+    console.log(tabID);
+    dispatch(getTabPropsValues(tabID, plantIdNum, 64));
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tabID]);
+
+  //   const handleChange = useCallback(
+  //     _debounce((propertyName: string, propertyValue: string) => {
+  //       dispatch(
+  //         updatePlantProp(tabID, plantIdNum, 64, propertyName, propertyValue)
+  //       );
+  //     }, 100),
+  //     []
+  //   );
+  const handleChange = (propertyName: string, propertyValue: string) => {
+    dispatch(
+      updatePlantProp(tabID, plantIdNum, 64, propertyName, propertyValue)
+    );
+  };
+
+  return (
+    <div className="tabsDetail-container">
+      <ul className="tabsListing">
+        {tabProps.map(({ ID, Label, Type }) => {
+          return (
+            <li key={ID}>
+              <label>{Label}</label>
+              {Type == 'textarea' && (
+                <textarea
+                  key={ID}
+                  name={ID}
+                  // value={tabPropsValues[ID]}
+                  // onChange={(e) =>
+                  //   handleChange(e.currentTarget.name, e.currentTarget.value)
+                  // }
+                  // //   onBlur={(e) =>
+                  // //     handleChange(
+                  // //       tabPropsValues[ID],
+                  // //       e.currentTarget.name,
+                  // //       e.currentTarget.value
+                  // //     )
+                  // //   }
+                ></textarea>
+              )}
+              {Type == 'number' && (
+                <ol className="pagination">
+                  <li className="number">
+                    <span>1</span>
+                  </li>
+                  <li>
+                    <Link to="#">2</Link>
+                  </li>
+                  <li>
+                    <Link to="#">3</Link>
+                  </li>
+                  <li>
+                    <Link to="#">4</Link>
+                  </li>
+                  <li>
+                    <Link to="#">5</Link>
+                  </li>
+                </ol>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+};
+
+export default TabPaneProperties;
