@@ -1,3 +1,5 @@
+/* eslint-disable eslint-comments/disable-enable-pair */
+/* eslint-disable @typescript-eslint/no-empty-function */
 import { useEffect, useCallback } from 'react';
 import _debounce from 'lodash/debounce';
 
@@ -93,7 +95,7 @@ const DataGrid = ({
   },
   filterOptionsMap = {}, // opt
   customColumns = {},
-  // eslint-disable-next-line @typescript-eslint/no-empty-function
+  selectedRowList,
   onAttrChange = () => {}, // opt: sort, search and filter handler (break it in core component), make page 0
   onExport,
   onRowsSelect, // Only one is possible, either onRowsSelect or onRowEdit
@@ -152,6 +154,7 @@ const DataGrid = ({
   const handleSearch = useCallback(
     _debounce((updatedSearchString: string) => {
       dispatchUpdatedSelections({ searchString: updatedSearchString, page: 1 });
+      onRowsSelect && onRowsSelect([]);
 
       onAttrChange({
         selectedFilters,
@@ -170,6 +173,7 @@ const DataGrid = ({
       updatedPage <= Math.floor((totalResultCount - 1) / limit) + 1 &&
       updatedPage !== page
     ) {
+      onRowsSelect && onRowsSelect([]);
       onAttrChange({
         page: updatedPage,
         selectedFilters,
@@ -183,6 +187,7 @@ const DataGrid = ({
 
   const clearAllFilters = (e) => {
     e.stopPropagation();
+    onRowsSelect && onRowsSelect([]);
     onAttrChange({
       selectedFilters: {},
       searchString,
@@ -197,6 +202,7 @@ const DataGrid = ({
   };
 
   const handleAttrChange = (filterType, filterID, updatedValue) => {
+    onRowsSelect && onRowsSelect([]);
     const updatedFilterSelections = {
       ...selectedFilters,
       [filterID]: { type: filterType, value: updatedValue },
@@ -226,6 +232,7 @@ const DataGrid = ({
     updatedSortKey: string,
     updatedSortOrder: SORT_ORDER
   ) => {
+    onRowsSelect && onRowsSelect([]);
     onAttrChange({
       ...(updatedSortKey
         ? { sortKey: updatedSortKey, sortOrder: updatedSortOrder }
@@ -269,6 +276,7 @@ const DataGrid = ({
         headerList={headerList}
         rowList={rowList}
         stylesMap={stylesMap}
+        selectedRowList={selectedRowList}
         onRowsSelect={onRowsSelect}
         onRowEdit={onRowEdit}
         onRowClick={onRowClick}

@@ -51,7 +51,6 @@ const getGridFilterSelection = ({
 };
 
 const PlantsDashboard = () => {
-  const [isActive, setActive] = useState(true);
   const taskScoreList = useAppSelector((state) => state.plant.taskScoreList);
   const plantsGridFilterOptions = useAppSelector(
     (state) => state.plant.plantsFilterOptions
@@ -63,6 +62,9 @@ const PlantsDashboard = () => {
 
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+
+  const [isActive, setActive] = useState(true);
+  const [selectedRowList, setSelectedRowList] = useState([]);
 
   useEffect(() => {
     // Update the document title using the browser API
@@ -119,8 +121,11 @@ const PlantsDashboard = () => {
           }}
           filterOptionsMap={plantsGridFilterOptions}
           onAttrChange={handleGridAttrChange}
-          onRowsSelect={(rowIDList) => {}}
-          // onRowEdit={(rowID) => {}}
+          selectedRowList={selectedRowList}
+          onRowsSelect={(rowList) => {
+            console.log(rowList);
+            setSelectedRowList(rowList);
+          }}
           onRowClick={handleRowClick}
           onExport={() => {}}
           customColumns={{

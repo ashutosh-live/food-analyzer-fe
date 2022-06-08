@@ -155,29 +155,24 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     scientificName: {
       label: 'Scientific Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
-      sortable: false,
     },
     currentStatus: {
       label: 'Current Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
-      sortable: false,
     },
     assignedTo: {
       label: 'Assigned To',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
       sortKey: 'assignedTo',
-      sortable: false,
     },
     lastUpdatedBy: {
       label: 'Last Updated By',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
       sortKey: 'lastUpdatedBy',
-      sortable: false,
     },
     dueDate: {
       label: 'Due Date',
       columnType: GRID_COLUMN_TYPE.DATE,
-      sortable: false,
     },
     currentComment: {
       label: 'Current Comment',
@@ -186,7 +181,6 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     sourceDatabase: {
       label: 'Source Database',
       columnType: GRID_COLUMN_TYPE.TEXT,
-      sortable: false,
     },
   },
   headerKeyList: [

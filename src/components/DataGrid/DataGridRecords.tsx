@@ -19,6 +19,7 @@ interface DataGridCellProps {
   dateFormat: string;
   customColumns: Record<string, UserDateCellProps>;
 }
+
 const DataGridCell = ({
   className,
   headerItem,
@@ -42,6 +43,12 @@ const DataGridCell = ({
   );
 };
 
+const checkRowListsEqual = (rowList1, rowList2) =>
+  rowList1.length === rowList2.length &&
+  rowList1.every(({ id: idRow1 }) =>
+    rowList2.find(({ id: idRow2 }) => idRow1 === idRow2)
+  );
+
 interface DataGridRecordsProps {
   headerMap: GridSettings['gridHeaderMap'];
   headerList: GridSettings['headerKeyList'];
@@ -58,6 +65,7 @@ const DataGridRecords = ({
   headerList,
   rowList,
   stylesMap,
+  selectedRowList,
   onRowsSelect,
   onRowEdit,
   onRowClick,
@@ -84,6 +92,18 @@ const DataGridRecords = ({
     }
   };
 
+  const handleSelectAll = () => {
+    onRowsSelect(checkRowListsEqual(rowList, selectedRowList) ? [] : rowList);
+  };
+
+  const onRowSelectionChange = (e, rowItem) => {
+    onRowsSelect(
+      selectedRowList.find(({ id }) => id === rowItem.id)
+        ? selectedRowList.filter(({ id }) => id !== rowItem.id)
+        : [...selectedRowList, rowItem]
+    );
+  };
+
   return (
     <div className="row">
       <div className="table-wrapper">
@@ -92,7 +112,13 @@ const DataGridRecords = ({
             <tr>
               {onRowsSelect && (
                 <th>
-                  <button className="btnSmall">Select All</button>
+                  <button className="btnSmall" onClick={handleSelectAll}>
+                    {`Select ${
+                      checkRowListsEqual(rowList, selectedRowList)
+                        ? 'None'
+                        : 'All'
+                    }`}
+                  </button>
                 </th>
               )}
               {headerList.map((headerItem) => (
@@ -135,10 +161,19 @@ const DataGridRecords = ({
                       onClick={() => onRowClick && onRowClick(rowItem)}
                     >
                       {onRowsSelect && (
-                        <td>
+                        <td onClick={(e) => e.stopPropagation()}>
                           <div className="checkbox">
-                            <input type="checkbox" name="" id="one" value="" />
-                            <label htmlFor="one"></label>
+                            <input
+                              id={rowItem.id}
+                              type="checkbox"
+                              checked={
+                                !!selectedRowList.find(
+                                  ({ id }) => id === rowItem.id
+                                )
+                              }
+                              onChange={(e) => onRowSelectionChange(e, rowItem)}
+                            />
+                            <label htmlFor={rowItem.id}></label>
                           </div>
                         </td>
                       )}
