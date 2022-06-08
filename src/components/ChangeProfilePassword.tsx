@@ -3,11 +3,10 @@ import { useState } from 'react';
 import { useAppDispatch } from '../hooks';
 import { changePassword } from '../slices/password';
 import { validatePassword } from '../utils/validation';
-import ImageLoader from './ImageLoader';
 
 const ChangeProfilePassword = () => {
   const dispatch = useAppDispatch();
-  const [input, setInput] = useState({
+  const [inputPassword, setInputPassword] = useState({
     currentPassword: '',
     newPassword: '',
     confirmPassword: '',
@@ -23,7 +22,7 @@ const ChangeProfilePassword = () => {
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
     const { name, value } = event.target;
-    setInput((prev) => ({ ...prev, [name]: value }));
+    setInputPassword((prev) => ({ ...prev, [name]: value }));
     validateInput(event);
   };
 
@@ -47,29 +46,35 @@ const ChangeProfilePassword = () => {
           const validPass = validatePassword(value);
           if (!validPass.isValidPassword) {
             stateObj['newPassword'] = validPass.passwordErrorMsg;
-          } else if (input.confirmPassword && value !== input.confirmPassword) {
+          } else if (
+            inputPassword.confirmPassword &&
+            value !== inputPassword.confirmPassword
+          ) {
             stateObj['confirmPassword'] =
-              'Password and Confirm Password does not match.';
+              'Password and confirm password does not match.';
           } else {
-            stateObj['confirmPassword'] = input.confirmPassword
+            stateObj['confirmPassword'] = inputPassword.confirmPassword
               ? ''
               : passwordError && passwordError.confirmPassword;
           }
 
           stateObj['newPassword'] = validPass.passwordErrorMsg;
-          if (input.currentPassword) {
+          if (inputPassword.currentPassword) {
             stateObj['currentPassword'] = '';
           }
           break;
 
         case 'confirmPassword':
           if (!value) {
-            stateObj['confirmPassword'] = 'Please enter Confirm Password.';
-          } else if (input.newPassword && value !== input.newPassword) {
+            stateObj['confirmPassword'] = 'Please enter confirm password.';
+          } else if (
+            inputPassword.newPassword &&
+            value !== inputPassword.newPassword
+          ) {
             stateObj['confirmPassword'] =
-              'Password and Confirm Password does not match.';
+              'Password and confirm password does not match.';
           }
-          if (input.currentPassword) {
+          if (inputPassword.currentPassword) {
             stateObj['currentPassword'] = '';
           }
           break;
@@ -86,9 +91,9 @@ const ChangeProfilePassword = () => {
     event.preventDefault();
     let isEmptyFound = false;
 
-    Object.keys(input).map(function (key) {
+    Object.keys(inputPassword).map(function (key) {
       const errMsg = key.split(/(?=[A-Z])/);
-      if (!input[key]) {
+      if (!inputPassword[key]) {
         isEmptyFound = true;
         setPasswordError((prevState) => ({
           ...prevState,
@@ -108,13 +113,7 @@ const ChangeProfilePassword = () => {
       return false;
     }
 
-    const data = new FormData(event.currentTarget);
-    const passwordObj = {
-      currentPassword: data.get('currentPassword') as string,
-      newPassword: data.get('newPassword') as string,
-      confirmPassword: data.get('confirmPassword') as string,
-    };
-    dispatch(changePassword(passwordObj));
+    dispatch(changePassword(inputPassword));
   };
 
   return (
@@ -127,16 +126,15 @@ const ChangeProfilePassword = () => {
             <input
               type="text"
               name="currentPassword"
-              value={input.currentPassword}
+              value={inputPassword.currentPassword}
               onChange={onInputPasswordChange}
               onBlur={validateInput}
+              className={
+                passwordError && passwordError.currentPassword && 'error-Danger'
+              }
             />
             {passwordError && passwordError.currentPassword && (
-              <div className="tooltip-custom">
-                <span className="tooltiptext">
-                  {passwordError.currentPassword}
-                </span>
-              </div>
+              <p className="error-msz">{passwordError.currentPassword}</p>
             )}
           </li>
           <li>
@@ -144,14 +142,15 @@ const ChangeProfilePassword = () => {
             <input
               type="text"
               name="newPassword"
-              value={input.newPassword}
+              value={inputPassword.newPassword}
               onChange={onInputPasswordChange}
               onBlur={validateInput}
+              className={
+                passwordError && passwordError.newPassword && 'error-Danger'
+              }
             />
             {passwordError && passwordError.newPassword && (
-              <div className="tooltip-custom">
-                <span className="tooltiptext">{passwordError.newPassword}</span>
-              </div>
+              <p className="error-msz">{passwordError.newPassword}</p>
             )}
           </li>
           <li>
@@ -159,16 +158,15 @@ const ChangeProfilePassword = () => {
             <input
               type="text"
               name="confirmPassword"
-              value={input.confirmPassword}
+              value={inputPassword.confirmPassword}
               onChange={onInputPasswordChange}
               onBlur={validateInput}
+              className={
+                passwordError && passwordError.confirmPassword && 'error-Danger'
+              }
             />
             {passwordError && passwordError.confirmPassword && (
-              <div className="tooltip-custom">
-                <span className="tooltiptext">
-                  {passwordError.confirmPassword}
-                </span>
-              </div>
+              <p className="error-msz">{passwordError.confirmPassword}</p>
             )}
           </li>
         </ul>

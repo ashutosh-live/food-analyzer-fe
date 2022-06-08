@@ -4,7 +4,7 @@ import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAppSelector, useAppDispatch } from '../hooks';
 import { clearError, login, loginFailed, logout } from '../slices/auth';
 import { SERVICE_STATUS } from '../utils/types';
-import { validatePassword } from '../utils/validation';
+import { validateEmail } from '../utils/validation';
 
 import Copyright from './Copyright';
 import ImageLoader from './ImageLoader';
@@ -58,8 +58,7 @@ const SignIn = () => {
 
   const handleEmail = (event: React.FocusEvent<HTMLInputElement>) => {
     const email = event.target.value;
-
-    if (!validatePassword(email)) {
+    if (!validateEmail(email)) {
       dispatch(loginFailed('Please enter a valid email'));
     } else {
       dispatch(clearError());
@@ -96,12 +95,6 @@ const SignIn = () => {
                 placeholder="Email*"
                 autoComplete="email"
               />
-              {errorMsg && authStatus === SERVICE_STATUS.FAILED && (
-                <div className="tooltip-custom">
-                  <ImageLoader className="closeIcon" name="cross-white.svg" />
-                  <span className="tooltiptext">{errorMsg}</span>
-                </div>
-              )}
             </li>
             <li>
               <input
@@ -109,9 +102,17 @@ const SignIn = () => {
                 name="password"
                 placeholder="Password*"
                 autoComplete="current-password"
+                className={
+                  errorMsg && authStatus === SERVICE_STATUS.FAILED
+                    ? `error-Danger`
+                    : ''
+                }
               />
-              <label htmlFor='' onClick={passwordToggle}>
-                <ImageLoader className="eye-icon" name="eye-icon.svg" />
+              {errorMsg && authStatus === SERVICE_STATUS.FAILED && (
+                <p className="error-msz">Invalid Credentials</p>
+              )}
+              <label htmlFor="eye-icon" onClick={passwordToggle}>
+                <ImageLoader className="eye-icon" name="eye.svg" />
               </label>
             </li>
             <li>
@@ -120,15 +121,15 @@ const SignIn = () => {
               </Link>
             </li>
           </ul>
-          {authStatus === SERVICE_STATUS.INPROGRESS && (
-            <div className="spinner-border" role="status">
-              <span className="visually-hidden">Loading...</span>
-            </div>
-          )}
 
           <div className="btnSet">
             <button type="submit" className="btn btn-big">
               Log In
+              {authStatus === SERVICE_STATUS.INPROGRESS && (
+                <label>
+                  {/* <ImageLoader className="imgFirst" name="spin.svg" /> */}
+                </label>
+              )}
             </button>
           </div>
         </form>
