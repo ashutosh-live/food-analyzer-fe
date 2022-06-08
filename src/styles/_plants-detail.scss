@@ -354,6 +354,9 @@
                         align-items: center;
                         margin-bottom:30px;
                         flex: 0 48%;
+                        &.fullCol{
+                            flex: 0 100%;
+                        }
                         label {
                             width: 110px;
                             position: absolute;
