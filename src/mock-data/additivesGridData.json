@@ -1,10 +1,13 @@
 {
-    "page": 0,
+    "page": 1,
     "totalResultCount": 730,
     "rowList": [
       {
         "id": 663,
         "data": {
+          "name": {
+            "label": "Lauric arginate ethyl ester (243)"
+          },
           "productCategory": {
             "label": "Dairy"
           },
