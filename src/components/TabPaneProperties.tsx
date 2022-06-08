@@ -11,10 +11,11 @@ const TabPaneProperties = ({ tabID, tabProps, plantId }) => {
     (state) => state.plantDetail.plantProps
   );
   const plantIdNum = +(plantId || 0);
+  const plantExtractionId = +(plantExtractionId || 0);
 
   useEffect(() => {
     console.log(tabID);
-    dispatch(getTabPropsValues(tabID, plantIdNum, 64));
+    dispatch(getTabPropsValues(tabID, plantIdNum, plantExtractionId));
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tabID]);
@@ -34,9 +35,6 @@ const TabPaneProperties = ({ tabID, tabProps, plantId }) => {
   };
   //console.log('*******');
   // console.log(tabPropsValues);
-  console.log('I am in component');
-  console.log(tabPropsValues);
-  console.log('I am out component');
 
   return (
     <div className="tabsDetail-container">

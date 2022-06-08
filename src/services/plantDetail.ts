@@ -199,7 +199,7 @@ export const savePlantFunctionality = (
 
 export const getPlantProperties = (
   plantId: number,
-  combinationId: number,
+  plantExtractionId: number,
   params: object
 ) =>
   fetcher(`/plants/properties/64`, {
@@ -208,12 +208,12 @@ export const getPlantProperties = (
   })
     .then((response) => response.json())
     .then((data) => {
-      console.log(combinationId);
+      console.log(plantExtractionId);
       return data;
     })
     .catch((error) => {
       console.error('Error:', error);
-      console.log(combinationId);
+      console.log(plantExtractionId);
       console.log(plantId);
       return {
         status: false,
@@ -221,106 +221,19 @@ export const getPlantProperties = (
         message: error,
       };
     });
-export const getPhysicoChemicalProps = (plantId: number, plantPartId: number) =>
-  fetcher(`/plants/get-physico-chemical-detail-by-plantpart/6041/64`, {
-    method: 'GET',
-  })
-    .then((response) => response.json())
-    .then((data) => data)
-    .catch((error) => {
-      console.error('Error:', error);
-      return {
-        status: false,
-        data: [],
-        message: error,
-      };
-    });
-export const getOrganolepticProps = (plantId: number, plantPartId: number) =>
-  fetcher(`/plants/get-organoleptic-detail-by-plantpart/6041/64`, {
-    method: 'GET',
-  })
-    .then((response) => response.json())
-    .then((data) => data)
-    .catch((error) => {
-      console.error('Error:', error);
-      return {
-        status: false,
-        data: [],
-        message: error,
-      };
-    });
-export const getNutrionalProps = (plantId: number, plantPartId: number) =>
-  fetcher(`/plants/get-nutrional-information-detail-by-plantpart/6041/64`, {
-    method: 'GET',
-  })
-    .then((response) => response.json())
-    .then((data) => data)
-    .catch((error) => {
-      console.error('Error:', error);
-      return {
-        status: false,
-        data: [],
-        message: error,
-      };
-    });
-
-export const getToxicologyProps = (plantId: number, plantPartId: number) =>
-  fetcher(`/plants/get-toxicology-detail-by-plantpart/6041/64`, {
-    method: 'GET',
-  })
-    .then((response) => response.json())
-    .then((data) => data)
-    .catch((error) => {
-      console.error('Error:', error);
-      return {
-        status: false,
-        data: [],
-        message: error,
-      };
-    });
-
-export const getSustainabilityProps = (plantId: number, plantPartId: number) =>
-  fetcher(`/plants/get-sustainability-detail-by-plantpart/6041/64`, {
-    method: 'GET',
-  })
-    .then((response) => response.json())
-    .then((data) => data)
-    .catch((error) => {
-      console.error('Error:', error);
-      return {
-        status: false,
-        data: [],
-        message: error,
-      };
-    });
-export const getAyurvedaProps = (plantId: number, plantPartId: number) =>
-  fetcher(`/plants/get-ayurveda-detail-by-plantpart/6041/64`, {
-    method: 'GET',
-  })
-    .then((response) => response.json())
-    .then((data) => data)
-    .catch((error) => {
-      console.error('Error:', error);
-      return {
-        status: false,
-        data: [],
-        message: error,
-      };
-    });
-
 export const updatePlantProp = (
   propertyType: string,
   plantId: number,
-  plantPartId: number,
+  plantExtractionId: number,
   propertyName: string,
   propertyValue: string
 ) =>
-  fetcher(`/plants/physico-chemical`, {
+  fetcher(`/plants/update-properties`, {
     method: 'PUT',
     body: JSON.stringify({
       propertyType: propertyType,
       plantId: plantId,
-      plantPartId: plantPartId,
+      plantExtractionId: plantExtractionId,
       propertyName: propertyName,
       propertyValue: propertyValue,
     }),
