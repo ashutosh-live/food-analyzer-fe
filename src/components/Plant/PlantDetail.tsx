@@ -4,15 +4,14 @@ import { useAppDispatch, useAppSelector } from '../../hooks';
 import { Carousel } from 'react-responsive-carousel';
 
 import {
-  deletePlantImage,
   getPlantData,
   savePlantData,
   savePlantImages,
-  setDefaultPlantImage,
 } from '../../slices/plantDetail';
 
 import ImageLoader from '../ImageLoader';
 import type { PlantData } from '../../utils/types';
+import ImageSlider from '../ImageSlider';
 
 interface PlantDetailProps {
   plantId: number | string;
@@ -79,8 +78,6 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
     }
   };
 
-  if (!plantsData || !plantsData.commonName) return <div />;
-
   //Function to upload plant images
   const uploadImage = (event: React.ChangeEvent<HTMLInputElement>) => {
     const formdata = new FormData();
@@ -90,25 +87,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
     dispatch(savePlantImages(formdata, plantId));
   };
 
-  const consthandleToggleModal = () => {
-    setShowModal(!showModal);
-  };
-
-  //Function to delete plant image
-  const deleteImage = (imageId: number) => {
-    const plantIdNum = +(plantId || 0);
-    dispatch(
-      deletePlantImage(imageId, () => {
-        dispatch(getPlantData(plantIdNum));
-      })
-    );
-  };
-
-  //Function to set default plant image
-  const setDefaultImage = () => {
-    const plantIdNum = +(plantId || 0);
-    dispatch(setDefaultPlantImage(plantIdNum, imageId));
-  };
+  if (!plantsData || !plantsData.commonName) return <div />;
 
   return (
     <>
@@ -161,7 +140,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                   max={5}
                   accept="image/*"
                 />
-                {plantsData.plantsImages.length <= 10 && (
+                {plantsData.plantsImages.length < 11 && (
                   <label className="addBtn" htmlFor="formFile">
                     <ImageLoader
                       className="imgFirst img-fluid"
@@ -178,14 +157,12 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                   </label>
                 )}
                 <div className="plants-bigPhoto">
-                  {plantsData.plantsImages?.length <= 0 ? (
-                    <ImageLoader name="image-not-available.jpg" />
-                  ) : (
+                  {plantsData.plantsImages?.length > 0 ? (
                     <Carousel
                       width={204}
                       showArrows={false}
                       thumbWidth={58}
-                      onClickItem={consthandleToggleModal}
+                      onClickItem={() => setShowModal(true)}
                     >
                       {plantsData.plantsImages?.map((plantImage) => (
                         <div key={plantImage.filePath}>
@@ -196,6 +173,8 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                         </div>
                       ))}
                     </Carousel>
+                  ) : (
+                    <ImageLoader name="image-not-available.jpg" />
                   )}
                 </div>
               </div>
@@ -291,54 +270,13 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
           </div>
         </div>
       </div>
-      <div
-        className={showModal ? 'customModal modalOpen' : 'customModal'}
-        id="sliderModal"
-      >
-        <ImageLoader name="bg-slider.jpg" className="fixedBg" alt="" />
-        <span className="closeBtn">
-          <Link to="#" onClick={consthandleToggleModal}>
-            <ImageLoader name="close-icon.png" alt="" />
-          </Link>
-        </span>
-        <div className="sliderSection">
-          <div id="sliderMain" role="main">
-            <section className="slider">
-              <div id="slider" className="flexslider">
-                <ul className="slides">
-                  <Carousel width={204} thumbWidth={167}>
-                    {plantsData.plantsImages?.map((plantImage) => (
-                      <div key={plantImage.plantImageId}>
-                        <img
-                          src={`${process.env.IMAGE_PATH}${plantsData.id}/${plantImage.filePath}`}
-                          alt={plantImage.fileName}
-                        />
-                        <div className="tagsSet">
-                          <Link
-                            to="#"
-                            onClick={() => deleteImage(plantImage.plantImageId)}
-                          >
-                            Remove
-                          </Link>
-                          <Link
-                            to="#"
-                            className="defaultBtn"
-                            onClick={() =>
-                              setDefaultImage(plantImage.plantImageId)
-                            }
-                          >
-                            Set as default
-                          </Link>
-                        </div>
-                      </div>
-                    ))}
-                  </Carousel>
-                </ul>
-              </div>
-            </section>
-          </div>
-        </div>
-      </div>
+      {showModal && (
+        <ImageSlider
+          plantId={plantId}
+          plantsImages={plantsData.plantsImages}
+          handleClose={() => setShowModal(false)}
+        />
+      )}
     </>
   );
 };

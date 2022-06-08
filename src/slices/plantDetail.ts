@@ -104,8 +104,11 @@ export const plantDetailSlice = createSlice({
       state.plantProps = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
-    deletPlantImagesSucceeded: (state) => {
+    deletPlantImagesSucceeded: (state, action: PayloadAction<string>) => {
       state.status = SERVICE_STATUS.SUCCESS;
+      state.plantsData.plantsImages = state.plantsData.plantsImages.filter(
+        ({ plantImageId }) => action.payload !== plantImageId
+      );
     },
     deletPlantImagesFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
@@ -349,7 +352,7 @@ export const deletePlantImage =
       dispatch(deletPlantImagesFailed(response.message));
       dispatch(toastNotifyError(response.message));
     } else {
-      dispatch(deletPlantImagesSucceeded());
+      dispatch(deletPlantImagesSucceeded(imageId));
       callback();
       dispatch(toastNotifySucess(response.message));
     }
