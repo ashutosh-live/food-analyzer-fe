@@ -3,15 +3,15 @@
       "productCategory": {
         "options": [
           {
-            "id": 1,
+            "value": 1,
             "label": "Dairy"
           },
           {
-            "id": 2,
+            "value": 2,
             "label": "Dairy2"
           },
           {
-            "id": 3,
+            "value": 3,
             "label": "Dairy3"
           }
         ]
@@ -19,11 +19,11 @@
       "foodCategory": {
         "options": [
           {
-            "id": 1,
+            "value": 1,
             "label": "Beverage whiteners"
           },
           {
-            "id": 2,
+            "value": 2,
             "label": "Cream analouges"
           },
           {
@@ -39,15 +39,15 @@
       "functionality": {
         "options": [
           {
-            "id": 1,
+            "value": 1,
             "label": "Subquestrant"
           },
           {
-            "id": 2,
+            "value": 2,
             "label": "Subquestrant2"
           },
           {
-            "id": 3,
+            "value": 3,
             "label": "Subquestrant3"
           }
         ]
@@ -55,15 +55,15 @@
       "currentStatus": {
         "options": [
           {
-            "id": 1,
+            "value": 1,
             "label": "Completed"
           },
           {
-            "id": 2,
+            "value": 2,
             "label": "Pending"
           },
           {
-            "id": 3,
+            "value": 3,
             "label": "Accepted"
           }
         ]
@@ -71,15 +71,15 @@
       "assignedTo": {
         "options": [
           {
-            "id": 1,
+            "value": 1,
             "label": "Deepti"
           },
           {
-            "id": 2,
+            "value": 2,
             "label": "Lavanya"
           },
           {
-            "id": 3,
+            "value": 3,
             "label": "Tulika"
           }
         ]
@@ -87,19 +87,19 @@
       "lastUpdatedBy": {
         "options": [
           {
-            "id": 1,
+            "value": 1,
             "label": "Rupesh"
           },
           {
-            "id": 2,
+            "value": 2,
             "label": "Lavanya"
           },
           {
-            "id": 3,
+            "value": 3,
             "label": "Tulika"
           },
           {
-            "id": 4,
+            "value": 4,
             "label": "Deepti"
           }
         ]
@@ -107,19 +107,19 @@
       "replacementCount": {
         "options": [
           {
-            "id": 1,
+            "value": 1,
             "label": "1"
           },
           {
-            "id": 2,
+            "value": 2,
             "label": "2"
           },
           {
-            "id": 3,
+            "value": 3,
             "label": "3"
           },
           {
-            "id": 4,
+            "value": 4,
             "label": "4"
           }
         ]

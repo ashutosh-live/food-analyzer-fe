@@ -288,3 +288,159 @@ export const PLANT_DETAIL_TABS: TabPaneSettings = [
     PROPERTIES: AYURVEDAS_PROPERTIES,
   },
 ];
+
+// Additive Settings
+export const ADDITIVE_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'additive-dashboard-data-grid',
+  limit: 50,
+  stylesMap: {
+    currentStatus_Completed: 'btn-complete',
+    currentStatus_Pending: 'btn-pending',
+    currentStatus_Unassigned: 'btn-unassigned',
+  },
+  rowSelectSettingList: [
+    {
+      id: 'status',
+      label: 'Change Status',
+      type: GRID_FILTER_TYPE.SELECT,
+      iconMap: { unSelected: 'status.svg', selected: 'status-green.svg' },
+    },
+    {
+      id: 'assignedTo',
+      label: 'Assigned To',
+      type: GRID_FILTER_TYPE.SELECT,
+      iconMap: {
+        unSelected: 'assigned-to.svg',
+        selected: 'assigned-to-green.svg',
+      },
+    },
+    {
+      id: 'dueDate',
+      label: 'Due Date',
+      type: GRID_FILTER_TYPE.DATE,
+      iconMap: { unSelected: 'calendar.svg', selected: 'calendar-green.svg' },
+    },
+    {
+      id: 'comment',
+      label: 'Comment',
+      type: GRID_FILTER_TYPE.TEXT,
+      iconMap: { unSelected: 'comment.svg', selected: 'comment-green.svg' },
+    },
+  ],
+  filterList: [
+    {
+      id: 'name',
+      label: 'Name',
+      type: GRID_FILTER_TYPE.SEARCH,
+    },
+    {
+      id: 'productCategory',
+      label: 'Product Name',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'foodCategory',
+      label: 'Food Category',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'functionality',
+      label: 'Functionality',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'currentStatus',
+      label: 'Current Status',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'assignedTo',
+      label: 'Assigned To',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'assignedPeriod',
+      label: 'Assigned Period',
+      type: GRID_FILTER_TYPE.DATE,
+    },
+    {
+      id: 'lastUpdatedBy',
+      label: 'Last Updated By',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'lastUpdatedPeriod',
+      label: 'Last Updated Period',
+      type: GRID_FILTER_TYPE.DATE,
+    },
+    {
+      id: 'replacementCount',
+      label: 'Replacement Count',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+  ],
+  gridHeaderMap: {
+    name: {
+      label: 'Name',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    productCategory: {
+      label: 'Product Category',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    foodCategory: {
+      label: 'Food Category',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    currentStatus: {
+      label: 'Current Status',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    function: {
+      label: 'Functionality',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    synonyms: {
+      label: 'Synonyms',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    assignedTo: {
+      label: 'Assigned To',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
+    lastUpdatedBy: {
+      label: 'Last Updated By',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
+    dueDate: {
+      label: 'Due Date',
+      columnType: GRID_COLUMN_TYPE.DATE,
+    },
+    plantReplacement: {
+      label: 'Current Comment',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    currentComment: {
+      label: 'Current Comment',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    researcher: {
+      label: 'Researcher',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+  },
+  headerKeyList: [
+    'name',
+    'productCategory',
+    'foodCategory',
+    'currentStatus',
+    'function',
+    'synonyms',
+    'assignedTo',
+    'lastUpdatedBy',
+    'dueDate',
+    'plantReplacement',
+    'currentComment',
+    'researcher',
+  ],
+};

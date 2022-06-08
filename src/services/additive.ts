@@ -39,3 +39,44 @@ export const additiveDashboardCount = () =>
         message: error,
       };
     });
+
+export const additivesFilterOptions = () => {
+  const data = require('../mock-data/additivesGridFilterOptions.json');
+  return { status: true, ...data };
+};
+
+// export const additivesFilterOptions = () =>
+//   fetcher(`/plants/filters-list`, {
+//     method: 'GET',
+//   })
+//     .then((response) => response.json())
+//     .then((data) => data)
+//     .catch((error) => {
+//       console.error('Error:', error);
+//       return {
+//         status: false,
+//         data: [],
+//         message: error,
+//       };
+//     });
+
+export const additivesGridData = (filters: []) => {
+  const data = require('../mock-data/additivesGridData.json');
+  console.log(filters);
+  return { status: true, ...data };
+};
+// export const additivesGridData = (filters: []) =>
+//   fetcher(`/plants/get-plant-list`, {
+//     method: 'POST',
+//     body: JSON.stringify(filters),
+//   })
+//     .then((response) => response.json())
+//     .then((data) => data)
+//     .catch((error) => {
+//       console.error('Error:', error);
+//       return {
+//         status: false,
+//         data: [],
+//         message: error,
+//       };
+//     });

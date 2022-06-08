@@ -85,7 +85,7 @@ const DataGridTopControls = ({
                 <button onClick={() => handleSearch('')}>
                   <ImageLoader
                     className="imgFirst img-fluid"
-                    name="close-icon.png"
+                    name="cross-white.svg"
                   />
                 </button>
               )}
