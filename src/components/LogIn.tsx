@@ -95,9 +95,6 @@ const SignIn = () => {
                 placeholder="Email*"
                 autoComplete="email"
               />
-              {errorMsg && authStatus === SERVICE_STATUS.FAILED && (
-                <p className="error-msz">{errorMsg}</p>
-              )}
             </li>
             <li>
               <input
@@ -105,9 +102,17 @@ const SignIn = () => {
                 name="password"
                 placeholder="Password*"
                 autoComplete="current-password"
+                className={
+                  errorMsg && authStatus === SERVICE_STATUS.FAILED
+                    ? `error-Danger`
+                    : ''
+                }
               />
-              <label htmlFor='' onClick={passwordToggle}>
-                <ImageLoader className="eye-icon" name="eye-icon.svg" />
+              {errorMsg && authStatus === SERVICE_STATUS.FAILED && (
+                <p className="error-msz">Invalid Credentials</p>
+              )}
+              <label htmlFor="eye-icon" onClick={passwordToggle}>
+                <ImageLoader className="eye-icon" name="eye.svg" />
               </label>
             </li>
             <li>
@@ -116,15 +121,15 @@ const SignIn = () => {
               </Link>
             </li>
           </ul>
-          {authStatus === SERVICE_STATUS.INPROGRESS && (
-            <div className="spinner-border" role="status">
-              <span className="visually-hidden">Loading...</span>
-            </div>
-          )}
 
           <div className="btnSet">
             <button type="submit" className="btn btn-big">
               Log In
+              {authStatus === SERVICE_STATUS.INPROGRESS && (
+                <label>
+                  {/* <ImageLoader className="imgFirst" name="spin.svg" /> */}
+                </label>
+              )}
             </button>
           </div>
         </form>

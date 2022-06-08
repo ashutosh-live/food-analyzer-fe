@@ -1,27 +1,108 @@
 import ImageLoader from './ImageLoader';
 import { IMAGE_CATEGORY } from '../utils/types';
 import { Link } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { useAppDispatch, useAppSelector } from '../hooks';
 import { updateProfile } from '../slices/auth';
 import ChangeProfilePassword from './ChangeProfilePassword';
+import {
+  validateAddress,
+  validateName,
+  validatePhone,
+} from '../utils/validation';
 
 const Profile = () => {
   const dispatch = useAppDispatch();
   const userDetails = useAppSelector((state) => state.auth.userDetails);
-  const passErrorMsg = useAppSelector((state) =>
-    state.password.passwordErrors ? state.password.passwordErrors : ''
-  );
 
   const [showAvatarBar, setShowAvatarBar] = useState(false);
   const [currentAvatar, setCurrentAvatar] = useState(
     userDetails?.avatar || 'type_1.png'
   );
 
-  function setAvatar(avatarName: string) {
+  const [inputProfile, setInputProfile] = useState({
+    firstName: '',
+    lastName: '',
+    phone: '',
+    address: '',
+  });
+
+  const [profileError, setProfileError] = useState({
+    firstName: '',
+    lastName: '',
+    phone: '',
+    address: '',
+  });
+
+  const onInputProfileChange = (
+    event:
+      | React.ChangeEvent<HTMLInputElement>
+      | React.ChangeEvent<HTMLTextAreaElement>
+  ) => {
+    const { name, value } = event.target;
+    setInputProfile((prev) => ({ ...prev, [name]: value }));
+    validateProfileInput(event);
+  };
+
+  const validateProfileInput = (
+    event:
+      | React.ChangeEvent<HTMLInputElement>
+      | React.ChangeEvent<HTMLTextAreaElement>
+      | React.FocusEvent<HTMLInputElement>
+  ) => {
+    const { name, value } = event.target;
+    setProfileError((prev) => {
+      const stateObj = { ...prev, [name]: '' };
+
+      switch (name) {
+        case 'firstName':
+          const validFirstName = validateName(value);
+          if (!value) {
+            stateObj['firstName'] = 'Please enter first name';
+          } else if (!validFirstName.isNameValid) {
+            stateObj['firstName'] = validFirstName.nameError;
+          }
+          break;
+
+        case 'lastName':
+          const validlastName = validateName(value);
+          if (!value) {
+            stateObj['lastName'] = 'Please enter last name';
+          } else if (!validlastName.isNameValid) {
+            stateObj['lastName'] = validlastName.nameError;
+          }
+          break;
+
+        case 'phone':
+          const validPhone = validatePhone(value);
+          if (!value) {
+            stateObj['phone'] = 'Please enter phone number.';
+          } else if (!validPhone.isValidPhone) {
+            stateObj['phone'] = validPhone.phoneError;
+          }
+          break;
+
+        case 'address':
+          const validAddress = validateAddress(value);
+          if (!value) {
+            stateObj['address'] = 'Please enter address.';
+          } else if (!validAddress.isAddressValid) {
+            stateObj['address'] = validAddress.addressError;
+          }
+          break;
+
+        default:
+          break;
+      }
+
+      return stateObj;
+    });
+  };
+
+  const setAvatar = (avatarName: string) => {
     setCurrentAvatar(avatarName);
-  }
+  };
 
   const handleProfileUpdate = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -33,23 +114,38 @@ const Profile = () => {
       address: data.get('address') as string,
     };
     setShowAvatarBar(false);
+
+    if (
+      profileError &&
+      (profileError.firstName ||
+        profileError.lastName ||
+        profileError.phone ||
+        profileError.address)
+    ) {
+      return false;
+    }
     dispatch(updateProfile(userDetails));
   };
 
-  const avatarList = [];
-
-  /* need to optimise and fix this code */
-  for (let i = 1; i <= 16; i++) {
-    avatarList.push(
-      <li aria-hidden="true" key={i} onClick={() => setAvatar(`type_${i}.png`)}>
-        <ImageLoader
-          name={`type_${i}.png`}
-          category={IMAGE_CATEGORY.AVATAR64}
-          className="img-fluid"
-        />
-      </li>
-    );
-  }
+  const avatarList = useMemo(() => {
+    const avatarElement = [];
+    for (let i = 1; i <= 16; i++) {
+      avatarElement.push(
+        <li
+          aria-hidden="true"
+          key={i}
+          onClick={() => setAvatar(`type_${i}.png`)}
+        >
+          <ImageLoader
+            name={`type_${i}.png`}
+            category={IMAGE_CATEGORY.AVATAR64}
+            className="img-fluid"
+          />
+        </li>
+      );
+    }
+    return avatarElement;
+  }, []);
 
   useEffect(() => {
     if (currentAvatar != userDetails?.avatar) {
@@ -105,7 +201,14 @@ const Profile = () => {
                     type="text"
                     name="firstName"
                     defaultValue={userDetails?.firstName || ''}
+                    onChange={onInputProfileChange}
+                    className={
+                      profileError && profileError.firstName && 'error-Danger'
+                    }
                   />
+                  {profileError && profileError.firstName && (
+                    <p className="error-msz">{profileError.firstName}</p>
+                  )}
                 </li>
                 <li className="colHalf">
                   <label htmlFor="lastName">Last name</label>
@@ -113,7 +216,14 @@ const Profile = () => {
                     type="text"
                     name="lastName"
                     defaultValue={userDetails?.lastName || ''}
+                    onChange={onInputProfileChange}
+                    className={
+                      profileError && profileError.lastName && 'error-Danger'
+                    }
                   />
+                  {profileError && profileError.lastName && (
+                    <p className="error-msz">{profileError.lastName}</p>
+                  )}
                 </li>
                 <li className="colHalf">
                   <label htmlFor="email">Email</label>
@@ -130,14 +240,28 @@ const Profile = () => {
                     type="number"
                     name="phone"
                     defaultValue={userDetails?.phone || ''}
+                    onChange={onInputProfileChange}
+                    className={
+                      profileError && profileError.phone && 'error-Danger'
+                    }
                   />
+                  {profileError && profileError.phone && (
+                    <p className="error-msz">{profileError.phone}</p>
+                  )}
                 </li>
                 <li>
                   <label htmlFor="address">Address</label>
                   <textarea
                     name="address"
                     defaultValue={userDetails?.address || ''}
+                    onChange={onInputProfileChange}
+                    className={
+                      profileError && profileError.address && 'error-Danger'
+                    }
                   ></textarea>
+                  {profileError && profileError.address && (
+                    <p className="error-msz">{profileError.address}</p>
+                  )}
                 </li>
               </ul>
               <div className="profile-action-btn">

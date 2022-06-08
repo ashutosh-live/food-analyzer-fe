@@ -41,3 +41,49 @@ export const validateEmail = (email: string) => {
     return true;
   }
 };
+
+export const validateName = (name: string) => {
+  const nameRegx = /^[a-zA-Z ]*$/;
+  const lengthRegExp = /^[a-zA-Z ]{1,20}$/;
+
+  let nameError = '';
+  let isNameValid = false;
+
+  if (!nameRegx.test(name)) {
+    nameError = 'only alphabets are allowed';
+  } else if (!lengthRegExp.test(name)) {
+    nameError = 'only 20 characters allowed';
+  } else {
+    isNameValid = true;
+  }
+
+  return { nameError, isNameValid };
+};
+
+export const validatePhone = (phoneNumber: string) => {
+  const phoneRegex = /^\d{10}$/;
+  let phoneError = '';
+  let isValidPhone = false;
+  if (!phoneRegex.test(phoneNumber)) {
+    phoneError = '10 digits are required';
+  } else {
+    isValidPhone = true;
+  }
+
+  return { phoneError, isValidPhone };
+};
+
+export const validateAddress = (address: string) => {
+  const addresslength = address.length;
+  let addressError = '';
+  let isAddressValid = false;
+
+  if (addresslength < 5 || addresslength > 250) {
+    addressError =
+      'Address length should be more than 5 character and less than 250 character';
+  } else {
+    isAddressValid = true;
+  }
+
+  return { addressError, isAddressValid };
+};
