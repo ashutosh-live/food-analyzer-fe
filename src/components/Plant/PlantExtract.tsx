@@ -43,10 +43,10 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
                     </select>
                   </strong>
                 </li>
-                <li>
+                <li className="fullCol topAlign">
                   <label htmlFor="source-link">Preparation</label>
                   <strong>
-                    <input type="text" name="source-link" />
+                    <textarea></textarea>                    
                   </strong>
                 </li>
               </ul>

@@ -47,15 +47,20 @@
 
             button {
                 position: absolute;
-                top: 8px;
+                top: 9px;
                 right: 8px;
-                height: 32px;
-                width: 32px;
-                border-radius: 4px;
+                height: 30px;
+                width: 30px;
+                border-radius: 100%;
                 background-color: #7FB541;
                 border: none;
                 line-height: 13px;
-
+                @media screen and (max-width:1440px){ 
+                    top: 8px;
+                    right: 8px;
+                    height: 28px;
+                    width: 28px;
+                }
                 svg {
                     margin-top: 0px;
                 }
