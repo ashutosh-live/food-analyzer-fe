@@ -1,19 +1,23 @@
 export const validatePassword = (password: string) => {
-  console.log(password);
   const alphabetRegExp = /(?=.*?[a-zA-Z])/;
   const digitsRegExp = /(?=.*?[0-9])/;
   const specialCharRegExp = /(?=.*?[@$.!%*#?&])/;
   const minLengthRegExp = /.{6,}/;
+  const whiteSpaceRegExp = /\s/g;
   const passwordLength = password.length;
   const alphabetPassword = alphabetRegExp.test(password);
   const digitsPassword = digitsRegExp.test(password);
   const specialCharPassword = specialCharRegExp.test(password);
   const minLengthPassword = minLengthRegExp.test(password);
+  const whiteSpacePassword = whiteSpaceRegExp.test(password);
 
   let passwordErrorMsg = '';
   let isValidPassword = false;
+
   if (passwordLength === 0) {
     passwordErrorMsg = 'Please enter Password.';
+  } else if (whiteSpacePassword) {
+    passwordErrorMsg = 'Empty spaces are not allowed';
   } else if (!alphabetPassword) {
     passwordErrorMsg = 'At least one Alphabet';
   } else if (!digitsPassword) {
@@ -36,4 +40,50 @@ export const validateEmail = (email: string) => {
   } else {
     return true;
   }
+};
+
+export const validateName = (name: string) => {
+  const nameRegx = /^[a-zA-Z ]*$/;
+  const lengthRegExp = /^[a-zA-Z ]{1,20}$/;
+
+  let nameError = '';
+  let isNameValid = false;
+
+  if (!nameRegx.test(name)) {
+    nameError = 'only alphabets are allowed';
+  } else if (!lengthRegExp.test(name)) {
+    nameError = 'only 20 characters allowed';
+  } else {
+    isNameValid = true;
+  }
+
+  return { nameError, isNameValid };
+};
+
+export const validatePhone = (phoneNumber: string) => {
+  const phoneRegex = /^\d{10}$/;
+  let phoneError = '';
+  let isValidPhone = false;
+  if (!phoneRegex.test(phoneNumber)) {
+    phoneError = '10 digits are required';
+  } else {
+    isValidPhone = true;
+  }
+
+  return { phoneError, isValidPhone };
+};
+
+export const validateAddress = (address: string) => {
+  const addresslength = address.length;
+  let addressError = '';
+  let isAddressValid = false;
+
+  if (addresslength < 5 || addresslength > 250) {
+    addressError =
+      'Address length should be more than 5 character and less than 250 character';
+  } else {
+    isAddressValid = true;
+  }
+
+  return { addressError, isAddressValid };
 };
