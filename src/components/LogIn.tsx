@@ -127,7 +127,7 @@ const SignIn = () => {
               Log In
               {authStatus === SERVICE_STATUS.INPROGRESS && (
                 <label>
-                  {/* <ImageLoader className="imgFirst" name="spin.svg" /> */}
+                  <ImageLoader className="imgFirst" name="spin.svg" />
                 </label>
               )}
             </button>

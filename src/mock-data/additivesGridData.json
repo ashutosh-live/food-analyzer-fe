@@ -1,0 +1,258 @@
+{
+    "page": 0,
+    "totalResultCount": 730,
+    "rowList": [
+      {
+        "id": 663,
+        "data": {
+          "productCategory": {
+            "label": "Dairy"
+          },
+          "foodCategory": {
+            "label": "Beverage whiteners"
+          },
+          "currentStatus": {
+            "label": "Quality review"
+          },
+          "function": {
+            "label": "Subquestrant"
+          },
+          "synonyms": {
+            "lable": "D-Glucitol"
+          },
+          "assignedTo": {
+            "label": "Deepti",
+            "date": 1643068800000,
+            "avatar": "type_13.png"
+          },
+          "lastUpdatedBy": {
+            "label": "Tulika1",
+            "date": 1649289600000,
+            "avatar": "type_14.png"
+          },
+          "dueDate": {
+            "date": 1650758400000
+          },
+          "plantReplacement": {
+              "lable": 0
+          },
+          "currentComment": {
+            "label": "Please start plants research"
+          },
+          "researcher": {
+            "label": "Rushali"
+          }
+        }
+      },
+      {
+        "id": 1,
+        "data": {
+          "productCategory": {
+            "label": "Dairy"
+          },
+          "foodCategory": {
+            "label": "Cream analouges"
+          },
+          "currentStatus": {
+            "label": "Quality review"
+          },
+          "function": {
+            "label": "Subquestrant"
+          },
+          "synonyms": {
+            "lable": "D-Glucitol"
+          },
+          "assignedTo": {
+            "label": "Deepti",
+            "date": 1643068800000,
+            "avatar": "type_13.png"
+          },
+          "lastUpdatedBy": {
+            "label": "Tulika1",
+            "date": 1649289600000,
+            "avatar": "type_14.png"
+          },
+          "dueDate": {
+            "date": 1650758400000
+          },
+          "plantReplacement": {
+              "lable": 0
+          },
+          "currentComment": {
+            "label": "Please start plants research"
+          },
+          "researcher": {
+            "label": "Rushali"
+          }
+        }
+      },
+      {
+        "id": 2,
+        "data": {
+          "productCategory": {
+            "label": "Dairy"
+          },
+          "foodCategory": {
+            "label": "Milk & creame"
+          },
+          "currentStatus": {
+            "label": "Quality review"
+          },
+          "function": {
+            "label": "Subquestrant"
+          },
+          "synonyms": {
+            "lable": "D-Glucitol"
+          },
+          "assignedTo": {
+            "label": "Deepti",
+            "date": 1643068800000,
+            "avatar": "type_13.png"
+          },
+          "lastUpdatedBy": {
+            "label": "Tulika1",
+            "date": 1649289600000,
+            "avatar": "type_14.png"
+          },
+          "dueDate": {
+            "date": 1650758400000
+          },
+          "plantReplacement": {
+              "lable": 0
+          },
+          "currentComment": {
+            "label": "Please start plants research"
+          },
+          "researcher": {
+            "label": "Rushali"
+          }
+        }
+      },
+      {
+        "id": 3,
+        "data": {
+          "productCategory": {
+            "label": "Dairy"
+          },
+          "foodCategory": {
+            "label": "Dairy based desert"
+          },
+          "currentStatus": {
+            "label": "Quality review"
+          },
+          "function": {
+            "label": "Subquestrant"
+          },
+          "synonyms": {
+            "lable": "D-Glucitol"
+          },
+          "assignedTo": {
+            "label": "Deepti",
+            "date": 1643068800000,
+            "avatar": "type_13.png"
+          },
+          "lastUpdatedBy": {
+            "label": "Tulika1",
+            "date": 1649289600000,
+            "avatar": "type_14.png"
+          },
+          "dueDate": {
+            "date": 1650758400000
+          },
+          "plantReplacement": {
+              "lable": 0
+          },
+          "currentComment": {
+            "label": "Please start plants research"
+          },
+          "researcher": {
+            "label": "Rushali"
+          }
+        }
+      },
+      {
+        "id": 4,
+        "data": {
+          "productCategory": {
+            "label": "Dairy"
+          },
+          "foodCategory": {
+            "label": "Beverage whiteners"
+          },
+          "currentStatus": {
+            "label": "Quality review"
+          },
+          "function": {
+            "label": "Subquestrant"
+          },
+          "synonyms": {
+            "lable": "D-Glucitol"
+          },
+          "assignedTo": {
+            "label": "Deepti",
+            "date": 1643068800000,
+            "avatar": "type_13.png"
+          },
+          "lastUpdatedBy": {
+            "label": "Tulika1",
+            "date": 1649289600000,
+            "avatar": "type_14.png"
+          },
+          "dueDate": {
+            "date": 1650758400000
+          },
+          "plantReplacement": {
+              "lable": 0
+          },
+          "currentComment": {
+            "label": "Please start plants research"
+          },
+          "researcher": {
+            "label": "Rushali"
+          }
+        }
+      },
+      {
+        "id": 5,
+        "data": {
+          "productCategory": {
+            "label": "Dairy"
+          },
+          "foodCategory": {
+            "label": "Beverage whiteners"
+          },
+          "currentStatus": {
+            "label": "Quality review"
+          },
+          "function": {
+            "label": "Subquestrant"
+          },
+          "synonyms": {
+            "lable": "D-Glucitol"
+          },
+          "assignedTo": {
+            "label": "Deepti",
+            "date": 1643068800000,
+            "avatar": "type_13.png"
+          },
+          "lastUpdatedBy": {
+            "label": "Tulika1",
+            "date": 1649289600000,
+            "avatar": "type_14.png"
+          },
+          "dueDate": {
+            "date": 1650758400000
+          },
+          "plantReplacement": {
+              "lable": 0
+          },
+          "currentComment": {
+            "label": "Please start plants research"
+          },
+          "researcher": {
+            "label": "Rushali"
+          }
+        }
+      }
+    ]
+  }
