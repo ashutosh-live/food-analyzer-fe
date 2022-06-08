@@ -1,5 +1,5 @@
 import { TASK_STATUS_LIST } from '../utils/constants';
-import type { TaskScoreDetail } from '../slices/plant';
+import type { TaskScoreDetail } from '../utils/types';
 
 import ImageLoader from './ImageLoader';
 
@@ -19,8 +19,8 @@ const TaskScoreCard = ({
   cardType,
   cardStatus,
   cardIcon,
-  cardScore,
   //cardProgress,
+  cardScore,
 }: TaskScoreCardProps) => (
   <div className={`blockSection ${cardType}`}>
     <div className="block-first">

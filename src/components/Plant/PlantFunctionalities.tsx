@@ -33,7 +33,7 @@ const getEditFuncFormData = (
     {}
   );
 
-const Functionalities = ({ plantId }: FunctionlitiesProp) => {
+const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
   const dispatch = useAppDispatch();
 
   const {
@@ -265,4 +265,4 @@ const Functionalities = ({ plantId }: FunctionlitiesProp) => {
     </div>
   );
 };
-export default Functionalities;
+export default PlantFunctionalities;

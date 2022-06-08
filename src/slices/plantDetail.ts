@@ -7,7 +7,7 @@ import {
   SERVICE_STATUS,
   PlantData,
   PlantFunctionality,
-  PlantImage,
+  ImageData,
 } from '../utils/types';
 import { toastNotifySucess, toastNotifyError } from './toast';
 
@@ -109,13 +109,13 @@ export const plantDetailSlice = createSlice({
       state.plantProps = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
-    deletPlantImagesSucceeded: (state, action: PayloadAction<number>) => {
+    deletePlantImagesSucceeded: (state, action: PayloadAction<number>) => {
       state.status = SERVICE_STATUS.SUCCESS;
       state.plantsData.plantsImages = state.plantsData.plantsImages.filter(
-        ({ plantImageId }) => action.payload !== plantImageId
+        ({ imageId }) => action.payload !== imageId
       );
     },
-    deletPlantImagesFailed: (state, action: PayloadAction<string>) => {
+    deletePlantImagesFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
@@ -133,7 +133,7 @@ export const plantDetailSlice = createSlice({
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
-    setDefaultImageSucceeded: (state, action: PayloadAction<PlantImage[]>) => {
+    setDefaultImageSucceeded: (state, action: PayloadAction<ImageData[]>) => {
       state.status = SERVICE_STATUS.SUCCESS;
       state.plantsData.plantsImages = action.payload;
     },
@@ -152,8 +152,8 @@ export const {
   uploadPlantImagesSucceeded,
   getPropsValueSucceeded,
   getPropsValueFailed,
-  deletPlantImagesSucceeded,
-  deletPlantImagesFailed,
+  deletePlantImagesSucceeded,
+  deletePlantImagesFailed,
   defaultPlantImageSucceeded,
   defaultPlantImageFailed,
   plantPropertySucceeded,
@@ -169,6 +169,12 @@ export const getPlantData =
     if (!response.status) {
       dispatch(getPlantDataFailed(response.message));
     } else {
+      // TODO: After node change, this should be removed
+      const updatedImages = response.data.plantsImages?.map((plantImage) => ({
+        ...plantImage,
+        imageId: plantImage.plantImageId,
+      }));
+      response.data.plantsImages = updatedImages;
       dispatch(getPlantDataSucceeded(response.data));
     }
   };
@@ -208,7 +214,13 @@ export const savePlantImages =
     if (!response.status) {
       dispatch(uploadPlantImagesFailed(response.message));
     } else {
-      dispatch(uploadPlantImagesSucceeded(response.data));
+      // TODO: After node change, this should be removed
+      const updatedImages = response.data?.map((plantImage) => ({
+        ...plantImage,
+        imageId: plantImage.plantImageId,
+      }));
+
+      dispatch(uploadPlantImagesSucceeded(updatedImages));
       dispatch(toastNotifySucess(response.message));
     }
   };
@@ -326,10 +338,10 @@ export const deletePlantImage =
   async (dispatch: AppDispatch) => {
     const response = await PlantDetailService.deletePlantImage(imageId);
     if (!response.status) {
-      dispatch(deletPlantImagesFailed(response.message));
+      dispatch(deletePlantImagesFailed(response.message));
       dispatch(toastNotifyError(response.message));
     } else {
-      dispatch(deletPlantImagesSucceeded(imageId));
+      dispatch(deletePlantImagesSucceeded(imageId));
       callback();
       dispatch(toastNotifySucess(response.message));
     }
@@ -339,7 +351,7 @@ export const setDefaultPlantImage =
   (
     plantId: number,
     imageId: number,
-    updatedSliderImages: PlantImage[],
+    updatedSliderImages: ImageData[],
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {

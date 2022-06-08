@@ -110,8 +110,8 @@ export type GridData =
     }
   | Record<string, never>;
 
-export interface PlantImage {
-  plantImageId: number;
+export interface ImageData {
+  imageId: number;
   default: number;
   fileName: string;
   filePath: string;
@@ -126,7 +126,7 @@ export interface PlantData {
   remarks: string;
   comments: string;
   status: number;
-  plantsImages: PlantImage[];
+  plantsImages: ImageData[];
 }
 
 export interface PlantFunctionality {
@@ -152,3 +152,10 @@ export type TabPaneSettings = {
     }>
   >;
 }[];
+
+export interface TaskScoreDetail {
+  statusId: number;
+  statusName: string;
+  count: number;
+  percentage: string | number;
+}
