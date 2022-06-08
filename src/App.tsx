@@ -7,11 +7,11 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import { BaseLayout, PrivateLayout } from './components/Layouts';
 import LogIn from './components/LogIn';
 import ForgotPassword from './components/ForgotPassword';
-import PlantsDashboard from './components/Plant/PlantsDashboard';
-import AdditivesDashboard from './components/Additive/AdditiveDashboard';
 import NotFound from './components/NotFound';
+import PlantsDashboard from './components/Plant';
+import PlantWrapper from './components/Plant/PlantWrapper';
+import AdditivesDashboard from './components/Additive/AdditiveDashboard';
 import Profile from './components/Profile';
-import PlantDetail from './components/Plant/index';
 
 const App = () => (
   <Routes>
@@ -20,7 +20,7 @@ const App = () => (
       <Route path="/forgotPassword" element={<ForgotPassword />} />
       <Route element={<PrivateLayout />}>
         <Route path="/" element={<Navigate to="/plants" replace />} />
-        <Route path="/plants/:plantId" element={<PlantDetail />} />
+        <Route path="/plants/:plantId" element={<PlantWrapper />} />
         <Route path="/plants" element={<PlantsDashboard />} />
         <Route path="/additives" element={<AdditivesDashboard />} />
         <Route path="/profile" element={<Profile />} />

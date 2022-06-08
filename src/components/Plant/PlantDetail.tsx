@@ -7,6 +7,8 @@ import {
   getPlantData,
   savePlantData,
   savePlantImages,
+  setDefaultPlantImage,
+  deletePlantImage,
 } from '../../slices/plantDetail';
 
 import ImageLoader from '../ImageLoader';
@@ -85,6 +87,17 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
       formdata.append('images', file);
     });
     dispatch(savePlantImages(formdata, plantId));
+  };
+
+  const handleDefaultImageChange = (imageId, updatedSliderImages, callback) => {
+    const plantIdNum = +(plantId || 0);
+    dispatch(
+      setDefaultPlantImage(plantIdNum, imageId, updatedSliderImages, callback)
+    );
+  };
+
+  const handleDeleteImage = (imageId, callback) => {
+    dispatch(deletePlantImage(imageId, callback));
   };
 
   if (!plantsData || !plantsData.commonName) return <div />;
@@ -272,9 +285,11 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
       </div>
       {showModal && (
         <ImageSlider
-          plantId={plantId}
-          plantsImages={plantsData.plantsImages}
+          sliderID={plantId}
+          imagesList={plantsData.plantsImages || []}
           handleClose={() => setShowModal(false)}
+          handleDeleteImage={handleDeleteImage}
+          handleDefaultImageChange={handleDefaultImageChange}
         />
       )}
     </>
