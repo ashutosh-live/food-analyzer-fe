@@ -6,9 +6,15 @@ interface TabPaneGridProps {
   tabList: TabPaneSettings;
   activeTab: string;
   plantId: number;
+  plantExtractionId: number;
 }
 
-const TabPaneGrid = ({ tabList, activeTab, plantId }: TabPaneGridProps) => {
+const TabPaneGrid = ({
+  tabList,
+  activeTab,
+  plantId,
+  plantExtractionId,
+}: TabPaneGridProps) => {
   const [activeTabID, setActiveTabID] = useState(activeTab);
 
   const renderTab = () => {
@@ -22,6 +28,7 @@ const TabPaneGrid = ({ tabList, activeTab, plantId }: TabPaneGridProps) => {
         tabID={activeTabID}
         tabProps={currentTab?.PROPERTIES}
         plantId={plantId}
+        plantExtractionId={plantExtractionId}
       />
     );
   };

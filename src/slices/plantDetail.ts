@@ -280,76 +280,44 @@ export const updatePlantFuncationlity =
     }
   };
 export const getTabPropsValues =
-  (tabId: string, plantId: number, plantPartId: number) =>
+  (tabId: string, plantId: number, combinationId: number) =>
   async (dispatch: AppDispatch) => {
-    console.log('I am in slice');
-    console.log(tabId);
+    const params = {
+      physicoChemical: false,
+      organoleptic: false,
+      nutrional: false,
+      toxicology: false,
+      sustainability: false,
+      ayurveda: false,
+    };
+
     if (tabId === 'physicoChemical') {
-      const response = await PlantDetailService.getPhysicoChemicalProps(
-        plantId,
-        plantPartId
-      );
-      console.log(response);
-      if (!response.status) {
-        dispatch(getPropsValueFailed(response.message));
-      } else {
-        dispatch(getPropsValueSucceeded(response.data));
-      }
+      params.physicoChemical = true;
     }
     if (tabId === 'organoleptic') {
-      const response = await PlantDetailService.getOrganolepticProps(
-        plantId,
-        plantPartId
-      );
-      if (!response.status) {
-        dispatch(getPropsValueFailed(response.message));
-      } else {
-        dispatch(getPropsValueSucceeded(response.data));
-      }
+      params.organoleptic = true;
     }
     if (tabId === 'nutrional') {
-      const response = await PlantDetailService.getNutrionalProps(
-        plantId,
-        plantPartId
-      );
-      if (!response.status) {
-        dispatch(getPropsValueFailed(response.message));
-      } else {
-        dispatch(getPropsValueSucceeded(response.data));
-      }
+      params.nutrional = true;
     }
     if (tabId === 'toxicology') {
-      const response = await PlantDetailService.getToxicologyProps(
-        plantId,
-        plantPartId
-      );
-      if (!response.status) {
-        dispatch(getPropsValueFailed(response.message));
-      } else {
-        dispatch(getPropsValueSucceeded(response.data));
-      }
+      params.toxicology = true;
     }
     if (tabId === 'sustainability') {
-      const response = await PlantDetailService.getSustainabilityProps(
-        plantId,
-        plantPartId
-      );
-      if (!response.status) {
-        dispatch(getPropsValueFailed(response.message));
-      } else {
-        dispatch(getPropsValueSucceeded(response.data));
-      }
+      params.sustainability == true;
     }
     if (tabId === 'ayurveda') {
-      const response = await PlantDetailService.getAyurvedaProps(
-        plantId,
-        plantPartId
-      );
-      if (!response.status) {
-        dispatch(getPropsValueFailed(response.message));
-      } else {
-        dispatch(getPropsValueSucceeded(response.data));
-      }
+      params.ayurveda = true;
+    }
+    const response = await PlantDetailService.getPlantProperties(
+      plantId,
+      combinationId,
+      params
+    );
+    if (!response.status) {
+      dispatch(getPropsValueFailed(response.message));
+    } else {
+      dispatch(getPropsValueSucceeded(response.data));
     }
   };
 

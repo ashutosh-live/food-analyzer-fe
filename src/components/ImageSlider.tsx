@@ -8,7 +8,7 @@ import ImageLoader from './ImageLoader';
 
 interface ImageSliderProp {
   plantId: number | string;
-  plantImages: PlantImage[];
+  plantsImages: PlantImage[];
 }
 
 const ImageSlider = ({

@@ -7,6 +7,8 @@ interface PlantPropertiesProps {
 }
 
 const PlantProperties = ({ plantId }: PlantPropertiesProps) => {
+  const plantExtractionId = 64;
+  const plantIdNum = +(plantId || 0);
   return (
     <div className="row">
       <div className="plantsTabs-container">
@@ -35,7 +37,8 @@ const PlantProperties = ({ plantId }: PlantPropertiesProps) => {
         <TabPaneGrid
           tabList={PLANT_DETAIL_TABS}
           activeTab="physicoChemical"
-          plantId={plantId}
+          plantId={plantIdNum}
+          plantExtractionId={plantExtractionId}
         />
       </div>
     </div>

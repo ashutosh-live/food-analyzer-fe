@@ -1,49 +1,64 @@
-import { useEffect, useCallback } from 'react';
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import _debounce from 'lodash/debounce';
 
 import { useAppDispatch, useAppSelector } from '../hooks';
 import { getTabPropsValues, updatePlantProp } from '../slices/plantDetail';
+interface TabPaneProps {
+  tabID: string;
+  tabProps: Record<string, string>[];
+  plantId: number;
+  plantExtractionId: number;
+}
 
-const TabPaneProperties = ({ tabID, tabProps, plantId }) => {
+const TabPaneProperties = ({
+  tabID,
+  tabProps,
+  plantId,
+  plantExtractionId,
+}: TabPaneProps) => {
   const dispatch = useAppDispatch();
   const tabPropsValues = useAppSelector(
     (state) => state.plantDetail.plantProps
   );
-  const plantIdNum = +(plantId || 0);
+
   useEffect(() => {
     console.log(tabID);
-    dispatch(getTabPropsValues(tabID, plantIdNum, 64));
+    dispatch(getTabPropsValues(tabID, plantId, plantExtractionId));
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tabID]);
 
-  //   const handleChange = useCallback(
-  //     _debounce((propertyName: string, propertyValue: string) => {
-  //       dispatch(
-  //         updatePlantProp(tabID, plantIdNum, 64, propertyName, propertyValue)
-  //       );
-  //     }, 100),
-  //     []
-  //   );
+  // const handleChange = useCallback(
+  //   _debounce((propertyName: string, propertyValue: string) => {
+  //     dispatch(
+  //       updatePlantProp(tabID, plantIdNum, 64, propertyName, propertyValue)
+  //     );
+  //   }, 100),
+  //   []
+  // );
   const handleChange = (propertyName: string, propertyValue: string) => {
-    dispatch(
-      updatePlantProp(tabID, plantIdNum, 64, propertyName, propertyValue)
-    );
+    dispatch(updatePlantProp(tabID, plantId, 64, propertyName, propertyValue));
   };
+  //console.log('*******');
+  // console.log(tabPropsValues);
 
   return (
     <div className="tabsDetail-container">
       <ul className="tabsListing">
-        {tabProps.map(({ ID, Label, Type }) => {
+        {tabProps.map(({ ID, DbName, Label, Type }) => {
           return (
             <li key={ID}>
               <label>{Label}</label>
               {Type == 'textarea' && (
                 <textarea
                   key={ID}
-                  name={ID}
-                  value={tabPropsValues[ID]}
+                  name={DbName}
+                  value={
+                    tabPropsValues[tabID] && tabPropsValues[tabID][ID]
+                      ? tabPropsValues[tabID][ID]
+                      : ''
+                  }
                   onChange={(e) =>
                     handleChange(e.currentTarget.name, e.currentTarget.value)
                   }

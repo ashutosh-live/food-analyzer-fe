@@ -178,7 +178,7 @@ const DataGridRecords = ({
                         (onRowEdit ? 1 : 0)
                       }
                     >
-                      No Records found
+                      <span>No Records found</span>
                     </td>
                   </tr>
                 )}
