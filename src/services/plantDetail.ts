@@ -197,6 +197,30 @@ export const savePlantFunctionality = (
       };
     });
 
+export const getPlantProperties = (
+  plantId: number,
+  combinationId: number,
+  params: object
+) =>
+  fetcher(`/plants/properties/64`, {
+    method: 'POST',
+    body: JSON.stringify(params),
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      console.log(combinationId);
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      console.log(combinationId);
+      console.log(plantId);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
 export const getPhysicoChemicalProps = (plantId: number, plantPartId: number) =>
   fetcher(`/plants/get-physico-chemical-detail-by-plantpart/6041/64`, {
     method: 'GET',

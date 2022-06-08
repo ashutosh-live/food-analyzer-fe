@@ -11,6 +11,7 @@ const TabPaneProperties = ({ tabID, tabProps, plantId }) => {
     (state) => state.plantDetail.plantProps
   );
   const plantIdNum = +(plantId || 0);
+
   useEffect(() => {
     console.log(tabID);
     dispatch(getTabPropsValues(tabID, plantIdNum, 64));
@@ -18,32 +19,41 @@ const TabPaneProperties = ({ tabID, tabProps, plantId }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tabID]);
 
-  //   const handleChange = useCallback(
-  //     _debounce((propertyName: string, propertyValue: string) => {
-  //       dispatch(
-  //         updatePlantProp(tabID, plantIdNum, 64, propertyName, propertyValue)
-  //       );
-  //     }, 100),
-  //     []
-  //   );
+  // const handleChange = useCallback(
+  //   _debounce((propertyName: string, propertyValue: string) => {
+  //     dispatch(
+  //       updatePlantProp(tabID, plantIdNum, 64, propertyName, propertyValue)
+  //     );
+  //   }, 100),
+  //   []
+  // );
   const handleChange = (propertyName: string, propertyValue: string) => {
     dispatch(
       updatePlantProp(tabID, plantIdNum, 64, propertyName, propertyValue)
     );
   };
+  //console.log('*******');
+  // console.log(tabPropsValues);
+  console.log('I am in component');
+  console.log(tabPropsValues);
+  console.log('I am out component');
 
   return (
     <div className="tabsDetail-container">
       <ul className="tabsListing">
-        {tabProps.map(({ ID, Label, Type }) => {
+        {tabProps.map(({ ID, DbName, Label, Type }) => {
           return (
             <li key={ID}>
               <label>{Label}</label>
               {Type == 'textarea' && (
                 <textarea
                   key={ID}
-                  name={ID}
-                  value={tabPropsValues[ID]}
+                  name={DbName}
+                  value={
+                    tabPropsValues[tabID] && tabPropsValues[tabID][ID]
+                      ? tabPropsValues[tabID][ID]
+                      : ''
+                  }
                   onChange={(e) =>
                     handleChange(e.currentTarget.name, e.currentTarget.value)
                   }
