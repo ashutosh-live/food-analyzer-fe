@@ -146,7 +146,43 @@
                 top:43px;
             }
         } 
-    }
+        .carousel{
+            .carousel-status {
+                //position: absolute;
+                //top: 20px;
+                right: 10px;
+                //padding: 1px 5px;
+                //font-size: 10px;
+                text-shadow: 1px 1px 1px rgba(0,0,0,0.9);
+                //color: #fff;
+                //background: rgba(0,0,0,0.5);
+                //border-radius: 5px;
+                //margin: 0;
+            }
+        }
+    }    
+    .tagsHeader{
+        position: absolute;
+        top: 0;
+        z-index: 9999;
+        width: 100%;    
+        .tagsStar{
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            img{
+                width:30px;
+            }
+        }
+        .tagsClose{
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            img{
+              width:30px;
+            }
+        }
+    }            
     .tagsSet{
         position: absolute;
         bottom:25px;

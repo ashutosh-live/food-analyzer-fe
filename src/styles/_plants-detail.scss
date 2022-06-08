@@ -679,6 +679,19 @@
                         text-align: left;
                         width: 100%;
                         margin-bottom: 10px;
+                        strong{
+                            width: 30px;
+                            height: 30px;
+                            margin-left: 6px;
+                            line-height: 18px;
+                            cursor: pointer;                            
+                            position: absolute;
+                            right: 0;
+                            top: 0;
+                            img{
+                                width:100%;
+                            }
+                        }
                     }
 
                     input[type="text"],

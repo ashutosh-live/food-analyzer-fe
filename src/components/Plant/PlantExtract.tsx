@@ -30,24 +30,24 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
               <ul className="formListing">
                 <li>
                   <label htmlFor="plantPart">Plant Part</label>
-                  <span>
+                  <strong>
                     <Select name="plantPart" />
-                  </span>
+                  </strong>
                 </li>
 
                 <li>
                   <label htmlFor="source">Plant Form</label>
-                  <span>
+                  <strong>
                     <select name="source">
                       <option>Select</option>
                     </select>
-                  </span>
+                  </strong>
                 </li>
                 <li>
                   <label htmlFor="source-link">Preparation</label>
-                  <span>
+                  <strong>
                     <input type="text" name="source-link" />
-                  </span>
+                  </strong>
                 </li>
               </ul>
             </div>
