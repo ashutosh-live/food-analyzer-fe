@@ -196,7 +196,7 @@ const Functionalities = ({ plantId }: FunctionlitiesProp) => {
                     </label>
                     <strong>
                       <textarea
-                        name="explanation"
+                        name="bioActiveCompounds"
                         value={functionalityFormData?.bioActiveCompounds || ''}
                         onChange={handleFormChange}
                       ></textarea>

@@ -43,17 +43,17 @@ const TabPaneProperties = ({ tabID, tabProps, plantId }) => {
                 <textarea
                   key={ID}
                   name={ID}
-                  // value={tabPropsValues[ID]}
-                  // onChange={(e) =>
-                  //   handleChange(e.currentTarget.name, e.currentTarget.value)
+                  value={tabPropsValues[ID]}
+                  onChange={(e) =>
+                    handleChange(e.currentTarget.name, e.currentTarget.value)
+                  }
+                  // onBlur={(e) =>
+                  //   handleChange(
+                  //     tabPropsValues[ID],
+                  //     e.currentTarget.name,
+                  //     e.currentTarget.value
+                  //   )
                   // }
-                  // //   onBlur={(e) =>
-                  // //     handleChange(
-                  // //       tabPropsValues[ID],
-                  // //       e.currentTarget.name,
-                  // //       e.currentTarget.value
-                  // //     )
-                  // //   }
                 ></textarea>
               )}
               {Type == 'number' && (

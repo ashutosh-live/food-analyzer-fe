@@ -3,7 +3,12 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as PlantDetailService from '../services/plantDetail';
 
-import { SERVICE_STATUS, PlantData, PlantFunctionality } from '../utils/types';
+import {
+  SERVICE_STATUS,
+  PlantData,
+  PlantFunctionality,
+  PlantImage,
+} from '../utils/types';
 import { toastNotifySucess, toastNotifyError } from './toast';
 
 //import { PhysicoChemical } from '../utils/plantProperties';
@@ -89,10 +94,10 @@ export const plantDetailSlice = createSlice({
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
-    uploadPlantImagesSucceeded: (state, action: PayloadAction<string>) => {
+    uploadPlantImagesSucceeded: (state, action: PayloadAction<[string]>) => {
       state.plantsData.plantsImages = [
         ...state.plantsData.plantsImages,
-        ...action.payload.data,
+        ...action.payload,
       ];
       state.status = SERVICE_STATUS.SUCCESS;
     },
@@ -104,8 +109,11 @@ export const plantDetailSlice = createSlice({
       state.plantProps = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
-    deletPlantImagesSucceeded: (state) => {
+    deletPlantImagesSucceeded: (state, action: PayloadAction<number>) => {
       state.status = SERVICE_STATUS.SUCCESS;
+      state.plantsData.plantsImages = state.plantsData.plantsImages.filter(
+        ({ plantImageId }) => action.payload !== plantImageId
+      );
     },
     deletPlantImagesFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
@@ -124,6 +132,10 @@ export const plantDetailSlice = createSlice({
     plantPropertyFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
+    },
+    setDefaultImageSucceeded: (state, action: PayloadAction<PlantImage[]>) => {
+      state.status = SERVICE_STATUS.SUCCESS;
+      state.plantsData.plantsImages = action.payload;
     },
   },
 });
@@ -148,11 +160,11 @@ export const {
   plantPropertyFailed,
   getPlantPartsLookUpSucceeded,
   getSourceLookUpSucceeded,
+  setDefaultImageSucceeded,
 } = plantDetailSlice.actions;
 
 export const getPlantData =
   (plantId: number) => async (dispatch: AppDispatch) => {
-    dispatch(getPlantDataInProgress());
     const response = await PlantDetailService.getPlantDetail(plantId);
     if (!response.status) {
       dispatch(getPlantDataFailed(response.message));
@@ -196,7 +208,7 @@ export const savePlantImages =
     if (!response.status) {
       dispatch(uploadPlantImagesFailed(response.message));
     } else {
-      dispatch(uploadPlantImagesSucceeded(response));
+      dispatch(uploadPlantImagesSucceeded(response.data));
       dispatch(toastNotifySucess(response.message));
     }
   };
@@ -349,14 +361,20 @@ export const deletePlantImage =
       dispatch(deletPlantImagesFailed(response.message));
       dispatch(toastNotifyError(response.message));
     } else {
-      dispatch(deletPlantImagesSucceeded());
+      dispatch(deletPlantImagesSucceeded(imageId));
       callback();
       dispatch(toastNotifySucess(response.message));
     }
   };
 
 export const setDefaultPlantImage =
-  (plantId: number, imageId: number) => async (dispatch: AppDispatch) => {
+  (
+    plantId: number,
+    imageId: number,
+    updatedSliderImages: PlantImage[],
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
     const response = await PlantDetailService.setDefaultPlantImage(
       plantId,
       imageId
@@ -366,7 +384,8 @@ export const setDefaultPlantImage =
       dispatch(defaultPlantImageFailed(response.message));
       dispatch(toastNotifyError(response.message));
     } else {
-      dispatch(defaultPlantImageSucceeded());
+      dispatch(setDefaultImageSucceeded(updatedSliderImages));
+      callback();
       dispatch(toastNotifySucess(response.message));
     }
   };
