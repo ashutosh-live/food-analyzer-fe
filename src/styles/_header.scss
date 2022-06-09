@@ -324,16 +324,20 @@
     flex-wrap: nowrap;  
     justify-content: space-between; 
     align-items: center;  
-    h3 {
-        position: absolute;
-        left: 40px;
-        margin: 0px;
+    h3 {       
+        margin: 0px 0 0 40px;
         color: #262726;
         font-size: 1.25rem;
         font-weight: bold;
         letter-spacing: 0;
         line-height: 26px;
         text-align: center;
+        @media screen and (max-width:1440px){
+            font-size: 1.15rem;
+        }
+        @media screen and (max-width:1366px){
+            font-size: 1.05rem;
+        }
     }
 
     .links-bottom {
