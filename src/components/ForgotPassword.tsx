@@ -1,23 +1,25 @@
 import { useEffect } from 'react';
 
+import { logout } from '../slices/auth';
 import {
   clearError,
   forgotPassword,
-  loginFailed,
-  logout,
-} from '../slices/auth';
+  forgotPasswordFailed,
+} from '../slices/password';
 import { useAppDispatch, useAppSelector } from '../hooks';
 
 import Copyright from './Copyright';
 import ImageLoader from './ImageLoader';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { validateEmail } from '../utils/validation';
+import { SERVICE_STATUS } from '../utils/types';
 
 const ForgotPassword = () => {
-  // const authStatus = useAppSelector((state) => state.auth.status);
-  const errorMsg = useAppSelector((state) => state.auth.errorMsg);
+  const passwordStatus = useAppSelector((state) => state.password.status);
+  const errorMsg = useAppSelector((state) => state.password.errorMsg);
   // const successMsg = useAppSelector((state) => state.auth.successMsg);
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
 
   useEffect(() => {
     // Update the document title using the browser API
@@ -31,16 +33,21 @@ const ForgotPassword = () => {
     const email = data.get('email') as string;
 
     if (!validateEmail(email)) {
-      dispatch(loginFailed('Please enter a valid email'));
+      dispatch(forgotPasswordFailed('Please enter a valid email'));
     } else {
-      dispatch(forgotPassword(email));
+      dispatch(
+        forgotPassword(email, () => {
+          console.log('called');
+          navigate('/verifyotp');
+        })
+      );
     }
   };
 
   const handleEmail = (event: React.FocusEvent<HTMLInputElement>) => {
     const email = event.target.value;
     if (!validateEmail(email)) {
-      dispatch(loginFailed('Please enter a valid email'));
+      dispatch(forgotPasswordFailed('Please enter a valid email'));
     } else {
       dispatch(clearError());
     }
@@ -81,6 +88,11 @@ const ForgotPassword = () => {
             <div className="btnSet">
               <button type="submit" className="btn btn-big">
                 Send
+                {passwordStatus === SERVICE_STATUS.INPROGRESS && (
+                  <label>
+                    <ImageLoader className="imgFirst" name="spin.svg" />
+                  </label>
+                )}
               </button>
             </div>
           </form>

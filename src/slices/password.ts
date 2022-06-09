@@ -16,6 +16,7 @@ interface ProfileInfo {
   status: SERVICE_STATUS;
   errorMsg: string;
   successMsg: string;
+  email: string;
   passwordErrors: PasswordError | null;
 }
 // Define the initial state using that type
@@ -23,19 +24,48 @@ const initialState: ProfileInfo = {
   status: SERVICE_STATUS.IDLE,
   errorMsg: '',
   successMsg: '',
+  email: '',
   passwordErrors: null,
 };
 
-export const profileSlice = createSlice({
+export const passwordSlice = createSlice({
   name: 'password',
   // `createSlice` will infer the state type from the `initialState` argument
   initialState,
   reducers: {
     clearError: (state) => {
       state.errorMsg = '';
+      state.successMsg = '';
+      state.passwordErrors = null;
+    },
+    passwordInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
+    forgotPasswordSuccess: (state, action: PayloadAction<string>) => {
+      state.successMsg = '';
+      state.errorMsg = '';
+      state.email = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    forgotPasswordFailed: (state, action: PayloadAction<string>) => {
+      state.successMsg = action.payload;
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    resetPasswordSuccess: (state, action: PayloadAction<string>) => {
+      state.successMsg = action.payload;
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    resetPasswordFailed: (state, action: PayloadAction<string>) => {
+      state.successMsg = action.payload || '';
+      state.errorMsg = action.payload || '';
+      state.status = SERVICE_STATUS.FAILED;
     },
     // Use the PayloadAction type to declare the contents of `action.payload`
-    changePasswordFailed: (state, action: PayloadAction<any>) => {
+    changePasswordFailed: (state, action: PayloadAction<PasswordError>) => {
       state.errorMsg = '';
       state.successMsg = '';
       state.passwordErrors = action.payload;
@@ -50,8 +80,16 @@ export const profileSlice = createSlice({
   },
 });
 
-export const { clearError, changePasswordFailed, changePasswordSucceeded } =
-  profileSlice.actions;
+export const {
+  clearError,
+  passwordInProgress,
+  forgotPasswordSuccess,
+  forgotPasswordFailed,
+  resetPasswordFailed,
+  resetPasswordSuccess,
+  changePasswordFailed,
+  changePasswordSucceeded,
+} = passwordSlice.actions;
 
 // The function below is called a thunk and allows us to perform async logic. It
 // can be dispatched like a regular action: `dispatch(incrementAsync(10))`. This
@@ -78,7 +116,32 @@ export const changePassword =
     }
   };
 
-// Other code such as selectors can use the imported `RootState` type
+export const forgotPassword =
+  (email: string, callback: VoidFunction) => async (dispatch: AppDispatch) => {
+    dispatch(passwordInProgress());
+    const response = await PasswordService.forgotPassword(email);
+    if (!response.status) {
+      dispatch(forgotPasswordFailed(response.message));
+    } else {
+      dispatch(forgotPasswordSuccess(email));
+      callback();
+    }
+  };
+
+export const resetPassword =
+  (resetDetails: object, callback: VoidFunction) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(passwordInProgress());
+    const response = await PasswordService.resetPassword(resetDetails);
+    console.log(response);
+    if (!response.status) {
+      dispatch(resetPasswordFailed(response.message));
+    } else {
+      dispatch(resetPasswordSuccess(response.message));
+      callback();
+    }
+  };
+
 export const selectProfileStatus = (state: RootState) => state.password.status;
 
-export default profileSlice.reducer;
+export default passwordSlice.reducer;
