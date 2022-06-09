@@ -61,11 +61,6 @@ export const authSlice = createSlice({
       state.userDetails = null;
       state.status = SERVICE_STATUS.INPROGRESS;
     },
-    forgotPasswordResult: (state, action: PayloadAction<string>) => {
-      state.successMsg = action.payload || '';
-      state.errorMsg = action.payload || '';
-      state.status = SERVICE_STATUS.FAILED;
-    },
     profileUpdateFailed: (state, action: PayloadAction<string>) => {
       // state.errorMsg = action.payload;
       // state.userDetails = null;
@@ -98,7 +93,6 @@ export const {
   loginFailed,
   loginSucceeded,
   loginInProgress,
-  forgotPasswordResult,
   profileUpdateSucceeded,
   profileUpdateFailed,
 } = authSlice.actions;
@@ -117,17 +111,6 @@ export const login =
     } else {
       dispatch(loginSucceeded(response.data));
       callback();
-    }
-  };
-
-export const forgotPassword =
-  (email: string) => async (dispatch: AppDispatch) => {
-    dispatch(loginInProgress());
-    const response = await AuthService.forgotPassword(email);
-    if (!response.status) {
-      dispatch(loginFailed(response.message));
-    } else {
-      // dispatch(forgotPasswordResult(response));
     }
   };
 

@@ -87,3 +87,18 @@ export const validateAddress = (address: string) => {
 
   return { addressError, isAddressValid };
 };
+
+export const validateOTP = (otp: string) => {
+  const otpRegex = /^\d{6}$/;
+  let otpError = '';
+  let isValidOtp = false;
+  if (!otp) {
+    otpError = 'Please enter OTP';
+  } else if (!otpRegex.test(otp)) {
+    otpError = 'Invalid OTP, 6 digits required';
+  } else {
+    isValidOtp = true;
+  }
+
+  return { otpError, isValidOtp };
+};

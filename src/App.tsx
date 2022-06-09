@@ -12,12 +12,14 @@ import PlantsDashboard from './components/Plant';
 import PlantWrapper from './components/Plant/PlantWrapper';
 import AdditivesDashboard from './components/Additive';
 import Profile from './components/Profile';
+import VerifyOtp from './components/VerifyOtp';
 
 const App = () => (
   <Routes>
     <Route element={<BaseLayout />}>
       <Route path="/login" element={<LogIn />} />
       <Route path="/forgotPassword" element={<ForgotPassword />} />
+      <Route path="/verifyotp" element={<VerifyOtp />} />
       <Route element={<PrivateLayout />}>
         <Route path="/" element={<Navigate to="/plants" replace />} />
         <Route path="/plants/:plantId" element={<PlantWrapper />} />
