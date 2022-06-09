@@ -194,8 +194,8 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     'sourceDatabase',
   ],
 };
-export const PLANT_DETAIL_GRID_SETTINGS: GridSettings = {
-  dataGridID: 'plant-detail-data-grid',
+export const PLANT_FUNCTIONALITY_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'plant-functionality-data-grid',
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_Pending: 'btn-pending',
@@ -242,6 +242,30 @@ export const PLANT_DETAIL_GRID_SETTINGS: GridSettings = {
     'sourceLink',
     'comment',
   ],
+};
+
+export const PLANT_EXTRACTION_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'plant-extraction-data-grid',
+  stylesMap: {
+    currentStatus_Completed: 'btn-complete',
+    currentStatus_Pending: 'btn-pending',
+    currentStatus_Unassigned: 'btn-unassigned',
+  },
+  gridHeaderMap: {
+    plantPart: {
+      label: 'Plant Part',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plantForm: {
+      label: 'Form',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    preparation: {
+      label: 'Preparation',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+  },
+  headerKeyList: ['plantPart', 'plantForm', 'preparation'],
 };
 
 export const PLANT_DETAIL_TABS: TabPaneSettings = [
@@ -394,10 +418,6 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       label: 'Functionality',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    synonyms: {
-      label: 'Synonyms',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
     assignedTo: {
       label: 'Assigned To',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
@@ -406,12 +426,8 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       label: 'Last Updated By',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
     },
-    dueDate: {
-      label: 'Due Date',
-      columnType: GRID_COLUMN_TYPE.DATE,
-    },
     plantReplacement: {
-      label: 'Current Comment',
+      label: 'Plant Replacement',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     currentComment: {
@@ -427,14 +443,12 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     'name',
     'productCategory',
     'foodCategory',
-    'currentStatus',
     'function',
-    'synonyms',
-    'assignedTo',
-    'lastUpdatedBy',
-    'dueDate',
+    'currentStatus',
     'plantReplacement',
+    'assignedTo',
     'currentComment',
+    'lastUpdatedBy',
     'researcher',
   ],
 };

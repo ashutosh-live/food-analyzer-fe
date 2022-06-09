@@ -6,11 +6,14 @@ import {
   getPlantScoreList,
   getPlantFilters,
   getPlantsGridData,
+  getPlantStages,
+  getAssignedToLookUp,
 } from '../../slices/plant';
 import { PLANT_GRID_SETTINGS } from '../../utils/constants';
 import DashboardScore from '../DashboardScore';
 import DataGrid, { computeFilters } from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
+import SelectedRowActionBar from '../DataGrid/SelectedRowActionBar';
 import ImageLoader from '../ImageLoader';
 
 import { GRID_FILTER_TYPE, SORT_ORDER } from '../../utils/types';
@@ -59,7 +62,10 @@ const PlantsDashboard = () => {
   const dataGridSelections =
     useAppSelector((state) => state.dataGrid[PLANT_GRID_SETTINGS.dataGridID]) ||
     {};
-
+  const stages = useAppSelector((state) => state.plant.stages);
+  const assignedToLookUp = useAppSelector(
+    (state) => state.plant.assignedToLookUp
+  );
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
@@ -71,6 +77,8 @@ const PlantsDashboard = () => {
     dispatch(getPlantScoreList());
     dispatch(getPlantFilters());
     dispatch(getPlantsGridData(getGridFilterSelection(dataGridSelections)));
+    dispatch(getPlantStages());
+    dispatch(getAssignedToLookUp());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -82,59 +90,68 @@ const PlantsDashboard = () => {
     dispatch(getPlantsGridData(getGridFilterSelection(val)));
   };
 
-  const handleRowClick = (rowItem) => {
+  const handleRowClick = (rowItem: { id: any }) => {
     navigate(`/plants/${rowItem.id}`);
   };
-
+  console.log('****');
+  console.log(assignedToLookUp);
   return (
-    <section className="middle-wrapper">
-      <div className="container-fluid">
-        <div className="row">
-          <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
-            <div className="main-title">
-              <h1>Plants Dashboard</h1>
-              <div className="toggleSwitches">
-                <Link to="" className="" onClick={handleToggle}>
-                  {isActive ? 'Hide' : 'Show'}
-                  <span>
-                    <ImageLoader
-                      name="show.svg"
-                      className="imgFirst img-fluid"
-                    />
-                    <ImageLoader
-                      name="show-green.svg"
-                      className="imghover img-fluid"
-                    />
-                  </span>
-                </Link>
+    <>
+      <section className="middle-wrapper">
+        <div className="container-fluid">
+          <div className="row">
+            <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+              <div className="main-title">
+                <h1>Plants Dashboard</h1>
+                <div className="toggleSwitches">
+                  <Link to="" className="" onClick={handleToggle}>
+                    {isActive ? 'Hide' : 'Show'}
+                    <span>
+                      <ImageLoader
+                        name="show.svg"
+                        className="imgFirst img-fluid"
+                      />
+                      <ImageLoader
+                        name="show-green.svg"
+                        className="imghover img-fluid"
+                      />
+                    </span>
+                  </Link>
+                </div>
               </div>
+              {isActive && <DashboardScore taskScoreList={taskScoreList} />}
             </div>
-            {isActive && <DashboardScore taskScoreList={taskScoreList} />}
           </div>
+          <DataGrid
+            dataGridSettings={PLANT_GRID_SETTINGS}
+            gridData={{
+              ...plantsGridData,
+              totalResultCount: plantsGridData.totalResultCount,
+              page: plantsGridData.page - 1,
+            }}
+            filterOptionsMap={plantsGridFilterOptions}
+            onAttrChange={handleGridAttrChange}
+            selectedRowList={selectedRowList}
+            onRowsSelect={(rowList) => {
+              setSelectedRowList(rowList);
+            }}
+            onRowClick={handleRowClick}
+            onExport={() => {}}
+            customColumns={{
+              assignedTo: UserDateCell,
+              lastUpdatedBy: UserDateCell,
+            }}
+          />
         </div>
-        <DataGrid
-          dataGridSettings={PLANT_GRID_SETTINGS}
-          gridData={{
-            ...plantsGridData,
-            totalResultCount: plantsGridData.totalResultCount,
-            page: plantsGridData.page - 1,
-          }}
-          filterOptionsMap={plantsGridFilterOptions}
-          onAttrChange={handleGridAttrChange}
+      </section>
+      {selectedRowList.length > 0 && (
+        <SelectedRowActionBar
           selectedRowList={selectedRowList}
-          onRowsSelect={(rowList) => {
-            console.log(rowList);
-            setSelectedRowList(rowList);
-          }}
-          onRowClick={handleRowClick}
-          onExport={() => {}}
-          customColumns={{
-            assignedTo: UserDateCell,
-            lastUpdatedBy: UserDateCell,
-          }}
+          stages={stages}
+          assignedToLookUp={assignedToLookUp}
         />
-      </div>
-    </section>
+      )}
+    </>
   );
 };
 

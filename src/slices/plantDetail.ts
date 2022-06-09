@@ -7,6 +7,7 @@ import {
   SERVICE_STATUS,
   PlantData,
   PlantFunctionality,
+  PlantExtraction,
   ImageData,
 } from '../utils/types';
 import { toastNotifySucess, toastNotifyError } from './toast';
@@ -21,7 +22,9 @@ interface PlantDetail {
   plantsData: Partial<PlantData>;
   plantFunctionalities: PlantFunctionality[];
   plantFunctionalitiesLookup: [];
+  plantExtractions: PlantExtraction[];
   plantPartsLookUp: [];
+  plantFormsLookUp: [];
   sourceLookup: [];
   plantProps: object;
 }
@@ -33,8 +36,10 @@ const initialState: PlantDetail = {
   successMsg: '',
   plantsData: {},
   plantFunctionalities: [],
+  plantExtractions: [],
   plantFunctionalitiesLookup: [],
   plantPartsLookUp: [],
+  plantFormsLookUp: [],
   sourceLookup: [],
   plantProps: {},
 };
@@ -46,6 +51,15 @@ export const plantDetailSlice = createSlice({
   reducers: {
     clearError: (state) => {
       state.errorMsg = '';
+    },
+    succeeded: (state, action: PayloadAction<string>) => {
+      state.successMsg = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    failed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.plantsData = {};
+      state.status = SERVICE_STATUS.FAILED;
     },
     // Use the PayloadAction type to declare the contents of `action.payload`
     getPlantDataFailed: (state, action: PayloadAction<string>) => {
@@ -137,10 +151,32 @@ export const plantDetailSlice = createSlice({
       state.status = SERVICE_STATUS.SUCCESS;
       state.plantsData.plantsImages = action.payload;
     },
+    // Plant Extraction
+    getPlantExtractionsFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.plantExtractions = [];
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    getPlantExtractionsSucceeded: (
+      state,
+      action: PayloadAction<PlantExtraction[]>
+    ) => {
+      state.plantExtractions = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getPlantFormsLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      state.plantFormsLookUp = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 export const {
   clearError,
+  succeeded,
+  failed,
+  getPlantExtractionsFailed,
+  getPlantExtractionsSucceeded,
+  getPlantFormsLookUpSucceeded,
   getPlantDataFailed,
   getPlantDataSucceeded,
   getPlantDataInProgress,
@@ -163,6 +199,36 @@ export const {
   setDefaultImageSucceeded,
 } = plantDetailSlice.actions;
 
+export const savePlantExtraction =
+  (
+    extractionFormData: PlantExtraction,
+    plantId: number,
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    extractionFormData.plantId = plantId;
+    const response = await PlantDetailService.savePlantExtraction(
+      extractionFormData
+    );
+    if (!response.status) {
+      dispatch(failed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(succeeded());
+      callback();
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
+
+export const getPlantFormsLookUp = () => async (dispatch: AppDispatch) => {
+  const response = await PlantDetailService.getPlantFormsLookUp();
+  if (!response.status) {
+    dispatch(uploadPlantImagesFailed(response.message));
+  } else {
+    dispatch(getPlantFormsLookUpSucceeded(response.data));
+  }
+};
+
 export const getPlantData =
   (plantId: number) => async (dispatch: AppDispatch) => {
     const response = await PlantDetailService.getPlantDetail(plantId);
@@ -179,9 +245,23 @@ export const getPlantData =
     }
   };
 
+// Get Plant Extractions
+export const getPlantExtractions =
+  (plantId: number) => async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.getPlantExtractions(plantId);
+    console.log(response);
+    if (!response.status) {
+      dispatch(getPlantExtractionsFailed(response.message));
+    } else {
+      dispatch(getPlantExtractionsSucceeded(response.data));
+    }
+  };
+
+// Get Plant Functionalties
 export const getPlantFunctionalities =
   (plantId: number) => async (dispatch: AppDispatch) => {
     const response = await PlantDetailService.getPlantFunctionalities(plantId);
+    console.log(response);
     if (!response.status) {
       dispatch(getFunctionalitiesFailed(response.message));
     } else {
@@ -271,6 +351,26 @@ export const savePlantFuncationlity =
     }
   };
 
+export const updatePlantExtraction =
+  (
+    extractionFormData: PlantExtraction,
+    plantExtractionId: number,
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.updatePlantExtraction(
+      extractionFormData,
+      plantExtractionId
+    );
+    if (!response.status) {
+      dispatch(getPlantDataFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(succeeded(response.message));
+      callback();
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
 export const updatePlantFuncationlity =
   (
     functionalityFormData: PlantFunctionality,
@@ -359,7 +459,6 @@ export const setDefaultPlantImage =
       plantId,
       imageId
     );
-    console.log(response);
     if (!response.status) {
       dispatch(defaultPlantImageFailed(response.message));
       dispatch(toastNotifyError(response.message));

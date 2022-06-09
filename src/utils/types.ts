@@ -139,6 +139,14 @@ export interface PlantFunctionality {
   comment: string;
 }
 
+export interface PlantExtraction {
+  plantExtractionId: { id: string };
+  plantId: number;
+  plantPart: number;
+  plantForm: number;
+  preparation: string;
+}
+
 export type TabPaneSettings = {
   ID: string;
   LABELS: string[];
@@ -158,4 +166,9 @@ export interface TaskScoreDetail {
   statusName: string;
   count: number;
   percentage: string | number;
+}
+
+export interface LookUp {
+  value: number;
+  label: string;
 }

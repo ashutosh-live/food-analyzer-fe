@@ -1,0 +1,38 @@
+{
+  "page": 0,
+  "totalResultCount": 51,
+  "rowList": [
+    {
+      "id": "Plant_Extraction_ID",
+      "data": {
+        "plantPart": {
+          "value": 3,
+          "label": "Leaf"
+        },
+        "plantForm": {
+          "value": 2,
+          "label": "Powder"
+        },
+        "preparation": {
+          "label": "Plants Preparation"
+        }
+      }
+    },
+    {
+      "id": "Plant_Extraction_ID",
+      "data": {
+        "plantPart": {
+          "value": 3,
+          "label": "Leaf"
+        },
+        "plantForm": {
+          "value": 2,
+          "label": "Powder"
+        },
+        "preparation": {
+          "label": "Plants Preparation"
+        }
+      }
+    }
+  ]
+}

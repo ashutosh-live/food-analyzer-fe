@@ -12,9 +12,7 @@
             "label": "Completed"
           },
           "explanation": {
-            "label": "Tulika",
-            "date": 1649289600000,
-            "avatar": "type_2.png"
+            "label": "Plant Function Explaination"
           },
           "functionality": {
             "id": 2,
@@ -23,10 +21,6 @@
           "plantPart": {
             "id": 3,
             "label": "Leaf"
-          },
-          "sourceDatabase": {
-            "id": 3,
-            "label": "Plants Usfda"
           },
           "sourceLink" :
           {

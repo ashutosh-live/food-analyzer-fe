@@ -43,26 +43,31 @@
                     width: 314px;
                     height: 44px;
                 }
+                @media screen and (max-width:1366px){
+                    font-size:0.75rem;
+                    width: 300px;                    
+                }
             }
 
             button {
                 position: absolute;
-                top: 9px;
-                right: 8px;
-                height: 30px;
-                width: 30px;
+                top:10px;
+                right:10px;
+                height:30px;
+                width:30px;
                 border-radius: 100%;
-                background-color: #7FB541;
+                background-color: #E9E9E9;
                 border: none;
-                line-height: 13px;
+                line-height:11px;
                 @media screen and (max-width:1440px){ 
-                    top: 8px;
-                    right: 8px;
-                    height: 28px;
-                    width: 28px;
+                    top: 9px;
+                    right: 9px;
+                    width: 26px;
+                    line-height: 7px;
+                    height: 26px;                   
                 }
-                svg {
-                    margin-top: 0px;
+                img {
+                    width:10px;
                 }
             }
 
@@ -578,6 +583,9 @@
                 line-height: 30px;
                 float: left;
                 width: 100%;
+                @media screen and (max-width:1600px) {
+                    font-size:0.85rem;
+                }
                 @media screen and (max-width:1440px) {
                     font-size:0.875rem;
                     line-height: 27px;
@@ -605,23 +613,63 @@
                 background-color: #ffffff!important;
                 outline: none!important;
                 max-width: inherit!important;
+                @media screen and (max-width:1600px) {
+                    font-size:0.85rem!important;
+                }
                 @media screen and (max-width:1440px) {
                     height: 44px!important;
                     min-height:44px!important;
                     font-size:0.813rem!important;
                 }
+                @media screen and (max-width:1366px) {
+                    font-size:0.75rem!important;
+                }
+                @media screen and (max-width:1280px) {
+                    font-size:0.7rem!important;                    
+                }
             }
             .css-tlfecz-indicatorContainer{
-                padding: 8px 8px 8px 0px!important;
+                padding: 0px !important;
+                background: #E9E9E9;
+                color: #707070;
+                border-radius: 50%;
+                width: 20px;
+                height: 20px;
+                padding: 0;
+                margin: 0 5px;
+                cursor:pointer;
+                position: relative;
+            }
+            .css-tj5bde-Svg{
+                display: inline-block;
+                fill: currentColor;
+                line-height: 1;
+                stroke: currentColor;
+                stroke-width: 0;
+                width: 14px;
+                height: 14px;
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);   
             }
             .css-1gtu0rj-indicatorContainer{
-                padding: 8px 8px 8px 0px!important;
+                padding: 0px !important;
+                background: #E9E9E9;
+                color: #707070;
+                border-radius: 50%;
+                width: 20px;
+                height: 20px;
+                padding: 0;
+                margin: 0 5px;
+                position:relative;
             }
             .css-319lph-ValueContainer{
                 height: 42px!important; 
                 padding:0px 15px!important;
                 @media screen and (max-width:1440px) {
-                    height:38px!important;                    
+                    height:38px!important;  
+                    padding:0px 10px!important;                  
                 }
             }
             .css-1okebmr-indicatorSeparator{
@@ -704,9 +752,19 @@
                 border-radius: 8px;
                 -webkit-border-radius: 8px;
                 -moz-border-radius: 8px;
+                @media screen and (max-width:1600px) {
+                    font-size:0.85rem!important;
+                }
                 @media screen and (max-width:1440px) {
-                    font-size:0.813rem;
+                    font-size:0.813rem!important;
                     height: 44px;
+                    padding: 5px 10px;
+                }
+                @media screen and (max-width:1366px) {
+                    font-size:0.75rem!important;                    
+                }
+                @media screen and (max-width:1280px) {
+                    font-size:0.7rem!important;                    
                 }
                 &:last-child {
                     margin-right: 0px;
@@ -896,15 +954,15 @@
                         letter-spacing: 0;
                         line-height: 16px;
                         background: #fff;
-                        @media screen and (max-width:1440px) {
+                        @media screen and (max-width:1600px) {
                             height: 26px;
-                            width: 70px;
+                            width: 65px;
                             font-size: 10px;
+                            padding:0px;
                         }
                         @media screen and (max-width:1280px) {
                             height: 25px;
-                            width: 62px;
-                            font-size: 9px;
+                            width:60px;                            
                             padding: 0;
                         }
                         &:hover {
@@ -1200,37 +1258,46 @@
                     } 
                     &:first-child{                        
                         width: 120px;
-                        text-align:center;                          
-                        @media screen and (max-width:1440px) {
-                            width:89px;
-                        }
-                        @media screen and (max-width:1366px) {
+                        text-align:center;     
+                        @media screen and (max-width:1680px){
+                            width:100px;
+                        }                     
+                        @media screen and (max-width:1600px){
+                            width:90px;
+                        }                        
+                        @media screen and (max-width:1280px){
                             width:79px;
-                        }
-                        @media screen and (max-width:1280px) {
-                            width:69px;
                         }
                     }
                     &:nth-child(2){
                         width: 190px;
-                        @media screen and (max-width:1440px) {
+                        @media screen and (max-width:1680px){
+                            width:170px;
+                        } 
+                        @media screen and (max-width:1440px){
                             width:150px;
                         } 
-                        @media screen and (max-width:1366px) {
+                        @media screen and (max-width:1366px){
                             width:140px;
                         }                                
                     }
                     &:nth-child(3){
                         width: 190px;
-                        @media screen and (max-width:1440px) {
+                        @media screen and (max-width:1680px){
+                            width:170px;
+                        } 
+                        @media screen and (max-width:1440px){
                             width:150px;
                         }   
-                        @media screen and (max-width:1366px) {
+                        @media screen and (max-width:1366px){
                             width:140px;
                         }                                         
                     }
                     &:nth-child(4){
                         width: 190px;
+                        @media screen and (max-width:1680px){
+                            width:160px;
+                        } 
                         @media screen and (max-width:1440px) {
                             width:150px;
                         } 
@@ -1240,6 +1307,12 @@
                     }
                     &:nth-child(5){
                         width:240px;
+                        @media screen and (max-width:1680px){
+                            width:220px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:200px;
+                        } 
                         @media screen and (max-width:1440px) {
                             width:180px;
                         }  
@@ -1247,40 +1320,64 @@
                             width:170px;
                         } 
                         @media screen and (max-width:1280px) {                            
-                            width:160px;
+                            width:150px;
                         }                                    
                     }
                     &:nth-child(6){ 
                         width:240px;
-                        @media screen and (max-width:1440px) {
+                        @media screen and (max-width:1680px){
+                            width:220px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:200px;
+                        }
+                        @media screen and (max-width:1440px){
                             width:180px;
                         }
-                        @media screen and (max-width:1280px) {
+                        @media screen and (max-width:1280px){
                             width:160px;
                         }                                                           
                     }
                     &:nth-child(7){ 
                         width:140px;
-                        @media screen and (max-width:1440px) {
+                        @media screen and (max-width:1680px){
+                            width:130px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:120px;
+                        }
+                        @media screen and (max-width:1440px){
                             width:100px;
                         }
-                        @media screen and (max-width:1280px) {
+                        @media screen and (max-width:1280px){
                             width:90px;
                         }                               
                     }
                     &:nth-child(8){
                         width:330px;
-                        @media screen and (max-width:1440px) {
+                        @media screen and (max-width:1680px){
+                            width:260px;
+                        } 
+                        @media screen and (max-width:1600px){
+                            width:240px;
+                        } 
+                        @media screen and (max-width:1440px){
                             width:210px;
                         } 
-                        @media screen and (max-width:1280px) {
+                        @media screen and (max-width:1280px){
                             width:170px;
                         }                                     
                     }
                     &:last-child{
                         width: 179px;
+                        @media screen and (max-width:1680px) {
+                            width:149px;
+                        }
                         @media screen and (max-width:1440px) {
                             width:130px;
+                        } 
+                        @media screen and (max-width:1366px) {
+                            width:120px;
                         } 
                         @media screen and (max-width:1280px) {
                             width:110px;
@@ -1304,37 +1401,46 @@
                     }
                     &:first-child{                        
                         width: 120px;
-                        text-align:center;                          
-                        @media screen and (max-width:1440px) {
-                            width:89px;
-                        }
-                        @media screen and (max-width:1366px) {
+                        text-align:center;     
+                        @media screen and (max-width:1680px){
+                            width:100px;
+                        }                     
+                        @media screen and (max-width:1600px){
+                            width:90px;
+                        }                        
+                        @media screen and (max-width:1280px){
                             width:79px;
-                        }
-                        @media screen and (max-width:1280px) {
-                            width:69px;
                         }
                     }
                     &:nth-child(2){
                         width: 190px;
-                        @media screen and (max-width:1440px) {
+                        @media screen and (max-width:1680px){
+                            width:170px;
+                        } 
+                        @media screen and (max-width:1440px){
                             width:150px;
                         } 
-                        @media screen and (max-width:1366px) {
+                        @media screen and (max-width:1366px){
                             width:140px;
                         }                                
                     }
                     &:nth-child(3){
                         width: 190px;
-                        @media screen and (max-width:1440px) {
+                        @media screen and (max-width:1680px){
+                            width:170px;
+                        } 
+                        @media screen and (max-width:1440px){
                             width:150px;
                         }   
-                        @media screen and (max-width:1366px) {
+                        @media screen and (max-width:1366px){
                             width:140px;
                         }                                         
                     }
                     &:nth-child(4){
                         width: 190px;
+                        @media screen and (max-width:1680px){
+                            width:160px;
+                        } 
                         @media screen and (max-width:1440px) {
                             width:150px;
                         } 
@@ -1344,6 +1450,12 @@
                     }
                     &:nth-child(5){
                         width:240px;
+                        @media screen and (max-width:1680px){
+                            width:220px;
+                        } 
+                        @media screen and (max-width:1600px){
+                            width:200px;
+                        } 
                         @media screen and (max-width:1440px) {
                             width:180px;
                         }  
@@ -1351,40 +1463,64 @@
                             width:170px;
                         } 
                         @media screen and (max-width:1280px) {                            
-                            width:160px;
-                        }                                   
+                            width:150px;
+                        }                                    
                     }
                     &:nth-child(6){ 
                         width:240px;
-                        @media screen and (max-width:1440px) {
+                        @media screen and (max-width:1680px){
+                            width:220px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:200px;
+                        }
+                        @media screen and (max-width:1440px){
                             width:180px;
                         }
-                        @media screen and (max-width:1280px) {
+                        @media screen and (max-width:1280px){
                             width:160px;
                         }                                                           
                     }
                     &:nth-child(7){ 
                         width:140px;
-                        @media screen and (max-width:1440px) {
+                        @media screen and (max-width:1680px){
+                            width:130px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:120px;
+                        }
+                        @media screen and (max-width:1440px){
                             width:100px;
                         }
-                        @media screen and (max-width:1280px) {
+                        @media screen and (max-width:1280px){
                             width:90px;
                         }                               
                     }
                     &:nth-child(8){
                         width:330px;
-                        @media screen and (max-width:1440px) {
+                        @media screen and (max-width:1680px){
+                            width:260px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:240px;
+                        } 
+                        @media screen and (max-width:1440px){
                             width:210px;
                         } 
-                        @media screen and (max-width:1280px) {
+                        @media screen and (max-width:1280px){
                             width:170px;
                         }                                     
                     }
                     &:last-child{
                         width: 179px;
+                        @media screen and (max-width:1680px) {
+                            width:149px;
+                        }
                         @media screen and (max-width:1440px) {
                             width:130px;
+                        } 
+                        @media screen and (max-width:1366px) {
+                            width:120px;
                         } 
                         @media screen and (max-width:1280px) {
                             width:110px;
@@ -1395,7 +1531,7 @@
         }
     }        
 }
-#plant-detail-data-grid{
+#plant-functionality-data-grid{
     .table-wrapper{
         .table-formating{
             table-layout: fixed;               
@@ -1404,12 +1540,12 @@
                     &:nth-child(1){           
                         width:150px;
                         text-align: left;
+                        @media screen and (max-width:1600px) {
+                            width:140px;
+                        }
                         @media screen and (max-width:1440px) {
-                            width:124px;
-                        }
-                        @media screen and (max-width:1366px) {
                             width:120px;
-                        }
+                        }                        
                         @media screen and (max-width:1280px) {
                             width:109px;
                         }
@@ -1417,6 +1553,12 @@
                     }                                       
                     &:nth-child(2){           
                         width:300px;
+                        @media screen and (max-width:1680px){
+                            width:250px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:240px;
+                        }
                         @media screen and (max-width:1440px){
                             width:220px;
                         }
@@ -1429,6 +1571,12 @@
                     }
                     &:nth-child(3){           
                         width:300px;
+                        @media screen and (max-width:1680px){
+                            width:250px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:240px;
+                        }
                         @media screen and (max-width:1440px) {
                             width:220px;
                         }
@@ -1441,6 +1589,12 @@
                     }
                     &:nth-child(4){           
                         width:250px;
+                        @media screen and (max-width:1680px){
+                            width:220px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:200px;
+                        }
                         @media screen and (max-width:1440px) {
                             width:170px;
                         }
@@ -1453,6 +1607,12 @@
                     }
                     &:nth-child(5){           
                         width:220px;
+                        @media screen and (max-width:1680px){
+                            width:180px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:170px;
+                        }
                         @media screen and (max-width:1440px) {
                             width:160px;
                         }
@@ -1465,6 +1625,12 @@
                     }
                     &:nth-child(6){           
                         width:220px;
+                        @media screen and (max-width:1680px){
+                            width:180px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:170px;
+                        }
                         @media screen and (max-width:1440px) {
                             width:160px;
                         }
@@ -1477,6 +1643,12 @@
                     }
                     &:nth-child(7){           
                         width:220px;
+                        @media screen and (max-width:1680px){
+                            width:200px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:190px;
+                        }
                         @media screen and (max-width:1440px) {
                             width:160px;
                         }
@@ -1489,9 +1661,12 @@
                     }
                     &:last-child{           
                         width:159px;
-                        @media screen and (max-width:1440px) {
-                            width:125px;
-                        }
+                        @media screen and (max-width:1680px){
+                            width:149px;
+                        } 
+                        @media screen and (max-width:1440px){
+                            width:129px;
+                        }                                              
                         @media screen and (max-width:1366px) {
                             width:120px;
                         }
@@ -1509,22 +1684,27 @@
                         text-overflow: ellipsis;  
                         padding-right: 15px;   
                     }
-                    &:nth-child(1){           
+                     &:nth-child(1){           
                         width:150px;
                         text-align: left;
+                        @media screen and (max-width:1600px) {
+                            width:140px;
+                        }
                         @media screen and (max-width:1440px) {
-                            width:124px;
-                        }
-                        @media screen and (max-width:1366px) {
                             width:120px;
-                        }
+                        }                        
                         @media screen and (max-width:1280px) {
                             width:109px;
                         }
-
                     }                                       
                     &:nth-child(2){           
                         width:300px;
+                        @media screen and (max-width:1680px){
+                            width:250px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:240px;
+                        }
                         @media screen and (max-width:1440px){
                             width:220px;
                         }
@@ -1537,6 +1717,12 @@
                     }
                     &:nth-child(3){           
                         width:300px;
+                        @media screen and (max-width:1680px){
+                            width:250px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:240px;
+                        }
                         @media screen and (max-width:1440px) {
                             width:220px;
                         }
@@ -1549,6 +1735,12 @@
                     }
                     &:nth-child(4){           
                         width:250px;
+                        @media screen and (max-width:1680px){
+                            width:220px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:200px;
+                        }
                         @media screen and (max-width:1440px) {
                             width:170px;
                         }
@@ -1561,6 +1753,12 @@
                     }
                     &:nth-child(5){           
                         width:220px;
+                        @media screen and (max-width:1680px){
+                            width:180px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:170px;
+                        }
                         @media screen and (max-width:1440px) {
                             width:160px;
                         }
@@ -1573,6 +1771,12 @@
                     }
                     &:nth-child(6){           
                         width:220px;
+                        @media screen and (max-width:1680px){
+                            width:180px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:170px;
+                        }
                         @media screen and (max-width:1440px) {
                             width:160px;
                         }
@@ -1585,6 +1789,12 @@
                     }
                     &:nth-child(7){           
                         width:220px;
+                        @media screen and (max-width:1680px){
+                            width:200px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:190px;
+                        }
                         @media screen and (max-width:1440px) {
                             width:160px;
                         }
@@ -1597,9 +1807,12 @@
                     }
                     &:last-child{           
                         width:159px;
-                        @media screen and (max-width:1440px) {
-                            width:125px;
+                        @media screen and (max-width:1680px){
+                            width:149px;
                         }
+                        @media screen and (max-width:1440px){
+                            width:129px;
+                        }                                               
                         @media screen and (max-width:1366px) {
                             width:120px;
                         }

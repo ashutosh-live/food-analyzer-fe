@@ -10,7 +10,7 @@ import ForgotPassword from './components/ForgotPassword';
 import NotFound from './components/NotFound';
 import PlantsDashboard from './components/Plant';
 import PlantWrapper from './components/Plant/PlantWrapper';
-import AdditivesDashboard from './components/Additive/AdditiveDashboard';
+import AdditivesDashboard from './components/Additive';
 import Profile from './components/Profile';
 import VerifyOtp from './components/VerifyOtp';
 
