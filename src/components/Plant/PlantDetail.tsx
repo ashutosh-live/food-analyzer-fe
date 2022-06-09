@@ -183,6 +183,14 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                             src={`${process.env.IMAGE_PATH}${plantsData.id}/${plantImage.filePath}`}
                             alt={plantImage.fileName}
                           />
+                          <div className="tagsStar"> 
+                            <ImageLoader
+                              className="imgHover"
+                              name="star-hover.svg"
+                              alt=""
+                              title=""
+                            />                                                           
+                          </div>
                         </div>
                       ))}
                     </Carousel>

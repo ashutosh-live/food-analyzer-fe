@@ -91,7 +91,7 @@ const SelectedRowActionBar = ({
             />
           </strong>
           <span>Due Date</span>
-          <ol className="dropDown-Menu">
+          <ol className="dropDown-Menu flexWidth">
             <li>
               <DatePicker
                 selected={selectedDate}

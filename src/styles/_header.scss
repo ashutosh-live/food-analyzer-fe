@@ -403,7 +403,9 @@
                 -webkit-transform: translate(-50%, 0px);
                 -moz-transform: translate(-50%, 0px);
                 border-bottom: none;
-
+                &.flexWidth{
+                    width:auto;
+                }
                 &:after,
                 &:before {
                     top: 100%;

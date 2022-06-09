@@ -51,12 +51,12 @@
 
             button {
                 position: absolute;
-                top:10px;
+                top:9px;
                 right:10px;
                 height:30px;
                 width:30px;
                 border-radius: 100%;
-                background-color: #E9E9E9;
+                background-color:transparent;
                 border: none;
                 line-height:11px;
                 @media screen and (max-width:1440px){ 
@@ -628,17 +628,27 @@
                     font-size:0.7rem!important;                    
                 }
             }
-            .css-tlfecz-indicatorContainer{
-                padding: 0px !important;
-                background: #E9E9E9;
+            .css-1hb7zxy-IndicatorsContainer{
+                margin-right:3px;
+            }
+            .css-tlfecz-indicatorContainer{                
+                background: transparent;
                 color: #707070;
                 border-radius: 50%;
                 width: 20px;
-                height: 20px;
-                padding: 0;
-                margin: 0 5px;
-                cursor:pointer;
+                height: 24px;                
+                margin: 0 2px;
+                cursor: pointer;
                 position: relative;
+            }
+            .css-1gtu0rj-indicatorContainer{                
+                background:transparent;
+                color: #707070;
+                border-radius: 50%;
+                width: 20px;
+                height: 24px;                
+                margin: 0 2px;
+                position:relative;
             }
             .css-tj5bde-Svg{
                 display: inline-block;
@@ -646,27 +656,16 @@
                 line-height: 1;
                 stroke: currentColor;
                 stroke-width: 0;
-                width: 14px;
-                height: 14px;
+                width: 18px;
+                height: 18px;
                 position: absolute;
                 left: 50%;
                 top: 50%;
                 transform: translate(-50%, -50%);   
-            }
-            .css-1gtu0rj-indicatorContainer{
-                padding: 0px !important;
-                background: #E9E9E9;
-                color: #707070;
-                border-radius: 50%;
-                width: 20px;
-                height: 20px;
-                padding: 0;
-                margin: 0 5px;
-                position:relative;
-            }
+            }            
             .css-319lph-ValueContainer{
                 height: 42px!important; 
-                padding:0px 15px!important;
+                padding:0px 10px 0px 15px !important;
                 @media screen and (max-width:1440px) {
                     height:38px!important;  
                     padding:0px 10px!important;                  
@@ -1813,6 +1812,158 @@
                         @media screen and (max-width:1440px){
                             width:129px;
                         }                                               
+                        @media screen and (max-width:1366px) {
+                            width:120px;
+                        }
+                        @media screen and (max-width:1280px) {
+                            width:110px;
+                        }
+                    }
+                }                                
+            }                                  
+        }
+    }        
+}
+
+#plant-extraction-data-grid{
+    .table-wrapper{
+        .table-formating{
+            table-layout: fixed;               
+            thead{
+                th{ 
+                    &:nth-child(1){           
+                        width:150px;
+                        text-align: left;
+                        @media screen and (max-width:1600px) {
+                            width:140px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width:120px;
+                        }                        
+                        @media screen and (max-width:1280px) {
+                            width:109px;
+                        }
+
+                    }                                       
+                    &:nth-child(2){           
+                        width:300px;
+                        @media screen and (max-width:1680px){
+                            width:250px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:240px;
+                        }
+                        @media screen and (max-width:1440px){
+                            width:220px;
+                        }
+                        @media screen and (max-width:1366px){
+                            width:210px;
+                        }
+                        @media screen and (max-width:1280px){
+                            width:200px;
+                        }
+                    }
+                    &:nth-child(3){           
+                        width:1210px;
+                        @media screen and (max-width:1680px){
+                            width:1030px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:970px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width:870px;
+                        }
+                        @media screen and (max-width:1366px){
+                            width:815px;
+                        }
+                        @media screen and (max-width:1280px){
+                            width:760px;
+                        }
+                    }                                    
+                    &:last-child{           
+                        width:159px;
+                        @media screen and (max-width:1680px){
+                            width:149px;
+                        } 
+                        @media screen and (max-width:1440px){
+                            width:129px;
+                        }                                              
+                        @media screen and (max-width:1366px) {
+                            width:120px;
+                        }
+                        @media screen and (max-width:1280px) {
+                            width:110px;
+                        }
+                    }
+                }                                
+            }
+            tbody{
+                td{ 
+                    div{
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;  
+                        padding-right: 15px;   
+                    }
+                    &:nth-child(1){           
+                        width:150px;
+                        text-align: left;
+                        @media screen and (max-width:1600px) {
+                            width:140px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width:120px;
+                        }                        
+                        @media screen and (max-width:1280px) {
+                            width:109px;
+                        }
+
+                    }                                       
+                    &:nth-child(2){           
+                        width:300px;
+                        @media screen and (max-width:1680px){
+                            width:250px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:240px;
+                        }
+                        @media screen and (max-width:1440px){
+                            width:220px;
+                        }
+                        @media screen and (max-width:1366px){
+                            width:210px;
+                        }
+                        @media screen and (max-width:1280px){
+                            width:200px;
+                        }
+                    }
+                    &:nth-child(3){           
+                        width:1210px;
+                        @media screen and (max-width:1680px){
+                            width:1030px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:970x;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width:870px;
+                        }
+                        @media screen and (max-width:1366px){
+                            width:815px;
+                        }
+                        @media screen and (max-width:1280px){
+                            width:760px;
+                        }
+                    }                                       
+                    &:last-child{           
+                        width:159px;
+                        @media screen and (max-width:1680px){
+                            width:149px;
+                        } 
+                        @media screen and (max-width:1440px){
+                            width:129px;
+                        }                                              
                         @media screen and (max-width:1366px) {
                             width:120px;
                         }

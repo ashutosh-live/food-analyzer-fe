@@ -615,8 +615,8 @@
   outline: 0;
   padding: 0 6px 0 0;
   position: absolute;
-  top: 0;
-  right: 4px;
+  top: 0px;
+  right: 3px;
   height: 100%;
   display: table-cell;
   vertical-align: middle;
@@ -625,13 +625,13 @@
   }
   &::after {
     cursor: pointer;
-    background-color: #E9E9E9;
+    background-color:transparent;
     color: #707070;
     border-radius: 50%;
     height:20px;
     width:20px;
     padding:0px;
-    font-size:21px;
+    font-size:29px;
     line-height: 1;
     text-align: center;
     display: table-cell;
