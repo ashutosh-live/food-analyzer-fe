@@ -118,6 +118,20 @@
                         border-radius: 5px;    
                         height:100%;                    
                     }
+                    .tagsStar{
+                        position:absolute;
+                        left:12px;
+                        top:12px;
+                        z-index:999;
+                    }
+                    .carousel{
+                        .carousel-status {
+                            right:12px;
+                            text-shadow: 1px 1px 1px rgb(0 0 0 / 90%);
+                            margin: 0;
+                            top:5px;
+                        }
+                    }
                 }
                 .plants-thumbnail {
                     padding: 0px;
