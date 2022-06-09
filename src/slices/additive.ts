@@ -120,10 +120,10 @@ export const getAdditiveScoreList = () => async (dispatch: AppDispatch) => {
 export const getAdditivesFilters = () => async (dispatch: AppDispatch) => {
   dispatch(additiveScoreInProgress());
   const response = await AdditiveService.additivesFilterOptions();
-  if (!response.status || !response.data) {
+  if (!response.status || !response.filterOptionsMap) {
     dispatch(additivesFilterOptionsFailed(response.message));
   } else {
-    dispatch(additivesFilterOptionsSucceeded(response.data.filterOptionsMap));
+    dispatch(additivesFilterOptionsSucceeded(response.filterOptionsMap));
   }
 };
 

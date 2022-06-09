@@ -418,10 +418,6 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       label: 'Functionality',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    synonyms: {
-      label: 'Synonyms',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
     assignedTo: {
       label: 'Assigned To',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
@@ -430,12 +426,8 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       label: 'Last Updated By',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
     },
-    dueDate: {
-      label: 'Due Date',
-      columnType: GRID_COLUMN_TYPE.DATE,
-    },
     plantReplacement: {
-      label: 'Current Comment',
+      label: 'Plant Replacement',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     currentComment: {
@@ -451,14 +443,12 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     'name',
     'productCategory',
     'foodCategory',
-    'currentStatus',
     'function',
-    'synonyms',
-    'assignedTo',
-    'lastUpdatedBy',
-    'dueDate',
+    'currentStatus',
     'plantReplacement',
+    'assignedTo',
     'currentComment',
+    'lastUpdatedBy',
     'researcher',
   ],
 };
