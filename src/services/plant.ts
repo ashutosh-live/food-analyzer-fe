@@ -54,3 +54,13 @@ export const plantsGridData = (filters: []) =>
         message: error,
       };
     });
+
+export const plantStagesLookUp = () => {
+  const data = require('../mock-data/stagesLookUp.json');
+  return { status: true, ...data };
+};
+
+export const assignedToLookUp = () => {
+  const data = require('../mock-data/assignedTo.json');
+  return { status: true, ...data };
+};

@@ -8,6 +8,7 @@ import {
   GridData,
   GridFilterOptionsMap,
   TaskScoreDetail,
+  LookUp,
 } from '../utils/types';
 
 // Define a type for the slice state
@@ -18,6 +19,8 @@ interface PlantDashboardDetail {
   taskScoreList: TaskScoreDetail[];
   plantsFilterOptions: GridFilterOptionsMap;
   plantsGridData: GridData;
+  stages: LookUp[];
+  assignedToLookUp: LookUp[];
 }
 
 // Define the initial state using that type
@@ -28,6 +31,8 @@ const initialState: PlantDashboardDetail = {
   taskScoreList: [],
   plantsFilterOptions: {},
   plantsGridData: {},
+  stages: [],
+  assignedToLookUp: [],
 };
 
 export const plantSlice = createSlice({
@@ -53,6 +58,14 @@ export const plantSlice = createSlice({
       state.errorMsg = action.payload;
       state.plantsGridData = {};
       state.status = SERVICE_STATUS.FAILED;
+    },
+    stagesFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    stagesSucceeded: (state, action: PayloadAction<[]>) => {
+      state.stages = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
     },
     plantScoreSucceeded: (state, action: PayloadAction<TaskScoreDetail[]>) => {
       state.taskScoreList = action.payload;
@@ -84,6 +97,14 @@ export const plantSlice = createSlice({
       // state.plantsGridData = {};
       state.status = SERVICE_STATUS.INPROGRESS;
     },
+    assignedToLookUpFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    assignedToLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      state.assignedToLookUp = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 
@@ -98,6 +119,10 @@ export const {
   plantsGridDataFailed,
   plantsGridDataSucceeded,
   plantsGridDataInProgress,
+  stagesFailed,
+  stagesSucceeded,
+  assignedToLookUpFailed,
+  assignedToLookUpSucceeded,
 } = plantSlice.actions;
 
 // The function below is called a thunk and allows us to perform async logic. It
@@ -134,4 +159,20 @@ export const getPlantsGridData = (filters) => async (dispatch: AppDispatch) => {
   }
 };
 
+export const getPlantStages = () => async (dispatch: AppDispatch) => {
+  const response = await PlantService.plantStagesLookUp();
+  if (!response.status) {
+    dispatch(stagesFailed(response.message));
+  } else {
+    dispatch(stagesSucceeded(response.data));
+  }
+};
+export const getAssignedToLookUp = () => async (dispatch: AppDispatch) => {
+  const response = await PlantService.assignedToLookUp();
+  if (!response.status) {
+    dispatch(assignedToLookUpFailed(response.message));
+  } else {
+    dispatch(assignedToLookUpSucceeded(response.data));
+  }
+};
 export default plantSlice.reducer;
