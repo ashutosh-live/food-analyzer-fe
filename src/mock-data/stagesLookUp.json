@@ -1,0 +1,16 @@
+{
+    "data": [
+        {
+            "value": 1,
+            "label": "Research Pending"
+        },
+        {
+            "value": 2,
+            "label": "Quality Review Pending"
+        },
+        {
+            "value": 3,
+            "label": "Supervisor Review Pending"
+        }
+    ]
+}

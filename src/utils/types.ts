@@ -167,3 +167,8 @@ export interface TaskScoreDetail {
   count: number;
   percentage: string | number;
 }
+
+export interface LookUp {
+  value: number;
+  label: string;
+}

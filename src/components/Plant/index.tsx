@@ -6,6 +6,8 @@ import {
   getPlantScoreList,
   getPlantFilters,
   getPlantsGridData,
+  getPlantStages,
+  getAssignedToLookUp,
 } from '../../slices/plant';
 import { PLANT_GRID_SETTINGS } from '../../utils/constants';
 import DashboardScore from '../DashboardScore';
@@ -60,7 +62,10 @@ const PlantsDashboard = () => {
   const dataGridSelections =
     useAppSelector((state) => state.dataGrid[PLANT_GRID_SETTINGS.dataGridID]) ||
     {};
-
+  const stages = useAppSelector((state) => state.plant.stages);
+  const assignedToLookUp = useAppSelector(
+    (state) => state.plant.assignedToLookUp
+  );
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
@@ -72,6 +77,8 @@ const PlantsDashboard = () => {
     dispatch(getPlantScoreList());
     dispatch(getPlantFilters());
     dispatch(getPlantsGridData(getGridFilterSelection(dataGridSelections)));
+    dispatch(getPlantStages());
+    dispatch(getAssignedToLookUp());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -86,7 +93,8 @@ const PlantsDashboard = () => {
   const handleRowClick = (rowItem: { id: any }) => {
     navigate(`/plants/${rowItem.id}`);
   };
-
+  console.log('****');
+  console.log(assignedToLookUp);
   return (
     <>
       <section className="middle-wrapper">
@@ -125,7 +133,6 @@ const PlantsDashboard = () => {
             onAttrChange={handleGridAttrChange}
             selectedRowList={selectedRowList}
             onRowsSelect={(rowList) => {
-              console.log(rowList);
               setSelectedRowList(rowList);
             }}
             onRowClick={handleRowClick}
@@ -137,7 +144,13 @@ const PlantsDashboard = () => {
           />
         </div>
       </section>
-      {selectedRowList.length > 0 && <SelectedRowActionBar />}
+      {selectedRowList.length > 0 && (
+        <SelectedRowActionBar
+          selectedRowList={selectedRowList}
+          stages={stages}
+          assignedToLookUp={assignedToLookUp}
+        />
+      )}
     </>
   );
 };
