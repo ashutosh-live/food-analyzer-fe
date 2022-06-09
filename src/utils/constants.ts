@@ -194,8 +194,8 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     'sourceDatabase',
   ],
 };
-export const PLANT_DETAIL_GRID_SETTINGS: GridSettings = {
-  dataGridID: 'plant-detail-data-grid',
+export const PLANT_FUNCTIONALITY_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'plant-functionality-data-grid',
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_Pending: 'btn-pending',
@@ -242,6 +242,30 @@ export const PLANT_DETAIL_GRID_SETTINGS: GridSettings = {
     'sourceLink',
     'comment',
   ],
+};
+
+export const PLANT_EXTRACTION_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'plant-extraction-data-grid',
+  stylesMap: {
+    currentStatus_Completed: 'btn-complete',
+    currentStatus_Pending: 'btn-pending',
+    currentStatus_Unassigned: 'btn-unassigned',
+  },
+  gridHeaderMap: {
+    plantPart: {
+      label: 'Plant Part',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plantForm: {
+      label: 'Form',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    preparation: {
+      label: 'Preparation',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+  },
+  headerKeyList: ['plantPart', 'plantForm', 'preparation'],
 };
 
 export const PLANT_DETAIL_TABS: TabPaneSettings = [

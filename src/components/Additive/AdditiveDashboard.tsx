@@ -66,6 +66,7 @@ const AdditivesDashboard = () => {
     useAppSelector(
       (state) => state.dataGrid[ADDITIVE_GRID_SETTINGS.dataGridID]
     ) || {};
+  const [selectedRowList, setSelectedRowList] = useState([]);
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
@@ -124,7 +125,11 @@ const AdditivesDashboard = () => {
           }}
           filterOptionsMap={additivesGridFilterOptions}
           onAttrChange={handleGridAttrChange}
-          onRowsSelect={(rowIDList) => {}}
+          selectedRowList={selectedRowList}
+          onRowsSelect={(rowList) => {
+            console.log(rowList);
+            setSelectedRowList(rowList);
+          }}
           // onRowEdit={(rowID) => {}}
           onRowClick={handleRowClick}
           onExport={() => {}}

@@ -24,10 +24,6 @@
             "id": 3,
             "label": "Leaf"
           },
-          "sourceDatabase": {
-            "id": 3,
-            "label": "Plants Usfda"
-          },
           "sourceLink" :
           {
             "label": "Plants Usfda"

@@ -23,7 +23,6 @@ const TabPaneProperties = ({
   );
 
   useEffect(() => {
-    console.log(tabID);
     dispatch(getTabPropsValues(tabID, plantId, plantExtractionId));
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -40,8 +39,6 @@ const TabPaneProperties = ({
   const handleChange = (propertyName: string, propertyValue: string) => {
     dispatch(updatePlantProp(tabID, plantId, 64, propertyName, propertyValue));
   };
-  //console.log('*******');
-  // console.log(tabPropsValues);
 
   return (
     <div className="tabsDetail-container">
