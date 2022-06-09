@@ -353,8 +353,8 @@ export const savePlantFuncationlity =
 
 export const updatePlantExtraction =
   (
-    functionalityFormData: PlantFunctionality,
-    plantFunctionalityId: number,
+    extractionFormData: PlantExtraction,
+    plantExtractionId: number,
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
