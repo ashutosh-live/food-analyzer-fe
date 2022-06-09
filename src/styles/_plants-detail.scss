@@ -538,6 +538,9 @@
         width: 100%;
         margin: 52px 0;
         padding: 0 56px;
+        @media screen and (max-width:1440px){ 
+            padding: 0 40px;
+        }
         li {
             margin-right: 10px;
             float: left;
@@ -633,6 +636,9 @@
                 font-size: 14px;
                 line-height: 18px;
                 padding: 22px 45px;
+            }
+            @media screen and (max-width:1366px){ 
+                padding: 22px 35px;
             }
             &.active {
                 font-weight: bold;

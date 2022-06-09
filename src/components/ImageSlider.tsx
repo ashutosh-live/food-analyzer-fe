@@ -67,7 +67,7 @@ const ImageSlider = ({
       <ImageLoader name="bg-slider.jpg" className="fixedBg" alt="" />
       <span className="closeBtn" onClick={handleClose}>
         <Link to="#">
-          <ImageLoader name="close-icon.png" alt="" />
+          <ImageLoader name="close-circle-icon.png" alt="" />
         </Link>
       </span>
       <div className="sliderSection">
@@ -87,6 +87,16 @@ const ImageSlider = ({
                         src={`${process.env.IMAGE_PATH}${sliderID}/${imageData.filePath}`}
                         alt={imageData.fileName}
                       />
+                      <div className="tagsHeader">
+                        <div className="tagsStar">  
+                          <ImageLoader name="star-plane.svg" alt="" className="imgFirst" />                        
+                          <ImageLoader name="star-hover.svg" alt="" className="imgHover" />                                                  
+                        </div>
+                        <div className="tagsClose">  
+                          <ImageLoader name="closeblack.svg" alt="" className="imgFirst" />                        
+                          <ImageLoader name="close-red.svg" alt="" className="imgHover" />                                                  
+                        </div>                                              
+                      </div>
                       <div className="tagsSet">
                         <Link
                           to="#"
