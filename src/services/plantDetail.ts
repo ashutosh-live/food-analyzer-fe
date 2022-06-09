@@ -201,7 +201,7 @@ export const updatePlantExtraction = (
   extractionFormData: PlantExtraction,
   plantExtractionId: number
 ) =>
-  fetcher(`/plants/update-functionalities/${plantExtractionId}`, {
+  fetcher(`/plants/update-plant-extraction/${plantExtractionId}`, {
     method: 'PUT',
     body: JSON.stringify(extractionFormData),
   })
