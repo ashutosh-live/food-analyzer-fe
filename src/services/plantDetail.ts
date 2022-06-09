@@ -1,4 +1,4 @@
-import { PlantData, PlantFunctionality } from '../utils/types';
+import { PlantData, PlantExtraction, PlantFunctionality } from '../utils/types';
 
 import { fetcher } from '.';
 
@@ -22,6 +22,30 @@ export const getPlantImages = (plantId: number) =>
   })
     .then((response) => response.json())
     .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+
+// export const getPlantExtractions = (plantId: number) => {
+//   console.log(plantId);
+//   const data = require('../mock-data/plantsExtractionsData.json');
+//   return { status: true, ...data };
+// };
+// Get Plant Extractions List
+export const getPlantExtractions = (plantId: number) =>
+  fetcher(`/plants/get-plant-extraction/${plantId}`, {
+    method: 'POST',
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      console.log(data);
+      return data;
+    })
     .catch((error) => {
       console.error('Error:', error);
       return {
@@ -85,31 +109,60 @@ export const savePlantImages = (uploadPlantImages: FormData, plantId: number) =>
       };
     });
 
-export const getLookUp = () => {
-  const data = require('../mock-data/plantFunctionlitiesLookUp.json');
-  return { status: true, ...data };
-};
-// export const getPlantPartsLookUp = () =>
-//   fetcher(`/plants/detail`, {
-//     method: 'GET',
-//   })
-//     .then((response) => response.json())
-//     .then((data) => data)
-//     .catch((error) => {
-//       console.error('Error:', error);
-//       return {
-//         status: false,
-//         data: [],
-//         message: error,
-//       };
-//     });
+export const getLookUp = () =>
+  fetcher(`/plants/get-functionalities-list`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+// export const getLookUp = () => {
+//   const data = require('../mock-data/plantFunctionlitiesLookUp.json');
+//   return { status: true, ...data };
+// };
 
-export const getPlantPartsLookUp = () => {
-  const data = require('../mock-data/plantPartsLookUp.json');
-  return { status: true, ...data };
-};
+export const getPlantPartsLookUp = () =>
+  fetcher(`/plants/get-plants-parts-list`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+
+// export const getPlantPartsLookUp = () => {
+//   const data = require('../mock-data/plantPartsLookUp.json');
+//   return { status: true, ...data };
+// };
 export const getSourceLookUp = () =>
   fetcher(`/plants/source-list`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const getPlantFormsLookUp = () =>
+  fetcher(`/plants/form-list`, {
     method: 'GET',
   })
     .then((response) => response.json())
@@ -130,6 +183,27 @@ export const updatePlantFunctionality = (
   fetcher(`/plants/update-functionalities/${plantFunctionalityId}`, {
     method: 'PUT',
     body: JSON.stringify(functionalityFormData),
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+
+export const updatePlantExtraction = (
+  extractionFormData: PlantExtraction,
+  plantExtractionId: number
+) =>
+  fetcher(`/plants/update-functionalities/${plantExtractionId}`, {
+    method: 'PUT',
+    body: JSON.stringify(extractionFormData),
   })
     .then((response) => response.json())
     .then((data) => {
@@ -184,8 +258,23 @@ export const savePlantFunctionality = (
     body: JSON.stringify(functionalityFormData),
   })
     .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+
+export const savePlantExtraction = (extractionFormData: PlantExtraction) =>
+  fetcher(`/plants/add-plant-extraction`, {
+    method: 'POST',
+    body: JSON.stringify(extractionFormData),
+  })
+    .then((response) => response.json())
     .then((data) => {
-      console.log(data);
       return data;
     })
     .catch((error) => {
@@ -207,14 +296,9 @@ export const getPlantProperties = (
     body: JSON.stringify(params),
   })
     .then((response) => response.json())
-    .then((data) => {
-      console.log(plantExtractionId);
-      return data;
-    })
+    .then((data) => data)
     .catch((error) => {
       console.error('Error:', error);
-      console.log(plantExtractionId);
-      console.log(plantId);
       return {
         status: false,
         data: [],

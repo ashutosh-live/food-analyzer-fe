@@ -7,7 +7,7 @@ import DataGrid from '../DataGrid';
 import ImageLoader from '../ImageLoader';
 
 import type { GridRow, GridCell } from '../../utils/types';
-import { PLANT_DETAIL_GRID_SETTINGS } from '../../utils/constants';
+import { PLANT_FUNCTIONALITY_GRID_SETTINGS } from '../../utils/constants';
 import {
   getPlantFunctionalities,
   getLookUp,
@@ -28,7 +28,7 @@ const getEditFuncFormData = (
     (acc, rowCellKey) => ({
       ...acc,
       [rowCellKey]:
-        plantFuncRow[rowCellKey].id || plantFuncRow[rowCellKey].label,
+        plantFuncRow[rowCellKey].value || plantFuncRow[rowCellKey].label,
     }),
     {}
   );
@@ -63,6 +63,7 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
   };
 
   const handleEditClick = (rowItem: GridRow) => {
+    console.log(rowItem.data);
     setPlantFunctionlityId(Number(rowItem.id));
     setShowAddFunctionality(true);
     setFunctionalityFormData(getEditFuncFormData(rowItem.data));
@@ -250,7 +251,7 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
 
           <DataGrid
             dataGridSettings={{
-              ...PLANT_DETAIL_GRID_SETTINGS,
+              ...PLANT_FUNCTIONALITY_GRID_SETTINGS,
               limit: plantFunctionalities.length,
               showResult: false,
             }}
