@@ -9,6 +9,8 @@ import { validateEmail } from '../../utils/validation';
 import Copyright from '../Copyright';
 import ImageLoader from '../ImageLoader';
 
+//moved user files to user folder
+
 type LocationState = {
   from: {
     pathname: string;
