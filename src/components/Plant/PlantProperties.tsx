@@ -14,7 +14,20 @@ const PlantProperties = ({ plantId }: PlantPropertiesProps) => {
   const plantExtractions = useAppSelector(
     (state) => state.plantDetail.plantExtractions
   );
-  console.log(plantExtractions);
+  console.log(
+    (plantExtractions?.rowList || []).reduce(
+      (acc, item) => ({
+        ...acc,
+        [`${item.data.plantPart?.label} - ${item.data.plantForm?.label}`]: [
+          ...(acc[
+            `${item.data.plantPart?.label} - ${item.data.plantForm?.label}`
+          ] || []),
+          item,
+        ],
+      }),
+      {}
+    )
+  );
 
   return (
     <div className="row">
