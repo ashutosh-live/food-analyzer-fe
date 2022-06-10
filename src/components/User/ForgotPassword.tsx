@@ -1,18 +1,18 @@
 import { useEffect } from 'react';
 
-import { logout } from '../slices/auth';
+import { logout } from '../../slices/auth';
 import {
   clearError,
   forgotPassword,
   forgotPasswordFailed,
-} from '../slices/password';
-import { useAppDispatch, useAppSelector } from '../hooks';
+} from '../../slices/password';
+import { useAppDispatch, useAppSelector } from '../../hooks';
 
-import Copyright from './Copyright';
-import ImageLoader from './ImageLoader';
+import Copyright from '../Copyright';
+import ImageLoader from '../ImageLoader';
 import { Link, useNavigate } from 'react-router-dom';
-import { validateEmail } from '../utils/validation';
-import { SERVICE_STATUS } from '../utils/types';
+import { validateEmail } from '../../utils/validation';
+import { SERVICE_STATUS } from '../../utils/types';
 
 const ForgotPassword = () => {
   const passwordStatus = useAppSelector((state) => state.password.status);

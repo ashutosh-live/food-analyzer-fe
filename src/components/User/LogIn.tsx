@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 
-import { useAppSelector, useAppDispatch } from '../hooks';
-import { clearError, login, loginFailed, logout } from '../slices/auth';
-import { SERVICE_STATUS } from '../utils/types';
-import { validateEmail } from '../utils/validation';
+import { useAppSelector, useAppDispatch } from '../../hooks';
+import { clearError, login, loginFailed, logout } from '../../slices/auth';
+import { SERVICE_STATUS } from '../../utils/types';
+import { validateEmail } from '../../utils/validation';
 
-import Copyright from './Copyright';
-import ImageLoader from './ImageLoader';
+import Copyright from '../Copyright';
+import ImageLoader from '../ImageLoader';
+
+//moved user files to user folder
 
 type LocationState = {
   from: {

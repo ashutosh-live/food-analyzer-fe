@@ -1,16 +1,16 @@
-import ImageLoader from './ImageLoader';
-import { IMAGE_CATEGORY } from '../utils/types';
+import ImageLoader from '../ImageLoader';
+import { IMAGE_CATEGORY } from '../../utils/types';
 import { Link } from 'react-router-dom';
 import { useEffect, useMemo, useState } from 'react';
 
-import { useAppDispatch, useAppSelector } from '../hooks';
-import { updateProfile } from '../slices/auth';
+import { useAppDispatch, useAppSelector } from '../../hooks';
+import { updateProfile } from '../../slices/auth';
 import ChangeProfilePassword from './ChangeProfilePassword';
 import {
   validateAddress,
   validateName,
   validatePhone,
-} from '../utils/validation';
+} from '../../utils/validation';
 
 const Profile = () => {
   const dispatch = useAppDispatch();
