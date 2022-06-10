@@ -144,11 +144,9 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                 <li>
                   <Link to="#" className="active" onClick={saveRecord}>
                     Save record
-                    {progressStatus === SERVICE_STATUS.INPROGRESS && (
-                      <label>
-                        <ImageLoader className="imgFirst" name="spin.svg" />
-                      </label>
-                    )}
+                      <div className="spiner">
+                        <ImageLoader name="spin.svg" />
+                      </div>
                   </Link>
                 </li>
               </ul>
@@ -226,7 +224,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
               <li>
                 <label htmlFor="commonName">Common name</label>
                 <span>
-                  <input
+                  <input className="error-Danger"
                     type="text"
                     name="commonName"
                     value={plantsFormData.commonName || ''}

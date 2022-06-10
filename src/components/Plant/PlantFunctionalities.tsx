@@ -173,10 +173,11 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
                             obj.value === functionalityFormData.functionality
                         )}
                       />
+                      {functionalityError && (
+                        <p className="error-msz">Required*</p>
+                      )}
                     </strong>
-                    {functionalityError && (
-                      <p className="error-msz">Required*</p>
-                    )}
+                    
                   </li>
                   <li>
                     <label htmlFor="plantPart">Plant Part</label>
@@ -191,8 +192,9 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
                           (obj) => obj.value === functionalityFormData.plantPart
                         )}
                       />
+                      {plantPartError && <p className="error-msz">Required*</p>}
                     </strong>
-                    {plantPartError && <p className="error-msz">Required*</p>}
+                   
                   </li>
                   <li>
                     <label htmlFor="source">Source</label>

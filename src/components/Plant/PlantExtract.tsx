@@ -158,8 +158,8 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
                           (obj) => obj.value === extractionFormData.plantPart
                         )}
                       />
-                    </strong>
-                    {plantPartError && <p className="error-msz">Required*</p>}
+                      {plantPartError && <p className="error-msz">Required*</p>}
+                    </strong>                    
                   </li>
 
                   <li>
@@ -175,8 +175,8 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
                           (obj) => obj.value === extractionFormData.plantForm
                         )}
                       />
-                    </strong>
-                    {plantFormError && <p className="error-msz">Required*</p>}
+                      {plantFormError && <p className="error-msz">Required*</p>}
+                    </strong>                    
                   </li>
                   <li className="fullCol topAlign">
                     <label htmlFor="preparation">Preparation</label>
