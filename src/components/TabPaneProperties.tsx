@@ -47,7 +47,7 @@ const TabPaneProperties = ({
           return (
             <li key={ID}>
               <label>{Label}</label>
-              {Type == 'textarea' && (
+              {Type === 'textarea' && (
                 <textarea
                   key={ID}
                   name={DbName}
@@ -68,7 +68,7 @@ const TabPaneProperties = ({
                   // }
                 ></textarea>
               )}
-              {Type == 'number' && (
+              {Type === 'number' && (
                 <ol className="pagination">
                   <li className="number">
                     <span>1</span>

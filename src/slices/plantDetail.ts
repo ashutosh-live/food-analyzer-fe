@@ -51,6 +51,13 @@ export const plantDetailSlice = createSlice({
   reducers: {
     clearError: (state) => {
       state.errorMsg = '';
+      state.successMsg = '';
+      state.status = SERVICE_STATUS.IDLE;
+    },
+    inProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.status = SERVICE_STATUS.INPROGRESS;
     },
     succeeded: (state, action: PayloadAction<string>) => {
       state.successMsg = action.payload;
@@ -172,6 +179,7 @@ export const plantDetailSlice = createSlice({
 });
 export const {
   clearError,
+  inProgress,
   succeeded,
   failed,
   getPlantExtractionsFailed,
@@ -271,6 +279,7 @@ export const getPlantFunctionalities =
 
 export const savePlantData =
   (plantData: PlantData, plantId: number) => async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
     const response = await PlantDetailService.savePlantDetail(
       plantData,
       plantId
@@ -416,7 +425,7 @@ export const getTabPropsValues =
       params.toxicology = true;
     }
     if (tabId === 'sustainability') {
-      params.sustainability == true;
+      params.sustainability = true;
     }
     if (tabId === 'ayurveda') {
       params.ayurveda = true;

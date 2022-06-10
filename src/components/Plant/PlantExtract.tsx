@@ -31,8 +31,6 @@ const getEditExtractionFormData = (
 
 const PlantExtract = ({ plantId }: PlantExtractProp) => {
   const dispatch = useAppDispatch();
-  const plantIdNum = +(plantId || 0);
-
   const { plantExtractions, plantPartsLookUp, plantFormsLookUp } =
     useAppSelector((state) => state.plantDetail);
   const [showAddExtraction, setShowAddExtraction] = useState(false);
@@ -68,6 +66,8 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
       ...extractionFormData,
       [selectID]: selectedOption.value,
     });
+    selectID === 'plantForm' && setPlantFormError(false);
+    selectID === 'plantPart' && setPlantPartError(false);
   };
   const handleFormChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -80,20 +80,47 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
 
   // Save-Update Plant Functionality
   const updateExtraction = () => {
+    const plantIdNum = +(plantId || 0);
     dispatch(
       updatePlantExtraction(extractionFormData, plantExtractionId, () => {
         dispatch(getPlantExtractions(plantIdNum));
         handleToggle();
+        setPlantFormError(false);
+        setPlantPartError(false);
       })
     );
   };
   const saveExtraction = () => {
+    const plantIdNum = +(plantId || 0);
     dispatch(
       savePlantExtraction(extractionFormData, plantIdNum, () => {
         dispatch(getPlantExtractions(plantIdNum));
         handleToggle();
+        setPlantFormError(false);
+        setPlantPartError(false);
       })
     );
+  };
+  const [plantFormError, setPlantFormError] = useState(false);
+  const [plantPartError, setPlantPartError] = useState(false);
+  const validateExtraction = () => {
+    if (!extractionFormData) {
+      setPlantFormError(true);
+      setPlantPartError(true);
+    }
+    if (extractionFormData.plantForm <= 0 || '') {
+      setPlantFormError(true);
+    }
+    if (extractionFormData.plantPart <= 0 || '') {
+      setPlantPartError(true);
+    }
+
+    if (!plantFormError && !plantPartError && plantExtractionId) {
+      updateExtraction();
+    }
+    if (!plantFormError && !plantPartError && !plantExtractionId) {
+      saveExtraction();
+    }
   };
   return (
     <div className="row">
@@ -131,6 +158,7 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
                         )}
                       />
                     </strong>
+                    {plantPartError && <p className="error-msz">Required*</p>}
                   </li>
 
                   <li>
@@ -147,6 +175,7 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
                         )}
                       />
                     </strong>
+                    {plantFormError && <p className="error-msz">Required*</p>}
                   </li>
                   <li className="fullCol topAlign">
                     <label htmlFor="preparation">Preparation</label>
@@ -167,14 +196,8 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    to="#"
-                    className="active"
-                    onClick={
-                      plantExtractionId ? updateExtraction : saveExtraction
-                    }
-                  >
-                    Add Preparation
+                  <Link to="#" className="active" onClick={validateExtraction}>
+                    {plantExtractionId ? 'Save Preparation' : plantId}
                   </Link>
                 </li>
               </ul>

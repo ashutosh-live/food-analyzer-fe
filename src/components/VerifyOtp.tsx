@@ -138,7 +138,7 @@ const VerifyOtp = () => {
     );
   };
 
-  if (!email || email == '') return <Navigate to="/login" replace={true} />;
+  if (!email) return <Navigate to="/login" replace={true} />;
 
   return (
     <div className="mainBg-Section">
