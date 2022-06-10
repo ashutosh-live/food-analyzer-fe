@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
+import { useAppSelector } from '../../hooks';
 import { PLANT_DETAIL_TABS } from '../../utils/constants';
+import { GridCell, GridData } from '../../utils/types';
 import TabPaneGrid from '../TabPaneGrid';
 
 interface PlantPropertiesProps {
@@ -9,6 +11,24 @@ interface PlantPropertiesProps {
 const PlantProperties = ({ plantId }: PlantPropertiesProps) => {
   const plantExtractionId = 64;
   const plantIdNum = +(plantId || 0);
+  const plantExtractions = useAppSelector(
+    (state) => state.plantDetail.plantExtractions
+  );
+  console.log(
+    (plantExtractions?.rowList || []).reduce(
+      (acc, item) => ({
+        ...acc,
+        [`${item.data.plantPart?.label} - ${item.data.plantForm?.label}`]: [
+          ...(acc[
+            `${item.data.plantPart?.label} - ${item.data.plantForm?.label}`
+          ] || []),
+          item,
+        ],
+      }),
+      {}
+    )
+  );
+
   return (
     <div className="row">
       <div className="plantsTabs-container">

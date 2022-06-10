@@ -31,8 +31,6 @@ const getEditExtractionFormData = (
 
 const PlantExtract = ({ plantId }: PlantExtractProp) => {
   const dispatch = useAppDispatch();
-  const plantIdNum = +(plantId || 0);
-
   const { plantExtractions, plantPartsLookUp, plantFormsLookUp } =
     useAppSelector((state) => state.plantDetail);
   const [showAddExtraction, setShowAddExtraction] = useState(false);
@@ -40,24 +38,30 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
     getEditExtractionFormData()
   );
   const [plantExtractionId, setPlantExtractionId] = useState(0);
+  const [plantFormError, setPlantFormError] = useState(false);
+  const [plantPartError, setPlantPartError] = useState(false);
 
   useEffect(() => {
     const plantIdNum = +(plantId || 0);
     dispatch(getPlantExtractions(plantIdNum));
     dispatch(getPlantFormsLookUp());
-    //dispatch(getPlantPartsLookUp());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
-  console.log(plantExtractions);
+
   const handleToggle = () => {
     setShowAddExtraction(!showAddExtraction);
-    setExtractionFormData('');
+    setExtractionFormData({});
+    setPlantExtractionId(0);
+    setPlantFormError(false);
+    setPlantPartError(false);
   };
 
   const handleEditClick = (rowItem: GridRow) => {
     setPlantExtractionId(Number(rowItem.id));
     setShowAddExtraction(true);
     setExtractionFormData(getEditExtractionFormData(rowItem.data));
+    setPlantFormError(false);
+    setPlantPartError(false);
   };
 
   const handleSelectChange = (
@@ -68,6 +72,8 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
       ...extractionFormData,
       [selectID]: selectedOption.value,
     });
+    selectID === 'plantForm' && setPlantFormError(false);
+    selectID === 'plantPart' && setPlantPartError(false);
   };
   const handleFormChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -80,27 +86,49 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
 
   // Save-Update Plant Functionality
   const updateExtraction = () => {
-    dispatch(
-      updatePlantExtraction(extractionFormData, plantExtractionId, () => {
-        dispatch(getPlantExtractions(plantIdNum));
-        handleToggle();
-      })
-    );
+    if (!plantFormError && !plantPartError && plantExtractionId) {
+      const plantIdNum = +(plantId || 0);
+      dispatch(
+        updatePlantExtraction(extractionFormData, plantExtractionId, () => {
+          dispatch(getPlantExtractions(plantIdNum));
+          handleToggle();
+          setPlantFormError(false);
+          setPlantPartError(false);
+        })
+      );
+    }
   };
   const saveExtraction = () => {
+    const plantIdNum = +(plantId || 0);
     dispatch(
       savePlantExtraction(extractionFormData, plantIdNum, () => {
         dispatch(getPlantExtractions(plantIdNum));
         handleToggle();
+        setPlantFormError(false);
+        setPlantPartError(false);
       })
     );
+  };
+
+  const validateExtraction = () => {
+    const updatedPlantFormStatus =
+      !extractionFormData || !extractionFormData.plantForm;
+    const updatedPlantPartStatus = !!(
+      !extractionFormData || !extractionFormData.plantPart
+    );
+    setPlantFormError(updatedPlantFormStatus);
+    setPlantPartError(updatedPlantPartStatus);
+
+    if (!updatedPlantFormStatus && !updatedPlantPartStatus) {
+      plantExtractionId ? updateExtraction() : saveExtraction();
+    }
   };
   return (
     <div className="row">
       <div className="plantsParts-container">
         <div className="add-functionalities">
           <div className="small-title">
-            <h2>Plant Extractions</h2>
+            <h2>Plant Preparations</h2>
             {!showAddExtraction && (
               <Link to="#" className="addBtn" onClick={handleToggle}>
                 <span>
@@ -131,6 +159,7 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
                         )}
                       />
                     </strong>
+                    {plantPartError && <p className="error-msz">Required*</p>}
                   </li>
 
                   <li>
@@ -147,6 +176,7 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
                         )}
                       />
                     </strong>
+                    {plantFormError && <p className="error-msz">Required*</p>}
                   </li>
                   <li className="fullCol topAlign">
                     <label htmlFor="preparation">Preparation</label>
@@ -167,14 +197,8 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    to="#"
-                    className="active"
-                    onClick={
-                      plantExtractionId ? updateExtraction : saveExtraction
-                    }
-                  >
-                    Add Preparation
+                  <Link to="#" className="active" onClick={validateExtraction}>
+                    {plantExtractionId ? 'Save Preparation' : 'Add Preparation'}
                   </Link>
                 </li>
               </ul>

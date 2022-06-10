@@ -12,8 +12,9 @@ import {
 } from '../../slices/plantDetail';
 
 import ImageLoader from '../ImageLoader';
-import type { PlantData } from '../../utils/types';
+import { PlantData, SERVICE_STATUS } from '../../utils/types';
 import ImageSlider from '../ImageSlider';
+import { toastNotifyError } from '../../slices/toast';
 
 interface PlantDetailProps {
   plantId: number | string;
@@ -33,6 +34,7 @@ const getPlantFormData = (plantsData: Partial<PlantData>) => {
 
 const PlantDetail = ({ plantId }: PlantDetailProps) => {
   const dispatch = useAppDispatch();
+  const progressStatus = useAppSelector((state) => state.plant.status);
   const { plantsData } = useAppSelector((state) => state.plantDetail);
   const [showModal, setShowModal] = useState(false);
   const [plantsFormData, setPlantsFormData] = useState(
@@ -75,18 +77,29 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
 
   //Function to update plant details
   const saveRecord = () => {
-    if (commonNameError == '') {
-      dispatch(savePlantData(plantsFormData, plantId));
+    if (commonNameError === '') {
+      const plantIdNum = +(plantId || 0);
+      dispatch(savePlantData(plantsFormData, plantIdNum));
     }
   };
 
   //Function to upload plant images
   const uploadImage = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const formdata = new FormData();
-    [...event.currentTarget.files].forEach((file) => {
-      formdata.append('images', file);
-    });
-    dispatch(savePlantImages(formdata, plantId));
+    const plantIdNum = +(plantId || 0);
+    const selectedFilesCount = event.currentTarget.files?.length || 0;
+    const existingFilesCount = plantsData.plantsImages?.length || 0;
+    const requiredFilesCount = 10 - existingFilesCount;
+    if (selectedFilesCount > requiredFilesCount) {
+      dispatch(
+        toastNotifyError(`Please select maximum ${requiredFilesCount} images`)
+      );
+    } else {
+      const formdata = new FormData();
+      [...event.currentTarget.files].forEach((file) => {
+        formdata.append('images', file);
+      });
+      dispatch(savePlantImages(formdata, plantIdNum));
+    }
   };
 
   const handleDefaultImageChange = (imageId, updatedSliderImages, callback) => {
@@ -131,6 +144,11 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                 <li>
                   <Link to="#" className="active" onClick={saveRecord}>
                     Save record
+                    {progressStatus === SERVICE_STATUS.INPROGRESS && (
+                      <label>
+                        <ImageLoader className="imgFirst" name="spin.svg" />
+                      </label>
+                    )}
                   </Link>
                 </li>
               </ul>
@@ -177,20 +195,22 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                       thumbWidth={58}
                       onClickItem={() => setShowModal(true)}
                     >
-                      {plantsData.plantsImages?.map((plantImage) => (
+                      {plantsData.plantsImages?.map((plantImage, index) => (
                         <div key={plantImage.filePath}>
                           <img
                             src={`${process.env.IMAGE_PATH}${plantsData.id}/${plantImage.filePath}`}
                             alt={plantImage.fileName}
                           />
-                          <div className="tagsStar"> 
-                            <ImageLoader
-                              className="imgHover"
-                              name="star-hover.svg"
-                              alt=""
-                              title=""
-                            />                                                           
-                          </div>
+                          {index === 0 && (
+                            <div className="tagsStar">
+                              <ImageLoader
+                                className="imgHover"
+                                name="star-hover.svg"
+                                alt=""
+                                title=""
+                              />
+                            </div>
+                          )}
                         </div>
                       ))}
                     </Carousel>
@@ -212,12 +232,10 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                     value={plantsFormData.commonName || ''}
                     onChange={handleFormChange}
                   />
+                  {commonNameError != '' && (
+                    <p className="error-msz">{commonNameError}</p>
+                  )}
                 </span>
-                {commonNameError != '' && (
-                  <div className="tooltip-custom">
-                    <span className="tooltiptext">{commonNameError}</span>
-                  </div>
-                )}
               </li>
               <li>
                 <label htmlFor="scientificName">Scientific name</label>

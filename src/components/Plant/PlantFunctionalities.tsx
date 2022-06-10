@@ -59,14 +59,18 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
 
   const handleToggle = () => {
     setShowAddFunctionality(!showAddFunctionality);
-    setFunctionalityFormData('');
+    setFunctionalityFormData({});
+    setPlantFunctionlityId(0);
+    setFunctionalityError(false);
+    setPlantPartError(false);
   };
 
   const handleEditClick = (rowItem: GridRow) => {
-    console.log(rowItem.data);
     setPlantFunctionlityId(Number(rowItem.id));
     setShowAddFunctionality(true);
     setFunctionalityFormData(getEditFuncFormData(rowItem.data));
+    setFunctionalityError(false);
+    setPlantPartError(false);
   };
 
   const handleSelectChange = (
@@ -77,6 +81,8 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
       ...functionalityFormData,
       [selectID]: selectedOption.value,
     });
+    selectID === 'functionality' && setFunctionalityError(false);
+    selectID === 'plantPart' && setPlantPartError(false);
   };
   const handleFormChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -85,6 +91,23 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
       ...functionalityFormData,
       [event.currentTarget.name]: event.currentTarget.value,
     });
+  };
+
+  const [functionalityError, setFunctionalityError] = useState(false);
+  const [plantPartError, setPlantPartError] = useState(false);
+  const validateFunctionality = () => {
+    const updatedPlantFunctionalityStatus =
+      !functionalityFormData || !functionalityFormData.functionality;
+
+    const updatedPlantPartStatus =
+      !functionalityFormData || !functionalityFormData.plantPart;
+
+    setFunctionalityError(updatedPlantFunctionalityStatus);
+    setPlantPartError(updatedPlantPartStatus);
+
+    if (!updatedPlantFunctionalityStatus && !updatedPlantPartStatus) {
+      plantFunctionlityId ? updateFunctionality() : savePlantFunctionality();
+    }
   };
 
   //Save-Update Plant Functionality
@@ -97,6 +120,8 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
         () => {
           dispatch(getPlantFunctionalities(plantIdNum));
           handleToggle();
+          setFunctionalityError(false);
+          setPlantPartError(false);
         }
       )
     );
@@ -107,6 +132,8 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
       savePlantFuncationlity(functionalityFormData, plantIdNum, () => {
         dispatch(getPlantFunctionalities(plantIdNum));
         handleToggle();
+        setFunctionalityError(false);
+        setPlantPartError(false);
       })
     );
   };
@@ -147,6 +174,9 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
                         )}
                       />
                     </strong>
+                    {functionalityError && (
+                      <p className="error-msz">Required*</p>
+                    )}
                   </li>
                   <li>
                     <label htmlFor="plantPart">Plant Part</label>
@@ -162,6 +192,7 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
                         )}
                       />
                     </strong>
+                    {plantPartError && <p className="error-msz">Required*</p>}
                   </li>
                   <li>
                     <label htmlFor="source">Source</label>
@@ -219,7 +250,7 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
                     <strong>
                       <textarea
                         name="comment"
-                        defaultValue={functionalityFormData?.comment || ''}
+                        value={functionalityFormData?.comment || ''}
                         onChange={handleFormChange}
                       ></textarea>
                     </strong>
@@ -236,13 +267,11 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
                   <Link
                     to="#"
                     className="active"
-                    onClick={
-                      plantFunctionlityId
-                        ? updateFunctionality
-                        : savePlantFunctionality
-                    }
+                    onClick={validateFunctionality}
                   >
-                    Add Functionaliy
+                    {plantFunctionlityId
+                      ? 'Save Functionality'
+                      : 'Add Functionality'}
                   </Link>
                 </li>
               </ul>

@@ -130,7 +130,7 @@ export interface PlantData {
 }
 
 export interface PlantFunctionality {
-  functionality: { id: string };
+  functionality: number;
   explanation: string;
   bioActiveCompounds: string;
   plantPart: number;
@@ -140,8 +140,6 @@ export interface PlantFunctionality {
 }
 
 export interface PlantExtraction {
-  plantExtractionId: { id: string };
-  plantId: number;
   plantPart: number;
   plantForm: number;
   preparation: string;
