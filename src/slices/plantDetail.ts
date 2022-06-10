@@ -222,7 +222,7 @@ export const savePlantExtraction =
       dispatch(failed(response.message));
       dispatch(toastNotifyError(response.message));
     } else {
-      dispatch(succeeded());
+      dispatch(succeeded(response.message));
       callback();
       dispatch(toastNotifySucess(response.message));
     }

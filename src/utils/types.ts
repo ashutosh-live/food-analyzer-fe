@@ -137,11 +137,9 @@ export interface PlantFunctionality {
   source: number;
   sourceLink: string;
   comment: string;
-  plantId: number | string;
 }
 
 export interface PlantExtraction {
-  plantId: number | string;
   plantPart: number;
   plantForm: number;
   preparation: string;

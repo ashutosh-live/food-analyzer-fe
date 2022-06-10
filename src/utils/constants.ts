@@ -218,7 +218,7 @@ export const PLANT_FUNCTIONALITY_GRID_SETTINGS: GridSettings = {
       label: 'Bio Active Component',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    sourceDatabase: {
+    source: {
       label: 'Source',
       columnType: GRID_COLUMN_TYPE.TEXT,
       sortKey: 'Source',
@@ -238,7 +238,7 @@ export const PLANT_FUNCTIONALITY_GRID_SETTINGS: GridSettings = {
     'plantPart',
     'explanation',
     'bioActiveCompounds',
-    'sourceDatabase',
+    'source',
     'sourceLink',
     'comment',
   ],

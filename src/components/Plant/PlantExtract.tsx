@@ -38,24 +38,30 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
     getEditExtractionFormData()
   );
   const [plantExtractionId, setPlantExtractionId] = useState(0);
+  const [plantFormError, setPlantFormError] = useState(false);
+  const [plantPartError, setPlantPartError] = useState(false);
 
   useEffect(() => {
     const plantIdNum = +(plantId || 0);
     dispatch(getPlantExtractions(plantIdNum));
     dispatch(getPlantFormsLookUp());
-    //dispatch(getPlantPartsLookUp());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
-  console.log(plantExtractions);
+
   const handleToggle = () => {
     setShowAddExtraction(!showAddExtraction);
-    setExtractionFormData('');
+    setExtractionFormData({});
+    setPlantExtractionId(0);
+    setPlantFormError(false);
+    setPlantPartError(false);
   };
 
   const handleEditClick = (rowItem: GridRow) => {
     setPlantExtractionId(Number(rowItem.id));
     setShowAddExtraction(true);
     setExtractionFormData(getEditExtractionFormData(rowItem.data));
+    setPlantFormError(false);
+    setPlantPartError(false);
   };
 
   const handleSelectChange = (
@@ -80,15 +86,17 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
 
   // Save-Update Plant Functionality
   const updateExtraction = () => {
-    const plantIdNum = +(plantId || 0);
-    dispatch(
-      updatePlantExtraction(extractionFormData, plantExtractionId, () => {
-        dispatch(getPlantExtractions(plantIdNum));
-        handleToggle();
-        setPlantFormError(false);
-        setPlantPartError(false);
-      })
-    );
+    if (!plantFormError && !plantPartError && plantExtractionId) {
+      const plantIdNum = +(plantId || 0);
+      dispatch(
+        updatePlantExtraction(extractionFormData, plantExtractionId, () => {
+          dispatch(getPlantExtractions(plantIdNum));
+          handleToggle();
+          setPlantFormError(false);
+          setPlantPartError(false);
+        })
+      );
+    }
   };
   const saveExtraction = () => {
     const plantIdNum = +(plantId || 0);
@@ -101,25 +109,18 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
       })
     );
   };
-  const [plantFormError, setPlantFormError] = useState(false);
-  const [plantPartError, setPlantPartError] = useState(false);
-  const validateExtraction = () => {
-    if (!extractionFormData) {
-      setPlantFormError(true);
-      setPlantPartError(true);
-    }
-    if (extractionFormData.plantForm <= 0 || '') {
-      setPlantFormError(true);
-    }
-    if (extractionFormData.plantPart <= 0 || '') {
-      setPlantPartError(true);
-    }
 
-    if (!plantFormError && !plantPartError && plantExtractionId) {
-      updateExtraction();
-    }
-    if (!plantFormError && !plantPartError && !plantExtractionId) {
-      saveExtraction();
+  const validateExtraction = () => {
+    const updatedPlantFormStatus =
+      !extractionFormData || !extractionFormData.plantForm;
+    const updatedPlantPartStatus = !!(
+      !extractionFormData || !extractionFormData.plantPart
+    );
+    setPlantFormError(updatedPlantFormStatus);
+    setPlantPartError(updatedPlantPartStatus);
+
+    if (!updatedPlantFormStatus && !updatedPlantPartStatus) {
+      plantExtractionId ? updateExtraction() : saveExtraction();
     }
   };
   return (
@@ -127,7 +128,7 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
       <div className="plantsParts-container">
         <div className="add-functionalities">
           <div className="small-title">
-            <h2>Plant Extractions</h2>
+            <h2>Plant Preparations</h2>
             {!showAddExtraction && (
               <Link to="#" className="addBtn" onClick={handleToggle}>
                 <span>
@@ -197,7 +198,7 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
                 </li>
                 <li>
                   <Link to="#" className="active" onClick={validateExtraction}>
-                    {plantExtractionId ? 'Save Preparation' : plantId}
+                    {plantExtractionId ? 'Save Preparation' : 'Add Preparation'}
                   </Link>
                 </li>
               </ul>

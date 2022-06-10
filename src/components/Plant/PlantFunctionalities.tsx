@@ -59,14 +59,18 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
 
   const handleToggle = () => {
     setShowAddFunctionality(!showAddFunctionality);
-    setFunctionalityFormData('');
+    setFunctionalityFormData({});
+    setPlantFunctionlityId(0);
+    setFunctionalityError(false);
+    setPlantPartError(false);
   };
 
   const handleEditClick = (rowItem: GridRow) => {
-    console.log(rowItem.data);
     setPlantFunctionlityId(Number(rowItem.id));
     setShowAddFunctionality(true);
     setFunctionalityFormData(getEditFuncFormData(rowItem.data));
+    setFunctionalityError(false);
+    setPlantPartError(false);
   };
 
   const handleSelectChange = (
@@ -92,22 +96,17 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
   const [functionalityError, setFunctionalityError] = useState(false);
   const [plantPartError, setPlantPartError] = useState(false);
   const validateFunctionality = () => {
-    if (!functionalityFormData) {
-      setFunctionalityError(true);
-      setPlantPartError(true);
-    }
-    if (functionalityFormData.functionality <= 0 || '') {
-      setFunctionalityError(true);
-    }
-    if (functionalityFormData.plantPart <= 0 || '') {
-      setPlantPartError(true);
-    }
+    const updatedPlantFunctionalityStatus =
+      !functionalityFormData || !functionalityFormData.functionality;
 
-    if (!functionalityError && !plantPartError && plantFunctionlityId) {
-      updateFunctionality();
-    }
-    if (!functionalityError && !plantPartError && !plantFunctionlityId) {
-      savePlantFunctionality();
+    const updatedPlantPartStatus =
+      !functionalityFormData || !functionalityFormData.plantPart;
+
+    setFunctionalityError(updatedPlantFunctionalityStatus);
+    setPlantPartError(updatedPlantPartStatus);
+
+    if (!updatedPlantFunctionalityStatus && !updatedPlantPartStatus) {
+      plantFunctionlityId ? updateFunctionality() : savePlantFunctionality();
     }
   };
 

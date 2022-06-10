@@ -232,10 +232,10 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                     value={plantsFormData.commonName || ''}
                     onChange={handleFormChange}
                   />
+                  {commonNameError != '' && (
+                    <p className="error-msz">{commonNameError}</p>
+                  )}
                 </span>
-                {commonNameError != '' && (
-                  <p className="error-msz">{commonNameError}</p>
-                )}
               </li>
               <li>
                 <label htmlFor="scientificName">Scientific name</label>

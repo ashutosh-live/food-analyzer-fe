@@ -93,26 +93,9 @@ const ImageSlider = ({
                             <ImageLoader
                               name="star-hover.svg"
                               alt=""
-                              className="imgHover"
-                            />
-                            <ImageLoader
-                              name="star-plane.svg"
-                              alt=""
                               className="imgFirst"
                             />
                           </div>
-                          {/* <div className="tagsClose">
-                            <ImageLoader
-                              name="closeblack.svg"
-                              alt=""
-                              className="imgFirst"
-                            />
-                            <ImageLoader
-                              name="close-red.svg"
-                              alt=""
-                              className="imgHover"
-                            />
-                          </div> */}
                         </div>
                       )}
                       <div className="tagsSet">

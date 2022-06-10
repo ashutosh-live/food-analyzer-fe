@@ -10,7 +10,10 @@ const UserDateCell: UserDateCellProps = ({
 }) => (
   <div className="userSec">
     <span>
-      <ImageLoader name={avatar} category={IMAGE_CATEGORY.AVATAR128} />
+      <ImageLoader
+        name={avatar ? avatar : 'no-image.png'}
+        category={IMAGE_CATEGORY.AVATAR64}
+      />
     </span>
     <div>
       <div>{label}</div>
