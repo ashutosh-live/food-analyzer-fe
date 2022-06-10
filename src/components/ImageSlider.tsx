@@ -92,8 +92,7 @@ const ImageSlider = ({
                           <div className="tagsStar">
                             <ImageLoader
                               name="star-hover.svg"
-                              alt=""
-                              className="imgFirst"
+                              alt=""                              
                             />
                           </div>
                         </div>
