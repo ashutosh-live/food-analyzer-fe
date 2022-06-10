@@ -1,13 +1,13 @@
 import { useState } from 'react';
 
-import { clearError, forgotPassword, resetPassword } from '../slices/password';
-import { useAppDispatch, useAppSelector } from '../hooks';
+import { clearError, forgotPassword, resetPassword } from '../../slices/password';
+import { useAppDispatch, useAppSelector } from '../../hooks';
 
-import Copyright from './Copyright';
-import ImageLoader from './ImageLoader';
+import Copyright from '../Copyright';
+import ImageLoader from '../ImageLoader';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { validateOTP, validatePassword } from '../utils/validation';
-import { SERVICE_STATUS } from '../utils/types';
+import { validateOTP, validatePassword } from '../../utils/validation';
+import { SERVICE_STATUS } from '../../utils/types';
 
 const VerifyOtp = () => {
   const errorMsg = useAppSelector((state) => state.password.errorMsg);

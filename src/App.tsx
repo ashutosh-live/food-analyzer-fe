@@ -5,14 +5,14 @@ import './App.scss';
 import { Routes, Route, Navigate } from 'react-router-dom';
 
 import { BaseLayout, PrivateLayout } from './components/Layouts';
-import LogIn from './components/LogIn';
-import ForgotPassword from './components/ForgotPassword';
+import LogIn from './components/User/LogIn';
+import ForgotPassword from './components/User/ForgotPassword';
 import NotFound from './components/NotFound';
 import PlantsDashboard from './components/Plant';
 import PlantWrapper from './components/Plant/PlantWrapper';
 import AdditivesDashboard from './components/Additive';
-import Profile from './components/Profile';
-import VerifyOtp from './components/VerifyOtp';
+import Profile from './components/User/Profile';
+import VerifyOtp from './components/User/VerifyOtp';
 
 const App = () => (
   <Routes>
