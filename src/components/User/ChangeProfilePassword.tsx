@@ -1,8 +1,8 @@
 import { useState } from 'react';
 
-import { useAppDispatch } from '../hooks';
-import { changePassword } from '../slices/password';
-import { validatePassword } from '../utils/validation';
+import { useAppDispatch } from '../../hooks';
+import { changePassword } from '../../slices/password';
+import { validatePassword } from '../../utils/validation';
 
 const ChangeProfilePassword = () => {
   const dispatch = useAppDispatch();
