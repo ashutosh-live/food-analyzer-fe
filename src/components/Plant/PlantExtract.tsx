@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import Select from 'react-select';
@@ -8,14 +8,13 @@ import ImageLoader from '../ImageLoader';
 import { GridCell, GridRow } from '../../utils/types';
 import {
   getPlantExtractions,
-  getPlantFormsLookUp,
   savePlantExtraction,
   updatePlantExtraction,
 } from '../../slices/plantDetail';
 import { PLANT_EXTRACTION_GRID_SETTINGS } from '../../utils/constants';
 
 interface PlantExtractProp {
-  plantId: number | string;
+  plantId: number;
 }
 const getEditExtractionFormData = (
   plantFuncRow: Record<string, GridCell> | undefined = {}
@@ -31,22 +30,17 @@ const getEditExtractionFormData = (
 
 const PlantExtract = ({ plantId }: PlantExtractProp) => {
   const dispatch = useAppDispatch();
+
   const { plantExtractions, plantPartsLookUp, plantFormsLookUp } =
     useAppSelector((state) => state.plantDetail);
-  const [showAddExtraction, setShowAddExtraction] = useState(false);
   const [extractionFormData, setExtractionFormData] = useState(
     getEditExtractionFormData()
   );
+
+  const [showAddExtraction, setShowAddExtraction] = useState(false);
   const [plantExtractionId, setPlantExtractionId] = useState(0);
   const [plantFormError, setPlantFormError] = useState(false);
   const [plantPartError, setPlantPartError] = useState(false);
-
-  useEffect(() => {
-    const plantIdNum = +(plantId || 0);
-    dispatch(getPlantExtractions(plantIdNum));
-    dispatch(getPlantFormsLookUp());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [plantId]);
 
   const handleToggle = () => {
     setShowAddExtraction(!showAddExtraction);
@@ -87,10 +81,9 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
   // Save-Update Plant Functionality
   const updateExtraction = () => {
     if (!plantFormError && !plantPartError && plantExtractionId) {
-      const plantIdNum = +(plantId || 0);
       dispatch(
         updatePlantExtraction(extractionFormData, plantExtractionId, () => {
-          dispatch(getPlantExtractions(plantIdNum));
+          dispatch(getPlantExtractions(plantId));
           handleToggle();
           setPlantFormError(false);
           setPlantPartError(false);
@@ -99,10 +92,9 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
     }
   };
   const saveExtraction = () => {
-    const plantIdNum = +(plantId || 0);
     dispatch(
-      savePlantExtraction(extractionFormData, plantIdNum, () => {
-        dispatch(getPlantExtractions(plantIdNum));
+      savePlantExtraction(extractionFormData, plantId, () => {
+        dispatch(getPlantExtractions(plantId));
         handleToggle();
         setPlantFormError(false);
         setPlantPartError(false);

@@ -257,7 +257,6 @@ export const getPlantData =
 export const getPlantExtractions =
   (plantId: number) => async (dispatch: AppDispatch) => {
     const response = await PlantDetailService.getPlantExtractions(plantId);
-    console.log(response);
     if (!response.status) {
       dispatch(getPlantExtractionsFailed(response.message));
     } else {
@@ -269,7 +268,6 @@ export const getPlantExtractions =
 export const getPlantFunctionalities =
   (plantId: number) => async (dispatch: AppDispatch) => {
     const response = await PlantDetailService.getPlantFunctionalities(plantId);
-    console.log(response);
     if (!response.status) {
       dispatch(getFunctionalitiesFailed(response.message));
     } else {
@@ -395,13 +393,13 @@ export const updatePlantFuncationlity =
       dispatch(getPlantDataFailed(response.message));
       dispatch(toastNotifyError(response.message));
     } else {
-      dispatch(updatePlantDataSucceeded(response.message));
+      dispatch(updatePlantDataSucceeded());
       callback();
       dispatch(toastNotifySucess(response.message));
     }
   };
 export const getTabPropsValues =
-  (tabId: string, plantId: number, combinationId: number) =>
+  (tabId: string, plantExtractionId: number) =>
   async (dispatch: AppDispatch) => {
     const params = {
       physicoChemical: false,
@@ -431,8 +429,7 @@ export const getTabPropsValues =
       params.ayurveda = true;
     }
     const response = await PlantDetailService.getPlantProperties(
-      plantId,
-      combinationId,
+      plantExtractionId,
       params
     );
     if (!response.status) {
@@ -493,15 +490,6 @@ export const updatePlantProp =
       plantPartId,
       propertyName,
       propertyValue
-    );
-    console.log(
-      JSON.stringify({
-        propertyType: propertyType,
-        plantId: plantId,
-        plantPartId: plantPartId,
-        propertyName: propertyName,
-        propertyValue: propertyValue,
-      })
     );
     if (!response.status) {
       dispatch(plantPropertyFailed(response.message));

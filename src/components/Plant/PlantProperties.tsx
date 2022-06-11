@@ -1,64 +1,120 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppSelector } from '../../hooks';
 import { PLANT_DETAIL_TABS } from '../../utils/constants';
-import { GridCell, GridData } from '../../utils/types';
+import { GridData } from '../../utils/types';
 import TabPaneGrid from '../TabPaneGrid';
 
+const getBubbles = (dataList: GridData) => {
+  const bubbles = (dataList || []).reduce(
+    (acc, item) => ({
+      ...acc,
+      [`${item.data.plantPart?.label} - ${item.data.plantForm?.label}`]: [
+        ...(acc[
+          `${item.data.plantPart?.label} - ${item.data.plantForm?.label}`
+        ] || []),
+        item,
+      ],
+    }),
+    {}
+  );
+
+  return { primaryBubbleList: Object.keys(bubbles), bubbles };
+};
+
 interface PlantPropertiesProps {
-  plantId: number | string;
+  plantId: number;
 }
 
 const PlantProperties = ({ plantId }: PlantPropertiesProps) => {
-  const plantExtractionId = 64;
-  const plantIdNum = +(plantId || 0);
   const plantExtractions = useAppSelector(
     (state) => state.plantDetail.plantExtractions
   );
-  console.log(
-    (plantExtractions?.rowList || []).reduce(
-      (acc, item) => ({
-        ...acc,
-        [`${item.data.plantPart?.label} - ${item.data.plantForm?.label}`]: [
-          ...(acc[
-            `${item.data.plantPart?.label} - ${item.data.plantForm?.label}`
-          ] || []),
-          item,
-        ],
-      }),
-      {}
-    )
+  const {
+    primaryBubbleList: initialPrimaryBubbleList,
+    bubbles: initialBubbles,
+  } = getBubbles(plantExtractions?.rowList);
+
+  const [bubbles, setBubbles] = useState(initialBubbles);
+  const [primaryBubble, setPrimaryBubble] = useState(
+    initialPrimaryBubbleList[0]
   );
+  const [secondaryBubble, setSecondaryBubble] = useState(
+    (bubbles[initialPrimaryBubbleList[0]] || [])[0]?.id
+  );
+
+  useEffect(() => {
+    console.info('PlantProperties:plantId = ', plantId);
+    const {
+      primaryBubbleList: updatedPrimaryBubbleList,
+      bubbles: updatedBubbles,
+    } = getBubbles(plantExtractions?.rowList);
+
+    setBubbles(updatedBubbles);
+    setPrimaryBubble(updatedPrimaryBubbleList[0]);
+    setSecondaryBubble((bubbles[updatedPrimaryBubbleList[0]] || [])[0]?.id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [plantExtractions]);
+
+  const handlePrimaryBubbleClick = (bubbleKey: string) => {
+    if (primaryBubble !== bubbleKey) {
+      setPrimaryBubble(bubbleKey);
+      setSecondaryBubble(bubbles[bubbleKey][0]?.id);
+    }
+  };
+
+  if (!plantExtractions?.rowList || plantExtractions?.rowList.length < 1)
+    return <div />;
 
   return (
     <div className="row">
       <div className="plantsTabs-container">
         <ul className="plantsListing">
-          <li>
-            <Link to="javascript:void(0);">Fruit</Link>
-          </li>
-          <li>
-            <Link className="active" to="javascript:void(0);">
-              Leaf
-            </Link>
-          </li>
-          <li>
-            <Link to="javascript:void(0);">Stem</Link>
-          </li>
-          <li>
-            <Link to="javascript:void(0);">Roots</Link>
-          </li>
-          <li>
-            <Link to="javascript:void(0);">Seeds</Link>
-          </li>
-          <li>
-            <Link to="javascript:void(0);">Seeds334</Link>
-          </li>
+          {Object.keys(bubbles).map((bubbleKey) => {
+            return (
+              <li
+                key={bubbleKey}
+                onClick={() => handlePrimaryBubbleClick(bubbleKey)}
+              >
+                <Link
+                  className={primaryBubble === bubbleKey ? 'active' : ''}
+                  to="#"
+                >
+                  {bubbleKey}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
+
+        {bubbles[primaryBubble]?.length > 1 && (
+          <ul className="plantsListing">
+            {bubbles[primaryBubble].map(
+              ({
+                id,
+                data: {
+                  preparation: { label },
+                },
+              }) => {
+                return (
+                  <li key={id} onClick={() => setSecondaryBubble(id)}>
+                    <Link
+                      className={secondaryBubble === id ? 'active' : ''}
+                      to="#"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                );
+              }
+            )}
+          </ul>
+        )}
         <TabPaneGrid
           tabList={PLANT_DETAIL_TABS}
           activeTab="physicoChemical"
-          plantId={plantIdNum}
-          plantExtractionId={plantExtractionId}
+          plantId={plantId}
+          plantExtractionId={secondaryBubble}
         />
       </div>
     </div>

@@ -42,10 +42,7 @@ export const getPlantExtractions = (plantId: number) =>
     method: 'POST',
   })
     .then((response) => response.json())
-    .then((data) => {
-      console.log(data);
-      return data;
-    })
+    .then((data) => data)
     .catch((error) => {
       console.error('Error:', error);
       return {
@@ -286,12 +283,8 @@ export const savePlantExtraction = (extractionFormData: PlantExtraction) =>
       };
     });
 
-export const getPlantProperties = (
-  plantId: number,
-  plantExtractionId: number,
-  params: object
-) =>
-  fetcher(`/plants/properties/64`, {
+export const getPlantProperties = (plantExtractionId: number, params: object) =>
+  fetcher(`/plants/properties/${plantExtractionId}`, {
     method: 'POST',
     body: JSON.stringify(params),
   })
@@ -323,10 +316,7 @@ export const updatePlantProp = (
     }),
   })
     .then((response) => response.json())
-    .then((data) => {
-      console.log(data);
-      return data;
-    })
+    .then((data) => data)
     .catch((error) => {
       console.error('Error:', error);
       return {
