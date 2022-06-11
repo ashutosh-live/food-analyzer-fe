@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import Select from 'react-select';
@@ -10,15 +10,12 @@ import type { GridRow, GridCell } from '../../utils/types';
 import { PLANT_FUNCTIONALITY_GRID_SETTINGS } from '../../utils/constants';
 import {
   getPlantFunctionalities,
-  getLookUp,
-  getPlantPartsLookUp,
-  getSourceLookUp,
   savePlantFuncationlity,
   updatePlantFuncationlity,
 } from '../../slices/plantDetail';
 
 interface FunctionlitiesProp {
-  plantId: number | string;
+  plantId: number;
 }
 
 const getEditFuncFormData = (
@@ -47,15 +44,6 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
     getEditFuncFormData()
   );
   const [plantFunctionlityId, setPlantFunctionlityId] = useState(0);
-
-  useEffect(() => {
-    const plantIdNum = +(plantId || 0);
-    dispatch(getPlantFunctionalities(plantIdNum));
-    dispatch(getLookUp());
-    dispatch(getPlantPartsLookUp());
-    dispatch(getSourceLookUp());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [plantId]);
 
   const handleToggle = () => {
     setShowAddFunctionality(!showAddFunctionality);
@@ -112,13 +100,12 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
 
   //Save-Update Plant Functionality
   const updateFunctionality = () => {
-    const plantIdNum = +(plantId || 0);
     dispatch(
       updatePlantFuncationlity(
         functionalityFormData,
         plantFunctionlityId,
         () => {
-          dispatch(getPlantFunctionalities(plantIdNum));
+          dispatch(getPlantFunctionalities(plantId));
           handleToggle();
           setFunctionalityError(false);
           setPlantPartError(false);
@@ -127,10 +114,9 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
     );
   };
   const savePlantFunctionality = () => {
-    const plantIdNum = +(plantId || 0);
     dispatch(
-      savePlantFuncationlity(functionalityFormData, plantIdNum, () => {
-        dispatch(getPlantFunctionalities(plantIdNum));
+      savePlantFuncationlity(functionalityFormData, plantId, () => {
+        dispatch(getPlantFunctionalities(plantId));
         handleToggle();
         setFunctionalityError(false);
         setPlantPartError(false);

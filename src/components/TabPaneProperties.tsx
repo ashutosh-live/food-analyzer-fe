@@ -23,7 +23,7 @@ const TabPaneProperties = ({
   );
 
   useEffect(() => {
-    dispatch(getTabPropsValues(tabID, plantId, plantExtractionId));
+    dispatch(getTabPropsValues(tabID, plantExtractionId));
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tabID]);
@@ -31,13 +31,21 @@ const TabPaneProperties = ({
   // const handleChange = useCallback(
   //   _debounce((propertyName: string, propertyValue: string) => {
   //     dispatch(
-  //       updatePlantProp(tabID, plantIdNum, 64, propertyName, propertyValue)
+  //       updatePlantProp(tabID, plantId, 64, propertyName, propertyValue)
   //     );
   //   }, 100),
   //   []
   // );
   const handleChange = (propertyName: string, propertyValue: string) => {
-    dispatch(updatePlantProp(tabID, plantId, 64, propertyName, propertyValue));
+    dispatch(
+      updatePlantProp(
+        tabID,
+        plantId,
+        plantExtractionId,
+        propertyName,
+        propertyValue
+      )
+    );
   };
 
   return (

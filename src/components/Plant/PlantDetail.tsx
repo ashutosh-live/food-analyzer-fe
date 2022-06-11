@@ -4,7 +4,6 @@ import { useAppDispatch, useAppSelector } from '../../hooks';
 import { Carousel } from 'react-responsive-carousel';
 
 import {
-  getPlantData,
   savePlantData,
   savePlantImages,
   setDefaultPlantImage,
@@ -17,7 +16,7 @@ import ImageSlider from '../ImageSlider';
 import { toastNotifyError } from '../../slices/toast';
 
 interface PlantDetailProps {
-  plantId: number | string;
+  plantId: number;
 }
 
 const getPlantFormData = (plantsData: Partial<PlantData>) => {
@@ -41,17 +40,10 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
     getPlantFormData(plantsData)
   );
   const [commonNameError, setCommonNameError] = useState('');
+
   useEffect(() => {
     setPlantsFormData(getPlantFormData(plantsData));
   }, [plantsData]);
-
-  useEffect(() => {
-    const plantIdNum = +(plantId || 0);
-
-    dispatch(getPlantData(plantIdNum));
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [plantId]);
 
   const handleFormChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -78,14 +70,12 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
   //Function to update plant details
   const saveRecord = () => {
     if (commonNameError === '') {
-      const plantIdNum = +(plantId || 0);
-      dispatch(savePlantData(plantsFormData, plantIdNum));
+      dispatch(savePlantData(plantsFormData, plantId));
     }
   };
 
   //Function to upload plant images
   const uploadImage = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const plantIdNum = +(plantId || 0);
     const selectedFilesCount = event.currentTarget.files?.length || 0;
     const existingFilesCount = plantsData.plantsImages?.length || 0;
     const requiredFilesCount = 10 - existingFilesCount;
@@ -98,14 +88,13 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
       [...event.currentTarget.files].forEach((file) => {
         formdata.append('images', file);
       });
-      dispatch(savePlantImages(formdata, plantIdNum));
+      dispatch(savePlantImages(formdata, plantId));
     }
   };
 
   const handleDefaultImageChange = (imageId, updatedSliderImages, callback) => {
-    const plantIdNum = +(plantId || 0);
     dispatch(
-      setDefaultPlantImage(plantIdNum, imageId, updatedSliderImages, callback)
+      setDefaultPlantImage(plantId, imageId, updatedSliderImages, callback)
     );
   };
 

@@ -64,7 +64,7 @@ export const TASK_STATUS_LIST = [
 
 export const PLANT_GRID_SETTINGS: GridSettings = {
   dataGridID: 'plant-dashboard-data-grid',
-  limit: 50,
+  limit: 200,
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_Pending: 'btn-pending',
@@ -150,7 +150,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     commonName: {
       label: 'Common Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
-      sortable: false,
+      sortable: true,
     },
     scientificName: {
       label: 'Scientific Name',
