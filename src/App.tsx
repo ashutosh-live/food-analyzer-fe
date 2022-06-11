@@ -11,6 +11,7 @@ import NotFound from './components/NotFound';
 import PlantsDashboard from './components/Plant';
 import PlantWrapper from './components/Plant/PlantWrapper';
 import AdditivesDashboard from './components/Additive';
+import AdditiveWrapper from './components/Additive/AdditiveWrapper';
 import Profile from './components/User/Profile';
 import VerifyOtp from './components/User/VerifyOtp';
 
@@ -24,6 +25,7 @@ const App = () => (
         <Route path="/" element={<Navigate to="/plants" replace />} />
         <Route path="/plants/:plantId" element={<PlantWrapper />} />
         <Route path="/plants" element={<PlantsDashboard />} />
+        <Route path="/additive/:additiveId" element={<AdditiveWrapper />} />
         <Route path="/additives" element={<AdditivesDashboard />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="*" element={<NotFound />} />
