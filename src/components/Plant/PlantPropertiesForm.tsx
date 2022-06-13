@@ -60,7 +60,7 @@ const PlantPropertiesForm = ({
               <label>
                 {Label}
                 {progressStatus === SERVICE_STATUS.INPROGRESS && (
-                  <strong>
+                  <strong id={DbName}>
                     <ImageLoader
                       className="imgFirst"
                       name="spin.svg"
