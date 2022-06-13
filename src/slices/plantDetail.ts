@@ -175,6 +175,11 @@ export const plantDetailSlice = createSlice({
       state.plantFormsLookUp = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    plantPropertyInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.status = SERVICE_STATUS.INPROGRESS;
+    }
   },
 });
 export const {
@@ -205,6 +210,7 @@ export const {
   getPlantPartsLookUpSucceeded,
   getSourceLookUpSucceeded,
   setDefaultImageSucceeded,
+  plantPropertyInProgress,
 } = plantDetailSlice.actions;
 
 export const savePlantExtraction =
@@ -485,6 +491,7 @@ export const updatePlantProp =
     propertyValue: string
   ) =>
   async (dispatch: AppDispatch) => {
+    dispatch(plantPropertyInProgress());
     const response = await PlantDetailService.updatePlantProp(
       propertyType,
       plantId,

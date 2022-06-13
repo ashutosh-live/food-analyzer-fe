@@ -147,7 +147,7 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
 export const ORGANOLETIC_SENSORY_PROPERTIES = [
   {
     ID: 'formShapeSize',
-    DbName: 'form_Shape_Size',
+    DbName: 'form_shape_size',
     Label: 'Form Shape Size',
     Type: 'textarea',
   },
@@ -286,9 +286,15 @@ export const NUTRIONAL_PROPERTIES = [
     Type: 'textarea',
   },
   {
-    ID: 'soluble_fiber',
-    DbName: 'solubleFiber',
+    ID: 'solubleFiber',
+    DbName: 'soluble_fiber',
     Label: 'Soluble Fiber',
+    Type: 'textarea',
+  },
+  {
+    ID: 'insolubleFiber',
+    DbName: 'insoluble_fiber',
+    Label: 'Insoluble Fiber',
     Type: 'textarea',
   },
   {
@@ -306,7 +312,7 @@ export const NUTRIONAL_PROPERTIES = [
 ];
 export const SUSTAINABILITIES_PROPERTIES = [
   {
-    ID: 'zoneAvailability  ',
+    ID: 'zoneAvailability',
     DbName: 'zone_availability',
     Label: 'Zone Availability',
     Type: 'textarea',
@@ -355,7 +361,7 @@ export const SUSTAINABILITIES_PROPERTIES = [
   },
   {
     ID: 'SourcesOfInfo',
-    DbName: 'sources_of_info',
+    DbName: 'Sources_of_info',
     Label: 'Sources Of Information',
     Type: 'textarea',
   },

@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom';
 
 import { useAppDispatch, useAppSelector } from '../hooks';
 import { getTabPropsValues, updatePlantProp } from '../slices/plantDetail';
+import { SERVICE_STATUS } from '../utils/types';
+import ImageLoader from './ImageLoader';
 interface TabPaneProps {
   tabID: string;
   tabProps: Record<string, string>[];
@@ -21,7 +23,7 @@ const TabPaneProperties = ({
   const tabPropsValues = useAppSelector(
     (state) => state.plantDetail.plantProps
   );
-
+  const progressStatus = useAppSelector((state) => state.plantDetail.status);
   useEffect(() => {
     dispatch(getTabPropsValues(tabID, plantId, plantExtractionId));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -47,8 +49,6 @@ const TabPaneProperties = ({
         event.currentTarget.value
       )
     );
-    //dispatch(getTabPropsValues(tabID, plantId, plantExtractionId));
-    tabPropsValues[tabID][event.currentTarget.id] = event.currentTarget.value;
   };
   console.log(tabPropsValues);
   return (
@@ -57,24 +57,30 @@ const TabPaneProperties = ({
         {tabProps.map(({ ID, DbName, Label, Type }) => {
           return (
             <li key={ID}>
-              <label>{Label}</label>
+              <label>
+                {Label}
+                {progressStatus === SERVICE_STATUS.INPROGRESS && (
+                  <strong>
+                    <ImageLoader
+                      className="imgFirst"
+                      name="spin.svg"
+                      alt=""
+                      title=""
+                    />
+                  </strong>
+                )}
+              </label>
               {Type === 'textarea' && (
                 <textarea
                   key={ID}
                   name={DbName}
-                  value={
+                  defaultValue={
                     tabPropsValues[tabID] && tabPropsValues[tabID][ID]
                       ? tabPropsValues[tabID][ID]
                       : ''
                   }
-                  onChange={(e) => handleChange(e)}
-                  // onBlur={(e) =>
-                  //   handleChange(
-                  //     tabPropsValues[ID],
-                  //     e.currentTarget.name,
-                  //     e.currentTarget.value
-                  //   )
-                  // }
+                  //onChange={(e) => handleChange(e)}
+                  onBlur={(e) => handleChange(e)}
                 ></textarea>
               )}
               {Type === 'number' && (

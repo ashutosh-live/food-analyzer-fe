@@ -172,7 +172,7 @@ export interface LookUp {
 }
 
 export interface TaskFormData {
-  dueDate: Date | null;
+  dueDate: Date | number;
   assignedTo: LookUp;
   stage: LookUp;
   comment: '';

@@ -33,7 +33,7 @@ const getPlantFormData = (plantsData: Partial<PlantData>) => {
 
 const PlantDetail = ({ plantId }: PlantDetailProps) => {
   const dispatch = useAppDispatch();
-  const progressStatus = useAppSelector((state) => state.plant.status);
+  const progressStatus = useAppSelector((state) => state.plantDetail.status);
   const { plantsData } = useAppSelector((state) => state.plantDetail);
   const [showModal, setShowModal] = useState(false);
   const [plantsFormData, setPlantsFormData] = useState(

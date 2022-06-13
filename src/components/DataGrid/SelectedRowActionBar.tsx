@@ -47,7 +47,7 @@ const SelectedRowActionBar = ({
     comment: '',
     stage: getDefaultLookUpObject(),
     assignedTo: getDefaultLookUpObject(),
-    selectedRows: selectedRowList,
+    selectedRows: [],
   });
 
   const [showSaveButton, setShowSaveButton] = useState(false);
@@ -78,7 +78,9 @@ const SelectedRowActionBar = ({
             </strong>
             <span>
               <span className="statusHeading">Change Status</span>
-              <span className="statusValue">{formData.stage.label ? formData.stage.label : 'Change Status'}</span>
+              <span className="statusValue">
+                {formData.stage.label ? formData.stage.label : 'Change Status'}
+              </span>
             </span>
             <div className="dropDown-Menu">
               {stagesLookUp.map((stage, index) => (
@@ -115,13 +117,15 @@ const SelectedRowActionBar = ({
             </strong>
             <span>
               <span className="statusHeading">Assigned To</span>
-              <span className="statusValue">{formData.assignedTo.label
-                ? formData.assignedTo.label
-                : 'Assigned To'}</span>
+              <span className="statusValue">
+                {formData.assignedTo.label
+                  ? formData.assignedTo.label
+                  : 'Assigned To'}
+              </span>
             </span>
             <div className="dropDown-Menu">
               {assignedToLookUp.map((assignedTo, index) => (
-               <div className="optionType" key={index}>
+                <div className="optionType" key={index}>
                   <div className="radio-panel">
                     <input
                       type="radio"
@@ -152,12 +156,14 @@ const SelectedRowActionBar = ({
           </strong>
           <span>
             <span className="statusHeading">Date</span>
-            <span className="statusValue">{formData.dueDate
-              ? format(formData.dueDate, 'dd-MM-yyyy')
-              : 'Due Date'}</span>
+            <span className="statusValue">
+              {formData.dueDate
+                ? format(formData.dueDate, 'dd-MM-yyyy')
+                : 'Due Date'}
+            </span>
           </span>
           <div className="dropDown-Menu flexWidth">
-            <div className="optionType"> 
+            <div className="optionType">
               <DatePicker
                 selected={formData.dueDate}
                 onChange={(date) => onChange('dueDate', date)}
@@ -177,9 +183,9 @@ const SelectedRowActionBar = ({
           </strong>
           <span>
             <span className="statusHeading">Comment</span>
-          </span>  
+          </span>
           <div className="dropDown-Menu dropdownBig">
-            <div className="optionType"> 
+            <div className="optionType">
               <div className="textBlock">
                 <textarea
                   name="comment"

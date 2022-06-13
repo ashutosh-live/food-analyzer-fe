@@ -96,10 +96,9 @@ const PlantsDashboard = () => {
   };
 
   const createTask = (formData: TaskFormData) => {
-    dispatch(createPlantTasks(formData));
+    dispatch(createPlantTasks(formData, selectedRowList));
     dispatch(getPlantsGridData(getGridFilterSelection(dataGridSelections)));
   };
-
   return (
     <>
       <section className="middle-wrapper">

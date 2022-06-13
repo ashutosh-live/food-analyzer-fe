@@ -12,6 +12,7 @@ import {
   TaskFormData,
 } from '../utils/types';
 import { toastNotifyError, toastNotifySucess } from './toast';
+import { getTime } from 'date-fns';
 
 // Define a type for the slice state
 interface PlantDashboardDetail {
@@ -188,8 +189,10 @@ export const getAssignedToLookUp = () => async (dispatch: AppDispatch) => {
   }
 };
 export const createPlantTasks =
-  (taskFormData: TaskFormData) => async (dispatch: AppDispatch) => {
-    console.log(taskFormData);
+  (taskFormData: TaskFormData, selectedRowList: []) =>
+  async (dispatch: AppDispatch) => {
+    taskFormData.selectedRows = selectedRowList;
+    taskFormData.dueDate = getTime(taskFormData.dueDate);
     const response = await PlantService.createPlantTasks(taskFormData);
     if (!response.status) {
       dispatch(createTaskFailed(response.message));
