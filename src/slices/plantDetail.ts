@@ -179,7 +179,7 @@ export const plantDetailSlice = createSlice({
       state.errorMsg = '';
       state.successMsg = '';
       state.status = SERVICE_STATUS.INPROGRESS;
-    }
+    },
   },
 });
 export const {
@@ -503,6 +503,19 @@ export const updatePlantProp =
       dispatch(plantPropertyFailed(response.message));
     } else {
       dispatch(plantPropertySucceeded());
+    }
+  };
+
+export const updatePlantStatus =
+  (plantId: number) => async (dispatch: AppDispatch) => {
+    dispatch(plantPropertyInProgress());
+    const response = await PlantDetailService.updateStatus(plantId);
+    if (!response.status) {
+      dispatch(plantPropertyFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(plantPropertySucceeded());
+      dispatch(toastNotifySucess(response.message));
     }
   };
 

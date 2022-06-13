@@ -31,8 +31,10 @@ const getEditExtractionFormData = (
 const PlantExtract = ({ plantId }: PlantExtractProp) => {
   const dispatch = useAppDispatch();
 
-  const { plantExtractions, plantPartsLookUp, plantFormsLookUp } =
-    useAppSelector((state) => state.plantDetail);
+  const { plantExtractions, plantPartsLookUp } = useAppSelector(
+    (state) => state.plantDetail
+  );
+  const [plantFormLookUp, setPlantFormLookUp] = useState([]);
   const [extractionFormData, setExtractionFormData] = useState(
     getEditExtractionFormData()
   );
@@ -60,13 +62,17 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
 
   const handleSelectChange = (
     selectID: string,
-    selectedOption: { value: string; label: string }
+    selectedOption: { value: string; label: string; forms: [] }
   ) => {
     setExtractionFormData({
       ...extractionFormData,
       [selectID]: selectedOption.value,
     });
-    selectID === 'plantForm' && setPlantFormError(false);
+    if (selectID === 'plantPart') {
+      setPlantFormLookUp(selectedOption.forms);
+      setPlantFormError(false);
+    }
+    // selectID === 'plantForm' && setPlantFormError(false);
     selectID === 'plantPart' && setPlantPartError(false);
   };
   const handleFormChange = (
@@ -161,13 +167,16 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
                     <strong>
                       <Select
                         name="plantForm"
-                        options={plantFormsLookUp}
+                        options={plantFormLookUp}
                         onChange={(selectedOption) =>
                           handleSelectChange('plantForm', selectedOption)
                         }
-                        value={plantFormsLookUp.filter(
-                          (obj) => obj.value === extractionFormData.plantForm
-                        )}
+                        value={
+                          plantFormLookUp &&
+                          plantFormLookUp.filter(
+                            (obj) => obj.value === extractionFormData.plantForm
+                          )
+                        }
                       />
                       {plantFormError && (
                         <p className="error-msz"> Please select form</p>

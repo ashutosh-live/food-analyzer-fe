@@ -125,25 +125,26 @@ export const getLookUp = () =>
 //   return { status: true, ...data };
 // };
 
-export const getPlantPartsLookUp = () =>
-  fetcher(`/plants/get-plants-parts-list`, {
-    method: 'GET',
-  })
-    .then((response) => response.json())
-    .then((data) => data)
-    .catch((error) => {
-      console.error('Error:', error);
-      return {
-        status: false,
-        data: [],
-        message: error,
-      };
-    });
+// export const getPlantPartsLookUp = () =>
+//   fetcher(`/plants/get-plants-parts-list`, {
+//     method: 'GET',
+//   })
+//     .then((response) => response.json())
+//     .then((data) => data)
+//     .catch((error) => {
+//       console.error('Error:', error);
+//       return {
+//         status: false,
+//         data: [],
+//         message: error,
+//       };
+//     });
 
-// export const getPlantPartsLookUp = () => {
-//   const data = require('../mock-data/plantPartsLookUp.json');
-//   return { status: true, ...data };
-// };
+export const getPlantPartsLookUp = () => {
+  const data = require('../mock-data/plantFormLookUp.json');
+  return { status: true, ...data };
+};
+
 export const getSourceLookUp = () =>
   fetcher(`/plants/source-list`, {
     method: 'GET',
@@ -318,6 +319,23 @@ export const updatePlantProp = (
       plantExtractionId: plantExtractionId,
       propertyName: propertyName,
       propertyValue: propertyValue,
+    }),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const updateStatus = (plantId: number) =>
+  fetcher(`/plants/update-status/${plantId}`, {
+    method: 'PUT',
+    body: JSON.stringify({
+      plantId: plantId,
     }),
   })
     .then((response) => response.json())
