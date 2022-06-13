@@ -197,7 +197,7 @@
   }
 
   &--next {
-    left: -2px;
+    left: -10px;
 
     &::before {
       transform: rotate(45deg);
@@ -207,7 +207,7 @@
 
   &--previous {
     right: -2px;
-
+    margin-left: 0px!important;
     &::before {
       transform: rotate(225deg);
       right: -7px;

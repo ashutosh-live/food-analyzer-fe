@@ -88,7 +88,7 @@ const PlantProperties = ({ plantId }: PlantPropertiesProps) => {
         </ul>
 
         {bubbles[primaryBubble]?.length > 1 && (
-          <ul className="plantsListing">
+          <ul className="plantsListing plantsInner">
             {bubbles[primaryBubble].map(
               ({
                 id,

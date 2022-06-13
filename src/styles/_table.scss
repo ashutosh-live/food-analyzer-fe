@@ -1000,8 +1000,7 @@
 
                     &.sortable {
                         cursor: pointer;
-                    }
-
+                    }                    
                     img {
                         height: 10px;
                         margin: 0 0 2px 3px;
@@ -2266,6 +2265,425 @@
                             width: 120px;
                         }
 
+                        @media screen and (max-width:1280px) {
+                            width: 110px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+#additive-dashboard-data-grid{
+    .table-wrapper {
+        .table-formating {
+            table-layout: fixed;
+
+            thead {
+                th {
+                    &:first-child {
+                        text-align: center;
+                    }
+                    &:first-child {
+                        width: 100px;
+                        text-align: center;                        
+                        @media screen and (max-width:1600px) {
+                            width: 90px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width: 79px;
+                        }
+                    }
+                    &:nth-child(2) {
+                        width: 190px;
+                        @media screen and (max-width:1680px) {
+                            width: 165px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width: 160px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width: 140px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width: 136px;
+                        }
+                        @media screen and (max-width:1280px) {
+                            width: 130px;
+                        }
+                    }
+
+                    &:nth-child(3) {
+                        width: 165px;
+
+                        @media screen and (max-width:1680px) {
+                            width: 170px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width: 160px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width: 140px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width: 136px;
+                        }
+                        @media screen and (max-width:1280px) {
+                            width: 130px;
+                        }
+                    }
+
+                    &:nth-child(4) {
+                        width: 190px;
+
+                        @media screen and (max-width:1680px) {
+                            width: 160px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width: 150px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width: 140px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width: 140px;
+                        }
+                        @media screen and (max-width:1280px) {
+                            width: 130px;
+                        }
+                    }
+
+                    &:nth-child(5) {
+                        width:150px;
+
+                        @media screen and (max-width:1680px) {
+                            width:130px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width:125px;
+                        }                        
+                        @media screen and (max-width:1440px) {
+                            width: 110px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width: 100px;
+                        }
+                        @media screen and (max-width:1280px) {
+                            width:90px;
+                        }
+                    }
+
+                    &:nth-child(6) {
+                        width:140px;
+
+                        @media screen and (max-width:1680px) {
+                            width:120px;
+                        }
+
+                        @media screen and (max-width:1600px) {
+                            width:115px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width: 110px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width: 95px;
+                        }
+                        @media screen and (max-width:1280px) {
+                            width: 90px;
+                        }
+                    }
+
+                    &:nth-child(7) {
+                        width: 160px;
+
+                        @media screen and (max-width:1680px) {
+                            width: 140px;
+                        }
+
+                        @media screen and (max-width:1600px) {
+                            width: 130px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width: 110px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width:100px;
+                        }
+                        @media screen and (max-width:1280px) {
+                            width:90px;
+                        }
+                    }
+
+                    &:nth-child(8) {
+                        width:200px;
+                        @media screen and (max-width:1680px) {
+                            width: 170px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width: 160px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width: 150px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width: 140px;
+                        }
+                        @media screen and (max-width:1280px) {
+                            width: 130px;
+                        }
+                    }
+                    &:nth-child(9) {
+                        width:190px;
+                        @media screen and (max-width:1680px) {
+                            width:150px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width: 140px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width: 125px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width: 120px;
+                        }
+                        @media screen and (max-width:1280px) {
+                            width: 110px;
+                        }
+                    }
+                    &:nth-child(10) {
+                        width:180px;
+
+                        @media screen and (max-width:1680px) {
+                            width:159px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width: 140px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width:125px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width: 120px;
+                        }
+                        @media screen and (max-width:1280px) {
+                            width: 110px;
+                        }
+                    }
+                    &:last-child {
+                        width: 149px;
+
+                        @media screen and (max-width:1680px) {
+                            width: 129px;
+                        }
+
+                        @media screen and (max-width:1440px) {
+                            width: 109px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width: 99px;
+                        }
+                        @media screen and (max-width:1280px) {
+                            width:90x;
+                        }
+                    }
+                }
+            }
+
+            tbody {
+                td {
+                    div {
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        padding-right: 15px;
+
+                        @media screen and (max-width:1366px) {
+                            padding-right: 10px;
+                        }
+                    }
+
+                    .checkbox {
+                        padding-right: 0px;
+                    }
+
+                    &:first-child {
+                        width: 100px;
+                        text-align: center;                        
+                        @media screen and (max-width:1600px) {
+                            width: 90px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width: 79px;
+                        }
+                    }
+                    &:nth-child(2) {
+                        width: 190px;
+                        @media screen and (max-width:1680px) {
+                            width: 165px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width: 160px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width: 140px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width: 136px;
+                        }
+                    }
+
+                    &:nth-child(3) {
+                        width: 165px;
+
+                        @media screen and (max-width:1680px) {
+                            width: 170px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width: 160px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width: 140px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width: 136px;
+                        }
+                    }
+
+                    &:nth-child(4) {
+                        width: 190px;
+
+                        @media screen and (max-width:1680px) {
+                            width: 160px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width: 150px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width: 140px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width: 140px;
+                        }
+                    }
+
+                    &:nth-child(5) {
+                        width:150px;
+
+                        @media screen and (max-width:1680px) {
+                            width:130px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width:125px;
+                        }                        
+                        @media screen and (max-width:1440px) {
+                            width: 110px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width: 100px;
+                        }
+                        @media screen and (max-width:1280px) {
+                            width: 150px;
+                        }
+                    }
+
+                    &:nth-child(6) {
+                        width:140px;
+
+                        @media screen and (max-width:1680px) {
+                            width:120px;
+                        }
+
+                        @media screen and (max-width:1600px) {
+                            width:115px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width: 110px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width: 95px;
+                        }
+                    }
+
+                    &:nth-child(7) {
+                        width: 160px;
+
+                        @media screen and (max-width:1680px) {
+                            width: 140px;
+                        }
+
+                        @media screen and (max-width:1600px) {
+                            width: 130px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width: 110px;
+                        }
+
+                        @media screen and (max-width:1366px) {
+                            width:100px;
+                        }
+                    }
+
+                    &:nth-child(8) {
+                        width:200px;
+                        @media screen and (max-width:1680px) {
+                            width: 170px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width: 160px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width: 150px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width: 140px;
+                        }
+                    }
+                    &:nth-child(9) {
+                        width:190px;
+                        @media screen and (max-width:1680px) {
+                            width:150px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width: 140px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width: 125px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width: 120px;
+                        }
+                    }
+                    &:nth-child(10) {
+                        width:180px;
+
+                        @media screen and (max-width:1680px) {
+                            width:159px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width: 140px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width:125px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width: 120px;
+                        }
+                    }
+                    &:last-child {
+                        width: 149px;
+
+                        @media screen and (max-width:1680px) {
+                            width: 129px;
+                        }
+
+                        @media screen and (max-width:1440px) {
+                            width: 109px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width: 99px;
+                        }
                         @media screen and (max-width:1280px) {
                             width: 110px;
                         }
