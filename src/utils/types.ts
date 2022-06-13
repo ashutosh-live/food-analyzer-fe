@@ -170,3 +170,11 @@ export interface LookUp {
   value: number | string;
   label: string;
 }
+
+export interface TaskFormData {
+  dueDate: Date | number;
+  assignedTo: LookUp;
+  stage: LookUp;
+  comment: '';
+  selectedRows: [];
+}

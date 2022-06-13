@@ -283,8 +283,12 @@ export const savePlantExtraction = (extractionFormData: PlantExtraction) =>
       };
     });
 
-export const getPlantProperties = (plantExtractionId: number, params: object) =>
-  fetcher(`/plants/properties/${plantExtractionId}`, {
+export const getPlantProperties = (
+  plantId: number,
+  plantExtractionId: number,
+  params: object
+) =>
+  fetcher(`/plants/properties/${plantExtractionId}/${plantId}`, {
     method: 'POST',
     body: JSON.stringify(params),
   })
@@ -298,6 +302,7 @@ export const getPlantProperties = (plantExtractionId: number, params: object) =>
         message: error,
       };
     });
+
 export const updatePlantProp = (
   propertyType: string,
   plantId: number,

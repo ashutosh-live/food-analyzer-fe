@@ -12,7 +12,7 @@ import {
   AYURVEDAS_PROPERTIES,
   TOXICITY_PROPERTIES,
 } from './plantProperties';
-import TabPaneProperties from '../components/TabPaneProperties';
+import PlantPropertiesForm from '../components/Plant/PlantPropertiesForm';
 
 // APP TEXT
 // PAGES TITLE
@@ -267,37 +267,37 @@ export const PLANT_DETAIL_TABS: TabPaneSettings = [
   {
     ID: 'physicoChemical',
     LABELS: ['Physico Chemical', 'Mechanical Properties'],
-    COMPONENT: TabPaneProperties,
+    COMPONENT: PlantPropertiesForm,
     PROPERTIES: PHYSICO_CHEMICAL_PROPERTIES,
   },
   {
     ID: 'organoleptic',
     LABELS: ['Organoleptic/', 'Sensory Properties'],
-    COMPONENT: TabPaneProperties,
+    COMPONENT: PlantPropertiesForm,
     PROPERTIES: ORGANOLETIC_SENSORY_PROPERTIES,
   },
   {
     ID: 'nutrional',
     LABELS: ['Nutrional', 'Information'],
-    COMPONENT: TabPaneProperties,
+    COMPONENT: PlantPropertiesForm,
     PROPERTIES: NUTRIONAL_PROPERTIES,
   },
   {
     ID: 'toxicology',
     LABELS: ['Toxicology'],
-    COMPONENT: TabPaneProperties,
+    COMPONENT: PlantPropertiesForm,
     PROPERTIES: TOXICITY_PROPERTIES,
   },
   {
     ID: 'sustainability',
     LABELS: ['Sustainability'],
-    COMPONENT: TabPaneProperties,
+    COMPONENT: PlantPropertiesForm,
     PROPERTIES: SUSTAINABILITIES_PROPERTIES,
   },
   {
     ID: 'ayurveda',
     LABELS: ['Ayurveda'],
-    COMPONENT: TabPaneProperties,
+    COMPONENT: PlantPropertiesForm,
     PROPERTIES: AYURVEDAS_PROPERTIES,
   },
 ];

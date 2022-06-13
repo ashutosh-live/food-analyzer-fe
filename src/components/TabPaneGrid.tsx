@@ -16,7 +16,11 @@ const TabPaneGrid = ({
   plantExtractionId,
 }: TabPaneGridProps) => {
   const [activeTabID, setActiveTabID] = useState(activeTab);
-
+  console.info('PlantProperties:plantId- In Tab Pane = ', plantId);
+  console.info(
+    'PlantProperties:plantExtractionId- In Tab Pane = ',
+    plantExtractionId
+  );
   const renderTab = () => {
     const currentTab = tabList.find(({ ID }) => ID === activeTabID);
 

@@ -175,6 +175,11 @@ export const plantDetailSlice = createSlice({
       state.plantFormsLookUp = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    plantPropertyInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.status = SERVICE_STATUS.INPROGRESS;
+    }
   },
 });
 export const {
@@ -205,6 +210,7 @@ export const {
   getPlantPartsLookUpSucceeded,
   getSourceLookUpSucceeded,
   setDefaultImageSucceeded,
+  plantPropertyInProgress,
 } = plantDetailSlice.actions;
 
 export const savePlantExtraction =
@@ -399,7 +405,7 @@ export const updatePlantFuncationlity =
     }
   };
 export const getTabPropsValues =
-  (tabId: string, plantExtractionId: number) =>
+  (tabId: string, plantId: number, plantExtractionId: number) =>
   async (dispatch: AppDispatch) => {
     const params = {
       physicoChemical: false,
@@ -429,6 +435,7 @@ export const getTabPropsValues =
       params.ayurveda = true;
     }
     const response = await PlantDetailService.getPlantProperties(
+      plantId,
       plantExtractionId,
       params
     );
@@ -484,6 +491,7 @@ export const updatePlantProp =
     propertyValue: string
   ) =>
   async (dispatch: AppDispatch) => {
+    dispatch(plantPropertyInProgress());
     const response = await PlantDetailService.updatePlantProp(
       propertyType,
       plantId,
@@ -497,4 +505,5 @@ export const updatePlantProp =
       dispatch(plantPropertySucceeded());
     }
   };
+
 export default plantDetailSlice.reducer;

@@ -2,8 +2,10 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 // import _debounce from 'lodash/debounce';
 
-import { useAppDispatch, useAppSelector } from '../hooks';
-import { getTabPropsValues, updatePlantProp } from '../slices/plantDetail';
+import { useAppDispatch, useAppSelector } from '../../hooks';
+import { getTabPropsValues, updatePlantProp } from '../../slices/plantDetail';
+import { SERVICE_STATUS } from '../../utils/types';
+import ImageLoader from './../ImageLoader';
 interface TabPaneProps {
   tabID: string;
   tabProps: Record<string, string>[];
@@ -11,7 +13,7 @@ interface TabPaneProps {
   plantExtractionId: number;
 }
 
-const TabPaneProperties = ({
+const PlantPropertiesForm = ({
   tabID,
   tabProps,
   plantId,
@@ -21,10 +23,9 @@ const TabPaneProperties = ({
   const tabPropsValues = useAppSelector(
     (state) => state.plantDetail.plantProps
   );
-
+  const progressStatus = useAppSelector((state) => state.plantDetail.status);
   useEffect(() => {
-    dispatch(getTabPropsValues(tabID, plantExtractionId));
-
+    dispatch(getTabPropsValues(tabID, plantId, plantExtractionId));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tabID]);
 
@@ -36,44 +37,50 @@ const TabPaneProperties = ({
   //   }, 100),
   //   []
   // );
-  const handleChange = (propertyName: string, propertyValue: string) => {
+  const handleChange = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     dispatch(
       updatePlantProp(
         tabID,
         plantId,
         plantExtractionId,
-        propertyName,
-        propertyValue
+        event.currentTarget.name,
+        event.currentTarget.value
       )
     );
   };
-
+  console.log('I am in new PlantPropertiesForm ', tabPropsValues);
   return (
     <div className="tabsDetail-container">
       <ul className="tabsListing">
         {tabProps.map(({ ID, DbName, Label, Type }) => {
           return (
             <li key={ID}>
-              <label>{Label}</label>
+              <label>
+                {Label}
+                {progressStatus === SERVICE_STATUS.INPROGRESS && (
+                  <strong id={DbName}>
+                    <ImageLoader
+                      className="imgFirst"
+                      name="spin.svg"
+                      alt=""
+                      title=""
+                    />
+                  </strong>
+                )}
+              </label>
               {Type === 'textarea' && (
                 <textarea
                   key={ID}
                   name={DbName}
-                  value={
+                  defaultValue={
                     tabPropsValues[tabID] && tabPropsValues[tabID][ID]
                       ? tabPropsValues[tabID][ID]
                       : ''
                   }
-                  onChange={(e) =>
-                    handleChange(e.currentTarget.name, e.currentTarget.value)
-                  }
-                  // onBlur={(e) =>
-                  //   handleChange(
-                  //     tabPropsValues[ID],
-                  //     e.currentTarget.name,
-                  //     e.currentTarget.value
-                  //   )
-                  // }
+                  //onChange={(e) => handleChange(e)}
+                  onBlur={(e) => handleChange(e)}
                 ></textarea>
               )}
               {Type === 'number' && (
@@ -103,4 +110,4 @@ const TabPaneProperties = ({
   );
 };
 
-export default TabPaneProperties;
+export default PlantPropertiesForm;

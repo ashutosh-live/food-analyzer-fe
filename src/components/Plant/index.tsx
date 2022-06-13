@@ -8,6 +8,7 @@ import {
   getPlantsGridData,
   getPlantStages,
   getAssignedToLookUp,
+  createPlantTasks,
 } from '../../slices/plant';
 import { PLANT_GRID_SETTINGS } from '../../utils/constants';
 import DashboardScore from '../DashboardScore';
@@ -16,7 +17,7 @@ import UserDateCell from '../DataGrid/UserDataCell';
 import SelectedRowActionBar from '../DataGrid/SelectedRowActionBar';
 import ImageLoader from '../ImageLoader';
 
-import { GRID_FILTER_TYPE, SORT_ORDER } from '../../utils/types';
+import { GRID_FILTER_TYPE, SORT_ORDER, TaskFormData } from '../../utils/types';
 
 const getGridFilterSelection = ({
   page = 1,
@@ -94,6 +95,10 @@ const PlantsDashboard = () => {
     navigate(`/plants/${rowItem.id}`);
   };
 
+  const createTask = (formData: TaskFormData) => {
+    dispatch(createPlantTasks(formData, selectedRowList));
+    dispatch(getPlantsGridData(getGridFilterSelection(dataGridSelections)));
+  };
   return (
     <>
       <section className="middle-wrapper">
@@ -148,7 +153,7 @@ const PlantsDashboard = () => {
           selectedRowList={selectedRowList}
           stagesLookUp={stagesLookUp}
           assignedToLookUp={assignedToLookUp}
-          handleRecordSave={(formData) => console.log(formData)}
+          handleRecordSave={(formData: TaskFormData) => createTask(formData)}
         />
       )}
     </>

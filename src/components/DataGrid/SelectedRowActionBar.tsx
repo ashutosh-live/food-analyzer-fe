@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import DatePicker from 'react-datepicker';
 
-import { LookUp } from '../../utils/types';
+import { LookUp, TaskFormData } from '../../utils/types';
 
 import ImageLoader from '../ImageLoader';
 import format from 'date-fns/format';
@@ -17,7 +17,7 @@ const validateFormData = ({
   comment,
   assignedTo,
   stage,
-}: FormData) => {
+}: TaskFormData) => {
   if (!dueDate) return false;
 
   if (!assignedTo.value) return false;
@@ -28,13 +28,6 @@ const validateFormData = ({
 
   return true;
 };
-
-interface FormData {
-  dueDate: Date | null;
-  assignedTo: LookUp;
-  stage: LookUp;
-  comment: '';
-}
 
 interface SelectedRowActionBarProp {
   selectedRowList: [];
@@ -49,11 +42,12 @@ const SelectedRowActionBar = ({
   assignedToLookUp,
   handleRecordSave,
 }: SelectedRowActionBarProp) => {
-  const [formData, setFormData] = useState<FormData>({
+  const [formData, setFormData] = useState<TaskFormData>({
     dueDate: new Date(),
     comment: '',
     stage: getDefaultLookUpObject(),
     assignedTo: getDefaultLookUpObject(),
+    selectedRows: [],
   });
 
   const [showSaveButton, setShowSaveButton] = useState(false);
@@ -83,8 +77,10 @@ const SelectedRowActionBar = ({
               />
             </strong>
             <span>
-              <span className="statusHeading">Change Status</span>
-              <span className="statusValue">{formData.stage.label ? formData.stage.label : 'Change Status'}</span>
+              <span className="statusHeading">Status</span>
+              <span className="statusValue">
+                {formData.stage.label ? formData.stage.label : 'Select'}
+              </span>
             </span>
             <div className="dropDown-Menu">
               {stagesLookUp.map((stage, index) => (
@@ -121,13 +117,15 @@ const SelectedRowActionBar = ({
             </strong>
             <span>
               <span className="statusHeading">Assigned To</span>
-              <span className="statusValue">{formData.assignedTo.label
-                ? formData.assignedTo.label
-                : 'Assigned To'}</span>
+              <span className="statusValue">
+                {formData.assignedTo.label
+                  ? formData.assignedTo.label
+                  : 'Select'}
+              </span>
             </span>
             <div className="dropDown-Menu">
               {assignedToLookUp.map((assignedTo, index) => (
-               <div className="optionType" key={index}>
+                <div className="optionType" key={index}>
                   <div className="radio-panel">
                     <input
                       type="radio"
@@ -157,13 +155,15 @@ const SelectedRowActionBar = ({
             />
           </strong>
           <span>
-            <span className="statusHeading">Date</span>
-            <span className="statusValue">{formData.dueDate
-              ? format(formData.dueDate, 'dd-MM-yyyy')
-              : 'Due Date'}</span>
+            <span className="statusHeading">Due Date</span>
+            <span className="statusValue">
+              {formData.dueDate
+                ? format(formData.dueDate, 'dd-MM-yyyy')
+                : 'Due Date'}
+            </span>
           </span>
           <div className="dropDown-Menu flexWidth">
-            <div className="optionType"> 
+            <div className="optionType">
               <DatePicker
                 selected={formData.dueDate}
                 onChange={(date) => onChange('dueDate', date)}
@@ -183,9 +183,12 @@ const SelectedRowActionBar = ({
           </strong>
           <span>
             <span className="statusHeading">Comment</span>
-          </span>  
+            <span className="statusValue">
+              {formData.comment ? formData.comment : 'Enter Here '}
+            </span>
+          </span>
           <div className="dropDown-Menu dropdownBig">
-            <div className="optionType"> 
+            <div className="optionType">
               <div className="textBlock">
                 <textarea
                   name="comment"
