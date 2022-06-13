@@ -570,8 +570,10 @@
         }
     }
     .btnSection-Fixed{  
-        padding:0px;    
-        margin:0px 40px 0 0;    
+        padding: 0px;
+        margin: 0px 40px 0 0;
+        position: absolute;
+        right: 0; 
         a{  
             color: #fff;    
             font-size: 1rem;    
