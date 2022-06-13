@@ -62,7 +62,7 @@ const PlantsDashboard = () => {
   const dataGridSelections =
     useAppSelector((state) => state.dataGrid[PLANT_GRID_SETTINGS.dataGridID]) ||
     {};
-  const stages = useAppSelector((state) => state.plant.stages);
+  const stagesLookUp = useAppSelector((state) => state.plant.stagesLookUp);
   const assignedToLookUp = useAppSelector(
     (state) => state.plant.assignedToLookUp
   );
@@ -93,8 +93,7 @@ const PlantsDashboard = () => {
   const handleRowClick = (rowItem: { id: any }) => {
     navigate(`/plants/${rowItem.id}`);
   };
-  console.log('****');
-  console.log(assignedToLookUp);
+
   return (
     <>
       <section className="middle-wrapper">
@@ -147,8 +146,9 @@ const PlantsDashboard = () => {
       {selectedRowList.length > 0 && (
         <SelectedRowActionBar
           selectedRowList={selectedRowList}
-          stages={stages}
+          stagesLookUp={stagesLookUp}
           assignedToLookUp={assignedToLookUp}
+          handleRecordSave={(formData) => console.log(formData)}
         />
       )}
     </>
