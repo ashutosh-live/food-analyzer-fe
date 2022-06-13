@@ -83,11 +83,12 @@ const SelectedRowActionBar = ({
               />
             </strong>
             <span>
-              {formData.stage.label ? formData.stage.label : 'Change Status'}
+              <span className="statusHeading">Change Status</span>
+              <span className="statusValue">{formData.stage.label ? formData.stage.label : 'Change Status'}</span>
             </span>
-            <ol className="dropDown-Menu">
+            <div className="dropDown-Menu">
               {stagesLookUp.map((stage, index) => (
-                <li key={index}>
+                <div className="optionType" key={index}>
                   <div className="radio-panel">
                     <input
                       type="radio"
@@ -101,9 +102,9 @@ const SelectedRowActionBar = ({
                       {stage.label}
                     </label>
                   </div>
-                </li>
+                </div>
               ))}
-            </ol>
+            </div>
           </li>
         )}
         {assignedToLookUp.length > 0 && (
@@ -119,13 +120,14 @@ const SelectedRowActionBar = ({
               />
             </strong>
             <span>
-              {formData.assignedTo.label
+              <span className="statusHeading">Assigned To</span>
+              <span className="statusValue">{formData.assignedTo.label
                 ? formData.assignedTo.label
-                : 'Assigned To'}
+                : 'Assigned To'}</span>
             </span>
-            <ol className="dropDown-Menu">
+            <div className="dropDown-Menu">
               {assignedToLookUp.map((assignedTo, index) => (
-                <li key={index}>
+               <div className="optionType" key={index}>
                   <div className="radio-panel">
                     <input
                       type="radio"
@@ -141,9 +143,9 @@ const SelectedRowActionBar = ({
                       {assignedTo.label}
                     </label>
                   </div>
-                </li>
+                </div>
               ))}
-            </ol>
+            </div>
           </li>
         )}
         <li>
@@ -155,20 +157,21 @@ const SelectedRowActionBar = ({
             />
           </strong>
           <span>
-            {formData.dueDate
+            <span className="statusHeading">Date</span>
+            <span className="statusValue">{formData.dueDate
               ? format(formData.dueDate, 'dd-MM-yyyy')
-              : 'Due Date'}
+              : 'Due Date'}</span>
           </span>
-          <ol className="dropDown-Menu flexWidth">
-            <li>
+          <div className="dropDown-Menu flexWidth">
+            <div className="optionType"> 
               <DatePicker
                 selected={formData.dueDate}
                 onChange={(date) => onChange('dueDate', date)}
                 placeholderText="Select date"
                 inline
               />
-            </li>
-          </ol>
+            </div>
+          </div>
         </li>
         <li>
           <strong>
@@ -178,9 +181,11 @@ const SelectedRowActionBar = ({
               name="comment-green.svg"
             />
           </strong>
-          <span>Comment</span>
-          <ol className="dropDown-Menu dropdownBig">
-            <li>
+          <span>
+            <span className="statusHeading">Comment</span>
+          </span>  
+          <div className="dropDown-Menu dropdownBig">
+            <div className="optionType"> 
               <div className="textBlock">
                 <textarea
                   name="comment"
@@ -191,8 +196,8 @@ const SelectedRowActionBar = ({
                   placeholder="Write your comment here"
                 />
               </div>
-            </li>
-          </ol>
+            </div>
+          </div>
         </li>
       </ul>
       {showSaveButton && (
