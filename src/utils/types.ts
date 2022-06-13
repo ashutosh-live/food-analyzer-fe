@@ -167,6 +167,6 @@ export interface TaskScoreDetail {
 }
 
 export interface LookUp {
-  value: number;
+  value: number | string;
   label: string;
 }
