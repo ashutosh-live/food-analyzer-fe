@@ -19,7 +19,7 @@ interface PlantDashboardDetail {
   taskScoreList: TaskScoreDetail[];
   plantsFilterOptions: GridFilterOptionsMap;
   plantsGridData: GridData;
-  stages: LookUp[];
+  stagesLookUp: LookUp[];
   assignedToLookUp: LookUp[];
 }
 
@@ -31,7 +31,7 @@ const initialState: PlantDashboardDetail = {
   taskScoreList: [],
   plantsFilterOptions: {},
   plantsGridData: {},
-  stages: [],
+  stagesLookUp: [],
   assignedToLookUp: [],
 };
 
@@ -64,7 +64,7 @@ export const plantSlice = createSlice({
       state.status = SERVICE_STATUS.FAILED;
     },
     stagesSucceeded: (state, action: PayloadAction<[]>) => {
-      state.stages = action.payload;
+      state.stagesLookUp = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     plantScoreSucceeded: (state, action: PayloadAction<TaskScoreDetail[]>) => {
