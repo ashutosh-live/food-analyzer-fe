@@ -2,10 +2,10 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 // import _debounce from 'lodash/debounce';
 
-import { useAppDispatch, useAppSelector } from '../hooks';
-import { getTabPropsValues, updatePlantProp } from '../slices/plantDetail';
-import { SERVICE_STATUS } from '../utils/types';
-import ImageLoader from './ImageLoader';
+import { useAppDispatch, useAppSelector } from '../../hooks';
+import { getTabPropsValues, updatePlantProp } from '../../slices/plantDetail';
+import { SERVICE_STATUS } from '../../utils/types';
+import ImageLoader from './../ImageLoader';
 interface TabPaneProps {
   tabID: string;
   tabProps: Record<string, string>[];
@@ -13,7 +13,7 @@ interface TabPaneProps {
   plantExtractionId: number;
 }
 
-const TabPaneProperties = ({
+const PlantPropertiesForm = ({
   tabID,
   tabProps,
   plantId,
@@ -50,7 +50,7 @@ const TabPaneProperties = ({
       )
     );
   };
-  console.log(tabPropsValues);
+  console.log('I am in new PlantPropertiesForm ', tabPropsValues);
   return (
     <div className="tabsDetail-container">
       <ul className="tabsListing">
@@ -110,4 +110,4 @@ const TabPaneProperties = ({
   );
 };
 
-export default TabPaneProperties;
+export default PlantPropertiesForm;

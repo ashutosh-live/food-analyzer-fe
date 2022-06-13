@@ -77,9 +77,9 @@ const SelectedRowActionBar = ({
               />
             </strong>
             <span>
-              <span className="statusHeading">Change Status</span>
+              <span className="statusHeading">Status</span>
               <span className="statusValue">
-                {formData.stage.label ? formData.stage.label : 'Change Status'}
+                {formData.stage.label ? formData.stage.label : 'Select'}
               </span>
             </span>
             <div className="dropDown-Menu">
@@ -120,7 +120,7 @@ const SelectedRowActionBar = ({
               <span className="statusValue">
                 {formData.assignedTo.label
                   ? formData.assignedTo.label
-                  : 'Assigned To'}
+                  : 'Select'}
               </span>
             </span>
             <div className="dropDown-Menu">
@@ -155,7 +155,7 @@ const SelectedRowActionBar = ({
             />
           </strong>
           <span>
-            <span className="statusHeading">Date</span>
+            <span className="statusHeading">Due Date</span>
             <span className="statusValue">
               {formData.dueDate
                 ? format(formData.dueDate, 'dd-MM-yyyy')
@@ -183,6 +183,9 @@ const SelectedRowActionBar = ({
           </strong>
           <span>
             <span className="statusHeading">Comment</span>
+            <span className="statusValue">
+              {formData.comment ? formData.comment : 'Enter Here '}
+            </span>
           </span>
           <div className="dropDown-Menu dropdownBig">
             <div className="optionType">
