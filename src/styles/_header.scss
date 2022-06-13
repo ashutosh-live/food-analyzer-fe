@@ -352,8 +352,7 @@
             position: relative;
             height: 100px;
             align-items: center;
-            display: flex;
-
+            display: flex;            
             &:after {
                 position: absolute;
                 height: 15px;
@@ -405,6 +404,10 @@
                     letter-spacing: 0;
                     line-height: 20px;
                     display:block; 
+                    max-width: 200px;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;                    
                 }
             }
 
@@ -570,8 +573,10 @@
         }
     }
     .btnSection-Fixed{  
-        padding:0px;    
-        margin:0px 40px 0 0;    
+        padding: 0px;
+        margin: 0px 40px 0 0;
+        position: absolute;
+        right: 0; 
         a{  
             color: #fff;    
             font-size: 1rem;    
