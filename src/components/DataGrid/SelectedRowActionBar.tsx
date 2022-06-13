@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import DatePicker from 'react-datepicker';
 
-import { LookUp } from '../../utils/types';
+import { LookUp, TaskFormData } from '../../utils/types';
 
 import ImageLoader from '../ImageLoader';
 import format from 'date-fns/format';
@@ -17,7 +17,7 @@ const validateFormData = ({
   comment,
   assignedTo,
   stage,
-}: FormData) => {
+}: TaskFormData) => {
   if (!dueDate) return false;
 
   if (!assignedTo.value) return false;
@@ -28,13 +28,6 @@ const validateFormData = ({
 
   return true;
 };
-
-interface FormData {
-  dueDate: Date | null;
-  assignedTo: LookUp;
-  stage: LookUp;
-  comment: '';
-}
 
 interface SelectedRowActionBarProp {
   selectedRowList: [];
@@ -49,11 +42,12 @@ const SelectedRowActionBar = ({
   assignedToLookUp,
   handleRecordSave,
 }: SelectedRowActionBarProp) => {
-  const [formData, setFormData] = useState<FormData>({
+  const [formData, setFormData] = useState<TaskFormData>({
     dueDate: new Date(),
     comment: '',
     stage: getDefaultLookUpObject(),
     assignedTo: getDefaultLookUpObject(),
+    selectedRows: selectedRowList,
   });
 
   const [showSaveButton, setShowSaveButton] = useState(false);

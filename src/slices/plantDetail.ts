@@ -399,7 +399,7 @@ export const updatePlantFuncationlity =
     }
   };
 export const getTabPropsValues =
-  (tabId: string, plantExtractionId: number) =>
+  (tabId: string, plantId: number, plantExtractionId: number) =>
   async (dispatch: AppDispatch) => {
     const params = {
       physicoChemical: false,
@@ -429,6 +429,7 @@ export const getTabPropsValues =
       params.ayurveda = true;
     }
     const response = await PlantDetailService.getPlantProperties(
+      plantId,
       plantExtractionId,
       params
     );
@@ -497,4 +498,5 @@ export const updatePlantProp =
       dispatch(plantPropertySucceeded());
     }
   };
+
 export default plantDetailSlice.reducer;

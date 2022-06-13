@@ -9,7 +9,9 @@ import {
   GridFilterOptionsMap,
   TaskScoreDetail,
   LookUp,
+  TaskFormData,
 } from '../utils/types';
+import { toastNotifyError, toastNotifySucess } from './toast';
 
 // Define a type for the slice state
 interface PlantDashboardDetail {
@@ -94,7 +96,7 @@ export const plantSlice = createSlice({
     plantsGridDataInProgress: (state) => {
       state.errorMsg = '';
       state.successMsg = '';
-      // state.plantsGridData = {};
+      state.plantsGridData = {};
       state.status = SERVICE_STATUS.INPROGRESS;
     },
     assignedToLookUpFailed: (state, action: PayloadAction<string>) => {
@@ -103,6 +105,14 @@ export const plantSlice = createSlice({
     },
     assignedToLookUpSucceeded: (state, action: PayloadAction<[]>) => {
       state.assignedToLookUp = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    createTaskFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    createTaskSucceeded: (state, action: PayloadAction<string>) => {
+      state.successMsg = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
   },
@@ -123,6 +133,8 @@ export const {
   stagesSucceeded,
   assignedToLookUpFailed,
   assignedToLookUpSucceeded,
+  createTaskFailed,
+  createTaskSucceeded,
 } = plantSlice.actions;
 
 // The function below is called a thunk and allows us to perform async logic. It
@@ -175,4 +187,17 @@ export const getAssignedToLookUp = () => async (dispatch: AppDispatch) => {
     dispatch(assignedToLookUpSucceeded(response.data));
   }
 };
+export const createPlantTasks =
+  (taskFormData: TaskFormData) => async (dispatch: AppDispatch) => {
+    console.log(taskFormData);
+    const response = await PlantService.createPlantTasks(taskFormData);
+    if (!response.status) {
+      dispatch(createTaskFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(createTaskSucceeded(response.message));
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
+
 export default plantSlice.reducer;

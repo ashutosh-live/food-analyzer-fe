@@ -23,8 +23,7 @@ const TabPaneProperties = ({
   );
 
   useEffect(() => {
-    dispatch(getTabPropsValues(tabID, plantExtractionId));
-
+    dispatch(getTabPropsValues(tabID, plantId, plantExtractionId));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tabID]);
 
@@ -36,18 +35,22 @@ const TabPaneProperties = ({
   //   }, 100),
   //   []
   // );
-  const handleChange = (propertyName: string, propertyValue: string) => {
+  const handleChange = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     dispatch(
       updatePlantProp(
         tabID,
         plantId,
         plantExtractionId,
-        propertyName,
-        propertyValue
+        event.currentTarget.name,
+        event.currentTarget.value
       )
     );
+    //dispatch(getTabPropsValues(tabID, plantId, plantExtractionId));
+    tabPropsValues[tabID][event.currentTarget.id] = event.currentTarget.value;
   };
-
+  console.log(tabPropsValues);
   return (
     <div className="tabsDetail-container">
       <ul className="tabsListing">
@@ -64,9 +67,7 @@ const TabPaneProperties = ({
                       ? tabPropsValues[tabID][ID]
                       : ''
                   }
-                  onChange={(e) =>
-                    handleChange(e.currentTarget.name, e.currentTarget.value)
-                  }
+                  onChange={(e) => handleChange(e)}
                   // onBlur={(e) =>
                   //   handleChange(
                   //     tabPropsValues[ID],

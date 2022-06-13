@@ -1,4 +1,5 @@
 import { fetcher } from '.';
+import { TaskFormData } from '../utils/types';
 
 export const plantDashboardCount = () =>
   fetcher(`/plants/get-plant-count`, {
@@ -64,3 +65,19 @@ export const assignedToLookUp = () => {
   const data = require('../mock-data/assignedTo.json');
   return { status: true, ...data };
 };
+
+export const createPlantTasks = (taskFormData: TaskFormData) =>
+  fetcher(`/plants/get-plant-list`, {
+    method: 'POST',
+    body: JSON.stringify(taskFormData),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
