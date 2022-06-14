@@ -277,14 +277,13 @@
         border-radius: 16px;
         padding:110px 75px 60px;
         position: relative;        
-        flex: 0 40%;
+        flex: 0 50%;
         margin-left: 30px;  
         @media screen and (max-width:1600px){ 
             padding:70px 70px 40px;            
         } 
         @media screen and (max-width:1440px){ 
-            padding:70px 70px 40px;
-            flex: 0 38%;
+            padding:70px 70px 40px;            
         } 
         @media screen and (max-width:1366px){ 
             padding: 60px 70px 40px;            
