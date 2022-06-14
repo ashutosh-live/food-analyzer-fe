@@ -69,7 +69,7 @@ const VerifyOtp = () => {
             value !== inputResetPassword.confirmPassword
           ) {
             stateObj['confirmPassword'] =
-              'Password and confirm password does not match.';
+              'Password and confirm password does not match';
           } else {
             stateObj['confirmPassword'] = inputResetPassword.confirmPassword
               ? ''
@@ -84,13 +84,13 @@ const VerifyOtp = () => {
 
         case 'confirmPassword':
           if (!value) {
-            stateObj['confirmPassword'] = 'Please enter confirm password.';
+            stateObj['confirmPassword'] = 'Please enter confirm password';
           } else if (
             inputResetPassword.newPassword &&
             value !== inputResetPassword.newPassword
           ) {
             stateObj['confirmPassword'] =
-              'Password and confirm password does not match.';
+              'Password and confirm password does not matc';
           }
           if (inputResetPassword.otp) {
             stateObj['otp'] = '';
