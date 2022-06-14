@@ -51,7 +51,7 @@ const ChangeProfilePassword = () => {
             value !== inputPassword.confirmPassword
           ) {
             stateObj['confirmPassword'] =
-              'Password and confirm password does not match.';
+              'Password and confirm password does not match';
           } else {
             stateObj['confirmPassword'] = inputPassword.confirmPassword
               ? ''
@@ -66,13 +66,13 @@ const ChangeProfilePassword = () => {
 
         case 'confirmPassword':
           if (!value) {
-            stateObj['confirmPassword'] = 'Please enter confirm password.';
+            stateObj['confirmPassword'] = 'Please enter confirm password';
           } else if (
             inputPassword.newPassword &&
             value !== inputPassword.newPassword
           ) {
             stateObj['confirmPassword'] =
-              'Password and confirm password does not match.';
+              'Password and confirm password does not match';
           }
           if (inputPassword.currentPassword) {
             stateObj['currentPassword'] = '';
@@ -97,7 +97,7 @@ const ChangeProfilePassword = () => {
         isEmptyFound = true;
         setPasswordError((prevState) => ({
           ...prevState,
-          [key]: `Please enter ${errMsg[0]} ${errMsg[1].toLowerCase()}.`,
+          [key]: `Please enter ${errMsg[0]} ${errMsg[1].toLowerCase()}`,
         }));
       }
     });

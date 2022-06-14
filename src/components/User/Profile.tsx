@@ -83,7 +83,7 @@ const Profile = () => {
         case 'phone':
           const validPhone = validatePhone(value);
           if (!value) {
-            stateObj['phone'] = 'Please enter phone number.';
+            stateObj['phone'] = 'Please enter phone number';
           } else if (!validPhone.isValidPhone) {
             stateObj['phone'] = validPhone.phoneError;
           }
@@ -92,7 +92,7 @@ const Profile = () => {
         case 'address':
           const validAddress = validateAddress(value);
           if (!value) {
-            stateObj['address'] = 'Please enter address.';
+            stateObj['address'] = 'Please enter address';
           } else if (!validAddress.isAddressValid) {
             stateObj['address'] = validAddress.addressError;
           }
