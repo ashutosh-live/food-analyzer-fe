@@ -189,7 +189,7 @@ export const getAssignedToLookUp = () => async (dispatch: AppDispatch) => {
   }
 };
 export const createPlantTasks =
-  (taskFormData: TaskFormData, selectedRowList: []) =>
+  (taskFormData: TaskFormData, selectedRowList: [], callback: VoidFunction) =>
   async (dispatch: AppDispatch) => {
     taskFormData.selectedRows = selectedRowList;
     taskFormData.dueDate = getTime(taskFormData.dueDate);
@@ -213,6 +213,7 @@ export const createPlantTasks =
       dispatch(toastNotifyError(response.message));
     } else {
       dispatch(createTaskSucceeded(response.message));
+      callback();
       dispatch(toastNotifySucess(response.message));
     }
   };

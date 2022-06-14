@@ -6,7 +6,10 @@ export const plantDashboardCount = () =>
     method: 'GET',
   })
     .then((response) => response.json())
-    .then((data) => data)
+    .then((data) => {
+      console.log(data);
+      return data;
+    })
     .catch((error) => {
       console.error('Error:', error);
       return {
