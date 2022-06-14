@@ -56,19 +56,47 @@ export const plantsGridData = (filters: []) =>
       };
     });
 
-export const plantStagesLookUp = () => {
-  const data = require('../mock-data/stagesLookUp.json');
-  return { status: true, ...data };
-};
+// export const plantStagesLookUp = () => {
+//   const data = require('../mock-data/stagesLookUp.json');
+//   return { status: true, ...data };
+// };
+export const plantStagesLookUp = () =>
+  fetcher(`/plants/status-list`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
 
-export const assignedToLookUp = () => {
-  const data = require('../mock-data/assignedTo.json');
-  return { status: true, ...data };
-};
+// export const assignedToLookUp = () => {
+//   const data = require('../mock-data/assignedTo.json');
+//   return { status: true, ...data };
+// };
+export const assignedToLookUp = () =>
+  fetcher(`/plants/assinged-to-list`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
 
-export const createPlantTasks = (taskFormData: TaskFormData) =>
-  fetcher(`/plants/get-plant-list`, {
-    method: 'POST',
+export const createPlantTasks = (taskFormData: TaskFormData[]) =>
+  fetcher(`/plants/update-task`, {
+    method: 'PUT',
     body: JSON.stringify(taskFormData),
   })
     .then((response) => response.json())

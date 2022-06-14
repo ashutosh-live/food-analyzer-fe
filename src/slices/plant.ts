@@ -195,7 +195,7 @@ export const createPlantTasks =
     taskFormData.dueDate = getTime(taskFormData.dueDate);
 
     const taskData = {
-      plantId: '',
+      plantId: 0,
       assignedTo: taskFormData['assignedTo'].value,
       stage: taskFormData['stage'].value,
       comment: taskFormData.comment,
@@ -207,9 +207,7 @@ export const createPlantTasks =
       taskDataArr.push({ ...taskData, plantId: rowData.id });
     });
 
-    console.log(taskDataArr);
-
-    const response = await PlantService.createPlantTasks(taskFormData);
+    const response = await PlantService.createPlantTasks(taskDataArr);
     if (!response.status) {
       dispatch(createTaskFailed(response.message));
       dispatch(toastNotifyError(response.message));
