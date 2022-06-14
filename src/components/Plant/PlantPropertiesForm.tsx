@@ -29,7 +29,8 @@ const PlantPropertiesForm = ({
   });
 
   useEffect(() => {
-    dispatch(getTabPropsValues(tabID, plantId, plantExtractionId));
+    if (plantExtractionId)
+      dispatch(getTabPropsValues(tabID, plantId, plantExtractionId));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tabID, plantExtractionId]);
 
