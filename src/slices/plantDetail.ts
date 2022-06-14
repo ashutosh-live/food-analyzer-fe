@@ -486,16 +486,17 @@ export const updatePlantProp =
   (
     propertyType: string,
     plantId: number,
-    plantPartId: number,
+    plantExtractionId: number,
     propertyName: string,
-    propertyValue: string
+    propertyValue: string,
+    callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
     dispatch(plantPropertyInProgress());
     const response = await PlantDetailService.updatePlantProp(
       propertyType,
       plantId,
-      plantPartId,
+      plantExtractionId,
       propertyName,
       propertyValue
     );
@@ -503,6 +504,7 @@ export const updatePlantProp =
       dispatch(plantPropertyFailed(response.message));
     } else {
       dispatch(plantPropertySucceeded());
+      callback();
     }
   };
 
