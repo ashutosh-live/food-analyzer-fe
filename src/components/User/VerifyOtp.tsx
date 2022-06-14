@@ -90,7 +90,7 @@ const VerifyOtp = () => {
             value !== inputResetPassword.newPassword
           ) {
             stateObj['confirmPassword'] =
-              'Password and confirm password does not matc';
+              'Password and confirm password does not match';
           }
           if (inputResetPassword.otp) {
             stateObj['otp'] = '';
