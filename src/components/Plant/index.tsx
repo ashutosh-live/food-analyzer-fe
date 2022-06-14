@@ -75,13 +75,16 @@ const PlantsDashboard = () => {
 
   useEffect(() => {
     // Update the document title using the browser API
+    getPlantDashboard();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const getPlantDashboard = () => {
     dispatch(getPlantScoreList());
     dispatch(getPlantFilters());
     dispatch(getPlantsGridData(getGridFilterSelection(dataGridSelections)));
     dispatch(getPlantStages());
     dispatch(getAssignedToLookUp());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  };
 
   const handleToggle = () => {
     setActive(!isActive);
@@ -96,8 +99,14 @@ const PlantsDashboard = () => {
   };
 
   const createTask = (formData: TaskFormData) => {
-    dispatch(createPlantTasks(formData, selectedRowList));
-    dispatch(getPlantsGridData(getGridFilterSelection(dataGridSelections)));
+    setSelectedRowList([]);
+    dispatch(
+      createPlantTasks(formData, selectedRowList, () => {
+        getPlantDashboard();
+      })
+    );
+
+    console.log(taskScoreList);
   };
   return (
     <>
