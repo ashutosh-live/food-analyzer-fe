@@ -127,6 +127,7 @@ export interface PlantData {
   comments: string;
   status: number;
   plantsImages: ImageData[];
+  currentStatus: number;
 }
 
 export interface PlantFunctionality {

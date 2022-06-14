@@ -8,6 +8,7 @@ import {
   savePlantImages,
   setDefaultPlantImage,
   deletePlantImage,
+  updatePlantStatus,
 } from '../../slices/plantDetail';
 
 import ImageLoader from '../ImageLoader';
@@ -102,6 +103,9 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
     dispatch(deletePlantImage(imageId, callback));
   };
 
+  const markComplete = () => {
+    dispatch(updatePlantStatus(plantId));
+  };
   if (!plantsData || !plantsData.commonName) return <div />;
 
   return (
@@ -127,9 +131,15 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
             <h1>{plantsData.commonName || ''}</h1>
             <div className="rightPanel">
               <ul className="action-btn">
-                <li>
-                  <Link to="javascript:void(0);">Mark complete</Link>
-                </li>
+                {plantsData.currentStatus != 1 &&
+                  plantsData.currentStatus != 8 && (
+                    <li>
+                      <Link to="#" onClick={markComplete}>
+                        Mark complete
+                      </Link>
+                    </li>
+                  )}
+
                 <li>
                   <Link to="#" className="active" onClick={saveRecord}>
                     Save record
