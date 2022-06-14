@@ -79,7 +79,7 @@ export const validateAddress = (address: string) => {
   let addressError = '';
   let isAddressValid = false;
 
-  if (addresslength < 5 || addresslength > 250) {
+  if (addresslength < 6 || addresslength > 250) {
     addressError =
       'Address length should be more than 5 character and less than 250 character';
   } else {
