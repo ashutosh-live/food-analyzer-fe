@@ -78,24 +78,24 @@ export const plantStagesLookUp = () =>
       };
     });
 
-export const assignedToLookUp = () => {
-  const data = require('../mock-data/assignedTo.json');
-  return { status: true, ...data };
-};
-// export const assignedToLookUp = () =>
-//   fetcher(`/plants/assinged-to-list`, {
-//     method: 'GET',
-//   })
-//     .then((response) => response.json())
-//     .then((data) => data)
-//     .catch((error) => {
-//       console.error('Error:', error);
-//       return {
-//         status: false,
-//         data: [],
-//         message: error,
-//       };
-//     });
+// export const assignedToLookUp = () => {
+//   const data = require('../mock-data/assignedTo.json');
+//   return { status: true, ...data };
+// };
+export const assignedToLookUp = () =>
+  fetcher(`/plants/assinged-to-list`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
 
 export const createPlantTasks = (taskFormData: TaskFormData[]) =>
   fetcher(`/plants/update-task`, {

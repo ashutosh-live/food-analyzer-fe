@@ -74,7 +74,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     currentStatus_QualityReviewCompleted: 'btn-complete',
     currentStatus_SupervisorReviewPending: 'btn-pending',
     currentStatus_SupervisorReviewCompleted: 'btn-complete',
-    currentStatus_Rework: 'btn-rework',
+    currentStatus_ReworkPending: 'btn-rework-pending',
   },
   rowSelectSettingList: [
     {

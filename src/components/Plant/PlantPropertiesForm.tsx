@@ -27,7 +27,7 @@ const PlantPropertiesForm = ({
   useEffect(() => {
     dispatch(getTabPropsValues(tabID, plantId, plantExtractionId));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tabID]);
+  }, [tabID, plantExtractionId]);
 
   // const handleChange = useCallback(
   //   _debounce((propertyName: string, propertyValue: string) => {
@@ -80,7 +80,7 @@ const PlantPropertiesForm = ({
                 <textarea
                   key={ID}
                   name={DbName}
-                  defaultValue={
+                  value={
                     tabPropsValues[tabID] && tabPropsValues[tabID][ID]
                       ? tabPropsValues[tabID][ID]
                       : ''
