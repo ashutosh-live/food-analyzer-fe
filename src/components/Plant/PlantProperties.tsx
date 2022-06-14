@@ -44,7 +44,7 @@ const PlantProperties = ({ plantId }: PlantPropertiesProps) => {
   );
 
   useEffect(() => {
-    console.info('PlantProperties:plantId = ', plantId);
+    // console.info('PlantProperties:plantId = ', plantId);
     const {
       primaryBubbleList: updatedPrimaryBubbleList,
       bubbles: updatedBubbles,
