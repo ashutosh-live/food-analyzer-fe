@@ -127,7 +127,6 @@ const AdditivesDashboard = () => {
           onAttrChange={handleGridAttrChange}
           selectedRowList={selectedRowList}
           onRowsSelect={(rowList) => {
-            console.log(rowList);
             setSelectedRowList(rowList);
           }}
           // onRowEdit={(rowID) => {}}
