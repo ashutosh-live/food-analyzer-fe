@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 // import _debounce from 'lodash/debounce';
 
@@ -37,9 +37,14 @@ const PlantPropertiesForm = ({
   //   }, 100),
   //   []
   // );
+
+  const [activeTabPropId, setActiveTabPropId] = useState('');
+
   const handleChange = (
-    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    ID: string
   ) => {
+    setActiveTabPropId(ID);
     dispatch(
       updatePlantProp(
         tabID,
@@ -59,16 +64,17 @@ const PlantPropertiesForm = ({
             <li key={ID}>
               <label>
                 {Label}
-                {progressStatus === SERVICE_STATUS.INPROGRESS && (
-                  <strong id={DbName}>
-                    <ImageLoader
-                      className="imgFirst"
-                      name="spin.svg"
-                      alt=""
-                      title=""
-                    />
-                  </strong>
-                )}
+                {progressStatus === SERVICE_STATUS.INPROGRESS &&
+                  activeTabPropId === ID && (
+                    <strong id={DbName}>
+                      <ImageLoader
+                        className="imgFirst"
+                        name="spin.svg"
+                        alt=""
+                        title=""
+                      />
+                    </strong>
+                  )}
               </label>
               {Type === 'textarea' && (
                 <textarea
@@ -80,7 +86,7 @@ const PlantPropertiesForm = ({
                       : ''
                   }
                   //onChange={(e) => handleChange(e)}
-                  onBlur={(e) => handleChange(e)}
+                  onBlur={(e) => handleChange(e, ID)}
                 ></textarea>
               )}
               {Type === 'number' && (
