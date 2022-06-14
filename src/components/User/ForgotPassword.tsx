@@ -64,8 +64,8 @@ const ForgotPassword = () => {
           <form className="loginSection" onSubmit={handleSubmit}>
             <h2 className="loginHead">Forgot Password?</h2>
             <p className="forgotInfo">
-              Please, enter your email address, you will receive a link to
-              create a new password via email.
+              Please enter your email address, you will receive a link to a new
+              a new password via email.
             </p>
             <ul className="login-form">
               <li>

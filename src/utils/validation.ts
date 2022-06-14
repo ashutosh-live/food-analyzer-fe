@@ -13,19 +13,20 @@ export const validatePassword = (password: string) => {
 
   let passwordErrorMsg = '';
   let isValidPassword = false;
+  const message = `At least 6 characters, 1 letter, 1 digit and 1 special character(@$.!%*#?&).`;
 
   if (passwordLength === 0) {
-    passwordErrorMsg = 'Please enter Password.';
+    passwordErrorMsg = 'Please enter password.';
   } else if (whiteSpacePassword) {
     passwordErrorMsg = 'Empty spaces are not allowed';
   } else if (!alphabetPassword) {
-    passwordErrorMsg = 'At least one Alphabet';
+    passwordErrorMsg = message;
   } else if (!digitsPassword) {
-    passwordErrorMsg = 'At least one digit';
+    passwordErrorMsg = message;
   } else if (!specialCharPassword) {
-    passwordErrorMsg = 'At least one Special Character @$.!%*#?&';
+    passwordErrorMsg = message;
   } else if (!minLengthPassword) {
-    passwordErrorMsg = 'At least minumum 6 characters';
+    passwordErrorMsg = message;
   } else {
     isValidPassword = true;
   }
@@ -95,7 +96,7 @@ export const validateOTP = (otp: string) => {
   if (!otp) {
     otpError = 'Please enter OTP';
   } else if (!otpRegex.test(otp)) {
-    otpError = 'Invalid OTP, 6 digits required';
+    otpError = 'Invalid OTP; 6 digits required';
   } else {
     isValidOtp = true;
   }

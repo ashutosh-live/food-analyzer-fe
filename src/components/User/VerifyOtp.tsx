@@ -1,6 +1,10 @@
 import { useState } from 'react';
 
-import { clearError, forgotPassword, resetPassword } from '../../slices/password';
+import {
+  clearError,
+  forgotPassword,
+  resetPassword,
+} from '../../slices/password';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 
 import Copyright from '../Copyright';
@@ -103,17 +107,24 @@ const VerifyOtp = () => {
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
 
-    const otp = data.get('otp') as string;
-    const newPassword = data.get('newPassword') as string;
-    const confirmPassword = data.get('confirmPassword') as string;
-    const resetDetails = {
-      email,
-      otp,
-      newPassword,
-      confirmPassword,
-    };
+    const resetDetails = { email, ...inputResetPassword };
+    let isEmptyFound = false;
+
+    Object.keys(inputResetPassword).map(function (key) {
+      const errMsg = key.split(/(?=[A-Z])/);
+      if (!inputResetPassword[key]) {
+        isEmptyFound = true;
+        setResetPasswordError((prevState) => ({
+          ...prevState,
+          [key]: `Please enter ${errMsg[0]} ${
+            typeof errMsg[1] != 'undefined' ? errMsg[1].toLowerCase() : ''
+          }`,
+        }));
+      }
+    });
+
+    if (isEmptyFound) return false;
 
     if (
       resetPasswordError.otp ||
@@ -154,7 +165,6 @@ const VerifyOtp = () => {
           </p>
           <ul className="login-form">
             <li>
-              {/* <label htmlFor="otp">Enter OTP</label> */}
               <input
                 type="number"
                 name="otp"
@@ -172,7 +182,6 @@ const VerifyOtp = () => {
               )}
             </li>
             <li>
-              {/* <label htmlFor="newPasssword">New Password</label> */}
               <input
                 type="text"
                 name="newPassword"
@@ -190,11 +199,10 @@ const VerifyOtp = () => {
               )}
             </li>
             <li>
-              {/* <label htmlFor="confirmPassword">Confirm Password</label> */}
               <input
                 type="text"
                 name="confirmPassword"
-                placeholder="Re-enter New Password"
+                placeholder="Confirm Password"
                 onChange={onInputPasswordChange}
                 onBlur={validateResetPassInput}
                 className={

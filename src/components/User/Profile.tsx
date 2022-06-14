@@ -22,10 +22,10 @@ const Profile = () => {
   );
 
   const [inputProfile, setInputProfile] = useState({
-    firstName: '',
-    lastName: '',
-    phone: '',
-    address: '',
+    firstName: userDetails?.firstName || '',
+    lastName: userDetails?.lastName || '',
+    phone: userDetails?.phone || '',
+    address: userDetails?.address || '',
   });
 
   const [profileError, setProfileError] = useState({
@@ -40,7 +40,10 @@ const Profile = () => {
       | React.ChangeEvent<HTMLInputElement>
       | React.ChangeEvent<HTMLTextAreaElement>
   ) => {
-    const { name, value } = event.target;
+    const { name } = event.target;
+    let { value } = event.target;
+    value = value.trim();
+
     setInputProfile((prev) => ({ ...prev, [name]: value }));
     validateProfileInput(event);
   };
@@ -51,7 +54,10 @@ const Profile = () => {
       | React.ChangeEvent<HTMLTextAreaElement>
       | React.FocusEvent<HTMLInputElement>
   ) => {
-    const { name, value } = event.target;
+    const { name } = event.target;
+    let { value } = event.target;
+    value = value.trim();
+
     setProfileError((prev) => {
       const stateObj = { ...prev, [name]: '' };
 
@@ -106,13 +112,6 @@ const Profile = () => {
 
   const handleProfileUpdate = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const userDetails = {
-      firstName: data.get('firstName') as string,
-      lastName: data.get('lastName') as string,
-      phone: data.get('phone') as number | string,
-      address: data.get('address') as string,
-    };
     setShowAvatarBar(false);
 
     if (
@@ -124,7 +123,7 @@ const Profile = () => {
     ) {
       return false;
     }
-    dispatch(updateProfile(userDetails));
+    dispatch(updateProfile(inputProfile));
   };
 
   const avatarList = useMemo(() => {
