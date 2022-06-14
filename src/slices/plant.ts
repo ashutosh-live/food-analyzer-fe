@@ -213,8 +213,8 @@ export const createPlantTasks =
       dispatch(toastNotifyError(response.message));
     } else {
       dispatch(createTaskSucceeded(response.message));
-      callback();
       dispatch(toastNotifySucess(response.message));
+      callback();
     }
   };
 
