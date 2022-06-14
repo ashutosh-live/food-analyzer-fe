@@ -25,7 +25,7 @@ const App = () => (
         <Route path="/" element={<Navigate to="/plants" replace />} />
         <Route path="/plants/:plantId" element={<PlantWrapper />} />
         <Route path="/plants" element={<PlantsDashboard />} />
-        <Route path="/additive/:additiveId" element={<AdditiveWrapper />} />
+        <Route path="/additives/:additiveId" element={<AdditiveWrapper />} />
         <Route path="/additives" element={<AdditivesDashboard />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="*" element={<NotFound />} />

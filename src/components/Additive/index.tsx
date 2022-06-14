@@ -87,7 +87,7 @@ const AdditivesDashboard = () => {
   };
 
   const handleRowClick = (rowItem) => {
-    navigate(`/additive/${rowItem.id}`);
+    navigate(`/additives/${rowItem.id}`);
   };
 
   return (
