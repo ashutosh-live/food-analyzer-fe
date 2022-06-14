@@ -156,7 +156,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     commonName: {
       label: 'Common Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
-      sortable: true,
+      sortable: false,
     },
     scientificName: {
       label: 'Scientific Name',
@@ -222,12 +222,10 @@ export const PLANT_FUNCTIONALITY_GRID_SETTINGS: GridSettings = {
     source: {
       label: 'Source',
       columnType: GRID_COLUMN_TYPE.TEXT,
-      sortKey: 'Source',
     },
     sourceLink: {
       label: 'Source Link',
       columnType: GRID_COLUMN_TYPE.TEXT,
-      sortKey: 'assignedTo',
     },
     comment: {
       label: 'Comment',

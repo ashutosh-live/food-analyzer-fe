@@ -8,11 +8,16 @@ type TaskScoreCardProps = {
   cardStatus: string;
   cardIcon: string;
   cardScore: number;
+  active: string;
+  handleScoreClick: VoidFunction;
   //cardProgress: string | number;
 };
 
 type DashboardScoreProps = {
   taskScoreList: TaskScoreDetail[];
+  handleScoreClick: (
+    taskScore: TaskScoreDetail | Record<string, never>
+  ) => void;
 };
 
 const TaskScoreCard = ({
@@ -21,8 +26,13 @@ const TaskScoreCard = ({
   cardIcon,
   //cardProgress,
   cardScore,
+  active,
+  handleScoreClick,
 }: TaskScoreCardProps) => (
-  <div className={`blockSection ${cardType}`}>
+  <div
+    className={`blockSection ${active} ${cardType}`}
+    onClick={handleScoreClick}
+  >
     <div className="block-first">
       <div className="iconSet">
         <ImageLoader className="imgFirst img-fluid" name={cardIcon} />
@@ -46,7 +56,11 @@ const TaskScoreCard = ({
   </div>
 );
 
-const DashboardScore = ({ taskScoreList }: DashboardScoreProps) => (
+const DashboardScore = ({
+  taskScoreList,
+  handleScoreClick,
+  selectedScore,
+}: DashboardScoreProps) => (
   <div className="dashboard-bar">
     {TASK_STATUS_LIST.map(({ ID, STATUS, TYPE, ICON }) => {
       const dataItem = taskScoreList.find(({ statusId }) => statusId === ID);
@@ -57,6 +71,12 @@ const DashboardScore = ({ taskScoreList }: DashboardScoreProps) => (
           cardStatus={STATUS}
           cardIcon={ICON}
           cardScore={dataItem?.count || 0}
+          active={selectedScore?.value?.value === ID ? 'active' : ''}
+          handleScoreClick={() =>
+            handleScoreClick(
+              selectedScore?.value?.value === ID ? {} : dataItem || {}
+            )
+          }
           //cardProgress={dataItem?.percentage || 0}
         />
       );

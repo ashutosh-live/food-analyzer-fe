@@ -76,6 +76,9 @@ const getDefaultSelections = () => ({
   sortOrder: SORT_ORDER.NONE,
 });
 
+let searchColumnList: GridFilter[] = [];
+let filterColumnList: GridFilter[] = [];
+
 const DataGrid = ({
   dataGridSettings: {
     dataGridID,
@@ -104,11 +107,6 @@ const DataGrid = ({
 }: DataGridProps) => {
   const dispatch = useAppDispatch();
 
-  const { searchColumnList, filterColumnList } = computeFilters(
-    filterList,
-    filterOptionsMap
-  );
-
   const {
     page,
     pageNums,
@@ -120,6 +118,10 @@ const DataGrid = ({
   } = useAppSelector((state) => state.dataGrid[dataGridID] || {});
 
   useEffect(() => {
+    const computedFilters = computeFilters(filterList, filterOptionsMap);
+    searchColumnList = computedFilters.searchColumnList;
+    filterColumnList = computedFilters.filterColumnList;
+
     if (!page || clearSettingsOnReload) {
       dispatchUpdatedSelections(getDefaultSelections());
     }
@@ -151,11 +153,14 @@ const DataGrid = ({
   const toggleFilters = () =>
     dispatchUpdatedSelections({ showFilters: !showFilters });
 
-  const handleSearch = useCallback(
-    _debounce((updatedSearchString: string) => {
-      dispatchUpdatedSelections({ searchString: updatedSearchString, page: 1 });
-      onRowsSelect && onRowsSelect([]);
+  const handleSearch = (updatedSearchString: string) => {
+    dispatchUpdatedSelections({ searchString: updatedSearchString, page: 1 });
+    onRowsSelect && onRowsSelect([]);
+    handleSearchCallback(updatedSearchString);
+  };
 
+  const handleSearchCallback = useCallback(
+    _debounce((updatedSearchString) => {
       onAttrChange({
         selectedFilters,
         searchString: updatedSearchString,
@@ -163,8 +168,8 @@ const DataGrid = ({
         page: 1,
         ...(sortKey ? { sortKey, sortOrder } : {}),
       });
-    }, 100),
-    []
+    }, 500),
+    [selectedFilters, sortKey, sortOrder, searchColumnList]
   );
 
   const handlePageChange = (updatedPage: number) => {

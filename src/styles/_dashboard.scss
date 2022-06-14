@@ -307,6 +307,12 @@
             &.researchPending {
                 background-color: #F8F6FF;
 
+                &.active {
+                    box-shadow: 0px 0px 0px 2px #bdceff inset;
+                    -webkit-box-shadow: 0px 0px 0px 2px #bdceff inset;
+                    -moz-box-shadow: 0px 0px 0px 2px #bdceff inset;
+                }
+    
                 .block-first {
                     .iconSet {
                         background: #9279FF;
@@ -322,7 +328,12 @@
 
             &.researchComplete {
                 background-color: #F8FEEB;
-
+                &.active {
+                    box-shadow: 0px 0px 0px 2px #bdceff inset;
+                    -webkit-box-shadow: 0px 0px 0px 2px #bdceff inset;
+                    -moz-box-shadow: 0px 0px 0px 2px #bdceff inset;
+                }
+    
                 .block-first {
                     .iconSet {
                         background: #6EB724;
@@ -338,7 +349,12 @@
 
             &.reworkPending {
                 background-color: #FFF3F6;
-
+                &.active {
+                    box-shadow: 0px 0px 0px 2px #bdceff inset;
+                    -webkit-box-shadow: 0px 0px 0px 2px #bdceff inset;
+                    -moz-box-shadow: 0px 0px 0px 2px #bdceff inset;
+                }
+    
                 .block-first {
                     .iconSet {
                         background: #EB557B;
