@@ -13,10 +13,10 @@ export const validatePassword = (password: string) => {
 
   let passwordErrorMsg = '';
   let isValidPassword = false;
-  const message = `At least 6 characters, 1 letter, 1 digit and 1 special character(@$.!%*#?&).`;
+  const message = `At least 6 characters, 1 letter, 1 digit and 1 special character(@$.!%*#?&)`;
 
   if (passwordLength === 0) {
-    passwordErrorMsg = 'Please enter password.';
+    passwordErrorMsg = 'Please enter password';
   } else if (whiteSpacePassword) {
     passwordErrorMsg = 'Empty spaces are not allowed';
   } else if (!alphabetPassword) {
@@ -79,7 +79,7 @@ export const validateAddress = (address: string) => {
   let addressError = '';
   let isAddressValid = false;
 
-  if (addresslength < 5 || addresslength > 250) {
+  if (addresslength < 6 || addresslength > 250) {
     addressError =
       'Address length should be more than 5 character and less than 250 character';
   } else {

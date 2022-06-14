@@ -65,7 +65,7 @@ const ForgotPassword = () => {
             <h2 className="loginHead">Forgot Password?</h2>
             <p className="forgotInfo">
               Please enter your email address, you will receive a link to a new
-              a new password via email.
+              password via email.
             </p>
             <ul className="login-form">
               <li>

@@ -67,8 +67,14 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
   limit: 50,
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
-    currentStatus_Pending: 'btn-pending',
+    currentStatus_ResearchPending: 'btn-pending',
     currentStatus_Unassigned: 'btn-unassigned',
+    currentStatus_ResearchCompleted: 'btn-complete',
+    currentStatus_QualityReviewPending: 'btn-pending',
+    currentStatus_QualityReviewCompleted: 'btn-complete',
+    currentStatus_SupervisorReviewPending: 'btn-pending',
+    currentStatus_SupervisorReviewCompleted: 'btn-complete',
+    currentStatus_Rework: 'btn-rework',
   },
   rowSelectSettingList: [
     {

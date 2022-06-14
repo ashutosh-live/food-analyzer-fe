@@ -193,7 +193,21 @@ export const createPlantTasks =
   async (dispatch: AppDispatch) => {
     taskFormData.selectedRows = selectedRowList;
     taskFormData.dueDate = getTime(taskFormData.dueDate);
-    const response = await PlantService.createPlantTasks(taskFormData);
+
+    const taskData = {
+      plantId: 0,
+      assignedTo: taskFormData['assignedTo'].value,
+      stage: taskFormData['stage'].value,
+      comment: taskFormData.comment,
+      dueDate: taskFormData.dueDate,
+    };
+
+    const taskDataArr = [];
+    taskFormData.selectedRows.map((rowData) => {
+      taskDataArr.push({ ...taskData, plantId: rowData.id });
+    });
+
+    const response = await PlantService.createPlantTasks(taskDataArr);
     if (!response.status) {
       dispatch(createTaskFailed(response.message));
       dispatch(toastNotifyError(response.message));
