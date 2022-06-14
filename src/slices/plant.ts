@@ -97,7 +97,7 @@ export const plantSlice = createSlice({
     plantsGridDataInProgress: (state) => {
       state.errorMsg = '';
       state.successMsg = '';
-      state.plantsGridData = {};
+      // state.plantsGridData = {};
       state.status = SERVICE_STATUS.INPROGRESS;
     },
     assignedToLookUpFailed: (state, action: PayloadAction<string>) => {

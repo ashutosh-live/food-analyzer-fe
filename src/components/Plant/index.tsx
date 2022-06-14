@@ -10,6 +10,8 @@ import {
   getAssignedToLookUp,
   createPlantTasks,
 } from '../../slices/plant';
+import { setGridSelections } from '../../slices/dataGrid';
+
 import { PLANT_GRID_SETTINGS } from '../../utils/constants';
 import DashboardScore from '../DashboardScore';
 import DataGrid, { computeFilters } from '../DataGrid';
@@ -17,7 +19,12 @@ import UserDateCell from '../DataGrid/UserDataCell';
 import SelectedRowActionBar from '../DataGrid/SelectedRowActionBar';
 import ImageLoader from '../ImageLoader';
 
-import { GRID_FILTER_TYPE, SORT_ORDER, TaskFormData } from '../../utils/types';
+import {
+  GRID_FILTER_TYPE,
+  SORT_ORDER,
+  TaskFormData,
+  TaskScoreDetail,
+} from '../../utils/types';
 
 const getGridFilterSelection = ({
   page = 1,
@@ -75,22 +82,20 @@ const PlantsDashboard = () => {
 
   useEffect(() => {
     // Update the document title using the browser API
-    getPlantDashboard();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  const getPlantDashboard = () => {
     dispatch(getPlantScoreList());
-    dispatch(getPlantFilters());
     dispatch(getPlantsGridData(getGridFilterSelection(dataGridSelections)));
+    dispatch(getPlantFilters());
     dispatch(getPlantStages());
     dispatch(getAssignedToLookUp());
-  };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleToggle = () => {
     setActive(!isActive);
   };
 
   const handleGridAttrChange = (val) => {
+    console.log(val);
     dispatch(getPlantsGridData(getGridFilterSelection(val)));
   };
 
@@ -98,15 +103,42 @@ const PlantsDashboard = () => {
     navigate(`/plants/${rowItem.id}`);
   };
 
+  const handleScoreClick = ({
+    statusId: value,
+    statusName: label,
+  }: TaskScoreDetail | Record<string, never>) => {
+    const { dataGridID, paginationLimit = 5, limit = 10 } = PLANT_GRID_SETTINGS;
+    const updatedSelections = {
+      ...dataGridSelections,
+      page: 1,
+      selectedFilters: {
+        ...(dataGridSelections.selectedFilters || {}),
+        currentStatus: {
+          type: GRID_FILTER_TYPE.SELECT,
+          value: value ? { value, label } : null,
+        },
+      },
+    };
+    dispatch(getPlantsGridData(getGridFilterSelection(updatedSelections)));
+
+    dispatch(
+      setGridSelections({
+        dataGridID,
+        paginationLimit,
+        limit,
+        updatedSelections,
+      })
+    );
+  };
+
   const createTask = (formData: TaskFormData) => {
     setSelectedRowList([]);
     dispatch(
       createPlantTasks(formData, selectedRowList, () => {
-        getPlantDashboard();
+        dispatch(getPlantScoreList());
+        dispatch(getPlantsGridData(getGridFilterSelection(dataGridSelections)));
       })
     );
-
-    console.log(taskScoreList);
   };
   return (
     <>
@@ -132,7 +164,15 @@ const PlantsDashboard = () => {
                   </Link>
                 </div>
               </div>
-              {isActive && <DashboardScore taskScoreList={taskScoreList} />}
+              {isActive && (
+                <DashboardScore
+                  taskScoreList={taskScoreList}
+                  handleScoreClick={handleScoreClick}
+                  selectedScore={
+                    dataGridSelections?.selectedFilters?.currentStatus
+                  }
+                />
+              )}
             </div>
           </div>
           <DataGrid
