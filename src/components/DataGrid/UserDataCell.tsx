@@ -17,10 +17,10 @@ const UserDateCell: UserDateCellProps = ({
             category={IMAGE_CATEGORY.AVATAR64}
           />
         </span>
-        <div>
-          <div>{label}</div>
-          {date && <div>{format(+date, dateFormat)}</div>}
-        </div>
+        <label>
+          <h3>{label}</h3>
+          {date && <p>{format(+date, dateFormat)}</p>}
+        </label>
       </>
     ) : (
       <span className="no-data-col">N/A</span>
