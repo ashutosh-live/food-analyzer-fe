@@ -3,14 +3,16 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as AdditiveService from '../services/additive';
 
-import { GridData, GridFilterOptionsMap, SERVICE_STATUS } from '../utils/types';
-
-export interface TaskScoreDetail {
-  statusId: number;
-  statusName: string;
-  count: number;
-  percentage: string | number;
-}
+import {
+  GridData,
+  GridFilterOptionsMap,
+  SERVICE_STATUS,
+  TaskScoreDetail,
+  LookUp,
+  TaskFormData,
+} from '../utils/types';
+import { toastNotifyError, toastNotifySucess } from './toast';
+import { getTime } from 'date-fns';
 
 // Define a type for the slice state
 interface AdditiveDashboardDetail {
@@ -20,6 +22,8 @@ interface AdditiveDashboardDetail {
   taskScoreList: TaskScoreDetail[];
   additivesFilterOptions: GridFilterOptionsMap;
   additivesGridData: GridData;
+  stagesLookUp: LookUp[];
+  assignedToLookUp: LookUp[];
 }
 
 // Define the initial state using that type
@@ -30,6 +34,8 @@ const initialState: AdditiveDashboardDetail = {
   taskScoreList: [],
   additivesFilterOptions: {},
   additivesGridData: {},
+  stagesLookUp: [],
+  assignedToLookUp: [],
 };
 
 export const additiveSlice = createSlice({
@@ -46,19 +52,6 @@ export const additiveSlice = createSlice({
       state.taskScoreList = [];
       state.status = SERVICE_STATUS.FAILED;
     },
-    additiveScoreSucceeded: (
-      state,
-      action: PayloadAction<TaskScoreDetail[]>
-    ) => {
-      state.taskScoreList = action.payload;
-      state.status = SERVICE_STATUS.SUCCESS;
-    },
-    additiveScoreInProgress: (state) => {
-      state.errorMsg = '';
-      state.successMsg = '';
-      state.taskScoreList = [];
-      state.status = SERVICE_STATUS.INPROGRESS;
-    },
     additivesFilterOptionsFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.additivesFilterOptions = {};
@@ -69,6 +62,21 @@ export const additiveSlice = createSlice({
       state.additivesGridData = {};
       state.status = SERVICE_STATUS.FAILED;
     },
+    stagesFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    stagesSucceeded: (state, action: PayloadAction<[]>) => {
+      state.stagesLookUp = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    additiveScoreSucceeded: (
+      state,
+      action: PayloadAction<TaskScoreDetail[]>
+    ) => {
+      state.taskScoreList = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
     additivesFilterOptionsSucceeded: (state, action) => {
       state.additivesFilterOptions = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
@@ -76,6 +84,12 @@ export const additiveSlice = createSlice({
     additivesGridDataSucceeded: (state, action) => {
       state.additivesGridData = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
+    },
+    additiveScoreInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.taskScoreList = [];
+      state.status = SERVICE_STATUS.INPROGRESS;
     },
     additivesFilterOptionsInProgress: (state) => {
       state.errorMsg = '';
@@ -87,6 +101,22 @@ export const additiveSlice = createSlice({
       state.errorMsg = '';
       state.successMsg = '';
       state.status = SERVICE_STATUS.INPROGRESS;
+    },
+    assignedToLookUpFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    assignedToLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      state.assignedToLookUp = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    createTaskFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    createTaskSucceeded: (state, action: PayloadAction<string>) => {
+      state.successMsg = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
     },
   },
 });
@@ -102,6 +132,12 @@ export const {
   additivesGridDataFailed,
   additivesGridDataSucceeded,
   additivesGridDataInProgress,
+  stagesFailed,
+  stagesSucceeded,
+  assignedToLookUpFailed,
+  assignedToLookUpSucceeded,
+  createTaskFailed,
+  createTaskSucceeded,
 } = additiveSlice.actions;
 
 // The function below is called a thunk and allows us to perform async logic. It
@@ -138,4 +174,51 @@ export const getAdditivesGridData =
       dispatch(additivesGridDataSucceeded(response));
     }
   };
+
+export const getAdditiveStages = () => async (dispatch: AppDispatch) => {
+  const response = await AdditiveService.additiveStagesLookUp();
+  if (!response.status) {
+    dispatch(stagesFailed(response.message));
+  } else {
+    dispatch(stagesSucceeded(response.data));
+  }
+};
+export const getAssignedToLookUp = () => async (dispatch: AppDispatch) => {
+  const response = await AdditiveService.assignedToLookUp();
+  if (!response.status) {
+    dispatch(assignedToLookUpFailed(response.message));
+  } else {
+    dispatch(assignedToLookUpSucceeded(response.data));
+  }
+};
+export const createAdditiveTasks =
+  (taskFormData: TaskFormData, selectedRowList: [], callback: VoidFunction) =>
+  async (dispatch: AppDispatch) => {
+    taskFormData.selectedRows = selectedRowList;
+    taskFormData.dueDate = getTime(taskFormData.dueDate);
+
+    const taskData = {
+      plantId: 0,
+      assignedTo: taskFormData['assignedTo'].value,
+      stage: taskFormData['stage'].value,
+      comment: taskFormData.comment,
+      dueDate: taskFormData.dueDate,
+    };
+
+    const taskDataArr = [];
+    taskFormData.selectedRows.map((rowData) => {
+      taskDataArr.push({ ...taskData, plantId: rowData.id });
+    });
+
+    const response = await AdditiveService.createPlantTasks(taskDataArr);
+    if (!response.status) {
+      dispatch(createTaskFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(createTaskSucceeded(response.message));
+      dispatch(toastNotifySucess(response.message));
+      callback();
+    }
+  };
+
 export default additiveSlice.reducer;

@@ -1,18 +1,22 @@
 import { useParams } from 'react-router-dom';
 import AdditiveDetail from './AdditiveDetail';
-import AdditiveFunctionalities from './AdditiveFunctionalities';
-import PlantReplacement from './PlantReplacement';
-import AdditiveTable from './AdditiveTable';
+import { useAppDispatch } from '../../hooks';
+import { useEffect } from 'react';
+
+import { getAdditiveData } from '../../slices/additiveDetail';
 
 const AdditiveWrapper = () => {
-  const { additiveId } = useParams();
+  const dispatch = useAppDispatch();
+  const additiveId = +(useParams().additiveId || 0);
+  useEffect(() => {
+    dispatch(getAdditiveData(additiveId));
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [additiveId]);
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
-        <AdditiveDetail additiveId={Number(additiveId)} />
-        <AdditiveFunctionalities additiveId={Number(additiveId)} />
-        <PlantReplacement additiveId={Number(additiveId)} />
-        <AdditiveTable additiveId={Number(additiveId)} />
+        <AdditiveDetail additiveId={additiveId} />
       </div>
     </section>
   );

@@ -179,3 +179,16 @@ export interface TaskFormData {
   comment: '';
   selectedRows: [];
 }
+export interface AdditiveData {
+  id: number;
+  name: string;
+  scientificName: string;
+  edibleUse: string;
+  edibleParts: string;
+  family: string;
+  remarks: string;
+  comments: string;
+  status: number;
+  plantsImages: ImageData[];
+  currentStatus: number;
+}

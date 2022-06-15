@@ -95,7 +95,6 @@ const PlantsDashboard = () => {
   };
 
   const handleGridAttrChange = (val) => {
-    console.log(val);
     dispatch(getPlantsGridData(getGridFilterSelection(val)));
   };
 

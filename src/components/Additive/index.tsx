@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 
-import DashboardScore from '../DashboardScore';
 // import RecordsGrid from './DataGrid/RecordsGrid';
 
 import { useAppSelector, useAppDispatch } from '../../hooks';
@@ -9,12 +8,24 @@ import {
   getAdditiveScoreList,
   getAdditivesFilters,
   getAdditivesGridData,
+  getAdditiveStages,
+  getAssignedToLookUp,
+  createAdditiveTasks,
 } from '../../slices/additive';
-import ImageLoader from '../ImageLoader';
+import { setGridSelections } from '../../slices/dataGrid';
 import { ADDITIVE_GRID_SETTINGS } from '../../utils/constants';
-import { GRID_FILTER_TYPE, SORT_ORDER } from '../../utils/types';
+import DashboardScore from '../DashboardScore';
 import DataGrid, { computeFilters } from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
+import SelectedRowActionBar from '../DataGrid/SelectedRowActionBar';
+import ImageLoader from '../ImageLoader';
+
+import {
+  GRID_FILTER_TYPE,
+  SORT_ORDER,
+  TaskFormData,
+  TaskScoreDetail,
+} from '../../utils/types';
 
 const getGridFilterSelection = ({
   page = 1,
@@ -54,7 +65,6 @@ const getGridFilterSelection = ({
 };
 
 const AdditivesDashboard = () => {
-  const [isActive, setActive] = useState(true);
   const taskScoreList = useAppSelector((state) => state.additive.taskScoreList);
   const additivesGridFilterOptions = useAppSelector(
     (state) => state.additive.additivesFilterOptions
@@ -66,15 +76,23 @@ const AdditivesDashboard = () => {
     useAppSelector(
       (state) => state.dataGrid[ADDITIVE_GRID_SETTINGS.dataGridID]
     ) || {};
-  const [selectedRowList, setSelectedRowList] = useState([]);
+  const stagesLookUp = useAppSelector((state) => state.additive.stagesLookUp);
+  const assignedToLookUp = useAppSelector(
+    (state) => state.additive.assignedToLookUp
+  );
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+
+  const [isActive, setActive] = useState(true);
+  const [selectedRowList, setSelectedRowList] = useState([]);
 
   useEffect(() => {
     // Update the document title using the browser API
     dispatch(getAdditiveScoreList());
     dispatch(getAdditivesFilters());
     dispatch(getAdditivesGridData(getGridFilterSelection(dataGridSelections)));
+    dispatch(getAdditiveStages());
+    dispatch(getAssignedToLookUp());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -85,60 +103,119 @@ const AdditivesDashboard = () => {
   const handleGridAttrChange = (val) => {
     dispatch(getAdditivesGridData(getGridFilterSelection(val)));
   };
-
-  const handleRowClick = (rowItem) => {
+  const handleRowClick = (rowItem: { id: any }) => {
     navigate(`/additives/${rowItem.id}`);
   };
+  const handleScoreClick = ({
+    statusId: value,
+    statusName: label,
+  }: TaskScoreDetail | Record<string, never>) => {
+    const {
+      dataGridID,
+      paginationLimit = 5,
+      limit = 10,
+    } = ADDITIVE_GRID_SETTINGS;
+    const updatedSelections = {
+      ...dataGridSelections,
+      page: 1,
+      selectedFilters: {
+        ...(dataGridSelections.selectedFilters || {}),
+        currentStatus: {
+          type: GRID_FILTER_TYPE.SELECT,
+          value: value ? { value, label } : null,
+        },
+      },
+    };
+    dispatch(getAdditivesGridData(getGridFilterSelection(updatedSelections)));
 
+    dispatch(
+      setGridSelections({
+        dataGridID,
+        paginationLimit,
+        limit,
+        updatedSelections,
+      })
+    );
+  };
+
+  const createTask = (formData: TaskFormData) => {
+    setSelectedRowList([]);
+    dispatch(
+      createAdditiveTasks(formData, selectedRowList, () => {
+        dispatch(getAdditiveScoreList());
+        dispatch(
+          getAdditivesGridData(getGridFilterSelection(dataGridSelections))
+        );
+      })
+    );
+  };
   return (
-    <section className="middle-wrapper">
-      <div className="container-fluid">
-        <div className="row">
-          <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
-            <div className="main-title">
-              <h1>Additives Dashboard</h1>
-              <div className="toggleSwitches">
-                <Link to="" className="" onClick={handleToggle}>
-                  {isActive ? 'Hide' : 'Show'}
-                  <span>
-                    <ImageLoader
-                      className="imgFirst img-fluid"
-                      name="show.svg"
-                    />
-                    <ImageLoader
-                      className="imghover img-fluid"
-                      name="show-green.svg"
-                    />
-                  </span>
-                </Link>
+    <>
+      <section className="middle-wrapper">
+        <div className="container-fluid">
+          <div className="row">
+            <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+              <div className="main-title">
+                <h1>Additives Dashboard</h1>
+                <div className="toggleSwitches">
+                  <Link to="" className="" onClick={handleToggle}>
+                    {isActive ? 'Hide' : 'Show'}
+                    <span>
+                      <ImageLoader
+                        className="imgFirst img-fluid"
+                        name="show.svg"
+                      />
+                      <ImageLoader
+                        className="imghover img-fluid"
+                        name="show-green.svg"
+                      />
+                    </span>
+                  </Link>
+                </div>
               </div>
+              {isActive && (
+                <DashboardScore
+                  taskScoreList={taskScoreList}
+                  handleScoreClick={handleScoreClick}
+                  selectedScore={
+                    dataGridSelections?.selectedFilters?.currentStatus
+                  }
+                />
+              )}
             </div>
-            {isActive && <DashboardScore taskScoreList={taskScoreList} />}
           </div>
+          <DataGrid
+            dataGridSettings={ADDITIVE_GRID_SETTINGS}
+            gridData={{
+              ...additivesGridData,
+              totalResultCount: additivesGridData.totalResultCount,
+              page: additivesGridData.page - 1,
+            }}
+            filterOptionsMap={additivesGridFilterOptions}
+            onAttrChange={handleGridAttrChange}
+            selectedRowList={selectedRowList}
+            onRowsSelect={(rowList) => {
+              setSelectedRowList(rowList);
+            }}
+            // onRowEdit={(rowID) => {}}
+            onRowClick={handleRowClick}
+            onExport={() => {}}
+            customColumns={{
+              assignedTo: UserDateCell,
+              lastUpdatedBy: UserDateCell,
+            }}
+          />
         </div>
-        <DataGrid
-          dataGridSettings={ADDITIVE_GRID_SETTINGS}
-          gridData={{
-            ...additivesGridData,
-            totalResultCount: additivesGridData.totalResultCount,
-            page: additivesGridData.page - 1,
-          }}
-          filterOptionsMap={additivesGridFilterOptions}
-          onAttrChange={handleGridAttrChange}
+      </section>
+      {selectedRowList.length > 0 && (
+        <SelectedRowActionBar
           selectedRowList={selectedRowList}
-          onRowsSelect={(rowList) => {
-            setSelectedRowList(rowList);
-          }}
-          // onRowEdit={(rowID) => {}}
-          onRowClick={handleRowClick}
-          onExport={() => {}}
-          customColumns={{
-            assignedTo: UserDateCell,
-            lastUpdatedBy: UserDateCell,
-          }}
+          stagesLookUp={stagesLookUp}
+          assignedToLookUp={assignedToLookUp}
+          handleRecordSave={(formData: TaskFormData) => createTask(formData)}
         />
-      </div>
-    </section>
+      )}
+    </>
   );
 };
 
