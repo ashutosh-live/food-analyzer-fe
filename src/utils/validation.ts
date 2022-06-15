@@ -13,7 +13,7 @@ export const validatePassword = (password: string) => {
 
   let passwordErrorMsg = '';
   let isValidPassword = false;
-  const message = `At least 6 characters, 1 letter, 1 digit and 1 special character(@$.!%*#?&)`;
+  const message = `At least 6 characters, 1 letter, 1 digit & 1 special character(@$.!%*#?&)`;
 
   if (passwordLength === 0) {
     passwordErrorMsg = 'Please enter password';
@@ -81,7 +81,7 @@ export const validateAddress = (address: string) => {
 
   if (addresslength < 6 || addresslength > 250) {
     addressError =
-      'Address length should be more than 5 character and less than 250 character';
+      'Address length should be more than 5 character & less than 250 character';
   } else {
     isAddressValid = true;
   }
