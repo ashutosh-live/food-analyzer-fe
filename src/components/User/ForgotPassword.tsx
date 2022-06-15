@@ -37,7 +37,6 @@ const ForgotPassword = () => {
     } else {
       dispatch(
         forgotPassword(email, () => {
-          console.log('called');
           navigate('/verifyotp');
         })
       );

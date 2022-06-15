@@ -20,27 +20,39 @@ const PlantPropertiesForm = ({
   plantExtractionId,
 }: TabPaneProps) => {
   const dispatch = useAppDispatch();
-  const tabPropsValues = useAppSelector(
-    (state) => state.plantDetail.plantProps
-  );
+  const { plantProps } = useAppSelector((state) => state.plantDetail);
   const progressStatus = useAppSelector((state) => state.plantDetail.status);
-  useEffect(() => {
-    dispatch(getTabPropsValues(tabID, plantId, plantExtractionId));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tabID]);
-
-  // const handleChange = useCallback(
-  //   _debounce((propertyName: string, propertyValue: string) => {
-  //     dispatch(
-  //       updatePlantProp(tabID, plantId, 64, propertyName, propertyValue)
-  //     );
-  //   }, 100),
-  //   []
-  // );
 
   const [activeTabPropId, setActiveTabPropId] = useState('');
+  const [tabPropsValues, setTabPropsValues] = useState({
+    ...(plantProps[tabID] || {}),
+  });
+
+  useEffect(() => {
+    if (plantExtractionId)
+      dispatch(getTabPropsValues(tabID, plantId, plantExtractionId));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tabID, plantExtractionId]);
+
+  useEffect(() => {
+    setTabPropsValues({
+      ...(plantProps[tabID] || {}),
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [plantProps]);
 
   const handleChange = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    ID: string
+  ) => {
+    const updatedTabPropsValues = {
+      ...tabPropsValues,
+      [ID]: event.currentTarget.value,
+    };
+    setTabPropsValues(updatedTabPropsValues);
+  };
+
+  const handleBlur = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     ID: string
   ) => {
@@ -51,11 +63,14 @@ const PlantPropertiesForm = ({
         plantId,
         plantExtractionId,
         event.currentTarget.name,
-        event.currentTarget.value
+        tabPropsValues[ID],
+        () => {
+          dispatch(getTabPropsValues(tabID, plantId, plantExtractionId));
+        }
       )
     );
   };
-  console.log('I am in new PlantPropertiesForm ', tabPropsValues);
+
   return (
     <div className="tabsDetail-container">
       <ul className="tabsListing">
@@ -80,13 +95,9 @@ const PlantPropertiesForm = ({
                 <textarea
                   key={ID}
                   name={DbName}
-                  defaultValue={
-                    tabPropsValues[tabID] && tabPropsValues[tabID][ID]
-                      ? tabPropsValues[tabID][ID]
-                      : ''
-                  }
-                  //onChange={(e) => handleChange(e)}
-                  onBlur={(e) => handleChange(e, ID)}
+                  value={tabPropsValues[ID] || ''}
+                  onChange={(e) => handleChange(e, ID)}
+                  onBlur={(e) => handleBlur(e, ID)}
                 ></textarea>
               )}
               {Type === 'number' && (
@@ -117,3 +128,6 @@ const PlantPropertiesForm = ({
 };
 
 export default PlantPropertiesForm;
+function tabID(tabID: any, plantId: any, plantExtractionId: any): any {
+  throw new Error('Function not implemented.');
+}

@@ -133,7 +133,6 @@ export const resetPassword =
   async (dispatch: AppDispatch) => {
     dispatch(passwordInProgress());
     const response = await PasswordService.resetPassword(resetDetails);
-    console.log(response);
     if (!response.status) {
       dispatch(resetPasswordFailed(response.message));
     } else {
