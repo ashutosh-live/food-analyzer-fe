@@ -69,7 +69,39 @@ ul {
 li {
     list-style: none;
 }
-
+.bg-overlay{    
+    opacity:0;
+    visibility:hidden;
+    background:rgba(0,0,0,0.5);
+    transition: all ease 1s;
+    -webkit-transition: all ease 1s; 
+    -moz-transition: all ease 1s;
+    -ms-transition: all ease 1s;
+    -o-transition: all ease 1s;
+    &.show{
+       opacity:1; 
+       visibility:visible;
+    }
+}
+.btn-custom{
+  color: #fff;
+  font-size: 1rem;
+  letter-spacing: 0;
+  line-height: 25px;
+  text-align: center;
+  display: inline-block;
+  padding: 5px 20px;
+  height: 38px;
+  background: #7FB541;
+  border: none;
+  border-radius: 5px;
+  @media screen and (max-width:1366px){
+      font-size:0.9rem;
+  }
+} 
+.btn-close:focus{
+  box-shadow:none;
+}
 .small-title {
     float: left;
     width: 100%;

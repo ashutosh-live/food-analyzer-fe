@@ -97,7 +97,7 @@ export const plantSlice = createSlice({
     plantsGridDataInProgress: (state) => {
       state.errorMsg = '';
       state.successMsg = '';
-      state.plantsGridData = {};
+      // state.plantsGridData = {};
       state.status = SERVICE_STATUS.INPROGRESS;
     },
     assignedToLookUpFailed: (state, action: PayloadAction<string>) => {
@@ -189,7 +189,7 @@ export const getAssignedToLookUp = () => async (dispatch: AppDispatch) => {
   }
 };
 export const createPlantTasks =
-  (taskFormData: TaskFormData, selectedRowList: []) =>
+  (taskFormData: TaskFormData, selectedRowList: [], callback: VoidFunction) =>
   async (dispatch: AppDispatch) => {
     taskFormData.selectedRows = selectedRowList;
     taskFormData.dueDate = getTime(taskFormData.dueDate);
@@ -214,6 +214,7 @@ export const createPlantTasks =
     } else {
       dispatch(createTaskSucceeded(response.message));
       dispatch(toastNotifySucess(response.message));
+      callback();
     }
   };
 

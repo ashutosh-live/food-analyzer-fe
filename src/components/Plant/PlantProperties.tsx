@@ -44,7 +44,6 @@ const PlantProperties = ({ plantId }: PlantPropertiesProps) => {
   );
 
   useEffect(() => {
-    console.info('PlantProperties:plantId = ', plantId);
     const {
       primaryBubbleList: updatedPrimaryBubbleList,
       bubbles: updatedBubbles,
@@ -52,7 +51,9 @@ const PlantProperties = ({ plantId }: PlantPropertiesProps) => {
 
     setBubbles(updatedBubbles);
     setPrimaryBubble(updatedPrimaryBubbleList[0]);
-    setSecondaryBubble((bubbles[updatedPrimaryBubbleList[0]] || [])[0]?.id);
+    setSecondaryBubble(
+      (updatedBubbles[updatedPrimaryBubbleList[0]] || [])[0]?.id
+    );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantExtractions]);
 
