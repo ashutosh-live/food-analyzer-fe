@@ -45,19 +45,10 @@ const Profile = () => {
     value = value.trim();
 
     setInputProfile((prev) => ({ ...prev, [name]: value }));
-    validateProfileInput(event);
+    validateProfileInput(name, value);
   };
 
-  const validateProfileInput = (
-    event:
-      | React.ChangeEvent<HTMLInputElement>
-      | React.ChangeEvent<HTMLTextAreaElement>
-      | React.FocusEvent<HTMLInputElement>
-  ) => {
-    const { name } = event.target;
-    let { value } = event.target;
-    value = value.trim();
-
+  const validateProfileInput = (name: string, value: string) => {
     setProfileError((prev) => {
       const stateObj = { ...prev, [name]: '' };
 
@@ -113,7 +104,16 @@ const Profile = () => {
   const handleProfileUpdate = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setShowAvatarBar(false);
+    let isEmptyFound = false;
 
+    Object.keys(inputProfile).map((key) => {
+      if (!inputProfile[key]) {
+        isEmptyFound = true;
+        validateInput(key, inputProfile[key]);
+      }
+    });
+
+    if (isEmptyFound) return false;
     if (
       profileError &&
       (profileError.firstName ||
@@ -201,6 +201,9 @@ const Profile = () => {
                     name="firstName"
                     defaultValue={userDetails?.firstName || ''}
                     onChange={onInputProfileChange}
+                    onBlur={(e) =>
+                      validateProfileInput(e.target.name, e.target.value)
+                    }
                     className={
                       profileError && profileError.firstName && 'error-Danger'
                     }
@@ -216,6 +219,9 @@ const Profile = () => {
                     name="lastName"
                     defaultValue={userDetails?.lastName || ''}
                     onChange={onInputProfileChange}
+                    onBlur={(e) =>
+                      validateProfileInput(e.target.name, e.target.value)
+                    }
                     className={
                       profileError && profileError.lastName && 'error-Danger'
                     }
@@ -240,6 +246,9 @@ const Profile = () => {
                     name="phone"
                     defaultValue={userDetails?.phone || ''}
                     onChange={onInputProfileChange}
+                    onBlur={(e) =>
+                      validateProfileInput(e.target.name, e.target.value)
+                    }
                     className={
                       profileError && profileError.phone && 'error-Danger'
                     }
@@ -254,6 +263,9 @@ const Profile = () => {
                     name="address"
                     defaultValue={userDetails?.address || ''}
                     onChange={onInputProfileChange}
+                    onBlur={(e) =>
+                      validateProfileInput(e.target.name, e.target.value)
+                    }
                     className={
                       profileError && profileError.address && 'error-Danger'
                     }

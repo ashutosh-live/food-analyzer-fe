@@ -94,8 +94,8 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
         if (count == 0) {
           const firstFileName = file.name;
           const lastIndex = firstFileName.lastIndexOf('.');
-          const fileExt = firstFileName.slice(0, lastIndex);
-          const fileName = firstFileName.slice(lastIndex + 1);
+          const fileName = firstFileName.slice(0, lastIndex);
+          const fileExt = firstFileName.slice(lastIndex + 1);
           formdata.append('images', file, `${fileName}_default.${fileExt}`);
         } else {
           formdata.append('images', file);

@@ -23,15 +23,10 @@ const ChangeProfilePassword = () => {
   ) => {
     const { name, value } = event.target;
     setInputPassword((prev) => ({ ...prev, [name]: value }));
-    validateInput(event);
+    validateInput(name, value);
   };
 
-  const validateInput = (
-    event:
-      | React.ChangeEvent<HTMLInputElement>
-      | React.FocusEvent<HTMLInputElement>
-  ) => {
-    const { name, value } = event.target;
+  const validateInput = (name: string, value: string) => {
     setPasswordError((prev) => {
       const stateObj = { ...prev, [name]: '' };
 
@@ -66,7 +61,7 @@ const ChangeProfilePassword = () => {
 
         case 'confirmPassword':
           if (!value) {
-            stateObj['confirmPassword'] = 'Please enter confirm password';
+            stateObj['confirmPassword'] = 'Please confirm password';
           } else if (
             inputPassword.newPassword &&
             value !== inputPassword.newPassword
@@ -91,14 +86,10 @@ const ChangeProfilePassword = () => {
     event.preventDefault();
     let isEmptyFound = false;
 
-    Object.keys(inputPassword).map(function (key) {
-      const errMsg = key.split(/(?=[A-Z])/);
+    Object.keys(inputPassword).map((key) => {
       if (!inputPassword[key]) {
         isEmptyFound = true;
-        setPasswordError((prevState) => ({
-          ...prevState,
-          [key]: `Please enter ${errMsg[0]} ${errMsg[1].toLowerCase()}`,
-        }));
+        validateInput(key, inputPassword[key]);
       }
     });
 
@@ -128,7 +119,7 @@ const ChangeProfilePassword = () => {
               name="currentPassword"
               value={inputPassword.currentPassword}
               onChange={onInputPasswordChange}
-              onBlur={validateInput}
+              onBlur={(e) => validateInput(e.target.name, e.target.value)}
               className={
                 passwordError && passwordError.currentPassword && 'error-Danger'
               }
@@ -144,7 +135,7 @@ const ChangeProfilePassword = () => {
               name="newPassword"
               value={inputPassword.newPassword}
               onChange={onInputPasswordChange}
-              onBlur={validateInput}
+              onBlur={(e) => validateInput(e.target.name, e.target.value)}
               className={
                 passwordError && passwordError.newPassword && 'error-Danger'
               }
@@ -160,7 +151,7 @@ const ChangeProfilePassword = () => {
               name="confirmPassword"
               value={inputPassword.confirmPassword}
               onChange={onInputPasswordChange}
-              onBlur={validateInput}
+              onBlur={(e) => validateInput(e.target.name, e.target.value)}
               className={
                 passwordError && passwordError.confirmPassword && 'error-Danger'
               }
