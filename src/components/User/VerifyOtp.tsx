@@ -37,18 +37,13 @@ const VerifyOtp = () => {
   ) => {
     const { name, value } = event.target;
     setInputResetPassword((prev) => ({ ...prev, [name]: value }));
-    validateResetPassInput(event);
+    validateResetPassInput(name, value);
   };
 
-  const validateResetPassInput = (
-    event:
-      | React.ChangeEvent<HTMLInputElement>
-      | React.FocusEvent<HTMLInputElement>
-  ) => {
+  const validateResetPassInput = (name: string, value: string) => {
     if (errorMsg) {
       dispatch(clearError());
     }
-    const { name, value } = event.target;
     setResetPasswordError((prev) => {
       const stateObj = { ...prev, [name]: '' };
 
@@ -84,7 +79,7 @@ const VerifyOtp = () => {
 
         case 'confirmPassword':
           if (!value) {
-            stateObj['confirmPassword'] = 'Please enter confirm password';
+            stateObj['confirmPassword'] = 'Please confirm password';
           } else if (
             inputResetPassword.newPassword &&
             value !== inputResetPassword.newPassword
@@ -112,15 +107,9 @@ const VerifyOtp = () => {
     let isEmptyFound = false;
 
     Object.keys(inputResetPassword).map(function (key) {
-      const errMsg = key.split(/(?=[A-Z])/);
       if (!inputResetPassword[key]) {
         isEmptyFound = true;
-        setResetPasswordError((prevState) => ({
-          ...prevState,
-          [key]: `Please enter ${errMsg[0]} ${
-            typeof errMsg[1] != 'undefined' ? errMsg[1].toLowerCase() : ''
-          }`,
-        }));
+        validateResetPassInput(key, inputResetPassword[key]);
       }
     });
 
@@ -170,7 +159,9 @@ const VerifyOtp = () => {
                 name="otp"
                 placeholder="Enter OTP"
                 onChange={onInputPasswordChange}
-                onBlur={validateResetPassInput}
+                onBlur={(e) =>
+                  validateResetPassInput(e.target.name, e.target.value)
+                }
                 className={
                   (errorMsg || resetPasswordError.otp) && 'error-Danger'
                 }
@@ -187,7 +178,9 @@ const VerifyOtp = () => {
                 name="newPassword"
                 placeholder="Enter New Password"
                 onChange={onInputPasswordChange}
-                onBlur={validateResetPassInput}
+                onBlur={(e) =>
+                  validateResetPassInput(e.target.name, e.target.value)
+                }
                 className={
                   resetPasswordError &&
                   resetPasswordError.newPassword &&
@@ -204,7 +197,9 @@ const VerifyOtp = () => {
                 name="confirmPassword"
                 placeholder="Confirm Password"
                 onChange={onInputPasswordChange}
-                onBlur={validateResetPassInput}
+                onBlur={(e) =>
+                  validateResetPassInput(e.target.name, e.target.value)
+                }
                 className={
                   resetPasswordError &&
                   resetPasswordError.confirmPassword &&
