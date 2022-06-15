@@ -41,6 +41,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
     getPlantFormData(plantsData)
   );
   const [commonNameError, setCommonNameError] = useState('');
+  const [isSaveSpinner, setSaveSpinner] = useState(false);
 
   useEffect(() => {
     setPlantsFormData(getPlantFormData(plantsData));
@@ -70,6 +71,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
 
   //Function to update plant details
   const saveRecord = () => {
+    setSaveSpinner(true);
     if (commonNameError === '') {
       dispatch(savePlantData(plantsFormData, plantId));
     }
@@ -86,9 +88,24 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
       );
     } else {
       const formdata = new FormData();
+      let count = 0;
       [...event.currentTarget.files].forEach((file) => {
-        formdata.append('images', file);
+        //add default on first image upload
+        if (count === 0 && existingFilesCount === 0) {
+          const lastIndex = file.name.lastIndexOf('.');
+          formdata.append(
+            'images',
+            file,
+            `${file.name.slice(0, lastIndex)}_default.${file.name.slice(
+              lastIndex + 1
+            )}`
+          );
+        } else {
+          formdata.append('images', file);
+        }
+        count++;
       });
+      console.log(...formdata);
       dispatch(savePlantImages(formdata, plantId));
     }
   };
@@ -104,6 +121,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
   };
 
   const markComplete = () => {
+    setSaveSpinner(false);
     dispatch(updatePlantStatus(plantId));
   };
   if (!plantsData || !plantsData.commonName) return <div />;
@@ -136,6 +154,12 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                     <li>
                       <Link to="#" onClick={markComplete}>
                         Mark complete
+                        {progressStatus === SERVICE_STATUS.INPROGRESS &&
+                          !isSaveSpinner && (
+                            <div className="spiner">
+                              <ImageLoader name="spin.svg" />
+                            </div>
+                          )}
                       </Link>
                     </li>
                   )}
@@ -143,11 +167,12 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                 <li>
                   <Link to="#" className="active" onClick={saveRecord}>
                     Save record
-                    {progressStatus === SERVICE_STATUS.INPROGRESS && (
-                      <div className="spiner">
-                        <ImageLoader name="spin.svg" />
-                      </div>
-                    )}
+                    {progressStatus === SERVICE_STATUS.INPROGRESS &&
+                      isSaveSpinner && (
+                        <div className="spiner">
+                          <ImageLoader name="spin.svg" />
+                        </div>
+                      )}
                   </Link>
                 </li>
               </ul>
