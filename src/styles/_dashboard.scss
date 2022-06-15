@@ -185,13 +185,13 @@
         flex-flow: wrap;
         align-items: center;
         justify-content: space-between;
-        margin-top: 0px;
+        margin-top: 0px; 
         margin-bottom: 40px;
 
         &.showBar {
             display: none;
         }
-
+ 
         .blockSection {
             flex: 0 23.3%;
             border-radius: 8px;
