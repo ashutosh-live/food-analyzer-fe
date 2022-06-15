@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 
 import { useAppSelector, useAppDispatch } from '../../hooks';
-import { clearError, login, loginFailed, logout } from '../../slices/auth';
+import { clearError, login, logout } from '../../slices/auth';
 import { SERVICE_STATUS } from '../../utils/types';
 import { validateEmail } from '../../utils/validation';
 
@@ -34,8 +34,14 @@ const SignIn = () => {
     password: '',
   });
 
+  const authStatus = useAppSelector((state) => state.auth.status);
+  const errorMsg = useAppSelector((state) => state.auth.errorMsg);
+
   const onLoginInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
+    if (errorMsg) {
+      dispatch(clearError());
+    }
     setInputLogin((prev) => ({ ...prev, [name]: value }));
     validateLoginInput(name, value);
   };
@@ -83,7 +89,7 @@ const SignIn = () => {
       }
     });
 
-    if (!isEmptyFound) {
+    if (!isEmptyFound && !inputLoginError.email && !inputLoginError.password) {
       dispatch(
         login(inputLogin.email, inputLogin.password, () => {
           // Send them back to the page they tried to visit when they were
@@ -102,9 +108,6 @@ const SignIn = () => {
     setShowPassword(!showPassword);
   };
 
-  const authStatus = useAppSelector((state) => state.auth.status);
-  const errorMsg = useAppSelector((state) => state.auth.errorMsg);
-
   return (
     <>
       <ImageLoader name="bg-main.jpg" className="fixedBg" />
@@ -119,7 +122,8 @@ const SignIn = () => {
               <input
                 onChange={onLoginInputChange}
                 className={
-                  inputLoginError.email && authStatus === SERVICE_STATUS.FAILED
+                  authStatus === SERVICE_STATUS.FAILED &&
+                  (errorMsg.code == 'AUTH0005' || inputLoginError.email)
                     ? `error-Danger`
                     : ''
                 }
@@ -128,9 +132,11 @@ const SignIn = () => {
                 placeholder="Email*"
                 autoComplete="email"
               />
-              {inputLoginError.email &&
-                authStatus === SERVICE_STATUS.FAILED && (
-                  <p className="error-msz">{inputLoginError.email}</p>
+              {authStatus === SERVICE_STATUS.FAILED &&
+                (errorMsg.code == 'AUTH0005' || inputLoginError.email) && (
+                  <p className="error-msz">
+                    {errorMsg.message || inputLoginError.email}
+                  </p>
                 )}
             </li>
             <li>
@@ -141,19 +147,18 @@ const SignIn = () => {
                 placeholder="Password*"
                 autoComplete="current-password"
                 className={
-                  inputLoginError.password &&
-                  authStatus === SERVICE_STATUS.FAILED
+                  authStatus === SERVICE_STATUS.FAILED &&
+                  (errorMsg.code == 'AUTH0006' || inputLoginError.email)
                     ? `error-Danger`
                     : ''
                 }
               />
-              {inputLoginError.password &&
-                authStatus === SERVICE_STATUS.FAILED && (
-                  <p className="error-msz">{inputLoginError.password}</p>
+              {authStatus === SERVICE_STATUS.FAILED &&
+                (errorMsg.code == 'AUTH0006' || inputLoginError.password) && (
+                  <p className="error-msz">
+                    {errorMsg.message || inputLoginError.password}
+                  </p>
                 )}
-              {errorMsg && authStatus === SERVICE_STATUS.FAILED && (
-                <p className="error-msz">{errorMsg.message}</p>
-              )}
               <label htmlFor="eye-icon" onClick={passwordToggle}>
                 <ImageLoader className="eye-icon" name="eye.svg" />
               </label>
