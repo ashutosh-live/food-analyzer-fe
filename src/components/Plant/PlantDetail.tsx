@@ -91,12 +91,15 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
       let count = 0;
       [...event.currentTarget.files].forEach((file) => {
         //add default on first image upload
-        if (count == 0) {
-          const firstFileName = file.name;
-          const lastIndex = firstFileName.lastIndexOf('.');
-          const fileName = firstFileName.slice(0, lastIndex);
-          const fileExt = firstFileName.slice(lastIndex + 1);
-          formdata.append('images', file, `${fileName}_default.${fileExt}`);
+        if (count === 0 && existingFilesCount === 0) {
+          const lastIndex = file.name.lastIndexOf('.');
+          formdata.append(
+            'images',
+            file,
+            `${file.name.slice(0, lastIndex)}_default.${file.name.slice(
+              lastIndex + 1
+            )}`
+          );
         } else {
           formdata.append('images', file);
         }
