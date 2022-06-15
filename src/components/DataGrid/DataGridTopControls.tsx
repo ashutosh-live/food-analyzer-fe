@@ -263,9 +263,10 @@ const DataGridTopControls = ({
                     onChange={(dates) => handleDateChange(dates, gridFilter)}
                     startDate={selectedFilters[gridFilter.id]?.value?.start}
                     endDate={selectedFilters[gridFilter.id]?.value?.end}
-                    maxDate={new Date()}
+                    //maxDate={new Date()}
                     placeholderText="Select date range"
                     onCalendarClose={() => handleDateChange(null, gridFilter)}
+                    onChangeRaw={(e) => e.preventDefault()}
                     selectsRange
                     isClearable
                   />

@@ -118,15 +118,18 @@ const DataGrid = ({
   } = useAppSelector((state) => state.dataGrid[dataGridID] || {});
 
   useEffect(() => {
-    const computedFilters = computeFilters(filterList, filterOptionsMap);
-    searchColumnList = computedFilters.searchColumnList;
-    filterColumnList = computedFilters.filterColumnList;
-
     if (!page || clearSettingsOnReload) {
       dispatchUpdatedSelections(getDefaultSelections());
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    const computedFilters = computeFilters(filterList, filterOptionsMap);
+    searchColumnList = computedFilters.searchColumnList;
+    filterColumnList = computedFilters.filterColumnList;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filterOptionsMap]);
 
   useEffect(() => {
     dispatch(
