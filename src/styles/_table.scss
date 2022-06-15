@@ -1206,6 +1206,14 @@
                         display: inline-block;
                         text-align: center;
                         padding:0 10px!important;
+                        @media screen and (max-width:1440px) {
+                            font-size:11px;   
+                            padding: 0 8px !important;
+                        }
+                        @media screen and (max-width:1280px) {
+                            font-size:10px;   
+                            padding: 0 7px !important;
+                        }
                     }
                     .btn-rework-pending{
                         height: 28px;                        
@@ -1219,6 +1227,14 @@
                         display: inline-block;
                         text-align: center;
                         padding:0 10px!important;
+                        @media screen and (max-width:1440px) {
+                            font-size:11px;   
+                            padding: 0 8px !important;
+                        }
+                        @media screen and (max-width:1280px) {
+                            font-size:10px;   
+                            padding: 0 7px !important;
+                        }
                     }
 
                     .btn-pending {
@@ -1233,6 +1249,14 @@
                         display: inline-block;
                         text-align: center;
                         padding:0 10px!important;
+                        @media screen and (max-width:1440px) {
+                            font-size:11px;   
+                            padding: 0 8px !important;
+                        }
+                        @media screen and (max-width:1280px) {
+                            font-size:10px;   
+                            padding: 0 7px !important;
+                        }
                     }
 
                     .btn-unassigned {
@@ -1247,6 +1271,14 @@
                         display: inline-block;
                         text-align: center;
                         padding:0 10px!important;
+                        @media screen and (max-width:1440px) {
+                            font-size:11px;   
+                            padding: 0 8px !important;
+                        }
+                        @media screen and (max-width:1280px) {
+                            font-size:10px;   
+                            padding: 0 7px !important;
+                        }
                     }
 
                     .userSec {
@@ -1274,21 +1306,30 @@
                                 overflow: hidden;
                                 text-overflow: ellipsis;
                                 padding-right: 15px;
-                                line-height:15px;
+                                line-height:15px;                                
                                 @media screen and (max-width:1600px) {
-                                    width: 160px;
+                                    width:165px;   
+                                }
+                                @media screen and (max-width:1440px) {
+                                    width:155px;   
                                 }
                                 @media screen and (max-width:1366px) {
-                                    width: 150px;
+                                    width:145px;   
+                                    font-size: 11px;
+                                    line-height: 13px;
                                 }
                                 @media screen and (max-width:1280px) {
-                                    width: 140px;
+                                    width:135px;   
                                 }
                             }
                             p{
                                 font-size: 12px;
                                 font-weight: 400;
                                 margin:0px;
+                                @media screen and (max-width:1366px) {
+                                    font-size: 11px;
+                                    line-height: 14px;
+                                }
                             }
                         }
                     }
@@ -1345,186 +1386,140 @@
 
 #plant-dashboard-data-grid {
     .table-wrapper {
-        .table-formating {
-            table-layout: fixed;
-
-            thead {
-                th {
-                    &:first-child {
-                        text-align: center;
+        .table-formating { 
+            //table-layout: fixed;           
+            thead th, tbody td{                               
+                &:first-child{
+                    width: 120px;
+                    text-align: center;                
+                    @media screen and (max-width:1680px) {
+                        width: 100px;
                     }
-
-                    &:first-child {
-                        width: 120px;
-                        text-align: center;
-
-                        @media screen and (max-width:1680px) {
-                            width: 100px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 90px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 79px;
-                        }
-                    }
-
-                    &:nth-child(2) {
-                        width: 190px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 170px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 150px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 140px;
-                        }
-                    }
-
-                    &:nth-child(3) {
-                        width: 190px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 170px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 150px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 140px;
-                        }
-                    }
-
-                    &:nth-child(4) {
-                        width: 190px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 160px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 150px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 140px;
-                        }
-                    }
-
-                    &:nth-child(5) {
-                        width: 240px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 220px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 200px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 180px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 170px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 150px;
-                        }
-                    }
-
-                    &:nth-child(6) {
-                        width: 240px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 220px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 200px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 180px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 160px;
-                        }
-                    }
-
-                    &:nth-child(7) {
-                        width: 140px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 130px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 120px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 100px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 90px;
-                        }
-                    }
-
-                    &:nth-child(8) {
-                        width: 330px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 260px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 240px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 210px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 170px;
-                        }
-                    }
-
-                    &:last-child {
-                        width: 179px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 149px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 130px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 120px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 110px;
-                        }
-                    }
+                    @media screen and (max-width:1600px) {
+                        width:90px;
+                    }                    
                 }
+                &:nth-child(2) {
+                    width:250px;
+                    @media screen and (max-width:1680px) {
+                        width:200px;
+                    }
+                    @media screen and (max-width:1600px) {
+                        width:180px;
+                    }
+                    @media screen and (max-width:1440px) {
+                        width: 170px;
+                    }
+                    @media screen and (max-width:1366px) {
+                        width: 160px;
+                    }
+                    @media screen and (max-width:1280px) {
+                        width: 150px;
+                    }
+                    div{
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        padding-right: 15px;
+                        width:230px;
+                        @media screen and (max-width:1680px) {
+                            width:180px;   
+                        }
+                        @media screen and (max-width:1600px) {
+                            width:165px;   
+                        }
+                        @media screen and (max-width:1440px) {
+                            width:155px;   
+                        }
+                        @media screen and (max-width:1366px) {
+                            width:145px;   
+                        }
+                        @media screen and (max-width:1280px) {
+                            width:135px;   
+                        }
+                    }                    
+                }
+                &:nth-child(3) {
+                    width: 250px;
+                    @media screen and (max-width:1680px) {
+                        width:200px;
+                    }
+                    @media screen and (max-width:1600px) {
+                        width:180px;
+                    }
+                    @media screen and (max-width:1440px) {
+                        width: 170px;
+                    }
+                    @media screen and (max-width:1366px) {
+                        width: 160px;
+                    }
+                    @media screen and (max-width:1280px) {
+                        width: 150px;
+                    }
+                    div{
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        padding-right: 15px;
+                        width:230px;
+                        @media screen and (max-width:1680px) {
+                            width:180px;   
+                        }
+                        @media screen and (max-width:1600px) {
+                            width:165px;   
+                        }
+                        @media screen and (max-width:1440px) {
+                            width:155px;   
+                        }
+                        @media screen and (max-width:1366px) {
+                            width:145px;   
+                        }
+                        @media screen and (max-width:1280px) {
+                            width:135px;   
+                        }
+                    }                    
+                }                               
+                &:last-child {
+                    width:250px;
+                    @media screen and (max-width:1680px) {
+                        width:200px;
+                    }
+                    @media screen and (max-width:1600px) {
+                        width:180px;
+                    }                    
+                    @media screen and (max-width:1440px) {
+                        width: 170px;
+                    }
+                    @media screen and (max-width:1366px) {
+                        width: 160px;
+                    }
+                    @media screen and (max-width:1280px) {
+                        width: 150px;
+                    }
+                    div{
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        padding-right: 15px;
+                        width:230px;
+                        @media screen and (max-width:1680px) {
+                            width:180px;   
+                        }
+                        @media screen and (max-width:1600px) {
+                            width:165px;   
+                        }
+                        @media screen and (max-width:1440px) {
+                            width:155px;   
+                        }
+                        @media screen and (max-width:1366px) {
+                            width:145px;   
+                        }
+                        @media screen and (max-width:1280px) {
+                            width:135px;   
+                        }
+                    }                    
+                }                
             }
-
             tbody {
                 td {
                     div {
@@ -1532,184 +1527,13 @@
                         overflow: hidden;
                         text-overflow: ellipsis;
                         padding-right: 15px;
-
                         @media screen and (max-width:1366px) {
                             padding-right: 10px;
                         }
                     }
-
                     .checkbox {
                         padding-right: 0px;
-                    }
-
-                    &:first-child {
-                        width: 120px;
-                        text-align: center;
-
-                        @media screen and (max-width:1680px) {
-                            width: 100px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 90px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 79px;
-                        }
-                    }
-
-                    &:nth-child(2) {
-                        width: 190px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 170px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 150px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 140px;
-                        }
-                    }
-
-                    &:nth-child(3) {
-                        width: 190px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 170px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 150px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 140px;
-                        }
-                    }
-
-                    &:nth-child(4) {
-                        width: 190px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 160px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 150px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 140px;
-                        }
-                    }
-
-                    &:nth-child(5) {
-                        width: 240px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 220px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 200px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 180px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 170px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 150px;
-                        }
-                    }
-
-                    &:nth-child(6) {
-                        width: 240px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 220px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 200px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 180px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 160px;
-                        }
-                    }
-
-                    &:nth-child(7) {
-                        width: 140px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 130px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 120px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 100px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 90px;
-                        }
-                    }
-
-                    &:nth-child(8) {
-                        width: 330px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 260px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 240px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 210px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 170px;
-                        }
-                    }
-
-                    &:last-child {
-                        width: 179px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 149px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 130px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 120px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 110px;
-                        }
-                    }
+                    }                    
                 }
             }
         }
@@ -1720,193 +1544,189 @@
     .table-wrapper {
         .table-formating {
             table-layout: fixed;
+            thead th, tbody td{                
+                &:nth-child(1) {
+                    width: 150px;
+                    text-align: left;
 
-            thead {
-                th {
-                    &:nth-child(1) {
-                        width: 150px;
-                        text-align: left;
-
-                        @media screen and (max-width:1600px) {
-                            width: 140px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 120px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 109px;
-                        }
-
+                    @media screen and (max-width:1600px) {
+                        width: 140px;
                     }
 
-                    &:nth-child(2) {
-                        width: 300px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 250px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 240px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 220px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 210px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 200px;
-                        }
+                    @media screen and (max-width:1440px) {
+                        width: 120px;
                     }
 
-                    &:nth-child(3) {
-                        width: 300px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 250px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 240px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 220px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 210px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 200px;
-                        }
+                    @media screen and (max-width:1280px) {
+                        width: 109px;
                     }
 
-                    &:nth-child(4) {
+                }
+
+                &:nth-child(2) {
+                    width: 300px;
+
+                    @media screen and (max-width:1680px) {
                         width: 250px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 220px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 200px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 170px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 155px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 140px;
-                        }
                     }
 
-                    &:nth-child(5) {
+                    @media screen and (max-width:1600px) {
+                        width: 240px;
+                    }
+
+                    @media screen and (max-width:1440px) {
                         width: 220px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 180px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 170px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 160px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 150px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 140px;
-                        }
                     }
 
-                    &:nth-child(6) {
-                        width: 220px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 180px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 170px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 160px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 150px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 140px;
-                        }
+                    @media screen and (max-width:1366px) {
+                        width: 210px;
                     }
 
-                    &:nth-child(7) {
-                        width: 220px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 200px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 190px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 160px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 150px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 140px;
-                        }
-                    }
-
-                    &:last-child {
-                        width: 159px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 149px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 129px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 120px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 110px;
-                        }
+                    @media screen and (max-width:1280px) {
+                        width: 200px;
                     }
                 }
-            }
 
+                &:nth-child(3) {
+                    width: 300px;
+
+                    @media screen and (max-width:1680px) {
+                        width: 250px;
+                    }
+
+                    @media screen and (max-width:1600px) {
+                        width: 240px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width: 220px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width: 210px;
+                    }
+
+                    @media screen and (max-width:1280px) {
+                        width: 200px;
+                    }
+                }
+
+                &:nth-child(4) {
+                    width: 250px;
+
+                    @media screen and (max-width:1680px) {
+                        width: 220px;
+                    }
+
+                    @media screen and (max-width:1600px) {
+                        width: 200px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width: 170px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width: 155px;
+                    }
+
+                    @media screen and (max-width:1280px) {
+                        width: 140px;
+                    }
+                }
+
+                &:nth-child(5) {
+                    width: 220px;
+
+                    @media screen and (max-width:1680px) {
+                        width: 180px;
+                    }
+
+                    @media screen and (max-width:1600px) {
+                        width: 170px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width: 160px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width: 150px;
+                    }
+
+                    @media screen and (max-width:1280px) {
+                        width: 140px;
+                    }
+                }
+
+                &:nth-child(6) {
+                    width: 220px;
+
+                    @media screen and (max-width:1680px) {
+                        width: 180px;
+                    }
+
+                    @media screen and (max-width:1600px) {
+                        width: 170px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width: 160px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width: 150px;
+                    }
+
+                    @media screen and (max-width:1280px) {
+                        width: 140px;
+                    }
+                }
+
+                &:nth-child(7) {
+                    width: 220px;
+
+                    @media screen and (max-width:1680px) {
+                        width: 200px;
+                    }
+
+                    @media screen and (max-width:1600px) {
+                        width: 190px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width: 160px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width: 150px;
+                    }
+
+                    @media screen and (max-width:1280px) {
+                        width: 140px;
+                    }
+                }
+
+                &:last-child {
+                    width: 159px;
+
+                    @media screen and (max-width:1680px) {
+                        width: 149px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width: 129px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width: 120px;
+                    }
+
+                    @media screen and (max-width:1280px) {
+                        width: 110px;
+                    }
+                }                
+            }
             tbody {
                 td {
                     div {
@@ -1914,188 +1734,7 @@
                         overflow: hidden;
                         text-overflow: ellipsis;
                         padding-right: 15px;
-                    }
-
-                    &:nth-child(1) {
-                        width: 150px;
-                        text-align: left;
-
-                        @media screen and (max-width:1600px) {
-                            width: 140px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 120px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 109px;
-                        }
-                    }
-
-                    &:nth-child(2) {
-                        width: 300px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 250px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 240px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 220px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 210px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 200px;
-                        }
-                    }
-
-                    &:nth-child(3) {
-                        width: 300px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 250px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 240px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 220px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 210px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 200px;
-                        }
-                    }
-
-                    &:nth-child(4) {
-                        width: 250px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 220px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 200px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 170px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 155px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 140px;
-                        }
-                    }
-
-                    &:nth-child(5) {
-                        width: 220px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 180px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 170px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 160px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 150px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 140px;
-                        }
-                    }
-
-                    &:nth-child(6) {
-                        width: 220px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 180px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 170px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 160px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 150px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 140px;
-                        }
-                    }
-
-                    &:nth-child(7) {
-                        width: 220px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 200px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 190px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 160px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 150px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 140px;
-                        }
-                    }
-
-                    &:last-child {
-                        width: 159px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 149px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 129px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 120px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 110px;
-                        }
-                    }
+                    }                    
                 }
             }
         }
@@ -2106,95 +1745,92 @@
     .table-wrapper {
         .table-formating {
             table-layout: fixed;
+            thead th, tbody td{                
+                &:nth-child(1) {
+                    width: 150px;
+                    text-align: left;
 
-            thead {
-                th {
-                    &:nth-child(1) {
-                        width: 150px;
-                        text-align: left;
-
-                        @media screen and (max-width:1600px) {
-                            width: 140px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 120px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 109px;
-                        }
-
+                    @media screen and (max-width:1600px) {
+                        width: 140px;
                     }
 
-                    &:nth-child(2) {
-                        width: 300px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 250px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 240px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 220px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 210px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 200px;
-                        }
+                    @media screen and (max-width:1440px) {
+                        width: 120px;
                     }
 
-                    &:nth-child(3) {
-                        width: 1210px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 1030px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 970px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 870px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 815px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 760px;
-                        }
+                    @media screen and (max-width:1280px) {
+                        width: 109px;
                     }
 
-                    &:last-child {
-                        width: 159px;
+                }
 
-                        @media screen and (max-width:1680px) {
-                            width: 149px;
-                        }
+                &:nth-child(2) {
+                    width: 300px;
 
-                        @media screen and (max-width:1440px) {
-                            width: 129px;
-                        }
+                    @media screen and (max-width:1680px) {
+                        width: 250px;
+                    }
 
-                        @media screen and (max-width:1366px) {
-                            width: 120px;
-                        }
+                    @media screen and (max-width:1600px) {
+                        width: 240px;
+                    }
 
-                        @media screen and (max-width:1280px) {
-                            width: 110px;
-                        }
+                    @media screen and (max-width:1440px) {
+                        width: 220px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width: 210px;
+                    }
+
+                    @media screen and (max-width:1280px) {
+                        width: 200px;
                     }
                 }
+
+                &:nth-child(3) {
+                    width: 1210px;
+
+                    @media screen and (max-width:1680px) {
+                        width: 1030px;
+                    }
+
+                    @media screen and (max-width:1600px) {
+                        width: 970px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width: 870px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width: 815px;
+                    }
+
+                    @media screen and (max-width:1280px) {
+                        width: 760px;
+                    }
+                }
+
+                &:last-child {
+                    width: 159px;
+
+                    @media screen and (max-width:1680px) {
+                        width: 149px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width: 129px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width: 120px;
+                    }
+
+                    @media screen and (max-width:1280px) {
+                        width: 110px;
+                    }
+                }                
             }
 
             tbody {
@@ -2204,93 +1840,7 @@
                         overflow: hidden;
                         text-overflow: ellipsis;
                         padding-right: 15px;
-                    }
-
-                    &:nth-child(1) {
-                        width: 150px;
-                        text-align: left;
-
-                        @media screen and (max-width:1600px) {
-                            width: 140px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 120px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 109px;
-                        }
-
-                    }
-
-                    &:nth-child(2) {
-                        width: 300px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 250px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 240px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 220px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 210px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 200px;
-                        }
-                    }
-
-                    &:nth-child(3) {
-                        width: 1210px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 1030px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 970x;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 870px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 815px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 760px;
-                        }
-                    }
-
-                    &:last-child {
-                        width: 159px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 149px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 129px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width: 120px;
-                        }
-
-                        @media screen and (max-width:1280px) {
-                            width: 110px;
-                        }
-                    }
+                    }                    
                 }
             }
         }
@@ -2301,218 +1851,214 @@
     .table-wrapper {
         .table-formating {
             table-layout: fixed;
-
-            thead {
-                th {
-                    &:first-child {
-                        text-align: center;
+            thead th, tbody td{                
+                &:first-child {
+                    text-align: center;
+                }
+                &:first-child {
+                    width: 100px;
+                    text-align: center;                        
+                    @media screen and (max-width:1600px) {
+                        width: 90px;
                     }
-                    &:first-child {
-                        width: 100px;
-                        text-align: center;                        
-                        @media screen and (max-width:1600px) {
-                            width: 90px;
-                        }
-                        @media screen and (max-width:1366px) {
-                            width: 79px;
-                        }
-                    }
-                    &:nth-child(2) {
-                        width: 190px;
-                        @media screen and (max-width:1680px) {
-                            width: 165px;
-                        }
-                        @media screen and (max-width:1600px) {
-                            width: 160px;
-                        }
-                        @media screen and (max-width:1440px) {
-                            width: 140px;
-                        }
-                        @media screen and (max-width:1366px) {
-                            width: 136px;
-                        }
-                        @media screen and (max-width:1280px) {
-                            width: 130px;
-                        }
-                    }
-
-                    &:nth-child(3) {
-                        width: 165px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 170px;
-                        }
-                        @media screen and (max-width:1600px) {
-                            width: 160px;
-                        }
-                        @media screen and (max-width:1440px) {
-                            width: 140px;
-                        }
-                        @media screen and (max-width:1366px) {
-                            width: 136px;
-                        }
-                        @media screen and (max-width:1280px) {
-                            width: 130px;
-                        }
-                    }
-
-                    &:nth-child(4) {
-                        width: 190px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 160px;
-                        }
-                        @media screen and (max-width:1600px) {
-                            width: 150px;
-                        }
-                        @media screen and (max-width:1440px) {
-                            width: 140px;
-                        }
-                        @media screen and (max-width:1366px) {
-                            width: 140px;
-                        }
-                        @media screen and (max-width:1280px) {
-                            width: 130px;
-                        }
-                    }
-
-                    &:nth-child(5) {
-                        width:150px;
-
-                        @media screen and (max-width:1680px) {
-                            width:130px;
-                        }
-                        @media screen and (max-width:1600px) {
-                            width:125px;
-                        }                        
-                        @media screen and (max-width:1440px) {
-                            width: 110px;
-                        }
-                        @media screen and (max-width:1366px) {
-                            width: 100px;
-                        }
-                        @media screen and (max-width:1280px) {
-                            width:90px;
-                        }
-                    }
-
-                    &:nth-child(6) {
-                        width:140px;
-
-                        @media screen and (max-width:1680px) {
-                            width:120px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width:115px;
-                        }
-                        @media screen and (max-width:1440px) {
-                            width: 110px;
-                        }
-                        @media screen and (max-width:1366px) {
-                            width: 95px;
-                        }
-                        @media screen and (max-width:1280px) {
-                            width: 90px;
-                        }
-                    }
-
-                    &:nth-child(7) {
-                        width: 160px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 140px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 130px;
-                        }
-                        @media screen and (max-width:1440px) {
-                            width: 110px;
-                        }
-                        @media screen and (max-width:1366px) {
-                            width:100px;
-                        }
-                        @media screen and (max-width:1280px) {
-                            width:90px;
-                        }
-                    }
-
-                    &:nth-child(8) {
-                        width:200px;
-                        @media screen and (max-width:1680px) {
-                            width: 170px;
-                        }
-                        @media screen and (max-width:1600px) {
-                            width: 160px;
-                        }
-                        @media screen and (max-width:1440px) {
-                            width: 150px;
-                        }
-                        @media screen and (max-width:1366px) {
-                            width: 140px;
-                        }
-                        @media screen and (max-width:1280px) {
-                            width: 130px;
-                        }
-                    }
-                    &:nth-child(9) {
-                        width:190px;
-                        @media screen and (max-width:1680px) {
-                            width:150px;
-                        }
-                        @media screen and (max-width:1600px) {
-                            width: 140px;
-                        }
-                        @media screen and (max-width:1440px) {
-                            width: 125px;
-                        }
-                        @media screen and (max-width:1366px) {
-                            width: 120px;
-                        }
-                        @media screen and (max-width:1280px) {
-                            width: 110px;
-                        }
-                    }
-                    &:nth-child(10) {
-                        width:180px;
-
-                        @media screen and (max-width:1680px) {
-                            width:159px;
-                        }
-                        @media screen and (max-width:1600px) {
-                            width: 140px;
-                        }
-                        @media screen and (max-width:1440px) {
-                            width:125px;
-                        }
-                        @media screen and (max-width:1366px) {
-                            width: 120px;
-                        }
-                        @media screen and (max-width:1280px) {
-                            width: 110px;
-                        }
-                    }
-                    &:last-child {
-                        width: 149px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 129px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 109px;
-                        }
-                        @media screen and (max-width:1366px) {
-                            width: 99px;
-                        }
-                        @media screen and (max-width:1280px) {
-                            width:90x;
-                        }
+                    @media screen and (max-width:1366px) {
+                        width: 79px;
                     }
                 }
-            }
+                &:nth-child(2) {
+                    width: 190px;
+                    @media screen and (max-width:1680px) {
+                        width: 165px;
+                    }
+                    @media screen and (max-width:1600px) {
+                        width: 160px;
+                    }
+                    @media screen and (max-width:1440px) {
+                        width: 140px;
+                    }
+                    @media screen and (max-width:1366px) {
+                        width: 136px;
+                    }
+                    @media screen and (max-width:1280px) {
+                        width: 130px;
+                    }
+                }
 
+                &:nth-child(3) {
+                    width: 165px;
+
+                    @media screen and (max-width:1680px) {
+                        width: 170px;
+                    }
+                    @media screen and (max-width:1600px) {
+                        width: 160px;
+                    }
+                    @media screen and (max-width:1440px) {
+                        width: 140px;
+                    }
+                    @media screen and (max-width:1366px) {
+                        width: 136px;
+                    }
+                    @media screen and (max-width:1280px) {
+                        width: 130px;
+                    }
+                }
+
+                &:nth-child(4) {
+                    width: 190px;
+
+                    @media screen and (max-width:1680px) {
+                        width: 160px;
+                    }
+                    @media screen and (max-width:1600px) {
+                        width: 150px;
+                    }
+                    @media screen and (max-width:1440px) {
+                        width: 140px;
+                    }
+                    @media screen and (max-width:1366px) {
+                        width: 140px;
+                    }
+                    @media screen and (max-width:1280px) {
+                        width: 130px;
+                    }
+                }
+
+                &:nth-child(5) {
+                    width:150px;
+
+                    @media screen and (max-width:1680px) {
+                        width:130px;
+                    }
+                    @media screen and (max-width:1600px) {
+                        width:125px;
+                    }                        
+                    @media screen and (max-width:1440px) {
+                        width: 110px;
+                    }
+                    @media screen and (max-width:1366px) {
+                        width: 100px;
+                    }
+                    @media screen and (max-width:1280px) {
+                        width:90px;
+                    }
+                }
+
+                &:nth-child(6) {
+                    width:140px;
+
+                    @media screen and (max-width:1680px) {
+                        width:120px;
+                    }
+
+                    @media screen and (max-width:1600px) {
+                        width:115px;
+                    }
+                    @media screen and (max-width:1440px) {
+                        width: 110px;
+                    }
+                    @media screen and (max-width:1366px) {
+                        width: 95px;
+                    }
+                    @media screen and (max-width:1280px) {
+                        width: 90px;
+                    }
+                }
+
+                &:nth-child(7) {
+                    width: 160px;
+
+                    @media screen and (max-width:1680px) {
+                        width: 140px;
+                    }
+
+                    @media screen and (max-width:1600px) {
+                        width: 130px;
+                    }
+                    @media screen and (max-width:1440px) {
+                        width: 110px;
+                    }
+                    @media screen and (max-width:1366px) {
+                        width:100px;
+                    }
+                    @media screen and (max-width:1280px) {
+                        width:90px;
+                    }
+                }
+
+                &:nth-child(8) {
+                    width:200px;
+                    @media screen and (max-width:1680px) {
+                        width: 170px;
+                    }
+                    @media screen and (max-width:1600px) {
+                        width: 160px;
+                    }
+                    @media screen and (max-width:1440px) {
+                        width: 150px;
+                    }
+                    @media screen and (max-width:1366px) {
+                        width: 140px;
+                    }
+                    @media screen and (max-width:1280px) {
+                        width: 130px;
+                    }
+                }
+                &:nth-child(9) {
+                    width:190px;
+                    @media screen and (max-width:1680px) {
+                        width:150px;
+                    }
+                    @media screen and (max-width:1600px) {
+                        width: 140px;
+                    }
+                    @media screen and (max-width:1440px) {
+                        width: 125px;
+                    }
+                    @media screen and (max-width:1366px) {
+                        width: 120px;
+                    }
+                    @media screen and (max-width:1280px) {
+                        width: 110px;
+                    }
+                }
+                &:nth-child(10) {
+                    width:180px;
+
+                    @media screen and (max-width:1680px) {
+                        width:159px;
+                    }
+                    @media screen and (max-width:1600px) {
+                        width: 140px;
+                    }
+                    @media screen and (max-width:1440px) {
+                        width:125px;
+                    }
+                    @media screen and (max-width:1366px) {
+                        width: 120px;
+                    }
+                    @media screen and (max-width:1280px) {
+                        width: 110px;
+                    }
+                }
+                &:last-child {
+                    width: 149px;
+
+                    @media screen and (max-width:1680px) {
+                        width: 129px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width: 109px;
+                    }
+                    @media screen and (max-width:1366px) {
+                        width: 99px;
+                    }
+                    @media screen and (max-width:1280px) {
+                        width:90x;
+                    }
+                }                
+            }
             tbody {
                 td {
                     div {
@@ -2525,191 +2071,9 @@
                             padding-right: 10px;
                         }
                     }
-
                     .checkbox {
                         padding-right: 0px;
-                    }
-
-                    &:first-child {
-                        width: 100px;
-                        text-align: center;                        
-                        @media screen and (max-width:1600px) {
-                            width: 90px;
-                        }
-                        @media screen and (max-width:1366px) {
-                            width: 79px;
-                        }
-                    }
-                    &:nth-child(2) {
-                        width: 190px;
-                        @media screen and (max-width:1680px) {
-                            width: 165px;
-                        }
-                        @media screen and (max-width:1600px) {
-                            width: 160px;
-                        }
-                        @media screen and (max-width:1440px) {
-                            width: 140px;
-                        }
-                        @media screen and (max-width:1366px) {
-                            width: 136px;
-                        }
-                    }
-
-                    &:nth-child(3) {
-                        width: 165px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 170px;
-                        }
-                        @media screen and (max-width:1600px) {
-                            width: 160px;
-                        }
-                        @media screen and (max-width:1440px) {
-                            width: 140px;
-                        }
-                        @media screen and (max-width:1366px) {
-                            width: 136px;
-                        }
-                    }
-
-                    &:nth-child(4) {
-                        width: 190px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 160px;
-                        }
-                        @media screen and (max-width:1600px) {
-                            width: 150px;
-                        }
-                        @media screen and (max-width:1440px) {
-                            width: 140px;
-                        }
-                        @media screen and (max-width:1366px) {
-                            width: 140px;
-                        }
-                    }
-
-                    &:nth-child(5) {
-                        width:150px;
-
-                        @media screen and (max-width:1680px) {
-                            width:130px;
-                        }
-                        @media screen and (max-width:1600px) {
-                            width:125px;
-                        }                        
-                        @media screen and (max-width:1440px) {
-                            width: 110px;
-                        }
-                        @media screen and (max-width:1366px) {
-                            width: 100px;
-                        }
-                        @media screen and (max-width:1280px) {
-                            width: 150px;
-                        }
-                    }
-
-                    &:nth-child(6) {
-                        width:140px;
-
-                        @media screen and (max-width:1680px) {
-                            width:120px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width:115px;
-                        }
-                        @media screen and (max-width:1440px) {
-                            width: 110px;
-                        }
-                        @media screen and (max-width:1366px) {
-                            width: 95px;
-                        }
-                    }
-
-                    &:nth-child(7) {
-                        width: 160px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 140px;
-                        }
-
-                        @media screen and (max-width:1600px) {
-                            width: 130px;
-                        }
-                        @media screen and (max-width:1440px) {
-                            width: 110px;
-                        }
-
-                        @media screen and (max-width:1366px) {
-                            width:100px;
-                        }
-                    }
-
-                    &:nth-child(8) {
-                        width:200px;
-                        @media screen and (max-width:1680px) {
-                            width: 170px;
-                        }
-                        @media screen and (max-width:1600px) {
-                            width: 160px;
-                        }
-                        @media screen and (max-width:1440px) {
-                            width: 150px;
-                        }
-                        @media screen and (max-width:1366px) {
-                            width: 140px;
-                        }
-                    }
-                    &:nth-child(9) {
-                        width:190px;
-                        @media screen and (max-width:1680px) {
-                            width:150px;
-                        }
-                        @media screen and (max-width:1600px) {
-                            width: 140px;
-                        }
-                        @media screen and (max-width:1440px) {
-                            width: 125px;
-                        }
-                        @media screen and (max-width:1366px) {
-                            width: 120px;
-                        }
-                    }
-                    &:nth-child(10) {
-                        width:180px;
-
-                        @media screen and (max-width:1680px) {
-                            width:159px;
-                        }
-                        @media screen and (max-width:1600px) {
-                            width: 140px;
-                        }
-                        @media screen and (max-width:1440px) {
-                            width:125px;
-                        }
-                        @media screen and (max-width:1366px) {
-                            width: 120px;
-                        }
-                    }
-                    &:last-child {
-                        width: 149px;
-
-                        @media screen and (max-width:1680px) {
-                            width: 129px;
-                        }
-
-                        @media screen and (max-width:1440px) {
-                            width: 109px;
-                        }
-                        @media screen and (max-width:1366px) {
-                            width: 99px;
-                        }
-                        @media screen and (max-width:1280px) {
-                            width: 110px;
-                        }
-                    }
+                    }                    
                 }
             }
         }
