@@ -77,11 +77,14 @@
             border: none !important;
             padding: 0px !important;                    
             border-radius: 10px;
+            height:125px;
             @media screen and (max-width:1440px){ 
                 width: 147px!important;
+                height:110px;
             }
             @media screen and (max-width:1366px){ 
                 width: 135px!important;
+                height:101px;
             }
         }
         .carousel .thumb:focus{
