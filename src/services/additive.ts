@@ -1,7 +1,7 @@
 import { fetcher } from '.';
 
 export const additiveDashboardCount = () =>
-  fetcher(`/additives/get-plant-count`, {
+  fetcher(`/additives/get-additive-count`, {
     method: 'GET',
   })
     .then((response) => response.json())
