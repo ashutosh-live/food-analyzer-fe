@@ -21,7 +21,7 @@ interface UserDetails {
 // Define a type for the slice state
 interface AuthState {
   status: SERVICE_STATUS;
-  errorMsg: string;
+  errorMsg: string | object;
   successMsg: string;
   userDetails: UserDetails | null;
 }
@@ -46,7 +46,7 @@ export const authSlice = createSlice({
       // We do not need to make any changes in state as we remove session storage completely in store.ts
     },
     // Use the PayloadAction type to declare the contents of `action.payload`
-    loginFailed: (state, action: PayloadAction<string>) => {
+    loginFailed: (state, action: PayloadAction<object>) => {
       state.errorMsg = action.payload;
       state.userDetails = null;
       state.status = SERVICE_STATUS.FAILED;
@@ -107,7 +107,7 @@ export const login =
     dispatch(loginInProgress());
     const response = await AuthService.login(username, password);
     if (!response.status) {
-      dispatch(loginFailed(response.message));
+      dispatch(loginFailed(response));
     } else {
       dispatch(loginSucceeded(response.data));
       callback();
