@@ -25,6 +25,46 @@ const SignIn = () => {
 
   const from = (location.state as LocationState)?.from?.pathname || '/';
   const [showPassword, setShowPassword] = useState(false);
+  const [inputLoginError, setInputLoginError] = useState({
+    email: '',
+    password: '',
+  });
+  const [inputLogin, setInputLogin] = useState({
+    email: '',
+    password: '',
+  });
+
+  const onLoginInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = event.target;
+    setInputLogin((prev) => ({ ...prev, [name]: value }));
+    validateLoginInput(name, value);
+  };
+
+  const validateLoginInput = (name: string, value: string) => {
+    setInputLoginError((prev) => {
+      const stateObj = { ...prev, [name]: '' };
+      switch (name) {
+        case 'email':
+          if (!value) {
+            stateObj['email'] = 'Please enter email';
+          } else if (!validateEmail(value)) {
+            stateObj['email'] = 'Please enter valid email';
+          }
+          break;
+
+        case 'password':
+          if (!value) {
+            stateObj['password'] = 'Please enter password';
+          }
+          break;
+
+        default:
+          break;
+      }
+
+      return stateObj;
+    });
+  };
 
   useEffect(() => {
     // Update the document title using the browser API
@@ -34,18 +74,18 @@ const SignIn = () => {
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const email = data.get('email') as string;
-    const password = data.get('password') as string;
-    const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+    let isEmptyFound = false;
 
-    if (!emailRegex.test(email)) {
-      dispatch(loginFailed('Please enter a valid email'));
-    } else if (password === '') {
-      dispatch(loginFailed('Please enter a passsword'));
-    } else {
+    Object.keys(inputLogin).map((key) => {
+      if (!inputLogin[key]) {
+        isEmptyFound = true;
+        validateLoginInput(key, inputLogin[key]);
+      }
+    });
+
+    if (!isEmptyFound) {
       dispatch(
-        login(email, password, () => {
+        login(inputLogin.email, inputLogin.password, () => {
           // Send them back to the page they tried to visit when they were
           // redirected to the login page. Use { replace: true } so we don't create
           // another entry in the history stack for the login page.  This means that
@@ -55,15 +95,6 @@ const SignIn = () => {
           navigate(from, { replace: true });
         })
       );
-    }
-  };
-
-  const handleEmail = (event: React.FocusEvent<HTMLInputElement>) => {
-    const email = event.target.value;
-    if (!validateEmail(email)) {
-      dispatch(loginFailed('Please enter a valid email'));
-    } else {
-      dispatch(clearError());
     }
   };
 
@@ -86,9 +117,9 @@ const SignIn = () => {
           <ul className="login-form">
             <li>
               <input
-                onBlur={handleEmail}
+                onChange={onLoginInputChange}
                 className={
-                  errorMsg && authStatus === SERVICE_STATUS.FAILED
+                  inputLoginError.email && authStatus === SERVICE_STATUS.FAILED
                     ? `error-Danger`
                     : ''
                 }
@@ -97,21 +128,31 @@ const SignIn = () => {
                 placeholder="Email*"
                 autoComplete="email"
               />
+              {inputLoginError.email &&
+                authStatus === SERVICE_STATUS.FAILED && (
+                  <p className="error-msz">{inputLoginError.email}</p>
+                )}
             </li>
             <li>
               <input
                 type={showPassword ? 'text' : 'password'}
                 name="password"
+                onChange={onLoginInputChange}
                 placeholder="Password*"
                 autoComplete="current-password"
                 className={
-                  errorMsg && authStatus === SERVICE_STATUS.FAILED
+                  inputLoginError.password &&
+                  authStatus === SERVICE_STATUS.FAILED
                     ? `error-Danger`
                     : ''
                 }
               />
+              {inputLoginError.password &&
+                authStatus === SERVICE_STATUS.FAILED && (
+                  <p className="error-msz">{inputLoginError.password}</p>
+                )}
               {errorMsg && authStatus === SERVICE_STATUS.FAILED && (
-                <p className="error-msz">Invalid Credentials</p>
+                <p className="error-msz">{errorMsg.message}</p>
               )}
               <label htmlFor="eye-icon" onClick={passwordToggle}>
                 <ImageLoader className="eye-icon" name="eye.svg" />

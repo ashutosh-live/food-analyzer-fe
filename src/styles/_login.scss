@@ -84,10 +84,12 @@
          }
 
          .forgotInfo {
-             color: #262726;
-             font-size: 16px;
-             letter-spacing: 0;
-             line-height: 27px;
+            color: #666;
+            font-size: 16px;
+            letter-spacing: 0;
+            line-height: 23px;
+            text-align: center;
+            font-weight: 700;
          }
 
          .login-form {
@@ -100,6 +102,9 @@
                  width: 100%;
                  position: relative;
                  margin: 0 0 30px;
+                 @media screen and (max-width:1440px){
+                    margin: 0 0 25px;
+                 }
 
                  &:last-child {
                      margin-bottom: 0px;
@@ -119,21 +124,24 @@
                      letter-spacing: 0;
                      line-height: 20px;
 
-                     &:hover {
+                    &:hover {
                          color: #659d24;
-                     }
-                 }
-
-                 .eye-icon {
-                     position: absolute;
-                     right:12px;
-                     top:21px;
-                     cursor: pointer;
-
-                     &:hover {
-                         filter: grayscale(1) invert(1);
-                     }
-                 }
+                    }
+                }
+                label{
+                    position: absolute;
+                    right:12px;
+                    top:18px;   
+                    @media screen and (max-width:1366px) {
+                        top:14px;   
+                    }              
+                    .eye-icon {                     
+                        cursor: pointer;
+                        &:hover {
+                            filter: grayscale(1) invert(1);
+                        }
+                    }
+                }    
 
                  .checkbox {
                      float: left;
@@ -235,5 +243,45 @@
                  }
              }
          }
-     }
+    }
+    &.verifyOtp{
+        margin: 100px auto 25px;
+        @media screen and (max-width:1440px){
+            margin:70px auto 20px;
+        }
+        @media screen and (max-width:1366px){
+            margin:50px auto 20px;
+        }
+        .loginSection{
+            .loginHead{
+                @media screen and (max-width:1440px){
+                    margin-bottom: 27px;
+                    font-size: 28px;
+                }
+                @media screen and (max-width:1366px){
+                    margin-bottom:15px;
+                    font-size: 24px;
+                }
+            }
+            .forgotInfo{
+                @media screen and (max-width:1440px){
+                    font-size: 15px;
+                    line-height: 21px;
+                }
+                @media screen and (max-width:1366px){
+                    font-size: 14px;
+                    line-height: 18px;
+                }
+            }
+        }
+        .loginFooter{
+            margin-top: 100px;   
+            @media screen and (max-width:1440px){
+                margin-top:60px;   
+            }
+            @media screen and (max-width:1366px){
+                margin-top:40px;   
+            }
+        }
+    } 
  }
