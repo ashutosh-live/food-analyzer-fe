@@ -303,7 +303,7 @@ input[type="password"] {
     background: #fff;
     box-sizing: border-box;
     outline: none;
-    &:-ms-reveal {
+    &::-ms-reveal {
         display: none;
     }
     &:focus {
