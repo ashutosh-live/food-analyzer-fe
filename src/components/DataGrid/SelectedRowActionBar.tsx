@@ -18,15 +18,15 @@ const validateFormData = ({
   assignedTo,
   stage,
 }: TaskFormData) => {
-  if (!dueDate) return false;
+  if (dueDate) return true;
 
-  if (!assignedTo.value) return false;
+  if (assignedTo.value) return true;
 
-  if (!stage.value) return false;
+  if (stage.value) return true;
 
-  if (!comment) return false;
+  if (comment) return true;
 
-  return true;
+  return false;
 };
 
 interface SelectedRowActionBarProp {
@@ -43,7 +43,7 @@ const SelectedRowActionBar = ({
   handleRecordSave,
 }: SelectedRowActionBarProp) => {
   const [formData, setFormData] = useState<TaskFormData>({
-    dueDate: new Date(),
+    dueDate: 0,
     comment: '',
     stage: getDefaultLookUpObject(),
     assignedTo: getDefaultLookUpObject(),
@@ -61,6 +61,15 @@ const SelectedRowActionBar = ({
     setShowSaveButton(validateFormData(updatedFormData));
   };
 
+  const onClick = (name: string, value: string | LookUp | Date | null) => {
+    const updatedFormData = {
+      ...formData,
+      [name]: value,
+    };
+    setFormData(updatedFormData);
+    setShowSaveButton(validateFormData(updatedFormData));
+  };
+
   return (
     <div className="fixedBottom-bar">
       {selectedRowList.length && (
@@ -68,7 +77,7 @@ const SelectedRowActionBar = ({
       )}
       <ul className="links-bottom">
         {stagesLookUp.length > 0 && (
-          <li>
+          <li className={formData.stage.value ? 'active' : ''}>
             <strong>
               <ImageLoader className="imgFirst img-fluid " name="status.svg" />
               <ImageLoader
@@ -93,6 +102,7 @@ const SelectedRowActionBar = ({
                       value={stage.value}
                       checked={formData.stage.value === stage.value}
                       onChange={(e) => onChange(e.currentTarget.name, stage)}
+                      onClick={(e) => onClick(e.currentTarget.name, '')}
                     />
                     <label htmlFor={`stage-radio-${index}`}>
                       {stage.label}
@@ -104,7 +114,7 @@ const SelectedRowActionBar = ({
           </li>
         )}
         {assignedToLookUp.length > 0 && (
-          <li>
+          <li className={formData.assignedTo.value ? 'active' : ''}>
             <strong>
               <ImageLoader
                 className="imgFirst img-fluid"
@@ -136,6 +146,7 @@ const SelectedRowActionBar = ({
                       onChange={(e) =>
                         onChange(e.currentTarget.name, assignedTo)
                       }
+                      onClick={(e) => onClick(e.currentTarget.name, '')}
                     />
                     <label htmlFor={`assignedTo-radio-${index}`}>
                       {assignedTo.label}
@@ -146,7 +157,7 @@ const SelectedRowActionBar = ({
             </div>
           </li>
         )}
-        <li>
+        <li className={formData.dueDate != 0 ? 'active' : ''}>
           <strong>
             <ImageLoader className="imgFirst img-fluid" name="calendar.svg" />
             <ImageLoader
@@ -157,7 +168,7 @@ const SelectedRowActionBar = ({
           <span>
             <span className="statusHeading">Due Date</span>
             <span className="statusValue">
-              {formData.dueDate
+              {formData.dueDate != 0
                 ? format(formData.dueDate, 'dd-MM-yyyy')
                 : 'Due Date'}
             </span>
@@ -166,6 +177,7 @@ const SelectedRowActionBar = ({
             <div className="optionType">
               <DatePicker
                 selected={formData.dueDate}
+                minDate={new Date()}
                 onChange={(date) => onChange('dueDate', date)}
                 placeholderText="Select date"
                 inline
@@ -173,7 +185,7 @@ const SelectedRowActionBar = ({
             </div>
           </div>
         </li>
-        <li>
+        <li className={formData.comment != 0 ? 'active' : ''}>
           <strong>
             <ImageLoader className="imgFirst img-fluid" name="comment.svg" />
             <ImageLoader
