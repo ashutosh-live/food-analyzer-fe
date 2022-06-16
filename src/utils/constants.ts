@@ -12,7 +12,14 @@ import {
   AYURVEDAS_PROPERTIES,
   TOXICITY_PROPERTIES,
 } from './plantProperties';
+import {
+  ADDITIVE_PHYSICO_CHEMICAL_PROPERTIES,
+  ADDITIVE_ORGANOLETIC_SENSORY_PROPERTIES,
+  ADDITIVE_DETAILS,
+} from './additiveProperties';
 import PlantPropertiesForm from '../components/Plant/PlantPropertiesForm';
+import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesForm';
+import AdditiveDetailForm from '../components/Additive/AdditiveDetailForm';
 
 // APP TEXT
 // PAGES TITLE
@@ -451,3 +458,23 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     'researcher',
   ],
 };
+
+export const ADDITIVE_DETAIL_TABS: TabPaneSettings = [
+  {
+    ID: 'additiveDetail',
+    LABELS: ['Additive Details'],
+    COMPONENT: AdditiveDetailForm,
+  },
+  {
+    ID: 'physicoChemical',
+    LABELS: ['Physico Chemical & Mechanical Properties'],
+    COMPONENT: AdditivePropertiesForm,
+    PROPERTIES: ADDITIVE_PHYSICO_CHEMICAL_PROPERTIES,
+  },
+  {
+    ID: 'organoleptic',
+    LABELS: ['Organoleptic/Sensory'],
+    COMPONENT: AdditivePropertiesForm,
+    PROPERTIES: ADDITIVE_ORGANOLETIC_SENSORY_PROPERTIES,
+  },
+];

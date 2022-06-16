@@ -32,7 +32,6 @@ const PlantWrapper = () => {
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
-
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">

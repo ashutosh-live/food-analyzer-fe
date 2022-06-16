@@ -5,14 +5,14 @@ import type { TabPaneSettings } from '../utils/types';
 interface TabPaneGridProps {
   tabList: TabPaneSettings;
   activeTab: string;
-  plantId: number;
-  plantExtractionId: number;
+  dataID: number;
+  plantExtractionId?: number;
 }
 
 const TabPaneGrid = ({
   tabList,
   activeTab,
-  plantId,
+  dataID,
   plantExtractionId,
 }: TabPaneGridProps) => {
   const [activeTabID, setActiveTabID] = useState(activeTab);
@@ -27,7 +27,7 @@ const TabPaneGrid = ({
       <COMPONENT
         tabID={activeTabID}
         tabProps={currentTab?.PROPERTIES}
-        plantId={plantId}
+        dataID={dataID}
         plantExtractionId={plantExtractionId}
       />
     );

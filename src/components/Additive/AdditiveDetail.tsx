@@ -1,7 +1,13 @@
 import { Link } from 'react-router-dom';
+import { ADDITIVE_DETAIL_TABS } from '../../utils/constants';
 import ImageLoader from '../ImageLoader';
+import TabPaneGrid from '../TabPaneGrid';
 
-const AdditiveDetail = () => {
+interface AdditiveDetailProps {
+  additiveId: number;
+}
+
+const AdditiveDetail = ({ additiveId }: AdditiveDetailProps) => {
   return (
     <>
       <div className="row">
@@ -46,133 +52,11 @@ const AdditiveDetail = () => {
       </div>
       <div className="row">
         <div className="additiveDetails-tabs">
-          <ul className="plantsTabs">
-            <nav>
-              <div className="nav nav-tabs" id="nav-tab" role="tablist">
-                <button
-                  className="nav-link active"
-                  id="nav-Additive-tab"
-                  data-bs-toggle="tab"
-                  data-bs-target="#nav-Additive"
-                  type="button"
-                  role="tab"
-                  aria-controls="nav-Additive-tab"
-                  aria-selected="true"
-                >
-                  Additive Details
-                </button>
-                <button
-                  className="nav-link"
-                  id="nav-Mechanical-tab"
-                  data-bs-toggle="tab"
-                  data-bs-target="#nav-Mechanical"
-                  type="button"
-                  role="tab"
-                  aria-controls="nav-Mechanical-tab"
-                  aria-selected="false"
-                >
-                  PhysicoChemical & Mechanical Properties
-                </button>
-                <button
-                  className="nav-link"
-                  id="nav-nutrional-tab"
-                  data-bs-toggle="tab"
-                  data-bs-target="#nav-nutrional"
-                  type="button"
-                  role="tab"
-                  aria-controls="nav-contact"
-                  aria-selected="false"
-                >
-                  Organoleptic/Sensory
-                </button>
-              </div>
-            </nav>
-            <div className="tab-content" id="nav-tabContent">
-              <div
-                className="tab-pane fade  show active"
-                id="nav-Additive"
-                role="tabpanel"
-                aria-labelledby="nav-Additive-tab"
-              >
-                <div className="tabsDetail-container">
-                  <ul className="plantsSection colSmall">
-                    <li>
-                      <label htmlFor="productCategory">Product category</label>
-                      <span>
-                        <input type="text" name="productCategory" />
-                      </span>
-                    </li>
-                    <li>
-                      <label htmlFor="function">Function</label>
-                      <span>
-                        <input type="text" name="function" />
-                      </span>
-                    </li>
-                    <li>
-                      <label htmlFor="publicId">Public ID</label>
-                      <span>
-                        <input type="text" name="publicId" />
-                      </span>
-                    </li>
-                    <li>
-                      <label htmlFor="foodCategory">Food category</label>
-                      <span>
-                        <input type="text" name="foodCategory" />
-                      </span>
-                    </li>
-                    <li>
-                      <label htmlFor="number">Number</label>
-                      <span>
-                        <input type="text" name="number" />
-                      </span>
-                    </li>
-                    <li>
-                      <label htmlFor="researchId">Prior research ID</label>
-                      <span>
-                        <input type="text" name="researchId" />
-                      </span>
-                    </li>
-                  </ul>
-                  <ul className="plantsSection colBig">
-                    <li>
-                      <label htmlFor="synonyms">Synonyms</label>
-                      <span>
-                        <input type="text" name="synonyms" />
-                      </span>
-                    </li>
-                    <li>
-                      <label htmlFor="maxLevel">Max level</label>
-                      <span>
-                        <input type="text" name="maxLevel" />
-                      </span>
-                    </li>
-                    <li className="topAlign">
-                      <label htmlFor="comment">Comment</label>
-                      <span>
-                        <textarea name="comment"></textarea>
-                      </span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              <div
-                className="tab-pane fade"
-                id="nav-Mechanical"
-                role="tabpanel"
-                aria-labelledby="nav-Mechanical-tab"
-              >
-                2
-              </div>
-              <div
-                className="tab-pane fade"
-                id="nav-nutrional"
-                role="tabpanel"
-                aria-labelledby="nav-nutrional-tab"
-              >
-                3
-              </div>
-            </div>
-          </ul>
+          <TabPaneGrid
+            tabList={ADDITIVE_DETAIL_TABS}
+            activeTab="additiveDetail"
+            dataID={additiveId}
+          />
         </div>
       </div>
     </>

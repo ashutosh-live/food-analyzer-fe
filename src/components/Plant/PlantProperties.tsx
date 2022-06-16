@@ -114,7 +114,7 @@ const PlantProperties = ({ plantId }: PlantPropertiesProps) => {
         <TabPaneGrid
           tabList={PLANT_DETAIL_TABS}
           activeTab="physicoChemical"
-          plantId={plantId}
+          dataID={plantId}
           plantExtractionId={secondaryBubble}
         />
       </div>

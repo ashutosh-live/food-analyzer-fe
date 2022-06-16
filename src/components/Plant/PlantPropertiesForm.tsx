@@ -9,14 +9,14 @@ import ImageLoader from './../ImageLoader';
 interface TabPaneProps {
   tabID: string;
   tabProps: Record<string, string>[];
-  plantId: number;
+  dataID: number;
   plantExtractionId: number;
 }
 
 const PlantPropertiesForm = ({
   tabID,
   tabProps,
-  plantId,
+  dataID,
   plantExtractionId,
 }: TabPaneProps) => {
   const dispatch = useAppDispatch();
@@ -30,7 +30,7 @@ const PlantPropertiesForm = ({
 
   useEffect(() => {
     if (plantExtractionId)
-      dispatch(getTabPropsValues(tabID, plantId, plantExtractionId));
+      dispatch(getTabPropsValues(tabID, dataID, plantExtractionId));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tabID, plantExtractionId]);
 
@@ -60,12 +60,12 @@ const PlantPropertiesForm = ({
     dispatch(
       updatePlantProp(
         tabID,
-        plantId,
+        dataID,
         plantExtractionId,
         event.currentTarget.name,
         tabPropsValues[ID],
         () => {
-          dispatch(getTabPropsValues(tabID, plantId, plantExtractionId));
+          dispatch(getTabPropsValues(tabID, dataID, plantExtractionId));
         }
       )
     );
@@ -128,6 +128,3 @@ const PlantPropertiesForm = ({
 };
 
 export default PlantPropertiesForm;
-function tabID(tabID: any, plantId: any, plantExtractionId: any): any {
-  throw new Error('Function not implemented.');
-}
