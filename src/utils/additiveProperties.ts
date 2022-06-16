@@ -1,21 +1,21 @@
 export const ADDITIVE_DETAILS = [
   {
-    ID: 'productCategory',
-    DbName: 'productCatgory',
+    ID: 'productCategoryName',
+    DbName: 'productCategoryName',
     Label: 'Product Category',
     Type: 'text',
     className: 'disabledselect',
   },
   {
-    ID: 'foodCategory',
-    DbName: 'foodCategory',
+    ID: 'foodCategoryName',
+    DbName: 'foodCategoryName',
     Label: 'Food Category',
     Type: 'text',
     className: 'disabledselect',
   },
   {
-    ID: 'functionality',
-    DbName: 'functionality',
+    ID: 'functionalityName',
+    DbName: 'functionalityName',
     Label: 'Function',
     Type: 'text',
     className: 'disabledselect',

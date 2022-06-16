@@ -14,7 +14,7 @@ interface AdditiveDetail {
   successMsg: string;
   additiveName: string;
   additiveProps: {
-    additiveDetails: AdditiveData;
+    additiveDetail: AdditiveData;
     physicoChemical: object;
     organoleptic: object;
   };
@@ -29,7 +29,7 @@ const initialState: AdditiveDetail = {
   successMsg: '',
   additiveName: '',
   additiveProps: {
-    additiveDetails: {
+    additiveDetail: {
       additiveName: '',
       productCategory: '',
       foodCategory: '',
@@ -87,20 +87,21 @@ export const additiveDetailSlice = createSlice({
     },
     getPropsValueSucceeded: (state, action) => {
       state.additiveProps = action.payload;
-      if (state.additiveProps.additiveDetails) {
-        state.additiveName = state.additiveProps.additiveDetails.additiveName;
+      if (state.additiveProps.additiveDetail.additiveName) {
+        console.log('I am here');
+        state.additiveName = state.additiveProps.additiveDetail.additiveName;
       }
       state.status = SERVICE_STATUS.SUCCESS;
     },
-    plantPropertyInProgress: (state) => {
+    additivePropertyInProgress: (state) => {
       state.errorMsg = '';
       state.successMsg = '';
       state.status = SERVICE_STATUS.INPROGRESS;
     },
-    plantPropertySucceeded: (state) => {
+    additivePropertySucceeded: (state) => {
       state.status = SERVICE_STATUS.SUCCESS;
     },
-    plantPropertyFailed: (state, action: PayloadAction<string>) => {
+    additivePropertyFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
@@ -117,9 +118,9 @@ export const {
   getFoodCategoryLookUpSucceeded,
   getPropsValueSucceeded,
   getPropsValueFailed,
-  plantPropertyInProgress,
-  plantPropertySucceeded,
-  plantPropertyFailed,
+  additivePropertyInProgress,
+  additivePropertySucceeded,
+  additivePropertyFailed,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -143,7 +144,7 @@ export const getFoodCategoriesLookUp = () => async (dispatch: AppDispatch) => {
 export const getTabPropsValues =
   (tabId: string, additiveId: number) => async (dispatch: AppDispatch) => {
     const params = {
-      additiveDetails: false,
+      additiveDetail: false,
       physicoChemical: false,
       organoleptic: false,
     };
@@ -154,8 +155,8 @@ export const getTabPropsValues =
     if (tabId === 'organoleptic') {
       params.organoleptic = true;
     }
-    if (tabId === 'additiveDetails') {
-      params.additiveDetails = true;
+    if (tabId === 'additiveDetail') {
+      params.additiveDetail = true;
     }
     const response = await AdditiveDetailService.getAdditiveProperties(
       additiveId,
@@ -177,7 +178,7 @@ export const updateAdditiveProperty =
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
-    dispatch(plantPropertyInProgress());
+    dispatch(additivePropertyInProgress());
     const response = await AdditiveDetailService.updateAdditiveProp(
       propertyType,
       additiveId,
@@ -185,9 +186,9 @@ export const updateAdditiveProperty =
       propertyValue
     );
     if (!response.status) {
-      dispatch(plantPropertyFailed(response.message));
+      dispatch(additivePropertyFailed(response.message));
     } else {
-      dispatch(plantPropertySucceeded());
+      dispatch(additivePropertySucceeded());
       callback();
     }
   };

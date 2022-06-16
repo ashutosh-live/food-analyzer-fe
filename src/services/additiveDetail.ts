@@ -24,12 +24,15 @@ export const getFoodCategoriesLookUp = () => {
   return { status: true, ...data };
 };
 export const getAdditiveProperties = (additiveId: number, params: object) =>
-  fetcher(`/additive/properties/${additiveId}`, {
+  fetcher(`/additives/properties/${additiveId}`, {
     method: 'POST',
     body: JSON.stringify(params),
   })
     .then((response) => response.json())
-    .then((data) => data)
+    .then((data) => {
+      console.log(data);
+      return data;
+    })
     .catch((error) => {
       console.error('Error:', error);
       return {
@@ -44,7 +47,7 @@ export const updateAdditiveProp = (
   propertyName: string,
   propertyValue: string
 ) =>
-  fetcher(`/plants/update-properties`, {
+  fetcher(`/additives/update-properties`, {
     method: 'PUT',
     body: JSON.stringify({
       propertyType: propertyType,

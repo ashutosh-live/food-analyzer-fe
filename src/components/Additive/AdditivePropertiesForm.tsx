@@ -92,52 +92,54 @@ const AdditivePropertiesForm = ({
                       />
                     </strong>
                   )}
-              </label>            
-                {Type === 'text' && (
-                  <input
-                    type="text"
-                    key={ID}
-                    name={DbName}
-                    value={tabPropsValues[ID] || ''}
-                    onChange={(e) => handleChange(e, ID)}
-                    onBlur={(e) => handleBlur(e, ID)}
-                  />
-                )}
-                {Type === 'textarea' && (
-                  <textarea
-                    key={ID}
-                    name={DbName}
-                    value={tabPropsValues[ID] || ''}
-                    onChange={(e) => handleChange(e, ID)}
-                    onBlur={(e) => handleBlur(e, ID)}
-                  ></textarea>
-                )}
-                {Type === 'select' && (
-                  <Select
-                    name={DbName}
-                    isDisabled={className === 'disabledselect' ? true : false}
-                  />
-                )}
+              </label>
+              {Type === 'text' && (
+                <input
+                  type="text"
+                  readOnly={className === 'disabledselect' ? true : false}
+                  key={ID}
+                  name={DbName}
+                  value={tabPropsValues[ID] || ''}
+                  onChange={(e) => handleChange(e, ID)}
+                  onBlur={(e) => handleBlur(e, ID)}
+                />
+              )}
+              {Type === 'textarea' && (
+                <textarea
+                  key={ID}
+                  name={DbName}
+                  readOnly={className === 'disabledselect' ? true : false}
+                  value={tabPropsValues[ID] || ''}
+                  onChange={(e) => handleChange(e, ID)}
+                  onBlur={(e) => handleBlur(e, ID)}
+                ></textarea>
+              )}
+              {Type === 'select' && (
+                <Select
+                  name={DbName}
+                  isDisabled={className === 'disabledselect' ? true : false}
+                />
+              )}
 
-                {Type === 'number' && (
-                  <ol className="pagination">
-                    <li className="number">
-                      <span>1</span>
-                    </li>
-                    <li>
-                      <Link to="#">2</Link>
-                    </li>
-                    <li>
-                      <Link to="#">3</Link>
-                    </li>
-                    <li>
-                      <Link to="#">4</Link>
-                    </li>
-                    <li>
-                      <Link to="#">5</Link>
-                    </li>
-                  </ol>
-                )}           
+              {Type === 'number' && (
+                <ol className="pagination">
+                  <li className="number">
+                    <span>1</span>
+                  </li>
+                  <li>
+                    <Link to="#">2</Link>
+                  </li>
+                  <li>
+                    <Link to="#">3</Link>
+                  </li>
+                  <li>
+                    <Link to="#">4</Link>
+                  </li>
+                  <li>
+                    <Link to="#">5</Link>
+                  </li>
+                </ol>
+              )}
             </li>
           );
         })}
