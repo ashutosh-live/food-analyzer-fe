@@ -41,9 +41,10 @@ const Profile = () => {
       | React.ChangeEvent<HTMLTextAreaElement>
   ) => {
     const { name } = event.target;
-    let { value } = event.target;
-    value = value.trim();
-
+    let value = event.target.value.trim();
+    if (name === 'phone') {
+      value = event.target.value.replace(/\D/, '');
+    }
     setInputProfile((prev) => ({ ...prev, [name]: value }));
     validateProfileInput(name, value);
   };
@@ -100,16 +101,21 @@ const Profile = () => {
   const setAvatar = (avatarName: string) => {
     setCurrentAvatar(avatarName);
   };
-
+  const hideAvatarBar = () => {
+    showAvatarBar && setShowAvatarBar(false);
+  };
   const handleProfileUpdate = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setShowAvatarBar(false);
     let isEmptyFound = false;
 
     Object.keys(inputProfile).map((key) => {
-      if (!inputProfile[key]) {
+      if (!inputProfile[key as keyof typeof inputProfile]) {
         isEmptyFound = true;
-        validateInput(key, inputProfile[key]);
+        validateProfileInput(
+          key,
+          inputProfile[key as keyof typeof inputProfile]
+        );
       }
     });
 
@@ -201,6 +207,8 @@ const Profile = () => {
                     name="firstName"
                     defaultValue={userDetails?.firstName || ''}
                     onChange={onInputProfileChange}
+                    value={inputProfile.firstName}
+                    onFocus={hideAvatarBar}
                     onBlur={(e) =>
                       validateProfileInput(e.target.name, e.target.value)
                     }
@@ -219,6 +227,8 @@ const Profile = () => {
                     name="lastName"
                     defaultValue={userDetails?.lastName || ''}
                     onChange={onInputProfileChange}
+                    onFocus={hideAvatarBar}
+                    value={inputProfile.lastName}
                     onBlur={(e) =>
                       validateProfileInput(e.target.name, e.target.value)
                     }
@@ -242,10 +252,12 @@ const Profile = () => {
                 <li className="colHalf">
                   <label htmlFor="phone">Phone</label>
                   <input
-                    type="number"
+                    type="text"
                     name="phone"
                     defaultValue={userDetails?.phone || ''}
                     onChange={onInputProfileChange}
+                    onFocus={hideAvatarBar}
+                    value={inputProfile.phone}
                     onBlur={(e) =>
                       validateProfileInput(e.target.name, e.target.value)
                     }
@@ -263,6 +275,8 @@ const Profile = () => {
                     name="address"
                     defaultValue={userDetails?.address || ''}
                     onChange={onInputProfileChange}
+                    onFocus={hideAvatarBar}
+                    value={inputProfile.address}
                     onBlur={(e) =>
                       validateProfileInput(e.target.name, e.target.value)
                     }
@@ -282,7 +296,7 @@ const Profile = () => {
               </div>
             </form>
           </div>
-          <ChangeProfilePassword />
+          <ChangeProfilePassword hideAvatarBar={hideAvatarBar} />
         </div>
       </div>
     </section>
