@@ -65,7 +65,7 @@ module.exports = {
   plugins: [
     new HtmlWebpackPlugin({
       template: path.resolve(__dirname, '..', './src/index.html'),
-      favicon: './src/assets/images/logo.png',
+      favicon: './src/assets/images/favicon.png',
     }),
     new Dotenv({
       path: path.resolve(__dirname, '..', './.env'), // load this now instead of the ones in '.env'
