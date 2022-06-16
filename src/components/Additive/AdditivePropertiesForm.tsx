@@ -60,7 +60,7 @@ const AdditivePropertiesForm = ({
   };
 
   return (
-    <div className="tabsDetail-container">
+    <div className="tabsDetail-container additiveBlock">
       <ul className="tabsListing">
         {tabProps.map(({ ID, DbName, Label, Type }) => {
           return (

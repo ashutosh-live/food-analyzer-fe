@@ -22,69 +22,62 @@ const AdditiveDetailForm = ({ dataID }: AdditiveDetailFormProps) => {
 
   return (
     <div className="tabsDetail-container">
-      <ul className="plantsSection colSmall">
-        <li>
-          <label htmlFor="productCategory">Product category</label>
-          <span>
-            <strong>
-              <Select
-                name="productCategory"
-                isMulti
-                options={productCategoryLookUp}
-              />
-            </strong>
-          </span>
-        </li>
-        <li>
-          <label htmlFor="function">Function</label>
-          <span>
-            <input type="text" name="function" />
-          </span>
-        </li>
-        <li>
-          <label htmlFor="researchId">Prior research ID</label>
-          <span>
-            <input type="text" name="researchId" />
-          </span>
-        </li>
-        <li className="topAlign">
-          <label htmlFor="synonyms">Synonyms</label>
-          <span>
-            <textarea name="synonyms"></textarea>
-          </span>
-        </li>
-      </ul>
       <ul className="plantsSection">
         <li>
+          <label htmlFor="productCategory">Product category</label>          
+          <strong className="disabledselect">
+            <Select
+              name="productCategory"
+              isMulti
+              options={productCategoryLookUp}
+            />
+          </strong>          
+        </li>
+        <li>
           <label htmlFor="foodCategory">Food category</label>
-          <span>
-            <strong>
+          <strong className="disabledselect">   
               <Select
                 name="foodCategory"
                 isMulti
                 options={foodCategoryLookUp}
-              />
-            </strong>
-          </span>
+              />            
+          </strong>
         </li>
-
+        <li>
+          <label htmlFor="function">Function</label>
+          <strong>
+            <input type="text" name="function" />
+          </strong>
+        </li>
+        <li>
+          <label htmlFor="researchId">Prior research ID</label>
+          <strong>
+            <input type="text" name="researchId" />
+          </strong>
+        </li>                
         <li>
           <label htmlFor="maxLevel">Max level</label>
-          <span>
+          <strong>
             <input type="text" name="maxLevel" />
-          </span>
+          </strong>
         </li>
         <li>
           <label htmlFor="number">Number</label>
-          <span>
+          <strong>
             <input type="text" name="number" />
-          </span>
+          </strong>
+        </li>
+        <li className="topAlign">
+          <label htmlFor="synonyms">Synonyms</label>
+          <strong>
+            <textarea name="synonyms"></textarea>
+          </strong>
         </li>
         <li className="topAlign">
           <label htmlFor="comment">Comment</label>
-          <span>
+          <strong>
             <textarea name="comment"></textarea>
-          </span>
+          </strong>
         </li>
       </ul>
     </div>
