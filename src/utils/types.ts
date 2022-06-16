@@ -149,13 +149,14 @@ export interface PlantExtraction {
 export type TabPaneSettings = {
   ID: string;
   LABELS: string[];
-  PROPERTIES: Record<string, string>[];
+  PROPERTIES: Record<string, string | string>[];
   COMPONENT: Record<
     string,
     FC<{
       tabID: string;
       tabProps: string[];
-      plantId: number;
+      dataId: number;
+      plantExtractionId: number;
     }>
   >;
 }[];
@@ -179,16 +180,15 @@ export interface TaskFormData {
   comment: '';
   selectedRows: [];
 }
+
 export interface AdditiveData {
-  id: number;
-  name: string;
-  scientificName: string;
-  edibleUse: string;
-  edibleParts: string;
-  family: string;
-  remarks: string;
-  comments: string;
-  status: number;
-  plantsImages: ImageData[];
-  currentStatus: number;
+  additiveName: string;
+  productCategory: string;
+  foodCategory: string;
+  functionality: string;
+  eNumber?: number;
+  synonyms?: string;
+  maxLevel?: string;
+  comments?: string;
+  remarks?: string;
 }

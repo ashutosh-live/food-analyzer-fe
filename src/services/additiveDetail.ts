@@ -23,3 +23,43 @@ export const getFoodCategoriesLookUp = () => {
   const data = require('../mock-data/foodCategoryLookUp.json');
   return { status: true, ...data };
 };
+export const getAdditiveProperties = (additiveId: number, params: object) =>
+  fetcher(`/additive/properties/${additiveId}`, {
+    method: 'POST',
+    body: JSON.stringify(params),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const updateAdditiveProp = (
+  propertyType: string,
+  additiveId: number,
+  propertyName: string,
+  propertyValue: string
+) =>
+  fetcher(`/plants/update-properties`, {
+    method: 'PUT',
+    body: JSON.stringify({
+      propertyType: propertyType,
+      additiveId: additiveId,
+      propertyName: propertyName,
+      propertyValue: propertyValue,
+    }),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });

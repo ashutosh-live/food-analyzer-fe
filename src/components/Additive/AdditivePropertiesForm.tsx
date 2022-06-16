@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import Select from 'react-select';
 // import _debounce from 'lodash/debounce';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import {
   getTabPropsValues,
-  updateAdditiveProp,
-} from '../../slices/plantDetail';
+  updateAdditiveProperty,
+} from '../../slices/additiveDetail';
 import { SERVICE_STATUS } from '../../utils/types';
-import ImageLoader from './../ImageLoader';
+import ImageLoader from '../ImageLoader';
+
 interface AdditivePropertiesFormProps {
   tabID: string;
   tabProps: Record<string, string>[];
@@ -22,6 +24,7 @@ const AdditivePropertiesForm = ({
 }: AdditivePropertiesFormProps) => {
   const dispatch = useAppDispatch();
   const { additiveProps } = useAppSelector((state) => state.additiveDetail);
+
   const progressStatus = useAppSelector((state) => state.additiveDetail.status);
 
   const [activeTabPropId, setActiveTabPropId] = useState('');
@@ -57,15 +60,26 @@ const AdditivePropertiesForm = ({
     ID: string
   ) => {
     setActiveTabPropId(ID);
+    dispatch(
+      updateAdditiveProperty(
+        tabID,
+        dataID,
+        event.currentTarget.name,
+        tabPropsValues[ID],
+        () => {
+          dispatch(getTabPropsValues(tabID, dataID));
+        }
+      )
+    );
   };
 
   return (
     <div className="tabsDetail-container additiveBlock">
       <ul className="tabsListing">
-        {tabProps.map(({ ID, DbName, Label, Type }) => {
+        {tabProps.map(({ ID, DbName, Label, Type, className }) => {
           return (
             <li key={ID}>
-              <label>
+              <label htmlFor={ID}>
                 {Label}
                 {progressStatus === SERVICE_STATUS.INPROGRESS &&
                   activeTabPropId === ID && (
@@ -79,7 +93,17 @@ const AdditivePropertiesForm = ({
                     </strong>
                   )}
               </label>
-              <span>
+              <strong className={className}>
+                {Type === 'text' && (
+                  <input
+                    type="text"
+                    key={ID}
+                    name={DbName}
+                    value={tabPropsValues[ID] || ''}
+                    onChange={(e) => handleChange(e, ID)}
+                    onBlur={(e) => handleBlur(e, ID)}
+                  />
+                )}
                 {Type === 'textarea' && (
                   <textarea
                     key={ID}
@@ -89,6 +113,13 @@ const AdditivePropertiesForm = ({
                     onBlur={(e) => handleBlur(e, ID)}
                   ></textarea>
                 )}
+                {Type === 'select' && (
+                  <Select
+                    name={DbName}
+                    isDisabled={className === 'disabledselect' ? true : false}
+                  />
+                )}
+
                 {Type === 'number' && (
                   <ol className="pagination">
                     <li className="number">
@@ -108,7 +139,7 @@ const AdditivePropertiesForm = ({
                     </li>
                   </ol>
                 )}
-              </span>
+              </strong>
             </li>
           );
         })}

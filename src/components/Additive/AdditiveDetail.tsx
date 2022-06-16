@@ -1,20 +1,21 @@
 import { Link } from 'react-router-dom';
+import { useAppSelector } from '../../hooks';
 import { ADDITIVE_DETAIL_TABS } from '../../utils/constants';
 import ImageLoader from '../ImageLoader';
 import TabPaneGrid from '../TabPaneGrid';
-
 interface AdditiveDetailProps {
   additiveId: number;
 }
 
 const AdditiveDetail = ({ additiveId }: AdditiveDetailProps) => {
+  const { additiveName } = useAppSelector((state) => state.additiveDetail);
   return (
     <>
       <div className="row">
         <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
           <ul className="breadcrumb-div">
             <li>
-              <Link to="/">
+              <Link to="/additives">
                 <ImageLoader
                   className="imgFirst img-fluid"
                   name="home.svg"
@@ -23,17 +24,14 @@ const AdditiveDetail = ({ additiveId }: AdditiveDetailProps) => {
                 />
               </Link>
             </li>
-            <li>Sorbitol Syrup (420..)</li>
+            <li>{additiveName}</li>
           </ul>
         </div>
         <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
           <div className="main-title">
-            <h1>Sorbitol Syrup (420..)</h1>
+            <h1>{additiveName}</h1>
             <div className="rightPanel">
               <ul className="action-btn">
-                <li>
-                  <Link to="javascript:void(0);">Mark complete</Link>
-                </li>
                 <li>
                   <Link
                     to="#"
@@ -42,7 +40,7 @@ const AdditiveDetail = ({ additiveId }: AdditiveDetailProps) => {
                       null;
                     }}
                   >
-                    Save record
+                    Mark complete
                   </Link>
                 </li>
               </ul>

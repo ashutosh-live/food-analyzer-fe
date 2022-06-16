@@ -24,23 +24,19 @@ const AdditiveDetailForm = ({ dataID }: AdditiveDetailFormProps) => {
     <div className="tabsDetail-container">
       <ul className="plantsSection">
         <li>
-          <label htmlFor="productCategory">Product category</label>          
+          <label htmlFor="productCategory">Product category</label>
           <strong className="disabledselect">
             <Select
               name="productCategory"
               isMulti
               options={productCategoryLookUp}
             />
-          </strong>          
+          </strong>
         </li>
         <li>
           <label htmlFor="foodCategory">Food category</label>
-          <strong className="disabledselect">   
-              <Select
-                name="foodCategory"
-                isMulti
-                options={foodCategoryLookUp}
-              />            
+          <strong className="disabledselect">
+            <Select name="foodCategory" isMulti options={foodCategoryLookUp} />
           </strong>
         </li>
         <li>
@@ -54,7 +50,7 @@ const AdditiveDetailForm = ({ dataID }: AdditiveDetailFormProps) => {
           <strong>
             <input type="text" name="researchId" />
           </strong>
-        </li>                
+        </li>
         <li>
           <label htmlFor="maxLevel">Max level</label>
           <strong>

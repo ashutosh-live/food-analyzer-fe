@@ -28,11 +28,14 @@ export const additiveDashboardCount = () =>
 // };
 
 export const additivesFilterOptions = () =>
-  fetcher(`additives/filters-list`, {
+  fetcher(`/additives/filters-list`, {
     method: 'GET',
   })
     .then((response) => response.json())
-    .then((data) => data)
+    .then((data) => {
+      console.log(data);
+      return data;
+    })
     .catch((error) => {
       console.error('Error:', error);
       return {

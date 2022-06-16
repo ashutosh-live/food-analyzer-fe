@@ -19,7 +19,6 @@ import {
 } from './additiveProperties';
 import PlantPropertiesForm from '../components/Plant/PlantPropertiesForm';
 import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesForm';
-import AdditiveDetailForm from '../components/Additive/AdditiveDetailForm';
 
 // APP TEXT
 // PAGES TITLE
@@ -368,7 +367,7 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       type: GRID_FILTER_TYPE.SELECT,
     },
     {
-      id: 'functionality',
+      id: 'functionalities',
       label: 'Functionality',
       type: GRID_FILTER_TYPE.SELECT,
     },
@@ -463,7 +462,8 @@ export const ADDITIVE_DETAIL_TABS: TabPaneSettings = [
   {
     ID: 'additiveDetail',
     LABELS: ['Additive Details'],
-    COMPONENT: AdditiveDetailForm,
+    COMPONENT: AdditivePropertiesForm,
+    PROPERTIES: ADDITIVE_DETAILS,
   },
   {
     ID: 'physicoChemical',
