@@ -1,5 +1,6 @@
 .additiveDetails-tabs{
     float:left;
+    margin-bottom:100px;		
     width:100%;   
     .plantsTabs{
         float: left;
@@ -20,17 +21,21 @@
             border-radius: 0 16px 16px 16px;
             padding: 40px 54px 60px;
             .plantsSection{
-                float:left;
-                width:100%;            
-                &.colSmall{
-                    flex: 0 40%;
-                }
-                &.colBig{
-                    flex: 0 60%;
-                }
+                float: left;
+			    width: 100%;
+			    display: -webkit-box;
+                display: -moz-box;
+                display: -ms-flexbox;
+                display: -moz-flex;
+                display: -webkit-flex;
+                display: flex;
+			    align-items: center;
+			    justify-content: space-between;
+			    flex-flow: wrap;
+			    gap: 30px;
                 li{
                     float:left;
-                    width:100%;
+                    width:48%;
                     display: -webkit-box;
                     display: -moz-box;
                     display: -ms-flexbox;
@@ -38,11 +43,7 @@
                     display: -webkit-flex;
                     display: flex;
                     position: relative;
-                    align-items: center;
-                    margin-bottom: 25px;
-                    &:last-child{
-                        margin-bottom:0px;     
-                    }
+                    align-items: center;                                        
                     label{
                         width:110px;
                         position:absolute;
@@ -53,7 +54,7 @@
                         line-height: 20px;
                         text-align: right;              
                     }
-                    span{
+                    strong{
                         margin-left:130px;
                         width: 100%;                        
                         input[type="text"], 
@@ -113,7 +114,24 @@
                             box-sizing: border-box;
                             outline:none;  
                             resize: none;
-                        }                      
+                        } 
+                        .css-b62m3t-container{
+                        	max-width: 321px;
+                        }
+                        .css-1s2u09g-control, .css-1pahdxg-control{
+                        	max-width: 321px;
+                        	height: auto!important;
+                        	background: #fff!important;
+                        }  
+                        &.disabledselect{
+                        	.css-b62m3t-container{
+                    		    pointer-events: none;
+							    cursor: not-allowed;
+							    opacity: 0.7;
+							    border: 1px solid #efefef;
+							    border-radius: 5px;
+                        	}
+                        }                   
                     }
                     &.topAlign{
                         align-items: start;

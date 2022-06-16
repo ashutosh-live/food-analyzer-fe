@@ -892,6 +892,15 @@
                     }
                 }
             }
+            &.additiveBlock{
+                .tabsListing{
+                    li{
+                        textarea {
+                            background:#fff;  
+                        }
+                    }
+                }
+            }
         }
     }
 }
