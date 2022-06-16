@@ -185,7 +185,7 @@ const SelectedRowActionBar = ({
             </div>
           </div>
         </li>
-        <li className={formData.comment != 0 ? 'active' : ''}>
+        <li className={formData.comment != '' ? 'active' : ''}>
           <strong>
             <ImageLoader className="imgFirst img-fluid" name="comment.svg" />
             <ImageLoader
