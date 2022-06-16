@@ -63,8 +63,8 @@ const ForgotPassword = () => {
           <form className="loginSection" onSubmit={handleSubmit}>
             <h2 className="loginHead">Forgot Password?</h2>
             <p className="forgotInfo">
-              Please enter your email address, you will receive a link to a new
-              password via email.
+              Don&apos;t worry, it happens. Let us know your email address and
+              we&apos;ll send you an email with instructions.
             </p>
             <ul className="login-form">
               <li>
@@ -73,7 +73,7 @@ const ForgotPassword = () => {
                   type="text"
                   name="email"
                   placeholder="Email address"
-                  onBlur={handleEmail}
+                  onChange={handleEmail}
                 />
 
                 {errorMsg && <p className="error-msz">{errorMsg}</p>}

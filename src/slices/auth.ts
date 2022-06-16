@@ -7,15 +7,15 @@ import { SERVICE_STATUS } from '../utils/types';
 import { notifyError, notifySuccess } from './toast';
 
 interface UserDetails {
-  email: string;
-  firstName: string;
-  lastName: string;
-  id: number;
-  phone: number | string;
-  address: string;
-  avatar: string;
-  roleIds: number[];
-  token: string;
+  email?: string;
+  firstName?: string;
+  lastName?: string;
+  id?: number;
+  phone?: string;
+  address?: string;
+  avatar?: string;
+  roleIds?: number[];
+  token?: string;
 }
 
 // Define a type for the slice state

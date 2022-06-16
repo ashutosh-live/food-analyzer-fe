@@ -4,7 +4,7 @@ import { useAppDispatch } from '../../hooks';
 import { changePassword } from '../../slices/password';
 import { validatePassword } from '../../utils/validation';
 
-const ChangeProfilePassword = () => {
+const ChangeProfilePassword = ({ hideAvatarBar }) => {
   const dispatch = useAppDispatch();
   const [inputPassword, setInputPassword] = useState({
     currentPassword: '',
@@ -84,12 +84,13 @@ const ChangeProfilePassword = () => {
 
   const handleChangePassword = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    hideAvatarBar();
     let isEmptyFound = false;
 
     Object.keys(inputPassword).map((key) => {
-      if (!inputPassword[key]) {
+      if (!inputPassword[key as keyof typeof inputPassword]) {
         isEmptyFound = true;
-        validateInput(key, inputPassword[key]);
+        validateInput(key, inputPassword[key as keyof typeof inputPassword]);
       }
     });
 
@@ -119,6 +120,7 @@ const ChangeProfilePassword = () => {
               name="currentPassword"
               value={inputPassword.currentPassword}
               onChange={onInputPasswordChange}
+              onFocus={hideAvatarBar}
               onBlur={(e) => validateInput(e.target.name, e.target.value)}
               className={
                 passwordError && passwordError.currentPassword && 'error-Danger'
@@ -135,6 +137,7 @@ const ChangeProfilePassword = () => {
               name="newPassword"
               value={inputPassword.newPassword}
               onChange={onInputPasswordChange}
+              onFocus={hideAvatarBar}
               onBlur={(e) => validateInput(e.target.name, e.target.value)}
               className={
                 passwordError && passwordError.newPassword && 'error-Danger'
@@ -150,6 +153,7 @@ const ChangeProfilePassword = () => {
               type="text"
               name="confirmPassword"
               value={inputPassword.confirmPassword}
+              onFocus={hideAvatarBar}
               onChange={onInputPasswordChange}
               onBlur={(e) => validateInput(e.target.name, e.target.value)}
               className={

@@ -83,9 +83,9 @@ const SignIn = () => {
     let isEmptyFound = false;
 
     Object.keys(inputLogin).map((key) => {
-      if (!inputLogin[key]) {
+      if (!inputLogin[key as keyof typeof inputLogin]) {
         isEmptyFound = true;
-        validateLoginInput(key, inputLogin[key]);
+        validateLoginInput(key, inputLogin[key as keyof typeof inputLogin]);
       }
     });
 
@@ -148,7 +148,7 @@ const SignIn = () => {
                 autoComplete="current-password"
                 className={
                   authStatus === SERVICE_STATUS.FAILED &&
-                  (errorMsg.code == 'AUTH0006' || inputLoginError.email)
+                  (errorMsg.code == 'AUTH0006' || inputLoginError.password)
                     ? `error-Danger`
                     : ''
                 }
