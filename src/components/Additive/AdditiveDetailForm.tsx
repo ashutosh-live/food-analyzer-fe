@@ -24,56 +24,40 @@ const AdditiveDetailForm = ({ dataID }: AdditiveDetailFormProps) => {
     <div className="tabsDetail-container">
       <ul className="plantsSection">
         <li>
-          <label htmlFor="productCategory">Product category</label>
-          <strong className="disabledselect">
-            <Select
-              name="productCategory"
-              isMulti
-              options={productCategoryLookUp}
-            />
-          </strong>
+          <label htmlFor="productCategory">Product category</label>          
+          <Select
+            name="productCategory"
+            isMulti
+            options={productCategoryLookUp}
+          />          
         </li>
         <li>
-          <label htmlFor="foodCategory">Food category</label>
-          <strong className="disabledselect">
-            <Select name="foodCategory" isMulti options={foodCategoryLookUp} />
-          </strong>
+          <label htmlFor="foodCategory">Food category</label>          
+          <Select name="foodCategory" isMulti options={foodCategoryLookUp} />          
         </li>
         <li>
-          <label htmlFor="function">Function</label>
-          <strong>
-            <input type="text" name="function" />
-          </strong>
+          <label htmlFor="function">Function</label>          
+          <input type="text" name="function" />          
         </li>
         <li>
           <label htmlFor="researchId">Prior research ID</label>
-          <strong>
-            <input type="text" name="researchId" />
-          </strong>
+          <input type="text" name="researchId" />          
         </li>
         <li>
-          <label htmlFor="maxLevel">Max level</label>
-          <strong>
-            <input type="text" name="maxLevel" />
-          </strong>
+          <label htmlFor="maxLevel">Max level</label>          
+          <input type="text" name="maxLevel" />
         </li>
         <li>
           <label htmlFor="number">Number</label>
-          <strong>
-            <input type="text" name="number" />
-          </strong>
+          <input type="text" name="number" />        
         </li>
         <li className="topAlign">
           <label htmlFor="synonyms">Synonyms</label>
-          <strong>
-            <textarea name="synonyms"></textarea>
-          </strong>
+          <textarea name="synonyms"></textarea>
         </li>
         <li className="topAlign">
-          <label htmlFor="comment">Comment</label>
-          <strong>
-            <textarea name="comment"></textarea>
-          </strong>
+          <label htmlFor="comment">Comment</label>        
+          <textarea name="comment"></textarea>          
         </li>
       </ul>
     </div>

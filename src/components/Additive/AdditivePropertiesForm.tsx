@@ -74,7 +74,7 @@ const AdditivePropertiesForm = ({
   };
 
   return (
-    <div className="tabsDetail-container additiveBlock">
+    <div className="tabsDetail-container">
       <ul className="tabsListing">
         {tabProps.map(({ ID, DbName, Label, Type, className }) => {
           return (
@@ -92,8 +92,7 @@ const AdditivePropertiesForm = ({
                       />
                     </strong>
                   )}
-              </label>
-              <strong className={className}>
+              </label>            
                 {Type === 'text' && (
                   <input
                     type="text"
@@ -138,8 +137,7 @@ const AdditivePropertiesForm = ({
                       <Link to="#">5</Link>
                     </li>
                   </ol>
-                )}
-              </strong>
+                )}           
             </li>
           );
         })}

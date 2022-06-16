@@ -20,66 +20,25 @@
             background: #F5F7FB;
             border-radius: 0 16px 16px 16px;
             padding: 40px 54px 60px;
-            .plantsSection{
-                float: left;
-			    width: 100%;
-			    display: -webkit-box;
-                display: -moz-box;
-                display: -ms-flexbox;
-                display: -moz-flex;
-                display: -webkit-flex;
-                display: flex;
-			    align-items: center;
-			    justify-content: space-between;
-			    flex-flow: wrap;
-			    gap: 30px;
-                li{
-                    float:left;
-                    width:48%;
-                    display: -webkit-box;
-                    display: -moz-box;
-                    display: -ms-flexbox;
-                    display: -moz-flex;
-                    display: -webkit-flex;
-                    display: flex;
-                    position: relative;
-                    align-items: center;                                        
-                    label{
-                        width:110px;
-                        position:absolute;
-                        left:0px;      
-                        color: #73788E;                    
-                        font-size: 0.75rem;
-                        letter-spacing: 0;
-                        line-height: 20px;
-                        text-align: right;              
-                    }
-                    strong{
-                        margin-left:130px;
-                        width: 100%;                        
+            .tabsDetail-container{
+            	.tabsListing{
+            		display: -webkit-box;
+				    display: -moz-box;
+				    display: -ms-flexbox;
+				    display: -moz-flex;
+				    display: -webkit-flex;
+				    display: flex;
+				    flex-wrap: wrap;
+				    justify-content: space-between;
+				    width: 100%;	
+	                li{	                                                         
+	                    label{
+	                        margin-bottom: 10px;             
+	                    }	                                        
                         input[type="text"], 
                         input[type="email"],  
-                        input[type="password"]{
-                            width: 100%;
-                            max-width: 321px;
-                            height:38px;
-                            box-shadow: none;
-                            -webkit-box-shadow: none;
-                            -moz-box-shadow: none;
-                            font-size: 0.75rem;
-                            font-weight: bold;
-                            letter-spacing: 0;
-                            color:#73788E;
-                            line-height: 20px;
-                            border-radius:4px;
-                            -webkit-border-radius:4px;
-                            -moz-border-radius:4px;
-                            border:none;  
-                            display: block;                                            
-                            padding:5px 15px;                        
-                            box-sizing: border-box;
+                        input[type="password"]{                            
                             background-color: #fff;
-                            outline:none;
                             &:focus{                            
                                 color:#73788E; 
                             }
@@ -93,36 +52,9 @@
                                 color:#73788E; 
                             } 
                         } 
-                        textarea{
-                            box-shadow: none;
-                            -webkit-box-shadow: none;
-                            -moz-box-shadow: none;
-                            color: #73788E;    
-                            font-size: 0.75rem;
-                            max-width:555px;
-                            font-family: 'PT Sans';
-                            font-weight:700; 
-                            border-radius:4px;
-                            -webkit-border-radius:4px;
-                            -moz-border-radius:4px;
-                            border:none;  
-                            display: block;
-                            width: 100%;
-                            height:225px;
-                            padding:10px 15px;
+                        textarea{                            
                             background: #fff;
-                            box-sizing: border-box;
-                            outline:none;  
-                            resize: none;
-                        } 
-                        .css-b62m3t-container{
-                        	max-width: 321px;
-                        }
-                        .css-1s2u09g-control, .css-1pahdxg-control{
-                        	max-width: 321px;
-                        	height: auto!important;
-                        	background: #fff!important;
-                        }  
+                        }                           
                         &.disabledselect{
                         	.css-b62m3t-container{
                     		    pointer-events: none;
@@ -131,12 +63,9 @@
 							    border: 1px solid #efefef;
 							    border-radius: 5px;
                         	}
-                        }                   
-                    }
-                    &.topAlign{
-                        align-items: start;
-                    }
-                }
+                        }                   	                    	                    
+	                }
+	            }    
             }
         }        
     } 
