@@ -461,20 +461,19 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
 
 export const ADDITIVE_DETAIL_TABS: TabPaneSettings = [
   {
-    ID: 'additiveDetails',
+    ID: 'additiveDetail',
     LABELS: ['Additive Details'],
     COMPONENT: AdditiveDetailForm,
-    PROPERTIES: ADDITIVE_DETAILS,
   },
   {
     ID: 'physicoChemical',
-    LABELS: ['Physico Chemical', 'Mechanical Properties'],
+    LABELS: ['Physico Chemical & Mechanical Properties'],
     COMPONENT: AdditivePropertiesForm,
     PROPERTIES: ADDITIVE_PHYSICO_CHEMICAL_PROPERTIES,
   },
   {
     ID: 'organoleptic',
-    LABELS: ['Organoleptic/', 'Sensory Properties'],
+    LABELS: ['Organoleptic/Sensory'],
     COMPONENT: AdditivePropertiesForm,
     PROPERTIES: ADDITIVE_ORGANOLETIC_SENSORY_PROPERTIES,
   },

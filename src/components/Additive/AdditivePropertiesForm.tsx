@@ -79,34 +79,36 @@ const AdditivePropertiesForm = ({
                     </strong>
                   )}
               </label>
-              {Type === 'textarea' && (
-                <textarea
-                  key={ID}
-                  name={DbName}
-                  value={tabPropsValues[ID] || ''}
-                  onChange={(e) => handleChange(e, ID)}
-                  onBlur={(e) => handleBlur(e, ID)}
-                ></textarea>
-              )}
-              {Type === 'number' && (
-                <ol className="pagination">
-                  <li className="number">
-                    <span>1</span>
-                  </li>
-                  <li>
-                    <Link to="#">2</Link>
-                  </li>
-                  <li>
-                    <Link to="#">3</Link>
-                  </li>
-                  <li>
-                    <Link to="#">4</Link>
-                  </li>
-                  <li>
-                    <Link to="#">5</Link>
-                  </li>
-                </ol>
-              )}
+              <span>
+                {Type === 'textarea' && (
+                  <textarea
+                    key={ID}
+                    name={DbName}
+                    value={tabPropsValues[ID] || ''}
+                    onChange={(e) => handleChange(e, ID)}
+                    onBlur={(e) => handleBlur(e, ID)}
+                  ></textarea>
+                )}
+                {Type === 'number' && (
+                  <ol className="pagination">
+                    <li className="number">
+                      <span>1</span>
+                    </li>
+                    <li>
+                      <Link to="#">2</Link>
+                    </li>
+                    <li>
+                      <Link to="#">3</Link>
+                    </li>
+                    <li>
+                      <Link to="#">4</Link>
+                    </li>
+                    <li>
+                      <Link to="#">5</Link>
+                    </li>
+                  </ol>
+                )}
+              </span>
             </li>
           );
         })}

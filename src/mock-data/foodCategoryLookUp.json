@@ -1,0 +1,36 @@
+{
+    "data": [
+        {
+            "value": 9,
+            "label": "Fluid milk (plain)"
+        },
+        {
+            "value": 10,
+            "label": "Processed cheese"
+        },
+        {
+            "value": 11,
+            "label": "Unripened cheese"
+        },
+        {
+            "value": 12,
+            "label": "Pasteurized cream (plain)"
+        },
+        {
+            "value": 13,
+            "label": "Fermented milks (plain), heat-treated after fermentation"
+        },
+        {
+            "value": 14,
+            "label": "Cured (including salted) non-heat treated processed comminuted meat, poultry, and game products"
+        },
+        {
+            "value": 15,
+            "label": "Fresh meat, poultry, and game, whole pieces or cuts"
+        },
+        {
+            "value": 16,
+            "label": "Dairy-based desserts (e.g. pudding, fruit or flavoured yoghurt)"
+        }
+    ]
+}

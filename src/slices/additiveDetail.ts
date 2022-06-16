@@ -3,7 +3,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as AdditiveDetailService from '../services/additiveDetail';
 
-import { AdditiveData, SERVICE_STATUS } from '../utils/types';
+import { AdditiveData, LookUp, SERVICE_STATUS } from '../utils/types';
 
 //import { PhysicoChemical } from '../utils/plantProperties';
 
@@ -14,6 +14,8 @@ interface AdditiveDetail {
   successMsg: string;
   additivesData: Partial<AdditiveData>;
   additiveProps: object;
+  productCategoryLookUp: LookUp[];
+  foodCategoryLookUp: LookUp[];
 }
 
 // Define the initial state using that type
@@ -23,6 +25,8 @@ const initialState: AdditiveDetail = {
   successMsg: '',
   additivesData: {},
   additiveProps: {},
+  productCategoryLookUp: [],
+  foodCategoryLookUp: [],
 };
 
 export const additiveDetailSlice = createSlice({
@@ -46,7 +50,6 @@ export const additiveDetailSlice = createSlice({
     },
     failed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
-      state.additivesData = {};
       state.status = SERVICE_STATUS.FAILED;
     },
     // Use the PayloadAction type to declare the contents of `action.payload`
@@ -65,6 +68,22 @@ export const additiveDetailSlice = createSlice({
       state.additivesData = {};
       state.status = SERVICE_STATUS.INPROGRESS;
     },
+    getProductCategoryLookUpFailed: (state, action: PayloadAction<[]>) => {
+      state.productCategoryLookUp = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getProductCategoryLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      state.productCategoryLookUp = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getFoodCategoryLookUpFailed: (state, action: PayloadAction<[]>) => {
+      state.foodCategoryLookUp = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getFoodCategoryLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      state.foodCategoryLookUp = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 export const {
@@ -75,6 +94,10 @@ export const {
   getAdditiveDataFailed,
   getAdditiveDataSucceeded,
   getAdditiveDataInProgress,
+  getProductCategoryLookUpFailed,
+  getProductCategoryLookUpSucceeded,
+  getFoodCategoryLookUpFailed,
+  getFoodCategoryLookUpSucceeded,
 } = additiveDetailSlice.actions;
 
 export const getAdditiveData =
@@ -86,4 +109,23 @@ export const getAdditiveData =
       dispatch(getAdditiveDataSucceeded(response.data));
     }
   };
+
+export const getProductCategoriesLookUp =
+  () => async (dispatch: AppDispatch) => {
+    const response = await AdditiveDetailService.getProductCategoriesLookUp();
+    if (!response.status) {
+      dispatch(getProductCategoryLookUpFailed(response.message));
+    } else {
+      dispatch(getProductCategoryLookUpSucceeded(response.data));
+    }
+  };
+
+export const getFoodCategoriesLookUp = () => async (dispatch: AppDispatch) => {
+  const response = await AdditiveDetailService.getFoodCategoriesLookUp();
+  if (!response.status) {
+    dispatch(getFoodCategoryLookUpFailed(response.message));
+  } else {
+    dispatch(getFoodCategoryLookUpSucceeded(response.data));
+  }
+};
 export default additiveDetailSlice.reducer;

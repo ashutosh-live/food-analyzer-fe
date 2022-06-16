@@ -10,6 +10,7 @@ import {
   TaskScoreDetail,
   LookUp,
   TaskFormData,
+  GridRow,
 } from '../utils/types';
 import { toastNotifyError, toastNotifySucess } from './toast';
 import { getTime } from 'date-fns';
@@ -203,7 +204,7 @@ export const createPlantTasks =
     };
 
     const taskDataArr = [];
-    taskFormData.selectedRows.map((rowData) => {
+    taskFormData.selectedRows.map((rowData: GridRow) => {
       taskDataArr.push({ ...taskData, plantId: rowData.id });
     });
 

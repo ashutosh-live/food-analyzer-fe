@@ -10,6 +10,7 @@ import {
   TaskScoreDetail,
   LookUp,
   TaskFormData,
+  GridRow,
 } from '../utils/types';
 import { toastNotifyError, toastNotifySucess } from './toast';
 import { getTime } from 'date-fns';
@@ -198,7 +199,7 @@ export const createAdditiveTasks =
     taskFormData.dueDate = getTime(taskFormData.dueDate);
 
     const taskData = {
-      plantId: 0,
+      AdditiveId: 0,
       assignedTo: taskFormData['assignedTo'].value,
       stage: taskFormData['stage'].value,
       comment: taskFormData.comment,
@@ -206,11 +207,11 @@ export const createAdditiveTasks =
     };
 
     const taskDataArr = [];
-    taskFormData.selectedRows.map((rowData) => {
-      taskDataArr.push({ ...taskData, plantId: rowData.id });
+    taskFormData.selectedRows.map((rowData: GridRow) => {
+      taskDataArr.push({ ...taskData, additiveId: rowData.id });
     });
 
-    const response = await AdditiveService.createPlantTasks(taskDataArr);
+    const response = await AdditiveService.createAdditiveTasks(taskDataArr);
     if (!response.status) {
       dispatch(createTaskFailed(response.message));
       dispatch(toastNotifyError(response.message));

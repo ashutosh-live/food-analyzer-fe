@@ -14,3 +14,12 @@ export const getAdditiveDetail = (additiveId: number) =>
         message: error,
       };
     });
+export const getProductCategoriesLookUp = () => {
+  const data = require('../mock-data/productCategoryLookUp.json');
+  return { status: true, ...data };
+};
+
+export const getFoodCategoriesLookUp = () => {
+  const data = require('../mock-data/foodCategoryLookUp.json');
+  return { status: true, ...data };
+};

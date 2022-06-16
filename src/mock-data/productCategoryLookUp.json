@@ -1,0 +1,36 @@
+{
+    "data": [
+        {
+            "value": 2,
+            "label": "Dairy"
+        },
+        {
+            "value": 3,
+            "label": "Bottled Juice"
+        },
+        {
+            "value": 4,
+            "label": "Cereals"
+        },
+        {
+            "value": 5,
+            "label": "Crackers"
+        },
+        {
+            "value": 6,
+            "label": "Frozen Juices"
+        },
+        {
+            "value": 7,
+            "label": "Soft Drinks"
+        },
+        {
+            "value": 8,
+            "label": "Canned Fish"
+        },
+        {
+            "value": 9,
+            "label": "Canned Soups"
+        }
+    ]
+}
