@@ -294,7 +294,10 @@ export const getPlantProperties = (
     body: JSON.stringify(params),
   })
     .then((response) => response.json())
-    .then((data) => data)
+    .then((data) => {
+      console.log(data);
+      return data;
+    })
     .catch((error) => {
       console.error('Error:', error);
       return {

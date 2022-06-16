@@ -12,8 +12,12 @@ interface AdditiveDetail {
   status: SERVICE_STATUS;
   errorMsg: string;
   successMsg: string;
-  additivesData: Partial<AdditiveData>;
-  additiveProps: object;
+  additiveName: string;
+  additiveProps: {
+    additiveDetail: AdditiveData;
+    physicoChemical: object;
+    organoleptic: object;
+  };
   productCategoryLookUp: LookUp[];
   foodCategoryLookUp: LookUp[];
 }
@@ -23,8 +27,17 @@ const initialState: AdditiveDetail = {
   status: SERVICE_STATUS.IDLE,
   errorMsg: '',
   successMsg: '',
-  additivesData: {},
-  additiveProps: {},
+  additiveName: '',
+  additiveProps: {
+    additiveDetail: {
+      additiveName: '',
+      productCategory: '',
+      foodCategory: '',
+      functionality: '',
+    },
+    physicoChemical: {},
+    organoleptic: {},
+  },
   productCategoryLookUp: [],
   foodCategoryLookUp: [],
 };
@@ -52,22 +65,6 @@ export const additiveDetailSlice = createSlice({
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
-    // Use the PayloadAction type to declare the contents of `action.payload`
-    getAdditiveDataFailed: (state, action: PayloadAction<string>) => {
-      state.errorMsg = action.payload;
-      state.additivesData = {};
-      state.status = SERVICE_STATUS.FAILED;
-    },
-    getAdditiveDataSucceeded: (state, action) => {
-      state.additivesData = action.payload;
-      state.status = SERVICE_STATUS.SUCCESS;
-    },
-    getAdditiveDataInProgress: (state) => {
-      state.errorMsg = '';
-      state.successMsg = '';
-      state.additivesData = {};
-      state.status = SERVICE_STATUS.INPROGRESS;
-    },
     getProductCategoryLookUpFailed: (state, action: PayloadAction<[]>) => {
       state.productCategoryLookUp = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
@@ -84,6 +81,30 @@ export const additiveDetailSlice = createSlice({
       state.foodCategoryLookUp = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    getPropsValueFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    getPropsValueSucceeded: (state, action) => {
+      state.additiveProps = action.payload;
+      if (state.additiveProps.additiveDetail.additiveName) {
+        console.log('I am here');
+        state.additiveName = state.additiveProps.additiveDetail.additiveName;
+      }
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    additivePropertyInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
+    additivePropertySucceeded: (state) => {
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    additivePropertyFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
   },
 });
 export const {
@@ -91,24 +112,16 @@ export const {
   inProgress,
   succeeded,
   failed,
-  getAdditiveDataFailed,
-  getAdditiveDataSucceeded,
-  getAdditiveDataInProgress,
   getProductCategoryLookUpFailed,
   getProductCategoryLookUpSucceeded,
   getFoodCategoryLookUpFailed,
   getFoodCategoryLookUpSucceeded,
+  getPropsValueSucceeded,
+  getPropsValueFailed,
+  additivePropertyInProgress,
+  additivePropertySucceeded,
+  additivePropertyFailed,
 } = additiveDetailSlice.actions;
-
-export const getAdditiveData =
-  (additiveId: number) => async (dispatch: AppDispatch) => {
-    const response = await AdditiveDetailService.getAdditiveDetail(additiveId);
-    if (!response.status) {
-      dispatch(getAdditiveDataFailed(response.message));
-    } else {
-      dispatch(getAdditiveDataSucceeded(response.data));
-    }
-  };
 
 export const getProductCategoriesLookUp =
   () => async (dispatch: AppDispatch) => {
@@ -128,4 +141,56 @@ export const getFoodCategoriesLookUp = () => async (dispatch: AppDispatch) => {
     dispatch(getFoodCategoryLookUpSucceeded(response.data));
   }
 };
+export const getTabPropsValues =
+  (tabId: string, additiveId: number) => async (dispatch: AppDispatch) => {
+    const params = {
+      additiveDetail: false,
+      physicoChemical: false,
+      organoleptic: false,
+    };
+
+    if (tabId === 'physicoChemical') {
+      params.physicoChemical = true;
+    }
+    if (tabId === 'organoleptic') {
+      params.organoleptic = true;
+    }
+    if (tabId === 'additiveDetail') {
+      params.additiveDetail = true;
+    }
+    const response = await AdditiveDetailService.getAdditiveProperties(
+      additiveId,
+      params
+    );
+    if (!response.status) {
+      dispatch(getPropsValueFailed(response.message));
+    } else {
+      dispatch(getPropsValueSucceeded(response.data));
+    }
+  };
+
+export const updateAdditiveProperty =
+  (
+    propertyType: string,
+    additiveId: number,
+    propertyName: string,
+    propertyValue: string,
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(additivePropertyInProgress());
+    const response = await AdditiveDetailService.updateAdditiveProp(
+      propertyType,
+      additiveId,
+      propertyName,
+      propertyValue
+    );
+    if (!response.status) {
+      dispatch(additivePropertyFailed(response.message));
+    } else {
+      dispatch(additivePropertySucceeded());
+      callback();
+    }
+  };
+
 export default additiveDetailSlice.reducer;
