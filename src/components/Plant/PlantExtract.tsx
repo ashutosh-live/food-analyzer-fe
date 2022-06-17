@@ -144,7 +144,7 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
               <div className="formSection-New">
                 <ul className="formListing">
                   <li>
-                    <label htmlFor="plantPart">Plant Part</label>
+                    <label htmlFor="plantPart">Plant Part *</label>
                     <strong>
                       <Select
                         name="plantPart"
@@ -163,7 +163,7 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
                   </li>
 
                   <li>
-                    <label htmlFor="plantForm">Plant Form</label>
+                    <label htmlFor="plantForm">Plant Form *</label>
                     <strong>
                       <Select
                         name="plantForm"
