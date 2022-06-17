@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useAppDispatch } from '../../hooks';
 import { changePassword } from '../../slices/password';
 import { validatePassword } from '../../utils/validation';
+import ImageLoader from '../ImageLoader';
 
 const ChangeProfilePassword = ({ hideAvatarBar }) => {
   const dispatch = useAppDispatch();
@@ -17,6 +18,7 @@ const ChangeProfilePassword = ({ hideAvatarBar }) => {
     newPassword: '',
     confirmPassword: '',
   });
+  const [showPassword, setShowPassword] = useState(false);
 
   const onInputPasswordChange = (
     event: React.ChangeEvent<HTMLInputElement>
@@ -114,11 +116,10 @@ const ChangeProfilePassword = ({ hideAvatarBar }) => {
         <h2>Change Password</h2>
         <ul className="profile-Listing">
           <li>
-            <label htmlFor="currentPassword">Current Password</label>
+            <label htmlFor="currentPassword">Current Password *</label>
             <input
               type="password"
               name="currentPassword"
-              value={inputPassword.currentPassword}
               onChange={onInputPasswordChange}
               onFocus={hideAvatarBar}
               onBlur={(e) => validateInput(e.target.name, e.target.value)}
@@ -131,11 +132,10 @@ const ChangeProfilePassword = ({ hideAvatarBar }) => {
             )}
           </li>
           <li>
-            <label htmlFor="newPassword">New Password</label>
+            <label htmlFor="newPassword">New Password *</label>
             <input
-              type="password"
+              type={showPassword ? 'text' : 'password'}
               name="newPassword"
-              value={inputPassword.newPassword}
               onChange={onInputPasswordChange}
               onFocus={hideAvatarBar}
               onBlur={(e) => validateInput(e.target.name, e.target.value)}
@@ -143,16 +143,18 @@ const ChangeProfilePassword = ({ hideAvatarBar }) => {
                 passwordError && passwordError.newPassword && 'error-Danger'
               }
             />
+            <label className='eyeIcon' onClick={() => setShowPassword(!showPassword)}>
+              <ImageLoader className="eye-icon" name="eye.svg" />
+            </label>
             {passwordError && passwordError.newPassword && (
               <p className="error-msz">{passwordError.newPassword}</p>
             )}
           </li>
           <li>
-            <label htmlFor="confirmPassword">Confirm New Password</label>
+            <label htmlFor="confirmPassword">Confirm New Password *</label>
             <input
               type="password"
               name="confirmPassword"
-              value={inputPassword.confirmPassword}
               onFocus={hideAvatarBar}
               onChange={onInputPasswordChange}
               onBlur={(e) => validateInput(e.target.name, e.target.value)}
