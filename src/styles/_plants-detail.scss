@@ -553,7 +553,7 @@
     .plantsListing {
         float: left;
         width: 100%;
-        margin:45px 0 0;
+        margin:55px 0 0;
         padding: 0 56px;
         text-align:center;            
         @media screen and (max-width:1440px){ 
@@ -624,12 +624,13 @@
             position: absolute;
             width: auto;
             left: 50%;
-            top: 121px;
+            top: 140px;
             transform: translate(-50%, -50%);
             -webkit-transform: translate(-50%, -50%);
             -moz-transform: translate(-50%, -50%);
             z-index: 99999;
             li{
+                margin-right:10px;
                 a{
                     background:transparent;                                                         
                     display: block;
@@ -639,21 +640,23 @@
                     font-weight: 600;
                     font-size:1rem;
                     position: relative;                    
-                    padding: 10px 30px 10px 0;  
+                    padding: 10px 15px;  
                     height:auto;      
-                    width:100px;     
+                    min-width:auto;   
+                    max-width:190px;     
                     white-space: nowrap;
                     overflow: hidden;
                     text-overflow: ellipsis;
+                    border-bottom: 1px solid #fff;
                     &:hover {
                         color: #6EB724;  
                     }
-                    &:after {
+                    /*&:after {
                         content: "";
                         width:30px;
                         margin-left: 0;
                         height:40px;
-                        background: url(assets/images/leaf-shapes.svg) no-repeat 2px 8px;
+                        background: url(assets/images/leaf-shapes.svg) no-repeat 2px 9px;
                         position: absolute;  
                         background-size: 24px;                      
                         right:0px;
@@ -666,22 +669,24 @@
                         -moz-transition: all 0.5s ease;
                         -ms-transition: all 0.5s ease;
                         -o-transition: all 0.5s ease;
-                    }
+                    }*/
                     &.active{
-                        background:transparent;    
-                        color: #6EB724; 
+                        background: transparent;
+                        color: #6EB724;
+                        border-color:#6EB724;
+                        border-radius: 0px;
                         &:after{
-                            opacity:1;
-                            visibility:visible;
-                        }                     
+                            display:none; 
+                        }                    
                     }
                     &:hover{
                         background:transparent;    
-                        color: #6EB724; 
-                        &:after{
+                        color: #6EB724;                         
+                        border-radius: 0px;
+                        /*&:after{
                             opacity:1;
                             visibility:visible;
-                        }                     
+                        } */                    
                     }
                 }                
             }
@@ -692,7 +697,7 @@
 .plantsTabs {
     float: left;
     width: 94%;
-    margin:62px 3% 0px;
+    margin:72px 3% 0px;
     .nav {
         display: -webkit-box;
         display: -moz-box;

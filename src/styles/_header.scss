@@ -407,7 +407,19 @@
                     max-width: 200px;
                     white-space: nowrap;
                     overflow: hidden;
-                    text-overflow: ellipsis;                    
+                    text-overflow: ellipsis;    
+                    &.dateClose{
+                        padding-right:14px;
+                        position:relative;   
+                        img{
+                            position: absolute;
+                            top: 5px;
+                            right: 3px;
+                            height: 8px;
+                            width: 8px;
+                            z-index: 9999;                      
+                        }        
+                    }                
                 }
             }
 
