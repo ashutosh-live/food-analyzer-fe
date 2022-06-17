@@ -20,6 +20,7 @@ import passwordReducer from './slices/password';
 import toastReducer from './slices/toast';
 import dataGridReducer from './slices/dataGrid';
 import additiveDetail from './slices/additiveDetail';
+import overlayReducer from './slices/Overlay';
 
 const persistConfig = {
   key: 'root',
@@ -35,6 +36,7 @@ const appReducer = combineReducers({
   toast: toastReducer,
   dataGrid: dataGridReducer,
   additiveDetail: additiveDetail,
+  overlay: overlayReducer,
 });
 
 const rootReducer = (state: any, action: AnyAction) => {
