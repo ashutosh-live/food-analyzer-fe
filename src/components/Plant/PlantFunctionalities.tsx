@@ -146,7 +146,7 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
               <div className="formSection-New">
                 <ul className="formListing">
                   <li>
-                    <label htmlFor="functionality">Functionality</label>
+                    <label htmlFor="functionality">Functionality *</label>
                     <strong>
                       <Select
                         name="functionality"
@@ -165,7 +165,7 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
                     </strong>
                   </li>
                   <li>
-                    <label htmlFor="plantPart">Plant Part</label>
+                    <label htmlFor="plantPart">Plant Part *</label>
                     <strong>
                       <Select
                         name="plantPart"

@@ -144,6 +144,7 @@ export interface PlantExtraction {
   plantPart: number;
   plantForm: number;
   preparation: string;
+  plantId: number | string;
 }
 
 export type TabPaneSettings = {
@@ -179,6 +180,14 @@ export interface TaskFormData {
   stage: LookUp;
   comment: '';
   selectedRows: [];
+}
+
+export interface CreatePlantTask {
+  dueDate: Date | number;
+  assignedTo: number;
+  stage: number;
+  comment: '';
+  plantId: [];
 }
 
 export interface AdditiveData {

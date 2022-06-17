@@ -11,6 +11,7 @@ import {
   LookUp,
   TaskFormData,
   GridRow,
+  CreatePlantTask,
 } from '../utils/types';
 import { toastNotifyError, toastNotifySucess } from './toast';
 import { getTime } from 'date-fns';
@@ -194,11 +195,10 @@ export const createPlantTasks =
   async (dispatch: AppDispatch) => {
     taskFormData.selectedRows = selectedRowList;
     taskFormData.dueDate = getTime(taskFormData.dueDate);
-
-    const taskData = {
-      plantId: 0,
-      assignedTo: taskFormData['assignedTo'].value,
-      stage: taskFormData['stage'].value,
+    const taskData: CreatePlantTask = {
+      plantId: [],
+      assignedTo: +taskFormData['assignedTo'].value,
+      stage: +taskFormData['stage'].value,
       comment: taskFormData.comment,
       dueDate: taskFormData.dueDate,
     };

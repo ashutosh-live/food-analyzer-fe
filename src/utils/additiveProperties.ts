@@ -42,9 +42,9 @@ export const ADDITIVE_DETAILS = [
     className: '',
   },
   {
-    ID: 'synonyms',
-    DbName: 'synonyms',
-    Label: 'Synonyms',
+    ID: 'remarks',
+    DbName: 'remarks',
+    Label: 'Remark',
     Type: 'textarea',
     className: '',
   },

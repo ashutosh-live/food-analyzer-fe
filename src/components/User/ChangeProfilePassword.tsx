@@ -116,7 +116,7 @@ const ChangeProfilePassword = ({ hideAvatarBar }) => {
           <li>
             <label htmlFor="currentPassword">Current Password</label>
             <input
-              type="text"
+              type="password"
               name="currentPassword"
               value={inputPassword.currentPassword}
               onChange={onInputPasswordChange}
@@ -133,7 +133,7 @@ const ChangeProfilePassword = ({ hideAvatarBar }) => {
           <li>
             <label htmlFor="newPassword">New Password</label>
             <input
-              type="text"
+              type="password"
               name="newPassword"
               value={inputPassword.newPassword}
               onChange={onInputPasswordChange}
@@ -150,7 +150,7 @@ const ChangeProfilePassword = ({ hideAvatarBar }) => {
           <li>
             <label htmlFor="confirmPassword">Confirm New Password</label>
             <input
-              type="text"
+              type="password"
               name="confirmPassword"
               value={inputPassword.confirmPassword}
               onFocus={hideAvatarBar}
