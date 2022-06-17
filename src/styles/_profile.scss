@@ -340,9 +340,23 @@
                 text-align: left;
                 width: 100%;
                 margin-bottom: 5px;    
+                position:relative;    
                 &.lineHeight{
                     line-height: 15px;
-                }         
+                } 
+                &.eyeIcon{
+                    position: absolute;
+                    top: 33px;
+                    right: 15px;
+                    width: auto;
+                    margin: 0px;
+                    .eye-icon {                     
+                        cursor: pointer;
+                        &:hover {
+                            filter: grayscale(1) invert(1);
+                        }
+                    }
+                }        
             }
             input[type="number"]{  
                 -moz-appearance: textfield;
