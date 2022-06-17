@@ -51,7 +51,6 @@ export const plantDetailSlice = createSlice({
   reducers: {
     clearError: (state) => {
       state.errorMsg = '';
-      state.successMsg = '';
       state.status = SERVICE_STATUS.IDLE;
     },
     inProgress: (state) => {
@@ -60,12 +59,13 @@ export const plantDetailSlice = createSlice({
       state.status = SERVICE_STATUS.INPROGRESS;
     },
     succeeded: (state, action: PayloadAction<string>) => {
+      state.errorMsg = '';
       state.successMsg = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     failed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
-      state.plantsData = {};
+      state.successMsg = '';
       state.status = SERVICE_STATUS.FAILED;
     },
     // Use the PayloadAction type to declare the contents of `action.payload`
@@ -84,6 +84,16 @@ export const plantDetailSlice = createSlice({
       state.plantsData = {};
       state.status = SERVICE_STATUS.INPROGRESS;
     },
+    //plant data update
+    updatePlantDataFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    updatePlantDataSucceeded: (state) => {
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    // Get plant functionalities
     getFunctionalitiesFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.plantFunctionalities = [];
@@ -93,41 +103,69 @@ export const plantDetailSlice = createSlice({
       state,
       action: PayloadAction<PlantFunctionality[]>
     ) => {
+      state.errorMsg = '';
       state.plantFunctionalities = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    // Save Plant Functionality
+    savePlantFuncationlityFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    savePlantFuncationlitySucceeded: (state) => {
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    // Update Plant Functionality
+    updatePlantFunctionalityFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    updatePlantFunctionalitySucceeded: (state) => {
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    // LookUp for functionalities
     getfunctionalitiesLookUpFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
     getfunctionalitiesLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      state.errorMsg = '';
       state.plantFunctionalitiesLookup = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    // LookUp for plant parts
     getPlantPartsLookUpFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
     getPlantPartsLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      state.errorMsg = '';
       state.plantPartsLookUp = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    // LookUp for source
     getSourceLookUpFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
     getSourceLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      state.errorMsg = '';
       state.sourceLookup = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
-    updatePlantDataFailed: (state, action: PayloadAction<string>) => {
+    // LookUp Plant Form
+    getPlantFormsLookUpFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
-      state.plantsData = {};
       state.status = SERVICE_STATUS.FAILED;
     },
-    updatePlantDataSucceeded: (state) => {
+    getPlantFormsLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      state.errorMsg = '';
+      state.plantFormsLookUp = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    //upload plant images
     uploadPlantImagesFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
@@ -137,17 +175,12 @@ export const plantDetailSlice = createSlice({
         ...state.plantsData.plantsImages,
         ...action.payload,
       ];
+      state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
     },
-    getPropsValueFailed: (state, action: PayloadAction<string>) => {
-      state.errorMsg = action.payload;
-      state.status = SERVICE_STATUS.FAILED;
-    },
-    getPropsValueSucceeded: (state, action) => {
-      state.plantProps = action.payload;
-      state.status = SERVICE_STATUS.SUCCESS;
-    },
+    //delete plant image
     deletePlantImagesSucceeded: (state, action: PayloadAction<number>) => {
+      state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
       state.plantsData.plantsImages = state.plantsData.plantsImages.filter(
         ({ imageId }) => action.payload !== imageId
@@ -157,29 +190,26 @@ export const plantDetailSlice = createSlice({
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
-    defaultPlantImageSucceeded: (state) => {
-      state.status = SERVICE_STATUS.SUCCESS;
-    },
-    defaultPlantImageFailed: (state, action: PayloadAction<string>) => {
+    //plant default image
+    setDefaultImageFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
+    setDefaultImageSucceeded: (state, action: PayloadAction<ImageData[]>) => {
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+      state.plantsData.plantsImages = action.payload;
+    },
+    // Get Plant Properties
     plantPropertySucceeded: (state) => {
+      state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
     },
     plantPropertyFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
-    setDefaultImageFailed: (state, action: PayloadAction<string>) => {
-      state.errorMsg = action.payload;
-      state.status = SERVICE_STATUS.FAILED;
-    },
-    setDefaultImageSucceeded: (state, action: PayloadAction<ImageData[]>) => {
-      state.status = SERVICE_STATUS.SUCCESS;
-      state.plantsData.plantsImages = action.payload;
-    },
-    // Plant Extraction
+    // Get Plant Extractions
     getPlantExtractionsFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.plantExtractions = [];
@@ -189,52 +219,42 @@ export const plantDetailSlice = createSlice({
       state,
       action: PayloadAction<PlantExtraction[]>
     ) => {
+      state.errorMsg = '';
       state.plantExtractions = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
-    getPlantFormsLookUpFailed: (state, action: PayloadAction<string>) => {
-      state.errorMsg = action.payload;
-      state.status = SERVICE_STATUS.FAILED;
-    },
-    getPlantFormsLookUpSucceeded: (state, action: PayloadAction<[]>) => {
-      state.plantFormsLookUp = action.payload;
-      state.status = SERVICE_STATUS.SUCCESS;
-    },
-    plantPropertyInProgress: (state) => {
-      state.errorMsg = '';
-      state.successMsg = '';
-      state.status = SERVICE_STATUS.INPROGRESS;
-    },
-    savePlantFuncationlityFailed: (state, action: PayloadAction<string>) => {
-      state.errorMsg = action.payload;
-      state.plantsData = {};
-      state.status = SERVICE_STATUS.FAILED;
-    },
-    savePlantFuncationlitySucceeded: (state) => {
-      state.status = SERVICE_STATUS.SUCCESS;
-    },
+    // Update Plant Extraction
     updatePlantExtractionFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
-      state.plantsData = {};
       state.status = SERVICE_STATUS.FAILED;
     },
     updatePlantExtractionSucceeded: (state, action: PayloadAction<string>) => {
+      state.errorMsg = '';
       state.successMsg = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
-    updatePlantFunctionalityFailed: (state, action: PayloadAction<string>) => {
-      state.errorMsg = action.payload;
-      state.plantsData = {};
-      state.status = SERVICE_STATUS.FAILED;
-    },
-    updatePlantFunctionalitySucceeded: (state) => {
-      state.status = SERVICE_STATUS.SUCCESS;
-    },
+    //plant status
     updatePlantStatusFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
     updatePlantStatusSucceeded: (state) => {
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    //plant properties
+    plantPropertyInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
+    getPropsValueFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    getPropsValueSucceeded: (state, action) => {
+      state.errorMsg = '';
+      state.plantProps = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
   },
@@ -263,8 +283,6 @@ export const {
   getPropsValueFailed,
   deletePlantImagesSucceeded,
   deletePlantImagesFailed,
-  defaultPlantImageSucceeded,
-  defaultPlantImageFailed,
   plantPropertySucceeded,
   plantPropertyFailed,
   getPlantPartsLookUpFailed,
@@ -494,24 +512,6 @@ export const getTabPropsValues =
 
     params[tabId as keyof typeof params] = true;
 
-    // if (tabId === 'physicoChemical') {
-    //   params.physicoChemical = true;
-    // }
-    // if (tabId === 'organoleptic') {
-    //   params.organoleptic = true;
-    // }
-    // if (tabId === 'nutrional') {
-    //   params.nutrional = true;
-    // }
-    // if (tabId === 'toxicology') {
-    //   params.toxicology = true;
-    // }
-    // if (tabId === 'sustainability') {
-    //   params.sustainability = true;
-    // }
-    // if (tabId === 'ayurveda') {
-    //   params.ayurveda = true;
-    // }
     const response = await PlantDetailService.getPlantProperties(
       plantId,
       plantExtractionId,

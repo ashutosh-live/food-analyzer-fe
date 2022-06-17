@@ -248,7 +248,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
           <div className="plantsForm">
             <ul className="plantsSection colSmall">
               <li>
-                <label htmlFor="commonName">Common name</label>
+                <label htmlFor="commonName">Common name *</label>
                 <span>
                   <input
                     className={commonNameError ? 'error-Danger' : ''}
