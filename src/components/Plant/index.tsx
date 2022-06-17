@@ -25,7 +25,6 @@ import {
   TaskFormData,
   TaskScoreDetail,
 } from '../../utils/types';
-import { hideOverlay, showOverlay } from '../../slices/Overlay';
 
 const getGridFilterSelection = ({
   page = 1,
@@ -80,7 +79,7 @@ const PlantsDashboard = () => {
 
   const [isActive, setActive] = useState(true);
   const [selectedRowList, setSelectedRowList] = useState([]);
-    dispatch(showOverlay());
+
   useEffect(() => {
     // Update the document title using the browser API
     dispatch(getPlantScoreList());
@@ -140,10 +139,6 @@ const PlantsDashboard = () => {
       })
     );
   };
-
-  useEffect(() => {
-    dispatch(hideOverlay());
-  }, []);
   return (
     <>
       <section className="middle-wrapper">
