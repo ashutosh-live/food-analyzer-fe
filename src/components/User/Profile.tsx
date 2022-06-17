@@ -201,11 +201,10 @@ const Profile = () => {
             <form onSubmit={handleProfileUpdate}>
               <ul className="profile-Listing">
                 <li className="colHalf">
-                  <label htmlFor="firstName">First name</label>
+                  <label htmlFor="firstName">First name *</label>
                   <input
                     type="text"
                     name="firstName"
-                    defaultValue={userDetails?.firstName || ''}
                     onChange={onInputProfileChange}
                     value={inputProfile.firstName}
                     onFocus={hideAvatarBar}
@@ -225,7 +224,6 @@ const Profile = () => {
                   <input
                     type="text"
                     name="lastName"
-                    defaultValue={userDetails?.lastName || ''}
                     onChange={onInputProfileChange}
                     onFocus={hideAvatarBar}
                     value={inputProfile.lastName}
@@ -254,7 +252,6 @@ const Profile = () => {
                   <input
                     type="text"
                     name="phone"
-                    defaultValue={userDetails?.phone || ''}
                     onChange={onInputProfileChange}
                     onFocus={hideAvatarBar}
                     value={inputProfile.phone}
@@ -273,7 +270,6 @@ const Profile = () => {
                   <label htmlFor="address">Address</label>
                   <textarea
                     name="address"
-                    defaultValue={userDetails?.address || ''}
                     onChange={onInputProfileChange}
                     onFocus={hideAvatarBar}
                     value={inputProfile.address}
