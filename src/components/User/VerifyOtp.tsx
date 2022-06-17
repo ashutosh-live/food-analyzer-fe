@@ -20,6 +20,7 @@ const VerifyOtp = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
+  const [showPassword, setShowPassword] = useState(false);
   const [inputResetPassword, setInputResetPassword] = useState({
     otp: '',
     newPassword: '',
@@ -159,7 +160,6 @@ const VerifyOtp = () => {
                 type="number"
                 name="otp"
                 placeholder="Enter OTP"
-                value={inputResetPassword.otp}
                 onChange={onInputPasswordChange}
                 onBlur={(e) =>
                   validateResetPassInput(e.target.name, e.target.value)
@@ -176,10 +176,10 @@ const VerifyOtp = () => {
             </li>
             <li>
               <input
-                type="text"
+                type={showPassword ? 'text' : 'password'}
                 name="newPassword"
+                autoComplete="new-password"
                 placeholder="Enter New Password"
-                value={inputResetPassword.newPassword}
                 onChange={onInputPasswordChange}
                 onBlur={(e) =>
                   validateResetPassInput(e.target.name, e.target.value)
@@ -190,16 +190,19 @@ const VerifyOtp = () => {
                   'error-Danger'
                 }
               />
+              <label onClick={() => setShowPassword(!showPassword)}>
+                <ImageLoader className="eye-icon" name="eye.svg" />
+              </label>
               {resetPasswordError && resetPasswordError.newPassword && (
                 <p className="error-msz">{resetPasswordError.newPassword}</p>
               )}
             </li>
             <li>
               <input
-                type="text"
+                type="password"
+                autoComplete="off"
                 name="confirmPassword"
                 placeholder="Confirm Password"
-                value={inputResetPassword.confirmPassword}
                 onChange={onInputPasswordChange}
                 onBlur={(e) =>
                   validateResetPassInput(e.target.name, e.target.value)
