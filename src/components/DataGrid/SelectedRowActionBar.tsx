@@ -172,7 +172,7 @@ const SelectedRowActionBar = ({
                 {formData.dueDate != 0 || ''
                   ? format(formData.dueDate, 'dd-MM-yyyy')
                   : 'Due Date'}
-                <ImageLoader name="close-icon.png" />
+                <ImageLoader name="close-icon-green.png" />
               </span>
             ) : (
               <span className="statusValue dateClose">Due Date</span>
