@@ -49,10 +49,7 @@ const PlantReplacement = ({ additiveId }: PlantReplacementProps) => {
                 onChange={(selectedOption) => handleOnChange(selectedOption)}
                 // defaultOptions
                 onInputChange={handleInputChange}
-              />
-              <button>
-                <ImageLoader name="search-icon.svg" className="imgFirst" />
-              </button>
+              />              
             </div>
           </div>
         </div>

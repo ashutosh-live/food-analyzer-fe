@@ -68,44 +68,45 @@ export const additivesGridData = (filters: []) => {
 //         message: error,
 //       };
 //     });
-export const additiveStagesLookUp = () => {
-  const data = require('../mock-data/stagesLookUp.json');
-  return { status: true, ...data };
-};
+// export const additiveStagesLookUp = () => {
+//   const data = require('../mock-data/stagesLookUp.json');
+//   return { status: true, ...data };
+// };
 
-// export const additiveStagesLookUp = () =>
-//   fetcher(`/additives/status-list`, {
-//     method: 'GET',
-//   })
-//     .then((response) => response.json())
-//     .then((data) => data)
-//     .catch((error) => {
-//       console.error('Error:', error);
-//       return {
-//         status: false,
-//         data: [],
-//         message: error,
-//       };
-//     });
+export const additiveStagesLookUp = () =>
+  fetcher(`/additives/status-list`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
 
-export const assignedToLookUp = () => {
-  const data = require('../mock-data/assignedTo.json');
-  return { status: true, ...data };
-};
-// export const assignedToLookUp = () =>
-//   fetcher(`/additives/assinged-to-list`, {
-//     method: 'GET',
-//   })
-//     .then((response) => response.json())
-//     .then((data) => data)
-//     .catch((error) => {
-//       console.error('Error:', error);
-//       return {
-//         status: false,
-//         data: [],
-//         message: error,
-//       };
-//     });
+// export const assignedToLookUp = () => {
+//   const data = require('../mock-data/assignedTo.json');
+//   return { status: true, ...data };
+// };
+
+export const assignedToLookUp = () =>
+  fetcher(`/additives/assinged-to-list`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
 
 export const createAdditiveTasks = (taskFormData: TaskFormData[]) =>
   fetcher(`/additives/update-task`, {
