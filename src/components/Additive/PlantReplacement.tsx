@@ -1,8 +1,7 @@
 import { useCallback, useState } from 'react';
 import AsyncSelect from 'react-select/async';
-import _debounce from 'lodash/debounce';
+import { debounce } from 'underscore';
 
-import ImageLoader from '../ImageLoader';
 import { getPlantReplacementSuggestions } from '../../services/additiveDetail';
 import PlantReplacementWrapper from './PlantReplacementWrapper';
 import { LookUp } from '../../utils/types';
@@ -25,7 +24,7 @@ const PlantReplacement = ({ additiveId }: PlantReplacementProps) => {
   };
 
   const loadOptions = useCallback(
-    _debounce((inputValue, callback) => {
+    debounce((inputValue, callback) => {
       getAsyncOptions(inputValue).then((options) => callback(options));
     }, 500),
     []
@@ -49,7 +48,7 @@ const PlantReplacement = ({ additiveId }: PlantReplacementProps) => {
                 onChange={(selectedOption) => handleOnChange(selectedOption)}
                 // defaultOptions
                 onInputChange={handleInputChange}
-              />              
+              />
             </div>
           </div>
         </div>
