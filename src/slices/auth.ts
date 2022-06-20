@@ -61,10 +61,13 @@ export const authSlice = createSlice({
       state.userDetails = null;
       state.status = SERVICE_STATUS.INPROGRESS;
     },
+    profileUpdateInProgress: (state) => {
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
     profileUpdateFailed: (state, action: PayloadAction<string>) => {
       // state.errorMsg = action.payload;
       // state.userDetails = null;
-      // state.status = SERVICE_STATUS.FAILED;
+      state.status = SERVICE_STATUS.SUCCESS;
     },
     profileUpdateSucceeded: (
       state,
@@ -93,6 +96,7 @@ export const {
   loginFailed,
   loginSucceeded,
   loginInProgress,
+  profileUpdateInProgress,
   profileUpdateSucceeded,
   profileUpdateFailed,
 } = authSlice.actions;
@@ -116,6 +120,7 @@ export const login =
 
 export const updateProfile =
   (updateDetails: UserDetails) => async (dispatch: AppDispatch) => {
+    dispatch(profileUpdateInProgress());
     const response = await AuthService.updateProfile(updateDetails);
     if (!response.status) {
       dispatch(profileUpdateFailed(response.message));
