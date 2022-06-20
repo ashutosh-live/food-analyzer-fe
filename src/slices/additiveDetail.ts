@@ -3,7 +3,8 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as AdditiveDetailService from '../services/additiveDetail';
 
-import { AdditiveData, LookUp, SERVICE_STATUS } from '../utils/types';
+import { LookUp, SERVICE_STATUS } from '../utils/types';
+import { toastNotifyError } from './toast';
 
 //import { PhysicoChemical } from '../utils/plantProperties';
 
@@ -14,9 +15,9 @@ interface AdditiveDetail {
   successMsg: string;
   additiveName: string;
   additiveProps: {
-    additiveDetail: AdditiveData;
-    physicoChemical: object;
-    organoleptic: object;
+    additiveDetail: {};
+    physicoChemical: {};
+    organoleptic: {};
   };
   productCategoryLookUp: LookUp[];
   foodCategoryLookUp: LookUp[];
@@ -29,12 +30,7 @@ const initialState: AdditiveDetail = {
   successMsg: '',
   additiveName: '',
   additiveProps: {
-    additiveDetail: {
-      additiveName: '',
-      productCategory: '',
-      foodCategory: '',
-      functionality: '',
-    },
+    additiveDetail: {},
     physicoChemical: {},
     organoleptic: {},
   },
@@ -86,11 +82,8 @@ export const additiveDetailSlice = createSlice({
       state.status = SERVICE_STATUS.FAILED;
     },
     getPropsValueSucceeded: (state, action) => {
-      state.additiveProps = action.payload;
-      if (state.additiveProps.additiveDetail.additiveName) {
-        console.log('I am here');
-        state.additiveName = state.additiveProps.additiveDetail.additiveName;
-      }
+      state.additiveName = action.payload.data.additiveName;
+      state.additiveProps = action.payload.data;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     additivePropertyInProgress: (state) => {
@@ -104,6 +97,11 @@ export const additiveDetailSlice = createSlice({
     additivePropertyFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
+    },
+    updatePropertyInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.status = SERVICE_STATUS.INPROGRESS;
     },
   },
 });
@@ -121,6 +119,7 @@ export const {
   additivePropertyInProgress,
   additivePropertySucceeded,
   additivePropertyFailed,
+  updatePropertyInProgress,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -144,20 +143,14 @@ export const getFoodCategoriesLookUp = () => async (dispatch: AppDispatch) => {
 export const getTabPropsValues =
   (tabId: string, additiveId: number) => async (dispatch: AppDispatch) => {
     const params = {
+      additiveName: false,
       additiveDetail: false,
       physicoChemical: false,
       organoleptic: false,
     };
+    dispatch(additivePropertyInProgress());
+    params[tabId as keyof typeof params] = true;
 
-    if (tabId === 'physicoChemical') {
-      params.physicoChemical = true;
-    }
-    if (tabId === 'organoleptic') {
-      params.organoleptic = true;
-    }
-    if (tabId === 'additiveDetail') {
-      params.additiveDetail = true;
-    }
     const response = await AdditiveDetailService.getAdditiveProperties(
       additiveId,
       params
@@ -165,7 +158,7 @@ export const getTabPropsValues =
     if (!response.status) {
       dispatch(getPropsValueFailed(response.message));
     } else {
-      dispatch(getPropsValueSucceeded(response.data));
+      dispatch(getPropsValueSucceeded({ data: response.data, tabId }));
     }
   };
 
@@ -178,7 +171,7 @@ export const updateAdditiveProperty =
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
-    dispatch(additivePropertyInProgress());
+    dispatch(updatePropertyInProgress());
     const response = await AdditiveDetailService.updateAdditiveProp(
       propertyType,
       additiveId,
@@ -187,6 +180,7 @@ export const updateAdditiveProperty =
     );
     if (!response.status) {
       dispatch(additivePropertyFailed(response.message));
+      dispatch(toastNotifyError(response.message));
     } else {
       dispatch(additivePropertySucceeded());
       callback();

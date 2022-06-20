@@ -16,6 +16,7 @@ import {
 
 interface FunctionlitiesProp {
   plantId: number;
+  plantName?: string;
 }
 
 const getEditFuncFormData = (
@@ -30,7 +31,7 @@ const getEditFuncFormData = (
     {}
   );
 
-const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
+const PlantFunctionalities = ({ plantId, plantName }: FunctionlitiesProp) => {
   const dispatch = useAppDispatch();
 
   const {
@@ -128,8 +129,8 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
       <div className="plantsParts-container">
         <div className="add-functionalities">
           <div className="small-title">
-            <h2>Plant Functionalities</h2>
-            {!showAddFunctionality && (
+            <h2>{plantName ? plantName : 'Plant'} Functionalities</h2>
+            {!showAddFunctionality && !plantName && (
               <Link to="#" className="addBtn" onClick={handleToggle}>
                 <span>
                   <ImageLoader className="imgFirst img-fluid" name="plus.svg" />
@@ -141,7 +142,7 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
               </Link>
             )}
           </div>
-          {showAddFunctionality && (
+          {showAddFunctionality && plantName != '' && (
             <div className="formListing-block">
               <div className="formSection-New">
                 <ul className="formListing">

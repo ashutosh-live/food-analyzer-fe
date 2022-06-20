@@ -30,7 +30,7 @@ export const getAdditiveProperties = (additiveId: number, params: object) =>
   })
     .then((response) => response.json())
     .then((data) => {
-      console.log(data);
+      //console.log(data);
       return data;
     })
     .catch((error) => {
@@ -55,6 +55,20 @@ export const updateAdditiveProp = (
       propertyName: propertyName,
       propertyValue: propertyValue,
     }),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const getPlantReplacementSuggestions = (searchKey: string) =>
+  fetcher(`/plants/search-for-replacement?searchKey=${searchKey}`, {
+    method: 'GET',
   })
     .then((response) => response.json())
     .then((data) => data)

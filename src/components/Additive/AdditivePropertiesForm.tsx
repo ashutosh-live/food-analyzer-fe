@@ -72,7 +72,7 @@ const AdditivePropertiesForm = ({
       )
     );
   };
-
+  console.log(additiveProps);
   return (
     <div className="tabsDetail-container">
       <ul className="tabsListing">
@@ -93,10 +93,18 @@ const AdditivePropertiesForm = ({
                     </strong>
                   )}
               </label>
-              {Type === 'text' && (
+              {Type === 'text' && className === 'disabledselect' && (
                 <input
                   type="text"
-                  readOnly={className === 'disabledselect' ? true : false}
+                  readOnly
+                  key={ID}
+                  name={DbName}
+                  value={tabPropsValues[ID] || ''}
+                />
+              )}
+              {Type === 'text' && className === '' && (
+                <input
+                  type="text"
                   key={ID}
                   name={DbName}
                   value={tabPropsValues[ID] || ''}
@@ -104,11 +112,18 @@ const AdditivePropertiesForm = ({
                   onBlur={(e) => handleBlur(e, ID)}
                 />
               )}
-              {Type === 'textarea' && (
+              {Type === 'textarea' && className === 'disabledselect' && (
                 <textarea
                   key={ID}
                   name={DbName}
-                  readOnly={className === 'disabledselect' ? true : false}
+                  readOnly
+                  value={tabPropsValues[ID] || ''}
+                ></textarea>
+              )}
+              {Type === 'textarea' && className === '' && (
+                <textarea
+                  key={ID}
+                  name={DbName}
                   value={tabPropsValues[ID] || ''}
                   onChange={(e) => handleChange(e, ID)}
                   onBlur={(e) => handleBlur(e, ID)}
