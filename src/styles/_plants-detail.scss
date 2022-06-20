@@ -647,7 +647,10 @@
                     white-space: nowrap;
                     overflow: hidden;
                     text-overflow: ellipsis;
-                    border-bottom: 1px solid #fff;
+                    border-radius:0px;
+                    -webkit-border-radius:0px;
+                    -moz-border-radius:0px;
+                    border-bottom: 1px solid #F5F7FB;
                     &:hover {
                         color: #6EB724;  
                     }
@@ -788,6 +791,17 @@
                             top: 0;
                             img{
                                 width:100%;
+                            }
+                            .autoHide{
+                                opacity: 1;    
+                                animation: fadeIn 2s;
+                                animation-delay:1s;
+                                animation-fill-mode: forwards;
+                                color:#6EB724;
+                            }
+                            @keyframes fadeIn {
+                                from { opacity: 1; }
+                                to { opacity: 0; }
                             }
                         }
                     }
