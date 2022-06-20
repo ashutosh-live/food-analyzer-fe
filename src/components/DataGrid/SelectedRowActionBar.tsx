@@ -167,7 +167,7 @@ const SelectedRowActionBar = ({
           </strong>
           <span>
             <span className="statusHeading">Due Date</span>
-            <span className="statusValue">
+            <span className="statusValue dateClose">
               {formData.dueDate != 0 || ''
                 ? format(formData.dueDate, 'dd-MM-yyyy')
                 : 'Due Date'}
