@@ -3,7 +3,6 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "sideEffects": false,
   "scripts": {
     "start": "webpack serve --progress --stats --config webpack/webpack.config.js --env env=dev",
     "build": "webpack build --progress --stats --config webpack/webpack.config.js --env env=prod",
