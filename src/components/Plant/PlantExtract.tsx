@@ -15,6 +15,7 @@ import { PLANT_EXTRACTION_GRID_SETTINGS } from '../../utils/constants';
 
 interface PlantExtractProp {
   plantId: number;
+  plantName?: string;
 }
 const getEditExtractionFormData = (
   plantFuncRow: Record<string, GridCell> | undefined = {}
@@ -28,7 +29,7 @@ const getEditExtractionFormData = (
     {}
   );
 
-const PlantExtract = ({ plantId }: PlantExtractProp) => {
+const PlantExtract = ({ plantId, plantName }: PlantExtractProp) => {
   const dispatch = useAppDispatch();
 
   const { plantExtractions, plantPartsLookUp } = useAppSelector(
@@ -126,7 +127,7 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
       <div className="plantsParts-container">
         <div className="add-functionalities">
           <div className="small-title">
-            <h2>Plant Preparations</h2>
+            <h2>{plantName ? plantName : 'Plant'} Preparations</h2>
             {!showAddExtraction && (
               <Link to="#" className="addBtn" onClick={handleToggle}>
                 <span>

@@ -150,7 +150,7 @@ export interface PlantExtraction {
 export type TabPaneSettings = {
   ID: string;
   LABELS: string[];
-  PROPERTIES: Record<string, string | string>[];
+  PROPERTIES: Record<string, string>[];
   COMPONENT: Record<
     string,
     FC<{

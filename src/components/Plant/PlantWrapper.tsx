@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 
 import PlantDetail from './PlantDetail';
 import PlantFunctionalities from './PlantFunctionalities';
-import PlantPropertiesTab from './PlantProperties';
+import PlantProperties from './PlantProperties';
 import PlantExtract from './PlantExtract';
 import { useAppDispatch } from '../../hooks';
 
@@ -38,7 +38,7 @@ const PlantWrapper = () => {
         <PlantDetail plantId={plantId} />
         <PlantFunctionalities plantId={plantId} />
         <PlantExtract plantId={plantId} />
-        <PlantPropertiesTab plantId={plantId} />
+        <PlantProperties plantId={plantId} />
       </div>
     </section>
   );

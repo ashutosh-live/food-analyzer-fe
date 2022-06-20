@@ -9,7 +9,7 @@ interface AdditiveDetailProps {
 
 const AdditiveDetail = ({ additiveId }: AdditiveDetailProps) => {
   const { additiveName } = useAppSelector((state) => state.additiveDetail);
-  console.log(additiveName);
+  //console.log(additiveName);
   return (
     <>
       <div className="row">

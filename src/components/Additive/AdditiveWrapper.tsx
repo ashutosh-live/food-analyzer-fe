@@ -4,6 +4,7 @@ import { useAppDispatch } from '../../hooks';
 import { useEffect } from 'react';
 
 import { getTabPropsValues } from '../../slices/additiveDetail';
+import PlantReplacement from './PlantReplacement';
 
 const AdditiveWrapper = () => {
   const dispatch = useAppDispatch();
@@ -16,6 +17,7 @@ const AdditiveWrapper = () => {
     <section className="middle-wrapper">
       <div className="container-fluid">
         <AdditiveDetail additiveId={additiveId} />
+        <PlantReplacement additiveId={additiveId} />
       </div>
     </section>
   );

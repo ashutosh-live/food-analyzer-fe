@@ -168,9 +168,10 @@ const SelectedRowActionBar = ({
           <span>
             <span className="statusHeading">Due Date</span>
             <span className="statusValue">
-              {formData.dueDate != 0
+              {formData.dueDate != 0 || ''
                 ? format(formData.dueDate, 'dd-MM-yyyy')
                 : 'Due Date'}
+              <ImageLoader name="close-icon.png" />
             </span>
           </span>
           <div className="dropDown-Menu flexWidth">
@@ -181,6 +182,7 @@ const SelectedRowActionBar = ({
                 onChange={(date) => onChange('dueDate', date)}
                 placeholderText="Select date"
                 inline
+                isClearable={true}
               />
             </div>
           </div>

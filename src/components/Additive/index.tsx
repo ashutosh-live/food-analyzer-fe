@@ -103,7 +103,7 @@ const AdditivesDashboard = () => {
   const handleGridAttrChange = (val) => {
     dispatch(getAdditivesGridData(getGridFilterSelection(val)));
   };
-  const handleRowClick = (rowItem: { id: any }) => {
+  const handleRowClick = (rowItem: { id: number | string }) => {
     navigate(`/additives/${rowItem.id}`);
   };
   const handleScoreClick = ({
