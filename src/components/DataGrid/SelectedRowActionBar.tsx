@@ -169,15 +169,13 @@ const SelectedRowActionBar = ({
             <span className="statusHeading">Due Date</span>
             {formData.dueDate != 0 || '' ? (
               <span className="statusValue dateClose">
-                {formData.dueDate != 0 || ''
-                  ? format(formData.dueDate, 'dd-MM-yyyy')
-                  : 'Due Date'}
+                {format(formData.dueDate, 'dd-MM-yyyy')}
                 <Link to="#" onClick={() => onChange('dueDate', '')}>
                   <ImageLoader name="close-icon-green.png" />
                 </Link>
               </span>
             ) : (
-              <span className="statusValue dateClose">Due Date</span>
+              <span className="statusValue dateClose">Select</span>
             )}
           </span>
           <div className="dropDown-Menu flexWidth">
