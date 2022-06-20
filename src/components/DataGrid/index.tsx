@@ -1,7 +1,7 @@
 /* eslint-disable eslint-comments/disable-enable-pair */
 /* eslint-disable @typescript-eslint/no-empty-function */
 import { useEffect, useCallback } from 'react';
-import _debounce from 'lodash/debounce';
+import { debounce } from 'underscore';
 
 import type {
   GridSettings,
@@ -163,7 +163,7 @@ const DataGrid = ({
   };
 
   const handleSearchCallback = useCallback(
-    _debounce((updatedSearchString) => {
+    debounce((updatedSearchString) => {
       onAttrChange({
         selectedFilters,
         searchString: updatedSearchString,

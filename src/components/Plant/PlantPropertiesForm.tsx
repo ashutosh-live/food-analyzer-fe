@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-// import _debounce from 'lodash/debounce';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { getTabPropsValues, updatePlantProp } from '../../slices/plantDetail';
