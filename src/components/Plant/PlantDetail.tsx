@@ -28,7 +28,7 @@ const getPlantFormData = (plantsData: Partial<PlantData>) => {
     edibleParts: plantsData.edibleParts,
     family: plantsData.family,
     remarks: plantsData.remarks,
-    comments: plantsData.comments,
+    comment: plantsData.comment,
   };
 };
 
