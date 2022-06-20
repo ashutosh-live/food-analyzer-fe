@@ -406,9 +406,7 @@ export const savePlantImages =
       dispatch(uploadPlantImagesSucceeded(updatedImages));
       dispatch(toastNotifySucess(response.message));
     }
-    if (callback) {
-      callback();
-    }
+    callback && callback();
   };
 
 export const getLookUp = () => async (dispatch: AppDispatch) => {

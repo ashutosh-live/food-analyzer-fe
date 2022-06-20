@@ -21,12 +21,8 @@ export const { overlay } = overlaySlice.actions;
 export const showOverlay = () => async (dispatch: AppDispatch) => {
   dispatch(overlay(true));
 };
-export const hideOverlay =
-  (time = 0) =>
-  async (dispatch: AppDispatch) => {
-    setTimeout(() => {
-      dispatch(overlay(false));
-    }, time);
-  };
+export const hideOverlay = () => async (dispatch: AppDispatch) => {
+  dispatch(overlay(false));
+};
 
 export default overlaySlice.reducer;

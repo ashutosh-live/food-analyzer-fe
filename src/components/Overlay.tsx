@@ -6,15 +6,10 @@ const Overlay = () => {
 
   return (
     <>
-      <div className={`bg-overlay ${overlayStatus ? 'show' : ''}`}>  
-      	<span>    	
-          <ImageLoader
-            className="imgFirst"
-            name="spin.svg"
-            alt=""
-            title=""         
-           /> 
-        </span>          
+      <div className={`bg-overlay ${overlayStatus ? 'show' : ''}`}>
+        <span>
+          <ImageLoader className="imgFirst" name="spin.svg" alt="" title="" />
+        </span>
       </div>
     </>
   );

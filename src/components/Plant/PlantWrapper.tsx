@@ -23,16 +23,18 @@ const PlantWrapper = () => {
   const plantId = +(useParams().plantId || 0);
 
   useEffect(() => {
-    dispatch(showOverlay());
-    dispatch(getPlantData(plantId));
-    dispatch(getPlantFunctionalities(plantId));
-    dispatch(getPlantExtractions(plantId));
+    (async () => {
+      dispatch(showOverlay());
+      dispatch(getPlantData(plantId));
+      dispatch(getPlantFunctionalities(plantId));
+      dispatch(getPlantExtractions(plantId));
+      await dispatch(hideOverlay());
+    })();
 
     dispatch(getLookUp());
     dispatch(getPlantPartsLookUp());
     dispatch(getSourceLookUp());
     dispatch(getPlantFormsLookUp());
-    dispatch(hideOverlay(3000));
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
