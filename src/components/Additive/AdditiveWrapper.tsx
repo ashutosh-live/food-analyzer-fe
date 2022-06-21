@@ -16,6 +16,7 @@ const AdditiveWrapper = () => {
   const { additiveName, additiveFunctionality } = useAppSelector(
     (state) => state.additiveDetail
   );
+  console.log(additiveFunctionality);
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">

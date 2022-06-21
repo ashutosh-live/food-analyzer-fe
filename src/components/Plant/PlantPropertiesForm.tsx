@@ -26,7 +26,7 @@ const PlantPropertiesForm = ({
   const [tabPropsValues, setTabPropsValues] = useState({
     ...(plantProps[tabID] || {}),
   });
-
+  const [changeValue, setChangeValue] = useState(false);
   useEffect(() => {
     if (plantExtractionId)
       dispatch(getTabPropsValues(tabID, dataID, plantExtractionId));
@@ -44,6 +44,9 @@ const PlantPropertiesForm = ({
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     ID: string
   ) => {
+    if (tabPropsValues[ID] != event.currentTarget.value) {
+      setChangeValue(true);
+    }
     const updatedTabPropsValues = {
       ...tabPropsValues,
       [ID]: event.currentTarget.value,
@@ -55,19 +58,22 @@ const PlantPropertiesForm = ({
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     ID: string
   ) => {
-    setActiveTabPropId(ID);
-    dispatch(
-      updatePlantProp(
-        tabID,
-        dataID,
-        plantExtractionId,
-        event.currentTarget.name,
-        tabPropsValues[ID],
-        () => {
-          dispatch(getTabPropsValues(tabID, dataID, plantExtractionId));
-        }
-      )
-    );
+    if (changeValue) {
+      setChangeValue(false);
+      setActiveTabPropId(ID);
+      dispatch(
+        updatePlantProp(
+          tabID,
+          dataID,
+          plantExtractionId,
+          event.currentTarget.name,
+          tabPropsValues[ID],
+          () => {
+            dispatch(getTabPropsValues(tabID, dataID, plantExtractionId));
+          }
+        )
+      );
+    }
   };
 
   return (
