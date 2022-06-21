@@ -1,5 +1,4 @@
-import { useEffect } from 'react';
-import PlantExtract from '../Plant/PlantExtract';
+import { useEffect, useState } from 'react';
 import PlantFunctionalities from '../Plant/PlantFunctionalities';
 import PlantProperties from '../Plant/PlantProperties';
 import { Link } from 'react-router-dom';
@@ -27,6 +26,7 @@ const PlantReplacementWrapper = ({
   functionality,
 }: PlantReplacementWrapperProps) => {
   const dispatch = useAppDispatch();
+  const [showProperties, setShowProperties] = useState(false);
   useEffect(() => {
     dispatch(getPlantFunctionalitiesByFunctionality(plantId, functionality));
     dispatch(getLookUp());
@@ -39,12 +39,13 @@ const PlantReplacementWrapper = ({
     id: number;
     data: PlantFunctionality;
   }) => {
-    console.log(rowItem.id);
-    console.log(rowItem.data?.plantPart);
     const plantPart = rowItem.data?.plantPart?.value;
     dispatch(getPlantExtractionsByPlantPart(plantId, plantPart));
     dispatch(getPlantFormsLookUp());
+    setShowProperties(true);
   };
+  console.log('Additive Functionality-', functionality);
+
   return (
     <div className="plantsTabs-container">
       <div className="table-title">
@@ -71,7 +72,7 @@ const PlantReplacementWrapper = ({
         plantName={plantName}
         onRowClick={handleRowClick}
       />
-      <PlantProperties plantId={plantId} />
+      {showProperties && <PlantProperties plantId={plantId} />}
     </div>
   );
 };

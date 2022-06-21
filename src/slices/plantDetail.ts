@@ -621,6 +621,7 @@ export const getPlantExtractionsByPlantPart =
       plantId,
       plantPart
     );
+    console.log(response);
     if (!response.status) {
       dispatch(getPlantExtractionsFailed(response.message));
     } else {

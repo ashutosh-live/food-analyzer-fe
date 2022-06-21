@@ -15,7 +15,6 @@ const PlantReplacement = ({
   additiveId,
   functionality,
 }: PlantReplacementProps) => {
-  console.log(additiveId);
   const [plantId, setPlantId] = useState(0);
   const [plantName, setPlantName] = useState('');
   const handleInputChange = (newValue: string) => {
@@ -28,7 +27,7 @@ const PlantReplacement = ({
   };
 
   const loadOptions = useCallback(
-    debounce((inputValue, callback) => {
+    debounce((inputValue: string, callback: any) => {
       getAsyncOptions(inputValue).then((options) => callback(options));
     }, 500),
     []
