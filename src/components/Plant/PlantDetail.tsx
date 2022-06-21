@@ -116,13 +116,17 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
     }
   };
 
-  const handleDefaultImageChange = (imageId, updatedSliderImages, callback) => {
+  const handleDefaultImageChange = (
+    imageId: number,
+    updatedSliderImages: [],
+    callback: any
+  ) => {
     dispatch(
       setDefaultPlantImage(plantId, imageId, updatedSliderImages, callback)
     );
   };
 
-  const handleDeleteImage = (imageId, callback) => {
+  const handleDeleteImage = (imageId: number, callback: any) => {
     dispatch(deletePlantImage(imageId, callback));
   };
 
