@@ -3,7 +3,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as AdditiveDetailService from '../services/additiveDetail';
 
-import { LookUp, SERVICE_STATUS } from '../utils/types';
+import { LookUp, PlantFunctionality, SERVICE_STATUS } from '../utils/types';
 import { toastNotifyError } from './toast';
 
 //import { PhysicoChemical } from '../utils/plantProperties';
@@ -14,10 +14,11 @@ interface AdditiveDetail {
   errorMsg: string;
   successMsg: string;
   additiveName: string;
+  additiveFunctionality: number;
   additiveProps: {
-    additiveDetail: {};
-    physicoChemical: {};
-    organoleptic: {};
+    additiveDetail: object;
+    physicoChemical: object;
+    organoleptic: object;
   };
   productCategoryLookUp: LookUp[];
   foodCategoryLookUp: LookUp[];
@@ -29,6 +30,7 @@ const initialState: AdditiveDetail = {
   errorMsg: '',
   successMsg: '',
   additiveName: '',
+  additiveFunctionality: 0,
   additiveProps: {
     additiveDetail: {},
     physicoChemical: {},
@@ -83,6 +85,7 @@ export const additiveDetailSlice = createSlice({
     },
     getPropsValueSucceeded: (state, action) => {
       state.additiveName = action.payload.data.additiveName;
+      state.additiveFunctionality = action.payload.data.additiveFunctionality;
       state.additiveProps = action.payload.data;
       state.status = SERVICE_STATUS.SUCCESS;
     },

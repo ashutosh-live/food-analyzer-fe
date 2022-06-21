@@ -5,12 +5,16 @@ import { debounce } from 'underscore';
 import { getPlantReplacementSuggestions } from '../../services/additiveDetail';
 import PlantReplacementWrapper from './PlantReplacementWrapper';
 import { LookUp } from '../../utils/types';
-
+import ImageLoader from '../ImageLoader';
 interface PlantReplacementProps {
   additiveId: number;
+  functionality: number;
 }
 
-const PlantReplacement = ({ additiveId }: PlantReplacementProps) => {
+const PlantReplacement = ({
+  additiveId,
+  functionality,
+}: PlantReplacementProps) => {
   console.log(additiveId);
   const [plantId, setPlantId] = useState(0);
   const [plantName, setPlantName] = useState('');
@@ -31,7 +35,7 @@ const PlantReplacement = ({ additiveId }: PlantReplacementProps) => {
   );
 
   const getAsyncOptions = (inputValue: string) =>
-    getPlantReplacementSuggestions(inputValue).then(
+    getPlantReplacementSuggestions(inputValue, functionality).then(
       (response) => response.data
     );
 
@@ -49,11 +53,23 @@ const PlantReplacement = ({ additiveId }: PlantReplacementProps) => {
                 // defaultOptions
                 onInputChange={handleInputChange}
               />
+              <button>
+                <ImageLoader
+                  className="imgFirst img-fluid"
+                  name="search-icon.svg"
+                  alt=""
+                  title=""
+                />
+              </button>
             </div>
           </div>
         </div>
         {plantId > 0 && (
-          <PlantReplacementWrapper plantId={plantId} plantName={plantName} />
+          <PlantReplacementWrapper
+            plantId={plantId}
+            plantName={plantName}
+            functionality={functionality}
+          />
         )}
 
         {/* <DataGrid

@@ -30,6 +30,7 @@ const AdditivePropertiesForm = ({
   const [tabPropsValues, setTabPropsValues] = useState({
     ...(additiveProps[tabID] || {}),
   });
+  const [changeValue, setChangeValue] = useState(false);
 
   useEffect(() => {
     if (dataID) dispatch(getTabPropsValues(tabID, dataID));
@@ -47,6 +48,9 @@ const AdditivePropertiesForm = ({
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     ID: string
   ) => {
+    if (tabPropsValues[ID] != event.currentTarget.value) {
+      setChangeValue(true);
+    }
     const updatedTabPropsValues = {
       ...tabPropsValues,
       [ID]: event.currentTarget.value,
@@ -58,18 +62,21 @@ const AdditivePropertiesForm = ({
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     ID: string
   ) => {
-    setActiveTabPropId(ID);
-    dispatch(
-      updateAdditiveProperty(
-        tabID,
-        dataID,
-        event.currentTarget.name,
-        tabPropsValues[ID],
-        () => {
-          dispatch(getTabPropsValues(tabID, dataID));
-        }
-      )
-    );
+    if (changeValue) {
+      setChangeValue(false);
+      setActiveTabPropId(ID);
+      dispatch(
+        updateAdditiveProperty(
+          tabID,
+          dataID,
+          event.currentTarget.name,
+          tabPropsValues[ID],
+          () => {
+            dispatch(getTabPropsValues(tabID, dataID));
+          }
+        )
+      );
+    }
   };
   console.log(additiveProps);
   return (

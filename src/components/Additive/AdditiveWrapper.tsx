@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom';
 import AdditiveDetail from './AdditiveDetail';
-import { useAppDispatch } from '../../hooks';
+import { useAppDispatch, useAppSelector } from '../../hooks';
 import { useEffect } from 'react';
 
 import { getTabPropsValues } from '../../slices/additiveDetail';
@@ -13,11 +13,18 @@ const AdditiveWrapper = () => {
     dispatch(getTabPropsValues('additiveDetail', additiveId));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);
+  const { additiveName, additiveFunctionality } = useAppSelector(
+    (state) => state.additiveDetail
+  );
+  console.log(additiveFunctionality);
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
-        <AdditiveDetail additiveId={additiveId} />
-        <PlantReplacement additiveId={additiveId} />
+        <AdditiveDetail additiveId={additiveId} additiveName={additiveName} />
+        <PlantReplacement
+          additiveId={additiveId}
+          functionality={additiveFunctionality}
+        />
       </div>
     </section>
   );

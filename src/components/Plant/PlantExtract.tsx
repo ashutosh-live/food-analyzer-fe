@@ -15,7 +15,6 @@ import { PLANT_EXTRACTION_GRID_SETTINGS } from '../../utils/constants';
 
 interface PlantExtractProp {
   plantId: number;
-  plantName?: string;
 }
 const getEditExtractionFormData = (
   plantFuncRow: Record<string, GridCell> | undefined = {}
@@ -29,7 +28,7 @@ const getEditExtractionFormData = (
     {}
   );
 
-const PlantExtract = ({ plantId, plantName }: PlantExtractProp) => {
+const PlantExtract = ({ plantId }: PlantExtractProp) => {
   const dispatch = useAppDispatch();
 
   const { plantExtractions, plantPartsLookUp } = useAppSelector(
@@ -57,6 +56,11 @@ const PlantExtract = ({ plantId, plantName }: PlantExtractProp) => {
     setPlantExtractionId(Number(rowItem.id));
     setShowAddExtraction(true);
     setExtractionFormData(getEditExtractionFormData(rowItem.data));
+    //Need to optimise the code
+    const indexForPlantPart = plantPartsLookUp.find(
+      (object) => object.value === rowItem.data.plantPart.value
+    );
+    setPlantFormLookUp(indexForPlantPart.forms);
     setPlantFormError(false);
     setPlantPartError(false);
   };
@@ -127,7 +131,7 @@ const PlantExtract = ({ plantId, plantName }: PlantExtractProp) => {
       <div className="plantsParts-container">
         <div className="add-functionalities">
           <div className="small-title">
-            <h2>{plantName ? plantName : 'Plant'} Preparations</h2>
+            <h2>Preparations</h2>
             {!showAddExtraction && (
               <Link to="#" className="addBtn" onClick={handleToggle}>
                 <span>
@@ -185,7 +189,7 @@ const PlantExtract = ({ plantId, plantName }: PlantExtractProp) => {
                     </strong>
                   </li>
                   <li className="fullCol topAlign">
-                    <label htmlFor="preparation">Preparation</label>
+                    <label htmlFor="preparation">Preparation *</label>
                     <strong>
                       <textarea
                         name="preparation"

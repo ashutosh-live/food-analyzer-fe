@@ -351,3 +351,38 @@ export const updateStatus = (plantId: number) =>
         message: error,
       };
     });
+
+export const getPlantFunctionalitiesByFunctionalityId = (
+  plantId: number,
+  functionality: number
+) =>
+  fetcher(`/plants/get-functionalities-list/${plantId}/${functionality}`, {
+    method: 'POST',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const getPlantExtractionsByPlantPart = (
+  plantId: number,
+  plantPart: number
+) =>
+  fetcher(`/plants/get-plant-extraction/${plantId}/${plantPart}`, {
+    method: 'POST',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });

@@ -66,10 +66,16 @@ export const updateAdditiveProp = (
         message: error,
       };
     });
-export const getPlantReplacementSuggestions = (searchKey: string) =>
-  fetcher(`/plants/search-for-replacement?searchKey=${searchKey}`, {
-    method: 'GET',
-  })
+export const getPlantReplacementSuggestions = (
+  searchKey: string,
+  functionality: number
+) =>
+  fetcher(
+    `/plants/search-for-replacement/${functionality}?searchKey=${searchKey}`,
+    {
+      method: 'GET',
+    }
+  )
     .then((response) => response.json())
     .then((data) => data)
     .catch((error) => {

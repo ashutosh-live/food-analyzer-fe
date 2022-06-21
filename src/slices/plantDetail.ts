@@ -600,4 +600,33 @@ export const updatePlantStatus =
     }
   };
 
+// Get Plant Functionalties by Functionality ID
+export const getPlantFunctionalitiesByFunctionality =
+  (plantId: number, functionality: number) => async (dispatch: AppDispatch) => {
+    const response =
+      await PlantDetailService.getPlantFunctionalitiesByFunctionalityId(
+        plantId,
+        functionality
+      );
+    if (!response.status) {
+      dispatch(getFunctionalitiesFailed(response.message));
+    } else {
+      dispatch(getFunctionalitiesSucceeded(response.data));
+    }
+  };
+
+// Get Plant Extractions By Plant Part
+export const getPlantExtractionsByPlantPart =
+  (plantId: number, plantPart: number) => async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.getPlantExtractionsByPlantPart(
+      plantId,
+      plantPart
+    );
+    if (!response.status) {
+      dispatch(getPlantExtractionsFailed(response.message));
+    } else {
+      dispatch(getPlantExtractionsSucceeded(response.data));
+    }
+  };
+
 export default plantDetailSlice.reducer;

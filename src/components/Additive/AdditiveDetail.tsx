@@ -1,15 +1,13 @@
 import { Link } from 'react-router-dom';
-import { useAppSelector } from '../../hooks';
 import { ADDITIVE_DETAIL_TABS } from '../../utils/constants';
 import ImageLoader from '../ImageLoader';
 import TabPaneGrid from '../TabPaneGrid';
 interface AdditiveDetailProps {
   additiveId: number;
+  additiveName: string;
 }
 
-const AdditiveDetail = ({ additiveId }: AdditiveDetailProps) => {
-  const { additiveName } = useAppSelector((state) => state.additiveDetail);
-  //console.log(additiveName);
+const AdditiveDetail = ({ additiveId, additiveName }: AdditiveDetailProps) => {
   return (
     <>
       <div className="row">
