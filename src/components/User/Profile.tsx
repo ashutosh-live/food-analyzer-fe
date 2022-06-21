@@ -15,7 +15,7 @@ import {
 const Profile = () => {
   const dispatch = useAppDispatch();
   const userDetails = useAppSelector((state) => state.auth.userDetails);
-  const authStatus = useAppSelector((state) => state.auth.status);
+  const profileStatus = useAppSelector((state) => state.auth.profileStatus);
 
   const [showAvatarBar, setShowAvatarBar] = useState(false);
   const [currentAvatar, setCurrentAvatar] = useState(
@@ -289,10 +289,10 @@ const Profile = () => {
               <div className="profile-action-btn">
                 <button className="btn btnSmall" type="submit">
                   Save profile
-                  {authStatus === SERVICE_STATUS.INPROGRESS && (
-                    <label>
-                      <ImageLoader className="imgFirst" name="spin.svg" />
-                    </label>
+                  {profileStatus === SERVICE_STATUS.INPROGRESS && (
+                    <div className="spiner">
+                      <ImageLoader name="spin.svg" />
+                    </div>
                   )}
                 </button>
               </div>

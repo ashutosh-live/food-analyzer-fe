@@ -24,6 +24,7 @@ interface AuthState {
   errorMsg: string | object;
   successMsg: string;
   userDetails: UserDetails | null;
+  profileStatus: SERVICE_STATUS;
 }
 
 // Define the initial state using that type
@@ -32,6 +33,7 @@ const initialState: AuthState = {
   errorMsg: '',
   successMsg: '',
   userDetails: null,
+  profileStatus: SERVICE_STATUS.IDLE,
 };
 
 export const authSlice = createSlice({
@@ -62,12 +64,10 @@ export const authSlice = createSlice({
       state.status = SERVICE_STATUS.INPROGRESS;
     },
     profileUpdateInProgress: (state) => {
-      state.status = SERVICE_STATUS.INPROGRESS;
+      state.profileStatus = SERVICE_STATUS.INPROGRESS;
     },
-    profileUpdateFailed: (state, action: PayloadAction<string>) => {
-      // state.errorMsg = action.payload;
-      // state.userDetails = null;
-      state.status = SERVICE_STATUS.SUCCESS;
+    profileUpdateFailed: (state) => {
+      state.profileStatus = SERVICE_STATUS.SUCCESS;
     },
     profileUpdateSucceeded: (
       state,
@@ -83,9 +83,8 @@ export const authSlice = createSlice({
         address: user?.address || prevState.address,
         avatar: user?.avatar || prevState.avatar,
       };
-
+      state.profileStatus = SERVICE_STATUS.SUCCESS;
       state.userDetails = updatedUserDetails;
-      state.status = SERVICE_STATUS.SUCCESS;
     },
   },
 });
@@ -123,7 +122,7 @@ export const updateProfile =
     dispatch(profileUpdateInProgress());
     const response = await AuthService.updateProfile(updateDetails);
     if (!response.status) {
-      dispatch(profileUpdateFailed(response.message));
+      dispatch(profileUpdateFailed());
       dispatch(notifyError(response.data[0].msg));
     } else {
       dispatch(profileUpdateSucceeded(updateDetails));
