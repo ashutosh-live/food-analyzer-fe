@@ -25,10 +25,10 @@ const PlantWrapper = () => {
   useEffect(() => {
     (async () => {
       dispatch(showOverlay());
-      dispatch(getPlantData(plantId));
-      dispatch(getPlantFunctionalities(plantId));
-      dispatch(getPlantExtractions(plantId));
-      await dispatch(hideOverlay());
+      await dispatch(getPlantData(plantId));
+      await dispatch(getPlantFunctionalities(plantId));
+      await dispatch(getPlantExtractions(plantId));
+      dispatch(hideOverlay());
     })();
 
     dispatch(getLookUp());
