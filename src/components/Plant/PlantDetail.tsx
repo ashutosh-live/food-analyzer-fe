@@ -15,6 +15,7 @@ import ImageLoader from '../ImageLoader';
 import { PlantData, SERVICE_STATUS } from '../../utils/types';
 import ImageSlider from '../ImageSlider';
 import { toastNotifyError } from '../../slices/toast';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
 
 interface PlantDetailProps {
   plantId: number;
@@ -105,18 +106,27 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
         }
         count++;
       });
-      console.log(...formdata);
-      dispatch(savePlantImages(formdata, plantId));
+
+      dispatch(showOverlay());
+      dispatch(
+        savePlantImages(formdata, plantId, () => {
+          dispatch(hideOverlay());
+        })
+      );
     }
   };
 
-  const handleDefaultImageChange = (imageId, updatedSliderImages, callback) => {
+  const handleDefaultImageChange = (
+    imageId: number,
+    updatedSliderImages: [],
+    callback: any
+  ) => {
     dispatch(
       setDefaultPlantImage(plantId, imageId, updatedSliderImages, callback)
     );
   };
 
-  const handleDeleteImage = (imageId, callback) => {
+  const handleDeleteImage = (imageId: number, callback: any) => {
     dispatch(deletePlantImage(imageId, callback));
   };
 

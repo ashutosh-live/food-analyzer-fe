@@ -388,7 +388,7 @@ export const savePlantData =
   };
 
 export const savePlantImages =
-  (uploadPlantImages: FormData, plantId: number) =>
+  (uploadPlantImages: FormData, plantId: number, callback: VoidFunction) =>
   async (dispatch: AppDispatch) => {
     const response = await PlantDetailService.savePlantImages(
       uploadPlantImages,
@@ -406,6 +406,7 @@ export const savePlantImages =
       dispatch(uploadPlantImagesSucceeded(updatedImages));
       dispatch(toastNotifySucess(response.message));
     }
+    callback && callback();
   };
 
 export const getLookUp = () => async (dispatch: AppDispatch) => {

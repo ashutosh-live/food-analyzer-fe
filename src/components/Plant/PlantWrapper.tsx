@@ -16,18 +16,24 @@ import {
   getPlantExtractions,
   getPlantFormsLookUp,
 } from '../../slices/plantDetail';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
 
 const PlantWrapper = () => {
   const dispatch = useAppDispatch();
   const plantId = +(useParams().plantId || 0);
 
   useEffect(() => {
-    dispatch(getPlantData(plantId));
-    dispatch(getPlantFunctionalities(plantId));
+    (async () => {
+      dispatch(showOverlay());
+      await dispatch(getPlantData(plantId));
+      await dispatch(getPlantFunctionalities(plantId));
+      await dispatch(getPlantExtractions(plantId));
+      dispatch(hideOverlay());
+    })();
+
     dispatch(getLookUp());
     dispatch(getPlantPartsLookUp());
     dispatch(getSourceLookUp());
-    dispatch(getPlantExtractions(plantId));
     dispatch(getPlantFormsLookUp());
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
