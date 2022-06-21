@@ -168,7 +168,6 @@ export const getAdditivesGridData =
   (filters) => async (dispatch: AppDispatch) => {
     dispatch(additivesGridDataInProgress());
     const response = await AdditiveService.additivesGridData(filters);
-    console.log(response);
     if (!response.status) {
       dispatch(additivesGridDataFailed(response.message));
     } else {
