@@ -5,7 +5,7 @@ import { debounce } from 'underscore';
 import { getPlantReplacementSuggestions } from '../../services/additiveDetail';
 import PlantReplacementWrapper from './PlantReplacementWrapper';
 import { LookUp } from '../../utils/types';
-
+import ImageLoader from '../ImageLoader';
 interface PlantReplacementProps {
   additiveId: number;
   functionality: number;
@@ -53,6 +53,14 @@ const PlantReplacement = ({
                 // defaultOptions
                 onInputChange={handleInputChange}
               />
+              <button>
+                <ImageLoader
+                  className="imgFirst img-fluid"
+                  name="search-icon.svg"
+                  alt=""
+                  title=""
+                />
+              </button>
             </div>
           </div>
         </div>

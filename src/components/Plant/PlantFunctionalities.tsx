@@ -6,7 +6,7 @@ import Select from 'react-select';
 import DataGrid from '../DataGrid';
 import ImageLoader from '../ImageLoader';
 
-import type { GridRow, GridCell } from '../../utils/types';
+import type { GridRow, GridCell, PlantFunctionality } from '../../utils/types';
 import { PLANT_FUNCTIONALITY_GRID_SETTINGS } from '../../utils/constants';
 import {
   getPlantFunctionalities,
@@ -17,7 +17,7 @@ import {
 interface FunctionlitiesProp {
   plantId: number;
   plantName?: string;
-  onRowClick?: (rowID: number) => void;
+  onRowClick?: (rowID: number, data: PlantFunctionality) => void;
 }
 
 const getEditFuncFormData = (
@@ -129,6 +129,7 @@ const PlantFunctionalities = ({
       })
     );
   };
+
   return (
     <div className="row">
       <div className="plantsParts-container">
@@ -281,9 +282,9 @@ const PlantFunctionalities = ({
             gridData={{
               ...plantFunctionalities,
               totalResultCount: plantFunctionalities.length,
-              onRowClick: { onRowClick },
             }}
             onRowEdit={handleEditClick}
+            onRowClick={onRowClick}
           />
         </div>
       </div>

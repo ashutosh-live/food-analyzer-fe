@@ -2,11 +2,19 @@ import { useEffect } from 'react';
 import PlantExtract from '../Plant/PlantExtract';
 import PlantFunctionalities from '../Plant/PlantFunctionalities';
 import PlantProperties from '../Plant/PlantProperties';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 import { useAppDispatch } from '../../hooks';
 
-import { getPlantFunctionalitiesByFunctionality } from '../../slices/plantDetail';
+import {
+  getPlantFunctionalitiesByFunctionality,
+  getLookUp,
+  getPlantPartsLookUp,
+  getSourceLookUp,
+  getPlantExtractionsByPlantPart,
+  getPlantFormsLookUp,
+} from '../../slices/plantDetail';
+import { PlantFunctionality } from '../../utils/types';
 
 interface PlantReplacementWrapperProps {
   plantId: number;
@@ -21,25 +29,49 @@ const PlantReplacementWrapper = ({
   const dispatch = useAppDispatch();
   useEffect(() => {
     dispatch(getPlantFunctionalitiesByFunctionality(plantId, functionality));
-    //dispatch(getPlantExtractions(plantId, plantPart));
-
+    dispatch(getLookUp());
+    dispatch(getPlantPartsLookUp());
+    dispatch(getSourceLookUp());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
-  const navigate = useNavigate();
-  const handleRowClick = (rowItem: { id: any }) => {
-    navigate(`/plants/${rowItem.id}`);
+
+  const handleRowClick = (rowItem: {
+    id: number;
+    data: PlantFunctionality;
+  }) => {
+    console.log(rowItem.id);
+    console.log(rowItem.data?.plantPart);
+    const plantPart = rowItem.data?.plantPart?.value;
+    dispatch(getPlantExtractionsByPlantPart(plantId, plantPart));
+    dispatch(getPlantFormsLookUp());
   };
   return (
     <div className="plantsTabs-container">
-      <div className="container-fluid">
-        <PlantFunctionalities
-          plantId={plantId}
-          plantName={plantName}
-          onRowClick={handleRowClick}
-        />
-        {/* <PlantExtract plantId={plantId} plantName={plantName} />
-        <PlantProperties plantId={plantId} /> */}
+      <div className="table-title">
+        <h3>
+          <Link to={`/plants/${plantId}`}>
+            {plantName} - {plantId}
+          </Link>
+        </h3>
+        <div className="rightbtn-Section">
+          <ul className="action-btn">
+            <li>
+              <Link to="#">Cancel</Link>
+            </li>
+            <li>
+              <Link to="#" className="active">
+                Add Replacement
+              </Link>
+            </li>
+          </ul>
+        </div>
       </div>
+      <PlantFunctionalities
+        plantId={plantId}
+        plantName={plantName}
+        onRowClick={handleRowClick}
+      />
+      <PlantProperties plantId={plantId} />
     </div>
   );
 };

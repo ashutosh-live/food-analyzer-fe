@@ -614,4 +614,15 @@ export const getPlantFunctionalitiesByFunctionality =
     }
   };
 
+// Get Plant Extractions By Plant Part
+export const getPlantExtractionsByPlantPart =
+  (plantId: number) => async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.getPlantExtractionsByPlantPart(plantId, plantPart);
+    if (!response.status) {
+      dispatch(getPlantExtractionsFailed(response.message));
+    } else {
+      dispatch(getPlantExtractionsSucceeded(response.data));
+    }
+  };
+
 export default plantDetailSlice.reducer;

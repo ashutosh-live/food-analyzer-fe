@@ -14,6 +14,7 @@ interface AdditiveDetail {
   errorMsg: string;
   successMsg: string;
   additiveName: string;
+  additiveFunctionality: number;
   additiveProps: {
     additiveDetail: object;
     physicoChemical: object;
@@ -29,6 +30,7 @@ const initialState: AdditiveDetail = {
   errorMsg: '',
   successMsg: '',
   additiveName: '',
+  additiveFunctionality: 0,
   additiveProps: {
     additiveDetail: {},
     physicoChemical: {},
@@ -83,6 +85,7 @@ export const additiveDetailSlice = createSlice({
     },
     getPropsValueSucceeded: (state, action) => {
       state.additiveName = action.payload.data.additiveName;
+      state.additiveFunctionality = action.payload.data.additiveFunctionality;
       state.additiveProps = action.payload.data;
       state.status = SERVICE_STATUS.SUCCESS;
     },

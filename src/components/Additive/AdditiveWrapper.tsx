@@ -13,7 +13,7 @@ const AdditiveWrapper = () => {
     dispatch(getTabPropsValues('additiveDetail', additiveId));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);
-  const { additiveName, additiveProps } = useAppSelector(
+  const { additiveName, additiveFunctionality } = useAppSelector(
     (state) => state.additiveDetail
   );
   return (
@@ -22,7 +22,7 @@ const AdditiveWrapper = () => {
         <AdditiveDetail additiveId={additiveId} additiveName={additiveName} />
         <PlantReplacement
           additiveId={additiveId}
-          functionality={additiveProps?.additiveDetail?.functionalityId}
+          functionality={additiveFunctionality}
         />
       </div>
     </section>

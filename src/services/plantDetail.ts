@@ -369,3 +369,20 @@ export const getPlantFunctionalitiesByFunctionalityId = (
         message: error,
       };
     });
+export const getPlantExtractionsByPlantPart = (
+  plantId: number,
+  plantPart: number
+) =>
+  fetcher(`/plants/get-plant-extraction/${plantId}/${plantPart}`, {
+    method: 'POST',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });

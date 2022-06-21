@@ -39,7 +39,7 @@
                 transition: 0.48s;
                 float: left;
                 list-style: none;
-                margin-right: 55px;
+                margin-right:45px;
                 @media screen and (max-width:1440px){
                     margin-right:40px;
                 }
@@ -409,12 +409,12 @@
                     overflow: hidden;
                     text-overflow: ellipsis;    
                     &.dateClose{
-                        padding-right:14px;
+                        padding-right:17px;
                         position:relative;   
                         img{
                             position: absolute;
                             top:7px;
-                            right: 3px;
+                            right:0px;
                             height: 8px;
                             width: 8px;
                             z-index: 9999;                      
