@@ -1,6 +1,6 @@
 .additiveDetails-tabs{
     float:left;
-    margin-bottom:100px;		
+    margin-bottom:70px;		
     width:100%;   
     .plantsTabs{
         float: left;
@@ -256,6 +256,9 @@
                                         border: 1px solid #fff!important;  
                                     }*/
                                     textarea{
+                                        background-color: #fff!important;
+                                    }
+                                    input[type="text"], input[type="number"], input[type="password"]{
                                         background-color: #fff!important;
                                     }
                                 }   
