@@ -34,12 +34,23 @@ const PlantReplacementWrapper = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
   return (
-    <div className="plantsTabs-container">
-      <div className="container-fluid">
-        <PlantFunctionalities plantId={plantId} plantName={plantName} />
-        <PlantExtract plantId={plantId} plantName={plantName} />
-        <PlantProperties plantId={plantId} />
+    <div className="plantsTabs-container">      
+      <div className="table-title">
+        <h3>Grape Functionalities</h3>
+        <div className="rightbtn-Section">
+          <ul className="action-btn">
+            <li>
+              <a href="javascript:void(0);">Cancel</a>
+            </li>           
+            <li>
+              <a href="javascript:void(0);" className="active">Add Replacement</a>                
+            </li> 
+          </ul>           
+        </div>
       </div>
+      <PlantFunctionalities plantId={plantId} plantName={plantName} />
+      <PlantExtract plantId={plantId} plantName={plantName} />
+      <PlantProperties plantId={plantId} />
     </div>
   );
 };

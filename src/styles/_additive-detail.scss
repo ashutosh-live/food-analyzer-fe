@@ -10,9 +10,27 @@
             justify-content: left;
             .nav-link{
                 font-size:20px;   
+                @media screen and (max-width:1680px) {
+                    font-size:18px;   
+                }                
+                @media screen and (max-width:1440px) {
+                    font-size:17px;   
+                }
+                @media screen and (max-width:1366px) {
+                    font-size:16px;   
+                }
                 &.active{
                     background:#F5F7FB;
-                    font-size:20px;     
+                    font-size:20px; 
+                    @media screen and (max-width:1680px) {
+                        font-size:18px;   
+                    }                    
+                    @media screen and (max-width:1440px) {
+                        font-size:17px;   
+                    }
+                    @media screen and (max-width:1366px) {
+                        font-size:16px;   
+                    }    
                 }
             }
         }        
@@ -77,11 +95,91 @@
         .small-title{
             margin-bottom: 30px;      
         }   
-    }
+    }    
     .plantsTabs-container{
         margin-top: 0;
         margin-bottom: 48px;
-        padding: 45px 58px 58px 58px;
+        padding: 45px 58px 58px 58px;  
+        .plantsTabs-container{
+            padding:0px;
+            .plantsListing{
+                margin: 0px 0 0;
+                padding: 0;
+            }
+            .plantsTabs {
+                float: left;
+                width: 100%;
+                margin: 72px 0 0px;
+                padding: 0 15px;
+                @media screen and (max-width:1440px){
+                    margin:62px 0 0px;
+                }
+                @media screen and (max-width:1366px){
+                    margin:52px 0 0px;
+                }
+            }
+        } 
+        .table-title {
+            display: -webkit-box;
+            display: -moz-box;
+            display: -ms-flexbox;
+            display: -moz-flex;
+            display: -webkit-flex;
+            display: flex;
+            flex-flow: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            @media screen and (max-width:1366px) {
+                margin-bottom: 20px;
+            }
+            h3{
+                color: #262726;
+                font-size: 1.6rem;
+                font-weight: bold;
+                letter-spacing: 0;
+                line-height: 32px;
+                margin: 0;
+                @media screen and (max-width:1600px){
+                    font-size: 1.5rem;
+                }
+                @media screen and (max-width:1440px){
+                    font-size: 1.4rem;
+                }
+            }
+            .rightbtn-Section{
+                padding: 0px;
+                .action-btn{
+                    padding: 0px;
+                    li {
+                        float: left;
+                        margin-right: 5px;
+                        &:last-child {
+                            margin-right: 0px;
+                        }
+                        a {
+                            color: #7FB541;
+                            font-size: 1rem;
+                            letter-spacing: 0;
+                            line-height: 29px;
+                            text-align: center;
+                            display: inline-block;
+                            padding: 5px 20px;
+                            height: 40px;
+                            @media screen and (max-width:1440px){
+                                font-size:0.9rem;
+                            }
+                            &:hover,
+                            &.active {
+                                border-radius: 4px;
+                                background-color: #7FB541;
+                                color: #fff;
+                            }
+                        }
+                    }
+                }
+            }
+        }     
         .plantsListing-block{
             float:left;
             width:100%;              
@@ -144,6 +242,32 @@
                 } 
             }
         } 
+        .plantsParts-container{
+            .add-functionalities{
+                .formListing-block{
+                    .formSection-New{
+                        .formListing{
+                            li{
+                                strong{
+                                    .css-1s2u09g-control, .css-1pahdxg-control{
+                                        background-color: #fff!important;
+                                    }
+                                    /*.css-26l3qy-menu{                                        
+                                        border: 1px solid #fff!important;  
+                                    }*/
+                                    textarea{
+                                        background-color: #fff!important;
+                                    }
+                                }   
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        &.additive-inner-tabs{
+            padding:0px;
+        }
         .table-wrapper{
             .table-formating{
                 &.tableSmall{
@@ -199,10 +323,16 @@
         }
         .main-search{                
             position:relative;   
-            width:322px;
+            width:450px;
             height:48px;   
+            @media screen and (max-width:1440px) {
+                width:430px;
+            }
+            @media screen and (max-width:1366px) {
+                width:410px;
+            }
             input[type="text"]{
-                width:322px;
+                width:450px;
                 height:44px;  
                 color: #6C7789;
                 font-family: 'PT Sans';
@@ -211,6 +341,12 @@
                 line-height: 27px;       
                 font-weight: 400;
                 border-radius:8px;
+                @media screen and (max-width:1440px) {
+                    width:430px;
+                }
+                @media screen and (max-width:1366px) {
+                    width:410px;
+                }
             }
             .css-1s2u09g-control, .css-1pahdxg-control{
                 min-height: 48px !important;

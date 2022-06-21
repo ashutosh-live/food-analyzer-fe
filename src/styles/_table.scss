@@ -1282,6 +1282,8 @@
 
                     .userSec {
                         display:inline-block;
+                        overflow:visible!important;
+                        padding:0px!important;;
                         span {
                             width:20px;
                             height: 20px;
@@ -1532,7 +1534,7 @@
                         @media screen and (max-width:1366px) {
                             padding-right: 10px;
                         }
-                    }
+                    }                    
                     .checkbox {
                         padding-right: 0px;
                     }                    
@@ -1742,7 +1744,6 @@
         }
     }
 }
-
 #plant-extraction-data-grid {
     .table-wrapper {
         .table-formating {
@@ -1853,7 +1854,8 @@
     .table-wrapper {
         .table-formating {  
             table-layout: fixed;          
-            thead th, tbody td{                                
+            thead th, tbody td{ 
+
                 &:first-child {
                     width: 100px;
                     text-align: center;                        
@@ -1960,29 +1962,7 @@
                     }
                     @media screen and (max-width:1280px) {
                         width:90px;
-                    }
-                    div{
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                        padding-right: 15px;
-                        width:145px;
-                        @media screen and (max-width:1680px) {
-                            width:120px;   
-                        }
-                        @media screen and (max-width:1600px) {
-                            width:115px;   
-                        }
-                        @media screen and (max-width:1440px) {
-                            width:95px;   
-                        }
-                        @media screen and (max-width:1366px) {
-                            width:85px;   
-                        }
-                        @media screen and (max-width:1280px) {
-                            width:75px;   
-                        }
-                    }
+                    }                   
                 }                
                 &:nth-child(9) {
                     width:190px;
@@ -2000,29 +1980,7 @@
                     }
                     @media screen and (max-width:1280px) {
                         width: 110px;
-                    }
-                    div{
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                        padding-right: 15px;
-                        width:175px;
-                        @media screen and (max-width:1680px) {
-                            width:135px;   
-                        }
-                        @media screen and (max-width:1600px) {
-                            width:125px;   
-                        }
-                        @media screen and (max-width:1440px) {
-                            width:110px;   
-                        }
-                        @media screen and (max-width:1366px) {
-                            width:105px;   
-                        }
-                        @media screen and (max-width:1280px) {
-                            width:95px;   
-                        }
-                    }
+                    }                    
                 }                
                 &:last-child {
                     width: 149px;
@@ -2054,6 +2012,22 @@
                             padding-right: 10px;
                         }
                     }
+                    .userSec{                                                            
+                        label{
+                            h3{                                
+                                width:100px;                                                                
+                                @media screen and (max-width:1440px) {
+                                    width:90px;   
+                                }
+                                @media screen and (max-width:1366px) {
+                                    width:85px;   
+                                }
+                                @media screen and (max-width:1280px) {
+                                    width:70px;   
+                                }
+                            }
+                        }
+                    } 
                     .checkbox {
                         padding-right: 0px;
                     }                    
@@ -2062,3 +2036,227 @@
         }
     }
 }
+.additivesContanier{    
+    #plant-functionality-data-grid{
+        .table-wrapper {
+            .table-formating {
+                table-layout: fixed;
+                thead th, tbody td{                
+                    &:nth-child(1) {
+                        width: 150px;
+                        text-align: left;                        
+                        @media screen and (max-width:1600px){
+                            width: 130px;
+                        } 
+                        @media screen and (max-width:1440px){
+                            width: 120px;
+                        }  
+                        @media screen and (max-width:1280px){
+                            width: 110px;
+                        }                      
+                    }
+                    &:nth-child(2) {
+                        width:250px;
+                        @media screen and (max-width:1680px) {
+                            width: 220px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width: 194px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width: 170px;
+                        } 
+                        @media screen and (max-width:1366px) {
+                            width: 160px;
+                        }
+                        @media screen and (max-width:1280px) {
+                            width: 150px;
+                        }                                                                       
+                    }
+                    &:nth-child(3) {
+                        width:250px;
+                        @media screen and (max-width:1680px) {
+                            width: 220px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width: 200px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width: 170px;
+                        } 
+                        @media screen and (max-width:1366px) {
+                            width: 160px;
+                        }  
+                        @media screen and (max-width:1280px) {
+                            width: 150px;
+                        }                       
+                    }
+
+                    &:nth-child(4) {
+                        width: 230px;
+                        @media screen and (max-width:1680px) {
+                            width: 200px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width:170px;
+                        } 
+                        @media screen and (max-width:1366px) {
+                            width: 160px;
+                        } 
+                        @media screen and (max-width:1280px) {
+                            width: 150px;
+                        }                                            
+                    }
+                    &:nth-child(5) {
+                        width: 210px;
+                        @media screen and (max-width:1680px) {
+                            width: 180px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width: 160px;
+                        } 
+                        @media screen and (max-width:1366px) {
+                            width: 150px;
+                        } 
+                        @media screen and (max-width:1280px) {
+                            width: 140px;
+                        }                                            
+                    }
+                    &:nth-child(6) {
+                        width: 220px;
+                        @media screen and (max-width:1680px) {
+                            width: 180px;
+                        } 
+                        @media screen and (max-width:1440px) {
+                            width: 160px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width: 146px;
+                        } 
+                        @media screen and (max-width:1280px) {
+                            width: 138px;
+                        }                         
+                    }
+                    &:nth-child(7) {
+                        width: 230px;
+                        @media screen and (max-width:1680px) {
+                            width: 210px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width: 200px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width:174px;
+                        } 
+                        @media screen and (max-width:1366px) {
+                            width: 154px;
+                        }    
+                        @media screen and (max-width:1280px) {
+                            width: 136px;
+                        }                     
+                    }
+                    &:last-child {
+                        width: 109px;
+                        @media screen and (max-width:1680px) {
+                            width:99px;
+                        } 
+                        @media screen and (max-width:1280px) {
+                            width:89px;
+                        }                       
+                    }                
+                }
+                tbody {
+                    td {
+                        div {
+                            white-space: nowrap;
+                            overflow: hidden;
+                            text-overflow: ellipsis;
+                            padding-right: 15px;
+                        }                    
+                    }
+                }
+            }
+        }
+    }
+    #plant-extraction-data-grid {
+        .table-wrapper {
+            .table-formating {
+                table-layout: fixed;
+                thead th, tbody td{                
+                    &:nth-child(1) {
+                        width: 150px;
+                        text-align: left;                        
+                        @media screen and (max-width:1600px){
+                            width: 130px;
+                        }
+                        @media screen and (max-width:1440px){
+                            width: 120px;
+                        }
+                        @media screen and (max-width:1280px){
+                            width: 110px;
+                        }
+                    }
+                    &:nth-child(2) {
+                        width:250px;
+                        @media screen and (max-width:1680px){
+                            width: 220px;
+                        }                        
+                        @media screen and (max-width:1600px){
+                            width: 200px;
+                        }
+                        @media screen and (max-width:1440px){
+                            width: 170px;
+                        }
+                        @media screen and (max-width:1440px){
+                            width: 160px;
+                        }
+                        @media screen and (max-width:1280px){
+                            width: 150px;
+                        }
+                    }
+                    &:nth-child(3) {
+                        width: 1080px;
+                        @media screen and (max-width:1680px){
+                            width:990px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width: 956px;
+                        }
+                        @media screen and (max-width:1440px){
+                            width: 834px;
+                        }
+                        @media screen and (max-width:1366px){
+                            width: 770px;
+                        }
+                        @media screen and (max-width:1280px){
+                            width: 714px;
+                        }                       
+                    }
+                    &:last-child {
+                        width: 159px;
+                        @media screen and (max-width:1680px) {
+                            width: 103px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width: 99px;
+                        }
+                        @media screen and (max-width:1280px) {
+                            width:89px;
+                        }
+                    }                
+                }
+                tbody {
+                    td {
+                        div {
+                            white-space: nowrap;
+                            overflow: hidden;
+                            text-overflow: ellipsis;
+                            padding-right: 15px;
+                        }                    
+                    }
+                }
+            }
+        }
+    }
+}
+
