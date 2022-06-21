@@ -3,7 +3,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as AdditiveDetailService from '../services/additiveDetail';
 
-import { LookUp, SERVICE_STATUS } from '../utils/types';
+import { LookUp, PlantFunctionality, SERVICE_STATUS } from '../utils/types';
 import { toastNotifyError } from './toast';
 
 //import { PhysicoChemical } from '../utils/plantProperties';
@@ -15,9 +15,9 @@ interface AdditiveDetail {
   successMsg: string;
   additiveName: string;
   additiveProps: {
-    additiveDetail: {};
-    physicoChemical: {};
-    organoleptic: {};
+    additiveDetail: object;
+    physicoChemical: object;
+    organoleptic: object;
   };
   productCategoryLookUp: LookUp[];
   foodCategoryLookUp: LookUp[];

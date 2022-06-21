@@ -17,6 +17,7 @@ import {
 interface FunctionlitiesProp {
   plantId: number;
   plantName?: string;
+  onRowClick?: (rowID: number) => void;
 }
 
 const getEditFuncFormData = (
@@ -31,7 +32,11 @@ const getEditFuncFormData = (
     {}
   );
 
-const PlantFunctionalities = ({ plantId, plantName }: FunctionlitiesProp) => {
+const PlantFunctionalities = ({
+  plantId,
+  plantName,
+  onRowClick,
+}: FunctionlitiesProp) => {
   const dispatch = useAppDispatch();
 
   const {
@@ -129,7 +134,7 @@ const PlantFunctionalities = ({ plantId, plantName }: FunctionlitiesProp) => {
       <div className="plantsParts-container">
         <div className="add-functionalities">
           <div className="small-title">
-            <h2>{plantName ? plantName : 'Plant'} Functionalities</h2>
+            <h2>Functionalities</h2>
             {!showAddFunctionality && !plantName && (
               <Link to="#" className="addBtn" onClick={handleToggle}>
                 <span>
@@ -276,6 +281,7 @@ const PlantFunctionalities = ({ plantId, plantName }: FunctionlitiesProp) => {
             gridData={{
               ...plantFunctionalities,
               totalResultCount: plantFunctionalities.length,
+              onRowClick: { onRowClick },
             }}
             onRowEdit={handleEditClick}
           />

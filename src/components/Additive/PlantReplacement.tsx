@@ -8,9 +8,13 @@ import { LookUp } from '../../utils/types';
 
 interface PlantReplacementProps {
   additiveId: number;
+  functionality: number;
 }
 
-const PlantReplacement = ({ additiveId }: PlantReplacementProps) => {
+const PlantReplacement = ({
+  additiveId,
+  functionality,
+}: PlantReplacementProps) => {
   console.log(additiveId);
   const [plantId, setPlantId] = useState(0);
   const [plantName, setPlantName] = useState('');
@@ -31,7 +35,7 @@ const PlantReplacement = ({ additiveId }: PlantReplacementProps) => {
   );
 
   const getAsyncOptions = (inputValue: string) =>
-    getPlantReplacementSuggestions(inputValue).then(
+    getPlantReplacementSuggestions(inputValue, functionality).then(
       (response) => response.data
     );
 
@@ -53,7 +57,11 @@ const PlantReplacement = ({ additiveId }: PlantReplacementProps) => {
           </div>
         </div>
         {plantId > 0 && (
-          <PlantReplacementWrapper plantId={plantId} plantName={plantName} />
+          <PlantReplacementWrapper
+            plantId={plantId}
+            plantName={plantName}
+            functionality={functionality}
+          />
         )}
 
         {/* <DataGrid

@@ -127,7 +127,7 @@ const PlantExtract = ({ plantId, plantName }: PlantExtractProp) => {
       <div className="plantsParts-container">
         <div className="add-functionalities">
           <div className="small-title">
-            <h2>{plantName ? plantName : 'Plant'} Preparations</h2>
+            <h2>Preparations</h2>
             {!showAddExtraction && (
               <Link to="#" className="addBtn" onClick={handleToggle}>
                 <span>

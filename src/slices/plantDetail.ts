@@ -599,4 +599,19 @@ export const updatePlantStatus =
     }
   };
 
+// Get Plant Functionalties by Functionality ID
+export const getPlantFunctionalitiesByFunctionality =
+  (plantId: number, functionality: number) => async (dispatch: AppDispatch) => {
+    const response =
+      await PlantDetailService.getPlantFunctionalitiesByFunctionalityId(
+        plantId,
+        functionality
+      );
+    if (!response.status) {
+      dispatch(getFunctionalitiesFailed(response.message));
+    } else {
+      dispatch(getFunctionalitiesSucceeded(response.data));
+    }
+  };
+
 export default plantDetailSlice.reducer;
