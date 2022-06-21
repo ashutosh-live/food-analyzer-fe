@@ -124,7 +124,7 @@ export interface PlantData {
   edibleParts: string;
   family: string;
   remarks: string;
-  comments: string;
+  comment: string;
   status: number;
   plantsImages: ImageData[];
   currentStatus: number;
