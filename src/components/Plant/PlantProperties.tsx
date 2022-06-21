@@ -24,9 +24,13 @@ const getBubbles = (dataList: GridData) => {
 
 interface PlantPropertiesProps {
   plantId: number;
+  showPrimaryBubbles: boolean;
 }
 
-const PlantProperties = ({ plantId }: PlantPropertiesProps) => {
+const PlantProperties = ({
+  plantId,
+  showPrimaryBubbles = true,
+}: PlantPropertiesProps) => {
   const plantExtractions = useAppSelector(
     (state) => state.plantDetail.plantExtractions
   );
@@ -70,23 +74,25 @@ const PlantProperties = ({ plantId }: PlantPropertiesProps) => {
   return (
     <div className="row">
       <div className="plantsTabs-container">
-        <ul className="plantsListing">
-          {Object.keys(bubbles).map((bubbleKey) => {
-            return (
-              <li
-                key={bubbleKey}
-                onClick={() => handlePrimaryBubbleClick(bubbleKey)}
-              >
-                <Link
-                  className={primaryBubble === bubbleKey ? 'active' : ''}
-                  to="#"
+        {showPrimaryBubbles && (
+          <ul className="plantsListing">
+            {Object.keys(bubbles).map((bubbleKey) => {
+              return (
+                <li
+                  key={bubbleKey}
+                  onClick={() => handlePrimaryBubbleClick(bubbleKey)}
                 >
-                  {bubbleKey}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+                  <Link
+                    className={primaryBubble === bubbleKey ? 'active' : ''}
+                    to="#"
+                  >
+                    {bubbleKey}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        )}
 
         {bubbles[primaryBubble]?.length > 1 && (
           <ul className="plantsListing plantsInner">

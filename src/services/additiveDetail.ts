@@ -86,3 +86,18 @@ export const getPlantReplacementSuggestions = (
         message: error,
       };
     });
+
+export const getReplacements = (additiveId: number) =>
+  fetcher(`/additives/get-replacements-list/${additiveId}`, {
+    method: 'POST',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });

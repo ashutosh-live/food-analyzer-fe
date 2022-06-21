@@ -6,7 +6,7 @@ import Select from 'react-select';
 import DataGrid from '../DataGrid';
 import ImageLoader from '../ImageLoader';
 
-import type { GridRow, GridCell, PlantFunctionality } from '../../utils/types';
+import type { GridRow, GridCell } from '../../utils/types';
 import { PLANT_FUNCTIONALITY_GRID_SETTINGS } from '../../utils/constants';
 import {
   getPlantFunctionalities,
@@ -16,8 +16,6 @@ import {
 
 interface FunctionlitiesProp {
   plantId: number;
-  plantName?: string;
-  onRowClick?: (rowID: number, data: PlantFunctionality) => void;
 }
 
 const getEditFuncFormData = (
@@ -32,11 +30,7 @@ const getEditFuncFormData = (
     {}
   );
 
-const PlantFunctionalities = ({
-  plantId,
-  plantName,
-  onRowClick,
-}: FunctionlitiesProp) => {
+const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
   const dispatch = useAppDispatch();
 
   const {
@@ -136,7 +130,7 @@ const PlantFunctionalities = ({
         <div className="add-functionalities">
           <div className="small-title">
             <h2>Functionalities</h2>
-            {!showAddFunctionality && !plantName && (
+            {!showAddFunctionality && (
               <Link to="#" className="addBtn" onClick={handleToggle}>
                 <span>
                   <ImageLoader className="imgFirst img-fluid" name="plus.svg" />
@@ -148,7 +142,7 @@ const PlantFunctionalities = ({
               </Link>
             )}
           </div>
-          {showAddFunctionality && plantName != '' && (
+          {showAddFunctionality && (
             <div className="formListing-block">
               <div className="formSection-New">
                 <ul className="formListing">
@@ -284,7 +278,6 @@ const PlantFunctionalities = ({
               totalResultCount: plantFunctionalities.length,
             }}
             onRowEdit={handleEditClick}
-            onRowClick={onRowClick}
           />
         </div>
       </div>
