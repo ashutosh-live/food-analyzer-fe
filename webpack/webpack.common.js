@@ -30,6 +30,7 @@ module.exports = {
       },
       {
         test: /\.s[ac]ss$/i,
+        sideEffects: true,
         use: [
           // Creates `style` nodes from JS strings
           'style-loader',
