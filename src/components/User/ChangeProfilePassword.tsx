@@ -175,11 +175,6 @@ const ChangeProfilePassword = ({ hideAvatarBar }) => {
         <div className="profile-action-btn MT69">
           <button className="btn btnSmall" value="" type="submit">
             Update Password
-            {passwordStatus === SERVICE_STATUS.INPROGRESS && (
-              <div className="spiner">
-                <ImageLoader className="imgFirst" name="spin.svg" />
-              </div>
-            )}
           </button>
         </div>
       </form>

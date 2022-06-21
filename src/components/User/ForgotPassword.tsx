@@ -87,11 +87,6 @@ const ForgotPassword = () => {
             <div className="btnSet">
               <button type="submit" className="btn btn-big">
                 Send
-                {passwordStatus === SERVICE_STATUS.INPROGRESS && (
-                  <div className="spiner">
-                    <ImageLoader name="spin.svg" />
-                  </div>
-                )}
               </button>
             </div>
           </form>

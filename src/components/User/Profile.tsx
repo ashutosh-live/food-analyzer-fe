@@ -289,11 +289,6 @@ const Profile = () => {
               <div className="profile-action-btn">
                 <button className="btn btnSmall" type="submit">
                   Save profile
-                  {profileStatus === SERVICE_STATUS.INPROGRESS && (
-                    <div className="spiner">
-                      <ImageLoader name="spin.svg" />
-                    </div>
-                  )}
                 </button>
               </div>
             </form>
