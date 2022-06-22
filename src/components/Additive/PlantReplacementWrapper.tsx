@@ -30,6 +30,9 @@ const PlantReplacementWrapper = ({
   const dispatch = useAppDispatch();
   const [showProperties, setShowProperties] = useState(false);
   const { plantFunctionalities } = useAppSelector((state) => state.plantDetail);
+
+  const [extractionID, setExtractionID] = useState(null);
+
   useEffect(() => {
     dispatch(getPlantFunctionalitiesByFunctionality(plantId, functionality));
     dispatch(getLookUp());
@@ -47,7 +50,9 @@ const PlantReplacementWrapper = ({
     dispatch(getPlantFormsLookUp());
     setShowProperties(true);
   };
+
   console.log('Additive Functionality-', functionality);
+  console.log('ExtractionId-', extractionID);
   return (
     <div className="plantsTabs-container">
       <div className="table-title">
@@ -91,7 +96,7 @@ const PlantReplacementWrapper = ({
         </div>
       </div>
       {showProperties && (
-        <PlantProperties plantId={plantId} showPrimaryBubbles={false} />
+        <PlantProperties plantId={plantId} setExtractionID={setExtractionID} />
       )}
     </div>
   );

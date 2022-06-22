@@ -24,12 +24,11 @@ const getBubbles = (dataList: GridData) => {
 
 interface PlantPropertiesProps {
   plantId: number;
-  showPrimaryBubbles: boolean;
 }
 
 const PlantProperties = ({
   plantId,
-  showPrimaryBubbles = true,
+  setExtractionID = () => {},
 }: PlantPropertiesProps) => {
   const plantExtractions = useAppSelector(
     (state) => state.plantDetail.plantExtractions
@@ -55,9 +54,10 @@ const PlantProperties = ({
 
     setBubbles(updatedBubbles);
     setPrimaryBubble(updatedPrimaryBubbleList[0]);
-    setSecondaryBubble(
-      (updatedBubbles[updatedPrimaryBubbleList[0]] || [])[0]?.id
-    );
+    const extractionID = (updatedBubbles[updatedPrimaryBubbleList[0]] || [])[0]
+      ?.id;
+    setSecondaryBubble(extractionID);
+    setExtractionID(extractionID);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantExtractions]);
 
@@ -65,6 +65,7 @@ const PlantProperties = ({
     if (primaryBubble !== bubbleKey) {
       setPrimaryBubble(bubbleKey);
       setSecondaryBubble(bubbles[bubbleKey][0]?.id);
+      setExtractionID(bubbles[bubbleKey][0]?.id);
     }
   };
 
@@ -74,25 +75,23 @@ const PlantProperties = ({
   return (
     <div className="row">
       <div className="plantsTabs-container">
-        {showPrimaryBubbles && (
-          <ul className="plantsListing">
-            {Object.keys(bubbles).map((bubbleKey) => {
-              return (
-                <li
-                  key={bubbleKey}
-                  onClick={() => handlePrimaryBubbleClick(bubbleKey)}
+        <ul className="plantsListing">
+          {Object.keys(bubbles).map((bubbleKey) => {
+            return (
+              <li
+                key={bubbleKey}
+                onClick={() => handlePrimaryBubbleClick(bubbleKey)}
+              >
+                <Link
+                  className={primaryBubble === bubbleKey ? 'active' : ''}
+                  to="#"
                 >
-                  <Link
-                    className={primaryBubble === bubbleKey ? 'active' : ''}
-                    to="#"
-                  >
-                    {bubbleKey}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        )}
+                  {bubbleKey}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
 
         {bubbles[primaryBubble]?.length > 1 && (
           <ul className="plantsListing plantsInner">
@@ -104,7 +103,13 @@ const PlantProperties = ({
                 },
               }) => {
                 return (
-                  <li key={id} onClick={() => setSecondaryBubble(id)}>
+                  <li
+                    key={id}
+                    onClick={() => {
+                      setSecondaryBubble(id);
+                      setExtractionID(id);
+                    }}
+                  >
                     <Link
                       className={secondaryBubble === id ? 'active' : ''}
                       to="#"
