@@ -3,7 +3,7 @@ import AsyncSelect from 'react-select/async';
 import { debounce } from 'underscore';
 
 import { getPlantReplacementSuggestions } from '../../services/additiveDetail';
-import PlantReplacementWrapper from './PlantReplacementWrapper';
+import SearchPlantReplacement from './SearchPlantReplacement';
 import { LookUp } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
 import DataGrid from '../DataGrid';
@@ -20,6 +20,7 @@ const PlantReplacement = ({
 }: PlantReplacementProps) => {
   const [plantId, setPlantId] = useState(0);
   const [plantName, setPlantName] = useState('');
+  const [selectedValue, setSelectedValue] = useState('');
   const { replacementGridData } = useAppSelector(
     (state) => state.additiveDetail
   );
@@ -31,6 +32,7 @@ const PlantReplacement = ({
   const handleOnChange = (selectedOption: LookUp) => {
     setPlantId(+selectedOption.value);
     setPlantName(selectedOption.label);
+    setSelectedValue(selectedOption);
   };
 
   const loadOptions = useCallback(
@@ -44,7 +46,6 @@ const PlantReplacement = ({
     getPlantReplacementSuggestions(inputValue, functionality).then(
       (response) => response.data
     );
-
   return (
     <div className="row">
       <div className="additivesContanier plantsParts-container">
@@ -58,6 +59,8 @@ const PlantReplacement = ({
                 onChange={(selectedOption) => handleOnChange(selectedOption)}
                 // defaultOptions
                 onInputChange={handleInputChange}
+                placeholder="Search ..."
+                value={selectedValue}
               />
               <button>
                 <ImageLoader
@@ -71,22 +74,25 @@ const PlantReplacement = ({
           </div>
         </div>
         {plantId > 0 && (
-          <PlantReplacementWrapper
+          <SearchPlantReplacement
+            additiveId={additiveId}
             plantId={plantId}
             plantName={plantName}
             functionality={functionality}
+            setPlantId={setPlantId}
+            setSelectedValue={setSelectedValue}
           />
         )}
         <h2>Prior Replacements</h2>
         <DataGrid
           dataGridSettings={{
             ...ADDITIVE_REPLACEMENT_GRID_SETTINGS,
-            limit: replacementGridData.length,
+            limit: replacementGridData.rowList.length,
             showResult: false,
           }}
           gridData={{
             ...replacementGridData,
-            totalResultCount: replacementGridData.length,
+            totalResultCount: replacementGridData.totalResultCount,
           }}
         />
       </div>
