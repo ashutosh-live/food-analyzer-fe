@@ -163,7 +163,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                   plantsData.currentStatus != 8 && (
                     <li>
                       <button
-                        className="btnNormal"
+                        className="btn btnNormal"
                         onClick={markComplete}
                         disabled={
                           progressStatus === SERVICE_STATUS.INPROGRESS &&
@@ -177,7 +177,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
 
                 <li>
                   <button
-                    className="active btnNormal"
+                    className="active btn btnNormal"
                     onClick={saveRecord}
                     disabled={
                       progressStatus === SERVICE_STATUS.INPROGRESS &&
