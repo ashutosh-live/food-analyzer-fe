@@ -1,5 +1,5 @@
 import ImageLoader from '../ImageLoader';
-import { IMAGE_CATEGORY } from '../../utils/types';
+import { IMAGE_CATEGORY, SERVICE_STATUS } from '../../utils/types';
 import { Link } from 'react-router-dom';
 import { useEffect, useMemo, useState } from 'react';
 
@@ -15,6 +15,7 @@ import {
 const Profile = () => {
   const dispatch = useAppDispatch();
   const userDetails = useAppSelector((state) => state.auth.userDetails);
+  const profileStatus = useAppSelector((state) => state.auth.profileStatus);
 
   const [showAvatarBar, setShowAvatarBar] = useState(false);
   const [currentAvatar, setCurrentAvatar] = useState(

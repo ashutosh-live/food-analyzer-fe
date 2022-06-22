@@ -98,6 +98,7 @@ export const {
 
 export const changePassword =
   (password: object) => async (dispatch: AppDispatch) => {
+    dispatch(passwordInProgress());
     const response = await PasswordService.changePassword(password);
     if (!response.status && response.data) {
       const changePasswordErrors = {

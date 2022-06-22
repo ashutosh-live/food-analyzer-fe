@@ -1,12 +1,14 @@
 import { useState } from 'react';
 
-import { useAppDispatch } from '../../hooks';
+import { useAppDispatch, useAppSelector } from '../../hooks';
 import { changePassword } from '../../slices/password';
+import { SERVICE_STATUS } from '../../utils/types';
 import { validatePassword } from '../../utils/validation';
 import ImageLoader from '../ImageLoader';
 
 const ChangeProfilePassword = ({ hideAvatarBar }) => {
   const dispatch = useAppDispatch();
+  const passwordStatus = useAppSelector((state) => state.password.status);
   const [inputPassword, setInputPassword] = useState({
     currentPassword: '',
     newPassword: '',
@@ -143,7 +145,10 @@ const ChangeProfilePassword = ({ hideAvatarBar }) => {
                 passwordError && passwordError.newPassword && 'error-Danger'
               }
             />
-            <label className='eyeIcon' onClick={() => setShowPassword(!showPassword)}>
+            <label
+              className="eyeIcon"
+              onClick={() => setShowPassword(!showPassword)}
+            >
               <ImageLoader className="eye-icon" name="eye.svg" />
             </label>
             {passwordError && passwordError.newPassword && (
