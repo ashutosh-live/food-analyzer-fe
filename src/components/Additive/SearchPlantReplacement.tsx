@@ -66,6 +66,8 @@ const SearchPlantReplacement = ({
       dispatch(
         addReplacement(additiveId, plantFunctionalityId, extractionID, () => {
           dispatch(getReplacementGridData(additiveId));
+          setPlantId(0);
+          setSelectedValue('');
         })
       );
     }
