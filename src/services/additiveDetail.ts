@@ -124,3 +124,17 @@ export const addReplacements = (
         message: error,
       };
     });
+export const getSynonyms = (additiveId: number) =>
+  fetcher(`/additives/synonims/${additiveId}`, {
+    method: 'POST',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });

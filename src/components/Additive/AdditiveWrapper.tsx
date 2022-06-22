@@ -9,6 +9,7 @@ import {
 } from '../../slices/additiveDetail';
 import PlantReplacement from './PlantReplacement';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
+import AdditiveSynonyms from './AdditiveSynonyms';
 
 const AdditiveWrapper = () => {
   const dispatch = useAppDispatch();
@@ -29,6 +30,7 @@ const AdditiveWrapper = () => {
     <section className="middle-wrapper">
       <div className="container-fluid">
         <AdditiveDetail additiveId={additiveId} additiveName={additiveName} />
+        <AdditiveSynonyms additiveId={additiveId} />
         <PlantReplacement
           additiveId={additiveId}
           functionality={additiveFunctionality}

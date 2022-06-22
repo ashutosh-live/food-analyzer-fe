@@ -23,6 +23,7 @@ interface AdditiveDetail {
   productCategoryLookUp: LookUp[];
   foodCategoryLookUp: LookUp[];
   replacementGridData: GridData;
+  synonymsGridData: GridData;
 }
 
 // Define the initial state using that type
@@ -40,6 +41,7 @@ const initialState: AdditiveDetail = {
   productCategoryLookUp: [],
   foodCategoryLookUp: [],
   replacementGridData: {},
+  synonymsGridData: {},
 };
 
 export const additiveDetailSlice = createSlice({
@@ -134,6 +136,20 @@ export const additiveDetailSlice = createSlice({
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
+    getSynonymsInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
+    getSynonymsSucceeded: (state, action) => {
+      state.replacementGridData = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getSynonymsFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.synonymsGridData = {};
+      state.status = SERVICE_STATUS.FAILED;
+    },
   },
 });
 export const {
@@ -157,6 +173,9 @@ export const {
   addReplacementsInProgress,
   addReplacementsSucceeded,
   addReplacementsFailed,
+  getSynonymsInProgress,
+  getSynonymsFailed,
+  getSynonymsSucceeded,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -257,6 +276,19 @@ export const addReplacement =
       dispatch(addReplacementsSucceeded());
       dispatch(toastNotifySucess(response.message));
       callback();
+    }
+  };
+
+// Get Plant getSynonyms
+export const getSynonyms =
+  (additiveId: number) => async (dispatch: AppDispatch) => {
+    dispatch(getSynonymsInProgress());
+    const response = await AdditiveDetailService.getSynonyms(additiveId);
+    console.log(response);
+    if (!response.status) {
+      dispatch(getSynonymsFailed(response.message));
+    } else {
+      dispatch(getSynonymsSucceeded(response.data));
     }
   };
 

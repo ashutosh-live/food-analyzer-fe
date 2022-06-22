@@ -536,3 +536,17 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
     'sourceLink',
   ],
 };
+export const ADDITIVE_SYNONYMS_GRID_SETTING: GridSettings = {
+  dataGridID: 'additive-synonyms-data-grid',
+  gridHeaderMap: {
+    synonyms: {
+      label: 'Synonyms',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plantForm: {
+      label: 'Language',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+  },
+  headerKeyList: ['synonyms', 'language'],
+};
