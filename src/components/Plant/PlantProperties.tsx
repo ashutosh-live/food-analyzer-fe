@@ -24,7 +24,7 @@ const getBubbles = (dataList: GridData) => {
 
 interface PlantPropertiesProps {
   plantId: number;
-  setExtractionID?: () => void;
+  setExtractionID?: (extractionID: number) => void;
 }
 
 const PlantProperties = ({
