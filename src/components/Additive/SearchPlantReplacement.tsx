@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import PlantFunctionalities from '../Plant/PlantFunctionalities';
 import PlantProperties from '../Plant/PlantProperties';
 import { Link } from 'react-router-dom';
 
@@ -13,25 +12,37 @@ import {
   getPlantExtractionsByPlantPart,
   getPlantFormsLookUp,
 } from '../../slices/plantDetail';
-import { PlantFunctionality } from '../../utils/types';
+import { GridRow } from '../../utils/types';
 import DataGrid from '../DataGrid';
 import { PLANT_FUNCTIONALITY_GRID_SETTINGS } from '../../utils/constants';
+import {
+  addReplacement,
+  getReplacementGridData,
+} from '../../slices/additiveDetail';
 
-interface PlantReplacementWrapperProps {
+interface SearchPlantReplacementProps {
+  additiveId: number;
   plantId: number;
   plantName: string;
   functionality: number;
+  setPlantId: (plantId: number) => void;
+  setSelectedValue: (inputText: string) => void;
 }
-const PlantReplacementWrapper = ({
+const SearchPlantReplacement = ({
+  additiveId,
   plantId,
   plantName,
   functionality,
-}: PlantReplacementWrapperProps) => {
+  setPlantId,
+  setSelectedValue,
+}: SearchPlantReplacementProps) => {
   const dispatch = useAppDispatch();
   const [showProperties, setShowProperties] = useState(false);
   const { plantFunctionalities } = useAppSelector((state) => state.plantDetail);
 
   const [extractionID, setExtractionID] = useState(null);
+  const [plantFunctionalityId, setPlantFunctionalityId] = useState(null);
+  const [activeRowId, setActiveRowId] = useState(null);
 
   useEffect(() => {
     dispatch(getPlantFunctionalitiesByFunctionality(plantId, functionality));
@@ -41,33 +52,47 @@ const PlantReplacementWrapper = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
 
-  const handleRowClick = (rowItem: {
-    id: number;
-    data: PlantFunctionality;
-  }) => {
-    const plantPart = rowItem.data?.plantPart?.value;
-    dispatch(getPlantExtractionsByPlantPart(plantId, plantPart));
+  const handleRowClick = (rowItem: GridRow) => {
+    const plantPart: any = rowItem.data?.plantPart?.value;
+    setActiveRowId(rowItem.id);
+    setPlantFunctionalityId(rowItem.id);
+    dispatch(getPlantExtractionsByPlantPart(plantId, +plantPart));
     dispatch(getPlantFormsLookUp());
     setShowProperties(true);
   };
 
-  console.log('Additive Functionality-', functionality);
-  console.log('ExtractionId-', extractionID);
+  const handleAddReplacement = () => {
+    if (additiveId && plantFunctionalityId && extractionID) {
+      dispatch(
+        addReplacement(additiveId, plantFunctionalityId, extractionID, () => {
+          dispatch(getReplacementGridData(additiveId));
+        })
+      );
+    }
+  };
   return (
     <div className="plantsTabs-container">
       <div className="table-title">
         <h3>
           <Link to={`/plants/${plantId}`} target="_blank">
-            {plantName} - {plantId}
+            {plantName}
           </Link>
         </h3>
         <div className="rightbtn-Section">
           <ul className="action-btn">
             <li>
-              <Link to="#">Cancel</Link>
+              <Link
+                to="#"
+                onClick={() => {
+                  //setPlantId(0);
+                  setSelectedValue('');
+                }}
+              >
+                Cancel
+              </Link>
             </li>
             <li>
-              <Link to="#" className="active">
+              <Link to="#" className="active" onClick={handleAddReplacement}>
                 Add Replacement
               </Link>
             </li>
@@ -83,12 +108,15 @@ const PlantReplacementWrapper = ({
             <DataGrid
               dataGridSettings={{
                 ...PLANT_FUNCTIONALITY_GRID_SETTINGS,
-                limit: plantFunctionalities.length,
+                limit: plantFunctionalities.rowList.length,
                 showResult: false,
               }}
               gridData={{
                 ...plantFunctionalities,
-                totalResultCount: plantFunctionalities.length,
+                rowList: plantFunctionalities.rowList.map((row) => ({
+                  ...row,
+                  ...(row.id === activeRowId ? { active: true } : {}),
+                })),
               }}
               onRowClick={handleRowClick}
             />
@@ -101,4 +129,4 @@ const PlantReplacementWrapper = ({
     </div>
   );
 };
-export default PlantReplacementWrapper;
+export default SearchPlantReplacement;

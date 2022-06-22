@@ -4,7 +4,7 @@ import type { AppDispatch } from '../store';
 import * as AdditiveDetailService from '../services/additiveDetail';
 
 import { GridData, LookUp, SERVICE_STATUS } from '../utils/types';
-import { toastNotifyError } from './toast';
+import { toastNotifyError, toastNotifySucess } from './toast';
 
 //import { PhysicoChemical } from '../utils/plantProperties';
 
@@ -122,6 +122,18 @@ export const additiveDetailSlice = createSlice({
       state.replacementGridData = {};
       state.status = SERVICE_STATUS.FAILED;
     },
+    addReplacementsInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
+    addReplacementsSucceeded: (state) => {
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    addReplacementsFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
   },
 });
 export const {
@@ -142,6 +154,9 @@ export const {
   getReplacementsInProgress,
   getReplacementsSucceeded,
   getReplacementsFailed,
+  addReplacementsInProgress,
+  addReplacementsSucceeded,
+  addReplacementsFailed,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -213,10 +228,35 @@ export const getReplacementGridData =
   (additiveId: number) => async (dispatch: AppDispatch) => {
     dispatch(getReplacementsInProgress());
     const response = await AdditiveDetailService.getReplacements(additiveId);
+    console.log(response);
     if (!response.status) {
       dispatch(getReplacementsFailed(response.message));
     } else {
       dispatch(getReplacementsSucceeded(response.data));
+    }
+  };
+
+export const addReplacement =
+  (
+    additiveId: number,
+    plantFunctionalityId: number,
+    plantExtractionId: number,
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(addReplacementsInProgress());
+    const response = await AdditiveDetailService.addReplacements(
+      additiveId,
+      plantFunctionalityId,
+      plantExtractionId
+    );
+    if (!response.status) {
+      dispatch(addReplacementsFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(addReplacementsSucceeded());
+      dispatch(toastNotifySucess(response.message));
+      callback();
     }
   };
 
