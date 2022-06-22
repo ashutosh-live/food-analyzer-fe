@@ -43,6 +43,7 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
   const [plantExtractionId, setPlantExtractionId] = useState(0);
   const [plantFormError, setPlantFormError] = useState(false);
   const [plantPartError, setPlantPartError] = useState(false);
+  const [preparationError, setPreparationError] = useState(false);
 
   const handleToggle = () => {
     setShowAddExtraction(!showAddExtraction);
@@ -50,6 +51,7 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
     setPlantExtractionId(0);
     setPlantFormError(false);
     setPlantPartError(false);
+    setPreparationError(false);
   };
 
   const handleEditClick = (rowItem: GridRow) => {
@@ -61,8 +63,10 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
       (object) => object.value === rowItem.data.plantPart.value
     );
     setPlantFormLookUp(indexForPlantPart.forms);
+    //
     setPlantFormError(false);
     setPlantPartError(false);
+    setPreparationError(false);
   };
 
   const handleSelectChange = (
@@ -75,14 +79,17 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
     });
     if (selectID === 'plantPart') {
       setPlantFormLookUp(selectedOption.forms);
-      setPlantFormError(false);
+      setPlantFormError(true);
     }
-    // selectID === 'plantForm' && setPlantFormError(false);
+    selectID === 'plantForm' && setPlantFormError(false);
     selectID === 'plantPart' && setPlantPartError(false);
   };
   const handleFormChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
+    event.currentTarget.value === ''
+      ? setPreparationError(true)
+      : setPreparationError(false);
     setExtractionFormData({
       ...extractionFormData,
       [event.currentTarget.name]: event.currentTarget.value,
@@ -98,6 +105,7 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
           handleToggle();
           setPlantFormError(false);
           setPlantPartError(false);
+          setPreparationError(false);
         })
       );
     }
@@ -109,6 +117,7 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
         handleToggle();
         setPlantFormError(false);
         setPlantPartError(false);
+        setPreparationError(false);
       })
     );
   };
@@ -119,10 +128,18 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
     const updatedPlantPartStatus = !!(
       !extractionFormData || !extractionFormData.plantPart
     );
+    const updatedPreparationStatus = !!(
+      !extractionFormData || !extractionFormData.preparation
+    );
     setPlantFormError(updatedPlantFormStatus);
     setPlantPartError(updatedPlantPartStatus);
+    setPreparationError(updatedPreparationStatus);
 
-    if (!updatedPlantFormStatus && !updatedPlantPartStatus) {
+    if (
+      !updatedPlantFormStatus &&
+      !updatedPlantPartStatus &&
+      !updatedPreparationStatus
+    ) {
       plantExtractionId ? updateExtraction() : saveExtraction();
     }
   };
@@ -196,6 +213,9 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
                         value={extractionFormData?.preparation || ''}
                         onChange={handleFormChange}
                       ></textarea>
+                      {preparationError && (
+                        <p className="error-msz">Please enter preparation</p>
+                      )}
                     </strong>
                   </li>
                 </ul>
