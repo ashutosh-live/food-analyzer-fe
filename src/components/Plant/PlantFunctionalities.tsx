@@ -270,12 +270,12 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
           <DataGrid
             dataGridSettings={{
               ...PLANT_FUNCTIONALITY_GRID_SETTINGS,
-              limit: plantFunctionalities.length,
+              limit: plantFunctionalities.rowList.length,
               showResult: false,
             }}
             gridData={{
               ...plantFunctionalities,
-              totalResultCount: plantFunctionalities.length,
+              totalResultCount: plantFunctionalities.totalResultCount,
             }}
             onRowEdit={handleEditClick}
           />

@@ -50,7 +50,7 @@ const PlantReplacement = ({
       <div className="additivesContanier plantsParts-container">
         <div className="plantReplacement-Block">
           <div className="filterSection">
-            <h2>Plant Replacements</h2>
+            <h2>Search Plant Replacement</h2>
             <div className="main-search">
               <AsyncSelect
                 cacheOptions
@@ -77,6 +77,7 @@ const PlantReplacement = ({
             functionality={functionality}
           />
         )}
+        <h2>Prior Replacements</h2>
         <DataGrid
           dataGridSettings={{
             ...ADDITIVE_REPLACEMENT_GRID_SETTINGS,

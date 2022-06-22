@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import PlantFunctionalities from '../Plant/PlantFunctionalities';
 import PlantProperties from '../Plant/PlantProperties';
 import { Link } from 'react-router-dom';
 
@@ -13,9 +12,10 @@ import {
   getPlantExtractionsByPlantPart,
   getPlantFormsLookUp,
 } from '../../slices/plantDetail';
-import { PlantFunctionality } from '../../utils/types';
+import { GridRow } from '../../utils/types';
 import DataGrid from '../DataGrid';
 import { PLANT_FUNCTIONALITY_GRID_SETTINGS } from '../../utils/constants';
+import { Row } from 'react-bootstrap';
 
 interface PlantReplacementWrapperProps {
   plantId: number;
@@ -32,6 +32,7 @@ const PlantReplacementWrapper = ({
   const { plantFunctionalities } = useAppSelector((state) => state.plantDetail);
 
   const [extractionID, setExtractionID] = useState(null);
+  const [activeRowId, setActiveRowId] = useState(null);
 
   useEffect(() => {
     dispatch(getPlantFunctionalitiesByFunctionality(plantId, functionality));
@@ -41,11 +42,9 @@ const PlantReplacementWrapper = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
 
-  const handleRowClick = (rowItem: {
-    id: number;
-    data: PlantFunctionality;
-  }) => {
+  const handleRowClick = (rowItem: GridRow) => {
     const plantPart = rowItem.data?.plantPart?.value;
+    setActiveRowId(rowItem.id);
     dispatch(getPlantExtractionsByPlantPart(plantId, plantPart));
     dispatch(getPlantFormsLookUp());
     setShowProperties(true);
@@ -83,12 +82,15 @@ const PlantReplacementWrapper = ({
             <DataGrid
               dataGridSettings={{
                 ...PLANT_FUNCTIONALITY_GRID_SETTINGS,
-                limit: plantFunctionalities.length,
+                limit: plantFunctionalities.rowList.length,
                 showResult: false,
               }}
               gridData={{
                 ...plantFunctionalities,
-                totalResultCount: plantFunctionalities.length,
+                rowList: plantFunctionalities.rowList.map((row) => ({
+                  ...row,
+                  ...(row.id === activeRowId ? { active: true } : {}),
+                })),
               }}
               onRowClick={handleRowClick}
             />

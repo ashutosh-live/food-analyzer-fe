@@ -218,12 +218,12 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
           <DataGrid
             dataGridSettings={{
               ...PLANT_EXTRACTION_GRID_SETTINGS,
-              limit: 1,
+              limit: plantExtractions.rowList.length,
               showResult: false,
             }}
             gridData={{
               ...plantExtractions,
-              totalResultCount: 1,
+              totalResultCount: plantExtractions.totalResultCount,
             }}
             onRowEdit={handleEditClick}
           />

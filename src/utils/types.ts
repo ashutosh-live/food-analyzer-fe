@@ -83,6 +83,7 @@ export interface GridCell {
 // BE MAPPING
 export type GridRow = {
   id: string | number;
+  active?: boolean;
   data: Record<string, GridCell>;
 };
 
