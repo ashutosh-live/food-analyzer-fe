@@ -1098,8 +1098,7 @@
             tr {
                 &.clickable {
                     cursor: pointer;
-                }
-
+                }                    
                 td {
                     color: #6C7789;
                     font-size: 12px;
@@ -1338,11 +1337,14 @@
                         }
                     }
                 }
-
-                &:hover,
+                &:hover{
+                    td{
+                        background: #F5F5FA;
+                    }
+                }
                 &.active {
                     td {
-                        background: #F5F5FA;
+                        background: #e9effa;
                     }
                 }
             }
@@ -2166,13 +2168,20 @@
                     }                
                 }
                 tbody {
-                    td {
-                        div {
-                            white-space: nowrap;
-                            overflow: hidden;
-                            text-overflow: ellipsis;
-                            padding-right: 15px;
-                        }                    
+                    tr{
+                        td {
+                            div {
+                                white-space: nowrap;
+                                overflow: hidden;
+                                text-overflow: ellipsis;
+                                padding-right: 15px;
+                            }                                            
+                        }
+                        &:hover{
+                            td{
+                                background: #e9effa;
+                            }   
+                        }
                     }
                 }
             }
