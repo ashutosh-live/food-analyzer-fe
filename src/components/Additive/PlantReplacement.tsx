@@ -6,6 +6,9 @@ import { getPlantReplacementSuggestions } from '../../services/additiveDetail';
 import PlantReplacementWrapper from './PlantReplacementWrapper';
 import { LookUp } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
+import DataGrid from '../DataGrid';
+import { ADDITIVE_REPLACEMENT_GRID_SETTINGS } from '../../utils/constants';
+import { useAppSelector } from '../../hooks';
 interface PlantReplacementProps {
   additiveId: number;
   functionality: number;
@@ -15,9 +18,12 @@ const PlantReplacement = ({
   additiveId,
   functionality,
 }: PlantReplacementProps) => {
-  console.log(additiveId);
   const [plantId, setPlantId] = useState(0);
   const [plantName, setPlantName] = useState('');
+  const { replacementGridData } = useAppSelector(
+    (state) => state.additiveDetail
+  );
+
   const handleInputChange = (newValue: string) => {
     newValue.replace(/\W/g, '');
   };
@@ -28,7 +34,7 @@ const PlantReplacement = ({
   };
 
   const loadOptions = useCallback(
-    debounce((inputValue, callback) => {
+    debounce((inputValue: string, callback: any) => {
       getAsyncOptions(inputValue).then((options) => callback(options));
     }, 500),
     []
@@ -71,18 +77,17 @@ const PlantReplacement = ({
             functionality={functionality}
           />
         )}
-
-        {/* <DataGrid
+        <DataGrid
           dataGridSettings={{
-            ...PLANT_REPLACEMENT_GRID_SETTINGS,
-            limit: plantsReplacementGridData.length,
+            ...ADDITIVE_REPLACEMENT_GRID_SETTINGS,
+            limit: replacementGridData.length,
             showResult: false,
           }}
           gridData={{
-            ...plantsReplacementGridData,
-            totalResultCount: plantsReplacementGridData.length,
+            ...replacementGridData,
+            totalResultCount: replacementGridData.length,
           }}
-        /> */}
+        />
       </div>
     </div>
   );

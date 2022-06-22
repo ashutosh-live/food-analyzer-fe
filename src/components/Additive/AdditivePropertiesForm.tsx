@@ -78,7 +78,6 @@ const AdditivePropertiesForm = ({
       );
     }
   };
-  console.log(additiveProps);
   return (
     <div className="tabsDetail-container">
       <ul className="tabsListing">

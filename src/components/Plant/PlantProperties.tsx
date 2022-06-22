@@ -26,7 +26,10 @@ interface PlantPropertiesProps {
   plantId: number;
 }
 
-const PlantProperties = ({ plantId }: PlantPropertiesProps) => {
+const PlantProperties = ({
+  plantId,
+  setExtractionID = () => {},
+}: PlantPropertiesProps) => {
   const plantExtractions = useAppSelector(
     (state) => state.plantDetail.plantExtractions
   );
@@ -51,9 +54,10 @@ const PlantProperties = ({ plantId }: PlantPropertiesProps) => {
 
     setBubbles(updatedBubbles);
     setPrimaryBubble(updatedPrimaryBubbleList[0]);
-    setSecondaryBubble(
-      (updatedBubbles[updatedPrimaryBubbleList[0]] || [])[0]?.id
-    );
+    const extractionID = (updatedBubbles[updatedPrimaryBubbleList[0]] || [])[0]
+      ?.id;
+    setSecondaryBubble(extractionID);
+    setExtractionID(extractionID);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantExtractions]);
 
@@ -61,6 +65,7 @@ const PlantProperties = ({ plantId }: PlantPropertiesProps) => {
     if (primaryBubble !== bubbleKey) {
       setPrimaryBubble(bubbleKey);
       setSecondaryBubble(bubbles[bubbleKey][0]?.id);
+      setExtractionID(bubbles[bubbleKey][0]?.id);
     }
   };
 
@@ -98,7 +103,13 @@ const PlantProperties = ({ plantId }: PlantPropertiesProps) => {
                 },
               }) => {
                 return (
-                  <li key={id} onClick={() => setSecondaryBubble(id)}>
+                  <li
+                    key={id}
+                    onClick={() => {
+                      setSecondaryBubble(id);
+                      setExtractionID(id);
+                    }}
+                  >
                     <Link
                       className={secondaryBubble === id ? 'active' : ''}
                       to="#"

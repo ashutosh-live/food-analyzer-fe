@@ -1,10 +1,9 @@
-import { useEffect } from 'react';
-import PlantExtract from '../Plant/PlantExtract';
+import { useEffect, useState } from 'react';
 import PlantFunctionalities from '../Plant/PlantFunctionalities';
 import PlantProperties from '../Plant/PlantProperties';
 import { Link } from 'react-router-dom';
 
-import { useAppDispatch } from '../../hooks';
+import { useAppDispatch, useAppSelector } from '../../hooks';
 
 import {
   getPlantFunctionalitiesByFunctionality,
@@ -15,6 +14,8 @@ import {
   getPlantFormsLookUp,
 } from '../../slices/plantDetail';
 import { PlantFunctionality } from '../../utils/types';
+import DataGrid from '../DataGrid';
+import { PLANT_FUNCTIONALITY_GRID_SETTINGS } from '../../utils/constants';
 
 interface PlantReplacementWrapperProps {
   plantId: number;
@@ -27,6 +28,11 @@ const PlantReplacementWrapper = ({
   functionality,
 }: PlantReplacementWrapperProps) => {
   const dispatch = useAppDispatch();
+  const [showProperties, setShowProperties] = useState(false);
+  const { plantFunctionalities } = useAppSelector((state) => state.plantDetail);
+
+  const [extractionID, setExtractionID] = useState(null);
+
   useEffect(() => {
     dispatch(getPlantFunctionalitiesByFunctionality(plantId, functionality));
     dispatch(getLookUp());
@@ -39,17 +45,19 @@ const PlantReplacementWrapper = ({
     id: number;
     data: PlantFunctionality;
   }) => {
-    console.log(rowItem.id);
-    console.log(rowItem.data?.plantPart);
     const plantPart = rowItem.data?.plantPart?.value;
     dispatch(getPlantExtractionsByPlantPart(plantId, plantPart));
     dispatch(getPlantFormsLookUp());
+    setShowProperties(true);
   };
+
+  console.log('Additive Functionality-', functionality);
+  console.log('ExtractionId-', extractionID);
   return (
     <div className="plantsTabs-container">
       <div className="table-title">
         <h3>
-          <Link to={`/plants/${plantId}`}>
+          <Link to={`/plants/${plantId}`} target="_blank">
             {plantName} - {plantId}
           </Link>
         </h3>
@@ -66,12 +74,30 @@ const PlantReplacementWrapper = ({
           </ul>
         </div>
       </div>
-      <PlantFunctionalities
-        plantId={plantId}
-        plantName={plantName}
-        onRowClick={handleRowClick}
-      />
-      <PlantProperties plantId={plantId} />
+      <div className="row">
+        <div className="plantsParts-container">
+          <div className="add-functionalities">
+            <div className="small-title">
+              <h2>Functionalities</h2>
+            </div>
+            <DataGrid
+              dataGridSettings={{
+                ...PLANT_FUNCTIONALITY_GRID_SETTINGS,
+                limit: plantFunctionalities.length,
+                showResult: false,
+              }}
+              gridData={{
+                ...plantFunctionalities,
+                totalResultCount: plantFunctionalities.length,
+              }}
+              onRowClick={handleRowClick}
+            />
+          </div>
+        </div>
+      </div>
+      {showProperties && (
+        <PlantProperties plantId={plantId} setExtractionID={setExtractionID} />
+      )}
     </div>
   );
 };

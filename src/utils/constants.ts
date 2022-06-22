@@ -478,3 +478,61 @@ export const ADDITIVE_DETAIL_TABS: TabPaneSettings = [
     PROPERTIES: ADDITIVE_ORGANOLETIC_SENSORY_PROPERTIES,
   },
 ];
+
+export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'additive-replacement-data-grid',
+  stylesMap: {
+    currentStatus_Completed: 'btn-complete',
+    currentStatus_Pending: 'btn-pending',
+    currentStatus_Unassigned: 'btn-unassigned',
+  },
+  gridHeaderMap: {
+    replacementId: {
+      label: 'ID',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plantName: {
+      label: 'Plant Name',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plantPart: {
+      label: 'Plant Part',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plantForm: {
+      label: 'Plant Form',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    functionality: {
+      label: 'Functionality',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    explanation: {
+      label: 'Explanation',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    bioActiveCompounds: {
+      label: 'Bio Active Component',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    source: {
+      label: 'Source',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    sourceLink: {
+      label: 'Source Link',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+  },
+  headerKeyList: [
+    'replacementId',
+    'plantName',
+    'plantPart',
+    'plantForm',
+    'functionality',
+    'explanation',
+    'bioActiveCompounds',
+    'source',
+    'sourceLink',
+  ],
+};
