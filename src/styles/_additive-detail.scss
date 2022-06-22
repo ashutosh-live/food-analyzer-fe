@@ -105,6 +105,9 @@
             .plantsListing{
                 margin: 0px 0 0;
                 padding: 0;
+                &.plantsInner{
+                    top:82px;
+                }
             }
             .plantsTabs {
                 float: left;
@@ -118,6 +121,7 @@
                     margin:52px 0 0px;
                 }
             }
+
         } 
         .table-title {
             display: -webkit-box;
@@ -145,6 +149,12 @@
                 }
                 @media screen and (max-width:1440px){
                     font-size: 1.4rem;
+                }
+                a{
+                    color: #262726; 
+                    &:hover{
+                        color:#7FB541; 
+                    }
                 }
             }
             .rightbtn-Section{
