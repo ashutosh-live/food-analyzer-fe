@@ -218,7 +218,7 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
           <DataGrid
             dataGridSettings={{
               ...PLANT_EXTRACTION_GRID_SETTINGS,
-              limit: plantExtractions.rowList.length,
+              limit: plantExtractions.totalResultCount,
               showResult: false,
             }}
             gridData={{
