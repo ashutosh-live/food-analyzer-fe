@@ -85,7 +85,11 @@ const ForgotPassword = () => {
               </li>
             </ul>
             <div className="btnSet">
-              <button type="submit" className="btn btn-big">
+              <button
+                type="submit"
+                className="btn btn-big"
+                disabled={passwordStatus === SERVICE_STATUS.INPROGRESS}
+              >
                 Send
               </button>
             </div>

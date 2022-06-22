@@ -226,13 +226,12 @@ const VerifyOtp = () => {
             </li>
           </ul>
           <div className="btnSet">
-            <button type="submit" className="btn btn-big">
+            <button
+              type="submit"
+              className="btn btn-big"
+              disabled={passwordStatus === SERVICE_STATUS.INPROGRESS}
+            >
               Confirm
-              {passwordStatus === SERVICE_STATUS.INPROGRESS && (
-                <label>
-                  <ImageLoader className="imgFirst" name="spin.svg" />
-                </label>
-              )}
             </button>
           </div>
         </form>

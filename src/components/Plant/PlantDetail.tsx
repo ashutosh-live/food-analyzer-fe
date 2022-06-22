@@ -162,28 +162,30 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                 {plantsData.currentStatus != 1 &&
                   plantsData.currentStatus != 8 && (
                     <li>
-                      <Link to="#" onClick={markComplete}>
+                      <button
+                        className="btnNormal"
+                        onClick={markComplete}
+                        disabled={
+                          progressStatus === SERVICE_STATUS.INPROGRESS &&
+                          !isSaveSpinner
+                        }
+                      >
                         Mark complete
-                        {progressStatus === SERVICE_STATUS.INPROGRESS &&
-                          !isSaveSpinner && (
-                            <div className="spiner">
-                              <ImageLoader name="spin.svg" />
-                            </div>
-                          )}
-                      </Link>
+                      </button>
                     </li>
                   )}
 
                 <li>
-                  <Link to="#" className="active" onClick={saveRecord}>
+                  <button
+                    className="active btnNormal"
+                    onClick={saveRecord}
+                    disabled={
+                      progressStatus === SERVICE_STATUS.INPROGRESS &&
+                      isSaveSpinner
+                    }
+                  >
                     Save record
-                    {progressStatus === SERVICE_STATUS.INPROGRESS &&
-                      isSaveSpinner && (
-                        <div className="spiner">
-                          <ImageLoader name="spin.svg" />
-                        </div>
-                      )}
-                  </Link>
+                  </button>
                 </li>
               </ul>
             </div>
