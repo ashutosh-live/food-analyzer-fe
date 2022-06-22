@@ -84,7 +84,7 @@ const SearchPlantReplacement = ({
               <Link
                 to="#"
                 onClick={() => {
-                  //setPlantId(0);
+                  setPlantId(0);
                   setSelectedValue('');
                 }}
               >
