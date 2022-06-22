@@ -133,12 +133,12 @@ export interface PlantData {
 
 export interface PlantFunctionality {
   functionality: number;
-  explanation: string;
-  bioActiveCompounds: string;
   plantPart: number;
-  source: number;
-  sourceLink: string;
-  comment: string;
+  explanation?: string;
+  bioActiveCompounds?: string;
+  source?: number;
+  sourceLink?: string;
+  comment?: string;
 }
 
 export interface PlantExtraction {

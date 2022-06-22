@@ -175,7 +175,7 @@ export const getPlantFormsLookUp = () =>
     });
 
 export const updatePlantFunctionality = (
-  functionalityFormData: PlantFunctionality,
+  functionalityFormData: object,
   plantFunctionalityId: number
 ) =>
   fetcher(`/plants/update-functionalities/${plantFunctionalityId}`, {

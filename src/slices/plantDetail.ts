@@ -479,6 +479,9 @@ export const updatePlantFuncationlity =
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
+    if (!functionalityFormData.source) {
+      delete functionalityFormData.source;
+    }
     const response = await PlantDetailService.updatePlantFunctionality(
       functionalityFormData,
       plantFunctionalityId
