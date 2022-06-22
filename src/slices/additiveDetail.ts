@@ -3,8 +3,8 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as AdditiveDetailService from '../services/additiveDetail';
 
-import { LookUp, PlantFunctionality, SERVICE_STATUS } from '../utils/types';
-import { toastNotifyError } from './toast';
+import { GridData, LookUp, SERVICE_STATUS } from '../utils/types';
+import { toastNotifyError, toastNotifySucess } from './toast';
 
 //import { PhysicoChemical } from '../utils/plantProperties';
 
@@ -22,6 +22,7 @@ interface AdditiveDetail {
   };
   productCategoryLookUp: LookUp[];
   foodCategoryLookUp: LookUp[];
+  replacementGridData: GridData;
 }
 
 // Define the initial state using that type
@@ -38,6 +39,7 @@ const initialState: AdditiveDetail = {
   },
   productCategoryLookUp: [],
   foodCategoryLookUp: [],
+  replacementGridData: {},
 };
 
 export const additiveDetailSlice = createSlice({
@@ -106,6 +108,32 @@ export const additiveDetailSlice = createSlice({
       state.successMsg = '';
       state.status = SERVICE_STATUS.INPROGRESS;
     },
+    getReplacementsInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
+    getReplacementsSucceeded: (state, action) => {
+      state.replacementGridData = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getReplacementsFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.replacementGridData = {};
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    addReplacementsInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
+    addReplacementsSucceeded: (state) => {
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    addReplacementsFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
   },
 });
 export const {
@@ -123,6 +151,12 @@ export const {
   additivePropertySucceeded,
   additivePropertyFailed,
   updatePropertyInProgress,
+  getReplacementsInProgress,
+  getReplacementsSucceeded,
+  getReplacementsFailed,
+  addReplacementsInProgress,
+  addReplacementsSucceeded,
+  addReplacementsFailed,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -186,6 +220,42 @@ export const updateAdditiveProperty =
       dispatch(toastNotifyError(response.message));
     } else {
       dispatch(additivePropertySucceeded());
+      callback();
+    }
+  };
+
+export const getReplacementGridData =
+  (additiveId: number) => async (dispatch: AppDispatch) => {
+    dispatch(getReplacementsInProgress());
+    const response = await AdditiveDetailService.getReplacements(additiveId);
+    console.log(response);
+    if (!response.status) {
+      dispatch(getReplacementsFailed(response.message));
+    } else {
+      dispatch(getReplacementsSucceeded(response.data));
+    }
+  };
+
+export const addReplacement =
+  (
+    additiveId: number,
+    plantFunctionalityId: number,
+    plantExtractionId: number,
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(addReplacementsInProgress());
+    const response = await AdditiveDetailService.addReplacements(
+      additiveId,
+      plantFunctionalityId,
+      plantExtractionId
+    );
+    if (!response.status) {
+      dispatch(addReplacementsFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(addReplacementsSucceeded());
+      dispatch(toastNotifySucess(response.message));
       callback();
     }
   };

@@ -157,7 +157,9 @@ const DataGridRecords = ({
                   rowList?.map((rowItem, index) => (
                     <tr
                       key={`${rowItem.id}-${index}`}
-                      className={onRowClick ? 'clickable' : ''}
+                      className={`${onRowClick ? 'clickable' : ''} ${
+                        rowItem.active ? 'active' : ''
+                      }`}
                       onClick={() => onRowClick && onRowClick(rowItem)}
                     >
                       {onRowsSelect && (

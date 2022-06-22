@@ -3,9 +3,12 @@ import AsyncSelect from 'react-select/async';
 import { debounce } from 'underscore';
 
 import { getPlantReplacementSuggestions } from '../../services/additiveDetail';
-import PlantReplacementWrapper from './PlantReplacementWrapper';
+import SearchPlantReplacement from './SearchPlantReplacement';
 import { LookUp } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
+import DataGrid from '../DataGrid';
+import { ADDITIVE_REPLACEMENT_GRID_SETTINGS } from '../../utils/constants';
+import { useAppSelector } from '../../hooks';
 interface PlantReplacementProps {
   additiveId: number;
   functionality: number;
@@ -15,9 +18,13 @@ const PlantReplacement = ({
   additiveId,
   functionality,
 }: PlantReplacementProps) => {
-  console.log(additiveId);
   const [plantId, setPlantId] = useState(0);
   const [plantName, setPlantName] = useState('');
+  const [selectedValue, setSelectedValue] = useState('');
+  const { replacementGridData } = useAppSelector(
+    (state) => state.additiveDetail
+  );
+
   const handleInputChange = (newValue: string) => {
     newValue.replace(/\W/g, '');
   };
@@ -25,10 +32,11 @@ const PlantReplacement = ({
   const handleOnChange = (selectedOption: LookUp) => {
     setPlantId(+selectedOption.value);
     setPlantName(selectedOption.label);
+    setSelectedValue(selectedOption);
   };
 
   const loadOptions = useCallback(
-    debounce((inputValue, callback) => {
+    debounce((inputValue: string, callback: any) => {
       getAsyncOptions(inputValue).then((options) => callback(options));
     }, 500),
     []
@@ -38,13 +46,12 @@ const PlantReplacement = ({
     getPlantReplacementSuggestions(inputValue, functionality).then(
       (response) => response.data
     );
-
   return (
     <div className="row">
       <div className="additivesContanier plantsParts-container">
         <div className="plantReplacement-Block">
           <div className="filterSection">
-            <h2>Plant Replacements</h2>
+            <h2>Search Plant Replacement</h2>
             <div className="main-search">
               <AsyncSelect
                 cacheOptions
@@ -52,6 +59,8 @@ const PlantReplacement = ({
                 onChange={(selectedOption) => handleOnChange(selectedOption)}
                 // defaultOptions
                 onInputChange={handleInputChange}
+                placeholder="Search ..."
+                value={selectedValue}
               />
               <button>
                 <ImageLoader
@@ -65,24 +74,27 @@ const PlantReplacement = ({
           </div>
         </div>
         {plantId > 0 && (
-          <PlantReplacementWrapper
+          <SearchPlantReplacement
+            additiveId={additiveId}
             plantId={plantId}
             plantName={plantName}
             functionality={functionality}
+            setPlantId={setPlantId}
+            setSelectedValue={setSelectedValue}
           />
         )}
-
-        {/* <DataGrid
+        <h2>Prior Replacements</h2>
+        <DataGrid
           dataGridSettings={{
-            ...PLANT_REPLACEMENT_GRID_SETTINGS,
-            limit: plantsReplacementGridData.length,
+            ...ADDITIVE_REPLACEMENT_GRID_SETTINGS,
+            limit: replacementGridData.totalResultCount,
             showResult: false,
           }}
           gridData={{
-            ...plantsReplacementGridData,
-            totalResultCount: plantsReplacementGridData.length,
+            ...replacementGridData,
+            totalResultCount: replacementGridData.totalResultCount,
           }}
-        /> */}
+        />
       </div>
     </div>
   );

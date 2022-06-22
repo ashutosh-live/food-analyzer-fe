@@ -9,6 +9,7 @@ import {
   PlantFunctionality,
   PlantExtraction,
   ImageData,
+  GridData,
 } from '../utils/types';
 import { toastNotifySucess, toastNotifyError } from './toast';
 
@@ -20,9 +21,9 @@ interface PlantDetail {
   errorMsg: string;
   successMsg: string;
   plantsData: Partial<PlantData>;
-  plantFunctionalities: PlantFunctionality[];
+  plantFunctionalities: GridData;
   plantFunctionalitiesLookup: [];
-  plantExtractions: PlantExtraction[];
+  plantExtractions: GridData;
   plantPartsLookUp: [];
   plantFormsLookUp: [];
   sourceLookup: [];
@@ -35,8 +36,8 @@ const initialState: PlantDetail = {
   errorMsg: '',
   successMsg: '',
   plantsData: {},
-  plantFunctionalities: [],
-  plantExtractions: [],
+  plantFunctionalities: {},
+  plantExtractions: {},
   plantFunctionalitiesLookup: [],
   plantPartsLookUp: [],
   plantFormsLookUp: [],
@@ -96,13 +97,10 @@ export const plantDetailSlice = createSlice({
     // Get plant functionalities
     getFunctionalitiesFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
-      state.plantFunctionalities = [];
+      state.plantFunctionalities = {};
       state.status = SERVICE_STATUS.FAILED;
     },
-    getFunctionalitiesSucceeded: (
-      state,
-      action: PayloadAction<PlantFunctionality[]>
-    ) => {
+    getFunctionalitiesSucceeded: (state, action: PayloadAction<GridData>) => {
       state.errorMsg = '';
       state.plantFunctionalities = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
@@ -212,13 +210,10 @@ export const plantDetailSlice = createSlice({
     // Get Plant Extractions
     getPlantExtractionsFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
-      state.plantExtractions = [];
+      state.plantExtractions = {};
       state.status = SERVICE_STATUS.FAILED;
     },
-    getPlantExtractionsSucceeded: (
-      state,
-      action: PayloadAction<PlantExtraction[]>
-    ) => {
+    getPlantExtractionsSucceeded: (state, action: PayloadAction<GridData>) => {
       state.errorMsg = '';
       state.plantExtractions = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
@@ -484,6 +479,9 @@ export const updatePlantFuncationlity =
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
+    if (!functionalityFormData.source) {
+      delete functionalityFormData.source;
+    }
     const response = await PlantDetailService.updatePlantFunctionality(
       functionalityFormData,
       plantFunctionalityId

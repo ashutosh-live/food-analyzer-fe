@@ -24,9 +24,13 @@ const getBubbles = (dataList: GridData) => {
 
 interface PlantPropertiesProps {
   plantId: number;
+  setExtractionID?: () => void;
 }
 
-const PlantProperties = ({ plantId }: PlantPropertiesProps) => {
+const PlantProperties = ({
+  plantId,
+  setExtractionID,
+}: PlantPropertiesProps) => {
   const plantExtractions = useAppSelector(
     (state) => state.plantDetail.plantExtractions
   );
@@ -51,9 +55,10 @@ const PlantProperties = ({ plantId }: PlantPropertiesProps) => {
 
     setBubbles(updatedBubbles);
     setPrimaryBubble(updatedPrimaryBubbleList[0]);
-    setSecondaryBubble(
-      (updatedBubbles[updatedPrimaryBubbleList[0]] || [])[0]?.id
-    );
+    const extractionID: number = (updatedBubbles[updatedPrimaryBubbleList[0]] ||
+      [])[0]?.id;
+    setSecondaryBubble(extractionID);
+    setExtractionID && setExtractionID(extractionID);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantExtractions]);
 
@@ -61,6 +66,7 @@ const PlantProperties = ({ plantId }: PlantPropertiesProps) => {
     if (primaryBubble !== bubbleKey) {
       setPrimaryBubble(bubbleKey);
       setSecondaryBubble(bubbles[bubbleKey][0]?.id);
+      setExtractionID && setExtractionID(bubbles[bubbleKey][0]?.id);
     }
   };
 
@@ -76,6 +82,7 @@ const PlantProperties = ({ plantId }: PlantPropertiesProps) => {
               <li
                 key={bubbleKey}
                 onClick={() => handlePrimaryBubbleClick(bubbleKey)}
+                aria-hidden="true"
               >
                 <Link
                   className={primaryBubble === bubbleKey ? 'active' : ''}
@@ -98,7 +105,14 @@ const PlantProperties = ({ plantId }: PlantPropertiesProps) => {
                 },
               }) => {
                 return (
-                  <li key={id} onClick={() => setSecondaryBubble(id)}>
+                  <li
+                    key={id}
+                    onClick={() => {
+                      setSecondaryBubble(id);
+                      setExtractionID(id);
+                    }}
+                    aria-hidden="true"
+                  >
                     <Link
                       className={secondaryBubble === id ? 'active' : ''}
                       to="#"

@@ -86,3 +86,41 @@ export const getPlantReplacementSuggestions = (
         message: error,
       };
     });
+
+export const getReplacements = (additiveId: number) =>
+  fetcher(`/additives/get-replacements-list/${additiveId}`, {
+    method: 'POST',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const addReplacements = (
+  additiveId: number,
+  plantFunctionalityId: number,
+  plantExtractionId: number
+) =>
+  fetcher(`/additives/add-replacements`, {
+    method: 'POST',
+    body: JSON.stringify({
+      additiveId: additiveId,
+      plantFunctionalityId: plantFunctionalityId,
+      plantExtractionId: plantExtractionId,
+    }),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
