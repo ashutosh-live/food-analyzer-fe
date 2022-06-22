@@ -87,7 +87,7 @@ const PlantReplacement = ({
         <DataGrid
           dataGridSettings={{
             ...ADDITIVE_REPLACEMENT_GRID_SETTINGS,
-            limit: replacementGridData.rowList.length,
+            limit: replacementGridData.totalResultCount,
             showResult: false,
           }}
           gridData={{
