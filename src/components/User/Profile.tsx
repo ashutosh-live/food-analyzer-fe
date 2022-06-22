@@ -287,7 +287,11 @@ const Profile = () => {
                 </li>
               </ul>
               <div className="profile-action-btn">
-                <button className="btn btnSmall" type="submit">
+                <button
+                  className="btn btnSmall"
+                  type="submit"
+                  disabled={profileStatus === SERVICE_STATUS.INPROGRESS}
+                >
                   Save profile
                 </button>
               </div>

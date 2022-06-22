@@ -171,13 +171,12 @@ const SignIn = () => {
           </ul>
 
           <div className="btnSet">
-            <button type="submit" className="btn btn-big">
+            <button
+              type="submit"
+              className="btn btn-big"
+              disabled={authStatus === SERVICE_STATUS.INPROGRESS}
+            >
               Log In
-              {authStatus === SERVICE_STATUS.INPROGRESS && (
-                <label>
-                  <ImageLoader className="imgFirst" name="spin.svg" />
-                </label>
-              )}
             </button>
           </div>
         </form>
