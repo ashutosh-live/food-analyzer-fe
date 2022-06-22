@@ -270,7 +270,7 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
           <DataGrid
             dataGridSettings={{
               ...PLANT_FUNCTIONALITY_GRID_SETTINGS,
-              limit: plantFunctionalities.totalResultCount,
+              limit: plantFunctionalities.rowList.length,
               showResult: false,
             }}
             gridData={{

@@ -115,10 +115,12 @@ const SearchPlantReplacement = ({
               }}
               gridData={{
                 ...plantFunctionalities,
-                rowList: plantFunctionalities.rowList.map((row) => ({
-                  ...row,
-                  ...(row.id === activeRowId ? { active: true } : {}),
-                })),
+                rowList:
+                  plantFunctionalities.rowList &&
+                  plantFunctionalities.rowList.map((row) => ({
+                    ...row,
+                    ...(row.id === activeRowId ? { active: true } : {}),
+                  })),
               }}
               onRowClick={handleRowClick}
             />
