@@ -137,6 +137,9 @@
             @media screen and (max-width:1366px) {
                 margin-bottom: 20px;
             }
+            &.btnRight{
+                justify-content: flex-end;      
+            }
             h3{
                 color: #262726;
                 font-size: 1.6rem;
@@ -311,6 +314,21 @@
         } 
     }
 } 
+.subHeading{
+    float: left;
+    width: 100%;
+    margin-bottom: 30px;
+    margin-top: 20px;
+    h2{
+        color: #262726;            
+        font-size: 24px;
+        font-weight: bold;
+        letter-spacing: 0;
+        margin-right: 15px;
+        margin-bottom: 0px;
+        line-height: 26px;
+    }
+}    
 .plantReplacement-Block{
     margin-top: 15px;
     margin-bottom: 55px;

@@ -128,6 +128,28 @@ const SearchPlantReplacement = ({
       {showProperties && (
         <PlantProperties plantId={plantId} setExtractionID={setExtractionID} />
       )}
+      <div className="table-title btnRight">        
+        <div className="rightbtn-Section">
+          <ul className="action-btn">
+            <li>
+              <Link
+                to="#"
+                onClick={() => {
+                  setPlantId(0);
+                  setSelectedValue('');
+                }}
+              >
+                Cancel
+              </Link>
+            </li>
+            <li>
+              <Link to="#" className="active" onClick={handleAddReplacement}>
+                Add Replacement
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </div>
     </div>
   );
 };
