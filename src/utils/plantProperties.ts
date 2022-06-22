@@ -171,7 +171,7 @@ export const ORGANOLETIC_SENSORY_PROPERTIES = [
   },
   {
     ID: 'colorAppearance',
-    DbName: 'colorAppearance',
+    DbName: 'color_appearance',
     Label: 'Color Appearance',
     Type: 'textarea',
   },
