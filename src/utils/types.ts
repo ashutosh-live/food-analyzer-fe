@@ -133,9 +133,9 @@ export interface PlantData {
 
 export interface PlantFunctionality {
   functionality: number;
-  plantPart: number;
   explanation?: string;
   bioActiveCompounds?: string;
+  plantPart: number;
   source?: number;
   sourceLink?: string;
   comment?: string;
@@ -201,4 +201,11 @@ export interface AdditiveData {
   maxLevel?: string;
   comments?: string;
   remarks?: string;
+}
+export interface CreateAdditiveTask {
+  dueDate?: Date | number;
+  assignedTo?: number | string;
+  stage?: number | string;
+  comment?: '';
+  additiveId: number | string;
 }

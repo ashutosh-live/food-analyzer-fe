@@ -5,7 +5,7 @@ import Select from 'react-select';
 
 import DataGrid from '../DataGrid';
 import ImageLoader from '../ImageLoader';
-import { GridCell, GridRow } from '../../utils/types';
+import { GridCell, GridData, GridRow } from '../../utils/types';
 import {
   getPlantExtractions,
   savePlantExtraction,
@@ -15,6 +15,7 @@ import { PLANT_EXTRACTION_GRID_SETTINGS } from '../../utils/constants';
 
 interface PlantExtractProp {
   plantId: number;
+  plantExtractions: GridData;
 }
 const getEditExtractionFormData = (
   plantFuncRow: Record<string, GridCell> | undefined = {}
@@ -28,12 +29,10 @@ const getEditExtractionFormData = (
     {}
   );
 
-const PlantExtract = ({ plantId }: PlantExtractProp) => {
+const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
   const dispatch = useAppDispatch();
 
-  const { plantExtractions, plantPartsLookUp } = useAppSelector(
-    (state) => state.plantDetail
-  );
+  const { plantPartsLookUp } = useAppSelector((state) => state.plantDetail);
   const [plantFormLookUp, setPlantFormLookUp] = useState([]);
   const [extractionFormData, setExtractionFormData] = useState(
     getEditExtractionFormData()
@@ -238,7 +237,6 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
           <DataGrid
             dataGridSettings={{
               ...PLANT_EXTRACTION_GRID_SETTINGS,
-              limit: plantExtractions.totalResultCount,
               showResult: false,
             }}
             gridData={{

@@ -37,13 +37,15 @@ const PlantReplacement = ({
 
   const loadOptions = useCallback(
     debounce((inputValue: string, callback: any) => {
-      getAsyncOptions(inputValue).then((options) => callback(options));
+      getAsyncOptions(inputValue, functionality).then((options) =>
+        callback(options)
+      );
     }, 500),
-    []
+    [functionality]
   );
 
-  const getAsyncOptions = (inputValue: string) =>
-    getPlantReplacementSuggestions(inputValue, functionality).then(
+  const getAsyncOptions = (inputValue: string, functionalityId: number) =>
+    getPlantReplacementSuggestions(inputValue, functionalityId).then(
       (response) => response.data
     );
   return (
@@ -83,7 +85,9 @@ const PlantReplacement = ({
             setSelectedValue={setSelectedValue}
           />
         )}
-        <div className="subHeading"><h2>Prior Replacements</h2></div>        
+        <div className="subHeading">
+          <h2>Prior Replacements</h2>
+        </div>
         <DataGrid
           dataGridSettings={{
             ...ADDITIVE_REPLACEMENT_GRID_SETTINGS,

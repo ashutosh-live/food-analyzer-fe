@@ -5,7 +5,7 @@ import PlantDetail from './PlantDetail';
 import PlantFunctionalities from './PlantFunctionalities';
 import PlantProperties from './PlantProperties';
 import PlantExtract from './PlantExtract';
-import { useAppDispatch } from '../../hooks';
+import { useAppDispatch, useAppSelector } from '../../hooks';
 
 import {
   getPlantFunctionalities,
@@ -17,7 +17,6 @@ import {
   getPlantFormsLookUp,
 } from '../../slices/plantDetail';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
-import { any } from 'underscore';
 
 const PlantWrapper = () => {
   const dispatch = useAppDispatch();
@@ -39,13 +38,22 @@ const PlantWrapper = () => {
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
+  const { plantFunctionalities, plantExtractions } = useAppSelector(
+    (state) => state.plantDetail
+  );
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
         <PlantDetail plantId={plantId} />
-        <PlantFunctionalities plantId={plantId} />
-        <PlantExtract plantId={plantId} />
-        <PlantProperties plantId={plantId} />
+        <PlantFunctionalities
+          plantId={plantId}
+          plantFunctionalities={plantFunctionalities}
+        />
+        <PlantExtract plantId={plantId} plantExtractions={plantExtractions} />
+        <PlantProperties
+          plantId={plantId}
+          plantExtractions={plantExtractions}
+        />
       </div>
     </section>
   );

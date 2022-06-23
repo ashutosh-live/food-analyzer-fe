@@ -42,34 +42,26 @@ export const additivesFilterOptions = () =>
       };
     });
 
-export const additivesGridData = (filters: []) => {
-  const data = require('../mock-data/additivesGridData.json');
-  console.log(filters);
-  return { status: true, ...data };
-};
-// export const additivesGridData = (filters: []) =>
-//   fetcher(`/additives/get-additive-list`, {
-//     method: 'POST',
-//     body: JSON.stringify(filters),
-//   })
-//     .then((response) => response.json())
-//     .then((data) => {
-//       console.log(data);
-//       return data;
-//     })
-//     .catch((error) => {
-//       console.error('Error:', error);
-//       return {
-//         status: false,
-//         data: [],
-//         message: error,
-//       };
-//     });
-// export const additiveStagesLookUp = () => {
-//   const data = require('../mock-data/stagesLookUp.json');
+// export const additivesGridData = (filters: []) => {
+//   const data = require('../mock-data/additivesGridData.json');
+//   console.log(filters);
 //   return { status: true, ...data };
 // };
-
+export const additivesGridData = (filters: []) =>
+  fetcher(`/additives/get-additive-list`, {
+    method: 'POST',
+    body: JSON.stringify(filters),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
 export const additiveStagesLookUp = () =>
   fetcher(`/additives/status-list`, {
     method: 'GET',
@@ -84,11 +76,6 @@ export const additiveStagesLookUp = () =>
         message: error,
       };
     });
-
-// export const assignedToLookUp = () => {
-//   const data = require('../mock-data/assignedTo.json');
-//   return { status: true, ...data };
-// };
 
 export const assignedToLookUp = () =>
   fetcher(`/additives/assinged-to-list`, {

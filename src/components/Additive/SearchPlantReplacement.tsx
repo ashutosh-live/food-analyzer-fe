@@ -3,21 +3,14 @@ import PlantProperties from '../Plant/PlantProperties';
 import { Link } from 'react-router-dom';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
-
-import {
-  getPlantFunctionalitiesByFunctionality,
-  getLookUp,
-  getPlantPartsLookUp,
-  getSourceLookUp,
-  getPlantExtractionsByPlantPart,
-  getPlantFormsLookUp,
-} from '../../slices/plantDetail';
 import { GridRow } from '../../utils/types';
 import DataGrid from '../DataGrid';
 import { PLANT_FUNCTIONALITY_GRID_SETTINGS } from '../../utils/constants';
 import {
   addReplacement,
   getReplacementGridData,
+  getPlantExtractionsByPlantPart,
+  getPlantFunctionalitiesByFunctionality,
 } from '../../slices/additiveDetail';
 
 interface SearchPlantReplacementProps {
@@ -38,7 +31,6 @@ const SearchPlantReplacement = ({
 }: SearchPlantReplacementProps) => {
   const dispatch = useAppDispatch();
   const [showProperties, setShowProperties] = useState(false);
-  const { plantFunctionalities } = useAppSelector((state) => state.plantDetail);
 
   const [extractionID, setExtractionID] = useState(0);
   const [plantFunctionalityId, setPlantFunctionalityId] = useState(0);
@@ -46,18 +38,18 @@ const SearchPlantReplacement = ({
 
   useEffect(() => {
     dispatch(getPlantFunctionalitiesByFunctionality(plantId, functionality));
-    dispatch(getLookUp());
-    dispatch(getPlantPartsLookUp());
-    dispatch(getSourceLookUp());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
+
+  const { plantFunctionalities, plantExtractions } = useAppSelector(
+    (state) => state.additiveDetail
+  );
 
   const handleRowClick = (rowItem: GridRow) => {
     const plantPart: any = rowItem.data?.plantPart?.value;
     setActiveRowId(rowItem.id);
     setPlantFunctionalityId(rowItem.id);
     dispatch(getPlantExtractionsByPlantPart(plantId, +plantPart));
-    dispatch(getPlantFormsLookUp());
     setShowProperties(true);
   };
 
@@ -80,6 +72,7 @@ const SearchPlantReplacement = ({
             {plantName}
           </Link>
         </h3>
+
         <div className="rightbtn-Section">
           <ul className="action-btn">
             <li>
@@ -93,11 +86,14 @@ const SearchPlantReplacement = ({
                 Cancel
               </Link>
             </li>
-            <li>
-              <Link to="#" className="active" onClick={handleAddReplacement}>
-                Add Replacement
-              </Link>
-            </li>
+
+            {additiveId > 0 && plantFunctionalityId > 0 && extractionID > 0 && (
+              <li>
+                <Link to="#" className="active" onClick={handleAddReplacement}>
+                  Add Replacement
+                </Link>
+              </li>
+            )}
           </ul>
         </div>
       </div>
@@ -126,30 +122,37 @@ const SearchPlantReplacement = ({
         </div>
       </div>
       {showProperties && (
-        <PlantProperties plantId={plantId} setExtractionID={setExtractionID} />
+        <PlantProperties
+          plantId={plantId}
+          plantExtractions={plantExtractions}
+          setExtractionID={setExtractionID}
+        />
       )}
-      <div className="table-title btnRight">        
-        <div className="rightbtn-Section">
-          <ul className="action-btn">
-            <li>
-              <Link
-                to="#"
-                onClick={() => {
-                  setPlantId(0);
-                  setSelectedValue('');
-                }}
-              >
-                Cancel
-              </Link>
-            </li>
-            <li>
-              <Link to="#" className="active" onClick={handleAddReplacement}>
-                Add Replacement
-              </Link>
-            </li>
-          </ul>
+      {additiveId > 0 && plantFunctionalityId > 0 && extractionID > 0 && (
+        <div className="table-title btnRight">
+          <div className="rightbtn-Section">
+            <ul className="action-btn">
+              <li>
+                <Link
+                  to="#"
+                  onClick={() => {
+                    setPlantId(0);
+                    setSelectedValue('');
+                  }}
+                >
+                  Cancel
+                </Link>
+              </li>
+
+              <li>
+                <Link to="#" className="active" onClick={handleAddReplacement}>
+                  Add Replacement
+                </Link>
+              </li>
+            </ul>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };

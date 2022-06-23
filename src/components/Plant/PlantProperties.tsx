@@ -24,16 +24,18 @@ const getBubbles = (dataList: GridData) => {
 
 interface PlantPropertiesProps {
   plantId: number;
+  plantExtractions?: GridData;
   setExtractionID?: (extractionID: number) => void;
 }
 
 const PlantProperties = ({
   plantId,
+  plantExtractions,
   setExtractionID,
 }: PlantPropertiesProps) => {
-  const plantExtractions = useAppSelector(
-    (state) => state.plantDetail.plantExtractions
-  );
+  // const plantExtractions = useAppSelector(
+  //   (state) => state.plantDetail.plantExtractions
+  // );
   const {
     primaryBubbleList: initialPrimaryBubbleList,
     bubbles: initialBubbles,
@@ -76,25 +78,26 @@ const PlantProperties = ({
   return (
     <div className="row">
       <div className="plantsTabs-container">
-        <ul className="plantsListing">
-          {Object.keys(bubbles).map((bubbleKey) => {
-            return (
-              <li
-                key={bubbleKey}
-                onClick={() => handlePrimaryBubbleClick(bubbleKey)}
-                aria-hidden="true"
-              >
-                <Link
-                  className={primaryBubble === bubbleKey ? 'active' : ''}
-                  to="#"
+        {Object.keys(bubbles).length > 1 && (
+          <ul className="plantsListing">
+            {Object.keys(bubbles).map((bubbleKey) => {
+              return (
+                <li
+                  key={bubbleKey}
+                  onClick={() => handlePrimaryBubbleClick(bubbleKey)}
+                  aria-hidden="true"
                 >
-                  {bubbleKey}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-
+                  <Link
+                    className={primaryBubble === bubbleKey ? 'active' : ''}
+                    to="#"
+                  >
+                    {bubbleKey}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        )}
         {bubbles[primaryBubble]?.length > 1 && (
           <ul className="plantsListing plantsInner">
             {bubbles[primaryBubble].map(
