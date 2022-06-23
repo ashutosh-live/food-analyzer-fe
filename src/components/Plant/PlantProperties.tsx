@@ -78,26 +78,25 @@ const PlantProperties = ({
   return (
     <div className="row">
       <div className="plantsTabs-container">
-        {Object.keys(bubbles).length > 1 && (
-          <ul className="plantsListing">
-            {Object.keys(bubbles).map((bubbleKey) => {
-              return (
-                <li
-                  key={bubbleKey}
-                  onClick={() => handlePrimaryBubbleClick(bubbleKey)}
-                  aria-hidden="true"
+        <ul className="plantsListing">
+          {Object.keys(bubbles).map((bubbleKey) => {
+            return (
+              <li
+                key={bubbleKey}
+                onClick={() => handlePrimaryBubbleClick(bubbleKey)}
+                aria-hidden="true"
+              >
+                <Link
+                  className={primaryBubble === bubbleKey ? 'active' : ''}
+                  to="#"
                 >
-                  <Link
-                    className={primaryBubble === bubbleKey ? 'active' : ''}
-                    to="#"
-                  >
-                    {bubbleKey}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        )}
+                  {bubbleKey}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
         {bubbles[primaryBubble]?.length > 1 && (
           <ul className="plantsListing plantsInner">
             {bubbles[primaryBubble].map(
