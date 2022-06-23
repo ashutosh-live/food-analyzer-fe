@@ -40,9 +40,9 @@ const SearchPlantReplacement = ({
   const [showProperties, setShowProperties] = useState(false);
   const { plantFunctionalities } = useAppSelector((state) => state.plantDetail);
 
-  const [extractionID, setExtractionID] = useState(null);
-  const [plantFunctionalityId, setPlantFunctionalityId] = useState(null);
-  const [activeRowId, setActiveRowId] = useState(null);
+  const [extractionID, setExtractionID] = useState(0);
+  const [plantFunctionalityId, setPlantFunctionalityId] = useState(0);
+  const [activeRowId, setActiveRowId] = useState('');
 
   useEffect(() => {
     dispatch(getPlantFunctionalitiesByFunctionality(plantId, functionality));
@@ -110,12 +110,12 @@ const SearchPlantReplacement = ({
             <DataGrid
               dataGridSettings={{
                 ...PLANT_FUNCTIONALITY_GRID_SETTINGS,
-                limit: plantFunctionalities.rowList.length,
+                limit: plantFunctionalities.totalResultCount,
                 showResult: false,
               }}
               gridData={{
                 ...plantFunctionalities,
-                rowList: plantFunctionalities.rowList.map((row) => ({
+                rowList: (plantFunctionalities.rowList || []).map((row) => ({
                   ...row,
                   ...(row.id === activeRowId ? { active: true } : {}),
                 })),
@@ -128,6 +128,28 @@ const SearchPlantReplacement = ({
       {showProperties && (
         <PlantProperties plantId={plantId} setExtractionID={setExtractionID} />
       )}
+      <div className="table-title btnRight">        
+        <div className="rightbtn-Section">
+          <ul className="action-btn">
+            <li>
+              <Link
+                to="#"
+                onClick={() => {
+                  setPlantId(0);
+                  setSelectedValue('');
+                }}
+              >
+                Cancel
+              </Link>
+            </li>
+            <li>
+              <Link to="#" className="active" onClick={handleAddReplacement}>
+                Add Replacement
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </div>
     </div>
   );
 };

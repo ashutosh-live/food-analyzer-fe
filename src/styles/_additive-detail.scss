@@ -105,6 +105,9 @@
             .plantsListing{
                 margin: 0px 0 0;
                 padding: 0;
+                &.plantsInner{
+                    top:82px;
+                }
             }
             .plantsTabs {
                 float: left;
@@ -118,6 +121,7 @@
                     margin:52px 0 0px;
                 }
             }
+
         } 
         .table-title {
             display: -webkit-box;
@@ -133,6 +137,9 @@
             @media screen and (max-width:1366px) {
                 margin-bottom: 20px;
             }
+            &.btnRight{
+                justify-content: flex-end;      
+            }
             h3{
                 color: #262726;
                 font-size: 1.6rem;
@@ -145,6 +152,12 @@
                 }
                 @media screen and (max-width:1440px){
                     font-size: 1.4rem;
+                }
+                a{
+                    color: #262726; 
+                    &:hover{
+                        color:#7FB541; 
+                    }
                 }
             }
             .rightbtn-Section{
@@ -301,6 +314,21 @@
         } 
     }
 } 
+.subHeading{
+    float: left;
+    width: 100%;
+    margin-bottom: 30px;
+    margin-top: 20px;
+    h2{
+        color: #262726;            
+        font-size: 24px;
+        font-weight: bold;
+        letter-spacing: 0;
+        margin-right: 15px;
+        margin-bottom: 0px;
+        line-height: 26px;
+    }
+}    
 .plantReplacement-Block{
     margin-top: 15px;
     margin-bottom: 55px;

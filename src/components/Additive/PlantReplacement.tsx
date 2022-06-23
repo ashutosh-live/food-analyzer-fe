@@ -83,7 +83,7 @@ const PlantReplacement = ({
             setSelectedValue={setSelectedValue}
           />
         )}
-        <h2>Prior Replacements</h2>
+        <div className="subHeading"><h2>Prior Replacements</h2></div>        
         <DataGrid
           dataGridSettings={{
             ...ADDITIVE_REPLACEMENT_GRID_SETTINGS,
