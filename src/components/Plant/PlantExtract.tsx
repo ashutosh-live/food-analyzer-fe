@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import Select from 'react-select';
 
 import DataGrid from '../DataGrid';
 import ImageLoader from '../ImageLoader';
-import { GridCell, GridData, GridRow } from '../../utils/types';
+import { GridCell, GridRow, GridData, SERVICE_STATUS } from '../../utils/types';
 import {
   getPlantExtractions,
   savePlantExtraction,
@@ -31,6 +31,8 @@ const getEditExtractionFormData = (
 
 const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
   const dispatch = useAppDispatch();
+  const progressStatus = useAppSelector((state) => state.plantDetail.status);
+  const extractRef = useRef<HTMLDivElement>(null);
 
   const { plantPartsLookUp } = useAppSelector((state) => state.plantDetail);
   const [plantFormLookUp, setPlantFormLookUp] = useState([]);
@@ -43,6 +45,7 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
   const [plantFormError, setPlantFormError] = useState(false);
   const [plantPartError, setPlantPartError] = useState(false);
   const [preparationError, setPreparationError] = useState(false);
+  const [isExtractButton, setExtractButton] = useState(false);
 
   const handleToggle = () => {
     setShowAddExtraction(!showAddExtraction);
@@ -66,6 +69,9 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
     setPlantFormError(false);
     setPlantPartError(false);
     setPreparationError(false);
+    extractRef.current !== null &&
+      extractRef.current.scrollIntoView({ behavior: 'smooth' });
+    
   };
 
   const handleSelectChange = (
@@ -139,11 +145,12 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
       !updatedPlantPartStatus &&
       !updatedPreparationStatus
     ) {
+      setExtractButton(true);
       plantExtractionId ? updateExtraction() : saveExtraction();
     }
   };
   return (
-    <div className="row">
+    <div className="row" ref={extractRef}>
       <div className="plantsParts-container">
         <div className="add-functionalities">
           <div className="small-title">
@@ -221,14 +228,21 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
               </div>
               <ul className="action-btn">
                 <li>
-                  <Link to="#" onClick={handleToggle}>
+                  <button className="btn btnNormal" onClick={handleToggle}>
                     Cancel
-                  </Link>
+                  </button>
                 </li>
                 <li>
-                  <Link to="#" className="active" onClick={validateExtraction}>
+                  <button
+                    className="active btn btnNormal"
+                    onClick={validateExtraction}
+                    disabled={
+                      progressStatus === SERVICE_STATUS.INPROGRESS &&
+                      isExtractButton
+                    }
+                  >
                     {plantExtractionId ? 'Save Preparation' : 'Add Preparation'}
-                  </Link>
+                  </button>
                 </li>
               </ul>
             </div>

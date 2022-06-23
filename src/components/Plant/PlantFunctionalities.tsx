@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import Select from 'react-select';
@@ -6,7 +6,7 @@ import Select from 'react-select';
 import DataGrid from '../DataGrid';
 import ImageLoader from '../ImageLoader';
 
-import type { GridRow, GridCell, GridData } from '../../utils/types';
+import { GridRow, GridCell, GridData, SERVICE_STATUS } from '../../utils/types';
 import { PLANT_FUNCTIONALITY_GRID_SETTINGS } from '../../utils/constants';
 import {
   getPlantFunctionalities,
@@ -36,6 +36,8 @@ const PlantFunctionalities = ({
   plantFunctionalities,
 }: FunctionlitiesProp) => {
   const dispatch = useAppDispatch();
+  const progressStatus = useAppSelector((state) => state.plantDetail.status);
+  const functionalityRef = useRef<HTMLDivElement>(null);
 
   const { plantFunctionalitiesLookup, plantPartsLookUp, sourceLookup } =
     useAppSelector((state) => state.plantDetail);
@@ -51,6 +53,7 @@ const PlantFunctionalities = ({
     setPlantFunctionlityId(0);
     setFunctionalityError(false);
     setPlantPartError(false);
+    setFunctionalityButton(false);
   };
 
   const handleEditClick = (rowItem: GridRow) => {
@@ -59,6 +62,8 @@ const PlantFunctionalities = ({
     setFunctionalityFormData(getEditFuncFormData(rowItem.data));
     setFunctionalityError(false);
     setPlantPartError(false);
+    functionalityRef.current !== null &&
+      functionalityRef.current.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleSelectChange = (
@@ -83,6 +88,7 @@ const PlantFunctionalities = ({
 
   const [functionalityError, setFunctionalityError] = useState(false);
   const [plantPartError, setPlantPartError] = useState(false);
+  const [isFunctionalityButton, setFunctionalityButton] = useState(false);
   const validateFunctionality = () => {
     const updatedPlantFunctionalityStatus =
       !functionalityFormData || !functionalityFormData.functionality;
@@ -94,6 +100,7 @@ const PlantFunctionalities = ({
     setPlantPartError(updatedPlantPartStatus);
 
     if (!updatedPlantFunctionalityStatus && !updatedPlantPartStatus) {
+      setFunctionalityButton(true);
       plantFunctionlityId ? updateFunctionality() : savePlantFunctionality();
     }
   };
@@ -125,7 +132,7 @@ const PlantFunctionalities = ({
   };
 
   return (
-    <div className="row">
+    <div ref={functionalityRef} className="row">
       <div className="plantsParts-container">
         <div className="add-functionalities">
           <div className="small-title">
@@ -248,20 +255,23 @@ const PlantFunctionalities = ({
               </div>
               <ul className="action-btn">
                 <li>
-                  <Link to="#" onClick={handleToggle}>
+                  <button className="btn btnNormal" onClick={handleToggle}>
                     Cancel
-                  </Link>
+                  </button>
                 </li>
                 <li>
-                  <Link
-                    to="#"
-                    className="active"
+                  <button
+                    className="active btn btnNormal"
                     onClick={validateFunctionality}
+                    disabled={
+                      progressStatus === SERVICE_STATUS.INPROGRESS &&
+                      isFunctionalityButton
+                    }
                   >
                     {plantFunctionlityId
                       ? 'Save Functionality'
                       : 'Add Functionality'}
-                  </Link>
+                  </button>
                 </li>
               </ul>
             </div>
