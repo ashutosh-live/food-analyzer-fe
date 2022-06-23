@@ -299,7 +299,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
             </ul>
             <ul className="plantsSection colBig">
               <li>
-                <label htmlFor="edibleUse">Editable uses</label>
+                <label htmlFor="edibleUse">Edible uses</label>
                 <span>
                   <input
                     type="text"
@@ -310,7 +310,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                 </span>
               </li>
               <li>
-                <label htmlFor="edibleParts">Editable parts</label>
+                <label htmlFor="edibleParts">Edible parts</label>
                 <span>
                   <input
                     type="text"

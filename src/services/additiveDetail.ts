@@ -158,3 +158,20 @@ export const getPlantFunctionalitiesByFunctionalityId = (
         message: error,
       };
     });
+export const updateStatus = (additiveId: number) =>
+  fetcher(`/additives/update-status/${additiveId}`, {
+    method: 'PUT',
+    body: JSON.stringify({
+      additiveId: additiveId,
+    }),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });

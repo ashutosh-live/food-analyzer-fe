@@ -161,6 +161,15 @@ export const additiveDetailSlice = createSlice({
       state.plantExtractions = {};
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    //plant status
+    updateAdditiveStatusFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    updateAdditiveStatusSucceeded: (state) => {
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 export const {
@@ -188,6 +197,8 @@ export const {
   getExtractionsSucceeded,
   getFunctionalitiesFailed,
   getFunctionalitiesSucceeded,
+  updateAdditiveStatusFailed,
+  updateAdditiveStatusSucceeded,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -318,6 +329,19 @@ export const getPlantExtractionsByPlantPart =
       dispatch(getExtractionsFailed(response.message));
     } else {
       dispatch(getExtractionsSucceeded(response.data));
+    }
+  };
+
+export const updateAdditiveStatus =
+  (plantId: number) => async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const response = await AdditiveDetailService.updateStatus(plantId);
+    if (!response.status) {
+      dispatch(updateAdditiveStatusFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(updateAdditiveStatusSucceeded());
+      dispatch(toastNotifySucess(response.message));
     }
   };
 
