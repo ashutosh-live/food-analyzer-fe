@@ -30,8 +30,8 @@
             margin:70px auto 0;
         }
         @media screen and (max-width:1366px){ 
-            width:520px;    
-            margin:60px auto 0;
+            width:500px;    
+            margin:50px auto 0;
         }
     }
     .slider{
@@ -68,7 +68,10 @@
             display:none!important; 
         }
         .carousel .thumbs-wrapper {
-            margin: 25px 0 0 0!important;                    
+            margin: 25px 0 0 0!important;   
+            @media screen and (max-width:1440px){ 
+                margin:20px 0 0 0!important;   
+            }                 
         }
         .carousel .thumb.selected, .carousel .thumb:hover{
             border:none!important;  
@@ -77,15 +80,15 @@
             border: none !important;
             padding: 0px !important;                    
             border-radius: 10px;
-            height:125px;
-            @media screen and (max-width:1440px){ 
+            //height:125px;
+            /*@media screen and (max-width:1440px){ 
                 width: 147px!important;
                 height:110px;
             }
             @media screen and (max-width:1366px){ 
                 width: 135px!important;
                 height:101px;
-            }
+            }*/
         }
         .carousel .thumb:focus{
             border:none!important  
