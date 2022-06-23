@@ -583,6 +583,7 @@ export const updatePlantProp =
     );
     if (!response.status) {
       dispatch(plantPropertyFailed(response.message));
+      dispatch(toastNotifyError(response.message, response.data));
     } else {
       dispatch(plantPropertySucceeded());
       callback();

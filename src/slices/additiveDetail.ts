@@ -3,7 +3,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as AdditiveDetailService from '../services/additiveDetail';
 
-import { GridData, LookUp, SERVICE_STATUS } from '../utils/types';
+import { ErrorOject, GridData, LookUp, SERVICE_STATUS } from '../utils/types';
 import { toastNotifyError, toastNotifySucess } from './toast';
 
 //import { PhysicoChemical } from '../utils/plantProperties';
@@ -271,7 +271,6 @@ export const getReplacementGridData =
   (additiveId: number) => async (dispatch: AppDispatch) => {
     dispatch(getReplacementsInProgress());
     const response = await AdditiveDetailService.getReplacements(additiveId);
-    console.log(response.data);
     if (!response.status) {
       dispatch(getReplacementsFailed(response.message));
     } else {
@@ -293,9 +292,10 @@ export const addReplacement =
       plantFunctionalityId,
       plantExtractionId
     );
+
     if (!response.status) {
       dispatch(addReplacementsFailed(response.message));
-      dispatch(toastNotifyError(response.message));
+      dispatch(toastNotifyError(response.message, response.data));
     } else {
       dispatch(addReplacementsSucceeded());
       dispatch(toastNotifySucess(response.message));
