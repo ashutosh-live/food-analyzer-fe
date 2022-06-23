@@ -226,7 +226,7 @@ export const createAdditiveTasks =
     const response = await AdditiveService.createAdditiveTasks(taskDataArr);
     if (!response.status) {
       dispatch(createTaskFailed(response.message));
-      dispatch(toastNotifyError(response.message));
+      dispatch(toastNotifyError(response.message, response.data));
     } else {
       dispatch(createTaskSucceeded(response.message));
       dispatch(toastNotifySucess(response.message));
