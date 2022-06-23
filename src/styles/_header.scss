@@ -441,9 +441,7 @@
                 transform: translate(-50%, 0px);
                 -webkit-transform: translate(-50%, 0px);
                 -moz-transform: translate(-50%, 0px);
-                border-bottom: none;
-                max-height: 320px;
-                overflow: auto;
+                border-bottom: none;                
                 &.flexWidth{
                     width:auto;
                 }
@@ -542,7 +540,12 @@
                     }   
                 }
             }
-
+            &:nth-child(2){
+                .dropDown-Menu{
+                    max-height: 320px;
+                    overflow: auto;
+                }
+            }
             &:hover {
                 .dropDown-Menu {
                     opacity: 1;
