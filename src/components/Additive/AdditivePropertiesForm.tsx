@@ -111,7 +111,8 @@ const AdditivePropertiesForm = ({
                     </strong>
                   )}
                 {progressStatus === SERVICE_STATUS.SUCCESS &&
-                  activeTabPropId === ID && (
+                  activeTabPropId === ID &&
+                  !activeTabPropError && (
                     <strong id={DbName}>
                       <span className="autoHide">Saved</span>
                     </strong>
