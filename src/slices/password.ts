@@ -6,18 +6,13 @@ import * as PasswordService from '../services/password';
 import { SERVICE_STATUS } from '../utils/types';
 import { notifyError, toastNotifySucess } from './toast';
 
-interface PasswordError {
-  currentPassword: string;
-  newPassword: string;
-  confirmPassword: string;
-}
 // Define a type for the slice state
 interface ProfileInfo {
   status: SERVICE_STATUS;
   errorMsg: string;
   successMsg: string;
   email: string;
-  passwordErrors: PasswordError | null;
+  passwordErrors: object | string;
 }
 // Define the initial state using that type
 const initialState: ProfileInfo = {
@@ -25,7 +20,7 @@ const initialState: ProfileInfo = {
   errorMsg: '',
   successMsg: '',
   email: '',
-  passwordErrors: null,
+  passwordErrors: {},
 };
 
 export const passwordSlice = createSlice({
@@ -36,7 +31,7 @@ export const passwordSlice = createSlice({
     clearError: (state) => {
       state.errorMsg = '';
       state.successMsg = '';
-      state.passwordErrors = null;
+      state.passwordErrors = {};
     },
     passwordInProgress: (state) => {
       state.errorMsg = '';
@@ -60,12 +55,13 @@ export const passwordSlice = createSlice({
       state.status = SERVICE_STATUS.SUCCESS;
     },
     resetPasswordFailed: (state, action: PayloadAction<string>) => {
-      state.successMsg = action.payload || '';
-      state.errorMsg = action.payload || '';
+      state.successMsg = '';
+      state.errorMsg = !action.payload.data ? action.payload.message : '';
+      state.passwordErrors = action.payload.data;
       state.status = SERVICE_STATUS.FAILED;
     },
     // Use the PayloadAction type to declare the contents of `action.payload`
-    changePasswordFailed: (state, action: PayloadAction<PasswordError>) => {
+    changePasswordFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = '';
       state.successMsg = '';
       state.passwordErrors = action.payload;
@@ -74,7 +70,7 @@ export const passwordSlice = createSlice({
     changePasswordSucceeded: (state, action: PayloadAction<string>) => {
       state.errorMsg = '';
       state.successMsg = action.payload;
-      state.passwordErrors = null;
+      state.passwordErrors = {};
       state.status = SERVICE_STATUS.SUCCESS;
     },
   },
@@ -135,7 +131,7 @@ export const resetPassword =
     dispatch(passwordInProgress());
     const response = await PasswordService.resetPassword(resetDetails);
     if (!response.status) {
-      dispatch(resetPasswordFailed(response.message));
+      dispatch(resetPasswordFailed(response));
     } else {
       dispatch(resetPasswordSuccess(response.message));
       callback();
