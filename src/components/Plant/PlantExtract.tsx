@@ -141,16 +141,12 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
     setPlantPartError(updatedPlantPartStatus);
     setPreparationError(updatedPreparationStatus);
 
-<<<<<<< HEAD
-    if (!updatedPlantFormStatus && !updatedPlantPartStatus) {
-      setExtractButton(true);
-=======
     if (
       !updatedPlantFormStatus &&
       !updatedPlantPartStatus &&
       !updatedPreparationStatus
     ) {
->>>>>>> 5c6d4267b46e42cb1a8bc78c6a27dfa1f13572d2
+      setExtractButton(true);
       plantExtractionId ? updateExtraction() : saveExtraction();
     }
   };
