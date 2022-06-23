@@ -1244,6 +1244,8 @@
                     .btn-pending {
                         height: 28px;                        
                         border-radius: 8px;
+                        -webkit-border-radius: 8px;
+                        -moz-border-radius: 8px;
                         background-color: #FFF7F5;
                         color: #FF6D3A;
                         font-size: 12px;
