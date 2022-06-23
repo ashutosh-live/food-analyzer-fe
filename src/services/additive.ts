@@ -78,7 +78,7 @@ export const additiveStagesLookUp = () =>
     });
 
 export const assignedToLookUp = () =>
-  fetcher(`/additives/assinged-to-list`, {
+  fetcher(`/additives/assigned-to-list`, {
     method: 'GET',
   })
     .then((response) => response.json())
