@@ -223,6 +223,7 @@ export const getTabPropsValues =
       additiveId,
       params
     );
+    console.log(response.data);
     if (!response.status) {
       dispatch(getPropsValueFailed(response.message));
     } else {
@@ -259,6 +260,7 @@ export const getReplacementGridData =
   (additiveId: number) => async (dispatch: AppDispatch) => {
     dispatch(getReplacementsInProgress());
     const response = await AdditiveDetailService.getReplacements(additiveId);
+    console.log(response.data);
     if (!response.status) {
       dispatch(getReplacementsFailed(response.message));
     } else {

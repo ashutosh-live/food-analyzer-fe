@@ -522,32 +522,17 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
       label: 'Functionality',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    explanation: {
-      label: 'Explanation',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
-    bioActiveCompounds: {
-      label: 'Bio Active Component',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
-    source: {
-      label: 'Source',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
-    sourceLink: {
-      label: 'Source Link',
+    preparation: {
+      label: 'Preparation',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
   },
   headerKeyList: [
     'replacementId',
     'plantName',
+    'functionality',
     'plantPart',
     'plantForm',
-    'functionality',
-    'explanation',
-    'bioActiveCompounds',
-    'source',
-    'sourceLink',
+    'preparation',
   ],
 };
