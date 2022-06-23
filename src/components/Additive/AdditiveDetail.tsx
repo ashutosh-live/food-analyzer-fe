@@ -1,13 +1,24 @@
 import { Link } from 'react-router-dom';
+import { useAppDispatch, useAppSelector } from '../../hooks';
 import { ADDITIVE_DETAIL_TABS } from '../../utils/constants';
+import { SERVICE_STATUS } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
 import TabPaneGrid from '../TabPaneGrid';
+import { updateAdditiveStatus } from '../../slices/additiveDetail';
+import { useState } from 'react';
 interface AdditiveDetailProps {
   additiveId: number;
   additiveName: string;
 }
 
 const AdditiveDetail = ({ additiveId, additiveName }: AdditiveDetailProps) => {
+  const dispatch = useAppDispatch();
+  const progressStatus = useAppSelector((state) => state.additiveDetail.status);
+  const [isSaveSpinner, setSaveSpinner] = useState(false);
+  const handleMarkComplete = () => {
+    setSaveSpinner(false);
+    dispatch(updateAdditiveStatus(additiveId));
+  };
   return (
     <>
       <div className="row">
@@ -32,15 +43,16 @@ const AdditiveDetail = ({ additiveId, additiveName }: AdditiveDetailProps) => {
             <div className="rightPanel">
               <ul className="action-btn">
                 <li>
-                  <Link
-                    to="#"
+                  <button
                     className="active"
-                    onClick={() => {
-                      null;
-                    }}
+                    onClick={handleMarkComplete}
+                    disabled={
+                      progressStatus === SERVICE_STATUS.INPROGRESS &&
+                      !isSaveSpinner
+                    }
                   >
                     Mark complete
-                  </Link>
+                  </button>
                 </li>
               </ul>
             </div>
@@ -59,5 +71,4 @@ const AdditiveDetail = ({ additiveId, additiveName }: AdditiveDetailProps) => {
     </>
   );
 };
-
 export default AdditiveDetail;

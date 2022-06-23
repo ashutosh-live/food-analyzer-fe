@@ -591,7 +591,7 @@ export const updatePlantProp =
 
 export const updatePlantStatus =
   (plantId: number) => async (dispatch: AppDispatch) => {
-    dispatch(plantPropertyInProgress());
+    dispatch(inProgress());
     const response = await PlantDetailService.updateStatus(plantId);
     if (!response.status) {
       dispatch(updatePlantStatusFailed(response.message));
