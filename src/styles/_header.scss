@@ -442,6 +442,8 @@
                 -webkit-transform: translate(-50%, 0px);
                 -moz-transform: translate(-50%, 0px);
                 border-bottom: none;
+                max-height: 320px;
+                overflow: auto;
                 &.flexWidth{
                     width:auto;
                 }
