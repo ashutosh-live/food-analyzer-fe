@@ -23,6 +23,8 @@ interface AdditiveDetail {
   productCategoryLookUp: LookUp[];
   foodCategoryLookUp: LookUp[];
   replacementGridData: GridData;
+  plantExtractions: GridData;
+  plantFunctionalities: GridData;
 }
 
 // Define the initial state using that type
@@ -40,6 +42,8 @@ const initialState: AdditiveDetail = {
   productCategoryLookUp: [],
   foodCategoryLookUp: [],
   replacementGridData: {},
+  plantExtractions: {},
+  plantFunctionalities: {},
 };
 
 export const additiveDetailSlice = createSlice({
@@ -134,6 +138,29 @@ export const additiveDetailSlice = createSlice({
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
+    // Get Plant Extractions
+    getExtractionsFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.plantExtractions = {};
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    getExtractionsSucceeded: (state, action: PayloadAction<GridData>) => {
+      state.errorMsg = '';
+      state.plantExtractions = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    // Get plant functionalities
+    getFunctionalitiesFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.plantFunctionalities = {};
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    getFunctionalitiesSucceeded: (state, action: PayloadAction<GridData>) => {
+      state.errorMsg = '';
+      state.plantFunctionalities = action.payload;
+      state.plantExtractions = {};
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 export const {
@@ -157,6 +184,10 @@ export const {
   addReplacementsInProgress,
   addReplacementsSucceeded,
   addReplacementsFailed,
+  getExtractionsFailed,
+  getExtractionsSucceeded,
+  getFunctionalitiesFailed,
+  getFunctionalitiesSucceeded,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -228,7 +259,6 @@ export const getReplacementGridData =
   (additiveId: number) => async (dispatch: AppDispatch) => {
     dispatch(getReplacementsInProgress());
     const response = await AdditiveDetailService.getReplacements(additiveId);
-    console.log(response);
     if (!response.status) {
       dispatch(getReplacementsFailed(response.message));
     } else {
@@ -257,6 +287,35 @@ export const addReplacement =
       dispatch(addReplacementsSucceeded());
       dispatch(toastNotifySucess(response.message));
       callback();
+    }
+  };
+
+// Get Plant Functionalties by Functionality ID
+export const getPlantFunctionalitiesByFunctionality =
+  (plantId: number, functionality: number) => async (dispatch: AppDispatch) => {
+    const response =
+      await AdditiveDetailService.getPlantFunctionalitiesByFunctionalityId(
+        plantId,
+        functionality
+      );
+    if (!response.status) {
+      dispatch(getFunctionalitiesFailed(response.message));
+    } else {
+      dispatch(getFunctionalitiesSucceeded(response.data));
+    }
+  };
+
+// Get Plant Extractions By Plant Part
+export const getPlantExtractionsByPlantPart =
+  (plantId: number, plantPart: number) => async (dispatch: AppDispatch) => {
+    const response = await AdditiveDetailService.getPlantExtractionsByPlantPart(
+      plantId,
+      plantPart
+    );
+    if (!response.status) {
+      dispatch(getExtractionsFailed(response.message));
+    } else {
+      dispatch(getExtractionsSucceeded(response.data));
     }
   };
 

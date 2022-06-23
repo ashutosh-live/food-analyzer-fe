@@ -6,7 +6,7 @@ import Select from 'react-select';
 import DataGrid from '../DataGrid';
 import ImageLoader from '../ImageLoader';
 
-import type { GridRow, GridCell } from '../../utils/types';
+import type { GridRow, GridCell, GridData } from '../../utils/types';
 import { PLANT_FUNCTIONALITY_GRID_SETTINGS } from '../../utils/constants';
 import {
   getPlantFunctionalities,
@@ -16,6 +16,7 @@ import {
 
 interface FunctionlitiesProp {
   plantId: number;
+  plantFunctionalities: GridData;
 }
 
 const getEditFuncFormData = (
@@ -30,15 +31,14 @@ const getEditFuncFormData = (
     {}
   );
 
-const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
+const PlantFunctionalities = ({
+  plantId,
+  plantFunctionalities,
+}: FunctionlitiesProp) => {
   const dispatch = useAppDispatch();
 
-  const {
-    plantFunctionalities,
-    plantFunctionalitiesLookup,
-    plantPartsLookUp,
-    sourceLookup,
-  } = useAppSelector((state) => state.plantDetail);
+  const { plantFunctionalitiesLookup, plantPartsLookUp, sourceLookup } =
+    useAppSelector((state) => state.plantDetail);
   const [showAddFunctionality, setShowAddFunctionality] = useState(false);
   const [functionalityFormData, setFunctionalityFormData] = useState(
     getEditFuncFormData()

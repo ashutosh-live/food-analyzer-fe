@@ -1,5 +1,12 @@
 export const ADDITIVE_DETAILS = [
   {
+    ID: 'additiveName',
+    DbName: 'name',
+    Label: 'Additive Name',
+    Type: 'text',
+    className: '',
+  },
+  {
     ID: 'productCategoryName',
     DbName: 'productCategoryName',
     Label: 'Product Category',

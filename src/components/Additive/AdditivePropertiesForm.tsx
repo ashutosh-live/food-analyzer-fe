@@ -48,9 +48,7 @@ const AdditivePropertiesForm = ({
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     ID: string
   ) => {
-    if (tabPropsValues[ID] != event.currentTarget.value) {
-      setChangeValue(true);
-    }
+    tabPropsValues[ID] != event.currentTarget.value ? setChangeValue(true) : '';
     const updatedTabPropsValues = {
       ...tabPropsValues,
       [ID]: event.currentTarget.value,
