@@ -44,7 +44,7 @@ const AdditiveDetail = ({ additiveId, additiveName }: AdditiveDetailProps) => {
               <ul className="action-btn">
                 <li>
                   <button
-                    className="active"
+                    className="btn btnNormal active"
                     onClick={handleMarkComplete}
                     disabled={
                       progressStatus === SERVICE_STATUS.INPROGRESS &&
