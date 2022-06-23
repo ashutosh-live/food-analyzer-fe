@@ -72,16 +72,21 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
     selectID: string,
     selectedOption: { value: string; label: string; forms: [] }
   ) => {
-    setExtractionFormData({
-      ...extractionFormData,
-      [selectID]: selectedOption.value,
-    });
     if (selectID === 'plantPart') {
+      setPlantPartError(false);
       setPlantFormLookUp(selectedOption.forms);
-      setPlantFormError(true);
+      setExtractionFormData({
+        ...extractionFormData,
+        [selectID]: selectedOption.value,
+        ['plantForm']: '',
+      });
+    } else if (selectID === 'plantForm') {
+      setExtractionFormData({
+        ...extractionFormData,
+        [selectID]: selectedOption.value,
+      });
+      setPlantFormError(false);
     }
-    selectID === 'plantForm' && setPlantFormError(false);
-    selectID === 'plantPart' && setPlantPartError(false);
   };
   const handleFormChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -122,14 +127,16 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
   };
 
   const validateExtraction = () => {
-    const updatedPlantFormStatus =
-      !extractionFormData || !extractionFormData.plantForm;
     const updatedPlantPartStatus = !!(
       !extractionFormData || !extractionFormData.plantPart
     );
+    const updatedPlantFormStatus =
+      !extractionFormData || !extractionFormData.plantForm;
     const updatedPreparationStatus = !!(
       !extractionFormData || !extractionFormData.preparation
     );
+    console.log(updatedPlantFormStatus);
+    console.log(extractionFormData.plantForm);
     setPlantFormError(updatedPlantFormStatus);
     setPlantPartError(updatedPlantPartStatus);
     setPreparationError(updatedPreparationStatus);
