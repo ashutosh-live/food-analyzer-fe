@@ -222,7 +222,7 @@ export const PLANT_FUNCTIONALITY_GRID_SETTINGS: GridSettings = {
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     bioActiveCompounds: {
-      label: 'Bio Active Component',
+      label: 'Bio Active Compounds',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     source: {
