@@ -24,7 +24,6 @@ const PlantReplacement = ({
   const { replacementGridData } = useAppSelector(
     (state) => state.additiveDetail
   );
-
   const handleInputChange = (newValue: string) => {
     newValue.replace(/\W/g, '');
   };
@@ -53,7 +52,7 @@ const PlantReplacement = ({
       <div className="additivesContanier plantsParts-container">
         <div className="plantReplacement-Block">
           <div className="filterSection">
-            <h2>Search Plant Replacement</h2>
+            <h2>Search Plant</h2>
             <div className="main-search">
               <AsyncSelect
                 cacheOptions

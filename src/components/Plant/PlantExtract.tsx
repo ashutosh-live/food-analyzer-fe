@@ -141,8 +141,6 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
     const updatedPreparationStatus = !!(
       !extractionFormData || !extractionFormData.preparation
     );
-    console.log(updatedPlantFormStatus);
-    console.log(extractionFormData.plantForm);
     setPlantFormError(updatedPlantFormStatus);
     setPlantPartError(updatedPlantPartStatus);
     setPreparationError(updatedPreparationStatus);

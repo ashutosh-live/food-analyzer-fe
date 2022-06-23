@@ -27,6 +27,8 @@ const AdditivePropertiesForm = ({
   const progressStatus = useAppSelector((state) => state.additiveDetail.status);
 
   const [activeTabPropId, setActiveTabPropId] = useState('');
+  const [activeTabPropError, setActiveTabPropError] = useState(false);
+
   const [tabPropsValues, setTabPropsValues] = useState({
     ...(additiveProps[tabID] || {}),
   });
@@ -53,6 +55,7 @@ const AdditivePropertiesForm = ({
       ...tabPropsValues,
       [ID]: event.currentTarget.value,
     };
+    setActiveTabPropError(false);
     setTabPropsValues(updatedTabPropsValues);
   };
 
@@ -60,7 +63,18 @@ const AdditivePropertiesForm = ({
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     ID: string
   ) => {
-    if (changeValue) {
+    const updatedAdditiveName = !!(
+      ID === 'additiveName' && event.currentTarget.value === ''
+    );
+    if (
+      changeValue &&
+      ID === 'additiveName' &&
+      event.currentTarget.value === ''
+    ) {
+      setActiveTabPropId(ID);
+      setActiveTabPropError(updatedAdditiveName);
+    }
+    if (changeValue && !updatedAdditiveName) {
       setChangeValue(false);
       setActiveTabPropId(ID);
       dispatch(
@@ -85,7 +99,8 @@ const AdditivePropertiesForm = ({
               <label htmlFor={ID}>
                 {Label}
                 {progressStatus === SERVICE_STATUS.INPROGRESS &&
-                  activeTabPropId === ID && (
+                  activeTabPropId === ID &&
+                  !activeTabPropError && (
                     <strong id={DbName}>
                       <ImageLoader
                         className="imgFirst"
@@ -163,6 +178,9 @@ const AdditivePropertiesForm = ({
                     <Link to="#">5</Link>
                   </li>
                 </ol>
+              )}
+              {activeTabPropError && activeTabPropId === ID && (
+                <p className="error-msz"> Please enter the additive name</p>
               )}
             </li>
           );

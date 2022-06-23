@@ -187,7 +187,6 @@ export const getAdditiveStages = () => async (dispatch: AppDispatch) => {
 };
 export const getAssignedToLookUp = () => async (dispatch: AppDispatch) => {
   const response = await AdditiveService.assignedToLookUp();
-  console.log(response.data);
   if (!response.status) {
     dispatch(assignedToLookUpFailed(response.message));
   } else {
