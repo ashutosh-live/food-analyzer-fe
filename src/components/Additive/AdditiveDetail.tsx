@@ -15,17 +15,17 @@ interface AdditiveDetailProps {
 const AdditiveDetail = ({ additiveId, additiveName }: AdditiveDetailProps) => {
   const dispatch = useAppDispatch();
   const progressStatus = useAppSelector((state) => state.additiveDetail.status);
-  const [isSaveSpinner, setSaveSpinner] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
-
+  const [isSaveBtnClick, setSaveBtnClick] = useState(false);
   const handleConfirmModal = () => {
     handleMarkComplete();
   };
   const handleCancelModal = () => {
     setShowConfirmModel(false);
   };
+
   const handleMarkComplete = () => {
-    setSaveSpinner(false);
+    setSaveBtnClick(false);
     setShowConfirmModel(false);
     dispatch(updateAdditiveStatus(additiveId));
   };
@@ -58,7 +58,7 @@ const AdditiveDetail = ({ additiveId, additiveName }: AdditiveDetailProps) => {
                     onClick={() => setShowConfirmModel(true)}
                     disabled={
                       progressStatus === SERVICE_STATUS.INPROGRESS &&
-                      !isSaveSpinner
+                      !isSaveBtnClick
                     }
                   >
                     Mark complete

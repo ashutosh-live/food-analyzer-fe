@@ -43,8 +43,8 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
     getPlantFormData(plantsData)
   );
   const [commonNameError, setCommonNameError] = useState('');
-  const [isSaveSpinner, setSaveSpinner] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
+  const [isSaveBtnClick, setSaveBtnClick] = useState(false);
 
   const handleConfirmModal = () => {
     markComplete();
@@ -80,7 +80,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
 
   //Function to update plant details
   const saveRecord = () => {
-    setSaveSpinner(true);
+    setSaveBtnClick(true);
     if (commonNameError === '') {
       dispatch(savePlantData(plantsFormData, plantId));
     }
@@ -139,8 +139,8 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
   };
 
   const markComplete = () => {
-    setSaveSpinner(false);
     setShowConfirmModel(false);
+    setSaveBtnClick(false);
     dispatch(updatePlantStatus(plantId));
   };
   if (!plantsData || !plantsData.commonName) return <div />;
@@ -176,7 +176,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                         onClick={() => setShowConfirmModel(true)}
                         disabled={
                           progressStatus === SERVICE_STATUS.INPROGRESS &&
-                          !isSaveSpinner
+                          !isSaveBtnClick
                         }
                       >
                         Mark complete
@@ -190,7 +190,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                     onClick={saveRecord}
                     disabled={
                       progressStatus === SERVICE_STATUS.INPROGRESS &&
-                      isSaveSpinner
+                      isSaveBtnClick
                     }
                   >
                     Save record

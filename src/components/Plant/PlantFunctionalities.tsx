@@ -47,6 +47,12 @@ const PlantFunctionalities = ({
     getEditFuncFormData()
   );
   const [plantFunctionlityId, setPlantFunctionlityId] = useState(0);
+  const [valueChange, setValueChange] = useState(false);
+
+  const [functionalityError, setFunctionalityError] = useState(false);
+  const [plantPartError, setPlantPartError] = useState(false);
+  const [isFunctionalityButton, setFunctionalityButton] = useState(false);
+  const [isShowConfirmModel, setShowConfirmModel] = useState(false);
 
   const handleToggle = () => {
     setShowAddFunctionality(!showAddFunctionality);
@@ -76,6 +82,7 @@ const PlantFunctionalities = ({
       ...functionalityFormData,
       [selectID]: selectedOption.value,
     });
+    setValueChange(true);
     selectID === 'functionality' && setFunctionalityError(false);
     selectID === 'plantPart' && setPlantPartError(false);
   };
@@ -86,18 +93,19 @@ const PlantFunctionalities = ({
       ...functionalityFormData,
       [event.currentTarget.name]: event.currentTarget.value,
     });
+    setValueChange(true);
   };
-
-  const [functionalityError, setFunctionalityError] = useState(false);
-  const [plantPartError, setPlantPartError] = useState(false);
-  const [isFunctionalityButton, setFunctionalityButton] = useState(false);
-  const [isShowConfirmModel, setShowConfirmModel] = useState(false);
 
   const handleConfirmModal = () => {
     handleToggle();
   };
   const handleCancelModal = () => {
     setShowConfirmModel(false);
+  };
+
+  const handleOnCancel = () => {
+    valueChange && setShowConfirmModel(true);
+    !valueChange && handleToggle();
   };
   const validateFunctionality = () => {
     const updatedPlantFunctionalityStatus =
@@ -277,10 +285,7 @@ const PlantFunctionalities = ({
                 </div>
                 <ul className="action-btn">
                   <li>
-                    <button
-                      className="btn btnNormal"
-                      onClick={() => setShowConfirmModel(true)}
-                    >
+                    <button className="btn btnNormal" onClick={handleOnCancel}>
                       Cancel
                     </button>
                   </li>
