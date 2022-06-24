@@ -6,6 +6,7 @@ import ImageLoader from '../ImageLoader';
 import TabPaneGrid from '../TabPaneGrid';
 import { updateAdditiveStatus } from '../../slices/additiveDetail';
 import { useState } from 'react';
+import ConfirmModal from '../ConfirmModal';
 interface AdditiveDetailProps {
   additiveId: number;
   additiveName: string;
@@ -14,9 +15,17 @@ interface AdditiveDetailProps {
 const AdditiveDetail = ({ additiveId, additiveName }: AdditiveDetailProps) => {
   const dispatch = useAppDispatch();
   const progressStatus = useAppSelector((state) => state.additiveDetail.status);
+  const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [isSaveBtnClick, setSaveBtnClick] = useState(false);
+  const handleConfirmModal = () => {
+    handleMarkComplete();
+  };
+  const handleCancelModal = () => {
+    setShowConfirmModel(false);
+  };
   const handleMarkComplete = () => {
     setSaveBtnClick(false);
+    setShowConfirmModel(false);
     dispatch(updateAdditiveStatus(additiveId));
   };
   return (
@@ -45,7 +54,7 @@ const AdditiveDetail = ({ additiveId, additiveName }: AdditiveDetailProps) => {
                 <li>
                   <button
                     className="btn btnNormal active"
-                    onClick={handleMarkComplete}
+                    onClick={() => setShowConfirmModel(true)}
                     disabled={
                       progressStatus === SERVICE_STATUS.INPROGRESS &&
                       !isSaveBtnClick
@@ -68,6 +77,14 @@ const AdditiveDetail = ({ additiveId, additiveName }: AdditiveDetailProps) => {
           />
         </div>
       </div>
+      {isShowConfirmModel && (
+        <ConfirmModal
+          isShowModal={true}
+          handleCancel={handleCancelModal}
+          handleConfirm={handleConfirmModal}
+          message={`Are you sure you want to Mark Complete ?`}
+        />
+      )}
     </>
   );
 };

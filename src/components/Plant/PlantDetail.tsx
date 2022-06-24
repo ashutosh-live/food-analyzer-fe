@@ -16,6 +16,7 @@ import { PlantData, SERVICE_STATUS } from '../../utils/types';
 import ImageSlider from '../ImageSlider';
 import { toastNotifyError } from '../../slices/toast';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
+import ConfirmModal from '../ConfirmModal';
 
 interface PlantDetailProps {
   plantId: number;
@@ -43,7 +44,14 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
   );
   const [commonNameError, setCommonNameError] = useState('');
   const [isSaveBtnClick, setSaveBtnClick] = useState(false);
+  const [isShowConfirmModel, setShowConfirmModel] = useState(false);
 
+  const handleConfirmModal = () => {
+    markComplete();
+  };
+  const handleCancelModal = () => {
+    setShowConfirmModel(false);
+  };
   useEffect(() => {
     setPlantsFormData(getPlantFormData(plantsData));
   }, [plantsData]);
@@ -132,6 +140,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
 
   const markComplete = () => {
     setSaveBtnClick(false);
+    setShowConfirmModel(false);
     dispatch(updatePlantStatus(plantId));
   };
   if (!plantsData || !plantsData.commonName) return <div />;
@@ -164,7 +173,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                     <li>
                       <button
                         className="btn btnNormal"
-                        onClick={markComplete}
+                        onClick={() => setShowConfirmModel(true)}
                         disabled={
                           progressStatus === SERVICE_STATUS.INPROGRESS &&
                           !isSaveBtnClick
@@ -353,6 +362,14 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
           handleClose={() => setShowModal(false)}
           handleDeleteImage={handleDeleteImage}
           handleDefaultImageChange={handleDefaultImageChange}
+        />
+      )}
+      {isShowConfirmModel && (
+        <ConfirmModal
+          isShowModal={true}
+          handleCancel={handleCancelModal}
+          handleConfirm={handleConfirmModal}
+          message={`Are you sure you want to Mark Complete ?`}
         />
       )}
     </>
