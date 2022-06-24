@@ -364,7 +364,7 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     },
     {
       id: 'productCategory',
-      label: 'Product Name',
+      label: 'Product Category',
       type: GRID_FILTER_TYPE.SELECT,
     },
     {
