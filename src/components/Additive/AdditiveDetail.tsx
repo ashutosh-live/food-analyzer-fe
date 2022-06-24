@@ -23,7 +23,6 @@ const AdditiveDetail = ({ additiveId, additiveName }: AdditiveDetailProps) => {
   const handleCancelModal = () => {
     setShowConfirmModel(false);
   };
-
   const handleMarkComplete = () => {
     setSaveBtnClick(false);
     setShowConfirmModel(false);

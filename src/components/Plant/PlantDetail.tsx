@@ -43,8 +43,13 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
     getPlantFormData(plantsData)
   );
   const [commonNameError, setCommonNameError] = useState('');
+<<<<<<< HEAD
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [isSaveBtnClick, setSaveBtnClick] = useState(false);
+=======
+  const [isSaveBtnClick, setSaveBtnClick] = useState(false);
+  const [isShowConfirmModel, setShowConfirmModel] = useState(false);
+>>>>>>> 595a54af0a8e4936067f85d8df4742c8c214dae5
 
   const handleConfirmModal = () => {
     markComplete();
@@ -139,8 +144,8 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
   };
 
   const markComplete = () => {
-    setShowConfirmModel(false);
     setSaveBtnClick(false);
+    setShowConfirmModel(false);
     dispatch(updatePlantStatus(plantId));
   };
   if (!plantsData || !plantsData.commonName) return <div />;
