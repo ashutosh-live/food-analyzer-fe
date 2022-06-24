@@ -62,6 +62,7 @@ const PlantFunctionalities = ({
     setPlantPartError(false);
     setFunctionalityButton(false);
     setShowConfirmModel(false);
+    setValueChange(false);
   };
 
   const handleEditClick = (rowItem: GridRow) => {
@@ -70,6 +71,7 @@ const PlantFunctionalities = ({
     setFunctionalityFormData(getEditFuncFormData(rowItem.data));
     setFunctionalityError(false);
     setPlantPartError(false);
+    setValueChange(false);
     functionalityRef.current !== null &&
       functionalityRef.current.scrollIntoView({ behavior: 'smooth' });
   };
@@ -327,6 +329,9 @@ const PlantFunctionalities = ({
           isShowModal={true}
           handleCancel={handleCancelModal}
           handleConfirm={handleConfirmModal}
+          message={
+            'Are you sure you want to leave? Unsaved changes may be lost.'
+          }
         />
       )}
     </>

@@ -48,6 +48,7 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
   const [preparationError, setPreparationError] = useState(false);
   const [isExtractButton, setExtractButton] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
+  const [valueChange, setValueChange] = useState(false);
 
   const handleConfirmModal = () => {
     handleToggle();
@@ -63,6 +64,7 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
     setPlantPartError(false);
     setPreparationError(false);
     setShowConfirmModel(false);
+    setValueChange(false);
   };
 
   const handleEditClick = (rowItem: GridRow) => {
@@ -78,6 +80,7 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
     setPlantFormError(false);
     setPlantPartError(false);
     setPreparationError(false);
+    setValueChange(false);
     extractRef.current !== null &&
       extractRef.current.scrollIntoView({ behavior: 'smooth' });
   };
@@ -94,11 +97,13 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
         [selectID]: selectedOption.value,
         ['plantForm']: '',
       });
+      setValueChange(true);
     } else if (selectID === 'plantForm') {
       setExtractionFormData({
         ...extractionFormData,
         [selectID]: selectedOption.value,
       });
+      setValueChange(true);
       setPlantFormError(false);
     }
   };
@@ -112,6 +117,7 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
       ...extractionFormData,
       [event.currentTarget.name]: event.currentTarget.value,
     });
+    setValueChange(true);
   };
 
   // Save-Update Plant Functionality
@@ -161,6 +167,11 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
       setExtractButton(true);
       plantExtractionId ? updateExtraction() : saveExtraction();
     }
+  };
+  //Cancel Click
+  const handleOnCancel = () => {
+    valueChange && setShowConfirmModel(true);
+    !valueChange && handleToggle();
   };
   return (
     <>
@@ -246,10 +257,7 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
                 </div>
                 <ul className="action-btn">
                   <li>
-                    <button
-                      className="btn btnNormal"
-                      onClick={() => setShowConfirmModel(true)}
-                    >
+                    <button className="btn btnNormal" onClick={handleOnCancel}>
                       Cancel
                     </button>
                   </li>
@@ -290,6 +298,9 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
           isShowModal={true}
           handleCancel={handleCancelModal}
           handleConfirm={handleConfirmModal}
+          message={
+            'Are you sure you want to leave? Unsaved changes may be lost.'
+          }
         />
       )}
     </>
