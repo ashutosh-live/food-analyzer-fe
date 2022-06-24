@@ -210,3 +210,9 @@ export interface CreateAdditiveTask {
   comment?: '';
   additiveId: number | string;
 }
+export interface ErrorOject {
+  location: string;
+  msg: string;
+  param: string;
+  value: string | number;
+}

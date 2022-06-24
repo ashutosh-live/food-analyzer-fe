@@ -3,8 +3,8 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { RootState, AppDispatch } from '../store';
 import * as PasswordService from '../services/password';
 
-import { SERVICE_STATUS } from '../utils/types';
-import { notifyError, toastNotifySucess } from './toast';
+import { ErrorOject, SERVICE_STATUS } from '../utils/types';
+import { toastNotifyError, toastNotifySucess } from './toast';
 
 // Define a type for the slice state
 interface ProfileInfo {
@@ -54,20 +54,20 @@ export const passwordSlice = createSlice({
       state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
     },
-    resetPasswordFailed: (state, action: PayloadAction<string>) => {
+    resetPasswordFailed: (state, action) => {
       state.successMsg = '';
       state.errorMsg = !action.payload.data ? action.payload.message : '';
       state.passwordErrors = action.payload.data;
       state.status = SERVICE_STATUS.FAILED;
     },
     // Use the PayloadAction type to declare the contents of `action.payload`
-    changePasswordFailed: (state, action: PayloadAction<string>) => {
+    changePasswordFailed: (state, action) => {
       state.errorMsg = '';
       state.successMsg = '';
       state.passwordErrors = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
-    changePasswordSucceeded: (state, action: PayloadAction<string>) => {
+    changePasswordSucceeded: (state, action) => {
       state.errorMsg = '';
       state.successMsg = action.payload;
       state.passwordErrors = {};
@@ -102,10 +102,12 @@ export const changePassword =
         newPassword: '',
         confirmPassword: '',
       };
-      response.data.forEach((errorMsg) => {
+
+      response.data.forEach((errorMsg: ErrorOject) => {
         changePasswordErrors[errorMsg.param] = errorMsg.msg;
-        dispatch(notifyError(errorMsg.msg));
       });
+
+      dispatch(toastNotifyError(response.message, response.data));
       dispatch(changePasswordFailed(changePasswordErrors));
     } else {
       dispatch(changePasswordSucceeded(response.message));
