@@ -14,9 +14,9 @@ interface AdditiveDetailProps {
 const AdditiveDetail = ({ additiveId, additiveName }: AdditiveDetailProps) => {
   const dispatch = useAppDispatch();
   const progressStatus = useAppSelector((state) => state.additiveDetail.status);
-  const [isSaveSpinner, setSaveSpinner] = useState(false);
+  const [isSaveBtnClick, setSaveBtnClick] = useState(false);
   const handleMarkComplete = () => {
-    setSaveSpinner(false);
+    setSaveBtnClick(false);
     dispatch(updateAdditiveStatus(additiveId));
   };
   return (
@@ -48,7 +48,7 @@ const AdditiveDetail = ({ additiveId, additiveName }: AdditiveDetailProps) => {
                     onClick={handleMarkComplete}
                     disabled={
                       progressStatus === SERVICE_STATUS.INPROGRESS &&
-                      !isSaveSpinner
+                      !isSaveBtnClick
                     }
                   >
                     Mark complete
