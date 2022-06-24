@@ -128,7 +128,7 @@
                     position: absolute;
                     top: -10px;
                     right: -10px;
-                    z-index:1;
+                    z-index:0;
                 }
 
                 &:hover {
@@ -553,8 +553,7 @@
 .filter-listing {
     float: left;
     width: 100%;
-    margin-bottom: 40px;
-
+    margin-bottom:30px;
     .filterType {
         padding: 0px;
         width: 100%;
@@ -634,24 +633,20 @@
                 background-color: #ffffff !important;
                 outline: none !important;
                 max-width: inherit !important;
-
                 @media screen and (max-width:1600px) {
                     font-size: 0.85rem !important;
                 }
-
                 @media screen and (max-width:1440px) {
                     height: 44px !important;
                     min-height: 44px !important;
                     font-size: 0.85rem !important;
                 }
-
                 @media screen and (max-width:1366px) {
                     font-size: 0.8rem !important;
                 }
-
                 @media screen and (max-width:1280px) {
                     font-size: 0.7.5rem !important;
-                }                
+                }                   
             }
 
             .css-1wy0on6 {
@@ -905,7 +900,10 @@
 .table-wrapper {
     float: left;
     width: 100%;
-
+    min-height: 280px;
+    @media screen and (max-width:1600px) {
+        min-height: 220px;  
+    }
     .table-title {
         display: -webkit-box;
         display: -moz-box;
@@ -972,8 +970,7 @@
         margin-bottom: 25px;
         color: #212529;
         vertical-align: top;
-        border-color: #dee2e6;
-
+        border-color: #dee2e6;        
         thead {
             tr {
                 th {
