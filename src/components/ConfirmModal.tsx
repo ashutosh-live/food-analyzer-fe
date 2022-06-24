@@ -1,10 +1,19 @@
-import { useState } from 'react';
 import { Button, Modal } from 'react-bootstrap';
 import ImageLoader from './ImageLoader';
 
-const ConfirmModal = ({ isShowModal = false, handleCancel , handleConfirm }) => {
-  const [show, setShow] = useState(true);
-  console.log(show);
+interface Props {
+  isShowModal: boolean;
+  handleCancel: VoidFunction;
+  handleConfirm: VoidFunction;
+  message?: string;
+}
+
+const ConfirmModal = ({
+  isShowModal = false,
+  handleCancel,
+  handleConfirm,
+  message = `Are you sure you want to cancel ?`,
+}: Props) => {
   return (
     <>
       <Modal
@@ -19,12 +28,18 @@ const ConfirmModal = ({ isShowModal = false, handleCancel , handleConfirm }) => 
             <label>
               <ImageLoader name="alert-icon.png" />
             </label>
-            <span>Are you sure you want to cancel?</span>
+            <span>{message}</span>
           </div>
         </Modal.Body>
         <Modal.Footer>
-          <Button onClick={handleCancel}>No</Button>
-          <Button variant="secondary" onClick={handleConfirm}>
+          <Button bsPrefix="btn btnSmall" variant="" onClick={handleCancel}>
+            No
+          </Button>
+          <Button
+            bsPrefix="btn btnSmall active"
+            variant=""
+            onClick={handleConfirm}
+          >
             Yes
           </Button>
         </Modal.Footer>
