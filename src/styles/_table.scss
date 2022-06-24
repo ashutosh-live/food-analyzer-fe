@@ -559,20 +559,13 @@
         padding: 0px;
         width: 100%;
         margin: 0px;
-        float: left;
-        display: -webkit-box;
-        display: -moz-box;
-        display: -ms-flexbox;
-        display: -moz-flex;
-        display: -webkit-flex;
-        display: flex;
-
+        float: left;    
         li {
             float: left;
             margin-right: 1%;
-            width: 14%;
+            width: 15.83%;
             position: relative;
-
+            margin-bottom:15px;
             &.bigCol {
                 width: 25%;
                 position: relative;
@@ -590,8 +583,10 @@
                     -moz-transform: translate(-50%, -50%);
                 }
             }
-
-            &:last-child {
+            &:nth-child(6){
+                margin-right: 0px;
+            }
+            &:last-child{
                 margin-right: 0px;
             }
 
@@ -647,16 +642,16 @@
                 @media screen and (max-width:1440px) {
                     height: 44px !important;
                     min-height: 44px !important;
-                    font-size: 0.813rem !important;
+                    font-size: 0.85rem !important;
                 }
 
                 @media screen and (max-width:1366px) {
-                    font-size: 0.75rem !important;
+                    font-size: 0.8rem !important;
                 }
 
                 @media screen and (max-width:1280px) {
-                    font-size: 0.7rem !important;
-                }
+                    font-size: 0.7.5rem !important;
+                }                
             }
 
             .css-1wy0on6 {
@@ -814,17 +809,17 @@
                 }
 
                 @media screen and (max-width:1440px) {
-                    font-size: 0.813rem !important;
+                    font-size: 0.85rem !important;
                     height: 44px;
                     padding: 5px 10px;
                 }
 
                 @media screen and (max-width:1366px) {
-                    font-size: 0.75rem !important;
+                    font-size: 0.8rem !important;
                 }
 
                 @media screen and (max-width:1280px) {
-                    font-size: 0.7rem !important;
+                    font-size: 0.7.5rem !important;
                 }
 
                 &:last-child {
