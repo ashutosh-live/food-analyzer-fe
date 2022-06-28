@@ -12,6 +12,7 @@ import ImageLoader from '../ImageLoader';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { validateOTP, validatePassword } from '../../utils/validation';
 import { SERVICE_STATUS } from '../../utils/types';
+import { USER_MSG } from '../../utils/messages';
 
 const VerifyOtp = () => {
   const errorMsg = useAppSelector((state) => state.password.errorMsg);
@@ -84,8 +85,7 @@ const VerifyOtp = () => {
             inputResetPassword.confirmPassword &&
             value !== inputResetPassword.confirmPassword
           ) {
-            stateObj['confirmPassword'] =
-              'Password and confirm password does not match';
+            stateObj['confirmPassword'] = USER_MSG.PASSWORD_NO_MATCH;
           } else {
             stateObj['confirmPassword'] = inputResetPassword.confirmPassword
               ? ''
@@ -97,13 +97,12 @@ const VerifyOtp = () => {
 
         case 'confirmPassword':
           if (!value) {
-            stateObj['confirmPassword'] = 'Please confirm password';
+            stateObj['confirmPassword'] = USER_MSG.ENTER_CONFIRM_PASSWORD;
           } else if (
             inputResetPassword.newPassword &&
             value !== inputResetPassword.newPassword
           ) {
-            stateObj['confirmPassword'] =
-              'Password and confirm password does not match';
+            stateObj['confirmPassword'] = USER_MSG.PASSWORD_NO_MATCH;
           }
           break;
 

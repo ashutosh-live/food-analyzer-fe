@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { changePassword } from '../../slices/password';
+import { USER_MSG } from '../../utils/messages';
 import { SERVICE_STATUS } from '../../utils/types';
 import { validatePassword } from '../../utils/validation';
 import ImageLoader from '../ImageLoader';
@@ -37,7 +38,7 @@ const ChangeProfilePassword = ({ hideAvatarBar }) => {
       switch (name) {
         case 'currentPassword':
           if (!value) {
-            stateObj['currentPassword'] = 'Please enter current password';
+            stateObj['currentPassword'] = USER_MSG.ENTER_CURRENT_PASSWORD;
           }
           break;
 
@@ -49,8 +50,7 @@ const ChangeProfilePassword = ({ hideAvatarBar }) => {
             inputPassword.confirmPassword &&
             value !== inputPassword.confirmPassword
           ) {
-            stateObj['confirmPassword'] =
-              'Password and confirm password does not match';
+            stateObj['confirmPassword'] = USER_MSG.PASSWORD_NO_MATCH;
           } else {
             stateObj['confirmPassword'] = inputPassword.confirmPassword
               ? ''
@@ -65,13 +65,12 @@ const ChangeProfilePassword = ({ hideAvatarBar }) => {
 
         case 'confirmPassword':
           if (!value) {
-            stateObj['confirmPassword'] = 'Please confirm password';
+            stateObj['confirmPassword'] = USER_MSG.ENTER_CONFIRM_PASSWORD;
           } else if (
             inputPassword.newPassword &&
             value !== inputPassword.newPassword
           ) {
-            stateObj['confirmPassword'] =
-              'Password and confirm password does not match';
+            stateObj['confirmPassword'] = USER_MSG.PASSWORD_NO_MATCH;
           }
           if (inputPassword.currentPassword) {
             stateObj['currentPassword'] = '';
