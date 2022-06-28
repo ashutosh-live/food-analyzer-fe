@@ -465,7 +465,6 @@ export const updatePlantExtraction =
       plantExtractionId
     );
     if (!response.status) {
-      dispatch(getPlantDataFailed(response.message));
       dispatch(updatePlantExtractionFailed(response.message));
       dispatch(toastNotifyError(response.message));
     } else {
@@ -491,7 +490,6 @@ export const updatePlantFuncationlity =
       plantFunctionalityId
     );
     if (!response.status) {
-      dispatch(getPlantDataFailed(response.message));
       dispatch(updatePlantFunctionalityFailed(response.message));
       dispatch(toastNotifyError(response.message));
     } else {

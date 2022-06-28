@@ -3,7 +3,12 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as AdditiveDetailService from '../services/additiveDetail';
 
-import { GridData, LookUp, SERVICE_STATUS } from '../utils/types';
+import {
+  AddtiveSynonym,
+  GridData,
+  LookUp,
+  SERVICE_STATUS,
+} from '../utils/types';
 import { toastNotifyError, toastNotifySucess } from './toast';
 
 //import { PhysicoChemical } from '../utils/plantProperties';
@@ -26,6 +31,7 @@ interface AdditiveDetail {
   synonymsGridData: GridData;
   plantExtractions: GridData;
   plantFunctionalities: GridData;
+  languagesLookUp: LookUp[];
 }
 
 // Define the initial state using that type
@@ -46,6 +52,7 @@ const initialState: AdditiveDetail = {
   synonymsGridData: {},
   plantExtractions: {},
   plantFunctionalities: {},
+  languagesLookUp: [],
 };
 
 export const additiveDetailSlice = createSlice({
@@ -71,16 +78,16 @@ export const additiveDetailSlice = createSlice({
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
-    getProductCategoryLookUpFailed: (state, action: PayloadAction<[]>) => {
-      state.productCategoryLookUp = action.payload;
+    getProductCategoryLookUpFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     getProductCategoryLookUpSucceeded: (state, action: PayloadAction<[]>) => {
       state.productCategoryLookUp = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
-    getFoodCategoryLookUpFailed: (state, action: PayloadAction<[]>) => {
-      state.foodCategoryLookUp = action.payload;
+    getFoodCategoryLookUpFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     getFoodCategoryLookUpSucceeded: (state, action: PayloadAction<[]>) => {
@@ -146,7 +153,7 @@ export const additiveDetailSlice = createSlice({
       state.status = SERVICE_STATUS.INPROGRESS;
     },
     getSynonymsSucceeded: (state, action) => {
-      state.replacementGridData = action.payload;
+      state.synonymsGridData = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     getSynonymsFailed: (state, action: PayloadAction<string>) => {
@@ -186,6 +193,14 @@ export const additiveDetailSlice = createSlice({
       state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    getLanguagesFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    getLanguagesSucceeded: (state, action: PayloadAction<[]>) => {
+      state.languagesLookUp = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 export const {
@@ -218,6 +233,8 @@ export const {
   getFunctionalitiesSucceeded,
   updateAdditiveStatusFailed,
   updateAdditiveStatusSucceeded,
+  getLanguagesFailed,
+  getLanguagesSucceeded,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -363,15 +380,65 @@ export const updateAdditiveStatus =
     }
   };
 // Get Plant getSynonyms
+export const getLanguagesLookUp = () => async (dispatch: AppDispatch) => {
+  const response = await AdditiveDetailService.getLanguageLookUp();
+  if (!response.status) {
+    dispatch(getLanguagesFailed(response.message));
+  } else {
+    dispatch(getLanguagesSucceeded(response.data));
+  }
+};
+
 export const getSynonyms =
   (additiveId: number) => async (dispatch: AppDispatch) => {
     dispatch(getSynonymsInProgress());
     const response = await AdditiveDetailService.getSynonyms(additiveId);
-    console.log(response);
     if (!response.status) {
       dispatch(getSynonymsFailed(response.message));
     } else {
       dispatch(getSynonymsSucceeded(response.data));
     }
   };
+export const updateSynonyms =
+  (
+    synonymFormData: AddtiveSynonym,
+    additiveSynonymId: number,
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const response = await AdditiveDetailService.updateSynonyms(
+      synonymFormData,
+      additiveSynonymId
+    );
+    if (!response.status) {
+      dispatch(updateSynonymsFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(succeeded(response.message));
+      dispatch(updateSynonymsFailed(response.message));
+      callback();
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
+export const saveSynonyms =
+  (
+    synonymFormData: AddtiveSynonym,
+    additiveId: number,
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    synonymFormData.additiveId = additiveId;
+    const response = await AdditiveDetailService.saveSynonyms(synonymFormData);
+    if (!response.status) {
+      dispatch(saveSynonymsFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(saveSynonymsFailed());
+      callback();
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
+
 export default additiveDetailSlice.reducer;

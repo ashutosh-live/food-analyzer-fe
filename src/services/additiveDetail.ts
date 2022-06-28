@@ -23,6 +23,13 @@ export const getFoodCategoriesLookUp = () => {
   const data = require('../mock-data/foodCategoryLookUp.json');
   return { status: true, ...data };
 };
+
+export const getLanguageLookUp = () => {
+  const data = require('../mock-data/languageLookUp.json');
+  return { status: true, ...data };
+};
+
+
 export const getAdditiveProperties = (additiveId: number, params: object) =>
   fetcher(`/additives/properties/${additiveId}`, {
     method: 'POST',

@@ -543,10 +543,10 @@ export const ADDITIVE_SYNONYMS_GRID_SETTING: GridSettings = {
       label: 'Synonyms',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    plantForm: {
+    languageString: {
       label: 'Language',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
   },
-  headerKeyList: ['synonyms', 'language'],
+  headerKeyList: ['synonyms', 'languageString'],
 };
