@@ -17,6 +17,7 @@ import ImageSlider from '../ImageSlider';
 import { toastNotifyError } from '../../slices/toast';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import ConfirmModal from '../ConfirmModal';
+import { PLANT_MSG } from '../../utils/messages';
 
 interface PlantDetailProps {
   plantId: number;
@@ -74,7 +75,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
       event.target.name === 'commonName' &&
       event.currentTarget.value === ''
     ) {
-      setCommonNameError('Please enter the common name');
+      setCommonNameError(PLANT_MSG.ENTER_COMMAN_NAME);
     }
   };
 
@@ -369,7 +370,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
           isShowModal={true}
           handleCancel={handleCancelModal}
           handleConfirm={handleConfirmModal}
-          message={`Are you sure you want to Mark Complete ?`}
+          message={PLANT_MSG.MARK_COMPLETE}
         />
       )}
     </>

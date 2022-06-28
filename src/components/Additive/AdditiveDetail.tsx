@@ -7,6 +7,7 @@ import TabPaneGrid from '../TabPaneGrid';
 import { updateAdditiveStatus } from '../../slices/additiveDetail';
 import { useState } from 'react';
 import ConfirmModal from '../ConfirmModal';
+import { ADDITIVE_MSG } from '../../utils/messages';
 interface AdditiveDetailProps {
   additiveId: number;
   additiveName: string;
@@ -82,7 +83,7 @@ const AdditiveDetail = ({ additiveId, additiveName }: AdditiveDetailProps) => {
           isShowModal={true}
           handleCancel={handleCancelModal}
           handleConfirm={handleConfirmModal}
-          message={`Are you sure you want to Mark Complete ?`}
+          message={ADDITIVE_MSG.MARK_COMPLETE}
         />
       )}
     </>

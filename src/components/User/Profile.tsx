@@ -11,6 +11,7 @@ import {
   validateName,
   validatePhone,
 } from '../../utils/validation';
+import { USER_MSG } from '../../utils/messages';
 
 const Profile = () => {
   const dispatch = useAppDispatch();
@@ -58,7 +59,7 @@ const Profile = () => {
         case 'firstName':
           const validFirstName = validateName(value);
           if (!value) {
-            stateObj['firstName'] = 'Please enter first name';
+            stateObj['firstName'] = USER_MSG.ENTER_FIRST_NAME;
           } else if (!validFirstName.isNameValid) {
             stateObj['firstName'] = validFirstName.nameError;
           }
@@ -67,7 +68,7 @@ const Profile = () => {
         case 'lastName':
           const validlastName = validateName(value);
           if (!value) {
-            stateObj['lastName'] = 'Please enter last name';
+            stateObj['lastName'] = USER_MSG.ENTER_LAST_NAME;
           } else if (!validlastName.isNameValid) {
             stateObj['lastName'] = validlastName.nameError;
           }
@@ -76,7 +77,7 @@ const Profile = () => {
         case 'phone':
           const validPhone = validatePhone(value);
           if (!value) {
-            stateObj['phone'] = 'Please enter phone number';
+            stateObj['phone'] = USER_MSG.ENTER_PHONE;
           } else if (!validPhone.isValidPhone) {
             stateObj['phone'] = validPhone.phoneError;
           }
@@ -85,7 +86,7 @@ const Profile = () => {
         case 'address':
           const validAddress = validateAddress(value);
           if (!value) {
-            stateObj['address'] = 'Please enter address';
+            stateObj['address'] = USER_MSG.ENTER_ADDRESS;
           } else if (!validAddress.isAddressValid) {
             stateObj['address'] = validAddress.addressError;
           }

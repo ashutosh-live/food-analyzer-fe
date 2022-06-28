@@ -13,6 +13,7 @@ import {
 } from '../../slices/plantDetail';
 import { PLANT_EXTRACTION_GRID_SETTINGS } from '../../utils/constants';
 import ConfirmModal from '../ConfirmModal';
+import { PLANT_MSG } from '../../utils/messages';
 
 interface PlantExtractProp {
   plantId: number;
@@ -213,7 +214,7 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
                           )}
                         />
                         {plantPartError && (
-                          <p className="error-msz">Please select plant part</p>
+                          <p className="error-msz">{PLANT_MSG.SELECT_PART}</p>
                         )}
                       </strong>
                     </li>
@@ -236,7 +237,7 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
                           }
                         />
                         {plantFormError && (
-                          <p className="error-msz"> Please select form</p>
+                          <p className="error-msz">{PLANT_MSG.SELECT_FORM}</p>
                         )}
                       </strong>
                     </li>
@@ -249,7 +250,9 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
                           onChange={handleFormChange}
                         ></textarea>
                         {preparationError && (
-                          <p className="error-msz">Please enter preparation</p>
+                          <p className="error-msz">
+                            {PLANT_MSG.ENTER_PREPARATION}
+                          </p>
                         )}
                       </strong>
                     </li>
@@ -298,9 +301,7 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
           isShowModal={true}
           handleCancel={handleCancelModal}
           handleConfirm={handleConfirmModal}
-          message={
-            'Are you sure you want to leave? Unsaved changes may be lost.'
-          }
+          message={PLANT_MSG.LEAVE_UNSAVED}
         />
       )}
     </>
