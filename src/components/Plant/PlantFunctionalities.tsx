@@ -14,6 +14,7 @@ import {
   updatePlantFuncationlity,
 } from '../../slices/plantDetail';
 import ConfirmModal from '../ConfirmModal';
+import { PLANT_MSG } from '../../utils/messages';
 
 interface FunctionlitiesProp {
   plantId: number;
@@ -193,7 +194,7 @@ const PlantFunctionalities = ({
                         />
                         {functionalityError && (
                           <p className="error-msz">
-                            Please select functionality
+                            {PLANT_MSG.SELECT_FUNCTIONALITY}
                           </p>
                         )}
                       </strong>
@@ -213,7 +214,7 @@ const PlantFunctionalities = ({
                           )}
                         />
                         {plantPartError && (
-                          <p className="error-msz">Please select plant part</p>
+                          <p className="error-msz">{PLANT_MSG.SELECT_PART}</p>
                         )}
                       </strong>
                     </li>
@@ -329,9 +330,7 @@ const PlantFunctionalities = ({
           isShowModal={true}
           handleCancel={handleCancelModal}
           handleConfirm={handleConfirmModal}
-          message={
-            'Are you sure you want to leave? Unsaved changes may be lost.'
-          }
+          message={PLANT_MSG.LEAVE_UNSAVED}
         />
       )}
     </>

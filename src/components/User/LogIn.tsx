@@ -3,6 +3,7 @@ import { useNavigate, useLocation, Link } from 'react-router-dom';
 
 import { useAppSelector, useAppDispatch } from '../../hooks';
 import { clearError, login, logout } from '../../slices/auth';
+import { USER_MSG } from '../../utils/messages';
 import { SERVICE_STATUS } from '../../utils/types';
 import { validateEmail } from '../../utils/validation';
 
@@ -52,15 +53,15 @@ const SignIn = () => {
       switch (name) {
         case 'email':
           if (!value) {
-            stateObj['email'] = 'Please enter email';
+            stateObj['email'] = USER_MSG.ENTER_EMAIL;
           } else if (!validateEmail(value)) {
-            stateObj['email'] = 'Please enter valid email';
+            stateObj['email'] = USER_MSG.INVALID_EMAIL;
           }
           break;
 
         case 'password':
           if (!value) {
-            stateObj['password'] = 'Please enter password';
+            stateObj['password'] = USER_MSG.ENTER_PASSWORD;
           }
           break;
 

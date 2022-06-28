@@ -13,6 +13,7 @@ import ImageLoader from '../ImageLoader';
 import { Link, useNavigate } from 'react-router-dom';
 import { validateEmail } from '../../utils/validation';
 import { SERVICE_STATUS } from '../../utils/types';
+import { USER_MSG } from '../../utils/messages';
 
 const ForgotPassword = () => {
   const passwordStatus = useAppSelector((state) => state.password.status);
@@ -33,7 +34,7 @@ const ForgotPassword = () => {
     const email = data.get('email') as string;
 
     if (!validateEmail(email)) {
-      dispatch(forgotPasswordFailed('Please enter a valid email'));
+      dispatch(forgotPasswordFailed(USER_MSG.INVALID_EMAIL));
     } else {
       dispatch(
         forgotPassword(email, () => {

@@ -1,0 +1,39 @@
+'use strict';
+export const USER_MSG = {
+  ENTER_PASSWORD: 'Please enter password',
+  ENTER_CURRENT_PASSWORD: 'Please enter current password',
+  ENTER_CONFIRM_PASSWORD: 'Please confirm password',
+  ENTER_EMAIL: 'Please enter email',
+  INVALID_EMAIL: 'Please enter a valid email',
+  ENTER_FIRST_NAME: 'Please enter first name',
+  ENTER_LAST_NAME: 'Please enter last name',
+  ENTER_PHONE: 'Please enter phone number',
+  ENTER_ADDRESS: 'Please enter address',
+  INVALID_ADDRESS:
+    'Address length should be more than 5 character & less than 250 character',
+  PASSWORD_NO_MATCH: 'Password and confirm password does not match',
+  VALID_PASSWORD:
+    'At least 6 characters, 1 letter, 1 digit & 1 special character(@$.!%*#?&)',
+  EMPTY_SPACE_NO: 'Empty spaces are not allowed',
+  ONLY_ALPHABETS: 'Only alphabets are allowed',
+  CHAR_LIMIT_20: 'Only 20 characters allowed',
+  DIGIT_LIMIT_10: '10 digits are required',
+  ENTER_OTP: 'Please enter OTP',
+  INVALID_OTP: 'Invalid OTP; 6 digits required',
+};
+
+export const PLANT_MSG = {
+  ENTER_COMMAN_NAME: 'Please enter the common name',
+  MARK_COMPLETE: 'Are you sure you want to Mark Complete ?',
+  SELECT_PART: 'Please select plant part',
+  SELECT_FORM: 'Please select form',
+  ENTER_PREPARATION: 'Please enter preparation',
+  LEAVE_UNSAVED: 'Are you sure you want to leave? Unsaved changes may be lost.',
+  SELECT_FUNCTIONALITY: 'Please select functionality',
+};
+
+export const ADDITIVE_MSG = {
+  ENTER_ADD_NAME: 'Please enter the additive name',
+  MARK_COMPLETE: 'Are you sure you want to Mark Complete ?',
+  LEAVE_UNSAVED: 'Are you sure you want to leave? Unsaved changes may be lost.',
+};

@@ -7,6 +7,7 @@ import {
   getTabPropsValues,
   updateAdditiveProperty,
 } from '../../slices/additiveDetail';
+import { ADDITIVE_MSG } from '../../utils/messages';
 import { SERVICE_STATUS } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
 
@@ -181,7 +182,7 @@ const AdditivePropertiesForm = ({
                 </ol>
               )}
               {activeTabPropError && activeTabPropId === ID && (
-                <p className="error-msz"> Please enter the additive name</p>
+                <p className="error-msz">{ADDITIVE_MSG.ENTER_ADD_NAME}</p>
               )}
             </li>
           );
