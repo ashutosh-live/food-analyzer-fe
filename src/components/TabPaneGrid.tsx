@@ -7,6 +7,7 @@ interface TabPaneGridProps {
   activeTab: string;
   dataID: number;
   plantExtractionId?: number;
+  readOnly?: boolean;
 }
 
 const TabPaneGrid = ({
@@ -14,6 +15,7 @@ const TabPaneGrid = ({
   activeTab,
   dataID,
   plantExtractionId,
+  readOnly,
 }: TabPaneGridProps) => {
   const [activeTabID, setActiveTabID] = useState(activeTab);
 
@@ -29,6 +31,7 @@ const TabPaneGrid = ({
         tabProps={currentTab?.PROPERTIES}
         dataID={dataID}
         plantExtractionId={plantExtractionId}
+        readOnly={readOnly}
       />
     );
   };

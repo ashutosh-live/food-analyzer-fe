@@ -26,12 +26,14 @@ interface PlantPropertiesProps {
   plantId: number;
   plantExtractions?: GridData;
   setExtractionID?: (extractionID: number) => void;
+  readOnly?: boolean;
 }
 
 const PlantProperties = ({
   plantId,
   plantExtractions,
   setExtractionID,
+  readOnly,
 }: PlantPropertiesProps) => {
   // const plantExtractions = useAppSelector(
   //   (state) => state.plantDetail.plantExtractions
@@ -142,6 +144,7 @@ const PlantProperties = ({
           activeTab="physicoChemical"
           dataID={plantId}
           plantExtractionId={secondaryBubble}
+          readOnly={readOnly}
         />
       </div>
     </div>

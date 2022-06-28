@@ -77,14 +77,13 @@ const SearchPlantReplacement = ({
             {plantName}
           </Link>
         </h3>
-
         <div className="rightbtn-Section">
           <ul className="action-btn">
             <li>
               <Link
                 to="#"
                 className={
-                  plantId > 0 && plantFunctionalityId == 0 && extractionID == 0
+                  plantId > 0 && plantFunctionalityId >= 0 && extractionID == 0
                     ? 'active'
                     : ''
                 }
@@ -136,12 +135,13 @@ const SearchPlantReplacement = ({
           plantId={plantId}
           plantExtractions={plantExtractions}
           setExtractionID={setExtractionID}
+          readOnly={true}
         />
       )}
       {plantExtractions && plantExtractions.totalResultCount == 0 && (
         <div className="dateNotFound">
           <h1>
-            No Data Found{' '}
+            No Data Found&nbsp;-&nbsp;
             <Link to={`/plants/${plantId}`} target="_blank" className="active">
               Click Here To Add
             </Link>
