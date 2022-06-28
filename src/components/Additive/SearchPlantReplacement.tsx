@@ -122,11 +122,14 @@ const SearchPlantReplacement = ({
         </div>
       </div>
       {showProperties && (
-        <PlantProperties
-          plantId={plantId}
-          plantExtractions={plantExtractions}
-          setExtractionID={setExtractionID}
-        />
+        <>
+          <PlantProperties
+            plantId={plantId}
+            plantExtractions={plantExtractions}
+            setExtractionID={setExtractionID}
+          />
+          <div>No Data found</div>
+        </>
       )}
       {additiveId > 0 && plantFunctionalityId > 0 && extractionID > 0 && (
         <div className="table-title btnRight">
