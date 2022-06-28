@@ -3,7 +3,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as AdditiveDetailService from '../services/additiveDetail';
 
-import { ErrorOject, GridData, LookUp, SERVICE_STATUS } from '../utils/types';
+import { GridData, LookUp, SERVICE_STATUS } from '../utils/types';
 import { toastNotifyError, toastNotifySucess } from './toast';
 
 //import { PhysicoChemical } from '../utils/plantProperties';
@@ -15,6 +15,7 @@ interface AdditiveDetail {
   successMsg: string;
   additiveName: string;
   additiveFunctionality: number;
+  additiveStatus: number;
   additiveProps: {
     additiveDetail: object;
     physicoChemical: object;
@@ -34,6 +35,7 @@ const initialState: AdditiveDetail = {
   successMsg: '',
   additiveName: '',
   additiveFunctionality: 0,
+  additiveStatus: 0,
   additiveProps: {
     additiveDetail: {},
     physicoChemical: {},
@@ -93,6 +95,7 @@ export const additiveDetailSlice = createSlice({
       state.additiveName = action.payload.data.additiveName;
       state.additiveFunctionality = action.payload.data.additiveFunctionality;
       state.additiveProps = action.payload.data;
+      state.additiveStatus = action.payload.additiveStatus;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     additivePropertyInProgress: (state) => {

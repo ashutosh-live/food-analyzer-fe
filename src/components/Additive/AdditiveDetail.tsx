@@ -10,12 +10,14 @@ import ConfirmModal from '../ConfirmModal';
 import { ADDITIVE_MSG } from '../../utils/messages';
 interface AdditiveDetailProps {
   additiveId: number;
-  additiveName: string;
 }
 
-const AdditiveDetail = ({ additiveId, additiveName }: AdditiveDetailProps) => {
+const AdditiveDetail = ({ additiveId }: AdditiveDetailProps) => {
   const dispatch = useAppDispatch();
   const progressStatus = useAppSelector((state) => state.additiveDetail.status);
+  const { additiveStatus, additiveName } = useAppSelector(
+    (state) => state.additiveDetail
+  );
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [isSaveBtnClick, setSaveBtnClick] = useState(false);
   const handleConfirmModal = () => {
@@ -52,18 +54,20 @@ const AdditiveDetail = ({ additiveId, additiveName }: AdditiveDetailProps) => {
             <h1>{additiveName}</h1>
             <div className="rightPanel">
               <ul className="action-btn">
-                <li>
-                  <button
-                    className="btn btnNormal active"
-                    onClick={() => setShowConfirmModel(true)}
-                    disabled={
-                      progressStatus === SERVICE_STATUS.INPROGRESS &&
-                      !isSaveBtnClick
-                    }
-                  >
-                    Mark complete
-                  </button>
-                </li>
+                {additiveStatus != 1 && additiveStatus != 8 && (
+                  <li>
+                    <button
+                      className="btn btnNormal active"
+                      onClick={() => setShowConfirmModel(true)}
+                      disabled={
+                        progressStatus === SERVICE_STATUS.INPROGRESS &&
+                        !isSaveBtnClick
+                      }
+                    >
+                      Mark complete
+                    </button>
+                  </li>
+                )}
               </ul>
             </div>
           </div>
