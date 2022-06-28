@@ -11,6 +11,8 @@ import {
   LookUp,
   TaskFormData,
   GridRow,
+  CreatePlantTask,
+  CreateAdditiveTask,
 } from '../utils/types';
 import { toastNotifyError, toastNotifySucess } from './toast';
 import { getTime } from 'date-fns';
@@ -171,7 +173,7 @@ export const getAdditivesGridData =
     if (!response.status) {
       dispatch(additivesGridDataFailed(response.message));
     } else {
-      dispatch(additivesGridDataSucceeded(response));
+      dispatch(additivesGridDataSucceeded(response.data));
     }
   };
 
@@ -197,15 +199,26 @@ export const createAdditiveTasks =
     taskFormData.selectedRows = selectedRowList;
     taskFormData.dueDate = getTime(taskFormData.dueDate);
 
-    const taskData = {
-      AdditiveId: 0,
-      assignedTo: taskFormData['assignedTo'].value,
-      stage: taskFormData['stage'].value,
-      comment: taskFormData.comment,
-      dueDate: taskFormData.dueDate,
+    const taskData: CreateAdditiveTask = {
+      additiveId: 0,
     };
+    if (taskFormData['assignedTo'].value) {
+      taskData.assignedTo = taskFormData['assignedTo'].value;
+    }
 
-    const taskDataArr = [];
+    if (taskFormData['stage'].value) {
+      taskData.stage = taskFormData['stage'].value;
+    }
+
+    if (taskFormData.dueDate) {
+      taskData.dueDate = taskFormData.dueDate;
+    }
+
+    if (taskFormData.comment) {
+      taskData.comment = taskFormData.comment;
+    }
+
+    const taskDataArr: CreateAdditiveTask[] = [];
     taskFormData.selectedRows.map((rowData: GridRow) => {
       taskDataArr.push({ ...taskData, additiveId: rowData.id });
     });
@@ -213,7 +226,7 @@ export const createAdditiveTasks =
     const response = await AdditiveService.createAdditiveTasks(taskDataArr);
     if (!response.status) {
       dispatch(createTaskFailed(response.message));
-      dispatch(toastNotifyError(response.message));
+      dispatch(toastNotifyError(response.message, response.data));
     } else {
       dispatch(createTaskSucceeded(response.message));
       dispatch(toastNotifySucess(response.message));

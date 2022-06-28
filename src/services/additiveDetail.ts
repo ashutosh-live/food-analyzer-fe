@@ -124,9 +124,60 @@ export const addReplacements = (
         message: error,
       };
     });
-export const getSynonyms = (additiveId: number) =>
-  fetcher(`/additives/synonims/${additiveId}`, {
+export const getPlantExtractionsByPlantPart = (
+  plantId: number,
+  plantPart: number
+) =>
+  fetcher(`/plants/get-plant-extraction/${plantId}/${plantPart}`, {
     method: 'POST',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const getPlantFunctionalitiesByFunctionalityId = (
+  plantId: number,
+  functionality: number
+) =>
+  fetcher(`/plants/get-functionalities-list/${plantId}/${functionality}`, {
+    method: 'POST',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const updateStatus = (additiveId: number) =>
+  fetcher(`/additives/update-status/${additiveId}`, {
+    method: 'PUT',
+    body: JSON.stringify({
+      additiveId: additiveId,
+    }),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const getSynonyms = (additiveId: number) =>
+  fetcher(`/additives/get-synonyms/${additiveId}`, {
+    method: 'GET',
   })
     .then((response) => response.json())
     .then((data) => data)

@@ -1,13 +1,33 @@
 import { Link } from 'react-router-dom';
+import { useAppDispatch, useAppSelector } from '../../hooks';
 import { ADDITIVE_DETAIL_TABS } from '../../utils/constants';
+import { SERVICE_STATUS } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
 import TabPaneGrid from '../TabPaneGrid';
+import { updateAdditiveStatus } from '../../slices/additiveDetail';
+import { useState } from 'react';
+import ConfirmModal from '../ConfirmModal';
 interface AdditiveDetailProps {
   additiveId: number;
   additiveName: string;
 }
 
 const AdditiveDetail = ({ additiveId, additiveName }: AdditiveDetailProps) => {
+  const dispatch = useAppDispatch();
+  const progressStatus = useAppSelector((state) => state.additiveDetail.status);
+  const [isShowConfirmModel, setShowConfirmModel] = useState(false);
+  const [isSaveBtnClick, setSaveBtnClick] = useState(false);
+  const handleConfirmModal = () => {
+    handleMarkComplete();
+  };
+  const handleCancelModal = () => {
+    setShowConfirmModel(false);
+  };
+  const handleMarkComplete = () => {
+    setSaveBtnClick(false);
+    setShowConfirmModel(false);
+    dispatch(updateAdditiveStatus(additiveId));
+  };
   return (
     <>
       <div className="row">
@@ -32,15 +52,16 @@ const AdditiveDetail = ({ additiveId, additiveName }: AdditiveDetailProps) => {
             <div className="rightPanel">
               <ul className="action-btn">
                 <li>
-                  <Link
-                    to="#"
-                    className="active"
-                    onClick={() => {
-                      null;
-                    }}
+                  <button
+                    className="btn btnNormal active"
+                    onClick={() => setShowConfirmModel(true)}
+                    disabled={
+                      progressStatus === SERVICE_STATUS.INPROGRESS &&
+                      !isSaveBtnClick
+                    }
                   >
                     Mark complete
-                  </Link>
+                  </button>
                 </li>
               </ul>
             </div>
@@ -56,8 +77,15 @@ const AdditiveDetail = ({ additiveId, additiveName }: AdditiveDetailProps) => {
           />
         </div>
       </div>
+      {isShowConfirmModel && (
+        <ConfirmModal
+          isShowModal={true}
+          handleCancel={handleCancelModal}
+          handleConfirm={handleConfirmModal}
+          message={`Are you sure you want to Mark Complete ?`}
+        />
+      )}
     </>
   );
 };
-
 export default AdditiveDetail;

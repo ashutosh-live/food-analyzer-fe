@@ -222,7 +222,7 @@ export const PLANT_FUNCTIONALITY_GRID_SETTINGS: GridSettings = {
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     bioActiveCompounds: {
-      label: 'Bio Active Component',
+      label: 'Bio Active Compounds',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     source: {
@@ -276,7 +276,7 @@ export const PLANT_EXTRACTION_GRID_SETTINGS: GridSettings = {
 export const PLANT_DETAIL_TABS: TabPaneSettings = [
   {
     ID: 'physicoChemical',
-    LABELS: ['Physico Chemical', 'Mechanical Properties'],
+    LABELS: ['Physico Chemical & ', 'Mechanical Properties'],
     COMPONENT: PlantPropertiesForm,
     PROPERTIES: PHYSICO_CHEMICAL_PROPERTIES,
   },
@@ -318,8 +318,14 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
   limit: 50,
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
-    currentStatus_Pending: 'btn-pending',
+    currentStatus_ResearchPending: 'btn-pending',
     currentStatus_Unassigned: 'btn-unassigned',
+    currentStatus_ResearchCompleted: 'btn-complete',
+    currentStatus_QualityReviewPending: 'btn-pending',
+    currentStatus_QualityReviewCompleted: 'btn-complete',
+    currentStatus_SupervisorReviewPending: 'btn-pending',
+    currentStatus_SupervisorReviewCompleted: 'btn-complete',
+    currentStatus_ReworkPending: 'btn-rework-pending',
   },
   rowSelectSettingList: [
     {
@@ -352,13 +358,13 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
   ],
   filterList: [
     {
-      id: 'name',
-      label: 'Name',
+      id: 'additiveName',
+      label: 'Additive Name',
       type: GRID_FILTER_TYPE.SEARCH,
     },
     {
       id: 'productCategory',
-      label: 'Product Name',
+      label: 'Product Category',
       type: GRID_FILTER_TYPE.SELECT,
     },
     {
@@ -367,7 +373,7 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       type: GRID_FILTER_TYPE.SELECT,
     },
     {
-      id: 'functionalities',
+      id: 'function',
       label: 'Functionality',
       type: GRID_FILTER_TYPE.SELECT,
     },
@@ -397,14 +403,19 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       type: GRID_FILTER_TYPE.DATE,
     },
     {
-      id: 'replacementCount',
+      id: 'plantReplacement',
       label: 'Replacement Count',
       type: GRID_FILTER_TYPE.SELECT,
     },
+    {
+      id: 'dueDate',
+      label: 'Due Date',
+      type: GRID_FILTER_TYPE.DATE,
+    },
   ],
   gridHeaderMap: {
-    name: {
-      label: 'Name',
+    additiveName: {
+      label: 'Additive Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     productCategory: {
@@ -420,7 +431,7 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     function: {
-      label: 'Functionality',
+      label: 'Function',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     assignedTo: {
@@ -430,6 +441,10 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     lastUpdatedBy: {
       label: 'Last Updated By',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
+    dueDate: {
+      label: 'Due Date',
+      columnType: GRID_COLUMN_TYPE.DATE,
     },
     plantReplacement: {
       label: 'Plant Replacement',
@@ -445,16 +460,16 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     },
   },
   headerKeyList: [
-    'name',
+    'additiveName',
     'productCategory',
     'foodCategory',
     'function',
     'currentStatus',
-    'plantReplacement',
     'assignedTo',
-    'currentComment',
     'lastUpdatedBy',
-    'researcher',
+    'dueDate',
+    'currentComment',
+    'plantReplacement',
   ],
 };
 
@@ -488,7 +503,7 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
   },
   gridHeaderMap: {
     replacementId: {
-      label: 'ID',
+      label: 'Replacement ID',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     plantName: {
@@ -507,33 +522,18 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
       label: 'Functionality',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    explanation: {
-      label: 'Explanation',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
-    bioActiveCompounds: {
-      label: 'Bio Active Component',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
-    source: {
-      label: 'Source',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
-    sourceLink: {
-      label: 'Source Link',
+    preparation: {
+      label: 'Preparation',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
   },
   headerKeyList: [
     'replacementId',
     'plantName',
+    'functionality',
     'plantPart',
     'plantForm',
-    'functionality',
-    'explanation',
-    'bioActiveCompounds',
-    'source',
-    'sourceLink',
+    'preparation',
   ],
 };
 export const ADDITIVE_SYNONYMS_GRID_SETTING: GridSettings = {

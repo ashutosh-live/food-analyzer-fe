@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import {
   clearError,
@@ -15,6 +15,9 @@ import { SERVICE_STATUS } from '../../utils/types';
 
 const VerifyOtp = () => {
   const errorMsg = useAppSelector((state) => state.password.errorMsg);
+  const passwordErrors = useAppSelector(
+    (state) => state.password.passwordErrors || {}
+  );
   const passwordStatus = useAppSelector((state) => state.password.status);
   const email = useAppSelector((state) => state.password.email);
   const dispatch = useAppDispatch();
@@ -32,6 +35,19 @@ const VerifyOtp = () => {
     newPassword: '',
     confirmPassword: '',
   });
+
+  useEffect(() => {
+    dispatch(clearError());
+  }, []);
+
+  useEffect(() => {
+    Object.keys(passwordErrors).map((key) => {
+      setResetPasswordError((prev) => ({
+        ...prev,
+        [passwordErrors[key].param]: passwordErrors[key].msg,
+      }));
+    });
+  }, [passwordErrors]);
 
   const onInputPasswordChange = (
     event: React.ChangeEvent<HTMLInputElement>

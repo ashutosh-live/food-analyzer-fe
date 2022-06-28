@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import Select from 'react-select';
@@ -6,16 +6,18 @@ import Select from 'react-select';
 import DataGrid from '../DataGrid';
 import ImageLoader from '../ImageLoader';
 
-import type { GridRow, GridCell } from '../../utils/types';
+import { GridRow, GridCell, GridData, SERVICE_STATUS } from '../../utils/types';
 import { PLANT_FUNCTIONALITY_GRID_SETTINGS } from '../../utils/constants';
 import {
   getPlantFunctionalities,
   savePlantFuncationlity,
   updatePlantFuncationlity,
 } from '../../slices/plantDetail';
+import ConfirmModal from '../ConfirmModal';
 
 interface FunctionlitiesProp {
   plantId: number;
+  plantFunctionalities: GridData;
 }
 
 const getEditFuncFormData = (
@@ -30,20 +32,27 @@ const getEditFuncFormData = (
     {}
   );
 
-const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
+const PlantFunctionalities = ({
+  plantId,
+  plantFunctionalities,
+}: FunctionlitiesProp) => {
   const dispatch = useAppDispatch();
+  const progressStatus = useAppSelector((state) => state.plantDetail.status);
+  const functionalityRef = useRef<HTMLDivElement>(null);
 
-  const {
-    plantFunctionalities,
-    plantFunctionalitiesLookup,
-    plantPartsLookUp,
-    sourceLookup,
-  } = useAppSelector((state) => state.plantDetail);
+  const { plantFunctionalitiesLookup, plantPartsLookUp, sourceLookup } =
+    useAppSelector((state) => state.plantDetail);
   const [showAddFunctionality, setShowAddFunctionality] = useState(false);
   const [functionalityFormData, setFunctionalityFormData] = useState(
     getEditFuncFormData()
   );
   const [plantFunctionlityId, setPlantFunctionlityId] = useState(0);
+  const [valueChange, setValueChange] = useState(false);
+
+  const [functionalityError, setFunctionalityError] = useState(false);
+  const [plantPartError, setPlantPartError] = useState(false);
+  const [isFunctionalityButton, setFunctionalityButton] = useState(false);
+  const [isShowConfirmModel, setShowConfirmModel] = useState(false);
 
   const handleToggle = () => {
     setShowAddFunctionality(!showAddFunctionality);
@@ -51,6 +60,9 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
     setPlantFunctionlityId(0);
     setFunctionalityError(false);
     setPlantPartError(false);
+    setFunctionalityButton(false);
+    setShowConfirmModel(false);
+    setValueChange(false);
   };
 
   const handleEditClick = (rowItem: GridRow) => {
@@ -59,6 +71,9 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
     setFunctionalityFormData(getEditFuncFormData(rowItem.data));
     setFunctionalityError(false);
     setPlantPartError(false);
+    setValueChange(false);
+    functionalityRef.current !== null &&
+      functionalityRef.current.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleSelectChange = (
@@ -69,6 +84,7 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
       ...functionalityFormData,
       [selectID]: selectedOption.value,
     });
+    setValueChange(true);
     selectID === 'functionality' && setFunctionalityError(false);
     selectID === 'plantPart' && setPlantPartError(false);
   };
@@ -79,10 +95,20 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
       ...functionalityFormData,
       [event.currentTarget.name]: event.currentTarget.value,
     });
+    setValueChange(true);
   };
 
-  const [functionalityError, setFunctionalityError] = useState(false);
-  const [plantPartError, setPlantPartError] = useState(false);
+  const handleConfirmModal = () => {
+    handleToggle();
+  };
+  const handleCancelModal = () => {
+    setShowConfirmModel(false);
+  };
+
+  const handleOnCancel = () => {
+    valueChange && setShowConfirmModel(true);
+    !valueChange && handleToggle();
+  };
   const validateFunctionality = () => {
     const updatedPlantFunctionalityStatus =
       !functionalityFormData || !functionalityFormData.functionality;
@@ -94,6 +120,7 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
     setPlantPartError(updatedPlantPartStatus);
 
     if (!updatedPlantFunctionalityStatus && !updatedPlantPartStatus) {
+      setFunctionalityButton(true);
       plantFunctionlityId ? updateFunctionality() : savePlantFunctionality();
     }
   };
@@ -125,163 +152,189 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
   };
 
   return (
-    <div className="row">
-      <div className="plantsParts-container">
-        <div className="add-functionalities">
-          <div className="small-title">
-            <h2>Functionalities</h2>
-            {!showAddFunctionality && (
-              <Link to="#" className="addBtn" onClick={handleToggle}>
-                <span>
-                  <ImageLoader className="imgFirst img-fluid" name="plus.svg" />
-                  <ImageLoader
-                    className="imghover img-fluid"
-                    name="plus-green.svg"
-                  />
-                </span>
-              </Link>
-            )}
-          </div>
-          {showAddFunctionality && (
-            <div className="formListing-block">
-              <div className="formSection-New">
-                <ul className="formListing">
-                  <li>
-                    <label htmlFor="functionality">Functionality *</label>
-                    <strong>
-                      <Select
-                        name="functionality"
-                        options={plantFunctionalitiesLookup}
-                        onChange={(selectedOption) =>
-                          handleSelectChange('functionality', selectedOption)
-                        }
-                        value={plantFunctionalitiesLookup.find(
-                          (obj) =>
-                            obj.value === functionalityFormData.functionality
+    <>
+      <div ref={functionalityRef} className="row">
+        <div className="plantsParts-container">
+          <div className="add-functionalities">
+            <div className="small-title">
+              <h2>Functionalities</h2>
+              {!showAddFunctionality && (
+                <Link to="#" className="addBtn" onClick={handleToggle}>
+                  <span>
+                    <ImageLoader
+                      className="imgFirst img-fluid"
+                      name="plus.svg"
+                    />
+                    <ImageLoader
+                      className="imghover img-fluid"
+                      name="plus-green.svg"
+                    />
+                  </span>
+                </Link>
+              )}
+            </div>
+            {showAddFunctionality && (
+              <div className="formListing-block">
+                <div className="formSection-New">
+                  <ul className="formListing">
+                    <li>
+                      <label htmlFor="functionality">Functionality *</label>
+                      <strong>
+                        <Select
+                          name="functionality"
+                          options={plantFunctionalitiesLookup}
+                          onChange={(selectedOption) =>
+                            handleSelectChange('functionality', selectedOption)
+                          }
+                          value={plantFunctionalitiesLookup.find(
+                            (obj) =>
+                              obj.value === functionalityFormData.functionality
+                          )}
+                        />
+                        {functionalityError && (
+                          <p className="error-msz">
+                            Please select functionality
+                          </p>
                         )}
-                      />
-                      {functionalityError && (
-                        <p className="error-msz">Please select functionality</p>
-                      )}
-                    </strong>
-                  </li>
-                  <li>
-                    <label htmlFor="plantPart">Plant Part *</label>
-                    <strong>
-                      <Select
-                        name="plantPart"
-                        options={plantPartsLookUp}
-                        onChange={(selectedOption) =>
-                          handleSelectChange('plantPart', selectedOption)
-                        }
-                        value={plantPartsLookUp.filter(
-                          (obj) => obj.value === functionalityFormData.plantPart
+                      </strong>
+                    </li>
+                    <li>
+                      <label htmlFor="plantPart">Plant Part *</label>
+                      <strong>
+                        <Select
+                          name="plantPart"
+                          options={plantPartsLookUp}
+                          onChange={(selectedOption) =>
+                            handleSelectChange('plantPart', selectedOption)
+                          }
+                          value={plantPartsLookUp.filter(
+                            (obj) =>
+                              obj.value === functionalityFormData.plantPart
+                          )}
+                        />
+                        {plantPartError && (
+                          <p className="error-msz">Please select plant part</p>
                         )}
-                      />
-                      {plantPartError && (
-                        <p className="error-msz">Please select plant part</p>
-                      )}
-                    </strong>
-                  </li>
-                  <li>
-                    <label htmlFor="source">Source</label>
-                    <strong>
-                      <Select
-                        name="source"
-                        options={sourceLookup}
-                        onChange={(selectedOption) =>
-                          handleSelectChange('source', selectedOption)
-                        }
-                        value={sourceLookup.filter(
-                          (obj) => obj.value === functionalityFormData.source
-                        )}
-                      />
-                    </strong>
-                  </li>
-                  <li>
-                    <label htmlFor="sourceLink">Source link</label>
-                    <strong>
-                      <input
-                        type="text"
-                        name="sourceLink"
-                        defaultValue={functionalityFormData?.sourceLink || ''}
-                        onChange={handleFormChange}
-                      />
-                    </strong>
-                  </li>
-                  <li className="topAlign">
-                    <label className="lineHeight" htmlFor="bioActiveCompounds">
-                      Bio Active
-                      <br />
-                      Compounds
-                    </label>
-                    <strong>
-                      <textarea
-                        name="bioActiveCompounds"
-                        value={functionalityFormData?.bioActiveCompounds || ''}
-                        onChange={handleFormChange}
-                      ></textarea>
-                    </strong>
-                  </li>
-                  <li className="topAlign">
-                    <label htmlFor="explanation">Explanation</label>
-                    <strong>
-                      <textarea
-                        name="explanation"
-                        value={functionalityFormData?.explanation || ''}
-                        onChange={handleFormChange}
-                      ></textarea>
-                    </strong>
-                  </li>
+                      </strong>
+                    </li>
+                    <li>
+                      <label htmlFor="source">Source</label>
+                      <strong>
+                        <Select
+                          name="source"
+                          options={sourceLookup}
+                          onChange={(selectedOption) =>
+                            handleSelectChange('source', selectedOption)
+                          }
+                          value={sourceLookup.filter(
+                            (obj) => obj.value === functionalityFormData.source
+                          )}
+                        />
+                      </strong>
+                    </li>
+                    <li>
+                      <label htmlFor="sourceLink">Source link</label>
+                      <strong>
+                        <input
+                          type="text"
+                          name="sourceLink"
+                          defaultValue={functionalityFormData?.sourceLink || ''}
+                          onChange={handleFormChange}
+                        />
+                      </strong>
+                    </li>
+                    <li className="topAlign">
+                      <label
+                        className="lineHeight"
+                        htmlFor="bioActiveCompounds"
+                      >
+                        Bio Active
+                        <br />
+                        Compounds
+                      </label>
+                      <strong>
+                        <textarea
+                          name="bioActiveCompounds"
+                          value={
+                            functionalityFormData?.bioActiveCompounds || ''
+                          }
+                          onChange={handleFormChange}
+                        ></textarea>
+                      </strong>
+                    </li>
+                    <li className="topAlign">
+                      <label htmlFor="explanation">Explanation</label>
+                      <strong>
+                        <textarea
+                          name="explanation"
+                          value={functionalityFormData?.explanation || ''}
+                          onChange={handleFormChange}
+                        ></textarea>
+                      </strong>
+                    </li>
 
-                  <li className="topAlign">
-                    <label htmlFor="comment">Comment</label>
-                    <strong>
-                      <textarea
-                        name="comment"
-                        value={functionalityFormData?.comment || ''}
-                        onChange={handleFormChange}
-                      ></textarea>
-                    </strong>
+                    <li className="topAlign">
+                      <label htmlFor="comment">Comment</label>
+                      <strong>
+                        <textarea
+                          name="comment"
+                          value={functionalityFormData?.comment || ''}
+                          onChange={handleFormChange}
+                        ></textarea>
+                      </strong>
+                    </li>
+                  </ul>
+                </div>
+                <ul className="action-btn">
+                  <li>
+                    <button className="btn btnNormal" onClick={handleOnCancel}>
+                      Cancel
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      className="active btn btnNormal"
+                      onClick={validateFunctionality}
+                      disabled={
+                        progressStatus === SERVICE_STATUS.INPROGRESS &&
+                        isFunctionalityButton
+                      }
+                    >
+                      {plantFunctionlityId
+                        ? 'Save Functionality'
+                        : 'Add Functionality'}
+                    </button>
                   </li>
                 </ul>
               </div>
-              <ul className="action-btn">
-                <li>
-                  <Link to="#" onClick={handleToggle}>
-                    Cancel
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="#"
-                    className="active"
-                    onClick={validateFunctionality}
-                  >
-                    {plantFunctionlityId
-                      ? 'Save Functionality'
-                      : 'Add Functionality'}
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          )}
+            )}
 
-          <DataGrid
-            dataGridSettings={{
-              ...PLANT_FUNCTIONALITY_GRID_SETTINGS,
-              limit: plantFunctionalities.totalResultCount,
-              showResult: false,
-            }}
-            gridData={{
-              ...plantFunctionalities,
-              totalResultCount: plantFunctionalities.totalResultCount,
-            }}
-            onRowEdit={handleEditClick}
-          />
+            <DataGrid
+              dataGridSettings={{
+                ...PLANT_FUNCTIONALITY_GRID_SETTINGS,
+                limit: plantFunctionalities.totalResultCount,
+                showResult: false,
+              }}
+              gridData={{
+                ...plantFunctionalities,
+                totalResultCount: plantFunctionalities.totalResultCount,
+              }}
+              onRowEdit={handleEditClick}
+            />
+          </div>
         </div>
       </div>
-    </div>
+      {isShowConfirmModel && (
+        <ConfirmModal
+          isShowModal={true}
+          handleCancel={handleCancelModal}
+          handleConfirm={handleConfirmModal}
+          message={
+            'Are you sure you want to leave? Unsaved changes may be lost.'
+          }
+        />
+      )}
+    </>
   );
 };
 export default PlantFunctionalities;

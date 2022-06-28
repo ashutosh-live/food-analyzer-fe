@@ -80,7 +80,7 @@ export const plantStagesLookUp = () =>
 //   return { status: true, ...data };
 // };
 export const assignedToLookUp = () =>
-  fetcher(`/plants/assinged-to-list`, {
+  fetcher(`/plants/assigned-to-list`, {
     method: 'GET',
   })
     .then((response) => response.json())

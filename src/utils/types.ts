@@ -133,12 +133,13 @@ export interface PlantData {
 
 export interface PlantFunctionality {
   functionality: number;
-  plantPart: number;
   explanation?: string;
   bioActiveCompounds?: string;
+  plantPart: number;
   source?: number;
   sourceLink?: string;
   comment?: string;
+  plantId?: number;
 }
 
 export interface PlantExtraction {
@@ -201,4 +202,17 @@ export interface AdditiveData {
   maxLevel?: string;
   comments?: string;
   remarks?: string;
+}
+export interface CreateAdditiveTask {
+  dueDate?: Date | number;
+  assignedTo?: number | string;
+  stage?: number | string;
+  comment?: '';
+  additiveId: number | string;
+}
+export interface ErrorOject {
+  location: string;
+  msg: string;
+  param: string;
+  value: string | number;
 }

@@ -24,7 +24,6 @@ const PlantReplacement = ({
   const { replacementGridData } = useAppSelector(
     (state) => state.additiveDetail
   );
-
   const handleInputChange = (newValue: string) => {
     newValue.replace(/\W/g, '');
   };
@@ -37,13 +36,15 @@ const PlantReplacement = ({
 
   const loadOptions = useCallback(
     debounce((inputValue: string, callback: any) => {
-      getAsyncOptions(inputValue).then((options) => callback(options));
+      getAsyncOptions(inputValue, functionality).then((options) =>
+        callback(options)
+      );
     }, 500),
-    []
+    [functionality]
   );
 
-  const getAsyncOptions = (inputValue: string) =>
-    getPlantReplacementSuggestions(inputValue, functionality).then(
+  const getAsyncOptions = (inputValue: string, functionalityId: number) =>
+    getPlantReplacementSuggestions(inputValue, functionalityId).then(
       (response) => response.data
     );
   return (
@@ -51,7 +52,7 @@ const PlantReplacement = ({
       <div className="additivesContanier plantsParts-container">
         <div className="plantReplacement-Block">
           <div className="filterSection">
-            <h2>Search Plant Replacement</h2>
+            <h2>Search Plant</h2>
             <div className="main-search">
               <AsyncSelect
                 cacheOptions
@@ -83,7 +84,9 @@ const PlantReplacement = ({
             setSelectedValue={setSelectedValue}
           />
         )}
-        <h2>Prior Replacements</h2>
+        <div className="subHeading">
+          <h2>Prior Replacements</h2>
+        </div>
         <DataGrid
           dataGridSettings={{
             ...ADDITIVE_REPLACEMENT_GRID_SETTINGS,

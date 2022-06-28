@@ -24,16 +24,18 @@ const getBubbles = (dataList: GridData) => {
 
 interface PlantPropertiesProps {
   plantId: number;
+  plantExtractions?: GridData;
   setExtractionID?: (extractionID: number) => void;
 }
 
 const PlantProperties = ({
   plantId,
+  plantExtractions,
   setExtractionID,
 }: PlantPropertiesProps) => {
-  const plantExtractions = useAppSelector(
-    (state) => state.plantDetail.plantExtractions
-  );
+  // const plantExtractions = useAppSelector(
+  //   (state) => state.plantDetail.plantExtractions
+  // );
   const {
     primaryBubbleList: initialPrimaryBubbleList,
     bubbles: initialBubbles,

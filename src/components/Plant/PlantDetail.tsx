@@ -16,6 +16,7 @@ import { PlantData, SERVICE_STATUS } from '../../utils/types';
 import ImageSlider from '../ImageSlider';
 import { toastNotifyError } from '../../slices/toast';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
+import ConfirmModal from '../ConfirmModal';
 
 interface PlantDetailProps {
   plantId: number;
@@ -42,8 +43,15 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
     getPlantFormData(plantsData)
   );
   const [commonNameError, setCommonNameError] = useState('');
-  const [isSaveSpinner, setSaveSpinner] = useState(false);
+  const [isSaveBtnClick, setSaveBtnClick] = useState(false);
+  const [isShowConfirmModel, setShowConfirmModel] = useState(false);
 
+  const handleConfirmModal = () => {
+    markComplete();
+  };
+  const handleCancelModal = () => {
+    setShowConfirmModel(false);
+  };
   useEffect(() => {
     setPlantsFormData(getPlantFormData(plantsData));
   }, [plantsData]);
@@ -72,7 +80,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
 
   //Function to update plant details
   const saveRecord = () => {
-    setSaveSpinner(true);
+    setSaveBtnClick(true);
     if (commonNameError === '') {
       dispatch(savePlantData(plantsFormData, plantId));
     }
@@ -131,7 +139,8 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
   };
 
   const markComplete = () => {
-    setSaveSpinner(false);
+    setSaveBtnClick(false);
+    setShowConfirmModel(false);
     dispatch(updatePlantStatus(plantId));
   };
   if (!plantsData || !plantsData.commonName) return <div />;
@@ -164,10 +173,10 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                     <li>
                       <button
                         className="btn btnNormal"
-                        onClick={markComplete}
+                        onClick={() => setShowConfirmModel(true)}
                         disabled={
                           progressStatus === SERVICE_STATUS.INPROGRESS &&
-                          !isSaveSpinner
+                          !isSaveBtnClick
                         }
                       >
                         Mark complete
@@ -181,7 +190,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                     onClick={saveRecord}
                     disabled={
                       progressStatus === SERVICE_STATUS.INPROGRESS &&
-                      isSaveSpinner
+                      isSaveBtnClick
                     }
                   >
                     Save record
@@ -299,7 +308,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
             </ul>
             <ul className="plantsSection colBig">
               <li>
-                <label htmlFor="edibleUse">Editable uses</label>
+                <label htmlFor="edibleUse">Edible uses</label>
                 <span>
                   <input
                     type="text"
@@ -310,7 +319,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                 </span>
               </li>
               <li>
-                <label htmlFor="edibleParts">Editable parts</label>
+                <label htmlFor="edibleParts">Edible parts</label>
                 <span>
                   <input
                     type="text"
@@ -353,6 +362,14 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
           handleClose={() => setShowModal(false)}
           handleDeleteImage={handleDeleteImage}
           handleDefaultImageChange={handleDefaultImageChange}
+        />
+      )}
+      {isShowConfirmModel && (
+        <ConfirmModal
+          isShowModal={true}
+          handleCancel={handleCancelModal}
+          handleConfirm={handleConfirmModal}
+          message={`Are you sure you want to Mark Complete ?`}
         />
       )}
     </>

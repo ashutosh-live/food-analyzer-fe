@@ -128,7 +128,7 @@
                     position: absolute;
                     top: -10px;
                     right: -10px;
-                    z-index:1;
+                    z-index:0;
                 }
 
                 &:hover {
@@ -553,26 +553,18 @@
 .filter-listing {
     float: left;
     width: 100%;
-    margin-bottom: 40px;
-
+    margin-bottom:30px;
     .filterType {
         padding: 0px;
         width: 100%;
         margin: 0px;
-        float: left;
-        display: -webkit-box;
-        display: -moz-box;
-        display: -ms-flexbox;
-        display: -moz-flex;
-        display: -webkit-flex;
-        display: flex;
-
+        float: left;    
         li {
             float: left;
             margin-right: 1%;
-            width: 14%;
+            width: 15.83%;
             position: relative;
-
+            margin-bottom:15px;
             &.bigCol {
                 width: 25%;
                 position: relative;
@@ -590,8 +582,10 @@
                     -moz-transform: translate(-50%, -50%);
                 }
             }
-
-            &:last-child {
+            &:nth-child(6){
+                margin-right: 0px;
+            }
+            &:last-child{
                 margin-right: 0px;
             }
 
@@ -639,24 +633,20 @@
                 background-color: #ffffff !important;
                 outline: none !important;
                 max-width: inherit !important;
-
                 @media screen and (max-width:1600px) {
                     font-size: 0.85rem !important;
                 }
-
                 @media screen and (max-width:1440px) {
                     height: 44px !important;
                     min-height: 44px !important;
-                    font-size: 0.813rem !important;
+                    font-size: 0.85rem !important;
                 }
-
                 @media screen and (max-width:1366px) {
-                    font-size: 0.75rem !important;
+                    font-size: 0.8rem !important;
                 }
-
                 @media screen and (max-width:1280px) {
-                    font-size: 0.7rem !important;
-                }
+                    font-size: 0.7.5rem !important;
+                }                   
             }
 
             .css-1wy0on6 {
@@ -814,17 +804,17 @@
                 }
 
                 @media screen and (max-width:1440px) {
-                    font-size: 0.813rem !important;
+                    font-size: 0.85rem !important;
                     height: 44px;
                     padding: 5px 10px;
                 }
 
                 @media screen and (max-width:1366px) {
-                    font-size: 0.75rem !important;
+                    font-size: 0.8rem !important;
                 }
 
                 @media screen and (max-width:1280px) {
-                    font-size: 0.7rem !important;
+                    font-size: 0.7.5rem !important;
                 }
 
                 &:last-child {
@@ -910,7 +900,10 @@
 .table-wrapper {
     float: left;
     width: 100%;
-
+    min-height: 280px;
+    @media screen and (max-width:1600px) {
+        min-height: 220px;  
+    }
     .table-title {
         display: -webkit-box;
         display: -moz-box;
@@ -977,8 +970,7 @@
         margin-bottom: 25px;
         color: #212529;
         vertical-align: top;
-        border-color: #dee2e6;
-
+        border-color: #dee2e6;        
         thead {
             tr {
                 th {
@@ -1204,13 +1196,16 @@
                         display: inline-block;
                         text-align: center;
                         padding:0 10px!important;
+                        max-width: 120px;
                         @media screen and (max-width:1440px) {
                             font-size:11px;   
                             padding: 0 8px !important;
+                            max-width: 110px;
                         }
                         @media screen and (max-width:1280px) {
                             font-size:10px;   
                             padding: 0 7px !important;
+                            max-width: 100px;
                         }
                     }
                     .btn-rework-pending{
@@ -1225,19 +1220,24 @@
                         display: inline-block;
                         text-align: center;
                         padding:0 10px!important;
+                        max-width: 120px;
                         @media screen and (max-width:1440px) {
                             font-size:11px;   
                             padding: 0 8px !important;
+                            max-width: 110px;
                         }
                         @media screen and (max-width:1280px) {
                             font-size:10px;   
                             padding: 0 7px !important;
+                            max-width: 100px;
                         }
                     }
 
                     .btn-pending {
                         height: 28px;                        
                         border-radius: 8px;
+                        -webkit-border-radius: 8px;
+                        -moz-border-radius: 8px;
                         background-color: #FFF7F5;
                         color: #FF6D3A;
                         font-size: 12px;
@@ -1247,13 +1247,16 @@
                         display: inline-block;
                         text-align: center;
                         padding:0 10px!important;
+                        max-width: 120px;
                         @media screen and (max-width:1440px) {
                             font-size:11px;   
                             padding: 0 8px !important;
+                            max-width: 110px;
                         }
                         @media screen and (max-width:1280px) {
                             font-size:10px;   
                             padding: 0 7px !important;
+                            max-width: 100px;
                         }
                     }
 
@@ -1269,13 +1272,16 @@
                         display: inline-block;
                         text-align: center;
                         padding:0 10px!important;
+                        max-width: 120px;
                         @media screen and (max-width:1440px) {
                             font-size:11px;   
                             padding: 0 8px !important;
+                            max-width: 110px;
                         }
                         @media screen and (max-width:1280px) {
                             font-size:10px;   
                             padding: 0 7px !important;
+                            max-width: 100px;
                         }
                     }
 

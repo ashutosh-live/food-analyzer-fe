@@ -304,6 +304,7 @@ export const savePlantExtraction =
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
     extractionFormData.plantId = plantId;
     const response = await PlantDetailService.savePlantExtraction(
       extractionFormData
@@ -436,6 +437,7 @@ export const savePlantFuncationlity =
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
     functionalityFormData.plantId = plantId;
     const response = await PlantDetailService.savePlantFunctionality(
       functionalityFormData
@@ -457,6 +459,7 @@ export const updatePlantExtraction =
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
     const response = await PlantDetailService.updatePlantExtraction(
       extractionFormData,
       plantExtractionId
@@ -479,6 +482,7 @@ export const updatePlantFuncationlity =
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
     if (!functionalityFormData.source) {
       delete functionalityFormData.source;
     }
@@ -579,6 +583,7 @@ export const updatePlantProp =
     );
     if (!response.status) {
       dispatch(plantPropertyFailed(response.message));
+      dispatch(toastNotifyError(response.message, response.data));
     } else {
       dispatch(plantPropertySucceeded());
       callback();
@@ -587,7 +592,7 @@ export const updatePlantProp =
 
 export const updatePlantStatus =
   (plantId: number) => async (dispatch: AppDispatch) => {
-    dispatch(plantPropertyInProgress());
+    dispatch(inProgress());
     const response = await PlantDetailService.updateStatus(plantId);
     if (!response.status) {
       dispatch(updatePlantStatusFailed(response.message));

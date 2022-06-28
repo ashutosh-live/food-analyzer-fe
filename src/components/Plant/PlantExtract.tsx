@@ -1,20 +1,22 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import Select from 'react-select';
 
 import DataGrid from '../DataGrid';
 import ImageLoader from '../ImageLoader';
-import { GridCell, GridRow } from '../../utils/types';
+import { GridCell, GridRow, GridData, SERVICE_STATUS } from '../../utils/types';
 import {
   getPlantExtractions,
   savePlantExtraction,
   updatePlantExtraction,
 } from '../../slices/plantDetail';
 import { PLANT_EXTRACTION_GRID_SETTINGS } from '../../utils/constants';
+import ConfirmModal from '../ConfirmModal';
 
 interface PlantExtractProp {
   plantId: number;
+  plantExtractions: GridData;
 }
 const getEditExtractionFormData = (
   plantFuncRow: Record<string, GridCell> | undefined = {}
@@ -28,12 +30,12 @@ const getEditExtractionFormData = (
     {}
   );
 
-const PlantExtract = ({ plantId }: PlantExtractProp) => {
+const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
   const dispatch = useAppDispatch();
+  const progressStatus = useAppSelector((state) => state.plantDetail.status);
+  const extractRef = useRef<HTMLDivElement>(null);
 
-  const { plantExtractions, plantPartsLookUp } = useAppSelector(
-    (state) => state.plantDetail
-  );
+  const { plantPartsLookUp } = useAppSelector((state) => state.plantDetail);
   const [plantFormLookUp, setPlantFormLookUp] = useState([]);
   const [extractionFormData, setExtractionFormData] = useState(
     getEditExtractionFormData()
@@ -44,7 +46,16 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
   const [plantFormError, setPlantFormError] = useState(false);
   const [plantPartError, setPlantPartError] = useState(false);
   const [preparationError, setPreparationError] = useState(false);
+  const [isExtractButton, setExtractButton] = useState(false);
+  const [isShowConfirmModel, setShowConfirmModel] = useState(false);
+  const [valueChange, setValueChange] = useState(false);
 
+  const handleConfirmModal = () => {
+    handleToggle();
+  };
+  const handleCancelModal = () => {
+    setShowConfirmModel(false);
+  };
   const handleToggle = () => {
     setShowAddExtraction(!showAddExtraction);
     setExtractionFormData({});
@@ -52,6 +63,8 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
     setPlantFormError(false);
     setPlantPartError(false);
     setPreparationError(false);
+    setShowConfirmModel(false);
+    setValueChange(false);
   };
 
   const handleEditClick = (rowItem: GridRow) => {
@@ -67,22 +80,32 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
     setPlantFormError(false);
     setPlantPartError(false);
     setPreparationError(false);
+    setValueChange(false);
+    extractRef.current !== null &&
+      extractRef.current.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleSelectChange = (
     selectID: string,
     selectedOption: { value: string; label: string; forms: [] }
   ) => {
-    setExtractionFormData({
-      ...extractionFormData,
-      [selectID]: selectedOption.value,
-    });
     if (selectID === 'plantPart') {
+      setPlantPartError(false);
       setPlantFormLookUp(selectedOption.forms);
-      setPlantFormError(true);
+      setExtractionFormData({
+        ...extractionFormData,
+        [selectID]: selectedOption.value,
+        ['plantForm']: '',
+      });
+      setValueChange(true);
+    } else if (selectID === 'plantForm') {
+      setExtractionFormData({
+        ...extractionFormData,
+        [selectID]: selectedOption.value,
+      });
+      setValueChange(true);
+      setPlantFormError(false);
     }
-    selectID === 'plantForm' && setPlantFormError(false);
-    selectID === 'plantPart' && setPlantPartError(false);
   };
   const handleFormChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -94,6 +117,7 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
       ...extractionFormData,
       [event.currentTarget.name]: event.currentTarget.value,
     });
+    setValueChange(true);
   };
 
   // Save-Update Plant Functionality
@@ -123,11 +147,11 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
   };
 
   const validateExtraction = () => {
-    const updatedPlantFormStatus =
-      !extractionFormData || !extractionFormData.plantForm;
     const updatedPlantPartStatus = !!(
       !extractionFormData || !extractionFormData.plantPart
     );
+    const updatedPlantFormStatus =
+      !extractionFormData || !extractionFormData.plantForm;
     const updatedPreparationStatus = !!(
       !extractionFormData || !extractionFormData.preparation
     );
@@ -140,116 +164,146 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
       !updatedPlantPartStatus &&
       !updatedPreparationStatus
     ) {
+      setExtractButton(true);
       plantExtractionId ? updateExtraction() : saveExtraction();
     }
   };
+  //Cancel Click
+  const handleOnCancel = () => {
+    valueChange && setShowConfirmModel(true);
+    !valueChange && handleToggle();
+  };
   return (
-    <div className="row">
-      <div className="plantsParts-container">
-        <div className="add-functionalities">
-          <div className="small-title">
-            <h2>Preparations</h2>
-            {!showAddExtraction && (
-              <Link to="#" className="addBtn" onClick={handleToggle}>
-                <span>
-                  <ImageLoader className="imgFirst img-fluid" name="plus.svg" />
-                  <ImageLoader
-                    className="imghover img-fluid"
-                    name="plus-green.svg"
-                  />
-                </span>
-              </Link>
-            )}
-          </div>
-          {showAddExtraction && (
-            <div className="formListing-block">
-              <div className="formSection-New">
-                <ul className="formListing">
-                  <li>
-                    <label htmlFor="plantPart">Plant Part *</label>
-                    <strong>
-                      <Select
-                        name="plantPart"
-                        options={plantPartsLookUp}
-                        onChange={(selectedOption) =>
-                          handleSelectChange('plantPart', selectedOption)
-                        }
-                        value={plantPartsLookUp.filter(
-                          (obj) => obj.value === extractionFormData.plantPart
+    <>
+      <div className="row" ref={extractRef}>
+        <div className="plantsParts-container">
+          <div className="add-functionalities">
+            <div className="small-title">
+              <h2>Preparations</h2>
+              {!showAddExtraction && (
+                <Link to="#" className="addBtn" onClick={handleToggle}>
+                  <span>
+                    <ImageLoader
+                      className="imgFirst img-fluid"
+                      name="plus.svg"
+                    />
+                    <ImageLoader
+                      className="imghover img-fluid"
+                      name="plus-green.svg"
+                    />
+                  </span>
+                </Link>
+              )}
+            </div>
+            {showAddExtraction && (
+              <div className="formListing-block">
+                <div className="formSection-New">
+                  <ul className="formListing">
+                    <li>
+                      <label htmlFor="plantPart">Plant Part *</label>
+                      <strong>
+                        <Select
+                          name="plantPart"
+                          options={plantPartsLookUp}
+                          onChange={(selectedOption) =>
+                            handleSelectChange('plantPart', selectedOption)
+                          }
+                          value={plantPartsLookUp.filter(
+                            (obj) => obj.value === extractionFormData.plantPart
+                          )}
+                        />
+                        {plantPartError && (
+                          <p className="error-msz">Please select plant part</p>
                         )}
-                      />
-                      {plantPartError && (
-                        <p className="error-msz">Please select plant part</p>
-                      )}
-                    </strong>
-                  </li>
+                      </strong>
+                    </li>
 
+                    <li>
+                      <label htmlFor="plantForm">Plant Form *</label>
+                      <strong>
+                        <Select
+                          name="plantForm"
+                          options={plantFormLookUp}
+                          onChange={(selectedOption) =>
+                            handleSelectChange('plantForm', selectedOption)
+                          }
+                          value={
+                            plantFormLookUp &&
+                            plantFormLookUp.filter(
+                              (obj) =>
+                                obj.value === extractionFormData.plantForm
+                            )
+                          }
+                        />
+                        {plantFormError && (
+                          <p className="error-msz"> Please select form</p>
+                        )}
+                      </strong>
+                    </li>
+                    <li className="fullCol topAlign">
+                      <label htmlFor="preparation">Preparation *</label>
+                      <strong>
+                        <textarea
+                          name="preparation"
+                          value={extractionFormData?.preparation || ''}
+                          onChange={handleFormChange}
+                        ></textarea>
+                        {preparationError && (
+                          <p className="error-msz">Please enter preparation</p>
+                        )}
+                      </strong>
+                    </li>
+                  </ul>
+                </div>
+                <ul className="action-btn">
                   <li>
-                    <label htmlFor="plantForm">Plant Form *</label>
-                    <strong>
-                      <Select
-                        name="plantForm"
-                        options={plantFormLookUp}
-                        onChange={(selectedOption) =>
-                          handleSelectChange('plantForm', selectedOption)
-                        }
-                        value={
-                          plantFormLookUp &&
-                          plantFormLookUp.filter(
-                            (obj) => obj.value === extractionFormData.plantForm
-                          )
-                        }
-                      />
-                      {plantFormError && (
-                        <p className="error-msz"> Please select form</p>
-                      )}
-                    </strong>
+                    <button className="btn btnNormal" onClick={handleOnCancel}>
+                      Cancel
+                    </button>
                   </li>
-                  <li className="fullCol topAlign">
-                    <label htmlFor="preparation">Preparation *</label>
-                    <strong>
-                      <textarea
-                        name="preparation"
-                        value={extractionFormData?.preparation || ''}
-                        onChange={handleFormChange}
-                      ></textarea>
-                      {preparationError && (
-                        <p className="error-msz">Please enter preparation</p>
-                      )}
-                    </strong>
+                  <li>
+                    <button
+                      className="active btn btnNormal"
+                      onClick={validateExtraction}
+                      disabled={
+                        progressStatus === SERVICE_STATUS.INPROGRESS &&
+                        isExtractButton
+                      }
+                    >
+                      {plantExtractionId
+                        ? 'Save Preparation'
+                        : 'Add Preparation'}
+                    </button>
                   </li>
                 </ul>
               </div>
-              <ul className="action-btn">
-                <li>
-                  <Link to="#" onClick={handleToggle}>
-                    Cancel
-                  </Link>
-                </li>
-                <li>
-                  <Link to="#" className="active" onClick={validateExtraction}>
-                    {plantExtractionId ? 'Save Preparation' : 'Add Preparation'}
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          )}
+            )}
 
-          <DataGrid
-            dataGridSettings={{
-              ...PLANT_EXTRACTION_GRID_SETTINGS,
-              limit: plantExtractions.totalResultCount,
-              showResult: false,
-            }}
-            gridData={{
-              ...plantExtractions,
-              totalResultCount: plantExtractions.totalResultCount,
-            }}
-            onRowEdit={handleEditClick}
-          />
+            <DataGrid
+              dataGridSettings={{
+                ...PLANT_EXTRACTION_GRID_SETTINGS,
+                showResult: false,
+              }}
+              gridData={{
+                ...plantExtractions,
+                totalResultCount: plantExtractions.totalResultCount,
+              }}
+              onRowEdit={handleEditClick}
+            />
+          </div>
         </div>
       </div>
-    </div>
+      {isShowConfirmModel && (
+        <ConfirmModal
+          isShowModal={true}
+          handleCancel={handleCancelModal}
+          handleConfirm={handleConfirmModal}
+          message={
+            'Are you sure you want to leave? Unsaved changes may be lost.'
+          }
+        />
+      )}
+    </>
   );
 };
 export default PlantExtract;
