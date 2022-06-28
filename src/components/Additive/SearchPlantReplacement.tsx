@@ -128,7 +128,11 @@ const SearchPlantReplacement = ({
             plantExtractions={plantExtractions}
             setExtractionID={setExtractionID}
           />
-          <div>No Data found</div>
+          <div className="dateNotFound">
+            <h1>
+              No Data Found <Link to="#">Click Here To Add</Link>
+            </h1>
+          </div>
         </>
       )}
       {additiveId > 0 && plantFunctionalityId > 0 && extractionID > 0 && (
