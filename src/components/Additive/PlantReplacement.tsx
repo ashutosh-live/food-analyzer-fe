@@ -20,7 +20,9 @@ const PlantReplacement = ({
 }: PlantReplacementProps) => {
   const [plantId, setPlantId] = useState(0);
   const [plantName, setPlantName] = useState('');
-  const [selectedValue, setSelectedValue] = useState('');
+  const [selectedValue, setSelectedValue] = useState({});
+  const [extractionID, setExtractionID] = useState(0);
+  const [plantFunctionalityId, setPlantFunctionalityId] = useState(0);
   const { replacementGridData } = useAppSelector(
     (state) => state.additiveDetail
   );
@@ -32,6 +34,8 @@ const PlantReplacement = ({
     setPlantId(+selectedOption.value);
     setPlantName(selectedOption.label);
     setSelectedValue(selectedOption);
+    setExtractionID(0);
+    setPlantFunctionalityId(0);
   };
 
   const loadOptions = useCallback(
@@ -82,6 +86,10 @@ const PlantReplacement = ({
             functionality={functionality}
             setPlantId={setPlantId}
             setSelectedValue={setSelectedValue}
+            extractionID={extractionID}
+            setExtractionID={setExtractionID}
+            plantFunctionalityId={plantFunctionalityId}
+            setPlantFunctionalityId={setPlantFunctionalityId}
           />
         )}
         <div className="subHeading">

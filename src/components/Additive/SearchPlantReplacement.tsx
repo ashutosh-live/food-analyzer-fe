@@ -18,22 +18,28 @@ interface SearchPlantReplacementProps {
   plantId: number;
   plantName: string;
   functionality: number;
+  plantFunctionalityId: number;
+  extractionID: number;
   setPlantId: (plantId: number) => void;
   setSelectedValue: (inputText: string) => void;
+  setExtractionID: (extractionID: number) => void;
+  setPlantFunctionalityId: (plantFunctionalityId: number) => void;
 }
 const SearchPlantReplacement = ({
   additiveId,
   plantId,
   plantName,
   functionality,
+  plantFunctionalityId,
+  extractionID,
   setPlantId,
   setSelectedValue,
+  setExtractionID,
+  setPlantFunctionalityId,
 }: SearchPlantReplacementProps) => {
   const dispatch = useAppDispatch();
-  const [showProperties, setShowProperties] = useState(false);
-
-  const [extractionID, setExtractionID] = useState(0);
-  const [plantFunctionalityId, setPlantFunctionalityId] = useState(0);
+  //const [extractionID, setExtractionID] = useState(0);
+  //const [plantFunctionalityId, setPlantFunctionalityId] = useState(0);
   const [activeRowId, setActiveRowId] = useState('');
 
   useEffect(() => {
@@ -48,9 +54,8 @@ const SearchPlantReplacement = ({
   const handleRowClick = (rowItem: GridRow) => {
     const plantPart: any = rowItem.data?.plantPart?.value;
     setActiveRowId(rowItem.id);
-    setPlantFunctionalityId(rowItem.id);
+    setPlantFunctionalityId(+rowItem.id);
     dispatch(getPlantExtractionsByPlantPart(plantId, +plantPart));
-    setShowProperties(true);
   };
 
   const handleAddReplacement = () => {
@@ -78,6 +83,11 @@ const SearchPlantReplacement = ({
             <li>
               <Link
                 to="#"
+                className={
+                  plantId > 0 && plantFunctionalityId == 0 && extractionID == 0
+                    ? 'active'
+                    : ''
+                }
                 onClick={() => {
                   setPlantId(0);
                   setSelectedValue('');
@@ -121,19 +131,22 @@ const SearchPlantReplacement = ({
           </div>
         </div>
       </div>
-      {showProperties && (
-        <>
-          <PlantProperties
-            plantId={plantId}
-            plantExtractions={plantExtractions}
-            setExtractionID={setExtractionID}
-          />
-          <div className="dateNotFound">
-            <h1>
-              No Data Found <Link to="#">Click Here To Add</Link>
-            </h1>
-          </div>
-        </>
+      {plantExtractions && plantExtractions.totalResultCount > 0 && (
+        <PlantProperties
+          plantId={plantId}
+          plantExtractions={plantExtractions}
+          setExtractionID={setExtractionID}
+        />
+      )}
+      {plantExtractions && plantExtractions.totalResultCount == 0 && (
+        <div className="dateNotFound">
+          <h1>
+            No Data Found{' '}
+            <Link to={`/plants/${plantId}`} target="_blank" className="active">
+              Click Here To Add
+            </Link>
+          </h1>
+        </div>
       )}
       {additiveId > 0 && plantFunctionalityId > 0 && extractionID > 0 && (
         <div className="table-title btnRight">

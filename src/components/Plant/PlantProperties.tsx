@@ -73,16 +73,17 @@ const PlantProperties = ({
   };
 
   if (!plantExtractions?.rowList || plantExtractions?.rowList.length < 1)
-    return (
-      <>
-        <div className="dateNotFound">
-          <h1>
-            No Data Found <Link to="#">Click Here To Add</Link>
-          </h1>
-        </div>  
-        <div />
-      </>
-    );
+    return <div />;
+  // return (
+  //   <>
+  //     <div className="dateNotFound">
+  //       <h1>
+  //         No Data Found <Link to="#">Click Here To Add</Link>
+  //       </h1>
+  //     </div>
+  //     <div />
+  //   </>
+  // );
 
   return (
     <div className="row">
