@@ -29,7 +29,6 @@ export const getLanguageLookUp = () => {
   return { status: true, ...data };
 };
 
-
 export const getAdditiveProperties = (additiveId: number, params: object) =>
   fetcher(`/additives/properties/${additiveId}`, {
     method: 'POST',

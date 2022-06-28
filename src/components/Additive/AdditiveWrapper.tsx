@@ -27,14 +27,13 @@ const AdditiveWrapper = () => {
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);
-  const { additiveName, additiveFunctionality } = useAppSelector(
+  const { additiveFunctionality } = useAppSelector(
     (state) => state.additiveDetail
   );
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
-        <AdditiveDetail additiveId={additiveId} additiveName={additiveName} />
-        <AdditiveSynonyms additiveId={additiveId} />
+        <AdditiveDetail additiveId={additiveId} />
         <PlantReplacement
           additiveId={additiveId}
           functionality={additiveFunctionality}

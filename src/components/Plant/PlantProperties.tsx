@@ -26,12 +26,14 @@ interface PlantPropertiesProps {
   plantId: number;
   plantExtractions?: GridData;
   setExtractionID?: (extractionID: number) => void;
+  readOnly?: boolean;
 }
 
 const PlantProperties = ({
   plantId,
   plantExtractions,
   setExtractionID,
+  readOnly,
 }: PlantPropertiesProps) => {
   // const plantExtractions = useAppSelector(
   //   (state) => state.plantDetail.plantExtractions
@@ -74,6 +76,16 @@ const PlantProperties = ({
 
   if (!plantExtractions?.rowList || plantExtractions?.rowList.length < 1)
     return <div />;
+  // return (
+  //   <>
+  //     <div className="dateNotFound">
+  //       <h1>
+  //         No Data Found <Link to="#">Click Here To Add</Link>
+  //       </h1>
+  //     </div>
+  //     <div />
+  //   </>
+  // );
 
   return (
     <div className="row">
@@ -132,6 +144,7 @@ const PlantProperties = ({
           activeTab="physicoChemical"
           dataID={plantId}
           plantExtractionId={secondaryBubble}
+          readOnly={readOnly}
         />
       </div>
     </div>

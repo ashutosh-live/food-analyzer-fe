@@ -11,8 +11,6 @@ import {
 } from '../utils/types';
 import { toastNotifyError, toastNotifySucess } from './toast';
 
-//import { PhysicoChemical } from '../utils/plantProperties';
-
 // Define a type for the slice state
 interface AdditiveDetail {
   status: SERVICE_STATUS;
@@ -20,6 +18,7 @@ interface AdditiveDetail {
   successMsg: string;
   additiveName: string;
   additiveFunctionality: number;
+  additiveStatus: number;
   additiveProps: {
     additiveDetail: object;
     physicoChemical: object;
@@ -41,6 +40,7 @@ const initialState: AdditiveDetail = {
   successMsg: '',
   additiveName: '',
   additiveFunctionality: 0,
+  additiveStatus: 0,
   additiveProps: {
     additiveDetail: {},
     physicoChemical: {},
@@ -102,6 +102,7 @@ export const additiveDetailSlice = createSlice({
       state.additiveName = action.payload.data.additiveName;
       state.additiveFunctionality = action.payload.data.additiveFunctionality;
       state.additiveProps = action.payload.data;
+      state.additiveStatus = action.payload.additiveStatus;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     additivePropertyInProgress: (state) => {
@@ -201,6 +202,24 @@ export const additiveDetailSlice = createSlice({
       state.languagesLookUp = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+     // Save Plant Functionality
+     saveSynonymsFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    saveSynonymsSucceeded: (state) => {
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+     // Update Plant Functionality
+     updateSynonymsFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    updateSynonymsSucceeded: (state) => {
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 export const {
@@ -235,6 +254,10 @@ export const {
   updateAdditiveStatusSucceeded,
   getLanguagesFailed,
   getLanguagesSucceeded,
+  saveSynonymsFailed,
+  saveSynonymsSucceeded,
+  updateSynonymsSucceeded,
+  updateSynonymsFailed,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -416,7 +439,7 @@ export const updateSynonyms =
       dispatch(toastNotifyError(response.message));
     } else {
       dispatch(succeeded(response.message));
-      dispatch(updateSynonymsFailed(response.message));
+      dispatch(updateSynonymsSucceeded(response.message));
       callback();
       dispatch(toastNotifySucess(response.message));
     }
@@ -435,7 +458,7 @@ export const saveSynonyms =
       dispatch(saveSynonymsFailed(response.message));
       dispatch(toastNotifyError(response.message));
     } else {
-      dispatch(saveSynonymsFailed());
+      dispatch(updateSynonymsSucceeded());
       callback();
       dispatch(toastNotifySucess(response.message));
     }

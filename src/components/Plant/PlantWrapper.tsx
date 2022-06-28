@@ -53,6 +53,7 @@ const PlantWrapper = () => {
         <PlantProperties
           plantId={plantId}
           plantExtractions={plantExtractions}
+          readOnly={false}
         />
       </div>
     </section>

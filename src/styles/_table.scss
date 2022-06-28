@@ -899,11 +899,7 @@
 
 .table-wrapper {
     float: left;
-    width: 100%;
-    min-height: 280px;
-    @media screen and (max-width:1600px) {
-        min-height: 220px;  
-    }
+    width: 100%;    
     .table-title {
         display: -webkit-box;
         display: -moz-box;
@@ -1395,9 +1391,46 @@
         }
     }
 }
-
+.dateNotFound{
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -moz-flex;
+    display: -webkit-flex;
+    display: flex;
+    justify-content: center;
+    align-items: self-start;
+    margin: 15px 0;
+    h1{
+        color: #262726;        
+        margin: 0px;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        line-height: 24px;
+        background: #fff;
+        padding: 13px 35px;
+        border-radius: 65px;
+        -webkit-border-radius: 65px;
+        -moz-border-radius: 65px;
+        box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+        -moz-box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+        -webkit-box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+        a{
+            color: #262726;
+            font-size: 16px;
+            &:hover{
+                color:#7FB541;
+            }
+        }
+    }
+}
 #plant-dashboard-data-grid {
     .table-wrapper {
+        min-height: 280px;
+        @media screen and (max-width:1600px) {
+            min-height: 220px;  
+        }
         .table-formating {   
             table-layout: fixed;                 
             thead th, tbody td{                               
@@ -1860,6 +1893,10 @@
 
 #additive-dashboard-data-grid{
     .table-wrapper {
+        min-height: 280px;
+        @media screen and (max-width:1600px) {
+            min-height: 220px;  
+        }
         .table-formating {  
             table-layout: fixed;          
             thead th, tbody td{ 
