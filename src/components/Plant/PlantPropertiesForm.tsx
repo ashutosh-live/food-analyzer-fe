@@ -10,7 +10,7 @@ interface TabPaneProps {
   tabProps: Record<string, string>[];
   dataID: number;
   plantExtractionId: number;
-  readOnly: boolean
+  readOnly: boolean;
 }
 
 const PlantPropertiesForm = ({
@@ -111,7 +111,7 @@ const PlantPropertiesForm = ({
                   value={tabPropsValues[ID] || ''}
                   onChange={(e) => handleChange(e, ID)}
                   onBlur={(e) => handleBlur(e, ID)}
-                  readOnly
+                  readOnly={readOnly}
                 ></textarea>
               )}
               {Type === 'number' && (
