@@ -38,8 +38,6 @@ const SearchPlantReplacement = ({
   setPlantFunctionalityId,
 }: SearchPlantReplacementProps) => {
   const dispatch = useAppDispatch();
-  //const [extractionID, setExtractionID] = useState(0);
-  //const [plantFunctionalityId, setPlantFunctionalityId] = useState(0);
   const [activeRowId, setActiveRowId] = useState('');
 
   useEffect(() => {
@@ -54,6 +52,7 @@ const SearchPlantReplacement = ({
   const handleRowClick = (rowItem: GridRow) => {
     const plantPart: any = rowItem.data?.plantPart?.value;
     setActiveRowId(rowItem.id);
+    setExtractionID(0);
     setPlantFunctionalityId(+rowItem.id);
     dispatch(getPlantExtractionsByPlantPart(plantId, +plantPart));
   };
@@ -65,6 +64,8 @@ const SearchPlantReplacement = ({
           dispatch(getReplacementGridData(additiveId));
           setPlantId(0);
           setSelectedValue('');
+          setExtractionID(0);
+          setPlantFunctionalityId(0);
         })
       );
     }
@@ -77,6 +78,7 @@ const SearchPlantReplacement = ({
             {plantName}
           </Link>
         </h3>
+        {/* {plantFunctionalityId} -- {extractionID} */}
         <div className="rightbtn-Section">
           <ul className="action-btn">
             <li>
