@@ -102,7 +102,7 @@ export const additiveDetailSlice = createSlice({
       state.additiveName = action.payload.data.additiveName;
       state.additiveFunctionality = action.payload.data.additiveFunctionality;
       state.additiveProps = action.payload.data;
-      state.additiveStatus = action.payload.additiveStatus;
+      state.additiveStatus = action.payload.data.additiveStatus;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     additivePropertyInProgress: (state) => {
