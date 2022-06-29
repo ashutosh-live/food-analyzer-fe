@@ -536,3 +536,17 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
     'preparation',
   ],
 };
+export const ADDITIVE_SYNONYMS_GRID_SETTING: GridSettings = {
+  dataGridID: 'additive-synonyms-data-grid',
+  gridHeaderMap: {
+    synonyms: {
+      label: 'Synonyms',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    languageString: {
+      label: 'Language',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+  },
+  headerKeyList: ['synonyms', 'languageString'],
+};

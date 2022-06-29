@@ -216,3 +216,7 @@ export interface ErrorOject {
   param: string;
   value: string | number;
 }
+export interface AddtiveSynonymData {
+  synonyms: string;
+  language: number[];
+}

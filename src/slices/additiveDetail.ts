@@ -3,10 +3,13 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as AdditiveDetailService from '../services/additiveDetail';
 
-import { GridData, LookUp, SERVICE_STATUS } from '../utils/types';
+import {
+  AddtiveSynonymData,
+  GridData,
+  LookUp,
+  SERVICE_STATUS,
+} from '../utils/types';
 import { toastNotifyError, toastNotifySucess } from './toast';
-
-//import { PhysicoChemical } from '../utils/plantProperties';
 
 // Define a type for the slice state
 interface AdditiveDetail {
@@ -24,8 +27,10 @@ interface AdditiveDetail {
   productCategoryLookUp: LookUp[];
   foodCategoryLookUp: LookUp[];
   replacementGridData: GridData;
+  synonymsGridData: GridData;
   plantExtractions: GridData;
   plantFunctionalities: GridData;
+  languagesLookUp: LookUp[];
 }
 
 // Define the initial state using that type
@@ -44,8 +49,10 @@ const initialState: AdditiveDetail = {
   productCategoryLookUp: [],
   foodCategoryLookUp: [],
   replacementGridData: {},
+  synonymsGridData: {},
   plantExtractions: {},
   plantFunctionalities: {},
+  languagesLookUp: [],
 };
 
 export const additiveDetailSlice = createSlice({
@@ -71,16 +78,16 @@ export const additiveDetailSlice = createSlice({
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
-    getProductCategoryLookUpFailed: (state, action: PayloadAction<[]>) => {
-      state.productCategoryLookUp = action.payload;
+    getProductCategoryLookUpFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     getProductCategoryLookUpSucceeded: (state, action: PayloadAction<[]>) => {
       state.productCategoryLookUp = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
-    getFoodCategoryLookUpFailed: (state, action: PayloadAction<[]>) => {
-      state.foodCategoryLookUp = action.payload;
+    getFoodCategoryLookUpFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     getFoodCategoryLookUpSucceeded: (state, action: PayloadAction<[]>) => {
@@ -141,6 +148,20 @@ export const additiveDetailSlice = createSlice({
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
+    getSynonymsInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
+    getSynonymsSucceeded: (state, action) => {
+      state.synonymsGridData = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getSynonymsFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.synonymsGridData = {};
+      state.status = SERVICE_STATUS.FAILED;
+    },
     // Get Plant Extractions
     getExtractionsFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
@@ -173,6 +194,32 @@ export const additiveDetailSlice = createSlice({
       state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    getLanguagesFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    getLanguagesSucceeded: (state, action: PayloadAction<[]>) => {
+      state.languagesLookUp = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    // Save Plant Functionality
+    saveSynonymsFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    saveSynonymsSucceeded: (state) => {
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    // Update Plant Functionality
+    updateSynonymsFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    updateSynonymsSucceeded: (state) => {
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 export const {
@@ -196,12 +243,21 @@ export const {
   addReplacementsInProgress,
   addReplacementsSucceeded,
   addReplacementsFailed,
+  getSynonymsInProgress,
+  getSynonymsFailed,
+  getSynonymsSucceeded,
   getExtractionsFailed,
   getExtractionsSucceeded,
   getFunctionalitiesFailed,
   getFunctionalitiesSucceeded,
   updateAdditiveStatusFailed,
   updateAdditiveStatusSucceeded,
+  getLanguagesFailed,
+  getLanguagesSucceeded,
+  saveSynonymsFailed,
+  saveSynonymsSucceeded,
+  updateSynonymsSucceeded,
+  updateSynonymsFailed,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -237,7 +293,6 @@ export const getTabPropsValues =
       additiveId,
       params
     );
-    console.log(response.data);
     if (!response.status) {
       dispatch(getPropsValueFailed(response.message));
     } else {
@@ -305,7 +360,6 @@ export const addReplacement =
       callback();
     }
   };
-
 // Get Plant Functionalties by Functionality ID
 export const getPlantFunctionalitiesByFunctionality =
   (plantId: number, functionality: number) => async (dispatch: AppDispatch) => {
@@ -344,6 +398,91 @@ export const updateAdditiveStatus =
       dispatch(toastNotifyError(response.message));
     } else {
       dispatch(updateAdditiveStatusSucceeded());
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
+// Get Plant getSynonyms
+export const getLanguagesLookUp = () => async (dispatch: AppDispatch) => {
+  const response = await AdditiveDetailService.getLanguageLookUp();
+  if (!response.status) {
+    dispatch(getLanguagesFailed(response.message));
+  } else {
+    dispatch(getLanguagesSucceeded(response.data));
+  }
+};
+
+export const getSynonyms =
+  (additiveId: number) => async (dispatch: AppDispatch) => {
+    dispatch(getSynonymsInProgress());
+    const response = await AdditiveDetailService.getSynonyms(additiveId);
+    if (!response.status) {
+      dispatch(getSynonymsFailed(response.message));
+    } else {
+      dispatch(getSynonymsSucceeded(response.data));
+    }
+  };
+export const updateSynonyms =
+  (
+    synonymFormData: { language: object | number; synonyms: string },
+    additiveSynonymId: number,
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const synonymData: AddtiveSynonymData = {
+      language: [],
+      synonyms: synonymFormData.synonyms,
+    };
+    if (Array.isArray(synonymFormData.language)) {
+      synonymFormData.language.map((rowData: LookUp) => {
+        synonymData.language.push(+rowData.value);
+      });
+    } else {
+      synonymData.language.push(+synonymFormData.language);
+    }
+    const response = await AdditiveDetailService.updateSynonyms(
+      synonymData,
+      additiveSynonymId
+    );
+    if (!response.status) {
+      dispatch(updateSynonymsFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(succeeded(response.message));
+      dispatch(updateSynonymsSucceeded());
+      callback();
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
+export const saveSynonyms =
+  (
+    synonymFormData: { language: object | number; synonyms: string },
+    additiveId: number,
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const synonymData: AddtiveSynonymData = {
+      language: [],
+      synonyms: synonymFormData.synonyms,
+    };
+    if (Array.isArray(synonymFormData.language)) {
+      synonymFormData.language.map((rowData: LookUp) => {
+        synonymData.language.push(+rowData.value);
+      });
+    } else {
+      synonymData.language.push(+synonymFormData.language);
+    }
+    const response = await AdditiveDetailService.saveSynonyms(
+      additiveId,
+      synonymData
+    );
+    if (!response.status) {
+      dispatch(saveSynonymsFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(updateSynonymsSucceeded());
+      callback();
       dispatch(toastNotifySucess(response.message));
     }
   };
