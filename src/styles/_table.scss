@@ -2081,6 +2081,78 @@
         }
     }
 }
+#additive-synonyms-data-grid{
+    .table-wrapper {
+        .table-formating {
+            table-layout: fixed;
+            thead th, tbody td{                
+                &:nth-child(1) {
+                    width: 150px;
+                    text-align: left;                        
+                    @media screen and (max-width:1680px){
+                        width: 140px;
+                    }                                                
+                    @media screen and (max-width:1366px){
+                        width: 130px;
+                    }
+                    @media screen and (max-width:1280px){
+                        width: 120px;
+                    }
+                }                    
+                &:nth-child(2) {
+                    width:1410px;   
+                    @media screen and (max-width:1680px){                                                            
+                        width:1200px;
+                    }
+                    @media screen and (max-width:1600px){                                                            
+                        width:1120px;
+                    }
+                    @media screen and (max-width:1440px){                                                            
+                        width:1000px;
+                    }
+                    @media screen and (max-width:1366px){                                                            
+                        width:960px;
+                    } 
+                    @media screen and (max-width:1280px){                                                            
+                        width:900px;
+                    }                                     
+                }
+                &:last-child {
+                    width:259px;
+                    @media screen and (max-width:1680px) {
+                        width:239px;
+                    }
+                    @media screen and (max-width:1440px) {
+                        width:199px;
+                    } 
+                    @media screen and (max-width:1366px) {
+                        width:175px;
+                    }
+                    @media screen and (max-width:1280px) {
+                        width:159px;
+                    }                                     
+                }                
+            }
+            tbody {
+                tr{
+                    td {
+                        div {
+                            white-space: nowrap;
+                            overflow: hidden;
+                            text-overflow: ellipsis;
+                            padding-right: 15px;
+                        }                                            
+                    }
+                    &:hover{
+                        td{
+                            background: #e9effa;
+                        }   
+                    }
+                }
+            }
+        }
+    }
+}
 .additivesContanier{    
     #plant-functionality-data-grid{
         .table-wrapper {
@@ -2230,6 +2302,133 @@
             }
         }
     }
+    #additive-replacement-data-grid{
+        .table-wrapper {
+            .table-formating {
+                table-layout: fixed;
+                thead th, tbody td{                
+                    &:nth-child(1) {
+                        width: 150px;
+                        text-align: left;                        
+                        @media screen and (max-width:1680px){
+                            width: 140px;
+                        }                                                
+                        @media screen and (max-width:1366px){
+                            width: 130px;
+                        }
+                        @media screen and (max-width:1280px){
+                            width: 120px;
+                        }                      
+                    }
+                    &:nth-child(2) {
+                        width:350px;
+                        @media screen and (max-width:1680px) {
+                            width:300px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width:280px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width:260px;
+                        } 
+                        @media screen and (max-width:1366px) {
+                            width:250px;
+                        }
+                        @media screen and (max-width:1280px) {
+                            width:230px;
+                        }                                                                       
+                    }
+                    &:nth-child(3) {
+                        width:350px;
+                        @media screen and (max-width:1680px) {
+                            width:300px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width:280px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width:260px;
+                        } 
+                        @media screen and (max-width:1366px) {
+                            width:250px;
+                        }  
+                        @media screen and (max-width:1280px) {
+                            width:230px;
+                        }                       
+                    }
+
+                    &:nth-child(4) {
+                        width:350px;
+                        @media screen and (max-width:1680px) {
+                            width:300px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width:280px;
+                        } 
+                        @media screen and (max-width:1440px) {
+                            width:240px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width:230px;
+                        } 
+                        @media screen and (max-width:1280px) {
+                            width:220px;
+                        }                                            
+                    }
+                    &:nth-child(5) {
+                        width:350px;
+                        @media screen and (max-width:1680px) {
+                            width:300px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width:280px;
+                        } 
+                        @media screen and (max-width:1440px) {
+                            width:240px;
+                        } 
+                        @media screen and (max-width:1366px) {
+                            width:230px;
+                        } 
+                        @media screen and (max-width:1280px) {
+                            width:220px;
+                        }                                             
+                    }                    
+                    &:last-child {
+                        width:269px;
+                        @media screen and (max-width:1680px) {
+                            width:239px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width:199px;
+                        } 
+                        @media screen and (max-width:1366px) {
+                            width:175px;
+                        }
+                        @media screen and (max-width:1280px) {
+                            width:159px;
+                        }                                                
+                    }                
+                }
+                tbody {
+                    tr{
+                        td {
+                            div {
+                                white-space: nowrap;
+                                overflow: hidden;
+                                text-overflow: ellipsis;
+                                padding-right: 15px;
+                            }                                            
+                        }
+                        &:hover{
+                            td{
+                                background: #e9effa;
+                            }   
+                        }
+                    }
+                }
+            }
+        }
+    }    
     #plant-extraction-data-grid {
         .table-wrapper {
             .table-formating {
