@@ -36,8 +36,8 @@
           }
         ]
       },
-      "replacementCount": {
-        "status": [
+      "currentStatus": {
+        "options": [
           {
             "value": 1,
             "label": "Active"

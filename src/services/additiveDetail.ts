@@ -1,4 +1,5 @@
 import { fetcher } from '.';
+import { AddtiveSynonym } from '../utils/types';
 
 export const getAdditiveDetail = (additiveId: number) =>
   fetcher(`/additive/detail/${additiveId}`, {
@@ -23,6 +24,27 @@ export const getFoodCategoriesLookUp = () => {
   const data = require('../mock-data/foodCategoryLookUp.json');
   return { status: true, ...data };
 };
+
+// export const getLanguageLookUp = () => {
+//   const data = require('../mock-data/languageLookUp.json');
+//   return { status: true, ...data };
+// };
+
+export const getLanguageLookUp = () =>
+  fetcher(`/additives/language-list`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+
 export const getAdditiveProperties = (additiveId: number, params: object) =>
   fetcher(`/additives/properties/${additiveId}`, {
     method: 'POST',
@@ -164,6 +186,58 @@ export const updateStatus = (additiveId: number) =>
     body: JSON.stringify({
       additiveId: additiveId,
     }),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const getSynonyms = (additiveId: number) =>
+  fetcher(`/additives/get-synonyms/${additiveId}`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const updateSynonyms = (
+  functionalityFormData: object,
+  additiveSynonymId: number
+) =>
+  fetcher(`/additives/synonyms/${additiveSynonymId}`, {
+    method: 'PUT',
+    body: JSON.stringify(functionalityFormData),
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const saveSynonyms = (
+  additiveId: number,
+  functionalityFormData: object
+) =>
+  fetcher(`/additives/synonyms/${additiveId}`, {
+    method: 'POST',
+    body: JSON.stringify(functionalityFormData),
   })
     .then((response) => response.json())
     .then((data) => data)

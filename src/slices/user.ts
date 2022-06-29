@@ -77,9 +77,9 @@ export const {
 // can be dispatched like a regular action: `dispatch(incrementAsync(10))`. This
 // will call the thunk with the `dispatch` function as the first argument. Async
 // code can then be executed and other actions can be dispatched
-export const getPlantFilters = () => async (dispatch: AppDispatch) => {
+export const getUsersFilters = () => async (dispatch: AppDispatch) => {
   dispatch(usersFilterOptionsInProgress());
-  const response = await UserService.plantsFilterOptions();
+  const response = await UserService.usersFilterOptions();
   if (!response.status || !response.data) {
     dispatch(usersFilterOptionsFailed(response.message));
   } else {
@@ -87,12 +87,14 @@ export const getPlantFilters = () => async (dispatch: AppDispatch) => {
   }
 };
 
-export const getPlantsGridData = (filters) => async (dispatch: AppDispatch) => {
+export const getUsersGridData = (filters) => async (dispatch: AppDispatch) => {
   dispatch(usersGridDataInProgress());
-  const response = await UserService.plantsGridData(filters);
+  const response = await UserService.usersGridData(filters);
+  console.log(response);
   if (!response.status) {
     dispatch(usersGridDataFailed(response.message));
   } else {
+    console.log(response.data);
     dispatch(usersGridDataSucceeded(response.data));
   }
 };

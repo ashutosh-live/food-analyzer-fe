@@ -5,10 +5,13 @@ import { useEffect } from 'react';
 
 import {
   getReplacementGridData,
+  getSynonyms,
   getTabPropsValues,
+  getLanguagesLookUp,
 } from '../../slices/additiveDetail';
 import PlantReplacement from './PlantReplacement';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
+import AdditiveSynonyms from './AdditiveSynonyms';
 
 const AdditiveWrapper = () => {
   const dispatch = useAppDispatch();
@@ -17,8 +20,10 @@ const AdditiveWrapper = () => {
     (async () => {
       dispatch(showOverlay());
       dispatch(getTabPropsValues('additiveDetail', additiveId));
+      await dispatch(getSynonyms(additiveId));
       await dispatch(getReplacementGridData(additiveId));
       dispatch(hideOverlay());
+      dispatch(getLanguagesLookUp());
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);
@@ -29,6 +34,7 @@ const AdditiveWrapper = () => {
     <section className="middle-wrapper">
       <div className="container-fluid">
         <AdditiveDetail additiveId={additiveId} />
+        <AdditiveSynonyms additiveId={additiveId} />
         <PlantReplacement
           additiveId={additiveId}
           functionality={additiveFunctionality}

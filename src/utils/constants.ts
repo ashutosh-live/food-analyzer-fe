@@ -541,20 +541,14 @@ export const USER_GRID_SETTINGS: GridSettings = {
   dataGridID: 'user-dashboard-data-grid',
   limit: 50,
   stylesMap: {
-    currentStatus_Completed: 'btn-complete',
-    currentStatus_ResearchPending: 'btn-pending',
-    currentStatus_Unassigned: 'btn-unassigned',
-    currentStatus_ResearchCompleted: 'btn-complete',
-    currentStatus_QualityReviewPending: 'btn-pending',
-    currentStatus_QualityReviewCompleted: 'btn-complete',
-    currentStatus_SupervisorReviewPending: 'btn-pending',
-    currentStatus_SupervisorReviewCompleted: 'btn-complete',
-    currentStatus_ReworkPending: 'btn-rework-pending',
+    status_Active: 'btn-complete',
+    status_Inactive: 'btn-pending',
+    status_Deleted: 'btn-rework-pending',
   },
   rowSelectSettingList: [
     {
       id: 'status',
-      label: 'Change Status',
+      label: 'Status',
       type: GRID_FILTER_TYPE.SELECT,
       iconMap: { unSelected: 'status.svg', selected: 'status-green.svg' },
     },
@@ -592,13 +586,17 @@ export const USER_GRID_SETTINGS: GridSettings = {
     },
   ],
   gridHeaderMap: {
-    commonName: {
+    name: {
       label: 'Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
       sortable: false,
     },
-    scientificName: {
+    email: {
       label: 'Email',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    phoneNo: {
+      label: 'Phone',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     status: {
@@ -614,17 +612,27 @@ export const USER_GRID_SETTINGS: GridSettings = {
       columnType: GRID_COLUMN_TYPE.CUSTOM,
       sortKey: 'lastUpdatedBy',
     },
-    createdDate: {
-      label: 'Created Date',
-      columnType: GRID_COLUMN_TYPE.DATE,
-    },
   },
   headerKeyList: [
-    'Name',
-    'Email',
-    'Status',
-    'Role',
+    'name',
+    'email',
+    'phoneNo',
+    'status',
+    'role',
     'lastUpdatedBy',
-    'createdDate',
   ],
+};
+export const ADDITIVE_SYNONYMS_GRID_SETTING: GridSettings = {
+  dataGridID: 'additive-synonyms-data-grid',
+  gridHeaderMap: {
+    synonyms: {
+      label: 'Synonyms',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    languageString: {
+      label: 'Language',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+  },
+  headerKeyList: ['synonyms', 'languageString'],
 };
