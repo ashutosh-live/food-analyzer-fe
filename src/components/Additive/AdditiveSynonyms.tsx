@@ -16,23 +16,20 @@ import { ADDITIVE_MSG } from '../../utils/messages';
 interface AdditiveSynonymsProp {
   additiveId: number;
 }
-const getEditSynonymFormData = () => ({
-  language: [],
-  synonyms: '',
-});
 
-// const getEditSynonymFormData = (
-//   plantFuncRow: Record<string, GridCell> | undefined = {}
-// ) => {
-//   Object.keys(plantFuncRow).reduce(
-//     (acc, rowCellKey) => ({
-//       ...acc,
-//       [rowCellKey]:
-//         plantFuncRow[rowCellKey].label || plantFuncRow[rowCellKey].value,
-//     }),
-//     {}
-//   );
-// };
+const getEditSynonymFormData = (
+  plantFuncRow: Record<string, GridCell> | undefined = {}
+) =>
+  Object.keys(plantFuncRow).reduce(
+    (acc, rowCellKey) => ({
+      ...acc,
+      [rowCellKey]:
+        plantFuncRow[rowCellKey].label ||
+        plantFuncRow[rowCellKey].value ||
+        plantFuncRow[rowCellKey],
+    }),
+    {}
+  );
 
 const AdditiveSynonyms = ({ additiveId }: AdditiveSynonymsProp) => {
   const dispatch = useAppDispatch();
@@ -52,20 +49,16 @@ const AdditiveSynonyms = ({ additiveId }: AdditiveSynonymsProp) => {
 
   const handleToggle = () => {
     setShowAddSynonyms(!showAddSynonyms);
-    setSynonymFormData(getEditSynonymFormData());
+    setSynonymFormData({});
     setSelectedLanguages([]);
     setAdditiveSynonymId(0);
   };
 
   const handleEditClick = (rowItem: GridRow) => {
+    setSynonymFormData(getEditSynonymFormData(rowItem.data));
     setShowAddSynonyms(true);
     setAdditiveSynonymId(+rowItem.id);
     setSelectedLanguages(rowItem.data.languageSet);
-    setSynonymFormData({
-      ...synonymFormData,
-      ['language']: rowItem.data.languageSet,
-      ['synonyms']: rowItem.data.synonyms.label,
-    });
   };
 
   const handleSelectChange = (

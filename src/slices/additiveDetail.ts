@@ -431,7 +431,6 @@ export const updateSynonyms =
   ) =>
   async (dispatch: AppDispatch) => {
     dispatch(inProgress());
-
     const response = await AdditiveDetailService.updateSynonyms(
       synonymFormData,
       additiveSynonymId
