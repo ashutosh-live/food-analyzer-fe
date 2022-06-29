@@ -58,7 +58,7 @@ const AdditiveSynonyms = ({ additiveId }: AdditiveSynonymsProp) => {
     setSynonymFormData(getEditSynonymFormData(rowItem.data));
     setShowAddSynonyms(true);
     setAdditiveSynonymId(+rowItem.id);
-    setSelectedLanguages(rowItem.data.languageSet);
+    setSelectedLanguages(rowItem.data.language);
   };
 
   const handleSelectChange = (
@@ -144,7 +144,7 @@ const AdditiveSynonyms = ({ additiveId }: AdditiveSynonymsProp) => {
                       <input
                         type="text"
                         name="synonyms"
-                        value={synonymFormData.synonyms}
+                        value={synonymFormData?.synonyms || ''}
                         onChange={handleFormChange}
                       />
                       {synonymsError && (

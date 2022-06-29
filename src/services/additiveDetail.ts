@@ -25,10 +25,25 @@ export const getFoodCategoriesLookUp = () => {
   return { status: true, ...data };
 };
 
-export const getLanguageLookUp = () => {
-  const data = require('../mock-data/languageLookUp.json');
-  return { status: true, ...data };
-};
+// export const getLanguageLookUp = () => {
+//   const data = require('../mock-data/languageLookUp.json');
+//   return { status: true, ...data };
+// };
+
+export const getLanguageLookUp = () =>
+  fetcher(`/additives/language-list`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
 
 export const getAdditiveProperties = (additiveId: number, params: object) =>
   fetcher(`/additives/properties/${additiveId}`, {

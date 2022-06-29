@@ -4,7 +4,7 @@ import type { AppDispatch } from '../store';
 import * as AdditiveDetailService from '../services/additiveDetail';
 
 import {
-  AddtiveSynonym,
+  AddtiveSynonymData,
   GridData,
   LookUp,
   SERVICE_STATUS,
@@ -155,7 +155,6 @@ export const additiveDetailSlice = createSlice({
     },
     getSynonymsSucceeded: (state, action) => {
       state.synonymsGridData = action.payload;
-      console.log(action.payload);
       state.status = SERVICE_STATUS.SUCCESS;
     },
     getSynonymsFailed: (state, action: PayloadAction<string>) => {
@@ -294,7 +293,6 @@ export const getTabPropsValues =
       additiveId,
       params
     );
-    console.log(response.data);
     if (!response.status) {
       dispatch(getPropsValueFailed(response.message));
     } else {
@@ -425,14 +423,25 @@ export const getSynonyms =
   };
 export const updateSynonyms =
   (
-    synonymFormData: object,
+    synonymFormData: { language: object | number; synonyms: string },
     additiveSynonymId: number,
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
     dispatch(inProgress());
+    const synonymData: AddtiveSynonymData = {
+      language: [],
+      synonyms: synonymFormData.synonyms,
+    };
+    if (Array.isArray(synonymFormData.language)) {
+      synonymFormData.language.map((rowData: LookUp) => {
+        synonymData.language.push(+rowData.value);
+      });
+    } else {
+      synonymData.language.push(+synonymFormData.language);
+    }
     const response = await AdditiveDetailService.updateSynonyms(
-      synonymFormData,
+      synonymData,
       additiveSynonymId
     );
     if (!response.status) {
@@ -446,12 +455,27 @@ export const updateSynonyms =
     }
   };
 export const saveSynonyms =
-  (synonymFormData: object, additiveId: number, callback: VoidFunction) =>
+  (
+    synonymFormData: { language: object | number; synonyms: string },
+    additiveId: number,
+    callback: VoidFunction
+  ) =>
   async (dispatch: AppDispatch) => {
     dispatch(inProgress());
+    const synonymData: AddtiveSynonymData = {
+      language: [],
+      synonyms: synonymFormData.synonyms,
+    };
+    if (Array.isArray(synonymFormData.language)) {
+      synonymFormData.language.map((rowData: LookUp) => {
+        synonymData.language.push(+rowData.value);
+      });
+    } else {
+      synonymData.language.push(+synonymFormData.language);
+    }
     const response = await AdditiveDetailService.saveSynonyms(
       additiveId,
-      synonymFormData
+      synonymData
     );
     if (!response.status) {
       dispatch(saveSynonymsFailed(response.message));
