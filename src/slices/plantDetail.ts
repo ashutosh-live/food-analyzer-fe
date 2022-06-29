@@ -28,6 +28,7 @@ interface PlantDetail {
   plantFormsLookUp: [];
   sourceLookup: [];
   plantProps: object;
+  plantLog: [];
 }
 
 // Define the initial state using that type
@@ -43,6 +44,7 @@ const initialState: PlantDetail = {
   plantFormsLookUp: [],
   sourceLookup: [],
   plantProps: {},
+  plantLog: [],
 };
 
 export const plantDetailSlice = createSlice({
@@ -252,6 +254,14 @@ export const plantDetailSlice = createSlice({
       state.plantProps = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    getPlantActivityLogsFailed: (state, action) => {
+      state.errorMsg = action.payload;
+      state.plantLog = {};
+    },
+    getPlantActivityLogsSucceeded: (state, action) => {
+      state.errorMsg = '';
+      state.plantLog = action.payload;
+    },
   },
 });
 export const {
@@ -295,6 +305,8 @@ export const {
   updatePlantFunctionalitySucceeded,
   updatePlantStatusFailed,
   updatePlantStatusSucceeded,
+  getPlantActivityLogsFailed,
+  getPlantActivityLogsSucceeded,
 } = plantDetailSlice.actions;
 
 export const savePlantExtraction =
