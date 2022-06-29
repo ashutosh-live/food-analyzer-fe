@@ -14,7 +14,6 @@ import {
 } from '../../slices/additive';
 import { setGridSelections } from '../../slices/dataGrid';
 import { ADDITIVE_GRID_SETTINGS } from '../../utils/constants';
-import DashboardScore from '../DashboardScore';
 import DataGrid, { computeFilters } from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
 import SelectedRowActionBar from '../DataGrid/SelectedRowActionBar';
@@ -26,6 +25,7 @@ import {
   TaskFormData,
   TaskScoreDetail,
 } from '../../utils/types';
+import AdditiveDashboardScore from './AdditiveDashboardScore';
 
 const getGridFilterSelection = ({
   page = 1,
@@ -174,7 +174,7 @@ const AdditivesDashboard = () => {
                 </div>
               </div>
               {isActive && (
-                <DashboardScore
+                <AdditiveDashboardScore
                   taskScoreList={taskScoreList}
                   handleScoreClick={handleScoreClick}
                   selectedScore={

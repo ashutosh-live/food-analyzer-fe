@@ -3,7 +3,12 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as UserService from '../services/user';
 
-import { SERVICE_STATUS, GridData, GridFilterOptionsMap } from '../utils/types';
+import {
+  SERVICE_STATUS,
+  GridData,
+  GridFilterOptionsMap,
+  TaskScoreDetail,
+} from '../utils/types';
 
 // Define a type for the slice state
 interface UserDashboardDetail {
@@ -12,6 +17,7 @@ interface UserDashboardDetail {
   successMsg: string;
   usersFilterOptions: GridFilterOptionsMap;
   usersGridData: GridData;
+  roleScoreList: TaskScoreDetail[];
 }
 
 // Define the initial state using that type
@@ -21,6 +27,7 @@ const initialState: UserDashboardDetail = {
   successMsg: '',
   usersFilterOptions: {},
   usersGridData: {},
+  roleScoreList: [],
 };
 
 export const userSlice = createSlice({
@@ -30,6 +37,21 @@ export const userSlice = createSlice({
   reducers: {
     clearError: (state) => {
       state.errorMsg = '';
+    },
+    userScoreInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.roleScoreList = [];
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
+    userScoreSucceeded: (state, action: PayloadAction<TaskScoreDetail[]>) => {
+      state.roleScoreList = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    userScoreFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.roleScoreList = [];
+      state.status = SERVICE_STATUS.FAILED;
     },
     usersGridDataInProgress: (state) => {
       state.errorMsg = '';
@@ -65,6 +87,9 @@ export const userSlice = createSlice({
 
 export const {
   clearError,
+  userScoreInProgress,
+  userScoreSucceeded,
+  userScoreFailed,
   usersFilterOptionsFailed,
   usersFilterOptionsSucceeded,
   usersFilterOptionsInProgress,
@@ -80,7 +105,6 @@ export const {
 export const getUsersFilters = () => async (dispatch: AppDispatch) => {
   dispatch(usersFilterOptionsInProgress());
   const response = await UserService.usersFilterOptions();
-  console.log(response.filterOptionsMap, 'I m  true');
   if (!response.status) {
     dispatch(usersFilterOptionsFailed(response.message));
   } else {
@@ -97,6 +121,15 @@ export const getUsersGridData = (filters) => async (dispatch: AppDispatch) => {
   } else {
     //console.log(response.data);
     dispatch(usersGridDataSucceeded(response));
+  }
+};
+export const getUserScoreList = () => async (dispatch: AppDispatch) => {
+  dispatch(userScoreInProgress());
+  const response = await UserService.userDashboardCount();
+  if (!response.status) {
+    dispatch(userScoreFailed(response.message));
+  } else {
+    dispatch(userScoreSucceeded(response.data));
   }
 };
 

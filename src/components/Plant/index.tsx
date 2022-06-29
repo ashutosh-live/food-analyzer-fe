@@ -13,7 +13,6 @@ import {
 import { setGridSelections } from '../../slices/dataGrid';
 
 import { PLANT_GRID_SETTINGS } from '../../utils/constants';
-import DashboardScore from '../DashboardScore';
 import DataGrid, { computeFilters } from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
 import SelectedRowActionBar from '../DataGrid/SelectedRowActionBar';
@@ -25,6 +24,7 @@ import {
   TaskFormData,
   TaskScoreDetail,
 } from '../../utils/types';
+import PlantDashboardScore from './PlantDashboardScore';
 
 const getGridFilterSelection = ({
   page = 1,
@@ -164,7 +164,7 @@ const PlantsDashboard = () => {
                 </div>
               </div>
               {isActive && (
-                <DashboardScore
+                <PlantDashboardScore
                   taskScoreList={taskScoreList}
                   handleScoreClick={handleScoreClick}
                   selectedScore={

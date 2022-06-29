@@ -57,6 +57,32 @@ export const TASK_STATUS_LIST = [
     ICON: 'rework-pending.svg',
   },
 ];
+export const USER_ROLE_LIST = [
+  {
+    ID: 4,
+    ROLE: 'Supervisor',
+    TYPE: 'unassigned',
+    ICON: 'unassigned.svg',
+  },
+  {
+    ID: 6,
+    ROLE: 'Researcher',
+    TYPE: 'researchPending',
+    ICON: 'research-pending.svg',
+  },
+  {
+    ID: 15,
+    ROLE: 'QA',
+    TYPE: 'researchComplete',
+    ICON: 'research-completed.svg',
+  },
+  {
+    ID: 5,
+    ROLE: 'User',
+    TYPE: 'reworkPending',
+    ICON: 'rework-pending.svg',
+  },
+];
 
 // stylesMap :: Style Maps IDs can be:
 // 1. For any filters: f_(FilterID)

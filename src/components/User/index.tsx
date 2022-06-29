@@ -1,12 +1,23 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import { getUsersFilters, getUsersGridData } from '../../slices/user';
+import {
+  getUsersFilters,
+  getUsersGridData,
+  getUserScoreList,
+} from '../../slices/user';
 import { USER_GRID_SETTINGS } from '../../utils/constants';
-import { GRID_FILTER_TYPE, SORT_ORDER, TaskFormData } from '../../utils/types';
+import {
+  GRID_FILTER_TYPE,
+  SORT_ORDER,
+  TaskFormData,
+  TaskScoreDetail,
+} from '../../utils/types';
 import DataGrid, { computeFilters } from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
 import ImageLoader from '../ImageLoader';
+import { setGridSelections } from '../../slices/dataGrid';
+import UserDashboardScore from '../User/UserDashboardScore';
 
 const getGridFilterSelection = ({
   page = 1,
@@ -55,8 +66,10 @@ const UsersList = () => {
   const dataGridSelections =
     useAppSelector((state) => state.dataGrid[USER_GRID_SETTINGS.dataGridID]) ||
     {};
+  const roleScoreList = useAppSelector((state) => state.user.roleScoreList);
 
   useEffect(() => {
+    dispatch(getUserScoreList());
     dispatch(getUsersGridData(getGridFilterSelection(dataGridSelections)));
     dispatch(getUsersFilters());
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -76,7 +89,33 @@ const UsersList = () => {
     setSelectedRowList([]);
     console.log(formData);
   };
-  console.log(usersGridFilterOptions);
+  const handleScoreClick = ({
+    statusId: value,
+    statusName: label,
+  }: TaskScoreDetail | Record<string, never>) => {
+    const { dataGridID, paginationLimit = 5, limit = 10 } = USER_GRID_SETTINGS;
+    const updatedSelections = {
+      ...dataGridSelections,
+      page: 1,
+      selectedFilters: {
+        ...(dataGridSelections.selectedFilters || {}),
+        currentStatus: {
+          type: GRID_FILTER_TYPE.SELECT,
+          value: value ? { value, label } : null,
+        },
+      },
+    };
+    dispatch(getUsersGridData(getGridFilterSelection(updatedSelections)));
+
+    dispatch(
+      setGridSelections({
+        dataGridID,
+        paginationLimit,
+        limit,
+        updatedSelections,
+      })
+    );
+  };
   return (
     <>
       <section className="middle-wrapper">
@@ -101,15 +140,13 @@ const UsersList = () => {
                   </Link>
                 </div>
               </div>
-              {/* {isActive && (
-                <DashboardScore
-                  taskScoreList={taskScoreList}
+              {isActive && (
+                <UserDashboardScore
+                  roleScoreList={roleScoreList}
                   handleScoreClick={handleScoreClick}
-                  selectedScore={
-                    dataGridSelections?.selectedFilters?.currentStatus
-                  }
+                  selectedScore={dataGridSelections?.selectedFilters?.role}
                 />
-              )} */}
+              )}
             </div>
           </div>
           <DataGrid
