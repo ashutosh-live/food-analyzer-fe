@@ -383,3 +383,17 @@ export const getPlantExtractionsByPlantPart = (
         message: error,
       };
     });
+export const getPlantActivityLogs = (plantId: number) =>
+  fetcher(`/plants/get-activity-log/${plantId}`, {
+    method: 'POST',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });

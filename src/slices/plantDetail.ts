@@ -630,4 +630,15 @@ export const getPlantExtractionsByPlantPart =
     }
   };
 
+// Get Plant Activity Logs
+export const getPlantActivityLogs =
+  (plantId: number) => async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.getPlantActivityLogs(plantId);
+    if (!response.status) {
+      dispatch(getPlantActivityLogsFailed(response.message));
+    } else {
+      dispatch(getPlantActivityLogsSucceeded(response.data));
+    }
+  };
+
 export default plantDetailSlice.reducer;
