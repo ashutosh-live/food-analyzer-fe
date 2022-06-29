@@ -218,7 +218,7 @@ export const updateSynonyms = (
     });
 export const saveSynonyms = (
   additiveId: number,
-  functionalityFormData: AddtiveSynonym
+  functionalityFormData: object
 ) =>
   fetcher(`/additives/synonyms/${additiveId}`, {
     method: 'POST',

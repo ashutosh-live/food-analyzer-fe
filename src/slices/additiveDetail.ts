@@ -155,6 +155,7 @@ export const additiveDetailSlice = createSlice({
     },
     getSynonymsSucceeded: (state, action) => {
       state.synonymsGridData = action.payload;
+      console.log(action.payload);
       state.status = SERVICE_STATUS.SUCCESS;
     },
     getSynonymsFailed: (state, action: PayloadAction<string>) => {
@@ -424,12 +425,13 @@ export const getSynonyms =
   };
 export const updateSynonyms =
   (
-    synonymFormData: AddtiveSynonym,
+    synonymFormData: object,
     additiveSynonymId: number,
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
     dispatch(inProgress());
+
     const response = await AdditiveDetailService.updateSynonyms(
       synonymFormData,
       additiveSynonymId
@@ -439,17 +441,13 @@ export const updateSynonyms =
       dispatch(toastNotifyError(response.message));
     } else {
       dispatch(succeeded(response.message));
-      dispatch(updateSynonymsSucceeded(response.message));
+      dispatch(updateSynonymsSucceeded());
       callback();
       dispatch(toastNotifySucess(response.message));
     }
   };
 export const saveSynonyms =
-  (
-    synonymFormData: AddtiveSynonym,
-    additiveId: number,
-    callback: VoidFunction
-  ) =>
+  (synonymFormData: object, additiveId: number, callback: VoidFunction) =>
   async (dispatch: AppDispatch) => {
     dispatch(inProgress());
     const response = await AdditiveDetailService.saveSynonyms(

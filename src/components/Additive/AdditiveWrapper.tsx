@@ -34,6 +34,7 @@ const AdditiveWrapper = () => {
     <section className="middle-wrapper">
       <div className="container-fluid">
         <AdditiveDetail additiveId={additiveId} />
+        <AdditiveSynonyms additiveId={additiveId} />
         <PlantReplacement
           additiveId={additiveId}
           functionality={additiveFunctionality}

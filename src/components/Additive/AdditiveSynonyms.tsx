@@ -6,25 +6,36 @@ import ImageLoader from '../ImageLoader';
 import { GridCell, GridRow } from '../../utils/types';
 import { ADDITIVE_SYNONYMS_GRID_SETTING } from '../../utils/constants';
 import DataGrid from '../DataGrid';
-import { getSynonyms } from '../../slices/additiveDetail';
+import {
+  getSynonyms,
+  updateSynonyms,
+  saveSynonyms,
+} from '../../slices/additiveDetail';
+import { ADDITIVE_MSG } from '../../utils/messages';
 
 interface AdditiveSynonymsProp {
   additiveId: number;
 }
-const getEditSynonymFormData = (
-  plantFuncRow: Record<string, GridCell> | undefined = {}
-) =>
-  Object.keys(plantFuncRow).reduce(
-    (acc, rowCellKey) => ({
-      ...acc,
-      [rowCellKey]:
-        plantFuncRow[rowCellKey].label || plantFuncRow[rowCellKey].value,
-    }),
-    {}
-  );
+const getEditSynonymFormData = () => ({
+  language: [],
+  synonyms: '',
+});
+
+// const getEditSynonymFormData = (
+//   plantFuncRow: Record<string, GridCell> | undefined = {}
+// ) => {
+//   Object.keys(plantFuncRow).reduce(
+//     (acc, rowCellKey) => ({
+//       ...acc,
+//       [rowCellKey]:
+//         plantFuncRow[rowCellKey].label || plantFuncRow[rowCellKey].value,
+//     }),
+//     {}
+//   );
+// };
 
 const AdditiveSynonyms = ({ additiveId }: AdditiveSynonymsProp) => {
-  //const dispatch = useAppDispatch();
+  const dispatch = useAppDispatch();
 
   const { synonymsGridData, languagesLookUp } = useAppSelector(
     (state) => state.additiveDetail
@@ -37,21 +48,24 @@ const AdditiveSynonyms = ({ additiveId }: AdditiveSynonymsProp) => {
   const [additiveSynonymId, setAdditiveSynonymId] = useState(0);
   const [selectedLanguages, setSelectedLanguages] = useState([]);
   const [synonymsError, setSynonymsError] = useState(false);
-  const [lP
-    angaugeError, setLangaugeError] = useState(false);
+  const [langaugeError, setLangaugeError] = useState(false);
 
   const handleToggle = () => {
     setShowAddSynonyms(!showAddSynonyms);
-    setSynonymFormData({});
+    setSynonymFormData(getEditSynonymFormData());
     setSelectedLanguages([]);
     setAdditiveSynonymId(0);
   };
 
   const handleEditClick = (rowItem: GridRow) => {
-    setSynonymFormData(getEditSynonymFormData(rowItem.data));
     setShowAddSynonyms(true);
     setAdditiveSynonymId(+rowItem.id);
-    setSelectedLanguages(rowItem.data?.languageSet);
+    setSelectedLanguages(rowItem.data.languageSet);
+    setSynonymFormData({
+      ...synonymFormData,
+      ['language']: rowItem.data.languageSet,
+      ['synonyms']: rowItem.data.synonyms.label,
+    });
   };
 
   const handleSelectChange = (
@@ -62,6 +76,8 @@ const AdditiveSynonyms = ({ additiveId }: AdditiveSynonymsProp) => {
       ...synonymFormData,
       [selectID]: selectedOption.value,
     });
+    setSelectedLanguages([selectedOption]);
+    setLangaugeError(false);
   };
 
   const handleFormChange = (
@@ -71,11 +87,22 @@ const AdditiveSynonyms = ({ additiveId }: AdditiveSynonymsProp) => {
       ...synonymFormData,
       [event.currentTarget.name]: event.currentTarget.value,
     });
+    setSynonymsError(false);
+  };
+
+  const validateSynonyms = () => {
+    const updatedSynonymsStatus = !synonymFormData || !synonymFormData.synonyms;
+    const updatedLangaugeStatus = !synonymFormData || !synonymFormData.language;
+    setSynonymsError(updatedSynonymsStatus);
+    setLangaugeError(updatedLangaugeStatus);
+    if (!updatedSynonymsStatus && !updatedLangaugeStatus) {
+      additiveSynonymId ? handleUpdateSynonyms() : handleSaveSynonyms();
+    }
   };
 
   // Save-Update Synonyms Functionality
-  const updateSynonyms = () => {
-    if (!synonymsError && langaugeError && additiveSynonymId) {
+  const handleUpdateSynonyms = () => {
+    if (!synonymsError && !langaugeError && additiveSynonymId) {
       dispatch(
         updateSynonyms(synonymFormData, additiveSynonymId, () => {
           dispatch(getSynonyms(additiveId));
@@ -86,36 +113,15 @@ const AdditiveSynonyms = ({ additiveId }: AdditiveSynonymsProp) => {
       );
     }
   };
-  const saveSynonyms = () => {
+  const handleSaveSynonyms = () => {
     dispatch(
-      saveSynonyms(setSynonymFormData, additiveId, () => {
+      saveSynonyms(synonymFormData, additiveId, () => {
         dispatch(getSynonyms(additiveId));
         handleToggle();
         setSynonymsError(false);
         setLangaugeError(false);
       })
     );
-  };
-
-  const validateSynonyms = () => {
-    // const updatedPlantFormStatus =
-    //   !extractionFormData || !extractionFormData.plantForm;
-    // const updatedPlantPartStatus = !!(
-    //   !extractionFormData || !extractionFormData.plantPart
-    // );
-    // const updatedPreparationStatus = !!(
-    //   !extractionFormData || !extractionFormData.preparation
-    // );
-    // setPlantFormError(updatedPlantFormStatus);
-    // setPlantPartError(updatedPlantPartStatus);
-    // setPreparationError(updatedPreparationStatus);
-    // if (
-    //   !updatedPlantFormStatus &&
-    //   !updatedPlantPartStatus &&
-    //   !updatedPreparationStatus
-    // ) {
-    //   plantExtractionId ? updateExtraction() : saveExtraction();
-    // }
   };
   return (
     <div className="row">
@@ -140,14 +146,19 @@ const AdditiveSynonyms = ({ additiveId }: AdditiveSynonymsProp) => {
               <div className="formSection-New">
                 <ul className="formListing">
                   <li>
-                    <label htmlFor="plantPart">Synonym*</label>
+                    <label htmlFor="plantPart">Synonym *</label>
                     <strong>
                       <input
                         type="text"
                         name="synonyms"
                         value={synonymFormData.synonyms}
-                        // onChange={(e) => handleChange(e, ID)}
+                        onChange={handleFormChange}
                       />
+                      {synonymsError && (
+                        <p className="error-msz">
+                          {ADDITIVE_MSG.ENTER_SYNONYM}
+                        </p>
+                      )}
                     </strong>
                   </li>
 
@@ -156,13 +167,17 @@ const AdditiveSynonyms = ({ additiveId }: AdditiveSynonymsProp) => {
                     <strong>
                       <Select
                         name="language"
-                        isMulti
                         options={languagesLookUp}
                         onChange={(selectedOption) =>
                           handleSelectChange('language', selectedOption)
                         }
                         value={selectedLanguages}
                       />
+                      {langaugeError && (
+                        <p className="error-msz">
+                          {ADDITIVE_MSG.SELECT_LANGUAGE}
+                        </p>
+                      )}
                     </strong>
                   </li>
                 </ul>
