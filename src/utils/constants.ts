@@ -536,3 +536,95 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
     'preparation',
   ],
 };
+
+export const USER_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'user-dashboard-data-grid',
+  limit: 50,
+  stylesMap: {
+    currentStatus_Completed: 'btn-complete',
+    currentStatus_ResearchPending: 'btn-pending',
+    currentStatus_Unassigned: 'btn-unassigned',
+    currentStatus_ResearchCompleted: 'btn-complete',
+    currentStatus_QualityReviewPending: 'btn-pending',
+    currentStatus_QualityReviewCompleted: 'btn-complete',
+    currentStatus_SupervisorReviewPending: 'btn-pending',
+    currentStatus_SupervisorReviewCompleted: 'btn-complete',
+    currentStatus_ReworkPending: 'btn-rework-pending',
+  },
+  rowSelectSettingList: [
+    {
+      id: 'status',
+      label: 'Change Status',
+      type: GRID_FILTER_TYPE.SELECT,
+      iconMap: { unSelected: 'status.svg', selected: 'status-green.svg' },
+    },
+  ],
+  filterList: [
+    {
+      id: 'name',
+      label: 'Name',
+      type: GRID_FILTER_TYPE.SEARCH,
+    },
+    {
+      id: 'email',
+      label: 'Email',
+      type: GRID_FILTER_TYPE.SEARCH,
+    },
+    {
+      id: 'status',
+      label: 'Status',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'role',
+      label: 'Role',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'createdDate',
+      label: 'Created Date',
+      type: GRID_FILTER_TYPE.DATE,
+    },
+    {
+      id: 'lastUpdatedBy',
+      label: 'Last Updated By',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+  ],
+  gridHeaderMap: {
+    commonName: {
+      label: 'Name',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+      sortable: false,
+    },
+    scientificName: {
+      label: 'Email',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    status: {
+      label: 'Status',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    role: {
+      label: 'Role',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    lastUpdatedBy: {
+      label: 'Last Updated By',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+      sortKey: 'lastUpdatedBy',
+    },
+    createdDate: {
+      label: 'Created Date',
+      columnType: GRID_COLUMN_TYPE.DATE,
+    },
+  },
+  headerKeyList: [
+    'Name',
+    'Email',
+    'Status',
+    'Role',
+    'lastUpdatedBy',
+    'createdDate',
+  ],
+};

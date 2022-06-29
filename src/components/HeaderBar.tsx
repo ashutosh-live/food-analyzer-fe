@@ -49,6 +49,13 @@ const HeaderBar = () => {
                   >
                     <Link to="/additives">Additives</Link>
                   </li>
+                  <li
+                    className={`list-item ${
+                      location.pathname.includes('/users') ? 'active' : ''
+                    }`}
+                  >
+                    <Link to="/users">Users</Link>
+                  </li>
                 </ul>
               </div>
             </div>
