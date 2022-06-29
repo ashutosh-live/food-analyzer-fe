@@ -575,11 +575,6 @@ export const USER_GRID_SETTINGS: GridSettings = {
       type: GRID_FILTER_TYPE.SELECT,
     },
     {
-      id: 'createdDate',
-      label: 'Created Date',
-      type: GRID_FILTER_TYPE.DATE,
-    },
-    {
       id: 'lastUpdatedBy',
       label: 'Last Updated By',
       type: GRID_FILTER_TYPE.SELECT,

@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { getUsersFilters, getUsersGridData } from '../../slices/user';
 import { USER_GRID_SETTINGS } from '../../utils/constants';
 import { GRID_FILTER_TYPE, SORT_ORDER, TaskFormData } from '../../utils/types';
 import DataGrid, { computeFilters } from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
+import ImageLoader from '../ImageLoader';
 
 const getGridFilterSelection = ({
   page = 1,
@@ -45,6 +46,7 @@ const getGridFilterSelection = ({
 const UsersList = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+  const [isActive, setActive] = useState(true);
   const usersGridFilterOptions = useAppSelector(
     (state) => state.user.usersFilterOptions
   );
@@ -55,8 +57,6 @@ const UsersList = () => {
     {};
 
   useEffect(() => {
-    console.log('test');
-    // Update the document title using the browser API
     dispatch(getUsersGridData(getGridFilterSelection(dataGridSelections)));
     dispatch(getUsersFilters());
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -68,32 +68,80 @@ const UsersList = () => {
   const handleGridAttrChange = (val) => {
     dispatch(getUsersGridData(getGridFilterSelection(val)));
   };
+  const handleToggle = () => {
+    setActive(!isActive);
+  };
 
   const createTask = (formData: TaskFormData) => {
     setSelectedRowList([]);
     console.log(formData);
   };
-  console.log(usersGridData);
+  console.log(usersGridFilterOptions);
   return (
-    <DataGrid
-      dataGridSettings={USER_GRID_SETTINGS}
-      gridData={{
-        ...usersGridData,
-        totalResultCount: usersGridData.totalResultCount,
-        page: usersGridData.page - 1,
-      }}
-      filterOptionsMap={usersGridFilterOptions}
-      onAttrChange={handleGridAttrChange}
-      selectedRowList={selectedRowList}
-      onRowsSelect={(rowList) => {
-        setSelectedRowList(rowList);
-      }}
-      onRowClick={handleRowClick}
-      customColumns={{
-        assignedTo: UserDateCell,
-        lastUpdatedBy: UserDateCell,
-      }}
-    />
+    <>
+      <section className="middle-wrapper">
+        <div className="container-fluid">
+          <div className="row">
+            <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+              <div className="main-title">
+                <h1>Users Dashboard</h1>
+                <div className="toggleSwitches">
+                  <Link to="" className="" onClick={handleToggle}>
+                    {isActive ? 'Hide' : 'Show'}
+                    <span>
+                      <ImageLoader
+                        name="show.svg"
+                        className="imgFirst img-fluid"
+                      />
+                      <ImageLoader
+                        name="show-green.svg"
+                        className="imghover img-fluid"
+                      />
+                    </span>
+                  </Link>
+                </div>
+              </div>
+              {/* {isActive && (
+                <DashboardScore
+                  taskScoreList={taskScoreList}
+                  handleScoreClick={handleScoreClick}
+                  selectedScore={
+                    dataGridSelections?.selectedFilters?.currentStatus
+                  }
+                />
+              )} */}
+            </div>
+          </div>
+          <DataGrid
+            dataGridSettings={USER_GRID_SETTINGS}
+            gridData={{
+              ...usersGridData,
+              totalResultCount: usersGridData.totalResultCount,
+              page: usersGridData.page - 1,
+            }}
+            filterOptionsMap={usersGridFilterOptions}
+            onAttrChange={handleGridAttrChange}
+            selectedRowList={selectedRowList}
+            onRowsSelect={(rowList) => {
+              setSelectedRowList(rowList);
+            }}
+            onRowClick={handleRowClick}
+            customColumns={{
+              assignedTo: UserDateCell,
+              lastUpdatedBy: UserDateCell,
+            }}
+          />
+        </div>
+      </section>
+      {/* {selectedRowList.length > 0 && (
+        <SelectedRowActionBar
+          selectedRowList={selectedRowList}
+          stagesLookUp={stagesLookUp}
+          assignedToLookUp={assignedToLookUp}
+          handleRecordSave={(formData: TaskFormData) => createTask(formData)}
+        />
+      )} */}
+    </>
   );
 };
 

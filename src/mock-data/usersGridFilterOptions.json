@@ -36,7 +36,7 @@
           }
         ]
       },
-      "currentStatus": {
+      "status": {
         "options": [
           {
             "value": 1,
@@ -48,11 +48,7 @@
           },
           {
             "value": 3,
-            "label": "Pending"
-          },
-          {
-            "value": 4,
-            "label": "Not Verified"
+            "label": "Deleted"
           }
         ]
       }

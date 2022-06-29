@@ -80,10 +80,11 @@ export const {
 export const getUsersFilters = () => async (dispatch: AppDispatch) => {
   dispatch(usersFilterOptionsInProgress());
   const response = await UserService.usersFilterOptions();
-  if (!response.status || !response.data) {
+  console.log(response.filterOptionsMap, 'I m  true');
+  if (!response.status) {
     dispatch(usersFilterOptionsFailed(response.message));
   } else {
-    dispatch(usersFilterOptionsSucceeded(response.data.filterOptionsMap));
+    dispatch(usersFilterOptionsSucceeded(response.filterOptionsMap));
   }
 };
 
@@ -94,8 +95,8 @@ export const getUsersGridData = (filters) => async (dispatch: AppDispatch) => {
   if (!response.status) {
     dispatch(usersGridDataFailed(response.message));
   } else {
-    console.log(response.data);
-    dispatch(usersGridDataSucceeded(response.data));
+    //console.log(response.data);
+    dispatch(usersGridDataSucceeded(response));
   }
 };
 
