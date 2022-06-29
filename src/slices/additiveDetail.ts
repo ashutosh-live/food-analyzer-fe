@@ -202,8 +202,8 @@ export const additiveDetailSlice = createSlice({
       state.languagesLookUp = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
-     // Save Plant Functionality
-     saveSynonymsFailed: (state, action: PayloadAction<string>) => {
+    // Save Plant Functionality
+    saveSynonymsFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
@@ -211,8 +211,8 @@ export const additiveDetailSlice = createSlice({
       state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
     },
-     // Update Plant Functionality
-     updateSynonymsFailed: (state, action: PayloadAction<string>) => {
+    // Update Plant Functionality
+    updateSynonymsFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
@@ -452,8 +452,10 @@ export const saveSynonyms =
   ) =>
   async (dispatch: AppDispatch) => {
     dispatch(inProgress());
-    synonymFormData.additiveId = additiveId;
-    const response = await AdditiveDetailService.saveSynonyms(synonymFormData);
+    const response = await AdditiveDetailService.saveSynonyms(
+      additiveId,
+      synonymFormData
+    );
     if (!response.status) {
       dispatch(saveSynonymsFailed(response.message));
       dispatch(toastNotifyError(response.message));

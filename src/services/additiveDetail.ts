@@ -1,4 +1,5 @@
 import { fetcher } from '.';
+import { AddtiveSynonym } from '../utils/types';
 
 export const getAdditiveDetail = (additiveId: number) =>
   fetcher(`/additive/detail/${additiveId}`, {
@@ -184,6 +185,44 @@ export const updateStatus = (additiveId: number) =>
 export const getSynonyms = (additiveId: number) =>
   fetcher(`/additives/get-synonyms/${additiveId}`, {
     method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const updateSynonyms = (
+  functionalityFormData: object,
+  additiveSynonymId: number
+) =>
+  fetcher(`/additives/synonyms/${additiveSynonymId}`, {
+    method: 'PUT',
+    body: JSON.stringify(functionalityFormData),
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const saveSynonyms = (
+  additiveId: number,
+  functionalityFormData: AddtiveSynonym
+) =>
+  fetcher(`/additives/synonyms/${additiveId}`, {
+    method: 'POST',
+    body: JSON.stringify(functionalityFormData),
   })
     .then((response) => response.json())
     .then((data) => data)
