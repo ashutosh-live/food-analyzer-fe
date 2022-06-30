@@ -85,7 +85,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     currentStatus_ReworkPending: 'btn-rework-pending',
     header_commonName: 'header-commonName',
     header_scientificName: 'header-scientificName',
-    header_currentStatus: 'header-currentStatus',
+    header_currentComment: 'header-currentComment',
   },
   rowSelectSettingList: [
     {
