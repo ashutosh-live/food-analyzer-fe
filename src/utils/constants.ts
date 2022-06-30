@@ -335,6 +335,7 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     currentStatus_SupervisorReviewCompleted: 'btn-complete',
     currentStatus_ReworkPending: 'btn-rework-pending',
     header_additiveName: 'header-additiveName',
+    header_foodCategory: 'header-foodCategory',
   },
   rowSelectSettingList: [
     {
