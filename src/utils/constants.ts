@@ -25,7 +25,7 @@ import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesFor
 
 // UI CONSTANTS
 export const DEFAULT_DATE_FORMAT = 'dd-MM-yyyy';
-
+export const TASK_EDIT_PERMISSION = [7, 4];
 export const PATH_TITLE_MAP: Record<string, string> = {
   '/plants-dashboard': 'Plants Dashboard',
   '/additives': 'Additives Dashboard',
@@ -141,11 +141,13 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
       id: 'lastUpdatedBy',
       label: 'Last Updated By',
       type: GRID_FILTER_TYPE.SELECT,
+      role: [7, 4],
     },
     {
       id: 'lastUpdatedPeriod',
       label: 'Last Updated Period',
       type: GRID_FILTER_TYPE.DATE,
+      role: [7, 4],
     },
     {
       id: 'dueDate',
@@ -181,6 +183,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
       label: 'Last Updated By',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
       sortKey: 'lastUpdatedBy',
+      role: [7, 4],
     },
     dueDate: {
       label: 'Due Date',
@@ -386,21 +389,25 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       id: 'assignedTo',
       label: 'Assigned To',
       type: GRID_FILTER_TYPE.SELECT,
+      role: [7, 4],
     },
     {
       id: 'assignedPeriod',
       label: 'Assigned Period',
       type: GRID_FILTER_TYPE.DATE,
+      role: [7, 4],
     },
     {
       id: 'lastUpdatedBy',
       label: 'Last Updated By',
       type: GRID_FILTER_TYPE.SELECT,
+      role: [7, 4],
     },
     {
       id: 'lastUpdatedPeriod',
       label: 'Last Updated Period',
       type: GRID_FILTER_TYPE.DATE,
+      role: [7, 4],
     },
     {
       id: 'plantReplacement',
@@ -437,10 +444,12 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     assignedTo: {
       label: 'Assigned To',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
+      role: [7, 4],
     },
     lastUpdatedBy: {
       label: 'Last Updated By',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
+      role: [7, 4],
     },
     dueDate: {
       label: 'Due Date',
@@ -457,6 +466,7 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     researcher: {
       label: 'Researcher',
       columnType: GRID_COLUMN_TYPE.TEXT,
+      role: [7, 4],
     },
   },
   headerKeyList: [

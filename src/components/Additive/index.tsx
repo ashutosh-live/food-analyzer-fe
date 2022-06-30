@@ -13,7 +13,7 @@ import {
   createAdditiveTasks,
 } from '../../slices/additive';
 import { setGridSelections } from '../../slices/dataGrid';
-import { ADDITIVE_GRID_SETTINGS } from '../../utils/constants';
+import { ADDITIVE_GRID_SETTINGS, TASK_EDIT_PERMISSION } from '../../utils/constants';
 import DashboardScore from '../DashboardScore';
 import DataGrid, { computeFilters } from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
@@ -21,6 +21,8 @@ import SelectedRowActionBar from '../DataGrid/SelectedRowActionBar';
 import ImageLoader from '../ImageLoader';
 
 import {
+  GridFilter,
+  GridSettings,
   GRID_FILTER_TYPE,
   SORT_ORDER,
   TaskFormData,
@@ -65,6 +67,7 @@ const getGridFilterSelection = ({
 };
 
 const AdditivesDashboard = () => {
+  const authRoles = useAppSelector((state) => state.auth.userDetails?.roleIds);
   const taskScoreList = useAppSelector((state) => state.additive.taskScoreList);
   const additivesGridFilterOptions = useAppSelector(
     (state) => state.additive.additivesFilterOptions
@@ -149,6 +152,39 @@ const AdditivesDashboard = () => {
       })
     );
   };
+  const handleSelectedRows = (rowList: []) => {
+    setSelectedRowList(rowList);
+  };
+  const computeHeaders = (
+    additiveGridSettings: GridSettings,
+    authRoles: number[] | undefined
+  ) => {
+    const headerKeyList: string[] = additiveGridSettings.headerKeyList;
+    const gridHeaderMap = additiveGridSettings.gridHeaderMap;
+    headerKeyList &&
+      authRoles &&
+      headerKeyList.map((headerItem, index) => {
+        gridHeaderMap[headerItem].role &&
+          !gridHeaderMap[headerItem].role?.some((v) => authRoles.includes(v)) &&
+          headerKeyList.splice(index, 1);
+      });
+    return headerKeyList;
+  };
+  const computeFilters = (
+    additiveGridSettings: GridSettings,
+    authRoles: number[] | undefined
+  ) => {
+    const filterList: GridFilter[] | undefined =
+      additiveGridSettings.filterList;
+    filterList &&
+      authRoles &&
+      filterList.map((filter, index) => {
+        filter.role &&
+          !filter.role.some((v) => authRoles.includes(v)) &&
+          filterList.splice(index, 1);
+      });
+    return filterList;
+  };
   return (
     <>
       <section className="middle-wrapper">
@@ -185,7 +221,11 @@ const AdditivesDashboard = () => {
             </div>
           </div>
           <DataGrid
-            dataGridSettings={ADDITIVE_GRID_SETTINGS}
+            dataGridSettings={{
+              ...ADDITIVE_GRID_SETTINGS,
+              headerKeyList: computeHeaders(ADDITIVE_GRID_SETTINGS, authRoles),
+              filterList: computeFilters(ADDITIVE_GRID_SETTINGS, authRoles),
+            }}
             gridData={{
               ...additivesGridData,
               totalResultCount: additivesGridData.totalResultCount,
@@ -194,9 +234,11 @@ const AdditivesDashboard = () => {
             filterOptionsMap={additivesGridFilterOptions}
             onAttrChange={handleGridAttrChange}
             selectedRowList={selectedRowList}
-            onRowsSelect={(rowList) => {
-              setSelectedRowList(rowList);
-            }}
+            onRowsSelect={
+              TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v))
+                ? handleSelectedRows
+                : ''
+            }
             // onRowEdit={(rowID) => {}}
             onRowClick={handleRowClick}
             onExport={() => {}}

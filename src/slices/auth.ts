@@ -14,7 +14,7 @@ interface UserDetails {
   phone?: string;
   address?: string;
   avatar?: string;
-  roleIds?: number[];
+  roleIds: number[];
   token?: string;
 }
 
