@@ -63,10 +63,12 @@ export const TASK_STATUS_LIST = [
 //        e.g f_assignedTo: 'test2',
 // 2. For any filter's options: f_(FilterID)_(OptionLabel)
 //        e.g. f_assignedTo_Tulika: 'test1',
-// 3. For any table's headers: (ColumnHeaderID)
+// 3. For any table's headers label: (ColumnHeaderID)
 //        e.g. assignedTo: 'test2',
 // 4. For any table's cell: (ColumnHeaderID)_(CellLabel)
 //        e.g. 'sourceDatabase_Plants Usfda': 'test1',
+// 5. For any table's headers: header_(ColumnHeaderID)
+//        e.g. 'header_commonName': 'test1',
 
 export const PLANT_GRID_SETTINGS: GridSettings = {
   dataGridID: 'plant-dashboard-data-grid',
@@ -81,6 +83,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     currentStatus_SupervisorReviewPending: 'btn-pending',
     currentStatus_SupervisorReviewCompleted: 'btn-complete',
     currentStatus_ReworkPending: 'btn-rework-pending',
+    header_commonName: 'header-commonName',
   },
   rowSelectSettingList: [
     {
