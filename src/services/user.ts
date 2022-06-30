@@ -15,15 +15,29 @@ export const userDashboardCount = () =>
       console.error('Error:', error);
       return {
         status: false,
-        data: [],
+        data: null,
         message: error,
       };
     });
 
-export const usersFilterOptions = () => {
-  const data = require('../mock-data/usersGridFilterOptions.json');
-  return { status: true, ...data };
-};
+// export const usersFilterOptions = () => {
+//   const data = require('../mock-data/usersGridFilterOptions.json');
+//   return { status: true, ...data };
+// };
+export const usersFilterOptions = () =>
+  fetcher(`/users/filters-list`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: null,
+        message: error,
+      };
+    });
 
 export const usersGridData = (filters: []) => {
   const data = require('../mock-data/usersGridData.json');
@@ -31,7 +45,7 @@ export const usersGridData = (filters: []) => {
 };
 
 export const getUserProfile = (userId: number) =>
-  fetcher(`/auth/user-details/${userId}`, {
+  fetcher(`/users/user-details/${userId}`, {
     method: 'GET',
   })
     .then((response) => response.json())

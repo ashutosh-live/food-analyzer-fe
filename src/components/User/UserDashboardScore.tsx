@@ -14,9 +14,7 @@ const UserDashboardScore = ({
 }: UserDashboardScoreProps) => (
   <div className="dashboard-bar">
     {USER_ROLE_LIST.map(({ ID, ROLE, TYPE, ICON }) => {
-      console.log(roleScoreList);
       const dataItem = roleScoreList.find(({ roleId }) => roleId === ID);
-      console.log(dataItem);
       return (
         <DashboardCountCard
           key={ID}

@@ -128,10 +128,11 @@ export const {
 export const getUsersFilters = () => async (dispatch: AppDispatch) => {
   dispatch(usersFilterOptionsInProgress());
   const response = await UserService.usersFilterOptions();
-  if (!response.status) {
+  console.log(response.data.filterOptionsMap);
+  if (!response.status && !response.data) {
     dispatch(usersFilterOptionsFailed(response.message));
   } else {
-    dispatch(usersFilterOptionsSucceeded(response.filterOptionsMap));
+    dispatch(usersFilterOptionsSucceeded(response.data.filterOptionsMap));
   }
 };
 
