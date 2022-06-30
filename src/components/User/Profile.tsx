@@ -18,7 +18,7 @@ interface ProfileProp {
 const Profile = ({ hideAvatarBar, userId }: ProfileProp) => {
   const dispatch = useAppDispatch();
   const authUserId = useAppSelector((state) => state.auth.userDetails?.id);
-  console.log(authUserId);
+
   const userDetails = useAppSelector((state) =>
     authUserId != userId && userId === 0
       ? state.auth.userDetails

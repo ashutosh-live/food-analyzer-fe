@@ -138,7 +138,6 @@ export const getUsersFilters = () => async (dispatch: AppDispatch) => {
 export const getUsersGridData = (filters) => async (dispatch: AppDispatch) => {
   dispatch(usersGridDataInProgress());
   const response = await UserService.usersGridData(filters);
-  console.log(response);
   if (!response.status) {
     dispatch(usersGridDataFailed(response.message));
   } else {

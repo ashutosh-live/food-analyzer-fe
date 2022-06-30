@@ -1,9 +1,24 @@
 import { fetcher } from '.';
 
-export const userDashboardCount = () => {
-  const data = require('../mock-data/userDashboardCount.json');
-  return { status: true, ...data };
-};
+// export const userDashboardCount = () => {
+//   const data = require('../mock-data/userDashboardCount.json');
+//   return { status: true, ...data };
+// };
+
+export const userDashboardCount = () =>
+  fetcher(`/users/get-roles-count`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
 
 export const usersFilterOptions = () => {
   const data = require('../mock-data/usersGridFilterOptions.json');
@@ -22,7 +37,6 @@ export const getUserProfile = (userId: number) =>
     .then((response) => response.json())
     .then((data) => data)
     .catch((error) => {
-      console.error('Error:', error);
       return {
         status: false,
         userDetails: null,
