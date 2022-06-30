@@ -1,10 +1,10 @@
 import { USER_ROLE_LIST } from '../../utils/constants';
-import type { TaskScoreDetail } from '../../utils/types';
+import type { RoleScoreDetail } from '../../utils/types';
 import DashboardCountCard from '../DashboardCountCard';
 type UserDashboardScoreProps = {
-  roleScoreList: TaskScoreDetail[];
+  roleScoreList: RoleScoreDetail[];
   handleScoreClick: (
-    taskScore: TaskScoreDetail | Record<string, never>
+    taskScore: RoleScoreDetail | Record<string, never>
   ) => void;
 };
 const UserDashboardScore = ({
@@ -15,7 +15,8 @@ const UserDashboardScore = ({
   <div className="dashboard-bar">
     {USER_ROLE_LIST.map(({ ID, ROLE, TYPE, ICON }) => {
       console.log(roleScoreList);
-      const dataItem = roleScoreList.find(({ statusId }) => statusId === ID);
+      const dataItem = roleScoreList.find(({ roleId }) => roleId === ID);
+      console.log(dataItem);
       return (
         <DashboardCountCard
           key={ID}

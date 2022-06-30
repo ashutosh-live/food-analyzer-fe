@@ -1,3 +1,5 @@
+import { fetcher } from '.';
+
 export const userDashboardCount = () => {
   const data = require('../mock-data/userDashboardCount.json');
   return { status: true, ...data };
@@ -12,3 +14,18 @@ export const usersGridData = (filters: []) => {
   const data = require('../mock-data/usersGridData.json');
   return { status: true, ...data };
 };
+
+export const getUserProfile = (userId: number) =>
+  fetcher(`/auth/user-details/${userId}`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        userDetails: null,
+        message: error,
+      };
+    });

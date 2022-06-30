@@ -8,6 +8,7 @@ import {
   GridData,
   GridFilterOptionsMap,
   TaskScoreDetail,
+  UserDetails,
 } from '../utils/types';
 
 // Define a type for the slice state
@@ -18,6 +19,8 @@ interface UserDashboardDetail {
   usersFilterOptions: GridFilterOptionsMap;
   usersGridData: GridData;
   roleScoreList: TaskScoreDetail[];
+  userDetails: UserDetails | null;
+  profileStatus: SERVICE_STATUS;
 }
 
 // Define the initial state using that type
@@ -28,6 +31,8 @@ const initialState: UserDashboardDetail = {
   usersFilterOptions: {},
   usersGridData: {},
   roleScoreList: [],
+  userDetails: null,
+  profileStatus: SERVICE_STATUS.IDLE,
 };
 
 export const userSlice = createSlice({
@@ -82,6 +87,21 @@ export const userSlice = createSlice({
       state.usersFilterOptions = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    getUserProfileProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.userDetails = {};
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
+    getUserProfileSucceeded: (state, action) => {
+      state.userDetails = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getUserProfileFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.userDetails = {};
+      state.status = SERVICE_STATUS.FAILED;
+    },
   },
 });
 
@@ -96,6 +116,9 @@ export const {
   usersGridDataFailed,
   usersGridDataSucceeded,
   usersGridDataInProgress,
+  getUserProfileProgress,
+  getUserProfileSucceeded,
+  getUserProfileFailed,
 } = userSlice.actions;
 
 // The function below is called a thunk and allows us to perform async logic. It
@@ -132,5 +155,16 @@ export const getUserScoreList = () => async (dispatch: AppDispatch) => {
     dispatch(userScoreSucceeded(response.data));
   }
 };
+
+export const getUserProfile =
+  (userId: number) => async (dispatch: AppDispatch) => {
+    dispatch(getUserProfileProgress());
+    const response = await UserService.getUserProfile(userId);
+    if (!response.status) {
+      dispatch(getUserProfileFailed(response.message));
+    } else {
+      dispatch(getUserProfileSucceeded(response.data));
+    }
+  };
 
 export default userSlice.reducer;

@@ -1,22 +1,32 @@
 import ImageLoader from '../ImageLoader';
 import { IMAGE_CATEGORY, SERVICE_STATUS } from '../../utils/types';
-import { Link } from 'react-router-dom';
 import { useEffect, useMemo, useState } from 'react';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { updateProfile } from '../../slices/auth';
-import ChangeProfilePassword from './ChangeProfilePassword';
+import { getUserProfile } from '../../slices/user';
 import {
   validateAddress,
   validateName,
   validatePhone,
 } from '../../utils/validation';
 import { USER_MSG } from '../../utils/messages';
-
-const Profile = () => {
+interface ProfileProp {
+  hideAvatarBar: VoidFunction;
+  userId: number;
+}
+const Profile = ({ hideAvatarBar, userId }: ProfileProp) => {
   const dispatch = useAppDispatch();
-  const userDetails = useAppSelector((state) => state.auth.userDetails);
-  const profileStatus = useAppSelector((state) => state.auth.profileStatus);
+  const authUserId = useAppSelector((state) => state.auth.userDetails?.id);
+  console.log(authUserId);
+  const userDetails = useAppSelector((state) =>
+    authUserId != userId && userId === 0
+      ? state.auth.userDetails
+      : state.user.userDetails
+  );
+  const profileStatus = useAppSelector((state) =>
+    authUserId === userId ? state.auth.userDetails : state.user.userDetails
+  );
 
   const [showAvatarBar, setShowAvatarBar] = useState(false);
   const [currentAvatar, setCurrentAvatar] = useState(
@@ -103,9 +113,7 @@ const Profile = () => {
   const setAvatar = (avatarName: string) => {
     setCurrentAvatar(avatarName);
   };
-  const hideAvatarBar = () => {
-    showAvatarBar && setShowAvatarBar(false);
-  };
+
   const handleProfileUpdate = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setShowAvatarBar(false);
@@ -155,153 +163,136 @@ const Profile = () => {
   }, []);
 
   useEffect(() => {
+    if (authUserId != userId) {
+      dispatch(getUserProfile(userId));
+    }
     if (currentAvatar != userDetails?.avatar) {
       const updateDetails = { avatar: currentAvatar };
       dispatch(updateProfile(updateDetails));
     }
     // Update the document title using the browser API
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentAvatar]);
+  }, [userId, currentAvatar]);
 
   return (
-    <section className="middle-wrapper">
-      <div className="container-fluid">
-        <div className="row">
-          <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
-            <ul className="breadcrumb-div">
-              <li>
-                <Link to="/">
-                  <ImageLoader className="imgFirst" name="home.svg" />
-                </Link>
-              </li>
-              <li>Profile</li>
-            </ul>
-          </div>
-        </div>
-        <div className="profile-container">
-          <div className="profileCol-left">
-            <div className="profileFullSection">
-              <div className="profile-image">
-                <span onClick={() => setShowAvatarBar(!showAvatarBar)}>
-                  <ImageLoader
-                    name={currentAvatar}
-                    category={IMAGE_CATEGORY.AVATAR128}
-                    className="img-fluid current-avatar"
-                  />
-                </span>
+    <div className="profileCol-left">
+      <div className="profileFullSection">
+        <div className="profile-image">
+          <span
+            onClick={() => setShowAvatarBar(!showAvatarBar)}
+            aria-hidden="true"
+          >
+            <ImageLoader
+              name={currentAvatar}
+              category={IMAGE_CATEGORY.AVATAR128}
+              className="img-fluid current-avatar"
+            />
+          </span>
 
-                {showAvatarBar ? (
-                  <div className="avatarBlock">
-                    <label onClick={() => setShowAvatarBar(false)}>
-                      <ImageLoader name="closeCart.png" />
-                    </label>
-                    <ul className="avatar-profile">{avatarList}</ul>
-                  </div>
-                ) : null}
-              </div>
+          {showAvatarBar ? (
+            <div className="avatarBlock">
+              <span onClick={() => setShowAvatarBar(false)} aria-hidden="true">
+                <ImageLoader name="closeCart.png" />
+              </span>
+              <ul className="avatar-profile">{avatarList}</ul>
             </div>
-            <form onSubmit={handleProfileUpdate}>
-              <ul className="profile-Listing">
-                <li className="colHalf">
-                  <label htmlFor="firstName">First name *</label>
-                  <input
-                    type="text"
-                    name="firstName"
-                    onChange={onInputProfileChange}
-                    value={inputProfile.firstName}
-                    onFocus={hideAvatarBar}
-                    onBlur={(e) =>
-                      validateProfileInput(e.target.name, e.target.value)
-                    }
-                    className={
-                      profileError && profileError.firstName && 'error-Danger'
-                    }
-                  />
-                  {profileError && profileError.firstName && (
-                    <p className="error-msz">{profileError.firstName}</p>
-                  )}
-                </li>
-                <li className="colHalf">
-                  <label htmlFor="lastName">Last name</label>
-                  <input
-                    type="text"
-                    name="lastName"
-                    onChange={onInputProfileChange}
-                    onFocus={hideAvatarBar}
-                    value={inputProfile.lastName}
-                    onBlur={(e) =>
-                      validateProfileInput(e.target.name, e.target.value)
-                    }
-                    className={
-                      profileError && profileError.lastName && 'error-Danger'
-                    }
-                  />
-                  {profileError && profileError.lastName && (
-                    <p className="error-msz">{profileError.lastName}</p>
-                  )}
-                </li>
-                <li className="colHalf">
-                  <label htmlFor="email">Email</label>
-                  <input
-                    type="text"
-                    name="email"
-                    defaultValue={userDetails?.email || ''}
-                    readOnly
-                  />
-                </li>
-                <li className="colHalf">
-                  <label htmlFor="phone">Phone</label>
-                  <input
-                    type="text"
-                    name="phone"
-                    onChange={onInputProfileChange}
-                    onFocus={hideAvatarBar}
-                    value={inputProfile.phone}
-                    onBlur={(e) =>
-                      validateProfileInput(e.target.name, e.target.value)
-                    }
-                    className={
-                      profileError && profileError.phone && 'error-Danger'
-                    }
-                  />
-                  {profileError && profileError.phone && (
-                    <p className="error-msz">{profileError.phone}</p>
-                  )}
-                </li>
-                <li>
-                  <label htmlFor="address">Address</label>
-                  <textarea
-                    name="address"
-                    onChange={onInputProfileChange}
-                    onFocus={hideAvatarBar}
-                    value={inputProfile.address}
-                    onBlur={(e) =>
-                      validateProfileInput(e.target.name, e.target.value)
-                    }
-                    className={
-                      profileError && profileError.address && 'error-Danger'
-                    }
-                  ></textarea>
-                  {profileError && profileError.address && (
-                    <p className="error-msz">{profileError.address}</p>
-                  )}
-                </li>
-              </ul>
-              <div className="profile-action-btn">
-                <button
-                  className="btn btnSmall"
-                  type="submit"
-                  disabled={profileStatus === SERVICE_STATUS.INPROGRESS}
-                >
-                  Save profile
-                </button>
-              </div>
-            </form>
-          </div>
-          <ChangeProfilePassword hideAvatarBar={hideAvatarBar} />
+          ) : null}
         </div>
       </div>
-    </section>
+      <form onSubmit={handleProfileUpdate}>
+        <ul className="profile-Listing">
+          <li className="colHalf">
+            <label htmlFor="firstName">First name *</label>
+            <input
+              type="text"
+              name="firstName"
+              onChange={onInputProfileChange}
+              value={inputProfile.firstName}
+              onFocus={hideAvatarBar}
+              onBlur={(e) =>
+                validateProfileInput(e.target.name, e.target.value)
+              }
+              className={
+                profileError && profileError.firstName && 'error-Danger'
+              }
+            />
+            {profileError && profileError.firstName && (
+              <p className="error-msz">{profileError.firstName}</p>
+            )}
+          </li>
+          <li className="colHalf">
+            <label htmlFor="lastName">Last name</label>
+            <input
+              type="text"
+              name="lastName"
+              onChange={onInputProfileChange}
+              onFocus={hideAvatarBar}
+              value={inputProfile.lastName}
+              onBlur={(e) =>
+                validateProfileInput(e.target.name, e.target.value)
+              }
+              className={
+                profileError && profileError.lastName && 'error-Danger'
+              }
+            />
+            {profileError && profileError.lastName && (
+              <p className="error-msz">{profileError.lastName}</p>
+            )}
+          </li>
+          <li className="colHalf">
+            <label htmlFor="email">Email</label>
+            <input
+              type="text"
+              name="email"
+              defaultValue={userDetails?.email || ''}
+              readOnly
+            />
+          </li>
+          <li className="colHalf">
+            <label htmlFor="phone">Phone</label>
+            <input
+              type="text"
+              name="phone"
+              onChange={onInputProfileChange}
+              onFocus={hideAvatarBar}
+              value={inputProfile.phone}
+              onBlur={(e) =>
+                validateProfileInput(e.target.name, e.target.value)
+              }
+              className={profileError && profileError.phone && 'error-Danger'}
+            />
+            {profileError && profileError.phone && (
+              <p className="error-msz">{profileError.phone}</p>
+            )}
+          </li>
+          <li>
+            <label htmlFor="address">Address</label>
+            <textarea
+              name="address"
+              onChange={onInputProfileChange}
+              onFocus={hideAvatarBar}
+              value={inputProfile.address}
+              onBlur={(e) =>
+                validateProfileInput(e.target.name, e.target.value)
+              }
+              className={profileError && profileError.address && 'error-Danger'}
+            ></textarea>
+            {profileError && profileError.address && (
+              <p className="error-msz">{profileError.address}</p>
+            )}
+          </li>
+        </ul>
+        <div className="profile-action-btn">
+          <button
+            className="btn btnSmall"
+            type="submit"
+            disabled={profileStatus === SERVICE_STATUS.INPROGRESS}
+          >
+            Save profile
+          </button>
+        </div>
+      </form>
+    </div>
   );
 };
 

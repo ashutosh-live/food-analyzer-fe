@@ -3,20 +3,8 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { RootState, AppDispatch } from '../store';
 import * as AuthService from '../services/auth';
 
-import { SERVICE_STATUS } from '../utils/types';
+import { SERVICE_STATUS, UserDetails } from '../utils/types';
 import { notifyError, notifySuccess } from './toast';
-
-interface UserDetails {
-  email?: string;
-  firstName?: string;
-  lastName?: string;
-  id?: number;
-  phone?: string;
-  address?: string;
-  avatar?: string;
-  roleIds?: number[];
-  token?: string;
-}
 
 // Define a type for the slice state
 interface AuthState {

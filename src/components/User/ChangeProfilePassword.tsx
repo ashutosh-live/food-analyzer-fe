@@ -6,8 +6,12 @@ import { USER_MSG } from '../../utils/messages';
 import { SERVICE_STATUS } from '../../utils/types';
 import { validatePassword } from '../../utils/validation';
 import ImageLoader from '../ImageLoader';
-
-const ChangeProfilePassword = ({ hideAvatarBar }) => {
+interface ChangeProfilePasswordProp {
+  hideAvatarBar: VoidFunction;
+}
+const ChangeProfilePassword = ({
+  hideAvatarBar,
+}: ChangeProfilePasswordProp) => {
   const dispatch = useAppDispatch();
   const passwordStatus = useAppSelector((state) => state.password.status);
   const [inputPassword, setInputPassword] = useState({
