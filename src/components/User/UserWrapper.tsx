@@ -8,6 +8,7 @@ import Profile from './Profile';
 
 const UserWrapper = () => {
   const userId = +(useParams().userId || 0);
+  console.log(userId);
   const [showAvatarBar, setShowAvatarBar] = useState(false);
 
   const hideAvatarBar = () => {
@@ -48,7 +49,6 @@ const UserWrapper = () => {
             hideAvatarBar={hideAvatarBar}
             userDetails={userDetails}
           />
-          {/* {isProfile && <ChangeProfilePassword hideAvatarBar={hideAvatarBar} />} */}
         </div>
       </div>
     </section>

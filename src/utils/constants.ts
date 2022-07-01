@@ -85,6 +85,12 @@ export const USER_ROLE_LIST = [
   },
 ];
 
+export const USER_ROLE_OPTIONS = [
+  { value: 4, label: 'Supervisor' },
+  { value: 5, label: 'User' },
+  { value: 6, label: 'Researcher' },
+  { value: 15, label: 'QA' },
+];
 // stylesMap :: Style Maps IDs can be:
 // 1. For any filters: f_(FilterID)
 //        e.g f_assignedTo: 'test2',

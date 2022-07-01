@@ -12,6 +12,7 @@ import {
 } from '../../utils/validation';
 import { USER_MSG } from '../../utils/messages';
 import Select from 'react-select';
+import { USER_ROLE_OPTIONS } from '../../utils/constants';
 
 interface ProfileProp {
   hideAvatarBar: VoidFunction;
@@ -120,7 +121,7 @@ const Profile = ({
   ) => {
     event.preventDefault();
     setShowAvatarBar(false);
-    let isEmptyFound = false;
+    const isEmptyFound = false;
 
     Object.keys(inputProfile).map((key) => {
       if (!inputProfile[key as keyof typeof inputProfile]) {
@@ -159,6 +160,17 @@ const Profile = ({
       setCurrentAvatar(avatar);
     }
   };
+
+  const userRoles = (() => {
+    const roles = [];
+    userDetails.roleIds?.map((value) => {
+      roles.push({
+        value: value,
+        label: value,
+      });
+    });
+    return roles;
+  })();
 
   const avatarList = useMemo(() => {
     const avatarElement = [];
@@ -288,12 +300,9 @@ const Profile = ({
               <label>Select roles</label>
               <Select
                 name="roles"
-                options={[
-                  { value: 'chocolate', label: 'Chocolate' },
-                  { value: 'strawberry', label: 'Strawberry' },
-                  { value: 'vanilla', label: 'Vanilla' },
-                ]}
+                options={USER_ROLE_OPTIONS}
                 isMulti={true}
+                defaultValue={userRoles}
               />
             </li>
             <li>
@@ -306,7 +315,9 @@ const Profile = ({
                 onBlur={(e) =>
                   validateProfileInput(e.target.name, e.target.value)
                 }
-                className={profileError && profileError.address && 'error-Danger'}
+                className={
+                  profileError && profileError.address && 'error-Danger'
+                }
               ></textarea>
               {profileError && profileError.address && (
                 <p className="error-msz">{profileError.address}</p>
@@ -323,7 +334,7 @@ const Profile = ({
             </button>
           </div>
         </form>
-      </div>  
+      </div>
     </div>
   );
 };
