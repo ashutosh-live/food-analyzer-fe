@@ -46,7 +46,7 @@ const UserWrapper = () => {
             hideAvatarBar={hideAvatarBar}
             userDetails={userDetails}
           />
-          <ChangeProfilePassword hideAvatarBar={hideAvatarBar} />
+          {isProfile && <ChangeProfilePassword hideAvatarBar={hideAvatarBar} />}
         </div>
       </div>
     </section>
