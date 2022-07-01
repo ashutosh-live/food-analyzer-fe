@@ -211,11 +211,7 @@ const PlantsDashboard = () => {
             </div>
           </div>
           <DataGrid
-            dataGridSettings={{
-              ...PLANT_GRID_SETTINGS,
-              headerKeyList: computeHeaders(PLANT_GRID_SETTINGS, authRoles),
-              filterList: computeFilters(PLANT_GRID_SETTINGS, authRoles),
-            }}
+            dataGridSettings={PLANT_GRID_SETTINGS}
             gridData={{
               ...plantsGridData,
               totalResultCount: plantsGridData.totalResultCount,
@@ -225,11 +221,12 @@ const PlantsDashboard = () => {
             filterOptionsMap={plantsGridFilterOptions}
             onAttrChange={handleGridAttrChange}
             selectedRowList={selectedRowList}
-            onRowsSelect={
-              TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v))
-                ? handleSelectedRows
-                : ''
-            }
+            onRowsSelect={handleSelectedRows}
+            // onRowsSelect={
+            //   TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v))
+            //     ? handleSelectedRows
+            //     : ''
+            // }
             onRowClick={handleRowClick}
             // onExport={() => {}}
             customColumns={{
