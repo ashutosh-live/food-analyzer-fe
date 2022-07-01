@@ -216,112 +216,114 @@ const Profile = ({
           ) : null}
         </div>
       </div>
-      <form onSubmit={handleProfileUpdate}>
-        <ul className="profile-Listing">
-          <li className="colHalf">
-            <label htmlFor="firstName">First name *</label>
-            <input
-              type="text"
-              name="firstName"
-              onChange={onInputProfileChange}
-              value={inputProfile.firstName}
-              onFocus={hideAvatarBar}
-              onBlur={(e) =>
-                validateProfileInput(e.target.name, e.target.value)
-              }
-              className={
-                profileError && profileError.firstName && 'error-Danger'
-              }
-            />
-            {profileError && profileError.firstName && (
-              <p className="error-msz">{profileError.firstName}</p>
-            )}
-          </li>
-          <li className="colHalf">
-            <label htmlFor="lastName">Last name</label>
-            <input
-              type="text"
-              name="lastName"
-              onChange={onInputProfileChange}
-              onFocus={hideAvatarBar}
-              value={inputProfile.lastName}
-              onBlur={(e) =>
-                validateProfileInput(e.target.name, e.target.value)
-              }
-              className={
-                profileError && profileError.lastName && 'error-Danger'
-              }
-            />
-            {profileError && profileError.lastName && (
-              <p className="error-msz">{profileError.lastName}</p>
-            )}
-          </li>
-          <li className="colHalf">
-            <label htmlFor="email">Email</label>
-            <input
-              type="text"
-              name="email"
-              value={userDetails?.email || ''}
-              readOnly
-              onChange={onInputProfileChange}
-            />
-          </li>
-          <li className="colHalf">
-            <label htmlFor="phone">Phone</label>
-            <input
-              type="text"
-              name="phone"
-              onChange={onInputProfileChange}
-              onFocus={hideAvatarBar}
-              value={inputProfile.phone}
-              onBlur={(e) =>
-                validateProfileInput(e.target.name, e.target.value)
-              }
-              className={profileError && profileError.phone && 'error-Danger'}
-            />
-            {profileError && profileError.phone && (
-              <p className="error-msz">{profileError.phone}</p>
-            )}
-          </li>
-          <li>
-            <label>Select roles</label>
-            <Select
-              name="roles"
-              options={[
-                { value: 'chocolate', label: 'Chocolate' },
-                { value: 'strawberry', label: 'Strawberry' },
-                { value: 'vanilla', label: 'Vanilla' },
-              ]}
-              isMulti={true}
-            />
-          </li>
-          <li>
-            <label htmlFor="address">Address</label>
-            <textarea
-              name="address"
-              onChange={onInputProfileChange}
-              onFocus={hideAvatarBar}
-              value={inputProfile.address}
-              onBlur={(e) =>
-                validateProfileInput(e.target.name, e.target.value)
-              }
-              className={profileError && profileError.address && 'error-Danger'}
-            ></textarea>
-            {profileError && profileError.address && (
-              <p className="error-msz">{profileError.address}</p>
-            )}
-          </li>
-        </ul>
-        <div className="profile-action-btn">
-          <button
-            className="btn btnSmall"
-            type="submit"
-            disabled={profileStatus === SERVICE_STATUS.INPROGRESS}
-          >
-            Save profile
-          </button>
-        </div>
-      </form>
+      <div className="profileForm">
+        <form onSubmit={handleProfileUpdate}>
+          <ul className="profile-Listing">
+            <li className="colHalf">
+              <label htmlFor="firstName">First name *</label>
+              <input
+                type="text"
+                name="firstName"
+                onChange={onInputProfileChange}
+                value={inputProfile.firstName}
+                onFocus={hideAvatarBar}
+                onBlur={(e) =>
+                  validateProfileInput(e.target.name, e.target.value)
+                }
+                className={
+                  profileError && profileError.firstName && 'error-Danger'
+                }
+              />
+              {profileError && profileError.firstName && (
+                <p className="error-msz">{profileError.firstName}</p>
+              )}
+            </li>
+            <li className="colHalf">
+              <label htmlFor="lastName">Last name</label>
+              <input
+                type="text"
+                name="lastName"
+                onChange={onInputProfileChange}
+                onFocus={hideAvatarBar}
+                value={inputProfile.lastName}
+                onBlur={(e) =>
+                  validateProfileInput(e.target.name, e.target.value)
+                }
+                className={
+                  profileError && profileError.lastName && 'error-Danger'
+                }
+              />
+              {profileError && profileError.lastName && (
+                <p className="error-msz">{profileError.lastName}</p>
+              )}
+            </li>
+            <li className="colHalf">
+              <label htmlFor="email">Email</label>
+              <input
+                type="text"
+                name="email"
+                value={userDetails?.email || ''}
+                readOnly
+                onChange={onInputProfileChange}
+              />
+            </li>
+            <li className="colHalf">
+              <label htmlFor="phone">Phone</label>
+              <input
+                type="text"
+                name="phone"
+                onChange={onInputProfileChange}
+                onFocus={hideAvatarBar}
+                value={inputProfile.phone}
+                onBlur={(e) =>
+                  validateProfileInput(e.target.name, e.target.value)
+                }
+                className={profileError && profileError.phone && 'error-Danger'}
+              />
+              {profileError && profileError.phone && (
+                <p className="error-msz">{profileError.phone}</p>
+              )}
+            </li>
+            <li>
+              <label>Select roles</label>
+              <Select
+                name="roles"
+                options={[
+                  { value: 'chocolate', label: 'Chocolate' },
+                  { value: 'strawberry', label: 'Strawberry' },
+                  { value: 'vanilla', label: 'Vanilla' },
+                ]}
+                isMulti={true}
+              />
+            </li>
+            <li>
+              <label htmlFor="address">Address</label>
+              <textarea
+                name="address"
+                onChange={onInputProfileChange}
+                onFocus={hideAvatarBar}
+                value={inputProfile.address}
+                onBlur={(e) =>
+                  validateProfileInput(e.target.name, e.target.value)
+                }
+                className={profileError && profileError.address && 'error-Danger'}
+              ></textarea>
+              {profileError && profileError.address && (
+                <p className="error-msz">{profileError.address}</p>
+              )}
+            </li>
+          </ul>
+          <div className="profile-action-btn">
+            <button
+              className="btn btnSmall"
+              type="submit"
+              disabled={profileStatus === SERVICE_STATUS.INPROGRESS}
+            >
+              Save profile
+            </button>
+          </div>
+        </form>
+      </div>  
     </div>
   );
 };
