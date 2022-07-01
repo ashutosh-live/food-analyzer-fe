@@ -59,7 +59,7 @@ const HeaderBar = () => {
                     <strong>{`${userDetails.firstName} ${userDetails.lastName}`}</strong>
                     <span>
                       <ImageLoader
-                        name={userDetails?.avatar || 'type_1.png'}
+                        name={userDetails?.avatar || 'no-image.png'}
                         category={IMAGE_CATEGORY.AVATAR128}
                         className="img-fluid"
                       />

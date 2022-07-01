@@ -20,7 +20,7 @@ const Profile = () => {
 
   const [showAvatarBar, setShowAvatarBar] = useState(false);
   const [currentAvatar, setCurrentAvatar] = useState(
-    userDetails?.avatar || 'type_1.png'
+    userDetails?.avatar || 'no-image.png'
   );
 
   const [inputProfile, setInputProfile] = useState({
@@ -155,7 +155,10 @@ const Profile = () => {
   }, []);
 
   useEffect(() => {
-    if (currentAvatar != userDetails?.avatar) {
+    if (
+      currentAvatar != 'no-image.png' &&
+      currentAvatar !== userDetails?.avatar
+    ) {
       const updateDetails = { avatar: currentAvatar };
       dispatch(updateProfile(updateDetails));
     }
