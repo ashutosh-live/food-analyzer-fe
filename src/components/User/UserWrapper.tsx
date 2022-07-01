@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import { getUserProfile } from '../../slices/user';
+import { getUserProfile, getRolesList } from '../../slices/user';
 import ImageLoader from '../ImageLoader';
-import ChangeProfilePassword from './ChangeProfilePassword';
 import Profile from './Profile';
 
 const UserWrapper = () => {
   const userId = +(useParams().userId || 0);
-  console.log(userId);
   const [showAvatarBar, setShowAvatarBar] = useState(false);
 
   const hideAvatarBar = () => {
@@ -17,9 +15,10 @@ const UserWrapper = () => {
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-    userId > 0 && dispatch(getUserProfile(userId));
+    dispatch(getUserProfile(userId));
+    dispatch(getRolesList());
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [userId]);
+  }, [userId > 0]);
 
   const isProfile = location.pathname.includes('/profile');
 

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { updateProfile } from '../../slices/auth';
-import { getUserProfile, updateUserDetails } from '../../slices/user';
+import { updateUserDetails } from '../../slices/user';
 import {
   validateAddress,
   validateName,
@@ -12,7 +12,6 @@ import {
 } from '../../utils/validation';
 import { USER_MSG } from '../../utils/messages';
 import Select from 'react-select';
-import { USER_ROLE_OPTIONS } from '../../utils/constants';
 
 interface ProfileProp {
   hideAvatarBar: VoidFunction;
@@ -27,6 +26,7 @@ const getInputProfile = (userDetails: Partial<UserDetails>) => {
     phone: userDetails?.phone || '',
     address: userDetails?.address || '',
     userId: userDetails?.id || 0,
+    roleIds: userDetails?.roleIds || [],
   };
 };
 
@@ -38,6 +38,7 @@ const Profile = ({
 }: ProfileProp) => {
   const dispatch = useAppDispatch();
   const authUserId = useAppSelector((state) => state.auth.userDetails?.id);
+  const { rolesLookUp } = useAppSelector((state) => state.user);
   const profileStatus = useAppSelector((state) =>
     isProfile ? state.auth.profileStatus : state.user.profileStatus
   );
@@ -58,6 +59,11 @@ const Profile = ({
     address: '',
   });
 
+  useEffect(() => {
+    setInputProfile(getInputProfile(userDetails));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userDetails]);
+
   const onInputProfileChange = (
     event:
       | React.ChangeEvent<HTMLInputElement>
@@ -73,7 +79,8 @@ const Profile = ({
     validateProfileInput(name, value);
   };
 
-  const validateProfileInput = (name: string, value: string) => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const validateProfileInput = (name: string, value: any) => {
     setProfileError((prev) => {
       const stateObj = { ...prev, [name]: '' };
 
@@ -121,19 +128,14 @@ const Profile = ({
   ) => {
     event.preventDefault();
     setShowAvatarBar(false);
-    const isEmptyFound = false;
-
     Object.keys(inputProfile).map((key) => {
       if (!inputProfile[key as keyof typeof inputProfile]) {
-        // isEmptyFound = true;
         validateProfileInput(
           key,
           inputProfile[key as keyof typeof inputProfile]
         );
       }
     });
-
-    if (isEmptyFound) return false;
     if (
       profileError &&
       (profileError.firstName ||
@@ -161,17 +163,14 @@ const Profile = ({
     }
   };
 
-  const userRoles = (() => {
-    const roles = [];
-    userDetails.roleIds?.map((value) => {
-      roles.push({
-        value: value,
-        label: value,
-      });
-    });
-    return roles;
-  })();
-
+  const handleSelectChange = (
+    selectID: string,
+    selectedOption: [{ value: string; label: string }]
+  ) => {
+    const updateRoleIds: number[] = [];
+    selectedOption.map((option) => updateRoleIds.push(+option.value));
+    setInputProfile((prev) => ({ ...prev, [selectID]: updateRoleIds }));
+  };
   const avatarList = useMemo(() => {
     const avatarElement = [];
     for (let i = 1; i <= 16; i++) {
@@ -191,11 +190,7 @@ const Profile = ({
     }
     return avatarElement;
   }, []);
-
-  useEffect(() => {
-    setInputProfile(getInputProfile(userDetails));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [userDetails]);
+  console.log(inputProfile);
   return (
     <div className="profileCol-left">
       <div className="profileFullSection">
@@ -291,12 +286,19 @@ const Profile = ({
             </li>
             {!isProfile && (
               <li>
-                <label>Select roles</label>
+                <label htmlFor="roleIds">Select roles</label>
                 <Select
-                  name="roles"
-                  options={USER_ROLE_OPTIONS}
-                  isMulti={true}
-                  defaultValue={userRoles}
+                  name="roleIds"
+                  options={rolesLookUp}
+                  isMulti
+                  value={rolesLookUp.filter(
+                    (obj) =>
+                      inputProfile.roleIds &&
+                      inputProfile.roleIds.includes(obj.value)
+                  )}
+                  onChange={(selectedOption) =>
+                    handleSelectChange('roleIds', selectedOption)
+                  }
                 />
               </li>
             )}

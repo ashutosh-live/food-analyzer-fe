@@ -10,6 +10,7 @@ import {
   TaskScoreDetail,
   UserDetails,
   RoleScoreDetail,
+  LookUp,
 } from '../utils/types';
 import { toastNotifyError, toastNotifySucess } from './toast';
 
@@ -23,6 +24,7 @@ interface UserDashboardDetail {
   roleScoreList: RoleScoreDetail[];
   userDetails: UserDetails | null;
   profileStatus: SERVICE_STATUS;
+  rolesLookUp: LookUp[];
 }
 
 // Define the initial state using that type
@@ -35,6 +37,7 @@ const initialState: UserDashboardDetail = {
   roleScoreList: [],
   userDetails: null,
   profileStatus: SERVICE_STATUS.IDLE,
+  rolesLookUp: [],
 };
 
 export const userSlice = createSlice({
@@ -51,7 +54,7 @@ export const userSlice = createSlice({
       state.roleScoreList = [];
       state.status = SERVICE_STATUS.INPROGRESS;
     },
-    userScoreSucceeded: (state, action: PayloadAction<TaskScoreDetail[]>) => {
+    userScoreSucceeded: (state, action: PayloadAction<RoleScoreDetail[]>) => {
       state.roleScoreList = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
@@ -120,9 +123,20 @@ export const userSlice = createSlice({
         phone: user?.phone || prevState.phone,
         address: user?.address || prevState.address,
         avatar: user?.avatar || prevState.avatar,
+        roleIds: user?.roleIds || prevState.roleIds,
       };
       state.profileStatus = SERVICE_STATUS.SUCCESS;
       state.userDetails = updatedUserDetails;
+    },
+    // LookUp for roles
+    getRolesLookUpFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    getRolesLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      state.errorMsg = '';
+      state.rolesLookUp = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
     },
   },
 });
@@ -144,6 +158,8 @@ export const {
   userUpdateInProgress,
   userUpdateSucceeded,
   userUpdateFailed,
+  getRolesLookUpFailed,
+  getRolesLookUpSucceeded,
 } = userSlice.actions;
 
 // The function below is called a thunk and allows us to perform async logic. It
@@ -185,7 +201,6 @@ export const getUserProfile =
   (userId: number) => async (dispatch: AppDispatch) => {
     dispatch(getUserProfileProgress());
     const response = await UserService.getUserDetails(userId);
-    console.log(response.data);
     if (!response.status) {
       dispatch(getUserProfileFailed(response.message));
     } else {
@@ -205,5 +220,14 @@ export const updateUserDetails =
       dispatch(toastNotifySucess(response.message));
     }
   };
+
+export const getRolesList = () => async (dispatch: AppDispatch) => {
+  const response = await UserService.getRolesList();
+  if (!response.status) {
+    dispatch(getRolesLookUpFailed(response.message));
+  } else {
+    dispatch(getRolesLookUpSucceeded(response.data));
+  }
+};
 
 export default userSlice.reducer;

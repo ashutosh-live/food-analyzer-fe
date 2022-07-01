@@ -229,10 +229,10 @@ export interface AddtiveSynonymData {
   language: number[];
 }
 export interface UserDetails {
+  id?: number;
   email?: string;
   firstName?: string;
   lastName?: string;
-  id?: number;
   phone?: string;
   address?: string;
   avatar?: string;
