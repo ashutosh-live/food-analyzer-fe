@@ -14,16 +14,18 @@ const UserWrapper = () => {
     showAvatarBar && setShowAvatarBar(false);
   };
   const dispatch = useAppDispatch();
+
   useEffect(() => {
-    console.log(userId);
     userId > 0 && dispatch(getUserProfile(userId));
-    // Update the document title using the browser API
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId]);
+
   const isProfile = location.pathname.includes('/profile');
+
   const userDetails = useAppSelector((state) =>
     isProfile ? state.auth.userDetails : state.user.userDetails
   );
+
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
@@ -35,7 +37,7 @@ const UserWrapper = () => {
                   <ImageLoader className="imgFirst" name="home.svg" />
                 </Link>
               </li>
-              <li>{isProfile ? 'Profile' : userDetails?.name}</li>
+              <li>{isProfile ? 'Profile' : userDetails?.firstName}</li>
             </ul>
           </div>
         </div>
