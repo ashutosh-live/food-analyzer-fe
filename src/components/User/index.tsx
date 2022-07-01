@@ -124,21 +124,38 @@ const UsersList = () => {
             <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
               <div className="main-title">
                 <h1>Users Dashboard</h1>
-                <div className="toggleSwitches">
-                  <Link to="" className="" onClick={handleToggle}>
-                    {isActive ? 'Hide' : 'Show'}
-                    <span>
-                      <ImageLoader
-                        name="show.svg"
-                        className="imgFirst img-fluid"
-                      />
-                      <ImageLoader
-                        name="show-green.svg"
-                        className="imghover img-fluid"
-                      />
-                    </span>
-                  </Link>
-                </div>
+                <div className="rightAction-btn">
+                  <div className="addMore-btn">
+                    <Link to="" className="">
+                      Add More
+                      <span>
+                        <ImageLoader
+                          name="add-icon.png"
+                          className="imgFirst img-fluid"
+                        />
+                        <ImageLoader
+                          name="add-icon-green.png"
+                          className="imghover img-fluid"
+                        />
+                      </span>
+                    </Link>
+                  </div>
+                  <div className="toggleSwitches">
+                    <Link to="" className="" onClick={handleToggle}>
+                      {isActive ? 'Hide' : 'Show'}
+                      <span>
+                        <ImageLoader
+                          name="show.svg"
+                          className="imgFirst img-fluid"
+                        />
+                        <ImageLoader
+                          name="show-green.svg"
+                          className="imghover img-fluid"
+                        />
+                      </span>
+                    </Link>
+                  </div>
+                </div>  
               </div>
               {isActive && (
                 <UserDashboardScore

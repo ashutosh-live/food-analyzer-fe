@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { changePassword } from '../../slices/password';
@@ -111,73 +112,101 @@ const ChangeProfilePassword = () => {
   };
 
   return (
-    <div className="profileCol-right">
-      <form onSubmit={handleChangePassword}>
-        <h2>Change Password</h2>
-        <ul className="profile-Listing">
-          <li>
-            <label htmlFor="currentPassword">Current Password *</label>
-            <input
-              type="password"
-              name="currentPassword"
-              onChange={onInputPasswordChange}
-              onBlur={(e) => validateInput(e.target.name, e.target.value)}
-              className={
-                passwordError && passwordError.currentPassword && 'error-Danger'
-              }
-            />
-            {passwordError && passwordError.currentPassword && (
-              <p className="error-msz">{passwordError.currentPassword}</p>
-            )}
-          </li>
-          <li>
-            <label htmlFor="newPassword">New Password *</label>
-            <input
-              type={showPassword ? 'text' : 'password'}
-              name="newPassword"
-              onChange={onInputPasswordChange}
-              onBlur={(e) => validateInput(e.target.name, e.target.value)}
-              className={
-                passwordError && passwordError.newPassword && 'error-Danger'
-              }
-            />
-            <label
-              className="eyeIcon"
-              onClick={() => setShowPassword(!showPassword)}
-            >
-              <ImageLoader className="eye-icon" name="eye.svg" />
-            </label>
-            {passwordError && passwordError.newPassword && (
-              <p className="error-msz">{passwordError.newPassword}</p>
-            )}
-          </li>
-          <li>
-            <label htmlFor="confirmPassword">Confirm New Password *</label>
-            <input
-              type="password"
-              name="confirmPassword"
-              onChange={onInputPasswordChange}
-              onBlur={(e) => validateInput(e.target.name, e.target.value)}
-              className={
-                passwordError && passwordError.confirmPassword && 'error-Danger'
-              }
-            />
-            {passwordError && passwordError.confirmPassword && (
-              <p className="error-msz">{passwordError.confirmPassword}</p>
-            )}
-          </li>
-        </ul>
-        <div className="profile-action-btn MT69">
-          <button
-            className="btn btnSmall"
-            type="submit"
-            disabled={passwordStatus === SERVICE_STATUS.INPROGRESS}
-          >
-            Update Password
-          </button>
+    <section className="middle-wrapper">
+      <div className="container-fluid">
+        <div className="row">
+          <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <ul className="breadcrumb-div">
+              <li>
+                <Link to="/">
+                  <ImageLoader className="imgFirst" name="home.svg" />
+                </Link>
+              </li>
+              <li>Change Password</li>
+            </ul>
+          </div>
         </div>
-      </form>
-    </div>
+        <div className="profile-container">
+          <div className="profileForm">
+            <div className="profileCol-right">
+              <form onSubmit={handleChangePassword}>
+                <h2>Change Password</h2>
+                <ul className="profile-Listing">
+                  <li>
+                    <label htmlFor="currentPassword">Current Password *</label>
+                    <input
+                      type="password"
+                      name="currentPassword"
+                      onChange={onInputPasswordChange}
+                      onBlur={(e) => validateInput(e.target.name, e.target.value)}
+                      className={
+                        passwordError &&
+                        passwordError.currentPassword &&
+                        'error-Danger'
+                      }
+                    />
+                    {passwordError && passwordError.currentPassword && (
+                      <p className="error-msz">{passwordError.currentPassword}</p>
+                    )}
+                  </li>
+                  <li>
+                    <label htmlFor="newPassword">New Password *</label>
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      name="newPassword"
+                      onChange={onInputPasswordChange}
+                      onBlur={(e) => validateInput(e.target.name, e.target.value)}
+                      className={
+                        passwordError &&
+                        passwordError.newPassword &&
+                        'error-Danger'
+                      }
+                    />
+                    <label
+                      className="eyeIcon"
+                      onClick={() => setShowPassword(!showPassword)}
+                    >
+                      <ImageLoader className="eye-icon" name="eye.svg" />
+                    </label>
+                    {passwordError && passwordError.newPassword && (
+                      <p className="error-msz">{passwordError.newPassword}</p>
+                    )}
+                  </li>
+                  <li>
+                    <label htmlFor="confirmPassword">
+                      Confirm New Password *
+                    </label>
+                    <input
+                      type="password"
+                      name="confirmPassword"
+                      onChange={onInputPasswordChange}
+                      onBlur={(e) => validateInput(e.target.name, e.target.value)}
+                      className={
+                        passwordError &&
+                        passwordError.confirmPassword &&
+                        'error-Danger'
+                      }
+                    />
+                    {passwordError && passwordError.confirmPassword && (
+                      <p className="error-msz">{passwordError.confirmPassword}</p>
+                    )}
+                  </li>
+                </ul>
+                <div className="profile-action-btn MT69">
+                  <button
+                    className="btn btnSmall"
+                    type="submit"
+                    disabled={passwordStatus === SERVICE_STATUS.INPROGRESS}
+                  >
+                    Update Password
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>  
+        </div>
+      </div>
+    </section>
   );
 };
 
