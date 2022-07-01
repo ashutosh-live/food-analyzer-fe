@@ -11,6 +11,7 @@ import {
   validatePhone,
 } from '../../utils/validation';
 import { USER_MSG } from '../../utils/messages';
+import Select from 'react-select';
 
 interface ProfileProp {
   hideAvatarBar: VoidFunction;
@@ -62,7 +63,8 @@ const Profile = ({
       | React.ChangeEvent<HTMLTextAreaElement>
   ) => {
     const { name } = event.target;
-    let value = event.target.value.trim();
+    let value =
+      name === 'address' ? event.target.value : event.target.value.trim();
     if (name === 'phone') {
       value = event.target.value.replace(/\D/, '');
     }
@@ -86,27 +88,21 @@ const Profile = ({
 
         case 'lastName':
           const validlastName = validateName(value);
-          if (!value) {
-            stateObj['lastName'] = USER_MSG.ENTER_LAST_NAME;
-          } else if (!validlastName.isNameValid) {
+          if (!validlastName.isNameValid) {
             stateObj['lastName'] = validlastName.nameError;
           }
           break;
 
         case 'phone':
           const validPhone = validatePhone(value);
-          if (!value) {
-            stateObj['phone'] = USER_MSG.ENTER_PHONE;
-          } else if (!validPhone.isValidPhone) {
+          if (!validPhone.isValidPhone) {
             stateObj['phone'] = validPhone.phoneError;
           }
           break;
 
         case 'address':
           const validAddress = validateAddress(value);
-          if (!value) {
-            stateObj['address'] = USER_MSG.ENTER_ADDRESS;
-          } else if (!validAddress.isAddressValid) {
+          if (!validAddress.isAddressValid) {
             stateObj['address'] = validAddress.addressError;
           }
           break;
@@ -119,14 +115,16 @@ const Profile = ({
     });
   };
 
-  const handleProfileUpdate = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleProfileUpdate = async (
+    event: React.FormEvent<HTMLFormElement>
+  ) => {
     event.preventDefault();
     setShowAvatarBar(false);
     let isEmptyFound = false;
 
     Object.keys(inputProfile).map((key) => {
       if (!inputProfile[key as keyof typeof inputProfile]) {
-        isEmptyFound = true;
+        // isEmptyFound = true;
         validateProfileInput(
           key,
           inputProfile[key as keyof typeof inputProfile]
@@ -284,6 +282,18 @@ const Profile = ({
             {profileError && profileError.phone && (
               <p className="error-msz">{profileError.phone}</p>
             )}
+          </li>
+          <li>
+            <label>Select roles</label>
+            <Select
+              name="roles"
+              options={[
+                { value: 'chocolate', label: 'Chocolate' },
+                { value: 'strawberry', label: 'Strawberry' },
+                { value: 'vanilla', label: 'Vanilla' },
+              ]}
+              isMulti={true}
+            />
           </li>
           <li>
             <label htmlFor="address">Address</label>

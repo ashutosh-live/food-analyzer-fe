@@ -92,6 +92,21 @@ const HeaderBar = () => {
                       </Link>
                     </li>
                     <li>
+                      <Link to="/change-password">
+                        <span>
+                          <ImageLoader
+                            className="imgFirst img-fluid"
+                            name="profile.svg"
+                          />
+                          <ImageLoader
+                            className="imghover img-fluid"
+                            name="profile-green.svg"
+                          />
+                        </span>
+                        Change Password
+                      </Link>
+                    </li>
+                    <li>
                       <Link to="/" onClick={handleClick}>
                         <span>
                           <ImageLoader

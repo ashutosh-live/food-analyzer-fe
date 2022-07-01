@@ -15,6 +15,7 @@ import AdditiveWrapper from './components/Additive/AdditiveWrapper';
 import VerifyOtp from './components/User/VerifyOtp';
 import UsersList from './components/User';
 import UserWrapper from './components/User/UserWrapper';
+import ChangeProfilePassword from './components/User/ChangeProfilePassword';
 
 const App = () => (
   <Routes>
@@ -30,6 +31,7 @@ const App = () => (
         <Route path="/additives" element={<AdditivesDashboard />} />
         <Route path="/users" element={<UsersList />} />
         <Route path="/profile" element={<UserWrapper />} />
+        <Route path="/change-password" element={<ChangeProfilePassword />} />
         <Route path="/users/:userId" element={<UserWrapper />} />
         <Route path="*" element={<NotFound />} />
       </Route>

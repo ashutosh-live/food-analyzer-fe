@@ -45,7 +45,7 @@ export const validateEmail = (email: string) => {
 
 export const validateName = (name: string) => {
   const nameRegx = /^[a-zA-Z ]*$/;
-  const lengthRegExp = /^[a-zA-Z ]{1,20}$/;
+  const lengthRegExp = /^[a-zA-Z ]{0,20}$/;
 
   let nameError = '';
   let isNameValid = false;
@@ -62,7 +62,8 @@ export const validateName = (name: string) => {
 };
 
 export const validatePhone = (phoneNumber: string) => {
-  const phoneRegex = /^[0-9]{10}$/;
+  const phoneRegex = /^[0-9]{0}$|^[0-9]{10}$/;
+
   let phoneError = '';
   let isValidPhone = false;
   if (!phoneRegex.test(phoneNumber)) {
@@ -75,11 +76,11 @@ export const validatePhone = (phoneNumber: string) => {
 };
 
 export const validateAddress = (address: string) => {
-  const addresslength = address.length;
+  const addresslength = address.trim().length;
   let addressError = '';
   let isAddressValid = false;
 
-  if (addresslength < 6 || addresslength > 250) {
+  if (addresslength > 0 && (addresslength < 6 || addresslength > 250)) {
     addressError =
       'Address length should be more than 5 character & less than 250 character';
   } else {

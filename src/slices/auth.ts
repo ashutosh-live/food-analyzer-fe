@@ -66,9 +66,9 @@ export const authSlice = createSlice({
       const updatedUserDetails = {
         ...prevState,
         firstName: user?.firstName || prevState.firstName,
-        lastName: user?.lastName || prevState.lastName,
-        phone: user?.phone || prevState.phone,
-        address: user?.address || prevState.address,
+        lastName: user?.lastName || '',
+        phone: user?.phone || '',
+        address: user?.address || '',
         avatar: user?.avatar || prevState.avatar,
       };
       state.profileStatus = SERVICE_STATUS.SUCCESS;
