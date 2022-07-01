@@ -190,7 +190,7 @@ const Profile = ({
     }
     return avatarElement;
   }, []);
-  console.log(inputProfile);
+
   return (
     <div className="profileCol-left">
       <div className="profileFullSection">
@@ -220,7 +220,7 @@ const Profile = ({
         <form onSubmit={handleProfileUpdate}>
           <ul className="profile-Listing">
             <li className="colHalf">
-              <label htmlFor="firstName">First name *</label>
+              <label htmlFor="firstName">First Name *</label>
               <input
                 type="text"
                 name="firstName"
@@ -258,7 +258,7 @@ const Profile = ({
               )}
             </li>
             <li className="colHalf">
-              <label htmlFor="email">Email</label>
+              <label htmlFor="email">Email *</label>
               <input
                 type="text"
                 name="email"
@@ -284,24 +284,23 @@ const Profile = ({
                 <p className="error-msz">{profileError.phone}</p>
               )}
             </li>
-            {!isProfile && (
-              <li>
-                <label htmlFor="roleIds">Select roles</label>
-                <Select
-                  name="roleIds"
-                  options={rolesLookUp}
-                  isMulti
-                  value={rolesLookUp.filter(
-                    (obj) =>
-                      inputProfile.roleIds &&
-                      inputProfile.roleIds.includes(obj.value)
-                  )}
-                  onChange={(selectedOption) =>
-                    handleSelectChange('roleIds', selectedOption)
-                  }
-                />
-              </li>
-            )}
+            <li>
+              <label htmlFor="roleIds">Roles *</label>
+              <Select
+                name="roleIds"
+                options={rolesLookUp}
+                isMulti
+                value={rolesLookUp.filter(
+                  (obj) =>
+                    inputProfile.roleIds &&
+                    inputProfile.roleIds.includes(obj.value)
+                )}
+                onChange={(selectedOption) =>
+                  handleSelectChange('roleIds', selectedOption)
+                }
+                isDisabled={isProfile}
+              />
+            </li>
             <li>
               <label htmlFor="address">Address</label>
               <textarea
