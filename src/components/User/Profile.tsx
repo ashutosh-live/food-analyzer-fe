@@ -161,6 +161,7 @@ const Profile = ({
       setCurrentAvatar(avatar);
     }
   };
+
   const avatarList = useMemo(() => {
     const avatarElement = [];
     for (let i = 1; i <= 16; i++) {

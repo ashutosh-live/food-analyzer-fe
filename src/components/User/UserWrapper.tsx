@@ -15,6 +15,7 @@ const UserWrapper = () => {
   };
   const dispatch = useAppDispatch();
   useEffect(() => {
+    console.log(userId);
     userId > 0 && dispatch(getUserProfile(userId));
     // Update the document title using the browser API
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -34,7 +35,7 @@ const UserWrapper = () => {
                   <ImageLoader className="imgFirst" name="home.svg" />
                 </Link>
               </li>
-              <li>{isProfile ? 'Profile' : userDetails.name}</li>
+              <li>{isProfile ? 'Profile' : userDetails?.name}</li>
             </ul>
           </div>
         </div>
