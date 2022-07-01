@@ -289,15 +289,17 @@ const Profile = ({
                 <p className="error-msz">{profileError.phone}</p>
               )}
             </li>
-            <li>
-              <label>Select roles</label>
-              <Select
-                name="roles"
-                options={USER_ROLE_OPTIONS}
-                isMulti={true}
-                defaultValue={userRoles}
-              />
-            </li>
+            {!isProfile && (
+              <li>
+                <label>Select roles</label>
+                <Select
+                  name="roles"
+                  options={USER_ROLE_OPTIONS}
+                  isMulti={true}
+                  defaultValue={userRoles}
+                />
+              </li>
+            )}
             <li>
               <label htmlFor="address">Address</label>
               <textarea
