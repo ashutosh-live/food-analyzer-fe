@@ -127,7 +127,7 @@ const ChangeProfilePassword = () => {
           </div>
         </div>
         <div className="profile-container">
-          <div className="profileForm">
+          <div className="profileForm PL0">
             <div className="profileCol-right">
               <form onSubmit={handleChangePassword}>
                 <h2>Change Password</h2>
