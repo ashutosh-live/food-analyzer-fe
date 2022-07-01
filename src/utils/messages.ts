@@ -36,6 +36,6 @@ export const ADDITIVE_MSG = {
   ENTER_ADD_NAME: 'Please enter the additive name',
   MARK_COMPLETE: 'Are you sure you want to Mark Complete ?',
   LEAVE_UNSAVED: 'Are you sure you want to leave? Unsaved changes may be lost.',
-  ENTER_SYNONYM: 'Please enter the synonm',
+  ENTER_SYNONYM: 'Please enter the Synonym',
   SELECT_LANGUAGE: 'Please select the language',
 };
