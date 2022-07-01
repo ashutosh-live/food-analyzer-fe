@@ -181,14 +181,7 @@ const Profile = ({
   }, []);
 
   useEffect(() => {
-    if (
-      currentAvatar != 'no-image.png' &&
-      currentAvatar !== userDetails?.avatar
-    ) {
-      const updateDetails = { avatar: currentAvatar };
-      dispatch(updateProfile(updateDetails));
-    }
-    // Update the document title using the browser API
+    setInputProfile(getInputProfile(userDetails));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userDetails]);
   return (
@@ -306,7 +299,9 @@ const Profile = ({
                 onBlur={(e) =>
                   validateProfileInput(e.target.name, e.target.value)
                 }
-                className={profileError && profileError.address && 'error-Danger'}
+                className={
+                  profileError && profileError.address && 'error-Danger'
+                }
               ></textarea>
               {profileError && profileError.address && (
                 <p className="error-msz">{profileError.address}</p>
@@ -323,7 +318,7 @@ const Profile = ({
             </button>
           </div>
         </form>
-      </div>  
+      </div>
     </div>
   );
 };
