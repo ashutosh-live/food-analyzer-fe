@@ -9,6 +9,7 @@ import {
   GridFilterOptionsMap,
   TaskScoreDetail,
   UserDetails,
+  RoleScoreDetail,
 } from '../utils/types';
 import { toastNotifyError, toastNotifySucess } from './toast';
 
@@ -19,7 +20,7 @@ interface UserDashboardDetail {
   successMsg: string;
   usersFilterOptions: GridFilterOptionsMap;
   usersGridData: GridData;
-  roleScoreList: TaskScoreDetail[];
+  roleScoreList: RoleScoreDetail[];
   userDetails: UserDetails | null;
   profileStatus: SERVICE_STATUS;
 }

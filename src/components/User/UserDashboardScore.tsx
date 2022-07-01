@@ -6,6 +6,7 @@ type UserDashboardScoreProps = {
   handleScoreClick: (
     taskScore: RoleScoreDetail | Record<string, never>
   ) => void;
+  selectedScore: object;
 };
 const UserDashboardScore = ({
   roleScoreList,
