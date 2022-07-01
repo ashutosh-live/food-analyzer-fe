@@ -169,7 +169,7 @@ const PlantsDashboard = () => {
       authRoles &&
       filterList.map((filter, index) => {
         filter.role &&
-          !filter.role.some((v) => authRoles.includes(v)) &&
+          !filter.role?.some((v) => authRoles.includes(v)) &&
           filterList.splice(index, 1);
       });
     return filterList;
@@ -211,24 +211,25 @@ const PlantsDashboard = () => {
             </div>
           </div>
           <DataGrid
-            dataGridSettings={PLANT_GRID_SETTINGS}
+            dataGridSettings={{
+              ...PLANT_GRID_SETTINGS,
+              headerKeyList: computeHeaders(PLANT_GRID_SETTINGS, authRoles),
+              filterList: computeFilters(PLANT_GRID_SETTINGS, authRoles),
+            }}
             gridData={{
               ...plantsGridData,
               totalResultCount: plantsGridData.totalResultCount,
               page: plantsGridData.page - 1,
-              authRoles: authRoles,
             }}
             filterOptionsMap={plantsGridFilterOptions}
             onAttrChange={handleGridAttrChange}
             selectedRowList={selectedRowList}
-            onRowsSelect={handleSelectedRows}
-            // onRowsSelect={
-            //   TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v))
-            //     ? handleSelectedRows
-            //     : ''
-            // }
+            onRowsSelect={
+              TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v))
+                ? handleSelectedRows
+                : ''
+            }
             onRowClick={handleRowClick}
-            // onExport={() => {}}
             customColumns={{
               assignedTo: UserDateCell,
               lastUpdatedBy: UserDateCell,
