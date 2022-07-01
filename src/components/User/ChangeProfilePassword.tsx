@@ -6,12 +6,8 @@ import { USER_MSG } from '../../utils/messages';
 import { SERVICE_STATUS } from '../../utils/types';
 import { validatePassword } from '../../utils/validation';
 import ImageLoader from '../ImageLoader';
-interface ChangeProfilePasswordProp {
-  hideAvatarBar: VoidFunction;
-}
-const ChangeProfilePassword = ({
-  hideAvatarBar,
-}: ChangeProfilePasswordProp) => {
+
+const ChangeProfilePassword = () => {
   const dispatch = useAppDispatch();
   const passwordStatus = useAppSelector((state) => state.password.status);
   const [inputPassword, setInputPassword] = useState({
@@ -91,7 +87,6 @@ const ChangeProfilePassword = ({
 
   const handleChangePassword = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    hideAvatarBar();
     let isEmptyFound = false;
 
     Object.keys(inputPassword).map((key) => {
@@ -126,7 +121,6 @@ const ChangeProfilePassword = ({
               type="password"
               name="currentPassword"
               onChange={onInputPasswordChange}
-              onFocus={hideAvatarBar}
               onBlur={(e) => validateInput(e.target.name, e.target.value)}
               className={
                 passwordError && passwordError.currentPassword && 'error-Danger'
@@ -142,7 +136,6 @@ const ChangeProfilePassword = ({
               type={showPassword ? 'text' : 'password'}
               name="newPassword"
               onChange={onInputPasswordChange}
-              onFocus={hideAvatarBar}
               onBlur={(e) => validateInput(e.target.name, e.target.value)}
               className={
                 passwordError && passwordError.newPassword && 'error-Danger'
@@ -163,7 +156,6 @@ const ChangeProfilePassword = ({
             <input
               type="password"
               name="confirmPassword"
-              onFocus={hideAvatarBar}
               onChange={onInputPasswordChange}
               onBlur={(e) => validateInput(e.target.name, e.target.value)}
               className={
