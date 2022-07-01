@@ -36,6 +36,7 @@ const App = () => (
         <Route element={<AdminLayout />}>
           <Route path="/users" element={<UsersList />} />
           <Route path="/users/:userId" element={<UserWrapper />} />
+          <Route path="/users/add-user" element={<UserWrapper />} />
         </Route>
       </Route>
     </Route>
