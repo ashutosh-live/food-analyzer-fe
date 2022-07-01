@@ -1192,16 +1192,14 @@
                         display: inline-block;
                         text-align: center;
                         padding:0 10px!important;
-                        max-width: 120px;
+                        max-width: 150px;
                         @media screen and (max-width:1440px) {
                             font-size:11px;   
-                            padding: 0 8px !important;
-                            max-width: 110px;
+                            padding: 0 8px !important;                            
                         }
                         @media screen and (max-width:1280px) {
                             font-size:10px;   
-                            padding: 0 7px !important;
-                            max-width: 100px;
+                            padding: 0 7px !important;                            
                         }
                     }
                     .btn-rework-pending{
@@ -1216,16 +1214,14 @@
                         display: inline-block;
                         text-align: center;
                         padding:0 10px!important;
-                        max-width: 120px;
+                        max-width: 150px;
                         @media screen and (max-width:1440px) {
                             font-size:11px;   
-                            padding: 0 8px !important;
-                            max-width: 110px;
+                            padding: 0 8px !important;                            
                         }
                         @media screen and (max-width:1280px) {
                             font-size:10px;   
-                            padding: 0 7px !important;
-                            max-width: 100px;
+                            padding: 0 7px !important;                            
                         }
                     }
 
@@ -1243,16 +1239,14 @@
                         display: inline-block;
                         text-align: center;
                         padding:0 10px!important;
-                        max-width: 120px;
+                        max-width: 150px;
                         @media screen and (max-width:1440px) {
                             font-size:11px;   
-                            padding: 0 8px !important;
-                            max-width: 110px;
+                            padding: 0 8px !important;                            
                         }
                         @media screen and (max-width:1280px) {
                             font-size:10px;   
-                            padding: 0 7px !important;
-                            max-width: 100px;
+                            padding: 0 7px !important;                            
                         }
                     }
 
@@ -1268,21 +1262,20 @@
                         display: inline-block;
                         text-align: center;
                         padding:0 10px!important;
-                        max-width: 120px;
+                        max-width: 150px;
                         @media screen and (max-width:1440px) {
                             font-size:11px;   
                             padding: 0 8px !important;
-                            max-width: 110px;
                         }
                         @media screen and (max-width:1280px) {
                             font-size:10px;   
-                            padding: 0 7px !important;
-                            max-width: 100px;
+                            padding: 0 7px !important;                        
                         }
                     }
 
                     .userSec {
-                        display:inline-block;
+                        display: flex;
+                        align-items: center;                        
                         overflow:visible!important;
                         padding:0px!important;;
                         span {
@@ -1290,42 +1283,38 @@
                             height: 20px;
                             margin-right: 5px;
                             overflow: hidden;
-                            display:inline-block;
+                            float:left;
                             img {
                                 border-radius: 10px;
                                 width: 100%;
                             }
                         }
-
-                        label {
-                            display:inline-block;                            
+                        label {                            
                             h3{
                                 font-size: 12px;
                                 font-weight:bold;
-                                margin:0px;
-                                width: 180px;
+                                margin:0px;                            
+                                line-height:15px;                                                                                       
                                 white-space: nowrap;
                                 overflow: hidden;
                                 text-overflow: ellipsis;
                                 padding-right: 15px;
-                                line-height:15px;                                
-                                @media screen and (max-width:1680px){
-                                    width:165px;   
+                                width:230px;
+                                @media screen and (max-width:1680px) {
+                                    width:180px;   
                                 }
                                 @media screen and (max-width:1600px) {
-                                    width:110px;   
+                                    width:165px;   
                                 }
                                 @media screen and (max-width:1440px) {
-                                    width:100px;   
+                                    width:155px;   
                                 }
                                 @media screen and (max-width:1366px) {
-                                    width:90px;   
-                                    font-size: 11px;
-                                    line-height: 13px;
+                                    width:145px;   
                                 }
                                 @media screen and (max-width:1280px) {
-                                    width:80px;   
-                                }
+                                    width:135px;   
+                                }                                
                             }
                             p{
                                 font-size: 12px;
@@ -1431,12 +1420,10 @@
         @media screen and (max-width:1600px) {
             min-height: 220px;  
         }
-        .table-formating {   
-            table-layout: fixed;                 
-            thead th, tbody td{                               
+        .table-formating {                           
+            /*thead th, tbody td{                               
                 &:first-child{
-                    width: 120px;
-                    text-align: center;                
+                    width: 120px;                    
                     @media screen and (max-width:1680px) {
                         width: 100px;
                     }
@@ -1563,8 +1550,8 @@
                             width:135px;   
                         }
                     }                    
-                }                
-            }
+                }              
+            }*/
             tbody {
                 td {
                     div {
@@ -1578,7 +1565,91 @@
                     }                    
                     .checkbox {
                         padding-right: 0px;
-                    }                    
+                    }  
+                    &.header-commonName{
+                        width: 220px;
+                        text-align: left;
+                    }  
+                    &.header-scientificName{
+                        width:250px;
+                        @media screen and (max-width:1680px) {
+                            width:200px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width:180px;
+                        }
+                        @media screen and (max-width:1440px) {
+                            width: 170px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width: 160px;
+                        }
+                        @media screen and (max-width:1280px) {
+                            width: 150px;
+                        }
+                        div{
+                            white-space: nowrap;
+                            overflow: hidden;
+                            text-overflow: ellipsis;
+                            padding-right: 15px;
+                            width:230px;
+                            @media screen and (max-width:1680px) {
+                                width:180px;   
+                            }
+                            @media screen and (max-width:1600px) {
+                                width:165px;   
+                            }
+                            @media screen and (max-width:1440px) {
+                                width:155px;   
+                            }
+                            @media screen and (max-width:1366px) {
+                                width:145px;   
+                            }
+                            @media screen and (max-width:1280px) {
+                                width:135px;   
+                            }
+                        }                    
+                    } 
+                    &.header-currentComment{
+                        width:250px;
+                        @media screen and (max-width:1680px) {
+                            width:200px;
+                        }
+                        @media screen and (max-width:1600px) {
+                            width:180px;
+                        }                    
+                        @media screen and (max-width:1440px) {
+                            width: 170px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            width: 160px;
+                        }
+                        @media screen and (max-width:1280px) {
+                            width: 150px;
+                        }
+                        div{
+                            white-space: nowrap;
+                            overflow: hidden;
+                            text-overflow: ellipsis;
+                            padding-right: 15px;
+                            width:230px;
+                            @media screen and (max-width:1680px) {
+                                width:180px;   
+                            }
+                            @media screen and (max-width:1600px) {
+                                width:165px;   
+                            }
+                            @media screen and (max-width:1440px) {
+                                width:155px;   
+                            }
+                            @media screen and (max-width:1366px) {
+                                width:145px;   
+                            }
+                            @media screen and (max-width:1280px) {
+                                width:135px;   
+                            }
+                        }                                        
+                    }                                     
                 }
             }
         }
@@ -1897,165 +1968,14 @@
         @media screen and (max-width:1600px) {
             min-height: 220px;  
         }
-        .table-formating {  
-            table-layout: fixed;          
-            thead th, tbody td{ 
-
-                &:first-child {
-                    width: 100px;
-                    text-align: center;                        
-                    @media screen and (max-width:1600px) {
-                        width: 90px;
-                    }
-                    @media screen and (max-width:1366px) {
-                        width: 79px;
-                    }
-                }
-                &:nth-child(2) {
-                    width: 190px;
-                    @media screen and (max-width:1680px) {
-                        width: 165px;
-                    }
-                    @media screen and (max-width:1600px) {
-                        width: 160px;
-                    }
-                    @media screen and (max-width:1440px) {
-                        width: 140px;
-                    }
-                    @media screen and (max-width:1366px) {
-                        width: 136px;
-                    }
-                    @media screen and (max-width:1280px) {
-                        width: 130px;
-                    }
-                    div{
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                        padding-right: 15px;
-                        width:175px;
-                        @media screen and (max-width:1680px) {
-                            width:150px;   
-                        }
-                        @media screen and (max-width:1600px) {
-                            width:145px;   
-                        }
-                        @media screen and (max-width:1440px) {
-                            width:125px;   
-                        }
-                        @media screen and (max-width:1366px) {
-                            width:120px;   
-                        }
-                        @media screen and (max-width:1280px) {
-                            width:115px;   
-                        }
-                    }
-                }                
-                &:nth-child(4) {
-                    width: 190px;
-                    @media screen and (max-width:1680px) {
-                        width: 160px;
-                    }
-                    @media screen and (max-width:1600px) {
-                        width: 150px;
-                    }
-                    @media screen and (max-width:1440px) {
-                        width: 140px;
-                    }
-                    @media screen and (max-width:1366px) {
-                        width: 140px;
-                    }
-                    @media screen and (max-width:1280px) {
-                        width: 130px;
-                    }
-                    div{
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                        padding-right: 15px;
-                        width:175px;
-                        @media screen and (max-width:1680px) {
-                            width:150px;   
-                        }
-                        @media screen and (max-width:1600px) {
-                            width:145px;   
-                        }
-                        @media screen and (max-width:1440px) {
-                            width:125px;   
-                        }
-                        @media screen and (max-width:1366px) {
-                            width:120px;   
-                        }
-                        @media screen and (max-width:1280px) {
-                            width:115px;   
-                        }
-                    }
-                }                                
-                &:nth-child(7) {
-                    width: 160px;
-                    @media screen and (max-width:1680px) {
-                        width: 140px;
-                    }
-                    @media screen and (max-width:1600px) {
-                        width: 130px;
-                    }
-                    @media screen and (max-width:1440px) {
-                        width: 110px;
-                    }
-                    @media screen and (max-width:1366px) {
-                        width:100px;
-                    }
-                    @media screen and (max-width:1280px) {
-                        width:90px;
-                    }                   
-                }                
-                &:nth-child(9) {
-                    width:190px;
-                    @media screen and (max-width:1680px) {
-                        width:150px;
-                    }
-                    @media screen and (max-width:1600px) {
-                        width: 140px;
-                    }
-                    @media screen and (max-width:1440px) {
-                        width: 125px;
-                    }
-                    @media screen and (max-width:1366px) {
-                        width: 120px;
-                    }
-                    @media screen and (max-width:1280px) {
-                        width: 110px;
-                    }                    
-                }                
-                &:last-child {
-                    width: 149px;
-
-                    @media screen and (max-width:1680px) {
-                        width: 129px;
-                    }
-
-                    @media screen and (max-width:1440px) {
-                        width: 109px;
-                    }
-                    @media screen and (max-width:1366px) {
-                        width: 99px;
-                    }
-                    @media screen and (max-width:1280px) {
-                        width:90px;
-                    }
-                }                
-            }
+        .table-formating {              
             tbody {
                 td {
-                    div {
+                    div {                                            
                         white-space: nowrap;
                         overflow: hidden;
                         text-overflow: ellipsis;
-                        padding-right: 15px;
-
-                        @media screen and (max-width:1366px) {
-                            padding-right: 10px;
-                        }
+                        padding-right: 15px;                                                
                     }
                     .userSec{                                                            
                         label{
@@ -2075,7 +1995,51 @@
                     } 
                     .checkbox {
                         padding-right: 0px;
-                    }                    
+                    } 
+                    &.header-additiveName{
+                        width: 220px;
+                        text-align: left;
+                        div{
+                            width:230px;
+                            @media screen and (max-width:1680px) {
+                                width:180px;   
+                            }
+                            @media screen and (max-width:1600px) {
+                                width:165px;   
+                            }
+                            @media screen and (max-width:1440px) {
+                                width:155px;   
+                            }
+                            @media screen and (max-width:1366px) {
+                                width:145px;   
+                            }
+                            @media screen and (max-width:1280px) {
+                                width:135px;   
+                            }
+                        }
+                    } 
+                    &.header-foodCategory{
+                        width: 220px;
+                        text-align: left;
+                        div{
+                            width:230px;
+                            @media screen and (max-width:1680px) {
+                                width:180px;   
+                            }
+                            @media screen and (max-width:1600px) {
+                                width:165px;   
+                            }
+                            @media screen and (max-width:1440px) {
+                                width:155px;   
+                            }
+                            @media screen and (max-width:1366px) {
+                                width:145px;   
+                            }
+                            @media screen and (max-width:1280px) {
+                                width:135px;   
+                            }
+                        }
+                    }                                        
                 }
             }
         }
