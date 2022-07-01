@@ -5,13 +5,15 @@ import ImageLoader from './ImageLoader';
 import { useAppSelector, useAppDispatch } from '../hooks';
 import { logout } from '../slices/auth';
 import { SERVICE_STATUS, IMAGE_CATEGORY } from '../utils/types';
+import { checkPermission } from '../utils/common';
+import { ADMIN_ROUTE_PERMISSION } from '../utils/constants';
 
 const HeaderBar = () => {
   const location = useLocation();
 
   const authStatus = useAppSelector((state) => state.auth.status);
   const userDetails = useAppSelector((state) => state.auth.userDetails);
-
+  const authRoles = useAppSelector((state) => state.auth.authRoles);
   const dispatch = useAppDispatch();
 
   const handleClick = () => {
@@ -49,6 +51,15 @@ const HeaderBar = () => {
                   >
                     <Link to="/additives">Additives</Link>
                   </li>
+                  {checkPermission(ADMIN_ROUTE_PERMISSION, authRoles) && (
+                    <li
+                      className={`list-item ${
+                        location.pathname.includes('/users') ? 'active' : ''
+                      }`}
+                    >
+                      <Link to="/users">Users</Link>
+                    </li>
+                  )}
                 </ul>
               </div>
             </div>
@@ -64,7 +75,7 @@ const HeaderBar = () => {
                         className="img-fluid"
                       />
                     </span>
-                    <label>
+                    <label htmlFor="arrow">
                       <ImageLoader name="arrow.svg" className="img-fluid" />
                     </label>
                   </Link>

@@ -4,7 +4,7 @@ import './App.scss';
 
 import { Routes, Route, Navigate } from 'react-router-dom';
 
-import { BaseLayout, PrivateLayout } from './components/Layouts';
+import { AdminLayout, BaseLayout, PrivateLayout } from './components/Layouts';
 import LogIn from './components/User/LogIn';
 import ForgotPassword from './components/User/ForgotPassword';
 import NotFound from './components/NotFound';
@@ -28,6 +28,9 @@ const App = () => (
         <Route path="/additives/:additiveId" element={<AdditiveWrapper />} />
         <Route path="/additives" element={<AdditivesDashboard />} />
         <Route path="/profile" element={<Profile />} />
+        <Route element={<AdminLayout />}>
+          <Route path="/users/:userId" element={<Profile />} />
+        </Route>
         <Route path="*" element={<NotFound />} />
       </Route>
     </Route>

@@ -12,7 +12,11 @@ import {
 } from '../../slices/plant';
 import { setGridSelections } from '../../slices/dataGrid';
 
-import { PLANT_GRID_SETTINGS, TASK_EDIT_PERMISSION, USER_ROLE } from '../../utils/constants';
+import {
+  PLANT_GRID_SETTINGS,
+  TASK_EDIT_PERMISSION,
+  USER_ROLE,
+} from '../../utils/constants';
 import DashboardScore from '../DashboardScore';
 import DataGrid, { computeFilters } from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
