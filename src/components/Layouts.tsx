@@ -3,6 +3,8 @@ import { useLocation, Navigate, Outlet } from 'react-router-dom';
 import HeaderBar from './HeaderBar';
 import { useAppSelector } from '../hooks';
 import { SERVICE_STATUS } from '../utils/types';
+import { ADMIN_ROUTE_PERMISSION } from '../utils/constants';
+import { checkPermission } from '../utils/common';
 
 export const BaseLayout = () => (
   <div className="mainBg-Section">
@@ -25,6 +27,20 @@ export const PrivateLayout = () => {
   return (
     <>
       <HeaderBar />
+      <Outlet />
+    </>
+  );
+};
+export const AdminLayout = () => {
+  //const authStatus = useAppSelector((state) => state.auth.status);
+  const authRoles = useAppSelector((state) => state.auth.authRoles);
+  const location = useLocation();
+  if (!checkPermission(ADMIN_ROUTE_PERMISSION, authRoles)) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+
+  return (
+    <>
       <Outlet />
     </>
   );

@@ -18,6 +18,7 @@ interface DataGridCellProps {
   cellData: GridCell;
   dateFormat: string;
   customColumns: Record<string, UserDateCellProps>;
+  headerClass: string;
 }
 
 const DataGridCell = ({
@@ -26,10 +27,11 @@ const DataGridCell = ({
   cellData,
   dateFormat,
   customColumns,
+  headerClass,
 }: DataGridCellProps) => {
   const SpecificStory: UserDateCellProps = customColumns[headerItem];
   return (
-    <td>
+    <td className={headerClass ? headerClass : ''}>
       {SpecificStory ? (
         <SpecificStory cellData={cellData} dateFormat={dateFormat} />
       ) : (
@@ -124,9 +126,9 @@ const DataGridRecords = ({
               {headerList.map((headerItem) => (
                 <th
                   key={headerItem}
-                  className={`${stylesMap[headerItem]} ${
-                    headerMap[headerItem].sortable ? 'sortable' : ''
-                  }`}
+                  className={`${
+                    stylesMap[headerItem] ? stylesMap[headerItem] : ''
+                  } ${headerMap[headerItem].sortable ? 'sortable' : ''}`}
                   onClick={() =>
                     onColumnSort(
                       headerMap[headerItem].sortKey || headerItem,
@@ -193,6 +195,11 @@ const DataGridRecords = ({
                           cellData={rowItem.data[headerItem]}
                           headerItem={headerItem}
                           dateFormat={dateFormat}
+                          headerClass={
+                            stylesMap[`header_${headerItem}`]
+                              ? stylesMap[`header_${headerItem}`]
+                              : ''
+                          }
                         />
                       ))}
                       {onRowEdit && (

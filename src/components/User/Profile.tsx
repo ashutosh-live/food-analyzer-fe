@@ -183,13 +183,13 @@ const Profile = ({
   }, []);
 
   useEffect(() => {
-    setInputProfile(getInputProfile(userDetails));
-    setCurrentAvatar(userDetails?.avatar || 'no-image.png');
-
-    // if (currentAvatar != userDetails?.avatar) {
-    //   const updateDetails = { avatar: currentAvatar };
-    //   dispatch(updateProfile(updateDetails));
-    // }
+    if (
+      currentAvatar != 'no-image.png' &&
+      currentAvatar !== userDetails?.avatar
+    ) {
+      const updateDetails = { avatar: currentAvatar };
+      dispatch(updateProfile(updateDetails));
+    }
     // Update the document title using the browser API
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userDetails]);

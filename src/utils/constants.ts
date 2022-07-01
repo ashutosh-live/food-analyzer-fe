@@ -25,7 +25,8 @@ import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesFor
 
 // UI CONSTANTS
 export const DEFAULT_DATE_FORMAT = 'dd-MM-yyyy';
-
+export const TASK_EDIT_PERMISSION = [7, 4];
+export const ADMIN_ROUTE_PERMISSION = [7];
 export const PATH_TITLE_MAP: Record<string, string> = {
   '/plants-dashboard': 'Plants Dashboard',
   '/additives': 'Additives Dashboard',
@@ -89,10 +90,12 @@ export const USER_ROLE_LIST = [
 //        e.g f_assignedTo: 'test2',
 // 2. For any filter's options: f_(FilterID)_(OptionLabel)
 //        e.g. f_assignedTo_Tulika: 'test1',
-// 3. For any table's headers: (ColumnHeaderID)
+// 3. For any table's headers label: (ColumnHeaderID)
 //        e.g. assignedTo: 'test2',
 // 4. For any table's cell: (ColumnHeaderID)_(CellLabel)
 //        e.g. 'sourceDatabase_Plants Usfda': 'test1',
+// 5. For any table's headers: header_(ColumnHeaderID)
+//        e.g. 'header_commonName': 'test1',
 
 export const PLANT_GRID_SETTINGS: GridSettings = {
   dataGridID: 'plant-dashboard-data-grid',
@@ -107,6 +110,9 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     currentStatus_SupervisorReviewPending: 'btn-pending',
     currentStatus_SupervisorReviewCompleted: 'btn-complete',
     currentStatus_ReworkPending: 'btn-rework-pending',
+    header_commonName: 'header-commonName',
+    header_scientificName: 'header-scientificName',
+    header_currentComment: 'header-currentComment',
   },
   rowSelectSettingList: [
     {
@@ -167,11 +173,13 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
       id: 'lastUpdatedBy',
       label: 'Last Updated By',
       type: GRID_FILTER_TYPE.SELECT,
+      role: [7, 4],
     },
     {
       id: 'lastUpdatedPeriod',
       label: 'Last Updated Period',
       type: GRID_FILTER_TYPE.DATE,
+      role: [7, 4],
     },
     {
       id: 'dueDate',
@@ -207,6 +215,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
       label: 'Last Updated By',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
       sortKey: 'lastUpdatedBy',
+      role: [7, 4],
     },
     dueDate: {
       label: 'Due Date',
@@ -352,6 +361,8 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     currentStatus_SupervisorReviewPending: 'btn-pending',
     currentStatus_SupervisorReviewCompleted: 'btn-complete',
     currentStatus_ReworkPending: 'btn-rework-pending',
+    header_additiveName: 'header-additiveName',
+    header_foodCategory: 'header-foodCategory',
   },
   rowSelectSettingList: [
     {
@@ -412,21 +423,25 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       id: 'assignedTo',
       label: 'Assigned To',
       type: GRID_FILTER_TYPE.SELECT,
+      role: [7, 4],
     },
     {
       id: 'assignedPeriod',
       label: 'Assigned Period',
       type: GRID_FILTER_TYPE.DATE,
+      role: [7, 4],
     },
     {
       id: 'lastUpdatedBy',
       label: 'Last Updated By',
       type: GRID_FILTER_TYPE.SELECT,
+      role: [7, 4],
     },
     {
       id: 'lastUpdatedPeriod',
       label: 'Last Updated Period',
       type: GRID_FILTER_TYPE.DATE,
+      role: [7, 4],
     },
     {
       id: 'plantReplacement',
@@ -463,10 +478,12 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     assignedTo: {
       label: 'Assigned To',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
+      role: [7, 4],
     },
     lastUpdatedBy: {
       label: 'Last Updated By',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
+      role: [7, 4],
     },
     dueDate: {
       label: 'Due Date',
@@ -483,6 +500,7 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     researcher: {
       label: 'Researcher',
       columnType: GRID_COLUMN_TYPE.TEXT,
+      role: [7, 4],
     },
   },
   headerKeyList: [

@@ -144,7 +144,7 @@ const SearchPlantReplacement = ({
         <div className="dateNotFound">
           <h1>
             No Data Found&nbsp;-&nbsp;
-            <Link to={`/plants/${plantId}`} target="_blank" className="active">
+            <Link to={`/plants/${plantId}`} className="active">
               Click Here To Add
             </Link>
           </h1>
