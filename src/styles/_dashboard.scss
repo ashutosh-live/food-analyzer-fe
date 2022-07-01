@@ -153,55 +153,110 @@
                 }
             }
         }
-
-        .toggleSwitches {
-            position: relative;
-
-            a {
-                color: #6A7587;
-                font-size: 1rem;
-                font-weight: bold;
-                letter-spacing: 0;
-                line-height: 20px;
-                text-align: center;
-
-                span {
-                    float: right;
-                    margin-left: 7px;
-
-                    img {
-                        &.imgFirst {
-                            display: inline-block;
-                            opacity: 1;
-                        }
-
-                        &.imghover {
-                            display: none;
-                            opacity: 0;
-                        }
-                    }
-                }
-
-                &:hover,
-                &.active {
-                    color: #6EB724;
+        .rightAction-btn{
+            display: -webkit-box;
+            display: -moz-box;
+            display: -ms-flexbox;
+            display: -moz-flex;
+            display: -webkit-flex;
+            display: flex;
+            gap:20px;  
+            .addMore-btn{
+                position: relative;
+                a {
+                    color: #6A7587;
+                    font-size: 1rem;
+                    font-weight: bold;
+                    letter-spacing: 0;
+                    line-height: 20px;
+                    text-align: center;
 
                     span {
+                        float: right;
+                        margin-left:7px;                                          
                         img {
+                            width:20px;
                             &.imgFirst {
-                                display: none;
-                                opacity: 0;
+                                display: inline-block;
+                                opacity: 1;
                             }
 
                             &.imghover {
-                                display: inline-block;
-                                opacity: 1;
+                                display: none;
+                                opacity: 0;
+                            }
+                        }
+                    }
+
+                    &:hover,
+                    &.active {
+                        color: #6EB724;
+
+                        span {
+                            img {
+                                &.imgFirst {
+                                    display: none;
+                                    opacity: 0;
+                                }
+
+                                &.imghover {
+                                    display: inline-block;
+                                    opacity: 1;
+                                }
                             }
                         }
                     }
                 }
             }
-        }
+            .toggleSwitches {
+                position: relative;
+
+                a {
+                    color: #6A7587;
+                    font-size: 1rem;
+                    font-weight: bold;
+                    letter-spacing: 0;
+                    line-height: 20px;
+                    text-align: center;
+
+                    span {
+                        float: right;
+                        margin-left: 7px;
+
+                        img {
+                            &.imgFirst {
+                                display: inline-block;
+                                opacity: 1;
+                            }
+
+                            &.imghover {
+                                display: none;
+                                opacity: 0;
+                            }
+                        }
+                    }
+
+                    &:hover,
+                    &.active {
+                        color: #6EB724;
+
+                        span {
+                            img {
+                                &.imgFirst {
+                                    display: none;
+                                    opacity: 0;
+                                }
+
+                                &.imghover {
+                                    display: inline-block;
+                                    opacity: 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }    
     }
 
     .dashboard-bar {
