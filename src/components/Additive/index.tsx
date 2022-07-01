@@ -157,22 +157,24 @@ const AdditivesDashboard = () => {
             <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
               <div className="main-title">
                 <h1>Additives Dashboard</h1>
-                <div className="toggleSwitches">
-                  <Link to="" className="" onClick={handleToggle}>
-                    {isActive ? 'Hide' : 'Show'}
-                    <span>
-                      <ImageLoader
-                        className="imgFirst img-fluid"
-                        name="show.svg"
-                      />
-                      <ImageLoader
-                        className="imghover img-fluid"
-                        name="show-green.svg"
-                      />
-                    </span>
-                  </Link>
+                <div className="rightAction-btn">
+                  <div className="toggleSwitches">
+                    <Link to="" className="" onClick={handleToggle}>
+                      {isActive ? 'Hide' : 'Show'}
+                      <span>
+                        <ImageLoader
+                          className="imgFirst img-fluid"
+                          name="show.svg"
+                        />
+                        <ImageLoader
+                          className="imghover img-fluid"
+                          name="show-green.svg"
+                        />
+                      </span>
+                    </Link>
+                  </div>
                 </div>
-              </div>
+              </div>  
               {isActive && (
                 <AdditiveDashboardScore
                   taskScoreList={taskScoreList}

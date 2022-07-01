@@ -147,22 +147,24 @@ const PlantsDashboard = () => {
             <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
               <div className="main-title">
                 <h1>Plants Dashboard</h1>
-                <div className="toggleSwitches">
-                  <Link to="" className="" onClick={handleToggle}>
-                    {isActive ? 'Hide' : 'Show'}
-                    <span>
-                      <ImageLoader
-                        name="show.svg"
-                        className="imgFirst img-fluid"
-                      />
-                      <ImageLoader
-                        name="show-green.svg"
-                        className="imghover img-fluid"
-                      />
-                    </span>
-                  </Link>
+                <div className="rightAction-btn">
+                  <div className="toggleSwitches">
+                    <Link to="" className="" onClick={handleToggle}>
+                      {isActive ? 'Hide' : 'Show'}
+                      <span>
+                        <ImageLoader
+                          name="show.svg"
+                          className="imgFirst img-fluid"
+                        />
+                        <ImageLoader
+                          name="show-green.svg"
+                          className="imghover img-fluid"
+                        />
+                      </span>
+                    </Link>
+                  </div>
                 </div>
-              </div>
+              </div>  
               {isActive && (
                 <PlantDashboardScore
                   taskScoreList={taskScoreList}
