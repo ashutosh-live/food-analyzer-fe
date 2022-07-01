@@ -1,44 +1,53 @@
 import ImageLoader from '../ImageLoader';
-import { IMAGE_CATEGORY, SERVICE_STATUS } from '../../utils/types';
+import { IMAGE_CATEGORY, SERVICE_STATUS, UserDetails } from '../../utils/types';
 import { useEffect, useMemo, useState } from 'react';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { updateProfile } from '../../slices/auth';
-import { getUserProfile } from '../../slices/user';
+import { getUserProfile, updateUserDetails } from '../../slices/user';
 import {
   validateAddress,
   validateName,
   validatePhone,
 } from '../../utils/validation';
 import { USER_MSG } from '../../utils/messages';
+
 interface ProfileProp {
   hideAvatarBar: VoidFunction;
   userId: number;
+  isProfile: boolean;
+  userDetails: Partial<UserDetails>;
 }
-const Profile = ({ hideAvatarBar, userId }: ProfileProp) => {
-  const dispatch = useAppDispatch();
-  const authUserId = useAppSelector((state) => state.auth.userDetails?.id);
-
-  const userDetails = useAppSelector((state) =>
-    authUserId != userId && userId === 0
-      ? state.auth.userDetails
-      : state.user.userDetails
-  );
-  const profileStatus = useAppSelector((state) =>
-    authUserId === userId ? state.auth.userDetails : state.user.userDetails
-  );
-
-  const [showAvatarBar, setShowAvatarBar] = useState(false);
-  const [currentAvatar, setCurrentAvatar] = useState(
-    userDetails?.avatar || 'type_1.png'
-  );
-
-  const [inputProfile, setInputProfile] = useState({
+const getInputProfile = (userDetails: Partial<UserDetails>) => {
+  return {
     firstName: userDetails?.firstName || '',
     lastName: userDetails?.lastName || '',
     phone: userDetails?.phone || '',
     address: userDetails?.address || '',
-  });
+    userId: userDetails?.id || 0,
+  };
+};
+
+const Profile = ({
+  hideAvatarBar,
+  userId,
+  isProfile,
+  userDetails,
+}: ProfileProp) => {
+  const dispatch = useAppDispatch();
+  const authUserId = useAppSelector((state) => state.auth.userDetails?.id);
+  const profileStatus = useAppSelector((state) =>
+    isProfile ? state.auth.profileStatus : state.user.profileStatus
+  );
+
+  const [showAvatarBar, setShowAvatarBar] = useState(false);
+  const [inputProfile, setInputProfile] = useState(
+    getInputProfile(userDetails)
+  );
+
+  const [currentAvatar, setCurrentAvatar] = useState(
+    userDetails?.avatar || 'no-image.png'
+  );
 
   const [profileError, setProfileError] = useState({
     firstName: '',
@@ -110,10 +119,6 @@ const Profile = ({ hideAvatarBar, userId }: ProfileProp) => {
     });
   };
 
-  const setAvatar = (avatarName: string) => {
-    setCurrentAvatar(avatarName);
-  };
-
   const handleProfileUpdate = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setShowAvatarBar(false);
@@ -139,9 +144,23 @@ const Profile = ({ hideAvatarBar, userId }: ProfileProp) => {
     ) {
       return false;
     }
-    dispatch(updateProfile(inputProfile));
+    isProfile && userId === 0
+      ? dispatch(updateProfile(inputProfile))
+      : dispatch(updateUserDetails(inputProfile));
   };
 
+  const handleChangeAvatar = (avatar: string) => {
+    if (avatar != userDetails?.avatar) {
+      const updateDetails = {
+        avatar: avatar,
+        userId: !isProfile ? userId : authUserId,
+      };
+      isProfile && userId === 0
+        ? dispatch(updateProfile(updateDetails))
+        : dispatch(updateUserDetails(updateDetails));
+      setCurrentAvatar(avatar);
+    }
+  };
   const avatarList = useMemo(() => {
     const avatarElement = [];
     for (let i = 1; i <= 16; i++) {
@@ -149,7 +168,7 @@ const Profile = ({ hideAvatarBar, userId }: ProfileProp) => {
         <li
           aria-hidden="true"
           key={i}
-          onClick={() => setAvatar(`type_${i}.png`)}
+          onClick={() => handleChangeAvatar(`type_${i}.png`)}
         >
           <ImageLoader
             name={`type_${i}.png`}
@@ -163,17 +182,16 @@ const Profile = ({ hideAvatarBar, userId }: ProfileProp) => {
   }, []);
 
   useEffect(() => {
-    if (authUserId != userId) {
-      dispatch(getUserProfile(userId));
-    }
-    if (currentAvatar != userDetails?.avatar) {
-      const updateDetails = { avatar: currentAvatar };
-      dispatch(updateProfile(updateDetails));
-    }
+    setInputProfile(getInputProfile(userDetails));
+    setCurrentAvatar(userDetails?.avatar || 'no-image.png');
+
+    // if (currentAvatar != userDetails?.avatar) {
+    //   const updateDetails = { avatar: currentAvatar };
+    //   dispatch(updateProfile(updateDetails));
+    // }
     // Update the document title using the browser API
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [userId, currentAvatar]);
-
+  }, [userDetails]);
   return (
     <div className="profileCol-left">
       <div className="profileFullSection">
@@ -244,8 +262,9 @@ const Profile = ({ hideAvatarBar, userId }: ProfileProp) => {
             <input
               type="text"
               name="email"
-              defaultValue={userDetails?.email || ''}
+              value={userDetails?.email || ''}
               readOnly
+              onChange={onInputProfileChange}
             />
           </li>
           <li className="colHalf">

@@ -10,6 +10,7 @@ import {
   TaskScoreDetail,
   UserDetails,
 } from '../utils/types';
+import { toastNotifyError, toastNotifySucess } from './toast';
 
 // Define a type for the slice state
 interface UserDashboardDetail {
@@ -102,6 +103,26 @@ export const userSlice = createSlice({
       state.userDetails = {};
       state.status = SERVICE_STATUS.FAILED;
     },
+    userUpdateInProgress: (state) => {
+      state.profileStatus = SERVICE_STATUS.INPROGRESS;
+    },
+    userUpdateFailed: (state) => {
+      state.profileStatus = SERVICE_STATUS.SUCCESS;
+    },
+    userUpdateSucceeded: (state, action: PayloadAction<UserDetails | null>) => {
+      const prevState = JSON.parse(JSON.stringify(state.userDetails));
+      const user = action.payload;
+      const updatedUserDetails = {
+        ...prevState,
+        firstName: user?.firstName || prevState.firstName,
+        lastName: user?.lastName || prevState.lastName,
+        phone: user?.phone || prevState.phone,
+        address: user?.address || prevState.address,
+        avatar: user?.avatar || prevState.avatar,
+      };
+      state.profileStatus = SERVICE_STATUS.SUCCESS;
+      state.userDetails = updatedUserDetails;
+    },
   },
 });
 
@@ -119,6 +140,9 @@ export const {
   getUserProfileProgress,
   getUserProfileSucceeded,
   getUserProfileFailed,
+  userUpdateInProgress,
+  userUpdateSucceeded,
+  userUpdateFailed,
 } = userSlice.actions;
 
 // The function below is called a thunk and allows us to perform async logic. It
@@ -159,11 +183,25 @@ export const getUserScoreList = () => async (dispatch: AppDispatch) => {
 export const getUserProfile =
   (userId: number) => async (dispatch: AppDispatch) => {
     dispatch(getUserProfileProgress());
-    const response = await UserService.getUserProfile(userId);
+    const response = await UserService.getUserDetails(userId);
+    console.log(response.data);
     if (!response.status) {
       dispatch(getUserProfileFailed(response.message));
     } else {
       dispatch(getUserProfileSucceeded(response.data));
+    }
+  };
+
+export const updateUserDetails =
+  (updateDetails: UserDetails) => async (dispatch: AppDispatch) => {
+    dispatch(userUpdateInProgress());
+    const response = await UserService.updateUserDetails(updateDetails);
+    if (!response.status) {
+      dispatch(userUpdateFailed());
+      dispatch(toastNotifyError(response.message, response.data));
+    } else {
+      dispatch(userUpdateSucceeded(updateDetails));
+      dispatch(toastNotifySucess(response.message));
     }
   };
 

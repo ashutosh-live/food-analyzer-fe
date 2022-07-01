@@ -4,7 +4,7 @@ import type { RootState, AppDispatch } from '../store';
 import * as AuthService from '../services/auth';
 
 import { SERVICE_STATUS, UserDetails } from '../utils/types';
-import { notifyError, notifySuccess } from './toast';
+import { notifyError, notifySuccess, toastNotifyError, toastNotifySucess } from './toast';
 
 // Define a type for the slice state
 interface AuthState {
@@ -111,10 +111,10 @@ export const updateProfile =
     const response = await AuthService.updateProfile(updateDetails);
     if (!response.status) {
       dispatch(profileUpdateFailed());
-      dispatch(notifyError(response.data[0].msg));
+      dispatch(toastNotifyError(response.data[0].msg));
     } else {
       dispatch(profileUpdateSucceeded(updateDetails));
-      dispatch(notifySuccess(response.message));
+      dispatch(toastNotifySucess(response.message));
     }
   };
 

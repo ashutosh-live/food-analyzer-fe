@@ -1,16 +1,28 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useAppDispatch, useAppSelector } from '../../hooks';
+import { getUserProfile } from '../../slices/user';
 import ImageLoader from '../ImageLoader';
 import ChangeProfilePassword from './ChangeProfilePassword';
 import Profile from './Profile';
 
 const UserWrapper = () => {
   const userId = +(useParams().userId || 0);
-  console.log(userId);
   const [showAvatarBar, setShowAvatarBar] = useState(false);
+
   const hideAvatarBar = () => {
     showAvatarBar && setShowAvatarBar(false);
   };
+  const dispatch = useAppDispatch();
+  useEffect(() => {
+    userId > 0 && dispatch(getUserProfile(userId));
+    // Update the document title using the browser API
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userId]);
+  const isProfile = location.pathname.includes('/profile');
+  const userDetails = useAppSelector((state) =>
+    isProfile ? state.auth.userDetails : state.user.userDetails
+  );
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
@@ -22,12 +34,17 @@ const UserWrapper = () => {
                   <ImageLoader className="imgFirst" name="home.svg" />
                 </Link>
               </li>
-              <li>Profile</li>
+              <li>{isProfile ? 'Profile' : userDetails.name}</li>
             </ul>
           </div>
         </div>
         <div className="profile-container">
-          <Profile userId={userId} hideAvatarBar={hideAvatarBar} />
+          <Profile
+            userId={userId}
+            isProfile={isProfile}
+            hideAvatarBar={hideAvatarBar}
+            userDetails={userDetails}
+          />
           <ChangeProfilePassword hideAvatarBar={hideAvatarBar} />
         </div>
       </div>

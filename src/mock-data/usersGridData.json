@@ -14,10 +14,10 @@
           "phoneNo": {
             "label": "9876543210"
           },
-          "currentStatus": {
+          "status": {
             "label": "Active"
           },
-          "roles": {
+          "role": {
             "label": "Reasearcher"
           },
           "lastUpdatedBy": {
@@ -39,10 +39,10 @@
           "phoneNo": {
             "label": "9876543210"
           },
-          "currentStatus": {
+          "status": {
             "label": "Active"
           },
-          "roles": {
+          "role": {
             "label": "Reasearcher"
           },
           "lastUpdatedBy": {
@@ -64,10 +64,10 @@
           "phoneNo": {
             "label": "9876543210"
           },
-          "currentStatus": {
+          "status": {
             "label": "Active"
           },
-          "roles": {
+          "role": {
             "label": "Reasearcher"
           },
           "lastUpdatedBy": {
@@ -89,10 +89,10 @@
           "phoneNo": {
             "label": "9876543210"
           },
-          "currentStatus": {
+          "status": {
             "label": "Active"
           },
-          "roles": {
+          "role": {
             "label": "Reasearcher"
           },
           "lastUpdatedBy": {
@@ -114,10 +114,10 @@
           "phoneNo": {
             "label": "9876543210"
           },
-          "currentStatus": {
+          "status": {
             "label": "Active"
           },
-          "roles": {
+          "role": {
             "label": "Reasearcher"
           },
           "lastUpdatedBy": {
@@ -139,10 +139,10 @@
           "phoneNo": {
             "label": "9876543210"
           },
-          "currentStatus": {
+          "status": {
             "label": "Active"
           },
-          "roles": {
+          "role": {
             "label": "Reasearcher"
           },
           "lastUpdatedBy": {
@@ -164,10 +164,10 @@
           "phoneNo": {
             "label": "9876543210"
           },
-          "currentStatus": {
+          "status": {
             "label": "Active"
           },
-          "roles": {
+          "role": {
             "label": "Reasearcher"
           },
           "lastUpdatedBy": {

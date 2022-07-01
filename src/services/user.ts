@@ -44,13 +44,29 @@ export const usersGridData = (filters: []) => {
   return { status: true, ...data };
 };
 
-export const getUserProfile = (userId: number) =>
+export const getUserDetails = (userId: number) =>
   fetcher(`/users/user-details/${userId}`, {
     method: 'GET',
   })
     .then((response) => response.json())
     .then((data) => data)
     .catch((error) => {
+      return {
+        status: false,
+        userDetails: null,
+        message: error,
+      };
+    });
+
+export const updateUserDetails = (updateDetails: object) =>
+  fetcher(`/auth/edit-profile`, {
+    method: 'PUT',
+    body: JSON.stringify(updateDetails),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
       return {
         status: false,
         userDetails: null,

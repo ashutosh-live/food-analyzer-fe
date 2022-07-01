@@ -591,12 +591,12 @@ export const USER_GRID_SETTINGS: GridSettings = {
       type: GRID_FILTER_TYPE.SEARCH,
     },
     {
-      id: 'currentStatus',
+      id: 'status',
       label: 'Status',
       type: GRID_FILTER_TYPE.SELECT,
     },
     {
-      id: 'roles',
+      id: 'role',
       label: 'Role',
       type: GRID_FILTER_TYPE.SELECT,
     },
@@ -620,11 +620,11 @@ export const USER_GRID_SETTINGS: GridSettings = {
       label: 'Phone',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    currentStatus: {
+    status: {
       label: 'Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    roles: {
+    role: {
       label: 'Role',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
@@ -638,8 +638,8 @@ export const USER_GRID_SETTINGS: GridSettings = {
     'name',
     'email',
     'phoneNo',
-    'currentStatus',
-    'roles',
+    'status',
+    'role',
     'lastUpdatedBy',
   ],
 };
