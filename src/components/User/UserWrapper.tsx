@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { getUserProfile, getRolesList } from '../../slices/user';
@@ -8,6 +8,7 @@ import Profile from './Profile';
 const UserWrapper = () => {
   const userId = +(useParams().userId || 0);
   const dispatch = useAppDispatch();
+  const profileRef = useRef();
 
   useEffect(() => {
     dispatch(getUserProfile(userId));
@@ -52,6 +53,7 @@ const UserWrapper = () => {
         </div>
         <div className="profile-container">
           <Profile
+            ref={profileRef}
             userId={userId}
             isProfile={isProfile}
             userDetails={userDetails}
