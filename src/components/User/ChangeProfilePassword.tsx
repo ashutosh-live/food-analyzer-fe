@@ -133,64 +133,68 @@ const ChangeProfilePassword = () => {
                 <h2>Change Password</h2>
                 <ul className="profile-Listing">
                   <li>
-                    <label htmlFor="currentPassword">Current Password *</label>
-                    <input
-                      type="password"
-                      name="currentPassword"
-                      onChange={onInputPasswordChange}
-                      onBlur={(e) => validateInput(e.target.name, e.target.value)}
-                      className={
-                        passwordError &&
-                        passwordError.currentPassword &&
-                        'error-Danger'
-                      }
-                    />
-                    {passwordError && passwordError.currentPassword && (
-                      <p className="error-msz">{passwordError.currentPassword}</p>
-                    )}
+                    <div className="halfCol">
+                      <label htmlFor="currentPassword">Current Password *</label>
+                      <input
+                        type="password"
+                        name="currentPassword"
+                        onChange={onInputPasswordChange}
+                        onBlur={(e) => validateInput(e.target.name, e.target.value)}
+                        className={
+                          passwordError &&
+                          passwordError.currentPassword &&
+                          'error-Danger'
+                        }
+                      />
+                      {passwordError && passwordError.currentPassword && (
+                        <p className="error-msz">{passwordError.currentPassword}</p>
+                      )}
+                    </div>  
                   </li>
                   <li>
-                    <label htmlFor="newPassword">New Password *</label>
-                    <input
-                      type={showPassword ? 'text' : 'password'}
-                      name="newPassword"
-                      onChange={onInputPasswordChange}
-                      onBlur={(e) => validateInput(e.target.name, e.target.value)}
-                      className={
-                        passwordError &&
-                        passwordError.newPassword &&
-                        'error-Danger'
-                      }
-                    />
-                    <label
-                      className="eyeIcon"
-                      onClick={() => setShowPassword(!showPassword)}
-                    >
-                      <ImageLoader className="eye-icon" name="eye.svg" />
-                    </label>
-                    {passwordError && passwordError.newPassword && (
-                      <p className="error-msz">{passwordError.newPassword}</p>
-                    )}
-                  </li>
-                  <li>
-                    <label htmlFor="confirmPassword">
-                      Confirm New Password *
-                    </label>
-                    <input
-                      type="password"
-                      name="confirmPassword"
-                      onChange={onInputPasswordChange}
-                      onBlur={(e) => validateInput(e.target.name, e.target.value)}
-                      className={
-                        passwordError &&
-                        passwordError.confirmPassword &&
-                        'error-Danger'
-                      }
-                    />
-                    {passwordError && passwordError.confirmPassword && (
-                      <p className="error-msz">{passwordError.confirmPassword}</p>
-                    )}
-                  </li>
+                    <div className="halfCol">
+                      <label htmlFor="newPassword">New Password *</label>
+                      <input
+                        type={showPassword ? 'text' : 'password'}
+                        name="newPassword"
+                        onChange={onInputPasswordChange}
+                        onBlur={(e) => validateInput(e.target.name, e.target.value)}
+                        className={
+                          passwordError &&
+                          passwordError.newPassword &&
+                          'error-Danger'
+                        }
+                      />
+                      <label
+                        className="eyeIcon"
+                        onClick={() => setShowPassword(!showPassword)}
+                      >
+                        <ImageLoader className="eye-icon" name="eye.svg" />
+                      </label>
+                      {passwordError && passwordError.newPassword && (
+                        <p className="error-msz">{passwordError.newPassword}</p>
+                      )}
+                    </div>  
+                    <div className="halfCol">
+                      <label htmlFor="confirmPassword">
+                        Confirm New Password *
+                      </label>
+                      <input
+                        type="password"
+                        name="confirmPassword"
+                        onChange={onInputPasswordChange}
+                        onBlur={(e) => validateInput(e.target.name, e.target.value)}
+                        className={
+                          passwordError &&
+                          passwordError.confirmPassword &&
+                          'error-Danger'
+                        }
+                      />
+                      {passwordError && passwordError.confirmPassword && (
+                        <p className="error-msz">{passwordError.confirmPassword}</p>
+                      )}
+                    </div>
+                  </li>                 
                 </ul>
                 <div className="profile-action-btn MT69">
                   <button

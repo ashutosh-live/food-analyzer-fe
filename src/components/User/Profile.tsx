@@ -212,6 +212,11 @@ const Profile = ({ userId, isProfile, userDetails }: ProfileProp) => {
             </div>
           ) : null}
         </div>
+        <div className="userStatus">
+          <select>
+            <option>Active</option>
+          </select>
+        </div>
       </div>
       <div className="profileForm">
         <form onSubmit={handleProfileUpdate}>
