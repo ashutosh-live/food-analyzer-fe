@@ -125,12 +125,26 @@ const ChangeProfilePassword = () => {
               <li>Change Password</li>
             </ul>
           </div>
+          <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div className="main-title">
+              <h1>Change Password</h1>
+              <div className="rightPanel">
+                <ul className="action-btn">
+                  <li>
+                    <button className="active btn btnNormal" onClick={() => {}}>
+                      Update Password
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
         <div className="profile-container">
           <div className="profileForm passwordSection">
             <div className="profileCol-right">
               <form onSubmit={handleChangePassword}>
-                <h2>Change Password</h2>
+                {/* <h2>Change Password</h2> */}
                 <ul className="profile-Listing">
                   <li>
                     <div className="halfCol">
