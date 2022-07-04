@@ -7,11 +7,6 @@ import Profile from './Profile';
 
 const UserWrapper = () => {
   const userId = +(useParams().userId || 0);
-  const [showAvatarBar, setShowAvatarBar] = useState(false);
-
-  const hideAvatarBar = () => {
-    showAvatarBar && setShowAvatarBar(false);
-  };
   const dispatch = useAppDispatch();
 
   useEffect(() => {
@@ -40,12 +35,25 @@ const UserWrapper = () => {
               <li>{isProfile ? 'Profile' : userDetails?.firstName}</li>
             </ul>
           </div>
+          <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div className="main-title">
+              <h1>{isProfile ? 'Edit Profile' : 'Edit User'}</h1>
+              <div className="rightPanel">
+                <ul className="action-btn">
+                  <li>
+                    <button className="active btn btnNormal" onClick={() => {}}>
+                      Save record
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
         <div className="profile-container">
           <Profile
             userId={userId}
             isProfile={isProfile}
-            hideAvatarBar={hideAvatarBar}
             userDetails={userDetails}
           />
         </div>

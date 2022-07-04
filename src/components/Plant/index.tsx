@@ -203,7 +203,7 @@ const PlantsDashboard = () => {
                     </Link>
                   </div>
                 </div>
-              </div>  
+              </div>
               {isActive && (
                 <PlantDashboardScore
                   taskScoreList={taskScoreList}
