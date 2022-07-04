@@ -17,6 +17,7 @@ const UserWrapper = () => {
   }, [userId > 0]);
 
   const isProfile = location.pathname.includes('/profile');
+  const isAddUser = !isProfile && userId === 0 ? true : false;
 
   const userDetails = useAppSelector((state) =>
     isProfile ? state.auth.userDetails : state.user.userDetails
@@ -33,17 +34,29 @@ const UserWrapper = () => {
                   <ImageLoader className="imgFirst" name="home.svg" />
                 </Link>
               </li>
-              <li>{isProfile ? 'Profile' : userDetails?.firstName}</li>
+              <li>
+                {isProfile
+                  ? 'Profile'
+                  : isAddUser
+                  ? 'Add User'
+                  : userDetails?.firstName}
+              </li>
             </ul>
           </div>
           <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
             <div className="main-title">
-              <h1>{isProfile ? 'Edit Profile' : 'Edit User'}</h1>
+              <h1>
+                {isProfile
+                  ? 'Edit Profile'
+                  : isAddUser
+                  ? 'Add User'
+                  : 'Edit User'}
+              </h1>
               <div className="rightPanel">
                 <ul className="action-btn">
                   <li>
                     <button className="active btn btnNormal" onClick={() => {}}>
-                      Save record
+                      Save
                     </button>
                   </li>
                 </ul>
@@ -53,9 +66,10 @@ const UserWrapper = () => {
         </div>
         <div className="profile-container">
           <Profile
-            ref={profileRef}
+            // ref={profileRef}
             userId={userId}
             isProfile={isProfile}
+            isAddUser={isAddUser}
             userDetails={userDetails}
           />
         </div>

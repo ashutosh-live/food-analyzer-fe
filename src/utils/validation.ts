@@ -62,7 +62,7 @@ export const validateName = (name: string) => {
 };
 
 export const validatePhone = (phoneNumber: string) => {
-  const phoneRegex = /^[0-9]{0}$|^[0-9]{10}$/;
+  const phoneRegex = /^[0-9]{0}$|^[0-9]{10}$|^[0]/;
 
   let phoneError = '';
   let isValidPhone = false;

@@ -7,6 +7,7 @@ import { updateProfile } from '../../slices/auth';
 import { updateUserDetails } from '../../slices/user';
 import {
   validateAddress,
+  validateEmail,
   validateName,
   validatePhone,
 } from '../../utils/validation';
@@ -17,19 +18,26 @@ interface ProfileProp {
   hideAvatarBar: VoidFunction;
   userId: number;
   isProfile: boolean;
+  isAddUser: boolean;
   userDetails: Partial<UserDetails>;
 }
 const getInputProfile = (userDetails: Partial<UserDetails>) => {
   return {
     firstName: userDetails?.firstName || '',
     lastName: userDetails?.lastName || '',
+    email: userDetails?.email || '',
     phone: userDetails?.phone || '',
     address: userDetails?.address || '',
     roleIds: userDetails?.roleIds || [],
   };
 };
 
-const Profile = ({ userId, isProfile, userDetails }: ProfileProp) => {
+const Profile = ({
+  userId,
+  isProfile,
+  isAddUser,
+  userDetails,
+}: ProfileProp) => {
   const dispatch = useAppDispatch();
   const authUserId = useAppSelector((state) => state.auth.userDetails?.id);
   const { rolesLookUp } = useAppSelector((state) => state.user);
@@ -49,6 +57,7 @@ const Profile = ({ userId, isProfile, userDetails }: ProfileProp) => {
   const [profileError, setProfileError] = useState({
     firstName: '',
     lastName: '',
+    email: '',
     phone: '',
     address: '',
   });
@@ -97,7 +106,12 @@ const Profile = ({ userId, isProfile, userDetails }: ProfileProp) => {
             stateObj['lastName'] = validlastName.nameError;
           }
           break;
-
+        case 'email':
+          const validEmail = validateEmail(value);
+          if (!validEmail) {
+            stateObj['email'] = USER_MSG.INVALID_EMAIL;
+          }
+          break;
         case 'phone':
           const validPhone = validatePhone(value);
           if (!validPhone.isValidPhone) {
@@ -212,11 +226,19 @@ const Profile = ({ userId, isProfile, userDetails }: ProfileProp) => {
             </div>
           ) : null}
         </div>
-        <div className="userStatus">
-          <select>
-            <option>Active</option>
-          </select>
-        </div>
+        {!isProfile && (
+          <div className="userStatus">
+            <Select
+              name="status"
+              options={[
+                { value: 0, label: 'Inactive' },
+                { value: 1, label: 'Active' },
+                { value: 2, label: 'Deleted' },
+              ]}
+              value={'1'}
+            />
+          </div>
+        )}
       </div>
       <div className="profileForm">
         <form onSubmit={handleProfileUpdate}>
@@ -261,13 +283,22 @@ const Profile = ({ userId, isProfile, userDetails }: ProfileProp) => {
             </li>
             <li className="colHalf">
               <label htmlFor="email">Email *</label>
+
               <input
                 type="text"
                 name="email"
-                value={userDetails?.email || ''}
-                readOnly
+                value={inputProfile.email}
                 onChange={onInputProfileChange}
+                onFocus={hideAvatarBar}
+                readOnly={!isAddUser}
+                onBlur={(e) =>
+                  validateProfileInput(e.target.name, e.target.value)
+                }
+                className={profileError && profileError.email && 'error-Danger'}
               />
+              {profileError && profileError.email && (
+                <p className="error-msz">{profileError.email}</p>
+              )}
             </li>
             <li className="colHalf">
               <label htmlFor="phone">Phone</label>
