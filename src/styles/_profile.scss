@@ -84,11 +84,20 @@
                     border-radius: 15px;
                     left:0px;
                     z-index: 999; 
-                    width:600px;
+                    width:1145px;
                     border: 1px solid #ccc;
                     transform: translate(0px, -100%);
                     -webkit-transform: translate(0px, -100%);
-                    -moz-transform: translate(0px, -100%);                    
+                    -moz-transform: translate(0px, -100%);    
+                    @media screen and (max-width:1600px){ 
+                        width:1079px;
+                    } 
+                    @media screen and (max-width:1440px){ 
+                        width:983px;
+                    }
+                    @media screen and (max-width:1366px){ 
+                        width:918px;
+                    }                
                     &:after, &:before {
                         top: 100%;
                         left:75px;
@@ -127,25 +136,12 @@
                     }                 
                     .avatar-profile{
                         float:left;
-                        width:100%;
-                        display: -webkit-box;
-                        display: -moz-box;
-                        display: -ms-flexbox;
-                        display: -moz-flex;
-                        display: -webkit-flex;
-                        display: flex;
-                        flex-flow: wrap;
-                        justify-content: center;
-                        row-gap: 10px;
-                        column-gap: 10px;
-                        @media screen and (max-width:1600px){ 
-                            row-gap:6px;
-                            column-gap:8px;
-                        }
+                        width:100%;                       
                         li{
                             float: left;
                             width:60px;
                             height: 60px;
+                            margin-right:10px;
                             overflow: hidden;
                             border-radius: 100%;
                             background: #efefef;
@@ -154,16 +150,19 @@
                             -moz-border-radius: 100%;                                                    
                             cursor:pointer;
                             @media screen and (max-width:1600px){ 
-                               width:48px;
-                               height:48px;       
+                               width:56px;
+                               height:56px;       
                             }
                             @media screen and (max-width:1440px){ 
-                               width:44px;
-                               height:44px;       
+                               width:50px;
+                               height:50px;       
                             }
                             @media screen and (max-width:1366px){ 
-                               width:40px;
-                               height:40px;       
+                               width:46px;
+                               height:46px;       
+                            }
+                            &:last-child{
+                                margin-right:0px;
                             }
                             img{
                                 width:100%;   
