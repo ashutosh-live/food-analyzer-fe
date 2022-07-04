@@ -73,21 +73,24 @@ export const updateUserDetails = (updateDetails: object) =>
         message: error,
       };
     });
-// export const getRolesList = () => {
-//   const data = require('../mock-data/rolesLookUp.json');
-//   return { status: true, ...data };
-// };
-export const getRolesList = () =>
-  fetcher(`/users/get-roles-list`, {
-    method: 'GET',
-  })
-    .then((response) => response.json())
-    .then((data) => data)
-    .catch((error) => {
-      console.error('Error:', error);
-      return {
-        status: false,
-        data: null,
-        message: error,
-      };
-    });
+export const getRolesList = () => {
+  const data = require('../mock-data/rolesLookUp.json');
+  return { status: true, ...data };
+};
+// export const getRolesList = () =>
+//   fetcher(`/users/get-roles-list`, {
+//     method: 'GET',
+//   })
+//     .then((response) => response.json())
+//     .then((data) => {
+//       console.log(data);
+//       return data;
+//     })
+//     .catch((error) => {
+//       console.error('Error:', error);
+//       return {
+//         status: false,
+//         data: null,
+//         message: error,
+//       };
+//     });

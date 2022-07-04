@@ -78,7 +78,8 @@ const UsersList = () => {
   const handleRowClick = (rowItem: { id: any }) => {
     navigate(`/users/${rowItem.id}`);
   };
-  const handleGridAttrChange = (val) => {
+
+  const handleGridAttrChange = (val: any) => {
     dispatch(getUsersGridData(getGridFilterSelection(val)));
   };
   const handleToggle = () => {
