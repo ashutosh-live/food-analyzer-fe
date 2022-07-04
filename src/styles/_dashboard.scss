@@ -160,7 +160,7 @@
             display: -moz-flex;
             display: -webkit-flex;
             display: flex;
-            gap:20px;  
+            gap:10px;  
             .addMore-btn{
                 position: relative;
                 a {
@@ -210,15 +210,15 @@
             }
             .toggleSwitches {
                 position: relative;
-
+                min-width: 75px;
+                text-align: right;
                 a {
                     color: #6A7587;
                     font-size: 1rem;
                     font-weight: bold;
                     letter-spacing: 0;
                     line-height: 20px;
-                    text-align: center;
-
+                    text-align: right;
                     span {
                         float: right;
                         margin-left: 7px;
