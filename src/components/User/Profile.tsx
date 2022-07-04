@@ -29,12 +29,7 @@ const getInputProfile = (userDetails: Partial<UserDetails>) => {
   };
 };
 
-const Profile = ({
-  hideAvatarBar,
-  userId,
-  isProfile,
-  userDetails,
-}: ProfileProp) => {
+const Profile = ({ userId, isProfile, userDetails }: ProfileProp) => {
   const dispatch = useAppDispatch();
   const authUserId = useAppSelector((state) => state.auth.userDetails?.id);
   const { rolesLookUp } = useAppSelector((state) => state.user);
@@ -58,6 +53,9 @@ const Profile = ({
     address: '',
   });
 
+  const hideAvatarBar = () => {
+    showAvatarBar && setShowAvatarBar(false);
+  };
   useEffect(() => {
     setInputProfile(getInputProfile(userDetails));
     // eslint-disable-next-line react-hooks/exhaustive-deps
