@@ -127,7 +127,7 @@ const ChangeProfilePassword = () => {
           </div>
         </div>
         <div className="profile-container">
-          <div className="profileForm PL0">
+          <div className="profileForm passwordSection">
             <div className="profileCol-right">
               <form onSubmit={handleChangePassword}>
                 <h2>Change Password</h2>
@@ -174,7 +174,9 @@ const ChangeProfilePassword = () => {
                       {passwordError && passwordError.newPassword && (
                         <p className="error-msz">{passwordError.newPassword}</p>
                       )}
-                    </div>  
+                    </div>                      
+                  </li>     
+                  <li>
                     <div className="halfCol">
                       <label htmlFor="confirmPassword">
                         Confirm New Password *
@@ -194,7 +196,7 @@ const ChangeProfilePassword = () => {
                         <p className="error-msz">{passwordError.confirmPassword}</p>
                       )}
                     </div>
-                  </li>                 
+                  </li>            
                 </ul>
                 <div className="profile-action-btn MT69">
                   <button
@@ -207,6 +209,18 @@ const ChangeProfilePassword = () => {
                 </div>
               </form>
             </div>
+            <div className="passwordInfo-block">
+              <div className="passwordInfo">
+                <h3>Password Must:</h3>
+                <ul className="password-list">
+                  <li>Password Must be at least 8 characters long.</li>
+                  <li>Password must contain at least one capital letter. </li>
+                  <li>Password must contain at least one number.</li>
+                  <li>Password must contain at least one special characters.</li>
+                  <li>Password must contain at least one small characters.</li>
+                </ul>
+              </div>
+            </div>  
           </div>  
         </div>
       </div>

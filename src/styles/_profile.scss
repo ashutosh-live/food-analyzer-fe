@@ -1,18 +1,17 @@
 .profile-container{  
     float:left;
     width:100%;    
-    margin-top:25px;     
-    .profileCol-left{
-        background: #F5F7FB;                       
-        border-radius: 16px;
-        padding:60px 50px 60px; 
+    margin-top:0px;  
+    background: #F5F7FB;      
+    border-radius: 16px;
+    padding:60px 50px 60px; 
+    .profileCol-left{                            
         position: relative;  
-        width:80%;          
-        margin: 0 auto;
+        width:100%;          
         display: table;         
         .profileFullSection{
             position: absolute;
-            left: 50px;                                                   
+            left:50px;                                                   
             .profile-image{
                 position: relative;                
                 background-color: #FFFFFF;
@@ -84,11 +83,20 @@
                     border-radius: 15px;
                     left:0px;
                     z-index: 999; 
-                    width:600px;
+                    width:1145px;
                     border: 1px solid #ccc;
                     transform: translate(0px, -100%);
                     -webkit-transform: translate(0px, -100%);
-                    -moz-transform: translate(0px, -100%);                    
+                    -moz-transform: translate(0px, -100%);    
+                    @media screen and (max-width:1600px){ 
+                        width:1079px;
+                    } 
+                    @media screen and (max-width:1440px){ 
+                        width:983px;
+                    }
+                    @media screen and (max-width:1366px){ 
+                        width:918px;
+                    }                
                     &:after, &:before {
                         top: 100%;
                         left:75px;
@@ -127,25 +135,12 @@
                     }                 
                     .avatar-profile{
                         float:left;
-                        width:100%;
-                        display: -webkit-box;
-                        display: -moz-box;
-                        display: -ms-flexbox;
-                        display: -moz-flex;
-                        display: -webkit-flex;
-                        display: flex;
-                        flex-flow: wrap;
-                        justify-content: center;
-                        row-gap: 10px;
-                        column-gap: 10px;
-                        @media screen and (max-width:1600px){ 
-                            row-gap:6px;
-                            column-gap:8px;
-                        }
+                        width:100%;                       
                         li{
                             float: left;
                             width:60px;
                             height: 60px;
+                            margin-right:10px;
                             overflow: hidden;
                             border-radius: 100%;
                             background: #efefef;
@@ -154,16 +149,19 @@
                             -moz-border-radius: 100%;                                                    
                             cursor:pointer;
                             @media screen and (max-width:1600px){ 
-                               width:48px;
-                               height:48px;       
+                               width:56px;
+                               height:56px;       
                             }
                             @media screen and (max-width:1440px){ 
-                               width:44px;
-                               height:44px;       
+                               width:50px;
+                               height:50px;       
                             }
                             @media screen and (max-width:1366px){ 
-                               width:40px;
-                               height:40px;       
+                               width:46px;
+                               height:46px;       
+                            }
+                            &:last-child{
+                                margin-right:0px;
                             }
                             img{
                                 width:100%;   
@@ -205,13 +203,9 @@
             } 
         }            
     }
-    .profileCol-right{
-        background: #F5F7FB;            
-        border-radius: 16px;
-        padding:60px 50px 60px;
+    .profileCol-right{        
         position: relative;        
-        width:80%;        
-        margin: 0 auto;
+        width:70%;                
         display: table;     
         h2{
             color: #262726;
@@ -224,12 +218,9 @@
         }    
     }
     .profileForm{    
-        float: left;
-        width: 100%;
-        padding-left: 180px;
-        &.PL0{
-            padding-left:0px;
-        }
+        float:left;
+        width:70%;
+        padding-left:290px;        
         .profile-Listing{
             width:100%;   
             li{
@@ -255,6 +246,7 @@
                     width: 48%;
                     float: left;
                     margin-right:4%;
+                    position:relative;
                     &:nth-child(2n){
                         margin-right: 0;
                     }
@@ -414,6 +406,74 @@
                 }
             }
         } 
+        &.passwordSection{
+            padding-left:0px;
+            width: 100%;
+            .profileCol-right{
+                width: 50%;
+                float: left;
+                margin-right: 5%;
+                .profile-Listing{
+                    width: 60%;
+                    li{
+                        .halfCol{
+                            width:100%;
+                            margin:0px;
+                        }  
+                    } 
+                } 
+            }
+            .passwordInfo-block{
+                float: left;
+                width: 45%;
+                .passwordInfo{
+                    float: left;
+                    max-width: 550px;
+                    width: 100%;
+                    box-shadow: rgb(99 99 99 / 20%) 0px 2px 8px 0px;
+                    padding: 45px;
+                    background: #fff;
+                    border-radius: 15px;
+                    h3{
+                        color: #262726;
+                        font-size: 24px;
+                        font-weight: 500;
+                        letter-spacing: 0;
+                        line-height: 26px;
+                        display: block;
+                        margin: 0 0 20px;
+                    }
+                    .password-list{
+                        float: left;
+                        width: 100%;                         
+                        li{
+                            float: left;
+                            width: 100%;
+                            color: #262726;
+                            font-size: 16px;
+                            font-weight: 400;
+                            letter-spacing: 0;
+                            line-height: 18px;
+                            display: block;
+                            margin: 0 0 12px;
+                            position: relative;
+                            padding-left: 30px;
+                            &:after {
+                                content: "";
+                                width: 20px;
+                                margin-left: 0;
+                                height: 20px;
+                                background: url(assets/images/leaf-shapes.svg) no-repeat 0px -1px;
+                                position: absolute;
+                                background-size: 100%;
+                                left: 0px;                                
+                                top: 2px;                                                                
+                            }
+                        }
+                    }
+                }
+            }    
+        }
         .profile-action-btn{
             float: left;
             width: 100%;
