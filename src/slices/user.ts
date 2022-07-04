@@ -209,9 +209,11 @@ export const getUserProfile =
   };
 
 export const updateUserDetails =
-  (updateDetails: UserDetails) => async (dispatch: AppDispatch) => {
+  (updateDetails: UserDetails, userId: number) =>
+  async (dispatch: AppDispatch) => {
+    console.log(userId);
     dispatch(userUpdateInProgress());
-    const response = await UserService.updateUserDetails(updateDetails);
+    const response = await UserService.updateUserDetails(updateDetails, userId);
     if (!response.status) {
       dispatch(userUpdateFailed());
       dispatch(toastNotifyError(response.message, response.data));

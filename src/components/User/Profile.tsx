@@ -25,7 +25,6 @@ const getInputProfile = (userDetails: Partial<UserDetails>) => {
     lastName: userDetails?.lastName || '',
     phone: userDetails?.phone || '',
     address: userDetails?.address || '',
-    userId: userDetails?.id || 0,
     roleIds: userDetails?.roleIds || [],
   };
 };
@@ -147,7 +146,7 @@ const Profile = ({
     }
     isProfile && userId === 0
       ? dispatch(updateProfile(inputProfile))
-      : dispatch(updateUserDetails(inputProfile));
+      : dispatch(updateUserDetails(inputProfile, userId));
   };
 
   const handleChangeAvatar = (avatar: string) => {

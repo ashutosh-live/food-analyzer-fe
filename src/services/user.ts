@@ -58,8 +58,8 @@ export const getUserDetails = (userId: number) =>
       };
     });
 
-export const updateUserDetails = (updateDetails: object) =>
-  fetcher(`/auth/edit-profile`, {
+export const updateUserDetails = (updateDetails: object, userId: number) =>
+  fetcher(`/users/edit-profile/${userId}`, {
     method: 'PUT',
     body: JSON.stringify(updateDetails),
   })
@@ -78,7 +78,7 @@ export const getRolesList = () => {
   return { status: true, ...data };
 };
 // export const getRolesList = () =>
-//   fetcher(`/users/get-roles-list`, {
+//   fetcher(`/users/get-role-list`, {
 //     method: 'GET',
 //   })
 //     .then((response) => response.json())
