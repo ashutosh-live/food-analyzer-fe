@@ -114,46 +114,54 @@ const ChangeProfilePassword = () => {
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
-        <div className="row">
-          <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
-            <ul className="breadcrumb-div">
-              <li>
-                <Link to="/">
-                  <ImageLoader className="imgFirst" name="home.svg" />
-                </Link>
-              </li>
-              <li>Change Password</li>
-            </ul>
-          </div>
-          <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
-            <div className="main-title">
-              <h1>Change Password</h1>
-              <div className="rightPanel">
-                <ul className="action-btn">
-                  <li>
-                    <button className="active btn btnNormal" onClick={() => {}}>
-                      Update Password
-                    </button>
-                  </li>
-                </ul>
+        <form onSubmit={handleChangePassword}>
+          <div className="row">
+            <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+              <ul className="breadcrumb-div">
+                <li>
+                  <Link to="/">
+                    <ImageLoader className="imgFirst" name="home.svg" />
+                  </Link>
+                </li>
+                <li>Change Password</li>
+              </ul>
+            </div>
+            <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+              <div className="main-title">
+                <h1>Change Password</h1>
+                <div className="rightPanel">
+                  <ul className="action-btn">
+                    <li>
+                      <button
+                        className="active btn btnNormal"
+                        type="submit"
+                        disabled={passwordStatus === SERVICE_STATUS.INPROGRESS}
+                      >
+                        Update Password
+                      </button>
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-        <div className="profile-container">
-          <div className="profileForm passwordSection">
-            <div className="profileCol-right">
-              <form onSubmit={handleChangePassword}>
+          <div className="profile-container">
+            <div className="profileForm passwordSection">
+              <div className="profileCol-right">
                 {/* <h2>Change Password</h2> */}
                 <ul className="profile-Listing">
                   <li>
                     <div className="halfCol">
-                      <label htmlFor="currentPassword">Current Password *</label>
+                      <label htmlFor="currentPassword">
+                        Current Password *
+                      </label>
                       <input
                         type="password"
                         name="currentPassword"
                         onChange={onInputPasswordChange}
-                        onBlur={(e) => validateInput(e.target.name, e.target.value)}
+                        onBlur={(e) =>
+                          validateInput(e.target.name, e.target.value)
+                        }
                         className={
                           passwordError &&
                           passwordError.currentPassword &&
@@ -161,9 +169,11 @@ const ChangeProfilePassword = () => {
                         }
                       />
                       {passwordError && passwordError.currentPassword && (
-                        <p className="error-msz">{passwordError.currentPassword}</p>
+                        <p className="error-msz">
+                          {passwordError.currentPassword}
+                        </p>
                       )}
-                    </div>  
+                    </div>
                   </li>
                   <li>
                     <div className="halfCol">
@@ -172,7 +182,9 @@ const ChangeProfilePassword = () => {
                         type={showPassword ? 'text' : 'password'}
                         name="newPassword"
                         onChange={onInputPasswordChange}
-                        onBlur={(e) => validateInput(e.target.name, e.target.value)}
+                        onBlur={(e) =>
+                          validateInput(e.target.name, e.target.value)
+                        }
                         className={
                           passwordError &&
                           passwordError.newPassword &&
@@ -188,8 +200,8 @@ const ChangeProfilePassword = () => {
                       {passwordError && passwordError.newPassword && (
                         <p className="error-msz">{passwordError.newPassword}</p>
                       )}
-                    </div>                      
-                  </li>     
+                    </div>
+                  </li>
                   <li>
                     <div className="halfCol">
                       <label htmlFor="confirmPassword">
@@ -199,7 +211,9 @@ const ChangeProfilePassword = () => {
                         type="password"
                         name="confirmPassword"
                         onChange={onInputPasswordChange}
-                        onBlur={(e) => validateInput(e.target.name, e.target.value)}
+                        onBlur={(e) =>
+                          validateInput(e.target.name, e.target.value)
+                        }
                         className={
                           passwordError &&
                           passwordError.confirmPassword &&
@@ -207,12 +221,14 @@ const ChangeProfilePassword = () => {
                         }
                       />
                       {passwordError && passwordError.confirmPassword && (
-                        <p className="error-msz">{passwordError.confirmPassword}</p>
+                        <p className="error-msz">
+                          {passwordError.confirmPassword}
+                        </p>
                       )}
                     </div>
-                  </li>            
+                  </li>
                 </ul>
-                <div className="profile-action-btn MT69">
+                {/* <div className="profile-action-btn MT69">
                   <button
                     className="btn btnSmall"
                     type="submit"
@@ -220,23 +236,27 @@ const ChangeProfilePassword = () => {
                   >
                     Update Password
                   </button>
-                </div>
-              </form>
-            </div>
-            <div className="passwordInfo-block">
-              <div className="passwordInfo">
-                <h3>Password Must:</h3>
-                <ul className="password-list">
-                  <li>Password Must be at least 8 characters long.</li>
-                  <li>Password must contain at least one capital letter. </li>
-                  <li>Password must contain at least one number.</li>
-                  <li>Password must contain at least one special characters.</li>
-                  <li>Password must contain at least one small characters.</li>
-                </ul>
+                </div> */}
               </div>
-            </div>  
-          </div>  
-        </div>
+              <div className="passwordInfo-block">
+                <div className="passwordInfo">
+                  <h3>Password Must:</h3>
+                  <ul className="password-list">
+                    <li>Password Must be at least 8 characters long.</li>
+                    <li>Password must contain at least one capital letter. </li>
+                    <li>Password must contain at least one number.</li>
+                    <li>
+                      Password must contain at least one special characters.
+                    </li>
+                    <li>
+                      Password must contain at least one small characters.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
       </div>
     </section>
   );

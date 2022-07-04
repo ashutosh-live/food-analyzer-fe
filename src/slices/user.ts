@@ -222,6 +222,18 @@ export const updateUserDetails =
       dispatch(toastNotifySucess(response.message));
     }
   };
+export const addUser =
+  (updateDetails: UserDetails) => async (dispatch: AppDispatch) => {
+    dispatch(userUpdateInProgress());
+    const response = await UserService.addUserDetails(updateDetails);
+    if (!response.status) {
+      dispatch(userUpdateFailed());
+      dispatch(toastNotifyError(response.message, response.data));
+    } else {
+      dispatch(userUpdateSucceeded(updateDetails));
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
 
 export const getRolesList = () => async (dispatch: AppDispatch) => {
   const response = await UserService.getRolesList();

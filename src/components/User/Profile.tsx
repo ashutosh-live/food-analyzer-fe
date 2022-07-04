@@ -1,10 +1,15 @@
 import ImageLoader from '../ImageLoader';
 import { IMAGE_CATEGORY, SERVICE_STATUS, UserDetails } from '../../utils/types';
-import { useEffect, useMemo, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { updateProfile } from '../../slices/auth';
-import { updateUserDetails } from '../../slices/user';
+import {
+  updateUserDetails,
+  getUserProfile,
+  getRolesList,
+  addUser,
+} from '../../slices/user';
 import {
   validateAddress,
   validateEmail,
@@ -13,15 +18,9 @@ import {
 } from '../../utils/validation';
 import { USER_MSG } from '../../utils/messages';
 import Select from 'react-select';
+import { Link, useParams } from 'react-router-dom';
 
-interface ProfileProp {
-  hideAvatarBar: VoidFunction;
-  userId: number;
-  isProfile: boolean;
-  isAddUser: boolean;
-  userDetails: Partial<UserDetails>;
-}
-const getInputProfile = (userDetails: Partial<UserDetails>) => {
+const getInputProfile = (userDetails: Partial<UserDetails> | null) => {
   return {
     firstName: userDetails?.firstName || '',
     lastName: userDetails?.lastName || '',
@@ -32,24 +31,23 @@ const getInputProfile = (userDetails: Partial<UserDetails>) => {
   };
 };
 
-const Profile = ({
-  userId,
-  isProfile,
-  isAddUser,
-  userDetails,
-}: ProfileProp) => {
+const Profile = () => {
   const dispatch = useAppDispatch();
   const authUserId = useAppSelector((state) => state.auth.userDetails?.id);
-  const { rolesLookUp } = useAppSelector((state) => state.user);
-  const profileStatus = useAppSelector((state) =>
-    isProfile ? state.auth.profileStatus : state.user.profileStatus
+  const userId = +(useParams().userId || 0);
+  const isProfile = location.pathname.includes('/profile');
+  const isAddUser = location.pathname.includes('/add-user');
+  const userDetails = useAppSelector((state) =>
+    isProfile ? state.auth.userDetails : state.user.userDetails
   );
-
+  const { rolesLookUp } = useAppSelector((state) => state.user);
   const [showAvatarBar, setShowAvatarBar] = useState(false);
   const [inputProfile, setInputProfile] = useState(
     getInputProfile(userDetails)
   );
-
+  const profileStatus = useAppSelector((state) =>
+    isProfile ? state.auth.profileStatus : state.user.profileStatus
+  );
   const [currentAvatar, setCurrentAvatar] = useState(
     userDetails?.avatar || 'no-image.png'
   );
@@ -61,6 +59,12 @@ const Profile = ({
     phone: '',
     address: '',
   });
+
+  useEffect(() => {
+    dispatch(getUserProfile(userId));
+    dispatch(getRolesList());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userId > 0]);
 
   const hideAvatarBar = () => {
     showAvatarBar && setShowAvatarBar(false);
@@ -156,7 +160,9 @@ const Profile = ({
     ) {
       return false;
     }
-    isProfile && userId === 0
+    isAddUser
+      ? dispatch(addUser(inputProfile))
+      : isProfile && userId === 0
       ? dispatch(updateProfile(inputProfile))
       : dispatch(updateUserDetails(inputProfile, userId));
   };
@@ -203,157 +209,210 @@ const Profile = ({
   }, []);
 
   return (
-    <div className="profileCol-left">
-      <div className="profileFullSection">
-        <div className="profile-image">
-          <span
-            onClick={() => setShowAvatarBar(!showAvatarBar)}
-            aria-hidden="true"
-          >
-            <ImageLoader
-              name={currentAvatar}
-              category={IMAGE_CATEGORY.AVATAR128}
-              className="img-fluid current-avatar"
-            />
-          </span>
-
-          {showAvatarBar ? (
-            <div className="avatarBlock">
-              <span onClick={() => setShowAvatarBar(false)} aria-hidden="true">
-                <ImageLoader name="closeCart.png" />
-              </span>
-              <ul className="avatar-profile">{avatarList}</ul>
-            </div>
-          ) : null}
-        </div>
-        {!isProfile && (
-          <div className="userStatus">
-            <Select
-              name="status"
-              options={[
-                { value: 0, label: 'Inactive' },
-                { value: 1, label: 'Active' },
-                { value: 2, label: 'Deleted' },
-              ]}
-              value={'1'}
-            />
-          </div>
-        )}
-      </div>
-      <div className="profileForm">
+    <section className="middle-wrapper">
+      <div className="container-fluid">
         <form onSubmit={handleProfileUpdate}>
-          <ul className="profile-Listing">
-            <li className="colHalf">
-              <label htmlFor="firstName">First Name *</label>
-              <input
-                type="text"
-                name="firstName"
-                onChange={onInputProfileChange}
-                value={inputProfile.firstName}
-                onFocus={hideAvatarBar}
-                onBlur={(e) =>
-                  validateProfileInput(e.target.name, e.target.value)
-                }
-                className={
-                  profileError && profileError.firstName && 'error-Danger'
-                }
-              />
-              {profileError && profileError.firstName && (
-                <p className="error-msz">{profileError.firstName}</p>
-              )}
-            </li>
-            <li className="colHalf">
-              <label htmlFor="lastName">Last name</label>
-              <input
-                type="text"
-                name="lastName"
-                onChange={onInputProfileChange}
-                onFocus={hideAvatarBar}
-                value={inputProfile.lastName}
-                onBlur={(e) =>
-                  validateProfileInput(e.target.name, e.target.value)
-                }
-                className={
-                  profileError && profileError.lastName && 'error-Danger'
-                }
-              />
-              {profileError && profileError.lastName && (
-                <p className="error-msz">{profileError.lastName}</p>
-              )}
-            </li>
-            <li className="colHalf">
-              <label htmlFor="email">Email *</label>
+          <div className="row">
+            <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+              <ul className="breadcrumb-div">
+                <li>
+                  <Link to="/">
+                    <ImageLoader className="imgFirst" name="home.svg" />
+                  </Link>
+                </li>
+                <li>
+                  {isProfile
+                    ? 'Profile'
+                    : isAddUser
+                    ? 'Add User'
+                    : userDetails?.firstName}
+                </li>
+              </ul>
+            </div>
+            <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+              <div className="main-title">
+                <h1>
+                  {isProfile
+                    ? 'Edit Profile'
+                    : isAddUser
+                    ? 'Add User'
+                    : 'Edit User'}
+                </h1>
+                <div className="rightPanel">
+                  <ul className="action-btn">
+                    <li>
+                      <button
+                        className="btn active btnNormal"
+                        type="submit"
+                        disabled={profileStatus === SERVICE_STATUS.INPROGRESS}
+                      >
+                        Save profile
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
 
-              <input
-                type="text"
-                name="email"
-                value={inputProfile.email}
-                onChange={onInputProfileChange}
-                onFocus={hideAvatarBar}
-                readOnly={!isAddUser}
-                onBlur={(e) =>
-                  validateProfileInput(e.target.name, e.target.value)
-                }
-                className={profileError && profileError.email && 'error-Danger'}
-              />
-              {profileError && profileError.email && (
-                <p className="error-msz">{profileError.email}</p>
-              )}
-            </li>
-            <li className="colHalf">
-              <label htmlFor="phone">Phone</label>
-              <input
-                type="text"
-                name="phone"
-                onChange={onInputProfileChange}
-                onFocus={hideAvatarBar}
-                value={inputProfile.phone}
-                onBlur={(e) =>
-                  validateProfileInput(e.target.name, e.target.value)
-                }
-                className={profileError && profileError.phone && 'error-Danger'}
-              />
-              {profileError && profileError.phone && (
-                <p className="error-msz">{profileError.phone}</p>
-              )}
-            </li>
-            <li>
-              <label htmlFor="roleIds">Roles *</label>
-              <Select
-                name="roleIds"
-                options={rolesLookUp}
-                isMulti
-                value={rolesLookUp.filter(
-                  (obj) =>
-                    inputProfile.roleIds &&
-                    inputProfile.roleIds.includes(obj.value)
+          <div className="profile-container">
+            <div className="profileCol-left">
+              <div className="profileFullSection">
+                <div className="profile-image">
+                  <span
+                    onClick={() => setShowAvatarBar(!showAvatarBar)}
+                    aria-hidden="true"
+                  >
+                    <ImageLoader
+                      name={currentAvatar}
+                      category={IMAGE_CATEGORY.AVATAR128}
+                      className="img-fluid current-avatar"
+                    />
+                  </span>
+
+                  {showAvatarBar ? (
+                    <div className="avatarBlock">
+                      <span
+                        onClick={() => setShowAvatarBar(false)}
+                        aria-hidden="true"
+                      >
+                        <ImageLoader name="closeCart.png" />
+                      </span>
+                      <ul className="avatar-profile">{avatarList}</ul>
+                    </div>
+                  ) : null}
+                </div>
+                {!isProfile && (
+                  <div className="userStatus">
+                    <Select
+                      name="status"
+                      options={[
+                        { value: 0, label: 'Inactive' },
+                        { value: 1, label: 'Active' },
+                        { value: 2, label: 'Deleted' },
+                      ]}
+                      value={inputProfile.status}
+                    />
+                  </div>
                 )}
-                onChange={(selectedOption) =>
-                  handleSelectChange('roleIds', selectedOption)
-                }
-                isDisabled={isProfile}
-              />
-            </li>
-            <li>
-              <label htmlFor="address">Address</label>
-              <textarea
-                name="address"
-                onChange={onInputProfileChange}
-                onFocus={hideAvatarBar}
-                value={inputProfile.address}
-                onBlur={(e) =>
-                  validateProfileInput(e.target.name, e.target.value)
-                }
-                className={
-                  profileError && profileError.address && 'error-Danger'
-                }
-              ></textarea>
-              {profileError && profileError.address && (
-                <p className="error-msz">{profileError.address}</p>
-              )}
-            </li>
-          </ul>
-          <div className="profile-action-btn">
+              </div>
+              <div className="profileForm">
+                <ul className="profile-Listing">
+                  <li className="colHalf">
+                    <label htmlFor="firstName">First Name *</label>
+                    <input
+                      type="text"
+                      name="firstName"
+                      onChange={onInputProfileChange}
+                      value={inputProfile.firstName}
+                      onFocus={hideAvatarBar}
+                      onBlur={(e) =>
+                        validateProfileInput(e.target.name, e.target.value)
+                      }
+                      className={
+                        profileError && profileError.firstName && 'error-Danger'
+                      }
+                    />
+                    {profileError && profileError.firstName && (
+                      <p className="error-msz">{profileError.firstName}</p>
+                    )}
+                  </li>
+                  <li className="colHalf">
+                    <label htmlFor="lastName">Last name</label>
+                    <input
+                      type="text"
+                      name="lastName"
+                      onChange={onInputProfileChange}
+                      onFocus={hideAvatarBar}
+                      value={inputProfile.lastName}
+                      onBlur={(e) =>
+                        validateProfileInput(e.target.name, e.target.value)
+                      }
+                      className={
+                        profileError && profileError.lastName && 'error-Danger'
+                      }
+                    />
+                    {profileError && profileError.lastName && (
+                      <p className="error-msz">{profileError.lastName}</p>
+                    )}
+                  </li>
+                  <li className="colHalf">
+                    <label htmlFor="email">Email *</label>
+
+                    <input
+                      type="text"
+                      name="email"
+                      value={inputProfile.email}
+                      onChange={onInputProfileChange}
+                      onFocus={hideAvatarBar}
+                      readOnly={!isAddUser}
+                      onBlur={(e) =>
+                        validateProfileInput(e.target.name, e.target.value)
+                      }
+                      className={
+                        profileError && profileError.email && 'error-Danger'
+                      }
+                    />
+                    {profileError && profileError.email && (
+                      <p className="error-msz">{profileError.email}</p>
+                    )}
+                  </li>
+                  <li className="colHalf">
+                    <label htmlFor="phone">Phone</label>
+                    <input
+                      type="text"
+                      name="phone"
+                      onChange={onInputProfileChange}
+                      onFocus={hideAvatarBar}
+                      value={inputProfile.phone}
+                      onBlur={(e) =>
+                        validateProfileInput(e.target.name, e.target.value)
+                      }
+                      className={
+                        profileError && profileError.phone && 'error-Danger'
+                      }
+                    />
+                    {profileError && profileError.phone && (
+                      <p className="error-msz">{profileError.phone}</p>
+                    )}
+                  </li>
+                  <li>
+                    <label htmlFor="roleIds">Roles *</label>
+                    <Select
+                      name="roleIds"
+                      options={rolesLookUp}
+                      isMulti
+                      value={rolesLookUp.filter(
+                        (obj) =>
+                          inputProfile.roleIds &&
+                          inputProfile.roleIds.includes(obj.value)
+                      )}
+                      onChange={(selectedOption) =>
+                        handleSelectChange('roleIds', selectedOption)
+                      }
+                      isDisabled={isProfile}
+                    />
+                  </li>
+                  <li>
+                    <label htmlFor="address">Address</label>
+                    <textarea
+                      name="address"
+                      onChange={onInputProfileChange}
+                      onFocus={hideAvatarBar}
+                      value={inputProfile.address}
+                      onBlur={(e) =>
+                        validateProfileInput(e.target.name, e.target.value)
+                      }
+                      className={
+                        profileError && profileError.address && 'error-Danger'
+                      }
+                    ></textarea>
+                    {profileError && profileError.address && (
+                      <p className="error-msz">{profileError.address}</p>
+                    )}
+                  </li>
+                </ul>
+                {/* <div className="profile-action-btn">
             <button
               className="btn btnSmall"
               type="submit"
@@ -361,10 +420,13 @@ const Profile = ({
             >
               Save profile
             </button>
+          </div> */}
+              </div>
+            </div>
           </div>
         </form>
       </div>
-    </div>
+    </section>
   );
 };
 
