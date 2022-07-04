@@ -155,7 +155,7 @@ const Profile = ({ userId, isProfile, userDetails }: ProfileProp) => {
       };
       isProfile && userId === 0
         ? dispatch(updateProfile(updateDetails))
-        : dispatch(updateUserDetails(updateDetails));
+        : dispatch(updateUserDetails(updateDetails, userId));
       setCurrentAvatar(avatar);
     }
   };
