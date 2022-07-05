@@ -220,6 +220,11 @@ const PlantsDashboard = () => {
               ...PLANT_GRID_SETTINGS,
               headerKeyList: computeHeaders(PLANT_GRID_SETTINGS, authRoles),
               filterList: computeFilters(PLANT_GRID_SETTINGS, authRoles),
+              dataGridID: TASK_EDIT_PERMISSION.some((v) =>
+                authRoles?.includes(v)
+              )
+                ? 'plant-dashboard-data-grid-admin'
+                : 'plant-dashboard-data-grid',
             }}
             gridData={{
               ...plantsGridData,

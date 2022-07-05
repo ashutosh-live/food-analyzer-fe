@@ -240,3 +240,11 @@ export interface UserDetails {
   token?: string;
   status?: number;
 }
+export interface UserStatusData {
+  status: LookUp;
+  selectedRows: [];
+}
+export interface UpdateUserStatus {
+  status: number;
+  userId: number;
+}

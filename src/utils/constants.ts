@@ -113,6 +113,8 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     header_commonName: 'header-commonName',
     header_scientificName: 'header-scientificName',
     header_currentComment: 'header-currentComment',
+    header_assignedTo: 'header-assignedTo',
+    header_lastUpdatedBy: 'header-lastUpdatedBy',
   },
   rowSelectSettingList: [
     {
@@ -237,7 +239,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
   ],
 };
 export const PLANT_FUNCTIONALITY_GRID_SETTINGS: GridSettings = {
-  dataGridID: 'plant-functionality-data-grid',
+  dataGridID: 'plant-functionality-data-grid', 
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_Pending: 'btn-pending',
@@ -363,6 +365,10 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     currentStatus_ReworkPending: 'btn-rework-pending',
     header_additiveName: 'header-additiveName',
     header_foodCategory: 'header-foodCategory',
+    header_assignedTo: 'header-assignedTo',
+    header_lastUpdatedBy: 'header-lastUpdatedBy',
+    header_currentComment: 'header-currentComment',
+    header_plantReplacement: 'header-plantReplacement',
   },
   rowSelectSettingList: [
     {
@@ -585,13 +591,13 @@ export const USER_GRID_SETTINGS: GridSettings = {
   dataGridID: 'user-dashboard-data-grid',
   limit: 50,
   stylesMap: {
-    status_Active: 'btn-complete',
-    status_Inactive: 'btn-pending',
-    status_Deleted: 'btn-rework-pending',
+    currentStatus_Active: 'btn-complete',
+    currentStatus_Inactive: 'btn-pending',
+    currentStatus_Deleted: 'btn-rework-pending',
   },
   rowSelectSettingList: [
     {
-      id: 'status',
+      id: 'currentStatus',
       label: 'Status',
       type: GRID_FILTER_TYPE.SELECT,
       iconMap: { unSelected: 'status.svg', selected: 'status-green.svg' },
@@ -609,7 +615,7 @@ export const USER_GRID_SETTINGS: GridSettings = {
       type: GRID_FILTER_TYPE.SEARCH,
     },
     {
-      id: 'status',
+      id: 'currentStatus',
       label: 'Status',
       type: GRID_FILTER_TYPE.SELECT,
     },
@@ -634,16 +640,16 @@ export const USER_GRID_SETTINGS: GridSettings = {
       label: 'Email',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    phoneNo: {
-      label: 'Phone',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
-    status: {
+    currentStatus: {
       label: 'Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     role: {
       label: 'Role',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    phoneNo: {
+      label: 'Phone',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     lastUpdatedBy: {
@@ -655,9 +661,9 @@ export const USER_GRID_SETTINGS: GridSettings = {
   headerKeyList: [
     'name',
     'email',
-    'phoneNo',
-    'status',
+    'currentStatus',
     'role',
+    'phoneNo',
     'lastUpdatedBy',
   ],
 };

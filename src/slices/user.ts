@@ -10,6 +10,9 @@ import {
   UserDetails,
   RoleScoreDetail,
   LookUp,
+  UserStatusData,
+  GridRow,
+  UpdateUserStatus,
 } from '../utils/types';
 import { toastNotifyError, toastNotifySucess } from './toast';
 
@@ -138,6 +141,17 @@ export const userSlice = createSlice({
       state.rolesLookUp = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    updateUserStatusInProgress: (state) => {
+      state.profileStatus = SERVICE_STATUS.INPROGRESS;
+    },
+    updateUserStatusFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    updateUserStatusSucceeded: (state, action: PayloadAction<string>) => {
+      state.successMsg = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 
@@ -160,6 +174,9 @@ export const {
   userUpdateFailed,
   getRolesLookUpFailed,
   getRolesLookUpSucceeded,
+  updateUserStatusInProgress,
+  updateUserStatusFailed,
+  updateUserStatusSucceeded,
 } = userSlice.actions;
 
 // The function below is called a thunk and allows us to perform async logic. It
@@ -184,7 +201,7 @@ export const getUsersGridData = (filters) => async (dispatch: AppDispatch) => {
     dispatch(usersGridDataFailed(response.message));
   } else {
     //console.log(response.data);
-    dispatch(usersGridDataSucceeded(response));
+    dispatch(usersGridDataSucceeded(response.data));
   }
 };
 export const getUserScoreList = () => async (dispatch: AppDispatch) => {
@@ -243,5 +260,34 @@ export const getRolesList = () => async (dispatch: AppDispatch) => {
     dispatch(getRolesLookUpSucceeded(response.data));
   }
 };
+
+export const updateUsersStatus =
+  (
+    statusFormData: UserStatusData,
+    selectedRowList: [],
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    statusFormData.selectedRows = selectedRowList;
+    const userData: UpdateUserStatus = {
+      userId: 0,
+      status: +statusFormData['status'].value,
+    };
+
+    const userDataArr: UpdateUserStatus[] = [];
+    statusFormData.selectedRows.map((rowData: GridRow) => {
+      userDataArr.push({ ...userData, userId: +rowData.id });
+    });
+
+    const response = await UserService.updateUsersStatus(userDataArr);
+    if (!response.status) {
+      dispatch(updateUserStatusFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(updateUserStatusSucceeded(response.message));
+      dispatch(toastNotifySucess(response.message));
+      callback();
+    }
+  };
 
 export default userSlice.reducer;

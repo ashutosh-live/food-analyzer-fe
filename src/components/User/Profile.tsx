@@ -33,7 +33,7 @@ const getInputProfile = (userDetails: Partial<UserDetails> | null) => {
     phone: userDetails?.phone || '',
     address: userDetails?.address || '',
     roleIds: userDetails?.roleIds || [],
-    status: userDetails?.status || [],
+    status: userDetails?.status,
   };
 };
 
@@ -77,6 +77,7 @@ const Profile = () => {
   };
   useEffect(() => {
     setInputProfile(getInputProfile(userDetails));
+    setCurrentAvatar(userDetails?.avatar || 'no-image.png');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userDetails]);
 
@@ -322,6 +323,7 @@ const Profile = () => {
                       onChange={(selectedOption) =>
                         handleStatusChange('status', selectedOption)
                       }
+                      isDisabled={isProfile}
                     />
                   </div>
                 )}

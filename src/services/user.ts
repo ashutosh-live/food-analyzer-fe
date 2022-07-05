@@ -1,4 +1,5 @@
 import { fetcher } from '.';
+import { UpdateUserStatus } from '../utils/types';
 
 // export const userDashboardCount = () => {
 //   const data = require('../mock-data/userDashboardCount.json');
@@ -39,10 +40,28 @@ export const usersFilterOptions = () =>
       };
     });
 
-export const usersGridData = (filters: []) => {
-  const data = require('../mock-data/usersGridData.json');
-  return { status: true, ...data };
-};
+// export const usersGridData = (filters: []) => {
+//   const data = require('../mock-data/usersGridData.json');
+//   return { status: true, ...data };
+// };
+export const usersGridData = (filters: []) =>
+  fetcher(`/users/get-users-list`, {
+    method: 'POST',
+    body: JSON.stringify(filters),
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      console.log(data);
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
 
 export const getUserDetails = (userId: number) =>
   fetcher(`/users/user-details/${userId}`, {
@@ -106,6 +125,22 @@ export const addUserDetails = (updateDetails: object) =>
       return {
         status: false,
         userDetails: null,
+        message: error,
+      };
+    });
+
+export const updateUsersStatus = (userData: UpdateUserStatus[]) =>
+  fetcher(`/users/update-status`, {
+    method: 'PUT',
+    body: JSON.stringify(userData),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
         message: error,
       };
     });

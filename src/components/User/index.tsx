@@ -5,19 +5,22 @@ import {
   getUsersFilters,
   getUsersGridData,
   getUserScoreList,
+  updateUsersStatus,
 } from '../../slices/user';
 import { USER_GRID_SETTINGS } from '../../utils/constants';
 import {
   GRID_FILTER_TYPE,
+  LookUp,
   SORT_ORDER,
-  TaskFormData,
   TaskScoreDetail,
+  UserStatusData,
 } from '../../utils/types';
 import DataGrid, { computeFilters } from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
 import ImageLoader from '../ImageLoader';
 import { setGridSelections } from '../../slices/dataGrid';
 import UserDashboardScore from '../User/UserDashboardScore';
+import SelectedRowActionBar from './SelectedRowActionBar';
 
 const getGridFilterSelection = ({
   page = 1,
@@ -67,7 +70,16 @@ const UsersList = () => {
     useAppSelector((state) => state.dataGrid[USER_GRID_SETTINGS.dataGridID]) ||
     {};
   const roleScoreList = useAppSelector((state) => state.user.roleScoreList);
-
+  const statusLookUp: LookUp[] = [
+    {
+      value: 1,
+      label: 'Active',
+    },
+    {
+      value: 2,
+      label: 'InActive',
+    },
+  ];
   useEffect(() => {
     dispatch(getUserScoreList());
     dispatch(getUsersGridData(getGridFilterSelection(dataGridSelections)));
@@ -86,9 +98,14 @@ const UsersList = () => {
     setActive(!isActive);
   };
 
-  const createTask = (formData: TaskFormData) => {
+  const updateUserStatus = (formData: UserStatusData) => {
     setSelectedRowList([]);
-    console.log(formData);
+    dispatch(
+      updateUsersStatus(formData, selectedRowList, () => {
+        dispatch(getUserScoreList());
+        dispatch(getUsersGridData(getGridFilterSelection(dataGridSelections)));
+      })
+    );
   };
   const handleScoreClick = ({
     statusId: value,
@@ -118,75 +135,86 @@ const UsersList = () => {
     );
   };
   return (
-    <section className="middle-wrapper">
-      <div className="container-fluid">
-        <div className="row">
-          <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
-            <div className="main-title">
-              <h1>Users Dashboard</h1>
-              <div className="rightAction-btn">
-                <div className="addMore-btn">
-                  <Link to="/users/add-user" className="">
-                    Add User
-                    <span>
-                      <ImageLoader
-                        name="add-icon.png"
-                        className="imgFirst img-fluid"
-                      />
-                      <ImageLoader
-                        name="add-icon-green.png"
-                        className="imghover img-fluid"
-                      />
-                    </span>
-                  </Link>
-                </div>
-                <div className="toggleSwitches">
-                  <Link to="" className="" onClick={handleToggle}>
-                    {isActive ? 'Hide' : 'Show'}
-                    <span>
-                      <ImageLoader
-                        name="show.svg"
-                        className="imgFirst img-fluid"
-                      />
-                      <ImageLoader
-                        name="show-green.svg"
-                        className="imghover img-fluid"
-                      />
-                    </span>
-                  </Link>
+    <>
+      <section className="middle-wrapper">
+        <div className="container-fluid">
+          <div className="row">
+            <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+              <div className="main-title">
+                <h1>Users Dashboard</h1>
+                <div className="rightAction-btn">
+                  <div className="addMore-btn">
+                    <Link to="/users/add-user" className="">
+                      Add User
+                      <span>
+                        <ImageLoader
+                          name="add-icon.png"
+                          className="imgFirst img-fluid"
+                        />
+                        <ImageLoader
+                          name="add-icon-green.png"
+                          className="imghover img-fluid"
+                        />
+                      </span>
+                    </Link>
+                  </div>
+                  <div className="toggleSwitches">
+                    <Link to="" className="" onClick={handleToggle}>
+                      {isActive ? 'Hide' : 'Show'}
+                      <span>
+                        <ImageLoader
+                          name="show.svg"
+                          className="imgFirst img-fluid"
+                        />
+                        <ImageLoader
+                          name="show-green.svg"
+                          className="imghover img-fluid"
+                        />
+                      </span>
+                    </Link>
+                  </div>
                 </div>
               </div>
+              {isActive && (
+                <UserDashboardScore
+                  roleScoreList={roleScoreList}
+                  handleScoreClick={handleScoreClick}
+                  selectedScore={dataGridSelections?.selectedFilters?.role}
+                />
+              )}
             </div>
-            {isActive && (
-              <UserDashboardScore
-                roleScoreList={roleScoreList}
-                handleScoreClick={handleScoreClick}
-                selectedScore={dataGridSelections?.selectedFilters?.role}
-              />
-            )}
           </div>
+          <DataGrid
+            dataGridSettings={USER_GRID_SETTINGS}
+            gridData={{
+              ...usersGridData,
+              totalResultCount: usersGridData.totalResultCount,
+              page: usersGridData.page - 1,
+            }}
+            filterOptionsMap={usersGridFilterOptions}
+            onAttrChange={handleGridAttrChange}
+            selectedRowList={selectedRowList}
+            onRowsSelect={(rowList) => {
+              setSelectedRowList(rowList);
+            }}
+            onRowClick={handleRowClick}
+            customColumns={{
+              assignedTo: UserDateCell,
+              lastUpdatedBy: UserDateCell,
+            }}
+          />
         </div>
-        <DataGrid
-          dataGridSettings={USER_GRID_SETTINGS}
-          gridData={{
-            ...usersGridData,
-            totalResultCount: usersGridData.totalResultCount,
-            page: usersGridData.page - 1,
-          }}
-          filterOptionsMap={usersGridFilterOptions}
-          onAttrChange={handleGridAttrChange}
+      </section>
+      {selectedRowList.length > 0 && (
+        <SelectedRowActionBar
           selectedRowList={selectedRowList}
-          onRowsSelect={(rowList) => {
-            setSelectedRowList(rowList);
-          }}
-          onRowClick={handleRowClick}
-          customColumns={{
-            assignedTo: UserDateCell,
-            lastUpdatedBy: UserDateCell,
-          }}
+          statusLookUp={statusLookUp}
+          handleRecordSave={(formData: UserStatusData) =>
+            updateUserStatus(formData)
+          }
         />
-      </div>
-    </section>
+      )}
+    </>
   );
 };
 
