@@ -85,7 +85,7 @@ export const USER_ROLE_LIST = [
     ICON: 'rework-pending.svg',
   },
 ];
-export const userStatus: LookUp[] = [
+export const USER_STATUS: LookUp[] = [
   { value: 0, label: 'Inactive' },
   { value: 1, label: 'Active' },
   { value: 2, label: 'Deleted' },
