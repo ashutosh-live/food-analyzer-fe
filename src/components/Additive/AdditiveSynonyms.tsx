@@ -12,6 +12,7 @@ import {
   saveSynonyms,
 } from '../../slices/additiveDetail';
 import { ADDITIVE_MSG } from '../../utils/messages';
+import { validateSynonym } from '../../utils/validation';
 
 interface AdditiveSynonymsProp {
   additiveId: number;
@@ -44,7 +45,7 @@ const AdditiveSynonyms = ({ additiveId }: AdditiveSynonymsProp) => {
   const [showAddSynonyms, setShowAddSynonyms] = useState(false);
   const [additiveSynonymId, setAdditiveSynonymId] = useState(0);
   const [selectedLanguages, setSelectedLanguages] = useState([]);
-  const [synonymsError, setSynonymsError] = useState(false);
+  const [synonymsError, setSynonymsError] = useState('');
   const [langaugeError, setLangaugeError] = useState(false);
 
   const handleToggle = () => {
@@ -76,17 +77,27 @@ const AdditiveSynonyms = ({ additiveId }: AdditiveSynonymsProp) => {
   const handleFormChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
+    const validSynoyms = validateSynonym(event.currentTarget.value);
+    if (!validSynoyms.isValidSynonym) {
+      setSynonymsError(validSynoyms.synonymError);
+    } else {
+      setSynonymsError('');
+    }
     setSynonymFormData({
       ...synonymFormData,
       [event.currentTarget.name]: event.currentTarget.value,
     });
-    setSynonymsError(false);
   };
 
   const validateSynonyms = () => {
     const updatedSynonymsStatus = !synonymFormData || !synonymFormData.synonyms;
     const updatedLangaugeStatus = !synonymFormData || !synonymFormData.language;
-    setSynonymsError(updatedSynonymsStatus);
+    const validSynoyms = validateSynonym(synonymFormData.synonyms);
+    if (!validSynoyms.isValidSynonym) {
+      setSynonymsError(validSynoyms.synonymError);
+    } else {
+      setSynonymsError('');
+    }
     setLangaugeError(updatedLangaugeStatus);
     if (!updatedSynonymsStatus && !updatedLangaugeStatus) {
       additiveSynonymId ? handleUpdateSynonyms() : handleSaveSynonyms();
@@ -100,7 +111,7 @@ const AdditiveSynonyms = ({ additiveId }: AdditiveSynonymsProp) => {
         updateSynonyms(synonymFormData, additiveSynonymId, () => {
           dispatch(getSynonyms(additiveId));
           handleToggle();
-          setSynonymsError(false);
+          setSynonymsError('');
           setLangaugeError(false);
         })
       );
@@ -111,7 +122,7 @@ const AdditiveSynonyms = ({ additiveId }: AdditiveSynonymsProp) => {
       saveSynonyms(synonymFormData, additiveId, () => {
         dispatch(getSynonyms(additiveId));
         handleToggle();
-        setSynonymsError(false);
+        setSynonymsError('');
         setLangaugeError(false);
       })
     );
@@ -148,9 +159,7 @@ const AdditiveSynonyms = ({ additiveId }: AdditiveSynonymsProp) => {
                         onChange={handleFormChange}
                       />
                       {synonymsError && (
-                        <p className="error-msz">
-                          {ADDITIVE_MSG.ENTER_SYNONYM}
-                        </p>
+                        <p className="error-msz">{synonymsError}</p>
                       )}
                     </strong>
                   </li>
