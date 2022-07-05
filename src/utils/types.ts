@@ -172,6 +172,12 @@ export interface TaskScoreDetail {
   count: number;
   percentage: string | number;
 }
+export interface RoleScoreDetail {
+  roleId: number;
+  roleName: string;
+  count: number;
+  percentage: string | number;
+}
 
 export interface LookUp {
   value: number | string;
@@ -221,4 +227,24 @@ export interface ErrorOject {
 export interface AddtiveSynonymData {
   synonyms: string;
   language: number[];
+}
+export interface UserDetails {
+  id?: number;
+  email?: string;
+  firstName?: string;
+  lastName?: string;
+  phone?: string;
+  address?: string;
+  avatar?: string;
+  roleIds?: number[];
+  token?: string;
+  status?: number;
+}
+export interface UserStatusData {
+  status: LookUp;
+  selectedRows: [];
+}
+export interface UpdateUserStatus {
+  status: number;
+  userId: number;
 }

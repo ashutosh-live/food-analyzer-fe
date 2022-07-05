@@ -225,6 +225,7 @@ const SelectedRowActionBar = ({
         <div
           className="btnSection-Fixed"
           onClick={() => handleRecordSave(formData)}
+          aria-hidden="true"
         >
           <Link to="#">Save Records</Link>
         </div>

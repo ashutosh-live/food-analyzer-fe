@@ -1,0 +1,181 @@
+{
+    "page": 1,
+    "totalResultCount": 730,
+    "rowList": [
+      {
+        "id": 14,
+        "data": {
+          "name": {
+            "label": "Ankur"
+          },
+          "email": {
+            "label": "ank@gmail.com"
+          },
+          "phoneNo": {
+            "label": "9876543210"
+          },
+          "status": {
+            "label": "Active"
+          },
+          "role": {
+            "label": "Reasearcher"
+          },
+          "lastUpdatedBy": {
+            "label": "Tulika1",
+            "date": 1649289600000,
+            "avatar": "type_14.png"
+          }
+        }
+      },
+      {
+        "id": 3,
+        "data": {
+          "name": {
+            "label": "Ankur"
+          },
+          "email": {
+            "label": "ank@gmail.com"
+          },
+          "phoneNo": {
+            "label": "9876543210"
+          },
+          "status": {
+            "label": "Active"
+          },
+          "role": {
+            "label": "Reasearcher"
+          },
+          "lastUpdatedBy": {
+            "label": "Tulika1",
+            "date": 1649289600000,
+            "avatar": "type_14.png"
+          }
+        }
+      },
+      {
+        "id": 4,
+        "data": {
+          "name": {
+            "label": "Ankur"
+          },
+          "email": {
+            "label": "ank@gmail.com"
+          },
+          "phoneNo": {
+            "label": "9876543210"
+          },
+          "status": {
+            "label": "Active"
+          },
+          "role": {
+            "label": "Reasearcher"
+          },
+          "lastUpdatedBy": {
+            "label": "Tulika1",
+            "date": 1649289600000,
+            "avatar": "type_14.png"
+          }
+        }
+      },
+      {
+        "id": 5,
+        "data": {
+          "name": {
+            "label": "Ankur"
+          },
+          "email": {
+            "label": "ank@gmail.com"
+          },
+          "phoneNo": {
+            "label": "9876543210"
+          },
+          "status": {
+            "label": "Active"
+          },
+          "role": {
+            "label": "Reasearcher"
+          },
+          "lastUpdatedBy": {
+            "label": "Tulika1",
+            "date": 1649289600000,
+            "avatar": "type_14.png"
+          }
+        }
+      },
+      {
+        "id": 6,
+        "data": {
+          "name": {
+            "label": "Ankur"
+          },
+          "email": {
+            "label": "ank@gmail.com"
+          },
+          "phoneNo": {
+            "label": "9876543210"
+          },
+          "status": {
+            "label": "Active"
+          },
+          "role": {
+            "label": "Reasearcher"
+          },
+          "lastUpdatedBy": {
+            "label": "Tulika1",
+            "date": 1649289600000,
+            "avatar": "type_14.png"
+          }
+        }
+      },
+      {
+        "id": 7,
+        "data": {
+          "name": {
+            "label": "Ankur"
+          },
+          "email": {
+            "label": "ank@gmail.com"
+          },
+          "phoneNo": {
+            "label": "9876543210"
+          },
+          "status": {
+            "label": "Active"
+          },
+          "role": {
+            "label": "Reasearcher"
+          },
+          "lastUpdatedBy": {
+            "label": "Tulika1",
+            "date": 1649289600000,
+            "avatar": "type_14.png"
+          }
+        }
+      },
+      {
+        "id": 9,
+        "data": {
+          "name": {
+            "label": "Ankur"
+          },
+          "email": {
+            "label": "ank@gmail.com"
+          },
+          "phoneNo": {
+            "label": "9876543210"
+          },
+          "status": {
+            "label": "Active"
+          },
+          "role": {
+            "label": "Reasearcher"
+          },
+          "lastUpdatedBy": {
+            "label": "Tulika1",
+            "date": 1649289600000,
+            "avatar": "type_14.png"
+          }
+        }
+      }
+    ]
+  }

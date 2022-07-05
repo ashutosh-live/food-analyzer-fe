@@ -58,6 +58,32 @@ export const TASK_STATUS_LIST = [
     ICON: 'rework-pending.svg',
   },
 ];
+export const USER_ROLE_LIST = [
+  {
+    ID: 4,
+    ROLE: 'Supervisor',
+    TYPE: 'unassigned',
+    ICON: 'unassigned.svg',
+  },
+  {
+    ID: 6,
+    ROLE: 'Researcher',
+    TYPE: 'researchPending',
+    ICON: 'research-pending.svg',
+  },
+  {
+    ID: 15,
+    ROLE: 'QA',
+    TYPE: 'researchComplete',
+    ICON: 'research-completed.svg',
+  },
+  {
+    ID: 5,
+    ROLE: 'User',
+    TYPE: 'reworkPending',
+    ICON: 'rework-pending.svg',
+  },
+];
 
 // stylesMap :: Style Maps IDs can be:
 // 1. For any filters: f_(FilterID)
@@ -87,6 +113,8 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     header_commonName: 'header-commonName',
     header_scientificName: 'header-scientificName',
     header_currentComment: 'header-currentComment',
+    header_assignedTo: 'header-assignedTo',
+    header_lastUpdatedBy: 'header-lastUpdatedBy',
   },
   rowSelectSettingList: [
     {
@@ -211,7 +239,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
   ],
 };
 export const PLANT_FUNCTIONALITY_GRID_SETTINGS: GridSettings = {
-  dataGridID: 'plant-functionality-data-grid',
+  dataGridID: 'plant-functionality-data-grid', 
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_Pending: 'btn-pending',
@@ -337,6 +365,10 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     currentStatus_ReworkPending: 'btn-rework-pending',
     header_additiveName: 'header-additiveName',
     header_foodCategory: 'header-foodCategory',
+    header_assignedTo: 'header-assignedTo',
+    header_lastUpdatedBy: 'header-lastUpdatedBy',
+    header_currentComment: 'header-currentComment',
+    header_plantReplacement: 'header-plantReplacement',
   },
   rowSelectSettingList: [
     {
@@ -552,6 +584,87 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
     'plantPart',
     'plantForm',
     'preparation',
+  ],
+};
+
+export const USER_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'user-dashboard-data-grid',
+  limit: 50,
+  stylesMap: {
+    currentStatus_Active: 'btn-complete',
+    currentStatus_Inactive: 'btn-pending',
+    currentStatus_Deleted: 'btn-rework-pending',
+  },
+  rowSelectSettingList: [
+    {
+      id: 'currentStatus',
+      label: 'Status',
+      type: GRID_FILTER_TYPE.SELECT,
+      iconMap: { unSelected: 'status.svg', selected: 'status-green.svg' },
+    },
+  ],
+  filterList: [
+    {
+      id: 'name',
+      label: 'Name',
+      type: GRID_FILTER_TYPE.SEARCH,
+    },
+    {
+      id: 'email',
+      label: 'Email',
+      type: GRID_FILTER_TYPE.SEARCH,
+    },
+    {
+      id: 'currentStatus',
+      label: 'Status',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'role',
+      label: 'Role',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'lastUpdatedBy',
+      label: 'Last Updated By',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+  ],
+  gridHeaderMap: {
+    name: {
+      label: 'Name',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+      sortable: false,
+    },
+    email: {
+      label: 'Email',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    currentStatus: {
+      label: 'Status',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    role: {
+      label: 'Role',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    phoneNo: {
+      label: 'Phone',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    lastUpdatedBy: {
+      label: 'Last Updated By',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+      sortKey: 'lastUpdatedBy',
+    },
+  },
+  headerKeyList: [
+    'name',
+    'email',
+    'currentStatus',
+    'role',
+    'phoneNo',
+    'lastUpdatedBy',
   ],
 };
 export const ADDITIVE_SYNONYMS_GRID_SETTING: GridSettings = {
