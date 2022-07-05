@@ -35,6 +35,7 @@ const getInputProfile = (userDetails: Partial<UserDetails> | null) => {
     address: userDetails?.address || '',
     roleIds: userDetails?.roleIds || [],
     status: userDetails?.status,
+    avatar: userDetails?.avatar || '',
   };
 };
 
@@ -103,7 +104,12 @@ const Profile = () => {
     value: any,
     fromProfileUpdate = false
   ) => {
-    if (fromProfileUpdate && name !== 'status' && name !== 'roleIds') {
+    if (
+      fromProfileUpdate &&
+      name !== 'status' &&
+      name !== 'roleIds' &&
+      name !== 'avatar'
+    ) {
       value = value.toString().trim();
     }
     setProfileError((prev) => {
@@ -192,13 +198,16 @@ const Profile = () => {
 
   const handleChangeAvatar = (avatar: string) => {
     if (avatar != userDetails?.avatar) {
-      const updateDetails = {
-        avatar: avatar,
-        userId: !isProfile ? userId : authUserId,
-      };
-      isProfile && userId === 0
-        ? dispatch(updateProfile(updateDetails))
-        : dispatch(updateUserDetails(updateDetails, userId));
+      if (!isAddUser) {
+        const updateDetails = {
+          avatar: avatar,
+          userId: !isProfile ? userId : authUserId,
+        };
+        isProfile && userId === 0
+          ? dispatch(updateProfile(updateDetails))
+          : dispatch(updateUserDetails(updateDetails, userId));
+      }
+      setInputProfile((prev) => ({ ...prev, ['avatar']: avatar }));
       setCurrentAvatar(avatar);
     }
   };

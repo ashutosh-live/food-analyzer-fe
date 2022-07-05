@@ -68,7 +68,7 @@ export const USER_ROLE_LIST = [
   },
   {
     ID: 6,
-    ROLE: 'Researcher',
+    ROLE: 'Food Scientist',
     TYPE: 'researchPending',
     ICON: 'research-pending.svg',
   },
