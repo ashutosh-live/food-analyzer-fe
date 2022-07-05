@@ -41,7 +41,6 @@ export const AdminLayout = () => {
 
   return (
     <>
-      <HeaderBar />
       <Outlet />
     </>
   );

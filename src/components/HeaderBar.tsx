@@ -79,7 +79,7 @@ const HeaderBar = () => {
                       <ImageLoader name="arrow.svg" className="img-fluid" />
                     </label>
                   </Link>
-                  <ul className="showMenu">                    
+                  <ul className="showMenu">
                     <li>
                       <Link to="/profile">
                         <span>
@@ -96,7 +96,7 @@ const HeaderBar = () => {
                       </Link>
                     </li>
                     <li>
-                      <Link to="/profile">
+                      <Link to="/change-password">
                         <span>
                           <ImageLoader
                             className="imgFirst img-fluid"

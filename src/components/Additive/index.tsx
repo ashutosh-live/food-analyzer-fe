@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 
-// import RecordsGrid from './DataGrid/RecordsGrid';
-
 import { useAppSelector, useAppDispatch } from '../../hooks';
 import {
   getAdditiveScoreList,
@@ -13,8 +11,10 @@ import {
   createAdditiveTasks,
 } from '../../slices/additive';
 import { setGridSelections } from '../../slices/dataGrid';
-import { ADDITIVE_GRID_SETTINGS, TASK_EDIT_PERMISSION } from '../../utils/constants';
-import DashboardScore from '../DashboardScore';
+import {
+  ADDITIVE_GRID_SETTINGS,
+  TASK_EDIT_PERMISSION,
+} from '../../utils/constants';
 import DataGrid, { computeFilters } from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
 import SelectedRowActionBar from '../DataGrid/SelectedRowActionBar';
@@ -28,6 +28,7 @@ import {
   TaskFormData,
   TaskScoreDetail,
 } from '../../utils/types';
+import AdditiveDashboardScore from './AdditiveDashboardScore';
 
 const getGridFilterSelection = ({
   page = 1,
@@ -193,24 +194,26 @@ const AdditivesDashboard = () => {
             <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
               <div className="main-title">
                 <h1>Additives Dashboard</h1>
-                <div className="toggleSwitches">
-                  <Link to="" className="" onClick={handleToggle}>
-                    {isActive ? 'Hide' : 'Show'}
-                    <span>
-                      <ImageLoader
-                        className="imgFirst img-fluid"
-                        name="show.svg"
-                      />
-                      <ImageLoader
-                        className="imghover img-fluid"
-                        name="show-green.svg"
-                      />
-                    </span>
-                  </Link>
+                <div className="rightAction-btn">
+                  <div className="toggleSwitches">
+                    <Link to="" className="" onClick={handleToggle}>
+                      {isActive ? 'Hide' : 'Show'}
+                      <span>
+                        <ImageLoader
+                          className="imgFirst img-fluid"
+                          name="show.svg"
+                        />
+                        <ImageLoader
+                          className="imghover img-fluid"
+                          name="show-green.svg"
+                        />
+                      </span>
+                    </Link>
+                  </div>
                 </div>
-              </div>
+              </div>  
               {isActive && (
-                <DashboardScore
+                <AdditiveDashboardScore
                   taskScoreList={taskScoreList}
                   handleScoreClick={handleScoreClick}
                   selectedScore={
@@ -225,6 +228,11 @@ const AdditivesDashboard = () => {
               ...ADDITIVE_GRID_SETTINGS,
               headerKeyList: computeHeaders(ADDITIVE_GRID_SETTINGS, authRoles),
               filterList: computeFilters(ADDITIVE_GRID_SETTINGS, authRoles),
+              dataGridID: TASK_EDIT_PERMISSION.some((v) =>
+                authRoles?.includes(v)
+              )
+                ? 'additive-dashboard-data-grid-admin'
+                : 'additive-dashboard-data-grid',
             }}
             gridData={{
               ...additivesGridData,

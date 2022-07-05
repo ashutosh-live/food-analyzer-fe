@@ -1,3 +1,5 @@
+import { USER_MSG } from './messages';
+
 export const validatePassword = (password: string) => {
   const alphabetRegExp = /(?=.*?[a-zA-Z])/;
   const digitsRegExp = /(?=.*?[0-9])/;
@@ -13,12 +15,12 @@ export const validatePassword = (password: string) => {
 
   let passwordErrorMsg = '';
   let isValidPassword = false;
-  const message = `At least 6 characters, 1 letter, 1 digit & 1 special character(@$.!%*#?&)`;
+  const message = USER_MSG.VALID_PASSWORD;
 
   if (passwordLength === 0) {
-    passwordErrorMsg = 'Please enter password';
+    passwordErrorMsg = USER_MSG.ENTER_PASSWORD;
   } else if (whiteSpacePassword) {
-    passwordErrorMsg = 'Empty spaces are not allowed';
+    passwordErrorMsg = USER_MSG.EMPTY_SPACE_NO;
   } else if (!alphabetPassword) {
     passwordErrorMsg = message;
   } else if (!digitsPassword) {
@@ -45,15 +47,15 @@ export const validateEmail = (email: string) => {
 
 export const validateName = (name: string) => {
   const nameRegx = /^[a-zA-Z ]*$/;
-  const lengthRegExp = /^[a-zA-Z ]{1,20}$/;
+  const lengthRegExp = /^[a-zA-Z ]{0,20}$/;
 
   let nameError = '';
   let isNameValid = false;
 
   if (!nameRegx.test(name)) {
-    nameError = 'only alphabets are allowed';
+    nameError = USER_MSG.ONLY_ALPHABETS;
   } else if (!lengthRegExp.test(name)) {
-    nameError = 'only 20 characters allowed';
+    nameError = USER_MSG.CHAR_LIMIT_20;
   } else {
     isNameValid = true;
   }
@@ -62,11 +64,12 @@ export const validateName = (name: string) => {
 };
 
 export const validatePhone = (phoneNumber: string) => {
-  const phoneRegex = /^[0-9]{10}$/;
+  const phoneRegex = /^[0-9]{0}$|^[0-9]{10}$|^[0]/;
+
   let phoneError = '';
   let isValidPhone = false;
   if (!phoneRegex.test(phoneNumber)) {
-    phoneError = '10 digits are required';
+    phoneError = USER_MSG.DIGIT_LIMIT_10;
   } else {
     isValidPhone = true;
   }
@@ -75,13 +78,12 @@ export const validatePhone = (phoneNumber: string) => {
 };
 
 export const validateAddress = (address: string) => {
-  const addresslength = address.length;
+  const addresslength = address.trim().length;
   let addressError = '';
   let isAddressValid = false;
 
-  if (addresslength < 6 || addresslength > 250) {
-    addressError =
-      'Address length should be more than 5 character & less than 250 character';
+  if (addresslength > 0 && (addresslength < 6 || addresslength > 250)) {
+    addressError = USER_MSG.INVALID_ADDRESS;
   } else {
     isAddressValid = true;
   }
@@ -94,9 +96,9 @@ export const validateOTP = (otp: string) => {
   let otpError = '';
   let isValidOtp = false;
   if (!otp) {
-    otpError = 'Please enter OTP';
+    otpError = USER_MSG.ENTER_OTP;
   } else if (!otpRegex.test(otp)) {
-    otpError = 'Invalid OTP; 6 digits required';
+    otpError = USER_MSG.INVALID_OTP;
   } else {
     isValidOtp = true;
   }

@@ -1,0 +1,24 @@
+{
+    "data": [
+        {
+            "value": 4,
+            "label": "Supervisor"
+        },
+        {
+            "value": 5,
+            "label": "User"
+        },
+        {
+            "value": 6,
+            "label": "Food Scientist"
+        },
+        {
+            "value": 7,
+            "label": "Admin"
+        },
+        {
+            "value": 15,
+            "label": "QA"
+        }
+    ]
+}

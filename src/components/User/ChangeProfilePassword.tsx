@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { changePassword } from '../../slices/password';
@@ -7,7 +8,7 @@ import { SERVICE_STATUS } from '../../utils/types';
 import { validatePassword } from '../../utils/validation';
 import ImageLoader from '../ImageLoader';
 
-const ChangeProfilePassword = ({ hideAvatarBar }) => {
+const ChangeProfilePassword = () => {
   const dispatch = useAppDispatch();
   const passwordStatus = useAppSelector((state) => state.password.status);
   const [inputPassword, setInputPassword] = useState({
@@ -87,7 +88,6 @@ const ChangeProfilePassword = ({ hideAvatarBar }) => {
 
   const handleChangePassword = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    hideAvatarBar();
     let isEmptyFound = false;
 
     Object.keys(inputPassword).map((key) => {
@@ -112,76 +112,153 @@ const ChangeProfilePassword = ({ hideAvatarBar }) => {
   };
 
   return (
-    <div className="profileCol-right">
-      <form onSubmit={handleChangePassword}>
-        <h2>Change Password</h2>
-        <ul className="profile-Listing">
-          <li>
-            <label htmlFor="currentPassword">Current Password *</label>
-            <input
-              type="password"
-              name="currentPassword"
-              onChange={onInputPasswordChange}
-              onFocus={hideAvatarBar}
-              onBlur={(e) => validateInput(e.target.name, e.target.value)}
-              className={
-                passwordError && passwordError.currentPassword && 'error-Danger'
-              }
-            />
-            {passwordError && passwordError.currentPassword && (
-              <p className="error-msz">{passwordError.currentPassword}</p>
-            )}
-          </li>
-          <li>
-            <label htmlFor="newPassword">New Password *</label>
-            <input
-              type={showPassword ? 'text' : 'password'}
-              name="newPassword"
-              onChange={onInputPasswordChange}
-              onFocus={hideAvatarBar}
-              onBlur={(e) => validateInput(e.target.name, e.target.value)}
-              className={
-                passwordError && passwordError.newPassword && 'error-Danger'
-              }
-            />
-            <label
-              className="eyeIcon"
-              onClick={() => setShowPassword(!showPassword)}
-            >
-              <ImageLoader className="eye-icon" name="eye.svg" />
-            </label>
-            {passwordError && passwordError.newPassword && (
-              <p className="error-msz">{passwordError.newPassword}</p>
-            )}
-          </li>
-          <li>
-            <label htmlFor="confirmPassword">Confirm New Password *</label>
-            <input
-              type="password"
-              name="confirmPassword"
-              onFocus={hideAvatarBar}
-              onChange={onInputPasswordChange}
-              onBlur={(e) => validateInput(e.target.name, e.target.value)}
-              className={
-                passwordError && passwordError.confirmPassword && 'error-Danger'
-              }
-            />
-            {passwordError && passwordError.confirmPassword && (
-              <p className="error-msz">{passwordError.confirmPassword}</p>
-            )}
-          </li>
-        </ul>
-        <div className="profile-action-btn MT69">
-          <button
-            className="btn btnSmall"
-            type="submit"
-            disabled={passwordStatus === SERVICE_STATUS.INPROGRESS}
-          >
-            Update Password
-          </button>
-        </div>
-      </form>
-    </div>
+    <section className="middle-wrapper">
+      <div className="container-fluid">
+        <form onSubmit={handleChangePassword}>
+          <div className="row">
+            <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+              <ul className="breadcrumb-div">
+                <li>
+                  <Link to="/">
+                    <ImageLoader className="imgFirst" name="home.svg" />
+                  </Link>
+                </li>
+                <li>Change Password</li>
+              </ul>
+            </div>
+            <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+              <div className="main-title">
+                <h1>Change Password</h1>
+                <div className="rightPanel">
+                  <ul className="action-btn">
+                    <li>
+                      <button
+                        className="active btn btnNormal"
+                        type="submit"
+                        disabled={passwordStatus === SERVICE_STATUS.INPROGRESS}
+                      >
+                        Update Password
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="profile-container">
+            <div className="profileForm passwordSection">
+              <div className="profileCol-right">
+                {/* <h2>Change Password</h2> */}
+                <ul className="profile-Listing">
+                  <li>
+                    <div className="halfCol">
+                      <label htmlFor="currentPassword">
+                        Current Password *
+                      </label>
+                      <input
+                        type="password"
+                        name="currentPassword"
+                        onChange={onInputPasswordChange}
+                        onBlur={(e) =>
+                          validateInput(e.target.name, e.target.value)
+                        }
+                        className={
+                          passwordError &&
+                          passwordError.currentPassword &&
+                          'error-Danger'
+                        }
+                      />
+                      {passwordError && passwordError.currentPassword && (
+                        <p className="error-msz">
+                          {passwordError.currentPassword}
+                        </p>
+                      )}
+                    </div>
+                  </li>
+                  <li>
+                    <div className="halfCol">
+                      <label htmlFor="newPassword">New Password *</label>
+                      <input
+                        type={showPassword ? 'text' : 'password'}
+                        name="newPassword"
+                        onChange={onInputPasswordChange}
+                        onBlur={(e) =>
+                          validateInput(e.target.name, e.target.value)
+                        }
+                        className={
+                          passwordError &&
+                          passwordError.newPassword &&
+                          'error-Danger'
+                        }
+                      />
+                      <label
+                        className="eyeIcon"
+                        onClick={() => setShowPassword(!showPassword)}
+                      >
+                        <ImageLoader className="eye-icon" name="eye.svg" />
+                      </label>
+                      {passwordError && passwordError.newPassword && (
+                        <p className="error-msz">{passwordError.newPassword}</p>
+                      )}
+                    </div>
+                  </li>
+                  <li>
+                    <div className="halfCol">
+                      <label htmlFor="confirmPassword">
+                        Confirm New Password *
+                      </label>
+                      <input
+                        type="password"
+                        name="confirmPassword"
+                        onChange={onInputPasswordChange}
+                        onBlur={(e) =>
+                          validateInput(e.target.name, e.target.value)
+                        }
+                        className={
+                          passwordError &&
+                          passwordError.confirmPassword &&
+                          'error-Danger'
+                        }
+                      />
+                      {passwordError && passwordError.confirmPassword && (
+                        <p className="error-msz">
+                          {passwordError.confirmPassword}
+                        </p>
+                      )}
+                    </div>
+                  </li>
+                </ul>
+                {/* <div className="profile-action-btn MT69">
+                  <button
+                    className="btn btnSmall"
+                    type="submit"
+                    disabled={passwordStatus === SERVICE_STATUS.INPROGRESS}
+                  >
+                    Update Password
+                  </button>
+                </div> */}
+              </div>
+              <div className="passwordInfo-block">
+                <div className="passwordInfo">
+                  <h3>Password Must:</h3>
+                  <ul className="password-list">
+                    <li>Password Must be at least 8 characters long.</li>
+                    <li>Password must contain at least one capital letter. </li>
+                    <li>Password must contain at least one number.</li>
+                    <li>
+                      Password must contain at least one special characters.
+                    </li>
+                    <li>
+                      Password must contain at least one small characters.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
   );
 };
 

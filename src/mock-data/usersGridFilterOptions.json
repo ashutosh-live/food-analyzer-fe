@@ -1,0 +1,57 @@
+{
+    "filterOptionsMap": {
+      "role": {
+        "options": [
+          {
+            "value": 1,
+            "label": "admin"
+          },
+          {
+            "value": 2,
+            "label": "user"
+          },
+          {
+            "value": 3,
+            "label": "researcher"
+          }
+        ]
+      },
+      "lastUpdatedBy": {
+        "options": [
+          {
+            "value": 1,
+            "label": "Rupesh"
+          },
+          {
+            "value": 2,
+            "label": "Lavanya"
+          },
+          {
+            "value": 3,
+            "label": "Tulika"
+          },
+          {
+            "value": 4,
+            "label": "Deepti"
+          }
+        ]
+      },
+      "status": {
+        "options": [
+          {
+            "value": 1,
+            "label": "Active"
+          },
+          {
+            "value": 2,
+            "label": "Inactive"
+          },
+          {
+            "value": 3,
+            "label": "Deleted"
+          }
+        ]
+      }
+    }
+  }
+  

@@ -1,0 +1,28 @@
+{
+    "data": [
+        {
+            "roleId": 4,
+            "roleName": "Supervisor",
+            "count": 7,
+            "percentage": "5.93"
+        },
+        {
+            "roleId": 6,
+            "roleName": "Researcher",
+            "count": 7,
+            "percentage": "5.93"
+        },
+        {
+            "roleId": 15,
+            "roleName": "QA",
+            "count": 7,
+            "percentage": "5.93"
+        },
+        {
+            "roleId": 5,
+            "roleName": "User",
+            "count": 7,
+            "percentage": "5.93"
+        }
+    ]
+}
