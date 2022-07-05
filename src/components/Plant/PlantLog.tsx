@@ -9,7 +9,6 @@ const PlantLog = ({ plantId }: PlantLogProp) => {
   const handleToggleLog = () => {
     console.log(plantId);
     setShowLogs(true);
-    
   };
   return (
     <Link to="" className="" onClick={handleToggleLog}>
@@ -19,7 +18,6 @@ const PlantLog = ({ plantId }: PlantLogProp) => {
         <ImageLoader name="show-green.svg" className="imghover img-fluid" />
       </span>
     </Link>
-    {plantLogs}
   );
 };
 export default PlantLog;

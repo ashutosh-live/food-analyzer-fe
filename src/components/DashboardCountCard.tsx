@@ -21,6 +21,7 @@ const DashboardCountCard = ({
   <div
     className={`blockSection ${active} ${cardType}`}
     onClick={handleScoreClick}
+    aria-hidden
   >
     <div className="block-first">
       <div className="iconSet">

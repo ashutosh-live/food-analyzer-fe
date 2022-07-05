@@ -12,7 +12,7 @@ import {
   GRID_FILTER_TYPE,
   LookUp,
   SORT_ORDER,
-  TaskScoreDetail,
+  RoleScoreDetail,
   UserStatusData,
 } from '../../utils/types';
 import DataGrid, { computeFilters } from '../DataGrid';
@@ -108,23 +108,22 @@ const UsersList = () => {
     );
   };
   const handleScoreClick = ({
-    statusId: value,
-    statusName: label,
-  }: TaskScoreDetail | Record<string, never>) => {
+    roleId: value,
+    roleName: label,
+  }: RoleScoreDetail | Record<string, never>) => {
     const { dataGridID, paginationLimit = 5, limit = 10 } = USER_GRID_SETTINGS;
     const updatedSelections = {
       ...dataGridSelections,
       page: 1,
       selectedFilters: {
         ...(dataGridSelections.selectedFilters || {}),
-        currentStatus: {
+        role: {
           type: GRID_FILTER_TYPE.SELECT,
           value: value ? { value, label } : null,
         },
       },
     };
     dispatch(getUsersGridData(getGridFilterSelection(updatedSelections)));
-
     dispatch(
       setGridSelections({
         dataGridID,
