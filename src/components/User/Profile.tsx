@@ -33,7 +33,7 @@ const getInputProfile = (userDetails: Partial<UserDetails> | null) => {
     phone: userDetails?.phone || '',
     address: userDetails?.address || '',
     roleIds: userDetails?.roleIds || [],
-    status: userDetails?.status || [],
+    status: userDetails?.status,
   };
 };
 
@@ -313,6 +313,7 @@ const Profile = () => {
                       onChange={(selectedOption) =>
                         handleStatusChange('status', selectedOption)
                       }
+                      isDisabled={isProfile}
                     />
                   </div>
                 )}
