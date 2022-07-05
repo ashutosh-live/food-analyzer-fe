@@ -389,7 +389,24 @@
                     align-items: start;
                 }
                 .css-1s2u09g-control, .css-1pahdxg-control{
-                    background-color:#fff!important;  
+                    background-color:#fff!important;                      
+                }                
+                &.roles-error-msg{
+                    .css-6j8wv5-Input{
+                        height:34px;  
+                    }
+                    .css-1s2u09g-control, .css-1pahdxg-control{
+                        border:2px solid #D41C27!important;                        
+                    }
+                    input[type="text"]{
+                            height:36px;  
+                    }
+                    .css-319lph-ValueContainer {
+                        height: 34px !important;                     
+                    }
+                    .css-1gtu0rj-indicatorContainer{
+                        padding: 5px 8px!important;
+                    }
                 } 
                 .css-g1d714-ValueContainer{
                     padding-top:0px!important;
