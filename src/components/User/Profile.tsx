@@ -1,10 +1,5 @@
 import ImageLoader from '../ImageLoader';
-import {
-  IMAGE_CATEGORY,
-  LookUp,
-  SERVICE_STATUS,
-  UserDetails,
-} from '../../utils/types';
+import { IMAGE_CATEGORY, SERVICE_STATUS, UserDetails } from '../../utils/types';
 import { useEffect, useMemo, useState } from 'react';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
@@ -420,7 +415,16 @@ const Profile = () => {
                     )}
                   </li>
                   <li>
-                    <label htmlFor="roleIds">Roles *</label>
+                    <label
+                      className={
+                        profileError && profileError.roleIds
+                          ? 'roles-error-msg'
+                          : ''
+                      }
+                      htmlFor="roleIds"
+                    >
+                      Roles *
+                    </label>
                     <Select
                       name="roleIds"
                       options={rolesLookUp}
