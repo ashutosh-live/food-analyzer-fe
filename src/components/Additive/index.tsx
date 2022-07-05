@@ -13,7 +13,10 @@ import {
   createAdditiveTasks,
 } from '../../slices/additive';
 import { setGridSelections } from '../../slices/dataGrid';
-import { ADDITIVE_GRID_SETTINGS, TASK_EDIT_PERMISSION } from '../../utils/constants';
+import {
+  ADDITIVE_GRID_SETTINGS,
+  TASK_EDIT_PERMISSION,
+} from '../../utils/constants';
 import DashboardScore from '../DashboardScore';
 import DataGrid, { computeFilters } from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
@@ -225,6 +228,11 @@ const AdditivesDashboard = () => {
               ...ADDITIVE_GRID_SETTINGS,
               headerKeyList: computeHeaders(ADDITIVE_GRID_SETTINGS, authRoles),
               filterList: computeFilters(ADDITIVE_GRID_SETTINGS, authRoles),
+              dataGridID: TASK_EDIT_PERMISSION.some((v) =>
+                authRoles?.includes(v)
+              )
+                ? 'additive-dashboard-data-grid-admin'
+                : 'additive-dashboard-data-grid',
             }}
             gridData={{
               ...additivesGridData,
