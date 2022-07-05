@@ -24,7 +24,7 @@ import {
 import { USER_MSG } from '../../utils/messages';
 import Select from 'react-select';
 import { Link, useParams } from 'react-router-dom';
-import { userStatus } from '../../utils/constants';
+import { USER_STATUS } from '../../utils/constants';
 
 const getInputProfile = (userDetails: Partial<UserDetails> | null) => {
   return {
@@ -317,9 +317,9 @@ const Profile = () => {
                   <div className="userStatus">
                     <Select
                       name="status"
-                      options={userStatus}
+                      options={USER_STATUS}
                       isSearchable={false}
-                      value={userStatus.filter(
+                      value={USER_STATUS.filter(
                         (obj) => obj.value === inputProfile?.status
                       )}
                       onChange={(selectedOption) =>
