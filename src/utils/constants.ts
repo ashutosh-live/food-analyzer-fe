@@ -86,6 +86,8 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     header_commonName: 'header-commonName',
     header_scientificName: 'header-scientificName',
     header_currentComment: 'header-currentComment',
+    header_assignedTo: 'header-assignedTo',
+    header_lastUpdatedBy: 'header-lastUpdatedBy',
   },
   rowSelectSettingList: [
     {
@@ -210,7 +212,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
   ],
 };
 export const PLANT_FUNCTIONALITY_GRID_SETTINGS: GridSettings = {
-  dataGridID: 'plant-functionality-data-grid',
+  dataGridID: 'plant-functionality-data-grid', 
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_Pending: 'btn-pending',
@@ -336,6 +338,10 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     currentStatus_ReworkPending: 'btn-rework-pending',
     header_additiveName: 'header-additiveName',
     header_foodCategory: 'header-foodCategory',
+    header_assignedTo: 'header-assignedTo',
+    header_lastUpdatedBy: 'header-lastUpdatedBy',
+    header_currentComment: 'header-currentComment',
+    header_plantReplacement: 'header-plantReplacement',
   },
   rowSelectSettingList: [
     {
