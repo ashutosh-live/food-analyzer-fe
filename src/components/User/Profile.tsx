@@ -24,6 +24,7 @@ import {
 import { USER_MSG } from '../../utils/messages';
 import Select from 'react-select';
 import { Link, useParams } from 'react-router-dom';
+import { userStatus } from '../../utils/constants';
 
 const getInputProfile = (userDetails: Partial<UserDetails> | null) => {
   return {
@@ -101,7 +102,7 @@ const Profile = () => {
     value: any,
     fromProfileUpdate = false
   ) => {
-    if (fromProfileUpdate) {
+    if (fromProfileUpdate && name !== 'status' && name !== 'roleIds') {
       value = value.toString().trim();
     }
     setProfileError((prev) => {
@@ -165,7 +166,11 @@ const Profile = () => {
         true
       );
     });
-    if (!inputProfile['firstName'].trim() || !inputProfile['email']) {
+    if (
+      !inputProfile['firstName'].trim() ||
+      !inputProfile['email'] ||
+      !inputProfile.roleIds.length
+    ) {
       return false;
     }
     if (
@@ -226,11 +231,11 @@ const Profile = () => {
     }
     return avatarElement;
   }, []);
-  const userStatus: LookUp[] = [
-    { value: 0, label: 'Inactive' },
-    { value: 1, label: 'Active' },
-    { value: 2, label: 'Deleted' },
-  ];
+  // const userStatus: LookUp[] = [
+  //   { value: 0, label: 'Inactive' },
+  //   { value: 1, label: 'Active' },
+  //   { value: 2, label: 'Deleted' },
+  // ];
   const handleStatusChange = (
     selectID: string,
     selectedOption: { value: string; label: string }

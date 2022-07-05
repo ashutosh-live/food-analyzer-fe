@@ -3,6 +3,7 @@ import {
   GRID_COLUMN_TYPE,
   GridSettings,
   TabPaneSettings,
+  LookUp,
 } from './types';
 import {
   PHYSICO_CHEMICAL_PROPERTIES,
@@ -83,6 +84,11 @@ export const USER_ROLE_LIST = [
     TYPE: 'reworkPending',
     ICON: 'rework-pending.svg',
   },
+];
+export const userStatus: LookUp[] = [
+  { value: 0, label: 'Inactive' },
+  { value: 1, label: 'Active' },
+  { value: 2, label: 'Deleted' },
 ];
 
 // stylesMap :: Style Maps IDs can be:
