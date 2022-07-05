@@ -238,4 +238,5 @@ export interface UserDetails {
   avatar?: string;
   roleIds?: number[];
   token?: string;
+  status?: number;
 }

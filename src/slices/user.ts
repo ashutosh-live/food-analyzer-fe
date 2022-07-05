@@ -7,7 +7,6 @@ import {
   SERVICE_STATUS,
   GridData,
   GridFilterOptionsMap,
-  TaskScoreDetail,
   UserDetails,
   RoleScoreDetail,
   LookUp,
@@ -124,6 +123,7 @@ export const userSlice = createSlice({
         address: user?.address || prevState.address,
         avatar: user?.avatar || prevState.avatar,
         roleIds: user?.roleIds || prevState.roleIds,
+        status: user?.status || prevState.status,
       };
       state.profileStatus = SERVICE_STATUS.SUCCESS;
       state.userDetails = updatedUserDetails;

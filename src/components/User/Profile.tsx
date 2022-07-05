@@ -1,6 +1,11 @@
 import ImageLoader from '../ImageLoader';
-import { IMAGE_CATEGORY, SERVICE_STATUS, UserDetails } from '../../utils/types';
-import { FormEvent, useEffect, useMemo, useState } from 'react';
+import {
+  IMAGE_CATEGORY,
+  LookUp,
+  SERVICE_STATUS,
+  UserDetails,
+} from '../../utils/types';
+import { useEffect, useMemo, useState } from 'react';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { updateProfile } from '../../slices/auth';
@@ -28,6 +33,7 @@ const getInputProfile = (userDetails: Partial<UserDetails> | null) => {
     phone: userDetails?.phone || '',
     address: userDetails?.address || '',
     roleIds: userDetails?.roleIds || [],
+    status: userDetails?.status || [],
   };
 };
 
@@ -188,6 +194,7 @@ const Profile = () => {
     selectedOption.map((option) => updateRoleIds.push(+option.value));
     setInputProfile((prev) => ({ ...prev, [selectID]: updateRoleIds }));
   };
+
   const avatarList = useMemo(() => {
     const avatarElement = [];
     for (let i = 1; i <= 16; i++) {
@@ -207,7 +214,18 @@ const Profile = () => {
     }
     return avatarElement;
   }, []);
-
+  const userStatus: LookUp[] = [
+    { value: 0, label: 'Inactive' },
+    { value: 1, label: 'Active' },
+    { value: 2, label: 'Deleted' },
+  ];
+  const handleStatusChange = (
+    selectID: string,
+    selectedOption: { value: string; label: string }
+  ) => {
+    setInputProfile((prev) => ({ ...prev, [selectID]: selectedOption.value }));
+  };
+  console.log(inputProfile);
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
@@ -286,12 +304,14 @@ const Profile = () => {
                   <div className="userStatus">
                     <Select
                       name="status"
-                      options={[
-                        { value: 0, label: 'Inactive' },
-                        { value: 1, label: 'Active' },
-                        { value: 2, label: 'Deleted' },
-                      ]}
-                      value={inputProfile.status}
+                      options={userStatus}
+                      isSearchable={false}
+                      value={userStatus.filter(
+                        (obj) => obj.value === inputProfile?.status
+                      )}
+                      onChange={(selectedOption) =>
+                        handleStatusChange('status', selectedOption)
+                      }
                     />
                   </div>
                 )}
@@ -385,7 +405,7 @@ const Profile = () => {
                       value={rolesLookUp.filter(
                         (obj) =>
                           inputProfile.roleIds &&
-                          inputProfile.roleIds.includes(obj.value)
+                          inputProfile.roleIds.includes(obj?.value)
                       )}
                       onChange={(selectedOption) =>
                         handleSelectChange('roleIds', selectedOption)
@@ -412,15 +432,6 @@ const Profile = () => {
                     )}
                   </li>
                 </ul>
-                {/* <div className="profile-action-btn">
-            <button
-              className="btn btnSmall"
-              type="submit"
-              disabled={profileStatus === SERVICE_STATUS.INPROGRESS}
-            >
-              Save profile
-            </button>
-          </div> */}
               </div>
             </div>
           </div>
