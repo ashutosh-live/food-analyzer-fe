@@ -228,29 +228,16 @@ const ChangeProfilePassword = () => {
                     </div>
                   </li>
                 </ul>
-                {/* <div className="profile-action-btn MT69">
-                  <button
-                    className="btn btnSmall"
-                    type="submit"
-                    disabled={passwordStatus === SERVICE_STATUS.INPROGRESS}
-                  >
-                    Update Password
-                  </button>
-                </div> */}
               </div>
               <div className="passwordInfo-block">
                 <div className="passwordInfo">
                   <h3>Password Must:</h3>
                   <ul className="password-list">
-                    <li>Password Must be at least 8 characters long.</li>
-                    <li>Password must contain at least one capital letter. </li>
-                    <li>Password must contain at least one number.</li>
-                    <li>
-                      Password must contain at least one special characters.
-                    </li>
-                    <li>
-                      Password must contain at least one small characters.
-                    </li>
+                    <li>{USER_MSG.PASSWORD_LENGTH}</li>
+                    <li>{USER_MSG.PASSWORD_ALPHABETS} </li>
+                    <li>{USER_MSG.PASSWORD_NUMBER}</li>
+                    <li>{USER_MSG.PASSWORD_NO_SPACE}</li>
+                    <li>{USER_MSG.PASSWORD_SPECIAL_CHAR}</li>
                   </ul>
                 </div>
               </div>

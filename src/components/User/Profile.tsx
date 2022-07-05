@@ -24,6 +24,7 @@ import {
 import { USER_MSG } from '../../utils/messages';
 import Select from 'react-select';
 import { Link, useParams } from 'react-router-dom';
+import { USER_STATUS } from '../../utils/constants';
 
 const getInputProfile = (userDetails: Partial<UserDetails> | null) => {
   return {
@@ -64,8 +65,8 @@ const Profile = () => {
     email: '',
     phone: '',
     address: '',
+    roleIds: '',
   });
-
   useEffect(() => {
     dispatch(getUserProfile(userId));
     dispatch(getRolesList());
@@ -78,6 +79,7 @@ const Profile = () => {
   useEffect(() => {
     setInputProfile(getInputProfile(userDetails));
     setCurrentAvatar(userDetails?.avatar || 'no-image.png');
+    isAddUser && setInputProfile((prev) => ({ ...prev, ['status']: 1 }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userDetails]);
 
@@ -87,8 +89,7 @@ const Profile = () => {
       | React.ChangeEvent<HTMLTextAreaElement>
   ) => {
     const { name } = event.target;
-    let value =
-      name === 'address' ? event.target.value : event.target.value.trim();
+    let value = event.target.value.replaceAll(/\s+/g, ' ');
     if (name === 'phone') {
       value = event.target.value.replace(/\D/, '');
     }
@@ -97,10 +98,16 @@ const Profile = () => {
   };
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const validateProfileInput = (name: string, value: any) => {
+  const validateProfileInput = (
+    name: string,
+    value: any,
+    fromProfileUpdate = false
+  ) => {
+    if (fromProfileUpdate && name !== 'status' && name !== 'roleIds') {
+      value = value.toString().trim();
+    }
     setProfileError((prev) => {
       const stateObj = { ...prev, [name]: '' };
-
       switch (name) {
         case 'firstName':
           const validFirstName = validateName(value);
@@ -136,7 +143,10 @@ const Profile = () => {
             stateObj['address'] = validAddress.addressError;
           }
           break;
-
+        case 'roleIds':
+          if (!value.length) {
+            stateObj['roleIds'] = 'Please select atleast one role';
+          }
         default:
           break;
       }
@@ -151,13 +161,19 @@ const Profile = () => {
     event.preventDefault();
     setShowAvatarBar(false);
     Object.keys(inputProfile).map((key) => {
-      if (!inputProfile[key as keyof typeof inputProfile]) {
-        validateProfileInput(
-          key,
-          inputProfile[key as keyof typeof inputProfile]
-        );
-      }
+      validateProfileInput(
+        key,
+        inputProfile[key as keyof typeof inputProfile],
+        true
+      );
     });
+    if (
+      !inputProfile['firstName'].trim() ||
+      !inputProfile['email'] ||
+      !inputProfile.roleIds.length
+    ) {
+      return false;
+    }
     if (
       profileError &&
       (profileError.firstName ||
@@ -194,6 +210,7 @@ const Profile = () => {
     const updateRoleIds: number[] = [];
     selectedOption.map((option) => updateRoleIds.push(+option.value));
     setInputProfile((prev) => ({ ...prev, [selectID]: updateRoleIds }));
+    validateProfileInput(selectID, updateRoleIds);
   };
 
   const avatarList = useMemo(() => {
@@ -215,18 +232,13 @@ const Profile = () => {
     }
     return avatarElement;
   }, []);
-  const userStatus: LookUp[] = [
-    { value: 0, label: 'Inactive' },
-    { value: 1, label: 'Active' },
-    { value: 2, label: 'Deleted' },
-  ];
+
   const handleStatusChange = (
     selectID: string,
     selectedOption: { value: string; label: string }
   ) => {
     setInputProfile((prev) => ({ ...prev, [selectID]: selectedOption.value }));
   };
-  console.log(inputProfile);
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
@@ -305,9 +317,9 @@ const Profile = () => {
                   <div className="userStatus">
                     <Select
                       name="status"
-                      options={userStatus}
+                      options={USER_STATUS}
                       isSearchable={false}
-                      value={userStatus.filter(
+                      value={USER_STATUS.filter(
                         (obj) => obj.value === inputProfile?.status
                       )}
                       onChange={(selectedOption) =>
@@ -414,6 +426,9 @@ const Profile = () => {
                       }
                       isDisabled={isProfile}
                     />
+                    {profileError && profileError.roleIds && (
+                      <p className="error-msz">{profileError.roleIds}</p>
+                    )}
                   </li>
                   <li>
                     <label htmlFor="address">Address</label>
