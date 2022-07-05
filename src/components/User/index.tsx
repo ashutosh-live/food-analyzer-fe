@@ -7,7 +7,7 @@ import {
   getUserScoreList,
   updateUsersStatus,
 } from '../../slices/user';
-import { USER_GRID_SETTINGS } from '../../utils/constants';
+import { USER_GRID_SETTINGS, USER_STATUS } from '../../utils/constants';
 import {
   GRID_FILTER_TYPE,
   LookUp,
@@ -133,6 +133,7 @@ const UsersList = () => {
       })
     );
   };
+  console.log(usersGridData);
   return (
     <>
       <section className="middle-wrapper">
@@ -207,7 +208,7 @@ const UsersList = () => {
       {selectedRowList.length > 0 && (
         <SelectedRowActionBar
           selectedRowList={selectedRowList}
-          statusLookUp={statusLookUp}
+          statusLookUp={USER_STATUS}
           handleRecordSave={(formData: UserStatusData) =>
             updateUserStatus(formData)
           }
