@@ -5,6 +5,7 @@ import {
   getUsersFilters,
   getUsersGridData,
   getUserScoreList,
+  updateUsersStatus,
 } from '../../slices/user';
 import { USER_GRID_SETTINGS } from '../../utils/constants';
 import {
@@ -99,7 +100,12 @@ const UsersList = () => {
 
   const updateUserStatus = (formData: UserStatusData) => {
     setSelectedRowList([]);
-    console.log(formData);
+    dispatch(
+      updateUsersStatus(formData, selectedRowList, () => {
+        dispatch(getUserScoreList());
+        dispatch(getUsersGridData(getGridFilterSelection(dataGridSelections)));
+      })
+    );
   };
   const handleScoreClick = ({
     statusId: value,
