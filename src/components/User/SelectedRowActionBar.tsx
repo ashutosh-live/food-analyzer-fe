@@ -11,7 +11,7 @@ const getDefaultLookUpObject = () => ({
 });
 
 const validateFormData = ({ status }: UserStatusData) => {
-  if (status.value) return true;
+  if (status.value != null) return true;
 
   return false;
 };
@@ -59,7 +59,7 @@ const SelectedRowActionBar = ({
       )}
       <ul className="links-bottom">
         {statusLookUp.length > 0 && (
-          <li className={formData.status.value ? 'active' : ''}>
+          <li className={formData.status.value != null ? 'active' : ''}>
             <strong>
               <ImageLoader className="imgFirst img-fluid " name="status.svg" />
               <ImageLoader
