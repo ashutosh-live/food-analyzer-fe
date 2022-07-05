@@ -375,6 +375,7 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     header_lastUpdatedBy: 'header-lastUpdatedBy',
     header_currentComment: 'header-currentComment',
     header_plantReplacement: 'header-plantReplacement',
+    plantReplacement: 'plantReplacement',
   },
   rowSelectSettingList: [
     {

@@ -228,6 +228,11 @@ const AdditivesDashboard = () => {
               ...ADDITIVE_GRID_SETTINGS,
               headerKeyList: computeHeaders(ADDITIVE_GRID_SETTINGS, authRoles),
               filterList: computeFilters(ADDITIVE_GRID_SETTINGS, authRoles),
+              dataGridID: TASK_EDIT_PERMISSION.some((v) =>
+                authRoles?.includes(v)
+              )
+                ? 'additive-dashboard-data-grid-admin'
+                : 'additive-dashboard-data-grid',
             }}
             gridData={{
               ...additivesGridData,
