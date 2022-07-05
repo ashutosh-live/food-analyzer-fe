@@ -104,8 +104,6 @@ const Profile = () => {
     value: any,
     fromProfileUpdate = false
   ) => {
-    console.log(name);
-    console.log(value);
     if (
       fromProfileUpdate &&
       name !== 'status' &&
@@ -205,7 +203,7 @@ const Profile = () => {
           avatar: avatar,
           userId: !isProfile ? userId : authUserId,
         };
-        isProfile
+        isProfile && userId === 0
           ? dispatch(updateProfile(updateDetails))
           : dispatch(updateUserDetails(updateDetails, userId));
       }
