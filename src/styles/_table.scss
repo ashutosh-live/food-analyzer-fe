@@ -2592,3 +2592,41 @@
     }
 }
 
+#user-dashboard-data-grid{
+    .table-wrapper {
+        min-height: 280px;
+        @media screen and (max-width:1600px) {
+            min-height: 220px;  
+        }
+        .table-formating { 
+            table-layout: fixed;    
+            display:table;   
+            thead{
+                th{
+                    &:first-child{
+                        text-align:center; 
+                        width:120px;      
+                    }
+                }
+            }         
+            tbody {
+                td {
+                    width:14.28%;  
+                    &:first-child{
+                        text-align: center;
+                    }
+                    div {                                            
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        padding-right: 15px;                                                
+                    }                    
+                    .checkbox {
+                        padding-right: 0px;
+                    } 
+                }
+            }
+        }
+    }
+}
+
