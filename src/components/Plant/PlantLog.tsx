@@ -20,7 +20,7 @@ const PlantLog = ({ plantId }: PlantLogProp) => {
       dispatch(getPlantActivityLogs(plantId));
     }
   };
-  console.log(plantLogdetail);
+  //console.log(plantLogdetail);
   return (
     <>
       <Link to="" className="" onClick={handleToggleLog}>

@@ -32,7 +32,6 @@ export const getPlantImages = (plantId: number) =>
     });
 
 // export const getPlantExtractions = (plantId: number) => {
-//   console.log(plantId);
 //   const data = require('../mock-data/plantsExtractionsData.json');
 //   return { status: true, ...data };
 // };
