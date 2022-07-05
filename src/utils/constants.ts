@@ -26,6 +26,7 @@ import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesFor
 // UI CONSTANTS
 export const DEFAULT_DATE_FORMAT = 'dd-MM-yyyy';
 export const TASK_EDIT_PERMISSION = [7, 4];
+export const ADMIN_ROUTE_PERMISSION = [7];
 export const PATH_TITLE_MAP: Record<string, string> = {
   '/plants-dashboard': 'Plants Dashboard',
   '/additives': 'Additives Dashboard',
@@ -342,6 +343,7 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     header_lastUpdatedBy: 'header-lastUpdatedBy',
     header_currentComment: 'header-currentComment',
     header_plantReplacement: 'header-plantReplacement',
+    plantReplacement: 'plantReplacement',
   },
   rowSelectSettingList: [
     {

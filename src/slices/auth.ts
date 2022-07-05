@@ -25,6 +25,7 @@ interface AuthState {
   successMsg: string;
   userDetails: UserDetails | null;
   profileStatus: SERVICE_STATUS;
+  authRoles: number[];
 }
 
 // Define the initial state using that type
@@ -34,6 +35,7 @@ const initialState: AuthState = {
   successMsg: '',
   userDetails: null,
   profileStatus: SERVICE_STATUS.IDLE,
+  authRoles: [],
 };
 
 export const authSlice = createSlice({
@@ -53,8 +55,9 @@ export const authSlice = createSlice({
       state.userDetails = null;
       state.status = SERVICE_STATUS.FAILED;
     },
-    loginSucceeded: (state, action: PayloadAction<UserDetails | null>) => {
+    loginSucceeded: (state, action: PayloadAction<UserDetails>) => {
       state.userDetails = action.payload;
+      state.authRoles = action.payload.roleIds;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     loginInProgress: (state) => {
