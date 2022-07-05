@@ -29,6 +29,7 @@ interface PlantDetail {
   plantFormsLookUp: LookUp[];
   sourceLookup: LookUp[];
   plantProps: object;
+  plantLog: GridData;
 }
 
 // Define the initial state using that type
@@ -44,6 +45,7 @@ const initialState: PlantDetail = {
   plantFormsLookUp: [],
   sourceLookup: [],
   plantProps: {},
+  plantLog: {},
 };
 
 export const plantDetailSlice = createSlice({
@@ -253,6 +255,16 @@ export const plantDetailSlice = createSlice({
       state.plantProps = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    getPlantActivityLogsFailed: (state, action) => {
+      state.errorMsg = action.payload;
+      state.plantLog = {};
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    getPlantActivityLogsSucceeded: (state, action) => {
+      state.errorMsg = '';
+      state.plantLog = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 export const {
@@ -296,6 +308,8 @@ export const {
   updatePlantFunctionalitySucceeded,
   updatePlantStatusFailed,
   updatePlantStatusSucceeded,
+  getPlantActivityLogsFailed,
+  getPlantActivityLogsSucceeded,
 } = plantDetailSlice.actions;
 
 export const savePlantExtraction =
@@ -628,6 +642,17 @@ export const getPlantExtractionsByPlantPart =
       dispatch(getPlantExtractionsFailed(response.message));
     } else {
       dispatch(getPlantExtractionsSucceeded(response.data));
+    }
+  };
+
+// Get Plant Activity Logs
+export const getPlantActivityLogs =
+  (plantId: number) => async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.getPlantActivityLogs(plantId);
+    if (!response.status) {
+      dispatch(getPlantActivityLogsFailed(response.message));
+    } else {
+      dispatch(getPlantActivityLogsSucceeded(response.data));
     }
   };
 
