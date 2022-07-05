@@ -246,3 +246,17 @@ export const saveSynonyms = (
         message: error,
       };
     });
+export const getAdditiveActivityLogs = (additiveId: number) =>
+  fetcher(`/additives/get-activity-log/${additiveId}`, {
+    method: 'POST',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });

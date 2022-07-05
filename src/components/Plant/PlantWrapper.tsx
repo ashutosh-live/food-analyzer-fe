@@ -18,6 +18,7 @@ import {
 } from '../../slices/plantDetail';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import PlantLog from './PlantLog';
+import { PLANT_LOG_PERMISSION } from '../../utils/constants';
 
 const PlantWrapper = () => {
   const dispatch = useAppDispatch();
@@ -42,6 +43,7 @@ const PlantWrapper = () => {
   const { plantFunctionalities, plantExtractions } = useAppSelector(
     (state) => state.plantDetail
   );
+  const authRoles = useAppSelector((state) => state.auth.userDetails?.roleIds);
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
@@ -56,7 +58,9 @@ const PlantWrapper = () => {
           plantExtractions={plantExtractions}
           readOnly={false}
         />
-        <PlantLog plantId={plantId} />
+        {PLANT_LOG_PERMISSION.some((v) => authRoles?.includes(v)) && (
+          <PlantLog plantId={plantId} />
+        )}
       </div>
     </section>
   );
