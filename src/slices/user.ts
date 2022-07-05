@@ -201,7 +201,7 @@ export const getUsersGridData = (filters) => async (dispatch: AppDispatch) => {
     dispatch(usersGridDataFailed(response.message));
   } else {
     //console.log(response.data);
-    dispatch(usersGridDataSucceeded(response));
+    dispatch(usersGridDataSucceeded(response.data));
   }
 };
 export const getUserScoreList = () => async (dispatch: AppDispatch) => {

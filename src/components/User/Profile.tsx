@@ -79,6 +79,7 @@ const Profile = () => {
   useEffect(() => {
     setInputProfile(getInputProfile(userDetails));
     setCurrentAvatar(userDetails?.avatar || 'no-image.png');
+    setInputProfile((prev) => ({ ...prev, ['status']: 1 }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userDetails]);
 
@@ -231,11 +232,7 @@ const Profile = () => {
     }
     return avatarElement;
   }, []);
-  // const userStatus: LookUp[] = [
-  //   { value: 0, label: 'Inactive' },
-  //   { value: 1, label: 'Active' },
-  //   { value: 2, label: 'Deleted' },
-  // ];
+
   const handleStatusChange = (
     selectID: string,
     selectedOption: { value: string; label: string }
