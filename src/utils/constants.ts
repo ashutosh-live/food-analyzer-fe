@@ -591,13 +591,13 @@ export const USER_GRID_SETTINGS: GridSettings = {
   dataGridID: 'user-dashboard-data-grid',
   limit: 50,
   stylesMap: {
-    status_Active: 'btn-complete',
-    status_Inactive: 'btn-pending',
-    status_Deleted: 'btn-rework-pending',
+    currentStatus_Active: 'btn-complete',
+    currentStatus_Inactive: 'btn-pending',
+    currentStatus_Deleted: 'btn-rework-pending',
   },
   rowSelectSettingList: [
     {
-      id: 'status',
+      id: 'currentStatus',
       label: 'Status',
       type: GRID_FILTER_TYPE.SELECT,
       iconMap: { unSelected: 'status.svg', selected: 'status-green.svg' },
@@ -615,7 +615,7 @@ export const USER_GRID_SETTINGS: GridSettings = {
       type: GRID_FILTER_TYPE.SEARCH,
     },
     {
-      id: 'status',
+      id: 'currentStatus',
       label: 'Status',
       type: GRID_FILTER_TYPE.SELECT,
     },
@@ -640,16 +640,16 @@ export const USER_GRID_SETTINGS: GridSettings = {
       label: 'Email',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    phoneNo: {
-      label: 'Phone',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
-    status: {
+    currentStatus: {
       label: 'Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     role: {
       label: 'Role',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    phoneNo: {
+      label: 'Phone',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     lastUpdatedBy: {
@@ -661,9 +661,9 @@ export const USER_GRID_SETTINGS: GridSettings = {
   headerKeyList: [
     'name',
     'email',
-    'phoneNo',
-    'status',
+    'currentStatus',
     'role',
+    'phoneNo',
     'lastUpdatedBy',
   ],
 };

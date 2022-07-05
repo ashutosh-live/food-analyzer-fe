@@ -77,6 +77,7 @@ const Profile = () => {
   };
   useEffect(() => {
     setInputProfile(getInputProfile(userDetails));
+    setCurrentAvatar(userDetails?.avatar || 'no-image.png');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userDetails]);
 
