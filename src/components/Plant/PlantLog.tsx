@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { getPlantActivityLogs } from '../../slices/plantDetail';
+import { PLANT_LOG_GRID_SETTINGS } from '../../utils/constants';
+import DataGrid from '../DataGrid';
+import UserDateCell from '../DataGrid/UserDataCell';
 import ImageLoader from '../ImageLoader';
 interface PlantLogProp {
   plantId: number;
@@ -12,12 +15,12 @@ const PlantLog = ({ plantId }: PlantLogProp) => {
 
   const [showLogs, setShowLogs] = useState(false);
   const handleToggleLog = () => {
-    console.log(plantId);
     setShowLogs(!showLogs);
     if (showLogs) {
       dispatch(getPlantActivityLogs(plantId));
     }
   };
+  console.log(plantLogdetail);
   return (
     <>
       <Link to="" className="" onClick={handleToggleLog}>
@@ -27,7 +30,22 @@ const PlantLog = ({ plantId }: PlantLogProp) => {
           <ImageLoader name="show-green.svg" className="imghover img-fluid" />
         </span>
       </Link>
-      {showLogs && console.log(plantLogdetail)}
+      {showLogs && (
+        <DataGrid
+          dataGridSettings={{
+            ...PLANT_LOG_GRID_SETTINGS,
+            limit: plantLogdetail.totalResultCount,
+            showResult: false,
+          }}
+          gridData={{
+            ...plantLogdetail,
+            totalResultCount: plantLogdetail.totalResultCount,
+          }}
+          customColumns={{
+            user: UserDateCell,
+          }}
+        />
+      )}
     </>
   );
 };

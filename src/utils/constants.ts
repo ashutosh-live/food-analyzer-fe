@@ -25,7 +25,8 @@ import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesFor
 
 // UI CONSTANTS
 export const DEFAULT_DATE_FORMAT = 'dd-MM-yyyy';
-
+export const TASK_EDIT_PERMISSION = [7, 4];
+export const ADMIN_ROUTE_PERMISSION = [7];
 export const PATH_TITLE_MAP: Record<string, string> = {
   '/plants-dashboard': 'Plants Dashboard',
   '/additives': 'Additives Dashboard',
@@ -57,16 +58,44 @@ export const TASK_STATUS_LIST = [
     ICON: 'rework-pending.svg',
   },
 ];
+export const USER_ROLE_LIST = [
+  {
+    ID: 4,
+    ROLE: 'Supervisor',
+    TYPE: 'unassigned',
+    ICON: 'unassigned.svg',
+  },
+  {
+    ID: 6,
+    ROLE: 'Researcher',
+    TYPE: 'researchPending',
+    ICON: 'research-pending.svg',
+  },
+  {
+    ID: 15,
+    ROLE: 'QA',
+    TYPE: 'researchComplete',
+    ICON: 'research-completed.svg',
+  },
+  {
+    ID: 5,
+    ROLE: 'User',
+    TYPE: 'reworkPending',
+    ICON: 'rework-pending.svg',
+  },
+];
 
 // stylesMap :: Style Maps IDs can be:
 // 1. For any filters: f_(FilterID)
 //        e.g f_assignedTo: 'test2',
 // 2. For any filter's options: f_(FilterID)_(OptionLabel)
 //        e.g. f_assignedTo_Tulika: 'test1',
-// 3. For any table's headers: (ColumnHeaderID)
+// 3. For any table's headers label: (ColumnHeaderID)
 //        e.g. assignedTo: 'test2',
 // 4. For any table's cell: (ColumnHeaderID)_(CellLabel)
 //        e.g. 'sourceDatabase_Plants Usfda': 'test1',
+// 5. For any table's headers: header_(ColumnHeaderID)
+//        e.g. 'header_commonName': 'test1',
 
 export const PLANT_GRID_SETTINGS: GridSettings = {
   dataGridID: 'plant-dashboard-data-grid',
@@ -81,6 +110,11 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     currentStatus_SupervisorReviewPending: 'btn-pending',
     currentStatus_SupervisorReviewCompleted: 'btn-complete',
     currentStatus_ReworkPending: 'btn-rework-pending',
+    header_commonName: 'header-commonName',
+    header_scientificName: 'header-scientificName',
+    header_currentComment: 'header-currentComment',
+    header_assignedTo: 'header-assignedTo',
+    header_lastUpdatedBy: 'header-lastUpdatedBy',
   },
   rowSelectSettingList: [
     {
@@ -141,11 +175,13 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
       id: 'lastUpdatedBy',
       label: 'Last Updated By',
       type: GRID_FILTER_TYPE.SELECT,
+      role: [7, 4],
     },
     {
       id: 'lastUpdatedPeriod',
       label: 'Last Updated Period',
       type: GRID_FILTER_TYPE.DATE,
+      role: [7, 4],
     },
     {
       id: 'dueDate',
@@ -181,6 +217,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
       label: 'Last Updated By',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
       sortKey: 'lastUpdatedBy',
+      role: [7, 4],
     },
     dueDate: {
       label: 'Due Date',
@@ -326,6 +363,13 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     currentStatus_SupervisorReviewPending: 'btn-pending',
     currentStatus_SupervisorReviewCompleted: 'btn-complete',
     currentStatus_ReworkPending: 'btn-rework-pending',
+    header_additiveName: 'header-additiveName',
+    header_foodCategory: 'header-foodCategory',
+    header_assignedTo: 'header-assignedTo',
+    header_lastUpdatedBy: 'header-lastUpdatedBy',
+    header_currentComment: 'header-currentComment',
+    header_plantReplacement: 'header-plantReplacement',
+    plantReplacement: 'plantReplacement',
   },
   rowSelectSettingList: [
     {
@@ -386,21 +430,25 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       id: 'assignedTo',
       label: 'Assigned To',
       type: GRID_FILTER_TYPE.SELECT,
+      role: [7, 4],
     },
     {
       id: 'assignedPeriod',
       label: 'Assigned Period',
       type: GRID_FILTER_TYPE.DATE,
+      role: [7, 4],
     },
     {
       id: 'lastUpdatedBy',
       label: 'Last Updated By',
       type: GRID_FILTER_TYPE.SELECT,
+      role: [7, 4],
     },
     {
       id: 'lastUpdatedPeriod',
       label: 'Last Updated Period',
       type: GRID_FILTER_TYPE.DATE,
+      role: [7, 4],
     },
     {
       id: 'plantReplacement',
@@ -437,10 +485,12 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     assignedTo: {
       label: 'Assigned To',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
+      role: [7, 4],
     },
     lastUpdatedBy: {
       label: 'Last Updated By',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
+      role: [7, 4],
     },
     dueDate: {
       label: 'Due Date',
@@ -457,6 +507,7 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     researcher: {
       label: 'Researcher',
       columnType: GRID_COLUMN_TYPE.TEXT,
+      role: [7, 4],
     },
   },
   headerKeyList: [
@@ -536,6 +587,87 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
     'preparation',
   ],
 };
+
+export const USER_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'user-dashboard-data-grid',
+  limit: 50,
+  stylesMap: {
+    currentStatus_Active: 'btn-complete',
+    currentStatus_Inactive: 'btn-pending',
+    currentStatus_Deleted: 'btn-rework-pending',
+  },
+  rowSelectSettingList: [
+    {
+      id: 'currentStatus',
+      label: 'Status',
+      type: GRID_FILTER_TYPE.SELECT,
+      iconMap: { unSelected: 'status.svg', selected: 'status-green.svg' },
+    },
+  ],
+  filterList: [
+    {
+      id: 'name',
+      label: 'Name',
+      type: GRID_FILTER_TYPE.SEARCH,
+    },
+    {
+      id: 'email',
+      label: 'Email',
+      type: GRID_FILTER_TYPE.SEARCH,
+    },
+    {
+      id: 'currentStatus',
+      label: 'Status',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'role',
+      label: 'Role',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'lastUpdatedBy',
+      label: 'Last Updated By',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+  ],
+  gridHeaderMap: {
+    name: {
+      label: 'Name',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+      sortable: false,
+    },
+    email: {
+      label: 'Email',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    currentStatus: {
+      label: 'Status',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    role: {
+      label: 'Role',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    phoneNo: {
+      label: 'Phone',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    lastUpdatedBy: {
+      label: 'Last Updated By',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+      sortKey: 'lastUpdatedBy',
+    },
+  },
+  headerKeyList: [
+    'name',
+    'email',
+    'currentStatus',
+    'role',
+    'phoneNo',
+    'lastUpdatedBy',
+  ],
+};
 export const ADDITIVE_SYNONYMS_GRID_SETTING: GridSettings = {
   dataGridID: 'additive-synonyms-data-grid',
   gridHeaderMap: {
@@ -549,4 +681,71 @@ export const ADDITIVE_SYNONYMS_GRID_SETTING: GridSettings = {
     },
   },
   headerKeyList: ['synonyms', 'languageString'],
+};
+export const PLANT_LOG_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'plant-log-dashboard-data-grid',
+  limit: 50,
+  stylesMap: {
+    currentStatus_Active: 'btn-complete',
+    currentStatus_Inactive: 'btn-pending',
+    currentStatus_Deleted: 'btn-rework-pending',
+  },
+  rowSelectSettingList: [
+    {
+      id: 'currentStatus',
+      label: 'Status',
+      type: GRID_FILTER_TYPE.SELECT,
+      iconMap: { unSelected: 'status.svg', selected: 'status-green.svg' },
+    },
+  ],
+  gridHeaderMap: {
+    plantsActivityLog: {
+      label: 'Log ID',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    activityLog: {
+      label: 'Activity Log',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    createdAt: {
+      label: 'Created At',
+      columnType: GRID_COLUMN_TYPE.DATE,
+    },
+    headerRequest: {
+      label: 'Header Request',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    ip: {
+      label: 'ip',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plant: {
+      label: 'plant',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    user: {
+      label: 'User',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+      sortKey: 'user',
+    },
+    userAgent: {
+      label: 'userAgent',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    lastUpdatedBy: {
+      label: 'Last Updated By',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+      sortKey: 'lastUpdatedBy',
+    },
+  },
+  headerKeyList: [
+    'plantsActivityLog',
+    'activityLog',
+    'headerRequest',
+    'ip',
+    'plant',
+    'user',
+    'userAgent',
+    'lastUpdatedBy',
+  ],
 };

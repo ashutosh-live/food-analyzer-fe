@@ -12,19 +12,24 @@ import {
 } from '../../slices/plant';
 import { setGridSelections } from '../../slices/dataGrid';
 
-import { PLANT_GRID_SETTINGS } from '../../utils/constants';
-import DashboardScore from '../DashboardScore';
+import {
+  PLANT_GRID_SETTINGS,
+  TASK_EDIT_PERMISSION,
+} from '../../utils/constants';
 import DataGrid, { computeFilters } from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
 import SelectedRowActionBar from '../DataGrid/SelectedRowActionBar';
 import ImageLoader from '../ImageLoader';
 
 import {
+  GridFilter,
+  GridSettings,
   GRID_FILTER_TYPE,
   SORT_ORDER,
   TaskFormData,
   TaskScoreDetail,
 } from '../../utils/types';
+import PlantDashboardScore from './PlantDashboardScore';
 
 const getGridFilterSelection = ({
   page = 1,
@@ -62,6 +67,7 @@ const getGridFilterSelection = ({
 };
 
 const PlantsDashboard = () => {
+  const authRoles = useAppSelector((state) => state.auth.userDetails?.roleIds);
   const taskScoreList = useAppSelector((state) => state.plant.taskScoreList);
   const plantsGridFilterOptions = useAppSelector(
     (state) => state.plant.plantsFilterOptions
@@ -139,6 +145,39 @@ const PlantsDashboard = () => {
       })
     );
   };
+  const handleSelectedRows = (rowList: []) => {
+    setSelectedRowList(rowList);
+  };
+  const computeHeaders = (
+    plantGridSettings: GridSettings,
+    authRoles: number[] | undefined
+  ) => {
+    const headerKeyList: string[] = plantGridSettings.headerKeyList;
+    const gridHeaderMap = plantGridSettings.gridHeaderMap;
+    headerKeyList &&
+      authRoles &&
+      headerKeyList.map((headerItem, index) => {
+        gridHeaderMap[headerItem].role &&
+          !gridHeaderMap[headerItem].role?.some((v) => authRoles.includes(v)) &&
+          headerKeyList.splice(index, 1);
+      });
+    return headerKeyList;
+  };
+  const computeFilters = (
+    plantGridSettings: GridSettings,
+    authRoles: number[] | undefined
+  ) => {
+    const filterList: GridFilter[] | undefined = plantGridSettings.filterList;
+    filterList &&
+      authRoles &&
+      filterList.map((filter, index) => {
+        filter.role &&
+          !filter.role?.some((v) => authRoles.includes(v)) &&
+          filterList.splice(index, 1);
+      });
+    return filterList;
+  };
+
   return (
     <>
       <section className="middle-wrapper">
@@ -147,24 +186,26 @@ const PlantsDashboard = () => {
             <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
               <div className="main-title">
                 <h1>Plants Dashboard</h1>
-                <div className="toggleSwitches">
-                  <Link to="" className="" onClick={handleToggle}>
-                    {isActive ? 'Hide' : 'Show'}
-                    <span>
-                      <ImageLoader
-                        name="show.svg"
-                        className="imgFirst img-fluid"
-                      />
-                      <ImageLoader
-                        name="show-green.svg"
-                        className="imghover img-fluid"
-                      />
-                    </span>
-                  </Link>
+                <div className="rightAction-btn">
+                  <div className="toggleSwitches">
+                    <Link to="" className="" onClick={handleToggle}>
+                      {isActive ? 'Hide' : 'Show'}
+                      <span>
+                        <ImageLoader
+                          name="show.svg"
+                          className="imgFirst img-fluid"
+                        />
+                        <ImageLoader
+                          name="show-green.svg"
+                          className="imghover img-fluid"
+                        />
+                      </span>
+                    </Link>
+                  </div>
                 </div>
               </div>
               {isActive && (
-                <DashboardScore
+                <PlantDashboardScore
                   taskScoreList={taskScoreList}
                   handleScoreClick={handleScoreClick}
                   selectedScore={
@@ -175,7 +216,16 @@ const PlantsDashboard = () => {
             </div>
           </div>
           <DataGrid
-            dataGridSettings={PLANT_GRID_SETTINGS}
+            dataGridSettings={{
+              ...PLANT_GRID_SETTINGS,
+              headerKeyList: computeHeaders(PLANT_GRID_SETTINGS, authRoles),
+              filterList: computeFilters(PLANT_GRID_SETTINGS, authRoles),
+              dataGridID: TASK_EDIT_PERMISSION.some((v) =>
+                authRoles?.includes(v)
+              )
+                ? 'plant-dashboard-data-grid-admin'
+                : 'plant-dashboard-data-grid',
+            }}
             gridData={{
               ...plantsGridData,
               totalResultCount: plantsGridData.totalResultCount,
@@ -184,11 +234,12 @@ const PlantsDashboard = () => {
             filterOptionsMap={plantsGridFilterOptions}
             onAttrChange={handleGridAttrChange}
             selectedRowList={selectedRowList}
-            onRowsSelect={(rowList) => {
-              setSelectedRowList(rowList);
-            }}
+            onRowsSelect={
+              TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v))
+                ? handleSelectedRows
+                : ''
+            }
             onRowClick={handleRowClick}
-            onExport={() => {}}
             customColumns={{
               assignedTo: UserDateCell,
               lastUpdatedBy: UserDateCell,

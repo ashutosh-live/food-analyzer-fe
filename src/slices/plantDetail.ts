@@ -10,6 +10,7 @@ import {
   PlantExtraction,
   ImageData,
   GridData,
+  LookUp,
 } from '../utils/types';
 import { toastNotifySucess, toastNotifyError } from './toast';
 
@@ -24,11 +25,11 @@ interface PlantDetail {
   plantFunctionalities: GridData;
   plantFunctionalitiesLookup: [];
   plantExtractions: GridData;
-  plantPartsLookUp: [];
-  plantFormsLookUp: [];
-  sourceLookup: [];
+  plantPartsLookUp: LookUp[];
+  plantFormsLookUp: LookUp[];
+  sourceLookup: LookUp[];
   plantProps: object;
-  plantLog: object;
+  plantLog: GridData;
 }
 
 // Define the initial state using that type

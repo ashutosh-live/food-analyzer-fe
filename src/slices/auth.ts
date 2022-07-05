@@ -3,20 +3,8 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { RootState, AppDispatch } from '../store';
 import * as AuthService from '../services/auth';
 
-import { SERVICE_STATUS } from '../utils/types';
-import { notifyError, notifySuccess } from './toast';
-
-interface UserDetails {
-  email?: string;
-  firstName?: string;
-  lastName?: string;
-  id?: number;
-  phone?: string;
-  address?: string;
-  avatar?: string;
-  roleIds?: number[];
-  token?: string;
-}
+import { SERVICE_STATUS, UserDetails } from '../utils/types';
+import { toastNotifyError, toastNotifySucess } from './toast';
 
 // Define a type for the slice state
 interface AuthState {
@@ -25,6 +13,7 @@ interface AuthState {
   successMsg: string;
   userDetails: UserDetails | null;
   profileStatus: SERVICE_STATUS;
+  authRoles: number[];
 }
 
 // Define the initial state using that type
@@ -34,6 +23,7 @@ const initialState: AuthState = {
   successMsg: '',
   userDetails: null,
   profileStatus: SERVICE_STATUS.IDLE,
+  authRoles: [],
 };
 
 export const authSlice = createSlice({
@@ -53,8 +43,9 @@ export const authSlice = createSlice({
       state.userDetails = null;
       state.status = SERVICE_STATUS.FAILED;
     },
-    loginSucceeded: (state, action: PayloadAction<UserDetails | null>) => {
+    loginSucceeded: (state, action: PayloadAction<UserDetails>) => {
       state.userDetails = action.payload;
+      state.authRoles = action.payload.roleIds;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     loginInProgress: (state) => {
@@ -78,9 +69,9 @@ export const authSlice = createSlice({
       const updatedUserDetails = {
         ...prevState,
         firstName: user?.firstName || prevState.firstName,
-        lastName: user?.lastName || prevState.lastName,
-        phone: user?.phone || prevState.phone,
-        address: user?.address || prevState.address,
+        lastName: user?.lastName || '',
+        phone: user?.phone || '',
+        address: user?.address || '',
         avatar: user?.avatar || prevState.avatar,
       };
       state.profileStatus = SERVICE_STATUS.SUCCESS;
@@ -123,10 +114,10 @@ export const updateProfile =
     const response = await AuthService.updateProfile(updateDetails);
     if (!response.status) {
       dispatch(profileUpdateFailed());
-      dispatch(notifyError(response.data[0].msg));
+      dispatch(toastNotifyError(response.data[0].msg));
     } else {
       dispatch(profileUpdateSucceeded(updateDetails));
-      dispatch(notifySuccess(response.message));
+      dispatch(toastNotifySucess(response.message));
     }
   };
 
