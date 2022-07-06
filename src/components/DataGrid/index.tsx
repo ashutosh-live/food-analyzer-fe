@@ -82,6 +82,7 @@ let filterColumnList: GridFilter[] = [];
 const DataGrid = ({
   dataGridSettings: {
     dataGridID,
+    dataGridClass,
     clearSettingsOnReload,
     gridHeaderMap: headerMap, // *
     headerKeyList: headerList, // *
@@ -260,7 +261,7 @@ const DataGrid = ({
   if (!page) return <div />;
 
   return (
-    <div id={dataGridID}>
+    <div id={dataGridID} className={dataGridClass}>
       <DataGridTopControls
         stylesMap={stylesMap}
         totalResultCount={totalResultCount}

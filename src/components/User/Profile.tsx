@@ -414,17 +414,14 @@ const Profile = () => {
                       <p className="error-msz">{profileError.phone}</p>
                     )}
                   </li>
-                  <li>
-                    <label
-                      className={
-                        profileError && profileError.roleIds
-                          ? 'roles-error-msg'
-                          : ''
-                      }
-                      htmlFor="roleIds"
-                    >
-                      Roles *
-                    </label>
+                  <li
+                    className={
+                      profileError && profileError.roleIds
+                        ? 'roles-error-msg'
+                        : ''
+                    }
+                  >
+                    <label htmlFor="roleIds">Roles *</label>
                     <Select
                       name="roleIds"
                       options={rolesLookUp}
