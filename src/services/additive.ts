@@ -44,7 +44,6 @@ export const additivesFilterOptions = () =>
 
 // export const additivesGridData = (filters: []) => {
 //   const data = require('../mock-data/additivesGridData.json');
-//   console.log(filters);
 //   return { status: true, ...data };
 // };
 export const additivesGridData = (filters: []) =>

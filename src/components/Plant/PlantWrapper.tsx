@@ -17,6 +17,7 @@ import {
   getPlantFormsLookUp,
 } from '../../slices/plantDetail';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
+import PlantLog from './PlantLog';
 
 const PlantWrapper = () => {
   const dispatch = useAppDispatch();
@@ -55,6 +56,7 @@ const PlantWrapper = () => {
           plantExtractions={plantExtractions}
           readOnly={false}
         />
+        <PlantLog plantId={plantId} />
       </div>
     </section>
   );

@@ -68,7 +68,7 @@ export const USER_ROLE_LIST = [
   },
   {
     ID: 6,
-    ROLE: 'Researcher',
+    ROLE: 'Food Scientist',
     TYPE: 'researchPending',
     ICON: 'research-pending.svg',
   },
@@ -245,7 +245,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
   ],
 };
 export const PLANT_FUNCTIONALITY_GRID_SETTINGS: GridSettings = {
-  dataGridID: 'plant-functionality-data-grid', 
+  dataGridID: 'plant-functionality-data-grid',
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_Pending: 'btn-pending',
@@ -687,4 +687,71 @@ export const ADDITIVE_SYNONYMS_GRID_SETTING: GridSettings = {
     },
   },
   headerKeyList: ['synonyms', 'languageString'],
+};
+export const PLANT_LOG_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'plant-log-dashboard-data-grid',
+  limit: 50,
+  stylesMap: {
+    currentStatus_Active: 'btn-complete',
+    currentStatus_Inactive: 'btn-pending',
+    currentStatus_Deleted: 'btn-rework-pending',
+  },
+  rowSelectSettingList: [
+    {
+      id: 'currentStatus',
+      label: 'Status',
+      type: GRID_FILTER_TYPE.SELECT,
+      iconMap: { unSelected: 'status.svg', selected: 'status-green.svg' },
+    },
+  ],
+  gridHeaderMap: {
+    plantsActivityLog: {
+      label: 'Log ID',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    activityLog: {
+      label: 'Activity Log',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    createdAt: {
+      label: 'Created At',
+      columnType: GRID_COLUMN_TYPE.DATE,
+    },
+    headerRequest: {
+      label: 'Header Request',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    ip: {
+      label: 'ip',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plant: {
+      label: 'plant',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    user: {
+      label: 'User',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+      sortKey: 'user',
+    },
+    userAgent: {
+      label: 'userAgent',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    lastUpdatedBy: {
+      label: 'Last Updated By',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+      sortKey: 'lastUpdatedBy',
+    },
+  },
+  headerKeyList: [
+    'plantsActivityLog',
+    'activityLog',
+    'headerRequest',
+    'ip',
+    'plant',
+    'user',
+    'userAgent',
+    'lastUpdatedBy',
+  ],
 };

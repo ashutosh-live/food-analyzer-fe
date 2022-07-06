@@ -186,7 +186,6 @@ export const {
 export const getUsersFilters = () => async (dispatch: AppDispatch) => {
   dispatch(usersFilterOptionsInProgress());
   const response = await UserService.usersFilterOptions();
-  console.log(response.data.filterOptionsMap);
   if (!response.status && !response.data) {
     dispatch(usersFilterOptionsFailed(response.message));
   } else {
@@ -200,7 +199,6 @@ export const getUsersGridData = (filters) => async (dispatch: AppDispatch) => {
   if (!response.status) {
     dispatch(usersGridDataFailed(response.message));
   } else {
-    //console.log(response.data);
     dispatch(usersGridDataSucceeded(response.data));
   }
 };
@@ -228,7 +226,6 @@ export const getUserProfile =
 export const updateUserDetails =
   (updateDetails: UserDetails, userId: number) =>
   async (dispatch: AppDispatch) => {
-    console.log(userId);
     dispatch(userUpdateInProgress());
     const response = await UserService.updateUserDetails(updateDetails, userId);
     if (!response.status) {

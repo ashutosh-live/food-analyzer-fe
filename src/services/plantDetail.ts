@@ -32,7 +32,6 @@ export const getPlantImages = (plantId: number) =>
     });
 
 // export const getPlantExtractions = (plantId: number) => {
-//   console.log(plantId);
 //   const data = require('../mock-data/plantsExtractionsData.json');
 //   return { status: true, ...data };
 // };
@@ -371,6 +370,20 @@ export const getPlantExtractionsByPlantPart = (
   plantPart: number
 ) =>
   fetcher(`/plants/get-plant-extraction/${plantId}/${plantPart}`, {
+    method: 'POST',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const getPlantActivityLogs = (plantId: number) =>
+  fetcher(`/plants/get-activity-log/${plantId}`, {
     method: 'POST',
   })
     .then((response) => response.json())

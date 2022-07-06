@@ -50,10 +50,7 @@ export const usersGridData = (filters: []) =>
     body: JSON.stringify(filters),
   })
     .then((response) => response.json())
-    .then((data) => {
-      console.log(data);
-      return data;
-    })
+    .then((data) => data)
     .catch((error) => {
       console.error('Error:', error);
       return {
@@ -101,10 +98,7 @@ export const getRolesList = () =>
     method: 'GET',
   })
     .then((response) => response.json())
-    .then((data) => {
-      console.log(data);
-      return data;
-    })
+    .then((data) => data)
     .catch((error) => {
       console.error('Error:', error);
       return {

@@ -1,10 +1,5 @@
 import ImageLoader from '../ImageLoader';
-import {
-  IMAGE_CATEGORY,
-  LookUp,
-  SERVICE_STATUS,
-  UserDetails,
-} from '../../utils/types';
+import { IMAGE_CATEGORY, SERVICE_STATUS, UserDetails } from '../../utils/types';
 import { useEffect, useMemo, useState } from 'react';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
@@ -35,6 +30,7 @@ const getInputProfile = (userDetails: Partial<UserDetails> | null) => {
     address: userDetails?.address || '',
     roleIds: userDetails?.roleIds || [],
     status: userDetails?.status,
+    avatar: userDetails?.avatar || '',
   };
 };
 
@@ -103,7 +99,12 @@ const Profile = () => {
     value: any,
     fromProfileUpdate = false
   ) => {
-    if (fromProfileUpdate && name !== 'status' && name !== 'roleIds') {
+    if (
+      fromProfileUpdate &&
+      name !== 'status' &&
+      name !== 'roleIds' &&
+      name !== 'avatar'
+    ) {
       value = value.toString().trim();
     }
     setProfileError((prev) => {
@@ -192,13 +193,16 @@ const Profile = () => {
 
   const handleChangeAvatar = (avatar: string) => {
     if (avatar != userDetails?.avatar) {
-      const updateDetails = {
-        avatar: avatar,
-        userId: !isProfile ? userId : authUserId,
-      };
-      isProfile && userId === 0
-        ? dispatch(updateProfile(updateDetails))
-        : dispatch(updateUserDetails(updateDetails, userId));
+      if (!isAddUser) {
+        const updateDetails = {
+          avatar: avatar,
+          userId: !isProfile ? userId : authUserId,
+        };
+        isProfile && userId === 0
+          ? dispatch(updateProfile(updateDetails))
+          : dispatch(updateUserDetails(updateDetails, userId));
+      }
+      setInputProfile((prev) => ({ ...prev, ['avatar']: avatar }));
       setCurrentAvatar(avatar);
     }
   };
@@ -411,7 +415,16 @@ const Profile = () => {
                     )}
                   </li>
                   <li>
-                    <label htmlFor="roleIds">Roles *</label>
+                    <label
+                      className={
+                        profileError && profileError.roleIds
+                          ? 'roles-error-msg'
+                          : ''
+                      }
+                      htmlFor="roleIds"
+                    >
+                      Roles *
+                    </label>
                     <Select
                       name="roleIds"
                       options={rolesLookUp}
