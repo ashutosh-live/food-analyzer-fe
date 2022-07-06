@@ -67,7 +67,9 @@ const HeaderBar = () => {
               <div className="rightColoum">
                 <div className="userInfo">
                   <Link to="#">
-                    <strong>{`${userDetails.firstName} ${userDetails.lastName}`}</strong>
+                    <strong>{`${userDetails.firstName} ${
+                      userDetails.lastName || ''
+                    }`}</strong>
                     <span>
                       <ImageLoader
                         name={userDetails?.avatar || 'no-image.png'}

@@ -239,12 +239,13 @@ const Profile = () => {
     return avatarElement;
   }, []);
 
-  const handleStatusChange = (
+  const handleCustomStatusChange = (
     selectID: string,
-    selectedOption: { value: string; label: string }
+    selectedOption: string
   ) => {
-    setInputProfile((prev) => ({ ...prev, [selectID]: selectedOption.value }));
+    setInputProfile((prev) => ({ ...prev, [selectID]: selectedOption }));
   };
+
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
@@ -321,7 +322,7 @@ const Profile = () => {
                 </div>
                 {!isProfile && (
                   <div className="userStatus">
-                    <Select
+                    {/* <Select
                       name="status"
                       options={USER_STATUS}
                       isSearchable={false}
@@ -332,7 +333,45 @@ const Profile = () => {
                         handleStatusChange('status', selectedOption)
                       }
                       isDisabled={isProfile}
-                    />
+                    /> */}
+                    <ul className="statusDropdown">
+                      <li>
+                        <span
+                          className={
+                            inputProfile?.status == 0
+                              ? 'inactive'
+                              : inputProfile?.status == 1
+                              ? 'active'
+                              : 'deleted'
+                          }
+                        >
+                          {inputProfile?.status == 0
+                            ? 'Inactive'
+                            : inputProfile?.status == 1
+                            ? 'Active'
+                            : 'Deleted'}
+                        </span>
+                        <ol className="chooseValue">
+                          {USER_STATUS.map((option) => {
+                            return (
+                              <li key={option.value}>
+                                <Link
+                                  to="#"
+                                  onClick={() =>
+                                    handleCustomStatusChange(
+                                      'status',
+                                      option.value
+                                    )
+                                  }
+                                >
+                                  {option.label}
+                                </Link>
+                              </li>
+                            );
+                          })}
+                        </ol>
+                      </li>
+                    </ul>
                   </div>
                 )}
               </div>

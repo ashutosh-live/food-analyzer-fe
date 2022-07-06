@@ -99,7 +99,7 @@ const AdditiveSynonyms = ({ additiveId }: AdditiveSynonymsProp) => {
       setSynonymsError('');
     }
     setLangaugeError(updatedLangaugeStatus);
-    if (!updatedSynonymsStatus && !updatedLangaugeStatus) {
+    if (!synonymsError && !updatedSynonymsStatus && !updatedLangaugeStatus) {
       additiveSynonymId ? handleUpdateSynonyms() : handleSaveSynonyms();
     }
   };
