@@ -54,3 +54,17 @@ export const updateProfile = (updateDetails: object) =>
         message: error,
       };
     });
+
+export const getAuthUserDetails = (authUserId: number) =>
+  fetcher(`/users/user-details/${authUserId}`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      return {
+        status: false,
+        userDetails: null,
+        message: error,
+      };
+    });

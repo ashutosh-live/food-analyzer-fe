@@ -140,6 +140,4 @@ export const resetPassword =
     }
   };
 
-export const selectProfileStatus = (state: RootState) => state.password.status;
-
 export default passwordSlice.reducer;

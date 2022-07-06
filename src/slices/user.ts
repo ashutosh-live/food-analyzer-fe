@@ -25,7 +25,6 @@ interface UserDashboardDetail {
   usersGridData: GridData;
   roleScoreList: RoleScoreDetail[];
   userDetails: UserDetails | null;
-  profileStatus: SERVICE_STATUS;
   rolesLookUp: LookUp[];
 }
 
@@ -38,7 +37,6 @@ const initialState: UserDashboardDetail = {
   usersGridData: {},
   roleScoreList: [],
   userDetails: null,
-  profileStatus: SERVICE_STATUS.IDLE,
   rolesLookUp: [],
 };
 
@@ -49,6 +47,9 @@ export const userSlice = createSlice({
   reducers: {
     clearError: (state) => {
       state.errorMsg = '';
+    },
+    inProgress: (state) => {
+      state.status = SERVICE_STATUS.INPROGRESS;
     },
     userScoreInProgress: (state) => {
       state.errorMsg = '';
@@ -108,14 +109,10 @@ export const userSlice = createSlice({
       state.userDetails = {};
       state.status = SERVICE_STATUS.FAILED;
     },
-    userUpdateInProgress: (state) => {
-      state.profileStatus = SERVICE_STATUS.INPROGRESS;
-    },
     userUpdateFailed: (state) => {
-      state.profileStatus = SERVICE_STATUS.SUCCESS;
+      state.status = SERVICE_STATUS.FAILED;
     },
     userUpdateSucceeded: (state) => {
-      state.profileStatus = SERVICE_STATUS.SUCCESS;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     // LookUp for roles
@@ -127,9 +124,6 @@ export const userSlice = createSlice({
       state.errorMsg = '';
       state.rolesLookUp = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
-    },
-    updateUserStatusInProgress: (state) => {
-      state.profileStatus = SERVICE_STATUS.INPROGRESS;
     },
     updateUserStatusFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
@@ -144,6 +138,7 @@ export const userSlice = createSlice({
 
 export const {
   clearError,
+  inProgress,
   userScoreInProgress,
   userScoreSucceeded,
   userScoreFailed,
@@ -156,12 +151,10 @@ export const {
   getUserProfileProgress,
   getUserProfileSucceeded,
   getUserProfileFailed,
-  userUpdateInProgress,
   userUpdateSucceeded,
   userUpdateFailed,
   getRolesLookUpFailed,
   getRolesLookUpSucceeded,
-  updateUserStatusInProgress,
   updateUserStatusFailed,
   updateUserStatusSucceeded,
 } = userSlice.actions;
@@ -181,15 +174,16 @@ export const getUsersFilters = () => async (dispatch: AppDispatch) => {
   }
 };
 
-export const getUsersGridData = (filters) => async (dispatch: AppDispatch) => {
-  dispatch(usersGridDataInProgress());
-  const response = await UserService.usersGridData(filters);
-  if (!response.status) {
-    dispatch(usersGridDataFailed(response.message));
-  } else {
-    dispatch(usersGridDataSucceeded(response.data));
-  }
-};
+export const getUsersGridData =
+  (filters: object) => async (dispatch: AppDispatch) => {
+    dispatch(usersGridDataInProgress());
+    const response = await UserService.usersGridData(filters);
+    if (!response.status) {
+      dispatch(usersGridDataFailed(response.message));
+    } else {
+      dispatch(usersGridDataSucceeded(response.data));
+    }
+  };
 export const getUserScoreList = () => async (dispatch: AppDispatch) => {
   dispatch(userScoreInProgress());
   const response = await UserService.userDashboardCount();
@@ -214,26 +208,26 @@ export const getUserProfile =
 export const updateUserDetails =
   (updateDetails: UserDetails, userId: number) =>
   async (dispatch: AppDispatch) => {
-    dispatch(userUpdateInProgress());
+    dispatch(inProgress());
     const response = await UserService.updateUserDetails(updateDetails, userId);
     if (!response.status) {
       dispatch(userUpdateFailed());
       dispatch(toastNotifyError(response.message, response.data));
     } else {
-      dispatch(userUpdateSucceeded(updateDetails));
+      dispatch(userUpdateSucceeded());
       dispatch(toastNotifySucess(response.message));
       dispatch(getUserProfile(userId));
     }
   };
 export const addUser =
   (updateDetails: UserDetails) => async (dispatch: AppDispatch) => {
-    dispatch(userUpdateInProgress());
+    dispatch(inProgress());
     const response = await UserService.addUserDetails(updateDetails);
     if (!response.status) {
       dispatch(userUpdateFailed());
       dispatch(toastNotifyError(response.message, response.data));
     } else {
-      dispatch(userUpdateSucceeded(updateDetails));
+      dispatch(userUpdateSucceeded());
       dispatch(toastNotifySucess(response.message));
     }
   };
@@ -254,6 +248,7 @@ export const updateUsersStatus =
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
     statusFormData.selectedRows = selectedRowList;
     const userData: UpdateUserStatus = {
       userId: 0,
