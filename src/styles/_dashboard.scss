@@ -3,7 +3,9 @@
     width: 100%;
     margin-top: 15px;
     padding: 0 30px;
-
+    @media screen and (max-width:1440px){
+        margin-top: 10px;
+    }
     .filterDropdown {
         position: absolute;
         width: 100%;
@@ -139,6 +141,8 @@
                         background: transparent;
                         @media screen and (max-width:1440px){
                             font-size: 0.9rem;
+                            line-height: 26px;
+                            height: 36px;
                         }
                         @media screen and (max-width:1366px){
                             font-size: 0.8rem;
@@ -452,4 +456,65 @@
             }
         }
     }
+}
+
+.showHideSection{
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -moz-flex;
+    display: -webkit-flex;
+    display: flex;
+    flex-flow: wrap;
+    align-items: center;
+    justify-content:end;
+    margin-bottom:20px;    
+    .toggleSwitches {
+        position: relative;
+        min-width: 75px;
+        text-align: right;
+        a {
+            color: #6A7587;
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0;
+            line-height: 20px;
+            text-align: right;
+            span {
+                float: right;
+                margin-left: 7px;
+
+                img {
+                    &.imgFirst {
+                        display: inline-block;
+                        opacity: 1;
+                    }
+
+                    &.imghover {
+                        display: none;
+                        opacity: 0;
+                    }
+                }
+            }
+
+            &:hover,
+            &.active {
+                color: #6EB724;
+
+                span {
+                    img {
+                        &.imgFirst {
+                            display: none;
+                            opacity: 0;
+                        }
+
+                        &.imghover {
+                            display: inline-block;
+                            opacity: 1;
+                        }
+                    }
+                }
+            }
+        }
+    }    
 }

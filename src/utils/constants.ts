@@ -109,6 +109,7 @@ export const USER_STATUS: LookUp[] = [
 
 export const PLANT_GRID_SETTINGS: GridSettings = {
   dataGridID: 'plant-dashboard-data-grid',
+  dataGridClass: 'plant-dashboard-data-grid',
   limit: LIMIT,
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
@@ -362,6 +363,7 @@ export const PLANT_DETAIL_TABS: TabPaneSettings = [
 // Additive Settings
 export const ADDITIVE_GRID_SETTINGS: GridSettings = {
   dataGridID: 'additive-dashboard-data-grid',
+  dataGridClass: 'additive-dashboard-data-grid',
   limit: LIMIT,
   stylesMap: {
     currentStatus_Completed: 'btn-complete',

@@ -1407,7 +1407,7 @@
         }
     }
 }
-#plant-dashboard-data-grid {
+.plant-dashboard-data-grid {
     .table-wrapper {
         min-height: 280px;
         @media screen and (max-width:1600px) {
@@ -1446,7 +1446,7 @@
         }
     }
 }
-#plant-dashboard-data-grid-admin{
+.plant-dashboard-data-grid-admin{
     .table-wrapper {
         min-height: 280px;
         @media screen and (max-width:1600px) {
@@ -1639,7 +1639,7 @@
     }
 }
 
-#plant-functionality-data-grid {
+.plant-functionality-data-grid {
     .table-wrapper {
         .table-formating {
             table-layout: fixed;
@@ -1839,7 +1839,7 @@
         }
     }
 }
-#plant-extraction-data-grid {
+.plant-extraction-data-grid {
     .table-wrapper {
         .table-formating {
             table-layout: fixed;
@@ -1945,7 +1945,7 @@
     }
 }
 
-#additive-dashboard-data-grid{
+.additive-dashboard-data-grid{
     .table-wrapper {
         min-height: 280px;
         @media screen and (max-width:1600px) {
@@ -1981,7 +1981,7 @@
         }
     }
 }
-#additive-dashboard-data-grid-admin{
+.additive-dashboard-data-grid-admin{
     .table-wrapper {
         min-height: 280px;
         @media screen and (max-width:1600px) {
@@ -2162,7 +2162,7 @@
         }
     }
 }
-#additive-synonyms-data-grid{
+.additive-synonyms-data-grid{
     .table-wrapper {
         .table-formating {
             table-layout: fixed;
@@ -2235,7 +2235,7 @@
     }
 }
 .additivesContanier{    
-    #plant-functionality-data-grid{
+    .plant-functionality-data-grid{
         .table-wrapper {
             .table-formating {
                 table-layout: fixed;
@@ -2383,7 +2383,7 @@
             }
         }
     }
-    #additive-replacement-data-grid{
+    .additive-replacement-data-grid{
         .table-wrapper {
             .table-formating {
                 table-layout: fixed;
@@ -2510,7 +2510,7 @@
             }
         }
     }    
-    #plant-extraction-data-grid {
+    .plant-extraction-data-grid {
         .table-wrapper {
             .table-formating {
                 table-layout: fixed;
@@ -2592,7 +2592,7 @@
     }
 }
 
-#user-dashboard-data-grid{
+.user-dashboard-data-grid{
     .table-wrapper {
         min-height: 280px;
         @media screen and (max-width:1600px) {
