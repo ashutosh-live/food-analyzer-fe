@@ -24,9 +24,9 @@ const PlantLog = ({ plantId }: PlantLogProp) => {
   return (
     <>
       <div className="showHideSection">
+        <h2>Activity Log</h2>
         <div className="toggleSwitches">
-          <Link to="" className="" onClick={handleToggleLog}>
-            {showLogs ? 'Hide' : 'Show'}
+          <Link to="" className="" onClick={handleToggleLog}>            
             <span>
               <ImageLoader name="show.svg" className="imgFirst img-fluid" />
               <ImageLoader name="show-green.svg" className="imghover img-fluid" />

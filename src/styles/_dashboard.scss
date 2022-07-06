@@ -6,6 +6,9 @@
     @media screen and (max-width:1440px){
         margin-top: 10px;
     }
+    @media screen and (max-width:480px){
+        padding: 0 10px;
+    }
     .filterDropdown {
         position: absolute;
         width: 100%;
@@ -64,6 +67,9 @@
             }
             @media screen and (max-width:1366px){
                 font-size:1.60rem;    
+            }
+            @media screen and (max-width:768px){
+                font-size:1.3rem;    
             }
         }
 
@@ -275,7 +281,9 @@
         justify-content: space-between;
         margin-top: 0px; 
         margin-bottom: 40px;
-
+        @media screen and (max-width:1023px){
+            gap:20px;     
+        }
         &.showBar {
             display: none;
         }
@@ -285,6 +293,12 @@
             border-radius: 8px;
             background-color: #F0F4FF;
             cursor: pointer;
+            @media screen and (max-width:1023px){
+                flex: 0 48.5%;
+            }
+            @media screen and (max-width:480px){
+                flex: 0 100%;
+            }
             &.active {
                 box-shadow: 0px 0px 0px 2px #5877cb inset;
                 -webkit-box-shadow: 0px 0px 0px 2px #5877cb inset;
@@ -467,8 +481,24 @@
     display: flex;
     flex-flow: wrap;
     align-items: center;
-    justify-content:end;
-    margin-bottom:20px;    
+    justify-content:space-between;
+    margin-bottom:20px;   
+    h2{
+        color: #262726;
+        margin: 0px;
+        font-size: 1.25rem;
+        font-weight: bold;
+        letter-spacing: 0.3px;
+        line-height: 24px;
+        display: inline-block;
+        margin-right: 5px;
+        @media screen and (max-width:1440px) {
+            font-size: 1.15rem;
+        }
+        @media screen and (max-width:1366px) {
+            font-size: 1.10rem;
+        }
+    } 
     .toggleSwitches {
         position: relative;
         min-width: 75px;
