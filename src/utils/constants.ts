@@ -251,6 +251,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
 };
 export const PLANT_FUNCTIONALITY_GRID_SETTINGS: GridSettings = {
   dataGridID: 'plant-functionality-data-grid',
+  dataGridClass: 'plant-functionality-data-grid',
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_Pending: 'btn-pending',
@@ -299,6 +300,7 @@ export const PLANT_FUNCTIONALITY_GRID_SETTINGS: GridSettings = {
 
 export const PLANT_EXTRACTION_GRID_SETTINGS: GridSettings = {
   dataGridID: 'plant-extraction-data-grid',
+  dataGridClass: 'plant-extraction-data-grid',
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_Pending: 'btn-pending',
@@ -559,6 +561,7 @@ export const ADDITIVE_DETAIL_TABS: TabPaneSettings = [
 
 export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
   dataGridID: 'additive-replacement-data-grid',
+  dataGridClass: 'additive-replacement-data-grid',
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_Pending: 'btn-pending',
@@ -602,11 +605,14 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
 
 export const USER_GRID_SETTINGS: GridSettings = {
   dataGridID: 'user-dashboard-data-grid',
+  dataGridClass: 'user-dashboard-data-grid',
   limit: LIMIT,
   stylesMap: {
     currentStatus_Active: 'btn-complete',
     currentStatus_Inactive: 'btn-pending',
     currentStatus_Deleted: 'btn-rework-pending',
+    email:'email',    
+    header_role:'header_role',
   },
   rowSelectSettingList: [
     {
@@ -701,6 +707,7 @@ export const USER_GRID_SETTINGS: GridSettings = {
 };
 export const ADDITIVE_SYNONYMS_GRID_SETTING: GridSettings = {
   dataGridID: 'additive-synonyms-data-grid',
+  dataGridClass: 'additive-synonyms-data-grid',
   gridHeaderMap: {
     synonyms: {
       label: 'Synonyms',
@@ -715,6 +722,7 @@ export const ADDITIVE_SYNONYMS_GRID_SETTING: GridSettings = {
 };
 export const PLANT_LOG_GRID_SETTINGS: GridSettings = {
   dataGridID: 'plant-log-dashboard-data-grid',
+  dataGridClass: 'plant-log-dashboard-data-grid',
   limit: LIMIT,
   stylesMap: {
     currentStatus_Active: 'btn-complete',
@@ -756,6 +764,7 @@ export const PLANT_LOG_GRID_SETTINGS: GridSettings = {
 };
 export const ADDITIVE_LOG_GRID_SETTINGS: GridSettings = {
   dataGridID: 'additive-log-dashboard-data-grid',
+  dataGridClass: 'additive-log-dashboard-data-grid',
   limit: LIMIT,
   stylesMap: {
     currentStatus_Active: 'btn-complete',
