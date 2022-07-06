@@ -23,29 +23,34 @@ const PlantLog = ({ plantId }: PlantLogProp) => {
   //console.log(plantLogdetail);
   return (
     <>
-      <Link to="" className="" onClick={handleToggleLog}>
-        {showLogs ? 'Hide' : 'Show'}
-        <span>
-          <ImageLoader name="show.svg" className="imgFirst img-fluid" />
-          <ImageLoader name="show-green.svg" className="imghover img-fluid" />
-        </span>
-      </Link>
-      {showLogs && (
-        <DataGrid
-          dataGridSettings={{
-            ...PLANT_LOG_GRID_SETTINGS,
-            limit: plantLogdetail.totalResultCount,
-            showResult: false,
-          }}
-          gridData={{
-            ...plantLogdetail,
-            totalResultCount: plantLogdetail.totalResultCount,
-          }}
-          customColumns={{
-            user: UserDateCell,
-          }}
-        />
-      )}
+      <div className="showHideSection">
+        <div className="toggleSwitches">
+          <Link to="" className="" onClick={handleToggleLog}>
+            {showLogs ? 'Hide' : 'Show'}
+            <span>
+              <ImageLoader name="show.svg" className="imgFirst img-fluid" />
+              <ImageLoader name="show-green.svg" className="imghover img-fluid" />
+            </span>
+          </Link>
+          </div> 
+        </div> 
+        {showLogs && (
+          <DataGrid
+            dataGridSettings={{
+              ...PLANT_LOG_GRID_SETTINGS,
+              limit: plantLogdetail.totalResultCount,
+              showResult: false,
+            }}
+            gridData={{
+              ...plantLogdetail,
+              totalResultCount: plantLogdetail.totalResultCount,
+            }}
+            customColumns={{
+              user: UserDateCell,
+            }}
+          />
+        )}
+
     </>
   );
 };
