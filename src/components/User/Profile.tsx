@@ -36,7 +36,9 @@ const getInputProfile = (userDetails: Partial<UserDetails> | null) => {
 
 const Profile = () => {
   const dispatch = useAppDispatch();
-  const authUserId = useAppSelector((state) => state.auth.userDetails?.id);
+  const authUserId = useAppSelector((state) =>
+    state.auth.userDetails?.id != undefined ? state.auth.userDetails?.id : 0
+  );
   const userId = +(useParams().userId || 0);
   const isProfile = location.pathname.includes('/profile');
   const isAddUser = location.pathname.includes('/add-user');
@@ -49,7 +51,7 @@ const Profile = () => {
     getInputProfile(userDetails)
   );
   const profileStatus = useAppSelector((state) =>
-    isProfile ? state.auth.profileStatus : state.user.profileStatus
+    isProfile ? state.auth.profileStatus : state.user.status
   );
   const [currentAvatar, setCurrentAvatar] = useState(
     userDetails?.avatar || 'no-image.png'
@@ -187,7 +189,7 @@ const Profile = () => {
     isAddUser
       ? dispatch(addUser(inputProfile))
       : isProfile && userId === 0
-      ? dispatch(updateProfile(inputProfile))
+      ? dispatch(updateProfile(inputProfile, authUserId))
       : dispatch(updateUserDetails(inputProfile, userId));
   };
 
@@ -199,7 +201,7 @@ const Profile = () => {
           userId: !isProfile ? userId : authUserId,
         };
         isProfile && userId === 0
-          ? dispatch(updateProfile(updateDetails))
+          ? dispatch(updateProfile(updateDetails, authUserId))
           : dispatch(updateUserDetails(updateDetails, userId));
       }
       setInputProfile((prev) => ({ ...prev, ['avatar']: avatar }));

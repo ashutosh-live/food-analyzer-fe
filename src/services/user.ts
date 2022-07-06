@@ -44,7 +44,7 @@ export const usersFilterOptions = () =>
 //   const data = require('../mock-data/usersGridData.json');
 //   return { status: true, ...data };
 // };
-export const usersGridData = (filters: []) =>
+export const usersGridData = (filters: object) =>
   fetcher(`/users/get-users-list`, {
     method: 'POST',
     body: JSON.stringify(filters),
