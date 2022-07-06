@@ -211,7 +211,7 @@ const AdditivesDashboard = () => {
                     </Link>
                   </div>
                 </div>
-              </div>  
+              </div>
               {isActive && (
                 <AdditiveDashboardScore
                   taskScoreList={taskScoreList}

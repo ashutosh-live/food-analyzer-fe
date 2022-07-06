@@ -31,6 +31,7 @@ interface AdditiveDetail {
   plantExtractions: GridData;
   plantFunctionalities: GridData;
   languagesLookUp: LookUp[];
+  additiveLog: GridData;
 }
 
 // Define the initial state using that type
@@ -53,6 +54,7 @@ const initialState: AdditiveDetail = {
   plantExtractions: {},
   plantFunctionalities: {},
   languagesLookUp: [],
+  additiveLog: {},
 };
 
 export const additiveDetailSlice = createSlice({
@@ -220,6 +222,16 @@ export const additiveDetailSlice = createSlice({
       state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    getAdditiveActivityLogsFailed: (state, action) => {
+      state.errorMsg = action.payload;
+      state.additiveLog = {};
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    getAdditiveActivityLogsSucceeded: (state, action) => {
+      state.errorMsg = '';
+      state.additiveLog = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 export const {
@@ -258,6 +270,8 @@ export const {
   saveSynonymsSucceeded,
   updateSynonymsSucceeded,
   updateSynonymsFailed,
+  getAdditiveActivityLogsFailed,
+  getAdditiveActivityLogsSucceeded,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -484,6 +498,19 @@ export const saveSynonyms =
       dispatch(updateSynonymsSucceeded());
       callback();
       dispatch(toastNotifySucess(response.message));
+    }
+  };
+// Get Additive Activity Logs
+export const getAdditiveActivityLogs =
+  (additiveId: number) => async (dispatch: AppDispatch) => {
+    const response = await AdditiveDetailService.getAdditiveActivityLogs(
+      additiveId
+    );
+    console.log(response);
+    if (!response.status) {
+      dispatch(getAdditiveActivityLogsFailed(response.message));
+    } else {
+      dispatch(getAdditiveActivityLogsSucceeded(response.data));
     }
   };
 

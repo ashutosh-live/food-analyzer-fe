@@ -97,7 +97,6 @@ export const userSlice = createSlice({
     getUserProfileProgress: (state) => {
       state.errorMsg = '';
       state.successMsg = '';
-      state.userDetails = {};
       state.status = SERVICE_STATUS.INPROGRESS;
     },
     getUserProfileSucceeded: (state, action) => {
@@ -115,21 +114,9 @@ export const userSlice = createSlice({
     userUpdateFailed: (state) => {
       state.profileStatus = SERVICE_STATUS.SUCCESS;
     },
-    userUpdateSucceeded: (state, action: PayloadAction<UserDetails | null>) => {
-      const prevState = JSON.parse(JSON.stringify(state.userDetails));
-      const user = action.payload;
-      const updatedUserDetails = {
-        ...prevState,
-        firstName: user?.firstName || prevState.firstName,
-        lastName: user?.lastName || prevState.lastName,
-        phone: user?.phone || prevState.phone,
-        address: user?.address || prevState.address,
-        avatar: user?.avatar || prevState.avatar,
-        roleIds: user?.roleIds || prevState.roleIds,
-        status: user?.status || prevState.status,
-      };
+    userUpdateSucceeded: (state) => {
       state.profileStatus = SERVICE_STATUS.SUCCESS;
-      state.userDetails = updatedUserDetails;
+      state.status = SERVICE_STATUS.SUCCESS;
     },
     // LookUp for roles
     getRolesLookUpFailed: (state, action: PayloadAction<string>) => {
@@ -186,6 +173,7 @@ export const {
 export const getUsersFilters = () => async (dispatch: AppDispatch) => {
   dispatch(usersFilterOptionsInProgress());
   const response = await UserService.usersFilterOptions();
+  //console.log(response.data);
   if (!response.status && !response.data) {
     dispatch(usersFilterOptionsFailed(response.message));
   } else {
@@ -234,6 +222,7 @@ export const updateUserDetails =
     } else {
       dispatch(userUpdateSucceeded(updateDetails));
       dispatch(toastNotifySucess(response.message));
+      dispatch(getUserProfile(userId));
     }
   };
 export const addUser =

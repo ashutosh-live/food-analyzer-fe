@@ -3,7 +3,9 @@
     width: 100%;
     margin-top: 15px;
     padding: 0 30px;
-
+    @media screen and (max-width:1440px){
+        margin-top: 10px;
+    }
     .filterDropdown {
         position: absolute;
         width: 100%;
@@ -139,6 +141,8 @@
                         background: transparent;
                         @media screen and (max-width:1440px){
                             font-size: 0.9rem;
+                            line-height: 26px;
+                            height: 36px;
                         }
                         @media screen and (max-width:1366px){
                             font-size: 0.8rem;

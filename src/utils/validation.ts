@@ -1,4 +1,5 @@
-import { USER_MSG } from './messages';
+import additive from '../slices/additive';
+import { ADDITIVE_MSG, USER_MSG } from './messages';
 
 export const validatePassword = (password: string) => {
   const alphabetRegExp = /(?=.*?[a-zA-Z])/;
@@ -104,4 +105,24 @@ export const validateOTP = (otp: string) => {
   }
 
   return { otpError, isValidOtp };
+};
+
+export const validateSynonym = (value: string) => {
+  const synonymRegex = /^[a-zA-Z0-9\s]*$/;
+  const notNumberRegex = /^[0-9].*$/;
+  value = value.trim();
+  console.log(value);
+  let synonymError = '';
+  let isValidSynonym = false;
+  if (!value) {
+    synonymError = ADDITIVE_MSG.ENTER_SYNONYM;
+  } else if (notNumberRegex.test(value)) {
+    synonymError = ADDITIVE_MSG.NOT_START_WITH_NUMBER;
+  } else if (!synonymRegex.test(value)) {
+    synonymError = ADDITIVE_MSG.NOT_CONTAIN_SPECIAL_CHAR;
+  } else {
+    isValidSynonym = true;
+  }
+
+  return { synonymError, isValidSynonym };
 };

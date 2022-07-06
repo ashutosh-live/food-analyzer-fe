@@ -26,11 +26,15 @@ import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesFor
 
 // UI CONSTANTS
 export const DEFAULT_DATE_FORMAT = 'dd-MM-yyyy';
+export const LIMIT = 50;
 export const TASK_EDIT_PERMISSION = [7, 4];
+export const PLANT_LOG_PERMISSION = [7, 4];
+export const ADDITIVE_LOG_PERMISSION = [7, 4];
 export const ADMIN_ROUTE_PERMISSION = [7];
 export const PATH_TITLE_MAP: Record<string, string> = {
-  '/plants-dashboard': 'Plants Dashboard',
+  '/plants': 'Plants Dashboard',
   '/additives': 'Additives Dashboard',
+  '/users': 'Users Dashoard',
 };
 
 export const TASK_STATUS_LIST = [
@@ -105,7 +109,7 @@ export const USER_STATUS: LookUp[] = [
 
 export const PLANT_GRID_SETTINGS: GridSettings = {
   dataGridID: 'plant-dashboard-data-grid',
-  limit: 50,
+  limit: LIMIT,
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_ResearchPending: 'btn-pending',
@@ -358,7 +362,7 @@ export const PLANT_DETAIL_TABS: TabPaneSettings = [
 // Additive Settings
 export const ADDITIVE_GRID_SETTINGS: GridSettings = {
   dataGridID: 'additive-dashboard-data-grid',
-  limit: 50,
+  limit: LIMIT,
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_ResearchPending: 'btn-pending',
@@ -596,7 +600,7 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
 
 export const USER_GRID_SETTINGS: GridSettings = {
   dataGridID: 'user-dashboard-data-grid',
-  limit: 50,
+  limit: LIMIT,
   stylesMap: {
     currentStatus_Active: 'btn-complete',
     currentStatus_Inactive: 'btn-pending',
@@ -632,9 +636,24 @@ export const USER_GRID_SETTINGS: GridSettings = {
       type: GRID_FILTER_TYPE.SELECT,
     },
     {
+      id: 'createdBy',
+      label: 'Created By',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'createdPeriod',
+      label: 'Created Period',
+      type: GRID_FILTER_TYPE.DATE,
+    },
+    {
       id: 'lastUpdatedBy',
       label: 'Last Updated By',
       type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'lastUpdatedPeriod',
+      label: 'Last Updated Period',
+      type: GRID_FILTER_TYPE.DATE,
     },
   ],
   gridHeaderMap: {
@@ -659,10 +678,13 @@ export const USER_GRID_SETTINGS: GridSettings = {
       label: 'Phone',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    createdBy: {
+      label: 'Created By',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
     lastUpdatedBy: {
       label: 'Last Updated By',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
-      sortKey: 'lastUpdatedBy',
     },
   },
   headerKeyList: [
@@ -671,6 +693,7 @@ export const USER_GRID_SETTINGS: GridSettings = {
     'currentStatus',
     'role',
     'phoneNo',
+    'createdBy',
     'lastUpdatedBy',
   ],
 };
@@ -690,7 +713,7 @@ export const ADDITIVE_SYNONYMS_GRID_SETTING: GridSettings = {
 };
 export const PLANT_LOG_GRID_SETTINGS: GridSettings = {
   dataGridID: 'plant-log-dashboard-data-grid',
-  limit: 50,
+  limit: LIMIT,
   stylesMap: {
     currentStatus_Active: 'btn-complete',
     currentStatus_Inactive: 'btn-pending',
@@ -709,24 +732,16 @@ export const PLANT_LOG_GRID_SETTINGS: GridSettings = {
       label: 'Log ID',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    plant: {
+      label: 'plant',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
     activityLog: {
       label: 'Activity Log',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    createdAt: {
-      label: 'Created At',
-      columnType: GRID_COLUMN_TYPE.DATE,
-    },
-    headerRequest: {
-      label: 'Header Request',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
     ip: {
       label: 'ip',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
-    plant: {
-      label: 'plant',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     user: {
@@ -734,24 +749,53 @@ export const PLANT_LOG_GRID_SETTINGS: GridSettings = {
       columnType: GRID_COLUMN_TYPE.CUSTOM,
       sortKey: 'user',
     },
-    userAgent: {
-      label: 'userAgent',
+  },
+  headerKeyList: ['plantsActivityLog', 'plant', 'activityLog', 'ip', 'user'],
+};
+export const ADDITIVE_LOG_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'additive-log-dashboard-data-grid',
+  limit: LIMIT,
+  stylesMap: {
+    currentStatus_Active: 'btn-complete',
+    currentStatus_Inactive: 'btn-pending',
+    currentStatus_Deleted: 'btn-rework-pending',
+  },
+  rowSelectSettingList: [
+    {
+      id: 'currentStatus',
+      label: 'Status',
+      type: GRID_FILTER_TYPE.SELECT,
+      iconMap: { unSelected: 'status.svg', selected: 'status-green.svg' },
+    },
+  ],
+  gridHeaderMap: {
+    additiveActivityLog: {
+      label: 'Log ID',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    lastUpdatedBy: {
-      label: 'Last Updated By',
+    additive: {
+      label: 'additive',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    activityLog: {
+      label: 'Activity Log',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    ip: {
+      label: 'ip',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    user: {
+      label: 'User',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
-      sortKey: 'lastUpdatedBy',
+      sortKey: 'user',
     },
   },
   headerKeyList: [
-    'plantsActivityLog',
+    'additiveActivityLog',
+    'additive',
     'activityLog',
-    'headerRequest',
     'ip',
-    'plant',
     'user',
-    'userAgent',
-    'lastUpdatedBy',
   ],
 };

@@ -44,4 +44,6 @@ export const ADDITIVE_MSG = {
   LEAVE_UNSAVED: 'Are you sure you want to leave? Unsaved changes may be lost.',
   ENTER_SYNONYM: 'Please enter the Synonym',
   SELECT_LANGUAGE: 'Please select the language',
+  NOT_START_WITH_NUMBER: 'Synonym should not start with number',
+  NOT_CONTAIN_SPECIAL_CHAR: 'Synonym should not contain special character',
 };

@@ -12,6 +12,8 @@ import {
 import PlantReplacement from './PlantReplacement';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import AdditiveSynonyms from './AdditiveSynonyms';
+import AdditiveLog from './AdditiveLog';
+import { ADDITIVE_LOG_PERMISSION } from '../../utils/constants';
 
 const AdditiveWrapper = () => {
   const dispatch = useAppDispatch();
@@ -30,6 +32,7 @@ const AdditiveWrapper = () => {
   const { additiveFunctionality } = useAppSelector(
     (state) => state.additiveDetail
   );
+  const authRoles = useAppSelector((state) => state.auth.userDetails?.roleIds);
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
@@ -39,6 +42,9 @@ const AdditiveWrapper = () => {
           additiveId={additiveId}
           functionality={additiveFunctionality}
         />
+        {ADDITIVE_LOG_PERMISSION.some((v) => authRoles?.includes(v)) && (
+          <AdditiveLog additiveId={additiveId} />
+        )}
       </div>
     </section>
   );

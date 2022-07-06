@@ -5,13 +5,19 @@
     background: #F5F7FB;      
     border-radius: 16px;
     padding:60px 50px 60px; 
+    @media screen and (max-width:1440px){
+        padding:50px; 
+    }
     .profileCol-left{                            
         position: relative;  
         width:100%;          
         display: table;         
         .profileFullSection{
             position: absolute;
-            left:50px;                                                   
+            left:50px;     
+            @media screen and (max-width:1440px){ 
+                left:30px;     
+            }                                              
             .profile-image{
                 position: relative;                
                 background-color: #FFFFFF;
@@ -20,7 +26,15 @@
                 border-radius: 100%; 
                 -webkit-border-radius: 100%; 
                 -moz-border-radius: 100%; 
-                display: block;                
+                display: block;         
+                @media screen and (max-width:1440px){ 
+                    width: 125px;
+                    height: 125px;         
+                } 
+                @media screen and (max-width:1366px){ 
+                    width: 115px;
+                    height: 115px;         
+                }       
                 &:after{
                     position: absolute;
                     width: 50px;
@@ -35,9 +49,17 @@
                     overflow: hidden;
                     left: 125px;
                     width: 146px;
+                    height: 146px;    
                     cursor:pointer;
-                    display: block;
-                    height: 146px;                    
+                    display: block;                    
+                    @media screen and (max-width:1440px){ 
+                        width: 125px;
+                        height: 125px;         
+                    }     
+                    @media screen and (max-width:1366px){ 
+                        width: 115px;
+                        height: 115px;         
+                    }                         
                     img{
                         width: 100%;
                         object-fit: contain;
@@ -222,7 +244,14 @@
     .profileForm{    
         float:left;
         width:70%;
-        padding-left:290px;        
+        padding-left:290px;     
+        @media screen and (max-width:1440px){ 
+            width: 80%;
+            padding-left: 230px; 
+        }   
+        @media screen and (max-width:1366px){ 
+            padding-left: 220px; 
+        }
         .profile-Listing{
             width:100%;   
             li{
@@ -445,8 +474,14 @@
                 width: 50%;
                 float: left;
                 margin-right: 5%;
+                @media screen and (max-width:1440px){ 
+                    width: 48%;
+                    float: left;
+                    margin-right: 3%;
+                }
                 .profile-Listing{
-                    width: 60%;
+                    width:80%;
+                    display: table;
                     li{
                         .halfCol{
                             width:100%;
@@ -458,14 +493,20 @@
             .passwordInfo-block{
                 float: left;
                 width: 45%;
+                @media screen and (max-width:1440px){ 
+                    width: 49%;
+                }
                 .passwordInfo{
                     float: left;
-                    max-width: 550px;
+                    max-width:700px;
                     width: 100%;
                     box-shadow: rgb(99 99 99 / 20%) 0px 2px 8px 0px;
                     padding: 45px;
                     background: #fff;
                     border-radius: 15px;
+                    @media screen and (max-width:1440px){ 
+                        padding:35px 45px;
+                    }
                     h3{
                         color: #262726;
                         font-size: 24px;
@@ -474,6 +515,11 @@
                         line-height: 26px;
                         display: block;
                         margin: 0 0 20px;
+                        @media screen and (max-width:1440px){ 
+                            font-size: 22px;
+                            line-height: 24px;                            
+                            margin: 0 0 15px;
+                        }
                     }
                     .password-list{
                         float: left;
@@ -490,6 +536,9 @@
                             margin: 0 0 12px;
                             position: relative;
                             padding-left: 30px;
+                            @media screen and (max-width:1440px){ 
+                                font-size: 14px;
+                            }
                             &:after {
                                 content: "";
                                 width: 20px;

@@ -260,7 +260,9 @@
     padding: 0 0;
     margin-bottom: 1rem;
     list-style: none;
-
+    @media screen and (max-width:1440px) {
+        margin-bottom:0.95rem;
+    }
     li {
         float: left;
         margin-right: 30px;
