@@ -636,9 +636,24 @@ export const USER_GRID_SETTINGS: GridSettings = {
       type: GRID_FILTER_TYPE.SELECT,
     },
     {
+      id: 'createdBy',
+      label: 'Created By',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'createdPeriod',
+      label: 'Created Period',
+      type: GRID_FILTER_TYPE.DATE,
+    },
+    {
       id: 'lastUpdatedBy',
       label: 'Last Updated By',
       type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'lastUpdatedPeriod',
+      label: 'Last Updated Period',
+      type: GRID_FILTER_TYPE.DATE,
     },
   ],
   gridHeaderMap: {
@@ -663,10 +678,13 @@ export const USER_GRID_SETTINGS: GridSettings = {
       label: 'Phone',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    createdBy: {
+      label: 'Created By',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
     lastUpdatedBy: {
       label: 'Last Updated By',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
-      sortKey: 'lastUpdatedBy',
     },
   },
   headerKeyList: [
@@ -675,6 +693,7 @@ export const USER_GRID_SETTINGS: GridSettings = {
     'currentStatus',
     'role',
     'phoneNo',
+    'createdBy',
     'lastUpdatedBy',
   ],
 };

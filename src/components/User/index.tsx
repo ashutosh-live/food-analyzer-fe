@@ -199,7 +199,7 @@ const UsersList = () => {
             }}
             onRowClick={handleRowClick}
             customColumns={{
-              assignedTo: UserDateCell,
+              createdBy: UserDateCell,
               lastUpdatedBy: UserDateCell,
             }}
           />
