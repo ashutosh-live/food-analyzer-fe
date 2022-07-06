@@ -93,6 +93,7 @@ export type GridRow = {
 export type GridSettings = {
   clearSettingsOnReload?: boolean;
   dataGridID: string;
+  dataGridClass?: string;
   headerKeyList: string[];
   gridHeaderMap: Record<string, GridHeader>;
   stylesMap?: Record<string, string>;
