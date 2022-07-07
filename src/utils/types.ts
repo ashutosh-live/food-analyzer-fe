@@ -183,6 +183,7 @@ export interface RoleScoreDetail {
 export interface LookUp {
   value: number | string;
   label: string;
+  className?: string;
 }
 
 export interface TaskFormData {

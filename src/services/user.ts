@@ -138,3 +138,19 @@ export const updateUsersStatus = (userData: UpdateUserStatus[]) =>
         message: error,
       };
     });
+
+export const userExist = (email: string) =>
+  fetcher(`/users/is-user-exist`, {
+    method: 'POST',
+    body: JSON.stringify({ email: email }),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
