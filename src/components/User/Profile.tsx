@@ -256,7 +256,6 @@ const Profile = () => {
     selectedOption: string
   ) => {
     setInputProfile((prev) => ({ ...prev, [selectID]: selectedOption }));
-    dispatch(updateUsersStatus([]));
   };
   const handleConfirmModal = () => {
     handleCustomStatusChange('status', userStatusModal.value);
