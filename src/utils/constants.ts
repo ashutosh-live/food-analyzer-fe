@@ -90,9 +90,9 @@ export const USER_ROLE_LIST = [
   },
 ];
 export const USER_STATUS: LookUp[] = [
-  { value: 0, label: 'Inactive' },
-  { value: 1, label: 'Active' },
-  { value: 2, label: 'Deleted' },
+  { value: 0, label: 'Inactive', className: 'inactive' },
+  { value: 1, label: 'Active', className: 'active' },
+  { value: 2, label: 'Deleted', className: 'deleted' },
 ];
 
 // stylesMap :: Style Maps IDs can be:

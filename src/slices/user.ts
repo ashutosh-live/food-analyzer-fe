@@ -26,6 +26,7 @@ interface UserDashboardDetail {
   roleScoreList: RoleScoreDetail[];
   userDetails: UserDetails | null;
   rolesLookUp: LookUp[];
+  isUserExist: boolean;
 }
 
 // Define the initial state using that type
@@ -38,6 +39,7 @@ const initialState: UserDashboardDetail = {
   roleScoreList: [],
   userDetails: null,
   rolesLookUp: [],
+  isUserExist: false,
 };
 
 export const userSlice = createSlice({
@@ -133,6 +135,17 @@ export const userSlice = createSlice({
       state.successMsg = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    userExistSuccess: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+      state.isUserExist = false;
+    },
+    userExistFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.successMsg = '';
+      state.status = SERVICE_STATUS.FAILED;
+      state.isUserExist = true;
+    },
   },
 });
 
@@ -157,6 +170,8 @@ export const {
   getRolesLookUpSucceeded,
   updateUserStatusFailed,
   updateUserStatusSucceeded,
+  userExistSuccess,
+  userExistFailed,
 } = userSlice.actions;
 
 // The function below is called a thunk and allows us to perform async logic. It
@@ -271,4 +286,13 @@ export const updateUsersStatus =
     }
   };
 
+export const userExist = (email: string) => async (dispatch: AppDispatch) => {
+  dispatch(inProgress());
+  const response = await UserService.userExist(email);
+  if (!response.status) {
+    dispatch(userExistFailed(response.message));
+  } else {
+    dispatch(userExistSuccess(response.message));
+  }
+};
 export default userSlice.reducer;
