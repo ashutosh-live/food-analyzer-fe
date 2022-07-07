@@ -9,6 +9,8 @@ import {
   getUserProfile,
   getRolesList,
   addUser,
+  userExist,
+  updateUsersStatus,
 } from '../../slices/user';
 import {
   validateAddress,
@@ -20,6 +22,7 @@ import { USER_MSG } from '../../utils/messages';
 import Select from 'react-select';
 import { Link, useParams } from 'react-router-dom';
 import { USER_STATUS } from '../../utils/constants';
+import ConfirmModal from '../ConfirmModal';
 
 const getInputProfile = (userDetails: Partial<UserDetails> | null) => {
   return {
@@ -45,8 +48,10 @@ const Profile = () => {
   const userDetails = useAppSelector((state) =>
     isProfile ? state.auth.userDetails : state.user.userDetails
   );
-  const { rolesLookUp } = useAppSelector((state) => state.user);
+  const { rolesLookUp, isUserExist } = useAppSelector((state) => state.user);
   const [showAvatarBar, setShowAvatarBar] = useState(false);
+  const [isShowConfirmModel, setShowConfirmModel] = useState(false);
+  const [userStatusModal, setUserStatusModal] = useState({ value: '', label: '' });
   const [inputProfile, setInputProfile] = useState(
     getInputProfile(userDetails)
   );
@@ -99,7 +104,8 @@ const Profile = () => {
   const validateProfileInput = (
     name: string,
     value: any,
-    fromProfileUpdate = false
+    fromProfileUpdate = false,
+    onInputBlur = false
   ) => {
     if (
       fromProfileUpdate &&
@@ -131,6 +137,11 @@ const Profile = () => {
           const validEmail = validateEmail(value);
           if (!validEmail) {
             stateObj['email'] = USER_MSG.INVALID_EMAIL;
+          } else if (isAddUser) {
+            if (onInputBlur || fromProfileUpdate) {
+              dispatch(userExist(value));
+              stateObj['email'] = isUserExist ? 'Email already exists' : '';
+            }
           }
           break;
         case 'phone':
@@ -167,7 +178,8 @@ const Profile = () => {
       validateProfileInput(
         key,
         inputProfile[key as keyof typeof inputProfile],
-        true
+        true,
+        false
       );
     });
     if (
@@ -245,7 +257,21 @@ const Profile = () => {
   ) => {
     setInputProfile((prev) => ({ ...prev, [selectID]: selectedOption }));
   };
-
+  const handleConfirmModal = () => {
+    handleCustomStatusChange('status', userStatusModal.value);
+    setShowConfirmModel(false);
+  };
+  const handleCancelModal = () => {
+    setShowConfirmModel(false);
+  };
+  const handleChooseStatus = (value: string, label: string) => {
+    setUserStatusModal((prev) => ({
+      ...prev,
+      ['value']: value,
+      ['label']: label,
+    }));
+    setShowConfirmModel(true);
+  };
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
@@ -322,54 +348,40 @@ const Profile = () => {
                 </div>
                 {!isProfile && (
                   <div className="userStatus">
-                    {/* <Select
-                      name="status"
-                      options={USER_STATUS}
-                      isSearchable={false}
-                      value={USER_STATUS.filter(
-                        (obj) => obj.value === inputProfile?.status
-                      )}
-                      onChange={(selectedOption) =>
-                        handleStatusChange('status', selectedOption)
-                      }
-                      isDisabled={isProfile}
-                    /> */}
                     <ul className="statusDropdown">
                       <li>
                         <span
                           className={
-                            inputProfile?.status == 0
-                              ? 'inactive'
-                              : inputProfile?.status == 1
-                              ? 'active'
-                              : 'deleted'
+                            USER_STATUS.find((obj) => {
+                              return obj.value == inputProfile.status;
+                            })?.className || ''
                           }
                         >
-                          {inputProfile?.status == 0
-                            ? 'Inactive'
-                            : inputProfile?.status == 1
-                            ? 'Active'
-                            : 'Deleted'}
+                          {USER_STATUS.find((obj) => {
+                            return obj.value == inputProfile.status;
+                          })?.label || ''}
                         </span>
-                        <ol className="chooseValue">
-                          {USER_STATUS.map((option) => {
-                            return (
-                              <li key={option.value}>
-                                <Link
-                                  to="#"
-                                  onClick={() =>
-                                    handleCustomStatusChange(
-                                      'status',
-                                      option.value
-                                    )
-                                  }
-                                >
-                                  {option.label}
-                                </Link>
-                              </li>
-                            );
-                          })}
-                        </ol>
+                        {!isAddUser && (
+                          <ol className="chooseValue">
+                            {USER_STATUS.map((option) => {
+                              return (
+                                <li key={option.value}>
+                                  <Link
+                                    to="#"
+                                    onClick={() =>
+                                      handleChooseStatus(
+                                        option.value,
+                                        option.label
+                                      )
+                                    }
+                                  >
+                                    {option.label}
+                                  </Link>
+                                </li>
+                              );
+                            })}
+                          </ol>
+                        )}
                       </li>
                     </ul>
                   </div>
@@ -426,7 +438,12 @@ const Profile = () => {
                       onFocus={hideAvatarBar}
                       readOnly={!isAddUser}
                       onBlur={(e) =>
-                        validateProfileInput(e.target.name, e.target.value)
+                        validateProfileInput(
+                          e.target.name,
+                          e.target.value,
+                          false,
+                          true
+                        )
                       }
                       className={
                         profileError && profileError.email && 'error-Danger'
@@ -505,6 +522,14 @@ const Profile = () => {
           </div>
         </form>
       </div>
+      {isShowConfirmModel && (
+        <ConfirmModal
+          isShowModal
+          handleCancel={handleCancelModal}
+          handleConfirm={handleConfirmModal}
+          message={`Are you sure you want to change status as ${userStatusModal.label}`}
+        />
+      )}
     </section>
   );
 };
