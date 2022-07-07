@@ -18,34 +18,41 @@ const AdditiveLog = ({ additiveId }: AdditiveLogProp) => {
   const [showLogs, setShowLogs] = useState(false);
   const handleToggleLog = () => {
     setShowLogs(!showLogs);
-    if (showLogs) {
-      console.log(showLogs);
+    if (!showLogs) {
       dispatch(getAdditiveActivityLogs(additiveId));
     }
   };
-  console.log(additiveLogdetail);
   return (
     <>
-      <Link to="" className="" onClick={handleToggleLog}>
-        {showLogs ? 'Hide' : 'Show'}
-        <span>
-          <ImageLoader name="show.svg" className="imgFirst img-fluid" />
-          <ImageLoader name="show-green.svg" className="imghover img-fluid" />
-        </span>
-      </Link>
+      <div className="showHideSection">
+        <h2>Activity Log</h2>
+        <div className="toggleSwitches">
+          <Link to="" className="" onClick={handleToggleLog}>
+            {showLogs ? 'Hide' : 'Show'}
+            <span>
+              <ImageLoader name="show.svg" className="imgFirst img-fluid" />
+              <ImageLoader
+                name="show-green.svg"
+                className="imghover img-fluid"
+              />
+            </span>
+          </Link>
+        </div>
+      </div>
       {showLogs && (
         <DataGrid
           dataGridSettings={{
             ...ADDITIVE_LOG_GRID_SETTINGS,
-            //limit: additiveLogdetail.totalResultCount,
             showResult: false,
           }}
           gridData={{
             ...additiveLogdetail,
-            //totalResultCount: additiveLogdetail.totalResultCount,
+            totalResultCount: additiveLogdetail.totalResultCount,
           }}
           customColumns={{
-            user: UserDateCell,
+            taskAssigner: UserDateCell,
+            taskAssignedTo: UserDateCell,
+            createdBy: UserDateCell,
           }}
         />
       )}

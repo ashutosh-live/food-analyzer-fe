@@ -80,12 +80,14 @@ export const plantDetailSlice = createSlice({
     },
     getPlantDataSucceeded: (state, action) => {
       state.plantsData = action.payload;
+      state.plantLog = {};
       state.status = SERVICE_STATUS.SUCCESS;
     },
     getPlantDataInProgress: (state) => {
       state.errorMsg = '';
       state.successMsg = '';
       state.plantsData = {};
+      state.plantLog = {};
       state.status = SERVICE_STATUS.INPROGRESS;
     },
     //plant data update

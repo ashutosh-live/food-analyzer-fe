@@ -70,16 +70,6 @@ const UsersList = () => {
     useAppSelector((state) => state.dataGrid[USER_GRID_SETTINGS.dataGridID]) ||
     {};
   const roleScoreList = useAppSelector((state) => state.user.roleScoreList);
-  const statusLookUp: LookUp[] = [
-    {
-      value: 1,
-      label: 'Active',
-    },
-    {
-      value: 2,
-      label: 'InActive',
-    },
-  ];
   useEffect(() => {
     dispatch(getUserScoreList());
     dispatch(getUsersGridData(getGridFilterSelection(dataGridSelections)));
@@ -133,7 +123,7 @@ const UsersList = () => {
       })
     );
   };
-  console.log(usersGridData);
+  //console.log(usersGridData);
   return (
     <>
       <section className="middle-wrapper">

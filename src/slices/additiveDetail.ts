@@ -106,10 +106,12 @@ export const additiveDetailSlice = createSlice({
       state.additiveProps = action.payload.data;
       state.additiveStatus = action.payload.data.additiveStatus;
       state.status = SERVICE_STATUS.SUCCESS;
+      state.additiveLog = {};
     },
     additivePropertyInProgress: (state) => {
       state.errorMsg = '';
       state.successMsg = '';
+      state.additiveLog = {};
       state.status = SERVICE_STATUS.INPROGRESS;
     },
     additivePropertySucceeded: (state) => {
@@ -506,7 +508,7 @@ export const getAdditiveActivityLogs =
     const response = await AdditiveDetailService.getAdditiveActivityLogs(
       additiveId
     );
-    console.log(response);
+    //console.log(response);
     if (!response.status) {
       dispatch(getAdditiveActivityLogsFailed(response.message));
     } else {

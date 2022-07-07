@@ -16,41 +16,46 @@ const PlantLog = ({ plantId }: PlantLogProp) => {
   const [showLogs, setShowLogs] = useState(false);
   const handleToggleLog = () => {
     setShowLogs(!showLogs);
-    if (showLogs) {
+    if (!showLogs) {
       dispatch(getPlantActivityLogs(plantId));
     }
   };
+
   //console.log(plantLogdetail);
   return (
     <>
       <div className="showHideSection">
         <h2>Activity Log</h2>
         <div className="toggleSwitches">
-          <Link to="" className="" onClick={handleToggleLog}>            
+          <Link to="" className="" onClick={handleToggleLog}>
+            {showLogs ? 'Hide' : 'Show'}
             <span>
               <ImageLoader name="show.svg" className="imgFirst img-fluid" />
-              <ImageLoader name="show-green.svg" className="imghover img-fluid" />
+              <ImageLoader
+                name="show-green.svg"
+                className="imghover img-fluid"
+              />
             </span>
           </Link>
-          </div> 
-        </div> 
-        {showLogs && (
-          <DataGrid
-            dataGridSettings={{
-              ...PLANT_LOG_GRID_SETTINGS,
-              limit: plantLogdetail.totalResultCount,
-              showResult: false,
-            }}
-            gridData={{
-              ...plantLogdetail,
-              totalResultCount: plantLogdetail.totalResultCount,
-            }}
-            customColumns={{
-              user: UserDateCell,
-            }}
-          />
-        )}
-
+        </div>
+      </div>
+      {showLogs && (
+        <DataGrid
+          dataGridSettings={{
+            ...PLANT_LOG_GRID_SETTINGS,
+            showResult: false,
+          }}
+          gridData={{
+            ...plantLogdetail,
+            totalResultCount: plantLogdetail.totalResultCount,
+          }}
+          customColumns={{
+            taskAssigner: UserDateCell,
+            taskAssignedTo: UserDateCell,
+            createdBy: UserDateCell,
+          }}
+        />
+      )}
     </>
   );
 };
