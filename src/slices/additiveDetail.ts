@@ -106,10 +106,12 @@ export const additiveDetailSlice = createSlice({
       state.additiveProps = action.payload.data;
       state.additiveStatus = action.payload.data.additiveStatus;
       state.status = SERVICE_STATUS.SUCCESS;
+      state.additiveLog = {};
     },
     additivePropertyInProgress: (state) => {
       state.errorMsg = '';
       state.successMsg = '';
+      state.additiveLog = {};
       state.status = SERVICE_STATUS.INPROGRESS;
     },
     additivePropertySucceeded: (state) => {

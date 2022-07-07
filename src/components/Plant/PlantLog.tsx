@@ -16,10 +16,11 @@ const PlantLog = ({ plantId }: PlantLogProp) => {
   const [showLogs, setShowLogs] = useState(false);
   const handleToggleLog = () => {
     setShowLogs(!showLogs);
-    if (showLogs) {
+    if (!showLogs) {
       dispatch(getPlantActivityLogs(plantId));
     }
   };
+
   //console.log(plantLogdetail);
   return (
     <>

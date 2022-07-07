@@ -18,11 +18,10 @@ const AdditiveLog = ({ additiveId }: AdditiveLogProp) => {
   const [showLogs, setShowLogs] = useState(false);
   const handleToggleLog = () => {
     setShowLogs(!showLogs);
-    if (showLogs) {
+    if (!showLogs) {
       dispatch(getAdditiveActivityLogs(additiveId));
     }
   };
-  console.log(additiveLogdetail);
   return (
     <>
       <div className="showHideSection">
