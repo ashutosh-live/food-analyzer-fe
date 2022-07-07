@@ -806,33 +806,53 @@ export const ADDITIVE_LOG_GRID_SETTINGS: GridSettings = {
     },
   ],
   gridHeaderMap: {
-    additiveActivityLog: {
+    additivesActivityLog: {
       label: 'Log ID',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     additive: {
-      label: 'additive',
+      label: 'Additive',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    activityLog: {
-      label: 'Activity Log',
+    taskAssigner: {
+      label: 'Task Assigner',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
+    taskAssignedTo: {
+      label: 'Task Assigned To',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
+    oldStatus: {
+      label: 'Old Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    ip: {
-      label: 'ip',
+    newStatus: {
+      label: 'New Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    user: {
-      label: 'User',
+    dueDate: {
+      label: 'Due Date',
+      columnType: GRID_COLUMN_TYPE.DATE,
+    },
+    createdBy: {
+      label: 'Created By',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
       sortKey: 'user',
     },
+    taskComment: {
+      label: 'Task Comment',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
   },
   headerKeyList: [
-    'additiveActivityLog',
+    'additivesActivityLog',
     'additive',
-    'activityLog',
-    'ip',
-    'user',
+    'taskAssigner',
+    'taskAssignedTo',
+    'oldStatus',
+    'newStatus',
+    'dueDate',
+    'createdBy',
+    'taskComment',
   ],
 };
