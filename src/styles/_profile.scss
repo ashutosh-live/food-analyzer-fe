@@ -204,7 +204,7 @@
                             -ms-transform: translateX(-30px);
                              transform: translateX(-30px);
                         }
-                        @media screen and (max-width:1440px){ 
+                        @media screen and (max-width:1440px){  
                             -webkit-transform: translateX(-50px);
                             -ms-transform: translateX(-50px);
                              transform: translateX(-50px);
@@ -225,56 +225,53 @@
                     float:left;
                     width:100%; 
                     li{
-                        float: left;
-                        width: 100%;
-                        background: #fff;
-                        padding:0px;                        
-                        border-radius: 30px;
-                        border: 1px solid #efefef;
-                        position:relative;    
+                        padding: 0px;
+                        position: relative;
+                        text-align: center;
                         span{
-                            font-size: 16px;
-                            width: 100%;
-                            float: left;
+                            font-size: 16px;                           
                             font-weight: 600;
-                            padding: 10px 20px 10px 35px;  
+                            padding: 0px 20px 5px 25px;  
                             line-height: 17px;
                             color:#73788E;
                             position:relative;    
                             &.active{
+                                color: #00C84F;
                                 &:after{
-                                    background:#00C84F;  
-                                    position:absolute;
-                                    left:15px;
-                                    top:14px;
-                                    width:10px;
-                                    height:10px;
-                                    border-radius:100%;              
-                                    content:"";
+                                    background: #00C84F;
+                                    position: absolute;
+                                    left: 6px;
+                                    top: 5px;
+                                    width: 12px;
+                                    height: 12px;
+                                    border-radius: 100%;
+                                    content: "";
                                 }
                             }
                             &.inactive{
+                                color:#FF6D3A; 
                                 &:after{
                                     background:#FF6D3A;  
-                                    position:absolute;
-                                    left:15px;
-                                    top:14px;
-                                    width:10px;
-                                    height:10px;
-                                    border-radius:100%;              
-                                    content:"";
+                                    position: absolute;
+                                    left: 6px;
+                                    top: 5px;
+                                    width: 12px;
+                                    height: 12px;
+                                    border-radius: 100%;
+                                    content: "";
                                 }
                             }
                             &.deleted{
+                                color:#EB557B;  
                                 &:after{
                                     background:#EB557B;  
-                                    position:absolute;
-                                    left:15px;
-                                    top:14px;
-                                    width:10px;
-                                    height:10px;
-                                    border-radius:100%;              
-                                    content:"";
+                                    position: absolute;
+                                    left: 6px;
+                                    top: 5px;
+                                    width: 12px;
+                                    height: 12px;
+                                    border-radius: 100%;
+                                    content: "";
                                 }
                             }
                         } 
@@ -284,8 +281,7 @@
                             width: 100%;
                             background: #fff;
                             position: absolute;
-                            top: 37px;
-                            border: 1px solid #efefef; 
+                            top:23px;                            
                             border-top:none;  
                             display:none;                            
                             li{
