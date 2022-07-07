@@ -155,9 +155,13 @@ const SignIn = () => {
                 }
               />
               {authStatus === SERVICE_STATUS.FAILED &&
-                (errorMsg.code == 'AUTH0006' || inputLoginError.password) && (
+                (errorMsg.code == 'AUTH0006' ||
+                  errorMsg.code == 'AUTH0008' ||
+                  inputLoginError.password) && (
                   <p className="error-msz">
-                    {errorMsg.message || inputLoginError.password}
+                    {errorMsg.code == 'AUTH0008'
+                      ? 'Something went wrong, please contact admin.'
+                      : errorMsg.message || inputLoginError.password}
                   </p>
                 )}
               <label htmlFor="eye-icon" onClick={passwordToggle}>

@@ -260,7 +260,7 @@ export const updateUsersStatus =
   (
     statusFormData: UserStatusData,
     selectedRowList: [],
-    callback: VoidFunction
+    callback?: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
     dispatch(inProgress());
@@ -282,7 +282,7 @@ export const updateUsersStatus =
     } else {
       dispatch(updateUserStatusSucceeded(response.message));
       dispatch(toastNotifySucess(response.message));
-      callback();
+      callback && callback();
     }
   };
 

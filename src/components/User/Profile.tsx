@@ -51,7 +51,10 @@ const Profile = () => {
   const { rolesLookUp, isUserExist } = useAppSelector((state) => state.user);
   const [showAvatarBar, setShowAvatarBar] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
-  const [userStatusModal, setUserStatusModal] = useState({ value: '', label: '' });
+  const [userStatusModal, setUserStatusModal] = useState({
+    value: '',
+    label: '',
+  });
   const [inputProfile, setInputProfile] = useState(
     getInputProfile(userDetails)
   );
@@ -258,6 +261,11 @@ const Profile = () => {
     setInputProfile((prev) => ({ ...prev, [selectID]: selectedOption }));
   };
   const handleConfirmModal = () => {
+    dispatch(
+      updateUsersStatus({ status: { value: userStatusModal.value } }, [
+        { id: userId },
+      ])
+    );
     handleCustomStatusChange('status', userStatusModal.value);
     setShowConfirmModel(false);
   };
@@ -271,6 +279,13 @@ const Profile = () => {
       ['label']: label,
     }));
     setShowConfirmModel(true);
+  };
+
+  const customStyles = {
+    multiValueRemove: (provided: object, state: any) => ({
+      ...provided,
+      color: state.isSelected ? 'red' : 'white',
+    }),
   };
   return (
     <section className="middle-wrapper">
@@ -364,7 +379,7 @@ const Profile = () => {
                         {!isAddUser && (
                           <ol className="chooseValue">
                             {USER_STATUS.map((option) => {
-                              return (
+                              return option.value != inputProfile.status ? (
                                 <li key={option.value}>
                                   <Link
                                     to="#"
@@ -378,6 +393,8 @@ const Profile = () => {
                                     {option.label}
                                   </Link>
                                 </li>
+                              ) : (
+                                ''
                               );
                             })}
                           </ol>
@@ -493,6 +510,7 @@ const Profile = () => {
                         handleSelectChange('roleIds', selectedOption)
                       }
                       isDisabled={isProfile}
+                      styles={customStyles}
                     />
                     {profileError && profileError.roleIds && (
                       <p className="error-msz">{profileError.roleIds}</p>
