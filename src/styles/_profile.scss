@@ -234,7 +234,8 @@
                             padding: 0px 20px 5px 25px;  
                             line-height: 17px;
                             color:#73788E;
-                            position:relative;    
+                            position:relative; 
+                            cursor: pointer;   
                             &.active{
                                 color: #00C84F;
                                 &:after{
