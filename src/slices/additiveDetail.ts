@@ -508,7 +508,7 @@ export const getAdditiveActivityLogs =
     const response = await AdditiveDetailService.getAdditiveActivityLogs(
       additiveId
     );
-    console.log(response);
+    //console.log(response);
     if (!response.status) {
       dispatch(getAdditiveActivityLogsFailed(response.message));
     } else {
