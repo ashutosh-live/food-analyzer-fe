@@ -743,7 +743,7 @@ export const PLANT_LOG_GRID_SETTINGS: GridSettings = {
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     plant: {
-      label: 'plant',
+      label: 'Plant',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     taskAssigner: {
