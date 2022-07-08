@@ -51,6 +51,7 @@ const Profile = () => {
   const { rolesLookUp, isUserExist } = useAppSelector((state) => state.user);
   const [showAvatarBar, setShowAvatarBar] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
+  const [isEmailInputActive, setEmailInputActive] = useState(false);
   const [userStatusModal, setUserStatusModal] = useState({
     value: '',
     label: '',
@@ -120,6 +121,7 @@ const Profile = () => {
     }
     setProfileError((prev) => {
       const stateObj = { ...prev, [name]: '' };
+      isEmailInputActive && setEmailInputActive(false);
       switch (name) {
         case 'firstName':
           const validFirstName = validateName(value);
@@ -140,11 +142,6 @@ const Profile = () => {
           const validEmail = validateEmail(value);
           if (!validEmail) {
             stateObj['email'] = USER_MSG.INVALID_EMAIL;
-          } else if (isAddUser) {
-            if (onInputBlur || fromProfileUpdate) {
-              dispatch(userExist(value));
-              stateObj['email'] = isUserExist ? 'Email already exists' : '';
-            }
           }
           break;
         case 'phone':
@@ -445,7 +442,21 @@ const Profile = () => {
                     )}
                   </li>
                   <li className="colHalf">
-                    <label htmlFor="email">Email *</label>
+                    <label htmlFor="email">
+                      Email *
+                      {profileStatus !== SERVICE_STATUS.INPROGRESS &&
+                        isAddUser &&
+                        isEmailInputActive && (
+                          <strong className="spiner">
+                            <ImageLoader
+                              className="imgFirst"
+                              name="spin.svg"
+                              alt=""
+                              title=""
+                            />
+                          </strong>
+                        )}
+                    </label>
 
                     <input
                       type="text"

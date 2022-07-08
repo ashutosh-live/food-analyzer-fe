@@ -124,7 +124,9 @@ const SignIn = () => {
                 onChange={onLoginInputChange}
                 className={
                   authStatus === SERVICE_STATUS.FAILED &&
-                  (errorMsg.code == 'AUTH0005' || inputLoginError.email)
+                  (errorMsg.code == 'AUTH0005' ||
+                    errorMsg.code == 'AUTH0008' ||
+                    inputLoginError.email)
                     ? `error-Danger`
                     : ''
                 }
@@ -134,7 +136,9 @@ const SignIn = () => {
                 autoComplete="email"
               />
               {authStatus === SERVICE_STATUS.FAILED &&
-                (errorMsg.code == 'AUTH0005' || inputLoginError.email) && (
+                (errorMsg.code == 'AUTH0005' ||
+                  errorMsg.code == 'AUTH0008' ||
+                  inputLoginError.email) && (
                   <p className="error-msz">
                     {errorMsg.message || inputLoginError.email}
                   </p>
@@ -155,18 +159,14 @@ const SignIn = () => {
                 }
               />
               {authStatus === SERVICE_STATUS.FAILED &&
-                (errorMsg.code == 'AUTH0006' ||
-                  errorMsg.code == 'AUTH0008' ||
-                  inputLoginError.password) && (
+                (errorMsg.code == 'AUTH0006' || inputLoginError.password) && (
                   <p className="error-msz">
-                    {errorMsg.code == 'AUTH0008'
-                      ? 'Something went wrong, please contact admin.'
-                      : errorMsg.message || inputLoginError.password}
+                    {errorMsg.message || inputLoginError.password}
                   </p>
                 )}
-              <label htmlFor="eye-icon" onClick={passwordToggle}>
+              <strong aria-hidden onClick={passwordToggle}>
                 <ImageLoader className="eye-icon" name="eye.svg" />
-              </label>
+              </strong>
             </li>
             <li>
               <Link to="/forgotPassword" className="forgotPass">
