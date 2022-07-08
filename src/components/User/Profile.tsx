@@ -107,8 +107,7 @@ const Profile = () => {
   const validateProfileInput = (
     name: string,
     value: any,
-    fromProfileUpdate = false,
-    onInputBlur = false
+    fromProfileUpdate = false
   ) => {
     if (
       fromProfileUpdate &&
@@ -120,7 +119,6 @@ const Profile = () => {
     }
     setProfileError((prev) => {
       const stateObj = { ...prev, [name]: '' };
-      isEmailInputActive && setEmailInputActive(false);
       switch (name) {
         case 'firstName':
           const validFirstName = validateName(value);
@@ -453,8 +451,7 @@ const Profile = () => {
                         validateProfileInput(
                           e.target.name,
                           e.target.value,
-                          false,
-                          true
+                          false
                         )
                       }
                       className={
