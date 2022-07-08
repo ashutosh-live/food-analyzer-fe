@@ -74,8 +74,10 @@ const Profile = () => {
     roleIds: '',
   });
   useEffect(() => {
-    dispatch(getUserProfile(userId));
-    dispatch(getRolesList());
+    if (!isAddUser) {
+      dispatch(getUserProfile(userId));
+      dispatch(getRolesList());
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId > 0]);
 
@@ -175,8 +177,7 @@ const Profile = () => {
       validateProfileInput(
         key,
         inputProfile[key as keyof typeof inputProfile],
-        true,
-        false
+        true
       );
     });
     if (
