@@ -1917,6 +1917,62 @@
         }
     }
 }
+.plant-log-dashboard-data-grid{
+    .table-wrapper {
+        min-height: 280px;
+        @media screen and (max-width:1600px) {
+            min-height: 220px;  
+        }
+        .table-formating { 
+            table-layout: fixed;    
+            display:table;   
+            thead{
+                th{                   
+                    &:first-child{
+                        width:70px;  
+                        text-align:left;                         
+                    }
+                    
+                }
+            }         
+            tbody {
+                td { 
+                    &:first-child{
+                        text-align: left;
+                    } 
+                    &:nth-child(2){
+                        width:200px;
+                    } 
+                    &:nth-child(3){
+                        width:250px;
+                    } 
+                    &:nth-child(4){
+                        width:250px;
+                    } 
+                    &:last-child{
+                        width:250px;
+                    }                                       
+                    div {                                            
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        padding-right: 15px;                                                
+                    }
+                    .userSec{
+                        label{
+                            width:90%;  
+                            padding:0px;                                 
+                            h3{
+                                width:90%;   
+                                padding:0px;  
+                            }
+                        }   
+                    }                      
+                }
+            }
+        }
+    }
+}
 .plant-extraction-data-grid {
     .table-wrapper {
         .table-formating {

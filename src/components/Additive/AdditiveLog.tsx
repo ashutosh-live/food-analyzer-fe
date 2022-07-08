@@ -25,18 +25,20 @@ const AdditiveLog = ({ additiveId }: AdditiveLogProp) => {
   return (
     <>
       <div className="showHideSection">
-        <h2>Activity Log</h2>
-        <div className="toggleSwitches">
-          <Link to="" className="" onClick={handleToggleLog}>
-            {showLogs ? 'Hide' : 'Show'}
+        <div className="small-title">
+          <h2>Activity Log</h2>
+          <Link to="#" className="addBtn">
             <span>
-              <ImageLoader name="show.svg" className="imgFirst img-fluid" />
               <ImageLoader
-                name="show-green.svg"
+                className="imgFirst img-fluid"
+                name="plus.svg"
+              />
+              <ImageLoader
                 className="imghover img-fluid"
+                name="plus-green.svg"
               />
             </span>
-          </Link>
+          </Link>          
         </div>
       </div>
       {showLogs && (
