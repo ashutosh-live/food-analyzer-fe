@@ -521,7 +521,7 @@
                 }
             }
 
-            &:hover {
+            &:hover, &.active{
                 span {
                     img {
                         &.imgFirst {
