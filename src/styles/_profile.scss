@@ -395,7 +395,10 @@
                     position:relative;    
                     &.lineHeight{
                         line-height: 15px;
-                    } 
+                    }                                         
+                }
+                strong{
+                    position:relative;
                     &.eyeIcon{
                         position: absolute;
                         top: 33px;
@@ -408,7 +411,7 @@
                                 filter: grayscale(1) invert(1);
                             }
                         }
-                    }                       
+                    }
                 }
                 input[type="number"]{  
                     -moz-appearance: textfield;
