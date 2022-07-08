@@ -48,10 +48,9 @@ const Profile = () => {
   const userDetails = useAppSelector((state) =>
     isProfile ? state.auth.userDetails : state.user.userDetails
   );
-  const { rolesLookUp, isUserExist } = useAppSelector((state) => state.user);
+  const { rolesLookUp } = useAppSelector((state) => state.user);
   const [showAvatarBar, setShowAvatarBar] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
-  const [isEmailInputActive, setEmailInputActive] = useState(false);
   const [userStatusModal, setUserStatusModal] = useState({
     value: '',
     label: '',
@@ -442,22 +441,7 @@ const Profile = () => {
                     )}
                   </li>
                   <li className="colHalf">
-                    <label htmlFor="email">
-                      Email *
-                      {profileStatus !== SERVICE_STATUS.INPROGRESS &&
-                        isAddUser &&
-                        isEmailInputActive && (
-                          <strong className="spiner">
-                            <ImageLoader
-                              className="imgFirst"
-                              name="spin.svg"
-                              alt=""
-                              title=""
-                            />
-                          </strong>
-                        )}
-                    </label>
-
+                    <label htmlFor="email">Email *</label>
                     <input
                       type="text"
                       name="email"
