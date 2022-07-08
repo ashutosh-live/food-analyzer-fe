@@ -46,6 +46,7 @@ const PlantLog = ({ plantId }: PlantLogProp) => {
         <DataGrid
           dataGridSettings={{
             ...PLANT_LOG_GRID_SETTINGS,
+            limit: plantLogdetail.totalResultCount,
             showResult: false,
           }}
           gridData={{

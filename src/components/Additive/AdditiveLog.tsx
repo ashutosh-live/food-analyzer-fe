@@ -43,6 +43,7 @@ const AdditiveLog = ({ additiveId }: AdditiveLogProp) => {
         <DataGrid
           dataGridSettings={{
             ...ADDITIVE_LOG_GRID_SETTINGS,
+            limit: additiveLogdetail.totalResultCount,
             showResult: false,
           }}
           gridData={{
