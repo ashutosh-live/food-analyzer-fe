@@ -21,24 +21,21 @@ const PlantLog = ({ plantId }: PlantLogProp) => {
     }
   };
 
-  //console.log(plantLogdetail); 
+  //console.log(plantLogdetail);
   return (
     <>
       <div className="showHideSection">
         <div className="small-title">
-          <h2>Add PlantLog</h2>
-          <Link to="#" className="addBtn">
+          <h2>Activity Log</h2>
+          <Link to="#" className="addBtn" onClick={handleToggleLog}>
             <span>
-              <ImageLoader
-                className="imgFirst img-fluid"
-                name="plus.svg"
-              />
+              <ImageLoader className="imgFirst img-fluid" name="plus.svg" />
               <ImageLoader
                 className="imghover img-fluid"
                 name="plus-green.svg"
               />
             </span>
-          </Link>          
+          </Link>
         </div>
       </div>
       {showLogs && (
