@@ -84,9 +84,6 @@ const UsersList = () => {
   const handleGridAttrChange = (val: any) => {
     dispatch(getUsersGridData(getGridFilterSelection(val)));
   };
-  const handleToggle = () => {
-    setActive(!isActive);
-  };
 
   const updateUserStatus = (formData: UserStatusData) => {
     setSelectedRowList([]);
@@ -149,7 +146,11 @@ const UsersList = () => {
                     </Link>
                   </div>
                   <div className="toggleSwitches">
-                    <Link to="" className="" onClick={handleToggle}>
+                    <Link
+                      to=""
+                      className=""
+                      onClick={() => setActive(!isActive)}
+                    >
                       {isActive ? 'Hide' : 'Show'}
                       <span>
                         <ImageLoader
