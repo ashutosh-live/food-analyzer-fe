@@ -3,8 +3,20 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { RootState, AppDispatch } from '../store';
 import * as AuthService from '../services/auth';
 
-import { SERVICE_STATUS, UserDetails } from '../utils/types';
-import { toastNotifyError, toastNotifySucess } from './toast';
+import { SERVICE_STATUS } from '../utils/types';
+import { notifyError, notifySuccess } from './toast';
+
+interface UserDetails {
+  email?: string;
+  firstName?: string;
+  lastName?: string;
+  id?: number;
+  phone?: string;
+  address?: string;
+  avatar?: string;
+  roleIds: number[];
+  token?: string;
+}
 
 // Define a type for the slice state
 interface AuthState {
@@ -45,8 +57,7 @@ export const authSlice = createSlice({
     },
     loginSucceeded: (state, action: PayloadAction<UserDetails>) => {
       state.userDetails = action.payload;
-      state.authRoles =
-        action.payload.roleIds != undefined ? action.payload.roleIds : [];
+      state.authRoles = action.payload.roleIds;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     loginInProgress: (state) => {
@@ -59,16 +70,22 @@ export const authSlice = createSlice({
       state.profileStatus = SERVICE_STATUS.INPROGRESS;
     },
     profileUpdateFailed: (state) => {
-      state.profileStatus = SERVICE_STATUS.FAILED;
-    },
-    profileUpdateSucceded: (state) => {
       state.profileStatus = SERVICE_STATUS.SUCCESS;
     },
-    getUpdatedAuthProfileSucceded: (
+    profileUpdateSucceeded: (
       state,
       action: PayloadAction<UserDetails | null>
     ) => {
-      const updatedUserDetails = { ...state.userDetails, ...action.payload };
+      const prevState = JSON.parse(JSON.stringify(state.userDetails));
+      const user = action.payload;
+      const updatedUserDetails = {
+        ...prevState,
+        firstName: user?.firstName || prevState.firstName,
+        lastName: user?.lastName || prevState.lastName,
+        phone: user?.phone || prevState.phone,
+        address: user?.address || prevState.address,
+        avatar: user?.avatar || prevState.avatar,
+      };
       state.profileStatus = SERVICE_STATUS.SUCCESS;
       state.userDetails = updatedUserDetails;
     },
@@ -82,9 +99,8 @@ export const {
   loginSucceeded,
   loginInProgress,
   profileUpdateInProgress,
+  profileUpdateSucceeded,
   profileUpdateFailed,
-  profileUpdateSucceded,
-  getUpdatedAuthProfileSucceded,
 } = authSlice.actions;
 
 // The function below is called a thunk and allows us to perform async logic. It
@@ -105,29 +121,15 @@ export const login =
   };
 
 export const updateProfile =
-  (updateDetails: UserDetails, authUserId: number) =>
-  async (dispatch: AppDispatch) => {
+  (updateDetails: UserDetails) => async (dispatch: AppDispatch) => {
     dispatch(profileUpdateInProgress());
     const response = await AuthService.updateProfile(updateDetails);
     if (!response.status) {
       dispatch(profileUpdateFailed());
-      dispatch(toastNotifyError(response.data[0].msg));
+      dispatch(notifyError(response.data[0].msg));
     } else {
-      dispatch(profileUpdateSucceded());
-      dispatch(getUpdatedAuthProfile(authUserId));
-      dispatch(toastNotifySucess(response.message));
-    }
-  };
-
-export const getUpdatedAuthProfile =
-  (authUserId: number) => async (dispatch: AppDispatch) => {
-    dispatch(profileUpdateInProgress());
-    const response = await AuthService.getAuthUserDetails(authUserId);
-    if (!response.status) {
-      dispatch(toastNotifyError(response.message));
-      dispatch(profileUpdateFailed());
-    } else {
-      dispatch(getUpdatedAuthProfileSucceded(response.data));
+      dispatch(profileUpdateSucceeded(updateDetails));
+      dispatch(notifySuccess(response.message));
     }
   };
 

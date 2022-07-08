@@ -21,7 +21,6 @@ import toastReducer from './slices/toast';
 import dataGridReducer from './slices/dataGrid';
 import additiveDetail from './slices/additiveDetail';
 import overlayReducer from './slices/Overlay';
-import userReducer from './slices/user';
 
 const persistConfig = {
   key: 'root',
@@ -38,7 +37,6 @@ const appReducer = combineReducers({
   dataGrid: dataGridReducer,
   additiveDetail: additiveDetail,
   overlay: overlayReducer,
-  user: userReducer,
 });
 
 const rootReducer = (state: any, action: AnyAction) => {

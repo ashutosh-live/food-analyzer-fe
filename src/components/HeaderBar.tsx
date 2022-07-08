@@ -29,7 +29,7 @@ const HeaderBar = () => {
       <div className="headerSection">
         <div className="container-fluid">
           <div className="row">
-            <div className="col-xs-12 col-sm-12 col-md-8 col-lg-8 col-xl-8">
+            <div className="col-xs-12 col-sm-12 col-md-9 col-lg-9 col-xl-9">
               <div className="header-left">
                 <div className="logo-wrapper">
                   <Link to="/" title="">
@@ -51,25 +51,14 @@ const HeaderBar = () => {
                   >
                     <Link to="/additives">Additives</Link>
                   </li>
-                  {checkPermission(ADMIN_ROUTE_PERMISSION, authRoles) && (
-                    <li
-                      className={`list-item ${
-                        location.pathname.includes('/users') ? 'active' : ''
-                      }`}
-                    >
-                      <Link to="/users">Users</Link>
-                    </li>
-                  )}
                 </ul>
               </div>
             </div>
-            <div className="col-xs-12 col-sm-12 col-md-4 col-lg-4 col-xl-4">
+            <div className="col-xs-12 col-sm-12 col-md-3 col-lg-3 col-xl-3">
               <div className="rightColoum">
                 <div className="userInfo">
                   <Link to="#">
-                    <strong>{`${userDetails.firstName} ${
-                      userDetails.lastName || ''
-                    }`}</strong>
+                    <strong>{`${userDetails.firstName} ${userDetails.lastName}`}</strong>
                     <span>
                       <ImageLoader
                         name={userDetails?.avatar || 'no-image.png'}
@@ -95,21 +84,6 @@ const HeaderBar = () => {
                           />
                         </span>
                         Profile
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to="/change-password">
-                        <span>
-                          <ImageLoader
-                            className="imgFirst img-fluid"
-                            name="password.png"
-                          />
-                          <ImageLoader
-                            className="imghover img-fluid"
-                            name="password-green.png"
-                          />
-                        </span>
-                        Change Password
                       </Link>
                     </li>
                     <li>

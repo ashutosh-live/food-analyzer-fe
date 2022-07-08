@@ -93,7 +93,7 @@ const AdditivesDashboard = () => {
   useEffect(() => {
     // Update the document title using the browser API
     dispatch(getAdditiveScoreList());
-    //dispatch(getAdditivesFilters());
+    dispatch(getAdditivesFilters());
     dispatch(getAdditivesGridData(getGridFilterSelection(dataGridSelections)));
     dispatch(getAdditiveStages());
     dispatch(getAssignedToLookUp());
