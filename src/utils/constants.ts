@@ -789,8 +789,8 @@ export const PLANT_LOG_GRID_SETTINGS: GridSettings = {
   ],
 };
 export const ADDITIVE_LOG_GRID_SETTINGS: GridSettings = {
-  dataGridID: 'additive-log-dashboard-data-grid',
-  dataGridClass: 'additive-log-dashboard-data-grid',
+  dataGridID: 'plant-log-dashboard-data-grid',
+  dataGridClass: 'plant-log-dashboard-data-grid',
   limit: LIMIT,
   stylesMap: {
     currentStatus_Active: 'btn-complete',
