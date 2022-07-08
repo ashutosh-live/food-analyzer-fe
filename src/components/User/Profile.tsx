@@ -48,7 +48,7 @@ const Profile = () => {
   const userDetails = useAppSelector((state) =>
     isProfile ? state.auth.userDetails : state.user.userDetails
   );
-  const { rolesLookUp, isUserExist } = useAppSelector((state) => state.user);
+  const { rolesLookUp } = useAppSelector((state) => state.user);
   const [showAvatarBar, setShowAvatarBar] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [userStatusModal, setUserStatusModal] = useState({
@@ -74,8 +74,10 @@ const Profile = () => {
     roleIds: '',
   });
   useEffect(() => {
-    dispatch(getUserProfile(userId));
-    dispatch(getRolesList());
+    if (!isAddUser) {
+      dispatch(getUserProfile(userId));
+      dispatch(getRolesList());
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId > 0]);
 
@@ -107,8 +109,7 @@ const Profile = () => {
   const validateProfileInput = (
     name: string,
     value: any,
-    fromProfileUpdate = false,
-    onInputBlur = false
+    fromProfileUpdate = false
   ) => {
     if (
       fromProfileUpdate &&
@@ -140,11 +141,6 @@ const Profile = () => {
           const validEmail = validateEmail(value);
           if (!validEmail) {
             stateObj['email'] = USER_MSG.INVALID_EMAIL;
-          } else if (isAddUser) {
-            if (onInputBlur || fromProfileUpdate) {
-              dispatch(userExist(value));
-              stateObj['email'] = isUserExist ? 'Email already exists' : '';
-            }
           }
           break;
         case 'phone':
@@ -181,8 +177,7 @@ const Profile = () => {
       validateProfileInput(
         key,
         inputProfile[key as keyof typeof inputProfile],
-        true,
-        false
+        true
       );
     });
     if (
@@ -446,7 +441,6 @@ const Profile = () => {
                   </li>
                   <li className="colHalf">
                     <label htmlFor="email">Email *</label>
-
                     <input
                       type="text"
                       name="email"
@@ -458,8 +452,7 @@ const Profile = () => {
                         validateProfileInput(
                           e.target.name,
                           e.target.value,
-                          false,
-                          true
+                          false
                         )
                       }
                       className={

@@ -191,12 +191,13 @@ const ChangeProfilePassword = () => {
                           'error-Danger'
                         }
                       />
-                      <label
+                      <strong
                         className="eyeIcon"
                         onClick={() => setShowPassword(!showPassword)}
+                        aria-hidden
                       >
                         <ImageLoader className="eye-icon" name="eye.svg" />
-                      </label>
+                      </strong>
                       {passwordError && passwordError.newPassword && (
                         <p className="error-msz">{passwordError.newPassword}</p>
                       )}

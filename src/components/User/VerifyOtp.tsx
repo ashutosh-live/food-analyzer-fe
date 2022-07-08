@@ -205,9 +205,12 @@ const VerifyOtp = () => {
                   'error-Danger'
                 }
               />
-              <label onClick={() => setShowPassword(!showPassword)}>
+              <strong
+                aria-hidden
+                onClick={() => setShowPassword(!showPassword)}
+              >
                 <ImageLoader className="eye-icon" name="eye.svg" />
-              </label>
+              </strong>
               {resetPasswordError && resetPasswordError.newPassword && (
                 <p className="error-msz">{resetPasswordError.newPassword}</p>
               )}
