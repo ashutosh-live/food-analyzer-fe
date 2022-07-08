@@ -96,10 +96,6 @@ const PlantsDashboard = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const handleToggle = () => {
-    setActive(!isActive);
-  };
-
   const handleGridAttrChange = (val) => {
     dispatch(getPlantsGridData(getGridFilterSelection(val)));
   };
@@ -188,7 +184,13 @@ const PlantsDashboard = () => {
                 <h1>Plants Dashboard</h1>
                 <div className="rightAction-btn">
                   <div className="toggleSwitches">
-                    <Link to="" className="" onClick={handleToggle}>
+                    <Link
+                      to=""
+                      className=""
+                      onClick={() => {
+                        setActive(!isActive);
+                      }}
+                    >
                       {isActive ? 'Hide' : 'Show'}
                       <span>
                         <ImageLoader

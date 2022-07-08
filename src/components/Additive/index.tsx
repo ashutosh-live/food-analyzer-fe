@@ -93,16 +93,12 @@ const AdditivesDashboard = () => {
   useEffect(() => {
     // Update the document title using the browser API
     dispatch(getAdditiveScoreList());
-    dispatch(getAdditivesFilters());
+    //dispatch(getAdditivesFilters());
     dispatch(getAdditivesGridData(getGridFilterSelection(dataGridSelections)));
     dispatch(getAdditiveStages());
     dispatch(getAssignedToLookUp());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  const handleToggle = () => {
-    setActive(!isActive);
-  };
 
   const handleGridAttrChange = (val) => {
     dispatch(getAdditivesGridData(getGridFilterSelection(val)));
@@ -196,7 +192,13 @@ const AdditivesDashboard = () => {
                 <h1>Additives Dashboard</h1>
                 <div className="rightAction-btn">
                   <div className="toggleSwitches">
-                    <Link to="" className="" onClick={handleToggle}>
+                    <Link
+                      to=""
+                      className=""
+                      onClick={() => {
+                        setActive(!isActive);
+                      }}
+                    >
                       {isActive ? 'Hide' : 'Show'}
                       <span>
                         <ImageLoader
