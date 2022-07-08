@@ -27,7 +27,11 @@ const PlantLog = ({ plantId }: PlantLogProp) => {
       <div className="showHideSection">
         <div className="small-title">
           <h2>Activity Log</h2>
-          <Link to="#" className="addBtn" onClick={handleToggleLog}>
+          <Link
+            to="#"
+            className={showLogs ? 'addBtn active' : 'addBtn'}
+            onClick={handleToggleLog}
+          >
             <span>
               <ImageLoader className="imgFirst img-fluid" name="plus.svg" />
               <ImageLoader
