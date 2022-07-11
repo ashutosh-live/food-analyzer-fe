@@ -51,6 +51,7 @@ const PlantReplacement = ({
     getPlantReplacementSuggestions(inputValue, functionalityId).then(
       (response) => response.data
     );
+
   return (
     <div className="row">
       <div className="additivesContanier plantsParts-container">
@@ -64,17 +65,25 @@ const PlantReplacement = ({
                 onChange={(selectedOption) => handleOnChange(selectedOption)}
                 // defaultOptions
                 onInputChange={handleInputChange}
-                placeholder="Search ..."
+                placeholder="Search By Common Name ..."
                 value={selectedValue}
               />
-              <button className="closeBtn">
-                <ImageLoader
-                  className="img-fluid"
-                  name="close-icon.png"
-                  alt=""
-                  title=""
-                />
-              </button>
+              {selectedValue && (
+                <button
+                  className="closeBtn"
+                  onClick={() => {
+                    setPlantId(0);
+                    setSelectedValue('');
+                  }}
+                >
+                  <ImageLoader
+                    className="img-fluid"
+                    name="close-icon.png"
+                    alt=""
+                    title=""
+                  />
+                </button>
+              )}
               <button>
                 <ImageLoader
                   className="imgFirst img-fluid"

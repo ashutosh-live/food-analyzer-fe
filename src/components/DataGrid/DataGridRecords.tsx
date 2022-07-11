@@ -67,6 +67,7 @@ const DataGridRecords = ({
   headerList,
   rowList,
   stylesMap,
+  selectionType,
   selectedRowList,
   onRowsSelect,
   onRowEdit,
@@ -112,7 +113,7 @@ const DataGridRecords = ({
         <table className="table table-formating">
           <thead>
             <tr>
-              {onRowsSelect && (
+              {onRowsSelect && selectionType === 'checkbox' && (
                 <th>
                   <button className="btnSmall" onClick={handleSelectAll}>
                     {`Select ${
@@ -123,6 +124,7 @@ const DataGridRecords = ({
                   </button>
                 </th>
               )}
+              {onRowsSelect && selectionType === 'radio' && <th></th>}
               {headerList.map((headerItem) => (
                 <th
                   key={headerItem}
@@ -164,8 +166,8 @@ const DataGridRecords = ({
                       }`}
                       onClick={() => onRowClick && onRowClick(rowItem)}
                     >
-                      {onRowsSelect && (
-                        <td onClick={(e) => e.stopPropagation()}>
+                      {onRowsSelect && selectionType === 'checkbox' && (
+                        <td onClick={(e) => e.stopPropagation()} aria-hidden>
                           <div className="checkbox">
                             <input
                               id={rowItem.id}
@@ -176,6 +178,21 @@ const DataGridRecords = ({
                                 )
                               }
                               onChange={(e) => onRowSelectionChange(e, rowItem)}
+                            />
+                            <label htmlFor={rowItem.id}></label>
+                          </div>
+                        </td>
+                      )}
+                      {onRowsSelect && selectionType === 'radio' && (
+                        <td onClick={(e) => e.stopPropagation()} aria-hidden>
+                          <div className="radio">
+                            <input
+                              id={rowItem.id}
+                              type="radio"
+                              name="radio_gp"
+                              onChange={() =>
+                                onRowsSelect && onRowsSelect(rowItem)
+                              }
                             />
                             <label htmlFor={rowItem.id}></label>
                           </div>

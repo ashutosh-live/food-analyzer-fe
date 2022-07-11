@@ -236,6 +236,7 @@ const PlantsDashboard = () => {
             filterOptionsMap={plantsGridFilterOptions}
             onAttrChange={handleGridAttrChange}
             selectedRowList={selectedRowList}
+            selectionType="checkbox"
             onRowsSelect={
               TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v))
                 ? handleSelectedRows
