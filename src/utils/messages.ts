@@ -1,4 +1,5 @@
 'use strict';
+export const SAVED_MSG = 'Saved';
 export const USER_MSG = {
   ENTER_PASSWORD: 'Please enter password',
   ENTER_CURRENT_PASSWORD: 'Please enter current password',

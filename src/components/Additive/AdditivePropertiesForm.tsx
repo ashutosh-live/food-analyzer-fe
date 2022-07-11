@@ -8,12 +8,12 @@ import {
   updateAdditiveProperty,
 } from '../../slices/additiveDetail';
 import { ADDITIVE_MSG } from '../../utils/messages';
-import { SERVICE_STATUS } from '../../utils/types';
+import { ComponentProps, SERVICE_STATUS } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
 
 interface AdditivePropertiesFormProps {
   tabID: string;
-  tabProps: Record<string, string>[];
+  tabProps: ComponentProps[];
   dataID: number;
 }
 
@@ -94,11 +94,11 @@ const AdditivePropertiesForm = ({
   return (
     <div className="tabsDetail-container">
       <ul className="tabsListing">
-        {tabProps.map(({ ID, DbName, Label, Type, className }) => {
+        {tabProps.map(({ ID, DbName, Label, Type, ReadOnly, Required }) => {
           return (
             <li key={ID}>
               <label htmlFor={ID}>
-                {Label}
+                {`${Label}${Required ? '*' : ''}`}
                 {progressStatus === SERVICE_STATUS.INPROGRESS &&
                   activeTabPropId === ID &&
                   !activeTabPropError && (
@@ -119,16 +119,16 @@ const AdditivePropertiesForm = ({
                     </strong>
                   )}
               </label>
-              {Type === 'text' && className === 'disabledselect' && (
+              {/* {Type === 'text' && className === 'disabledselect' && (
                 <input
                   type="text"
-                  readOnly
+                  readOnly={className === 'disabledselect' ? true : false}
                   key={ID}
                   name={DbName}
                   value={tabPropsValues[ID] || ''}
                 />
-              )}
-              {Type === 'text' && className === '' && (
+              )} */}
+              {Type === 'text' && (
                 <input
                   type="text"
                   key={ID}
@@ -136,17 +136,18 @@ const AdditivePropertiesForm = ({
                   value={tabPropsValues[ID] || ''}
                   onChange={(e) => handleChange(e, ID)}
                   onBlur={(e) => handleBlur(e, ID)}
+                  readOnly={ReadOnly}
                 />
               )}
-              {Type === 'textarea' && className === 'disabledselect' && (
+              {/* {Type === 'textarea' && className === 'disabledselect' && (
                 <textarea
                   key={ID}
                   name={DbName}
                   readOnly
                   value={tabPropsValues[ID] || ''}
                 ></textarea>
-              )}
-              {Type === 'textarea' && className === '' && (
+              )} */}
+              {Type === 'textarea' && (
                 <textarea
                   key={ID}
                   name={DbName}
@@ -156,10 +157,7 @@ const AdditivePropertiesForm = ({
                 ></textarea>
               )}
               {Type === 'select' && (
-                <Select
-                  name={DbName}
-                  isDisabled={className === 'disabledselect' ? true : false}
-                />
+                <Select name={DbName} isDisabled={ReadOnly} />
               )}
 
               {Type === 'number' && (
