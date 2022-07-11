@@ -13,6 +13,7 @@ export const ADDITIVE_DETAILS = [
     Label: 'Product Category',
     Type: 'text',
     ReadOnly: true,
+    ClassName: 'disabledField',
   },
   {
     ID: 'foodCategoryName',
@@ -20,6 +21,7 @@ export const ADDITIVE_DETAILS = [
     Label: 'Food Category',
     Type: 'text',
     ReadOnly: true,
+    ClassName: 'disabledField',
   },
   {
     ID: 'functionalityName',
@@ -27,6 +29,7 @@ export const ADDITIVE_DETAILS = [
     Label: 'Function',
     Type: 'text',
     ReadOnly: true,
+    ClassName: 'disabledField',
   },
   {
     ID: 'maxLevel',
