@@ -1225,6 +1225,60 @@
                             }
                         }
                     }
+                    .radio{  
+                        display: inline-block;                      
+                        label{
+                            display: inline-block; 
+                            position: relative;                               
+                            font-size: 14px;                      
+                            font-weight:600;
+                            color: #1D2C35; 
+                            line-height: 25px; 
+                            margin: 0;                              
+                            &:before{
+                                content: "";
+                                display: inline-block;                   
+                                width:20px;
+                                height:20px;                                  
+                                border: 1px solid rgba(108, 119, 137, 0.5);
+                                background-color: #fff;
+                                border-radius:100%;
+                                -webkit-border-radius:100%;              
+                                -moz-border-radius:100%;              
+                                float: left;
+                                margin-right:7px;
+                                cursor: pointer;
+                            }
+                            &:after{               
+                                display: inline-block;                  
+                                width:20px;
+                                line-height: 23px; 
+                                cursor: pointer;
+                                height:20px; 
+                                float: left;                  
+                                border: 1px solid rgba(108, 119, 137, 0.5);
+                                background-color: #fff;
+                                margin-right:7px;
+                                border-radius:100%;
+                                -webkit-border-radius:100%;              
+                                -moz-border-radius:100%;                        
+                            }                                
+                        }
+                        input[type="radio"]{
+                            opacity: 0;
+                            display: none;                
+                        }
+                        input[type="radio"]:checked + label::after{
+                            background: #96BE4F url(assets/images/tick-white.svg) no-repeat;
+                            content:"";                   
+                            border-color: #96BE4F;  
+                            background-position: center;
+                            background-size: 16px;
+                        }
+                        input[type="radio"]:checked + label::before {
+                            display:none;    
+                        }
+                    }        
 
                     .btn-complete {
                         height: 28px;                        
@@ -1445,7 +1499,7 @@
         -moz-box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
         -webkit-box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
         a{
-            color: #262726;
+            color: #7FB541;
             font-size: 16px;
             &:hover{
                 color:#7FB541;
@@ -1912,6 +1966,35 @@
                         text-overflow: ellipsis;
                         padding-right: 15px;
                     }                    
+                }
+            }
+        }
+    }
+}
+.plant-functionality-replacement{
+    .table-wrapper {
+        .table-formating {
+            table-layout: fixed;
+            thead{
+                th{                
+                    &:nth-child(1) {
+                        width: 100px;
+                        text-align: left;
+                        @media screen and (max-width:1280px) {
+                            width:80px;
+                        }
+                    }        
+                }                        
+            }
+            tbody {
+                td {
+                    width:14.28%;  
+                    div {
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        padding-right: 15px;
+                    }                                      
                 }
             }
         }
