@@ -48,6 +48,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
   const [isSaveBtnClick, setSaveBtnClick] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [changeField, setChangeField] = useState('');
+  const [valueChange, setValueChange] = useState(false);
 
   const handleConfirmModal = () => {
     markComplete();
@@ -60,13 +61,17 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
   }, [plantsData]);
 
   const handleFormChange = (
-    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    oldValue: string | undefined
   ) => {
     event.target.name === 'commonName' && validateFormField(event);
-    setPlantsFormData({
-      ...plantsFormData,
-      [event.currentTarget.name]: event.currentTarget.value,
-    });
+    if (oldValue != event.currentTarget.value) {
+      setValueChange(true);
+      setPlantsFormData({
+        ...plantsFormData,
+        [event.currentTarget.name]: event.currentTarget.value,
+      });
+    }
   };
 
   const validateFormField = (
@@ -142,11 +147,13 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
   const handleBlur = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    setSaveBtnClick(true);
-    setChangeField(event.target.name);
-    console.log(commonNameError);
-    if (commonNameError === '') {
-      dispatch(savePlantData(plantsFormData, plantId));
+    if (valueChange) {
+      setSaveBtnClick(true);
+      setChangeField(event.target.name);
+      if (commonNameError === '') {
+        dispatch(savePlantData(plantsFormData, plantId));
+        setValueChange(false);
+      }
     }
   };
 
@@ -272,7 +279,9 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                     type="text"
                     name="commonName"
                     value={plantsFormData.commonName || ''}
-                    onChange={handleFormChange}
+                    onChange={(e) =>
+                      handleFormChange(e, plantsFormData.commonName)
+                    }
                     onBlur={handleBlur}
                   />
                   {commonNameError != '' && (
@@ -304,7 +313,9 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                     type="text"
                     name="scientificName"
                     value={plantsFormData.scientificName || ''}
-                    onChange={handleFormChange}
+                    onChange={(e) =>
+                      handleFormChange(e, plantsFormData.scientificName)
+                    }
                     onBlur={handleBlur}
                   />
                 </span>
@@ -327,13 +338,13 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                   )}
               </li>
               <li>
-                <label htmlFor="family">Family</label>
+                <label htmlFor="family">Family {progressStatus}</label>
                 <span>
                   <input
                     type="text"
                     name="family"
                     value={plantsFormData.family || ''}
-                    onChange={handleFormChange}
+                    onChange={(e) => handleFormChange(e, plantsFormData.family)}
                     onBlur={handleBlur}
                   />
                 </span>
@@ -364,7 +375,9 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                     type="text"
                     name="edibleUse"
                     value={plantsFormData.edibleUse || ''}
-                    onChange={handleFormChange}
+                    onChange={(e) =>
+                      handleFormChange(e, plantsFormData.edibleUse)
+                    }
                     onBlur={handleBlur}
                   />
                 </span>
@@ -393,7 +406,9 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                     type="text"
                     name="edibleParts"
                     value={plantsFormData.edibleParts || ''}
-                    onChange={handleFormChange}
+                    onChange={(e) =>
+                      handleFormChange(e, plantsFormData.edibleParts)
+                    }
                     onBlur={handleBlur}
                   />
                 </span>
@@ -421,7 +436,9 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                   <textarea
                     name="remarks"
                     value={plantsFormData.remarks || ''}
-                    onChange={handleFormChange}
+                    onChange={(e) =>
+                      handleFormChange(e, plantsFormData.remarks)
+                    }
                     onBlur={handleBlur}
                   ></textarea>
                 </span>
@@ -449,7 +466,9 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                   <textarea
                     name="comment"
                     value={plantsFormData.comment || ''}
-                    onChange={handleFormChange}
+                    onChange={(e) =>
+                      handleFormChange(e, plantsFormData.comment)
+                    }
                     onBlur={handleBlur}
                   ></textarea>
                 </span>
