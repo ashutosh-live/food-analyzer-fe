@@ -244,6 +244,7 @@ const AdditivesDashboard = () => {
             filterOptionsMap={additivesGridFilterOptions}
             onAttrChange={handleGridAttrChange}
             selectedRowList={selectedRowList}
+            selectionType="checkbox"
             onRowsSelect={
               TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v))
                 ? handleSelectedRows

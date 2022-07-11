@@ -74,13 +74,13 @@ export type GridHeader = {
 };
 
 // BE MAPPING
-export interface GridCell {
+export type GridCell = {
   avatar?: string;
   label?: string;
   date?: number;
   id?: string | number;
   value?: string | number;
-}
+};
 
 // BE MAPPING
 export type GridRow = {
@@ -114,13 +114,13 @@ export type GridData =
     }
   | Record<string, never>;
 
-export interface ImageData {
+export type ImageData = {
   imageId: number;
   default: number;
   fileName: string;
   filePath: string;
-}
-export interface PlantData {
+};
+export type PlantData = {
   id: number;
   commonName: string;
   scientificName: string;
@@ -132,9 +132,9 @@ export interface PlantData {
   status: number;
   plantsImages: ImageData[];
   currentStatus: number;
-}
+};
 
-export interface PlantFunctionality {
+export type PlantFunctionality = {
   functionality: number;
   explanation?: string;
   bioActiveCompounds?: string;
@@ -143,66 +143,75 @@ export interface PlantFunctionality {
   sourceLink?: string;
   comment?: string;
   plantId?: number;
-}
+};
 
-export interface PlantExtraction {
+export type PlantExtraction = {
   plantPart: number;
   plantForm: number;
   preparation: string;
   plantId: number | string;
-}
+};
+export type ComponentProps = {
+  ID: string;
+  DbName: string;
+  Label: string;
+  Type: string;
+  ReadOnly?: boolean;
+  ClassName?: string;
+  Required?: boolean;
+};
 
 export type TabPaneSettings = {
   ID: string;
   LABELS: string[];
-  PROPERTIES: Record<string, string>[];
+  PROPERTIES: ComponentProps[];
   COMPONENT: Record<
     string,
     FC<{
       tabID: string;
-      tabProps: string[];
+      tabProps: ComponentProps[];
       dataId: number;
       plantExtractionId: number;
     }>
   >;
 }[];
 
-export interface TaskScoreDetail {
+export type TaskScoreDetail = {
   statusId: number;
   statusName: string;
   count: number;
   percentage: string | number;
-}
-export interface RoleScoreDetail {
+};
+export type RoleScoreDetail = {
   roleId: number;
   roleName: string;
   count: number;
   percentage: string | number;
-}
+};
 
-export interface LookUp {
+export type LookUp = {
   value: number | string;
   label: string;
   className?: string;
-}
+};
 
-export interface TaskFormData {
+export type TaskFormData = {
   dueDate: Date | number;
   assignedTo: LookUp;
   stage: LookUp;
   comment: '';
   selectedRows: [];
-}
+};
 
-export interface CreatePlantTask {
+export type CreatePlantTask = {
   dueDate: Date | number;
   assignedTo: number;
   stage: number;
   comment: '';
   plantId: [];
-}
+};
 
-export interface AdditiveData {
+export type AdditiveData = {
   additiveName: string;
   productCategory: string;
   foodCategory: string;
@@ -212,25 +221,25 @@ export interface AdditiveData {
   maxLevel?: string;
   comments?: string;
   remarks?: string;
-}
-export interface CreateAdditiveTask {
+};
+export type CreateAdditiveTask = {
   dueDate?: Date | number;
   assignedTo?: number | string;
   stage?: number | string;
   comment?: '';
   additiveId: number | string;
-}
-export interface ErrorOject {
+};
+export type ErrorOject = {
   location: string;
   msg: string;
   param: string;
   value: string | number;
-}
-export interface AddtiveSynonymData {
+};
+export type AddtiveSynonymData = {
   synonyms: string;
   language: number[];
-}
-export interface UserDetails {
+};
+export type UserDetails = {
   id?: number;
   email?: string;
   firstName?: string;
@@ -241,12 +250,12 @@ export interface UserDetails {
   roleIds?: number[];
   token?: string;
   status?: number;
-}
-export interface UserStatusData {
+};
+export type UserStatusData = {
   status: LookUp;
   selectedRows: [];
-}
-export interface UpdateUserStatus {
+};
+export type UpdateUserStatus = {
   status: number;
   userId: number;
-}
+};

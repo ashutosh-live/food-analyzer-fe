@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useAppSelector } from '../../hooks';
 import { PLANT_DETAIL_TABS } from '../../utils/constants';
 import { GridData } from '../../utils/types';
 import TabPaneGrid from '../TabPaneGrid';
@@ -35,9 +34,6 @@ const PlantProperties = ({
   setExtractionID,
   readOnly,
 }: PlantPropertiesProps) => {
-  // const plantExtractions = useAppSelector(
-  //   (state) => state.plantDetail.plantExtractions
-  // );
   const {
     primaryBubbleList: initialPrimaryBubbleList,
     bubbles: initialBubbles,
@@ -123,7 +119,7 @@ const PlantProperties = ({
                     key={id}
                     onClick={() => {
                       setSecondaryBubble(id);
-                      setExtractionID(id);
+                      setExtractionID && setExtractionID(id);
                     }}
                     aria-hidden="true"
                   >

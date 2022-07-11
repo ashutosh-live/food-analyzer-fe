@@ -395,8 +395,8 @@ export const savePlantData =
       dispatch(toastNotifyError(response.message));
     } else {
       dispatch(updatePlantDataSucceeded());
-      dispatch(getPlantData(plantId));
-      dispatch(toastNotifySucess(response.message));
+      //dispatch(getPlantData(plantId));
+      //dispatch(toastNotifySucess(response.message));
     }
   };
 

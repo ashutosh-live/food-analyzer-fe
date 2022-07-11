@@ -36,7 +36,7 @@ const AdditiveLog = ({ additiveId }: AdditiveLogProp) => {
               <ImageLoader className="imgFirst img-fluid" name="plus.svg" />
               <ImageLoader
                 className="imghover img-fluid"
-                name="plus-green.svg"
+                name="minus-green.svg"
               />
             </span>
           </Link>
