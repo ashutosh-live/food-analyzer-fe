@@ -173,7 +173,11 @@ const AdditiveSynonyms = ({ additiveId }: AdditiveSynonymsProp) => {
                         onChange={(selectedOption) =>
                           handleSelectChange('language', selectedOption)
                         }
-                        value={selectedLanguages}
+                        value={
+                          selectedLanguages.length > 0
+                            ? selectedLanguages
+                            : languagesLookUp[0]
+                        }
                       />
                       {langaugeError && (
                         <p className="error-msz">
