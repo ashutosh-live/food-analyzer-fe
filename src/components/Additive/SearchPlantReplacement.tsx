@@ -126,6 +126,7 @@ const SearchPlantReplacement = ({
                 ...PLANT_FUNCTIONALITY_GRID_SETTINGS,
                 limit: plantFunctionalities.totalResultCount,
                 showResult: false,
+                dataGridClass: 'plant-functionality-replacement',
               }}
               gridData={{
                 ...plantFunctionalities,
