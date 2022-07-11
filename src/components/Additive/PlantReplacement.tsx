@@ -73,6 +73,8 @@ const PlantReplacement = ({
                   className="closeBtn"
                   onClick={() => {
                     setPlantId(0);
+                    setPlantFunctionalityId(0);
+                    setExtractionID(0);
                     setSelectedValue('');
                   }}
                 >

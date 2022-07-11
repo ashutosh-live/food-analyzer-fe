@@ -85,7 +85,7 @@ const SearchPlantReplacement = ({
             {plantName}
           </Link>
         </h3>
-        {/* {plantFunctionalityId} -- {extractionID} */}
+        {plantFunctionalityId} -- {extractionID}
         <div className="rightbtn-Section">
           <ul className="action-btn">
             <li>
@@ -98,6 +98,8 @@ const SearchPlantReplacement = ({
                 }
                 onClick={() => {
                   setPlantId(0);
+                  setPlantFunctionalityId(0);
+                  setExtractionID(0);
                   setSelectedValue('');
                 }}
               >
@@ -168,6 +170,8 @@ const SearchPlantReplacement = ({
                   to="#"
                   onClick={() => {
                     setPlantId(0);
+                    setPlantFunctionalityId(0);
+                    setExtractionID(0);
                     setSelectedValue('');
                   }}
                 >
