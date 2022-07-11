@@ -43,7 +43,7 @@ const Profile = () => {
       | React.ChangeEvent<HTMLTextAreaElement>
   ) => {
     const { name } = event.target;
-    let value = event.target.value.trim();
+    let value = event.target.value.replaceAll(/\s+/g, ' ');
     if (name === 'phone') {
       value = event.target.value.replace(/\D/, '');
     }
@@ -51,7 +51,14 @@ const Profile = () => {
     validateProfileInput(name, value);
   };
 
-  const validateProfileInput = (name: string, value: string) => {
+  const validateProfileInput = (
+    name: string,
+    value: string,
+    fromProfileUpdate = false
+  ) => {
+    if (fromProfileUpdate && name !== 'avatar') {
+      value = value.toString().trim();
+    }
     setProfileError((prev) => {
       const stateObj = { ...prev, [name]: '' };
 
@@ -67,27 +74,21 @@ const Profile = () => {
 
         case 'lastName':
           const validlastName = validateName(value);
-          if (!value) {
-            stateObj['lastName'] = USER_MSG.ENTER_LAST_NAME;
-          } else if (!validlastName.isNameValid) {
+          if (!validlastName.isNameValid) {
             stateObj['lastName'] = validlastName.nameError;
           }
           break;
 
         case 'phone':
           const validPhone = validatePhone(value);
-          if (!value) {
-            stateObj['phone'] = USER_MSG.ENTER_PHONE;
-          } else if (!validPhone.isValidPhone) {
+          if (!validPhone.isValidPhone) {
             stateObj['phone'] = validPhone.phoneError;
           }
           break;
 
         case 'address':
           const validAddress = validateAddress(value);
-          if (!value) {
-            stateObj['address'] = USER_MSG.ENTER_ADDRESS;
-          } else if (!validAddress.isAddressValid) {
+          if (!validAddress.isAddressValid) {
             stateObj['address'] = validAddress.addressError;
           }
           break;
@@ -109,19 +110,17 @@ const Profile = () => {
   const handleProfileUpdate = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setShowAvatarBar(false);
-    let isEmptyFound = false;
 
     Object.keys(inputProfile).map((key) => {
-      if (!inputProfile[key as keyof typeof inputProfile]) {
-        isEmptyFound = true;
-        validateProfileInput(
-          key,
-          inputProfile[key as keyof typeof inputProfile]
-        );
-      }
+      validateProfileInput(
+        key,
+        inputProfile[key as keyof typeof inputProfile],
+        true
+      );
     });
-
-    if (isEmptyFound) return false;
+    if (!inputProfile['firstName'].trim()) {
+      return false;
+    }
     if (
       profileError &&
       (profileError.firstName ||
