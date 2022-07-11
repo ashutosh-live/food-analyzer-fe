@@ -85,7 +85,7 @@ const SearchPlantReplacement = ({
             {plantName}
           </Link>
         </h3>
-        {plantFunctionalityId} -- {extractionID}
+        {/* {plantFunctionalityId} -- {extractionID} */}
         <div className="rightbtn-Section">
           <ul className="action-btn">
             <li>
