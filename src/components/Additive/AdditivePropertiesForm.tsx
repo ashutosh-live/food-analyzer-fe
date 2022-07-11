@@ -99,7 +99,7 @@ const AdditivePropertiesForm = ({
             return (
               <li key={ID}>
                 <label htmlFor={ID}>
-                  {`${Label}${Required ? '*' : ''}`}
+                  {`${Label}${Required ? ' *' : ''}`}
                   {progressStatus === SERVICE_STATUS.INPROGRESS &&
                     activeTabPropId === ID &&
                     !activeTabPropError && (
