@@ -266,24 +266,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
             <ul className="plantsSection colSmall">
               <li>
                 <label htmlFor="commonName">
-                  Common name *{progressStatus} {changeField}
-                  {progressStatus === SERVICE_STATUS.INPROGRESS &&
-                    changeField === 'commonName' && (
-                      <strong id="commonName">
-                        <ImageLoader
-                          className="imgFirst"
-                          name="spin.svg"
-                          alt=""
-                          title=""
-                        />
-                      </strong>
-                    )}
-                  {progressStatus === SERVICE_STATUS.SUCCESS &&
-                    changeField === 'commonName' && (
-                      <strong id="commonName">
-                        <span className="autoHide">Saved</span>
-                      </strong>
-                    )}
+                  Common name *{progressStatus} {changeField}                  
                 </label>
                 <span>
                   <input
@@ -298,13 +281,9 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                     <p className="error-msz">{commonNameError}</p>
                   )}
                 </span>
-              </li>
-              <li>
-                <label htmlFor="scientificName">
-                  Scientific name
-                  {progressStatus === SERVICE_STATUS.INPROGRESS &&
-                    changeField === 'scientificName' && (
-                      <strong id="scientificName">
+                {progressStatus === SERVICE_STATUS.INPROGRESS &&
+                    changeField === 'commonName' && (
+                      <strong id="commonName">
                         <ImageLoader
                           className="imgFirst"
                           name="spin.svg"
@@ -314,11 +293,15 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                       </strong>
                     )}
                   {progressStatus === SERVICE_STATUS.SUCCESS &&
-                    changeField === 'scientificName' && (
-                      <strong id="scientificName">
-                        <span className="autoHide">Saved</span>
+                    changeField === 'commonName' && (
+                      <strong id="commonName">
+                        <div className="autoHide">Saved</div>
                       </strong>
                     )}
+              </li>
+              <li>
+                <label htmlFor="scientificName">
+                  Scientific name                  
                 </label>
                 <span>
                   <input
@@ -329,13 +312,9 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                     onBlur={handleBlur}
                   />
                 </span>
-              </li>
-              <li>
-                <label htmlFor="family">
-                  Family
-                  {progressStatus === SERVICE_STATUS.INPROGRESS &&
-                    changeField === 'family' && (
-                      <strong id="family">
+                {progressStatus === SERVICE_STATUS.INPROGRESS &&
+                    changeField === 'scientificName' && (
+                      <strong id="scientificName">
                         <ImageLoader
                           className="imgFirst"
                           name="spin.svg"
@@ -345,11 +324,15 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                       </strong>
                     )}
                   {progressStatus === SERVICE_STATUS.SUCCESS &&
-                    changeField === 'family' && (
-                      <strong id="family">
-                        <span className="autoHide">Saved</span>
+                    changeField === 'scientificName' && (
+                      <strong id="scientificName">
+                        <div className="autoHide">Saved</div>
                       </strong>
                     )}
+              </li>
+              <li>
+                <label htmlFor="family">
+                  Family                  
                 </label>
                 <span>
                   <input
@@ -360,15 +343,9 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                     onBlur={handleBlur}
                   />
                 </span>
-              </li>
-            </ul>
-            <ul className="plantsSection colBig">
-              <li>
-                <label htmlFor="edibleUse">
-                  Edible uses
-                  {progressStatus === SERVICE_STATUS.INPROGRESS &&
-                    changeField === 'edibleUse' && (
-                      <strong id="edibleUse">
+                {progressStatus === SERVICE_STATUS.INPROGRESS &&
+                    changeField === 'family' && (
+                      <strong id="family">
                         <ImageLoader
                           className="imgFirst"
                           name="spin.svg"
@@ -378,11 +355,17 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                       </strong>
                     )}
                   {progressStatus === SERVICE_STATUS.SUCCESS &&
-                    changeField === 'edibleUse' && (
-                      <strong id="edibleUse">
-                        <span className="autoHide">Saved</span>
+                    changeField === 'family' && (
+                      <strong id="family">
+                        <div className="autoHide">Saved</div>
                       </strong>
                     )}
+              </li>
+            </ul>
+            <ul className="plantsSection colBig">
+              <li>
+                <label htmlFor="edibleUse">
+                  Edible uses                  
                 </label>
                 <span>
                   <input
@@ -393,13 +376,9 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                     onBlur={handleBlur}
                   />
                 </span>
-              </li>
-              <li>
-                <label htmlFor="edibleParts">
-                  Edible parts
-                  {progressStatus === SERVICE_STATUS.INPROGRESS &&
-                    changeField === 'edibleParts' && (
-                      <strong id="edibleParts">
+                {progressStatus === SERVICE_STATUS.INPROGRESS &&
+                    changeField === 'edibleUse' && (
+                      <strong id="edibleUse">
                         <ImageLoader
                           className="imgFirst"
                           name="spin.svg"
@@ -409,11 +388,15 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                       </strong>
                     )}
                   {progressStatus === SERVICE_STATUS.SUCCESS &&
-                    changeField === 'edibleParts' && (
-                      <strong id="edibleParts">
-                        <span className="autoHide">Saved</span>
+                    changeField === 'edibleUse' && (
+                      <strong id="edibleUse">
+                        <div className="autoHide">Saved</div>
                       </strong>
                     )}
+              </li>
+              <li>
+                <label htmlFor="edibleParts">
+                  Edible parts                  
                 </label>
                 <span>
                   <input
@@ -424,13 +407,9 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                     onBlur={handleBlur}
                   />
                 </span>
-              </li>
-              <li className="topAlign">
-                <label htmlFor="remarks">
-                  Remarks
-                  {progressStatus === SERVICE_STATUS.INPROGRESS &&
-                    changeField === 'remarks' && (
-                      <strong id="remarks">
+                {progressStatus === SERVICE_STATUS.INPROGRESS &&
+                    changeField === 'edibleParts' && (
+                      <strong id="edibleParts">
                         <ImageLoader
                           className="imgFirst"
                           name="spin.svg"
@@ -440,11 +419,15 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                       </strong>
                     )}
                   {progressStatus === SERVICE_STATUS.SUCCESS &&
-                    changeField === 'remarks' && (
-                      <strong id="remarks">
-                        <span className="autoHide">Saved</span>
+                    changeField === 'edibleParts' && (
+                      <strong id="edibleParts">
+                        <div className="autoHide">Saved</div>
                       </strong>
                     )}
+              </li>
+              <li className="topAlign">
+                <label htmlFor="remarks">
+                  Remarks                  
                 </label>
                 <span>
                   <textarea
@@ -454,11 +437,37 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                     onBlur={handleBlur}
                   ></textarea>
                 </span>
+                {progressStatus === SERVICE_STATUS.INPROGRESS &&
+                    changeField === 'remarks' && (
+                      <strong id="remarks">
+                        <ImageLoader
+                          className="imgFirst"
+                          name="spin.svg"
+                          alt=""
+                          title=""
+                        />
+                      </strong>
+                    )}
+                  {progressStatus === SERVICE_STATUS.SUCCESS &&
+                    changeField === 'remarks' && (
+                      <strong id="remarks">
+                        <div className="autoHide">Saved</div>
+                      </strong>
+                    )}
               </li>
               <li className="topAlign">
                 <label htmlFor="comment">
-                  Comment
-                  {progressStatus === SERVICE_STATUS.INPROGRESS &&
+                  Comment                  
+                </label>
+                <span>
+                  <textarea
+                    name="comment"
+                    value={plantsFormData.comment || ''}
+                    onChange={handleFormChange}
+                    onBlur={handleBlur}
+                  ></textarea>
+                </span>
+                {progressStatus === SERVICE_STATUS.INPROGRESS &&
                     changeField === 'comment' && (
                       <strong id="comment">
                         <ImageLoader
@@ -472,18 +481,9 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                   {progressStatus === SERVICE_STATUS.SUCCESS &&
                     changeField === 'comment' && (
                       <strong id="comment">
-                        <span className="autoHide">Saved</span>
+                        <div className="autoHide">Saved</div>
                       </strong>
                     )}
-                </label>
-                <span>
-                  <textarea
-                    name="comment"
-                    value={plantsFormData.comment || ''}
-                    onChange={handleFormChange}
-                    onBlur={handleBlur}
-                  ></textarea>
-                </span>
               </li>
             </ul>
           </div>

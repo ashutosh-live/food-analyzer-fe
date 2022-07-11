@@ -192,7 +192,34 @@
                 display: flex;
                 position: relative;
                 align-items: center;
-                margin-bottom: 25px;
+                margin-bottom:35px;
+                strong{
+                    width: 30px;
+                    height: 30px;
+                    margin-left: 6px;
+                    line-height: 18px;
+                    cursor: pointer;                            
+                    position: absolute;
+                    right: 0;
+                    top:-28px;
+                    img{
+                        width:100%;
+                    }
+                    .autoHide{
+                        opacity: 1;    
+                        animation: fadeIn 2s;
+                        animation-delay:1s;
+                        animation-fill-mode: forwards;
+                        color:#6EB724;
+                        line-height: 28px;                    
+                        right: 0;
+                        position: absolute;
+                    }
+                    @keyframes fadeIn {
+                        from { opacity: 1; }
+                        to { opacity: 0; }
+                    }
+                }
                 .tooltip-custom{
                     position: absolute;
                     right: 180px;
@@ -210,6 +237,7 @@
                     letter-spacing: 0;
                     line-height: 20px;
                     text-align: right;
+                    
                 }
 
                 span {
@@ -219,8 +247,7 @@
                     input[type="text"],
                     input[type="email"],
                     input[type="password"] {
-                        width: 100%;
-                        max-width: 321px;
+                        width: 100%;                        
                         height: 38px;
                         box-shadow: none;
                         -webkit-box-shadow: none;
@@ -262,8 +289,7 @@
                         -webkit-box-shadow: none;
                         -moz-box-shadow: none;
                         color: #73788E;
-                        font-size: 0.75rem;
-                        max-width: 555px;
+                        font-size: 0.75rem;                        
                         font-family: 'PT Sans';
                         font-weight: 700;
                         border-radius: 4px;
