@@ -910,6 +910,10 @@
                         &:focus::-ms-input-placeholder {
                             color: #73788E;
                         }
+                        &.disabledField{
+                            background:#efefef;
+                            border:1px solid #ccc;   
+                        }
                     }
 
                     textarea {

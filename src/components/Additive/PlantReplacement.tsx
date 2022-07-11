@@ -67,6 +67,14 @@ const PlantReplacement = ({
                 placeholder="Search ..."
                 value={selectedValue}
               />
+              <button className="closeBtn">
+                <ImageLoader
+                  className="img-fluid"
+                  name="close-icon.png"
+                  alt=""
+                  title=""
+                />
+              </button>
               <button>
                 <ImageLoader
                   className="imgFirst img-fluid"
