@@ -50,7 +50,10 @@ const AdditiveSynonyms = ({ additiveId }: AdditiveSynonymsProp) => {
 
   const handleToggle = () => {
     setShowAddSynonyms(!showAddSynonyms);
-    setSynonymFormData({});
+    setSynonymFormData({
+      ...synonymFormData,
+      ['language']: languagesLookUp[0].value,
+    });
     setSelectedLanguages([]);
     setAdditiveSynonymId(0);
   };
