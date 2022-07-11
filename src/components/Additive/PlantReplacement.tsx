@@ -51,6 +51,7 @@ const PlantReplacement = ({
     getPlantReplacementSuggestions(inputValue, functionalityId).then(
       (response) => response.data
     );
+
   return (
     <div className="row">
       <div className="additivesContanier plantsParts-container">

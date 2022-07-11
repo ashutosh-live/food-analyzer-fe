@@ -49,13 +49,20 @@ const SearchPlantReplacement = ({
     (state) => state.additiveDetail
   );
 
-  const handleRowClick = (rowItem: GridRow) => {
+  const handleSelectedRows = (rowItem: GridRow) => {
     const plantPart: any = rowItem.data?.plantPart?.value;
     setActiveRowId(rowItem.id);
     setExtractionID(0);
     setPlantFunctionalityId(+rowItem.id);
     dispatch(getPlantExtractionsByPlantPart(plantId, +plantPart));
   };
+  // const handleRowClick = (rowItem: GridRow) => {
+  //   const plantPart: any = rowItem.data?.plantPart?.value;
+  //   setActiveRowId(rowItem.id);
+  //   setExtractionID(0);
+  //   setPlantFunctionalityId(+rowItem.id);
+  //   dispatch(getPlantExtractionsByPlantPart(plantId, +plantPart));
+  // };
 
   const handleAddReplacement = () => {
     if (additiveId && plantFunctionalityId && extractionID) {
@@ -127,7 +134,8 @@ const SearchPlantReplacement = ({
                   ...(row.id === activeRowId ? { active: true } : {}),
                 })),
               }}
-              onRowClick={handleRowClick}
+              selectionType="radio"
+              onRowsSelect={handleSelectedRows}
             />
           </div>
         </div>

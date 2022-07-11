@@ -100,6 +100,7 @@ const DataGrid = ({
   filterOptionsMap = {}, // opt
   customColumns = {},
   selectedRowList,
+  selectionType,
   onAttrChange = () => {}, // opt: sort, search and filter handler (break it in core component), make page 0
   onExport,
   onRowsSelect, // Only one is possible, either onRowsSelect or onRowEdit
@@ -285,6 +286,7 @@ const DataGrid = ({
         headerList={headerList}
         rowList={rowList}
         stylesMap={stylesMap}
+        selectionType={selectionType}
         selectedRowList={selectedRowList}
         onRowsSelect={onRowsSelect}
         onRowEdit={onRowEdit}
