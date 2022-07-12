@@ -45,7 +45,8 @@ const PlantWrapper = () => {
     (state) => state.plantDetail
   );
   const authRoles = useAppSelector((state) => state.auth.userDetails?.roleIds);
-  if (!plantsData || !plantsData.commonName) return <NotFound />;
+  if (!plantsData || !plantsData.commonName)
+    return <NotFound homeUrl="/plants" />;
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
