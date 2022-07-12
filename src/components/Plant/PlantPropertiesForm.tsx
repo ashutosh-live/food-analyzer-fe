@@ -24,6 +24,7 @@ const PlantPropertiesForm = ({
   const { plantProps } = useAppSelector((state) => state.plantDetail);
   const progressStatus = useAppSelector((state) => state.plantDetail.status);
 
+  const [numberError, setNumberError] = useState('');
   const [activeTabPropId, setActiveTabPropId] = useState('');
   const [tabPropsValues, setTabPropsValues] = useState({
     ...(plantProps[tabID] || {}),
@@ -41,17 +42,33 @@ const PlantPropertiesForm = ({
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantProps]);
-
+  const handleValidation = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    ID: string,
+    Type: string,
+    Label: string
+  ) =>{
+    const {value} = event.currentTarget;
+    if(tabPropsValues[ID] != value && Type=="number" && (isNaN(Number(value)) && value !== "-" )){//if type is not number 
+        setNumberError(`${Label} only take numbers.`);
+        return;
+      }else{
+        setNumberError('');
+        handleChange(event,ID);
+      }
+  };
+  
   const handleChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     ID: string
   ) => {
-    if (tabPropsValues[ID] != event.currentTarget.value) {
+    const {value} = event.currentTarget;
+    if (tabPropsValues[ID] != value) {
       setChangeValue(true);
     }
     const updatedTabPropsValues = {
       ...tabPropsValues,
-      [ID]: event.currentTarget.value,
+      [ID]: value,
     };
     setTabPropsValues(updatedTabPropsValues);
   };
@@ -115,6 +132,23 @@ const PlantPropertiesForm = ({
                 ></textarea>
               )}
               {Type === 'number' && (
+                 <span>
+                  <input
+                    type="text"
+                    key={ID}
+                    name={DbName}
+                    value={tabPropsValues[ID] || ''}
+                    onChange={(e) => handleValidation(e, ID, Type, Label)}
+                    onBlur={(e) => handleBlur(e, ID)}
+                    readOnly={readOnly}
+                  ></input>
+                
+                    {numberError !=='' && (
+                      <p className="number-error-msz">{numberError}</p>
+                    )}
+                </span>
+              )}
+              {Type === 'pagination_number' && (
                 <ol className="pagination">
                   <li className="number">
                     <span>1</span>

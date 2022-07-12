@@ -3,7 +3,7 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     ID: 'meltingFreezingPoint',
     DbName: 'melting_freezing_point',
     Label: 'Melting Freezing Point',
-    Type: 'textarea',
+    Type: 'number',
   },
   {
     ID: 'boilingPoint',
