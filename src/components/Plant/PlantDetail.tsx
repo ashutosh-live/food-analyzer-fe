@@ -339,7 +339,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
                   )}
               </li>
               <li>
-                <label htmlFor="family">Family {progressStatus}</label>
+                <label htmlFor="family">Family</label>
                 <span>
                   <input
                     type="text"
