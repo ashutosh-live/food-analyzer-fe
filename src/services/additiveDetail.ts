@@ -210,9 +210,10 @@ export const getSynonyms = (additiveId: number) =>
     });
 export const updateSynonyms = (
   functionalityFormData: object,
+  additiveId: number,
   additiveSynonymId: number
 ) =>
-  fetcher(`/additives/synonyms/${additiveSynonymId}`, {
+  fetcher(`/additives/synonyms/${additiveId}/${additiveSynonymId}`, {
     method: 'PUT',
     body: JSON.stringify(functionalityFormData),
   })

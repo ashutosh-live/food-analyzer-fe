@@ -35,7 +35,8 @@ const AdditiveWrapper = () => {
   );
   const authRoles = useAppSelector((state) => state.auth.userDetails?.roleIds);
 
-  if (!additiveName || !additiveProps.additiveDetail) return <NotFound />;
+  if (!additiveName || !additiveProps.additiveDetail)
+    return <NotFound homeUrl="/additives" />;
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
