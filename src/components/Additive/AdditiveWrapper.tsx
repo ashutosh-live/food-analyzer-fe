@@ -14,6 +14,7 @@ import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import AdditiveSynonyms from './AdditiveSynonyms';
 import AdditiveLog from './AdditiveLog';
 import { ADDITIVE_LOG_PERMISSION } from '../../utils/constants';
+import NotFound from '../NotFound';
 
 const AdditiveWrapper = () => {
   const dispatch = useAppDispatch();
@@ -29,10 +30,12 @@ const AdditiveWrapper = () => {
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);
-  const { additiveFunctionality } = useAppSelector(
+  const { additiveName, additiveProps, additiveFunctionality } = useAppSelector(
     (state) => state.additiveDetail
   );
   const authRoles = useAppSelector((state) => state.auth.userDetails?.roleIds);
+
+  if (!additiveName || !additiveProps.additiveDetail) return <NotFound />;
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">

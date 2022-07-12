@@ -19,6 +19,7 @@ import {
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import PlantLog from './PlantLog';
 import { PLANT_LOG_PERMISSION } from '../../utils/constants';
+import NotFound from '../NotFound';
 
 const PlantWrapper = () => {
   const dispatch = useAppDispatch();
@@ -40,10 +41,11 @@ const PlantWrapper = () => {
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
-  const { plantFunctionalities, plantExtractions } = useAppSelector(
+  const { plantsData, plantFunctionalities, plantExtractions } = useAppSelector(
     (state) => state.plantDetail
   );
   const authRoles = useAppSelector((state) => state.auth.userDetails?.roleIds);
+  if (!plantsData || !plantsData.commonName) return <NotFound />;
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
