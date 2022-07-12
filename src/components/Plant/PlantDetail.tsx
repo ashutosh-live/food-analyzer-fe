@@ -19,6 +19,7 @@ import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import ConfirmModal from '../ConfirmModal';
 import { PLANT_MSG } from '../../utils/messages';
 import { PLANT_REQUIRED_IMAGES } from '../../utils/constants';
+import NotFound from '../NotFound';
 
 interface PlantDetailProps {
   plantId: number;
@@ -157,7 +158,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
     }
   };
 
-  if (!plantsData || !plantsData.commonName) return <div />;
+  if (!plantsData || !plantsData.commonName) return <NotFound />;
 
   return (
     <>
