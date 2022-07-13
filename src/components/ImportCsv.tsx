@@ -28,9 +28,6 @@ const ImportCsv = () => {
           const csvRows = csvOutput
             ?.slice(csvOutput.indexOf('\n') + 1)
             .split('\n');
-          console.log(csvOutput);
-          console.log(csvHeader);
-          console.log(csvRows);
           if (csvOutput) {
             navigate('/imported-data', {
               state: { file: file, csvHeader: csvHeader, csvRows: csvRows },
@@ -40,7 +37,7 @@ const ImportCsv = () => {
         reader.readAsText(inputFile);
       }, 50);
     } else {
-      setError('Please select a CSV file');
+      setError('Please select a CSV file ');
     }
   };
 

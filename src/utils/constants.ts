@@ -857,3 +857,63 @@ export const ADDITIVE_LOG_GRID_SETTINGS: GridSettings = {
     'taskComment',
   ],
 };
+export const IMPORT_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'import-data-grid',
+  dataGridClass: 'import-data-grid',
+  limit: LIMIT,
+  stylesMap: {
+    header_commonName: 'header-commonName',
+    header_scientificName: 'header-scientificName',
+    header_currentComment: 'header-currentComment',
+    header_assignedTo: 'header-assignedTo',
+    header_lastUpdatedBy: 'header-lastUpdatedBy',
+  },
+  gridHeaderMap: {
+    commonName: {
+      label: 'Common Name',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    scientificName: {
+      label: 'Scientific Name',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    family: {
+      label: 'Family',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    edibleUses: {
+      label: 'Edible Uses',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    edibleParts: {
+      label: 'Edible Parts',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    remarks: {
+      label: 'Remarks',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    comment: {
+      label: 'Comment',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+  },
+  headerKeyList: [
+    'commonName',
+    'scientificName',
+    'family',
+    'edibleUses',
+    'edibleParts',
+    'remarks',
+    'comment',
+  ],
+};
+export const IMPORT_PLANT_HEADER = [
+  'Common Name',
+  'Scientific Name',
+  'Family',
+  'Edible Uses',
+  'Edible Parts',
+  'Remarks',
+  'Comment',
+];

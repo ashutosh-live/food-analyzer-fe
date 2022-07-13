@@ -1,9 +1,60 @@
 import { useLocation } from 'react-router-dom';
+import { IMPORT_GRID_SETTINGS, IMPORT_PLANT_HEADER } from '../utils/constants';
+import DataGrid from './DataGrid';
 
 const ImportedData = () => {
   const { state } = useLocation();
   const { file, csvHeader, csvRows } = state;
-  //   const headerKeys = Object.keys(Object.assign({}, ...array));
+
+  const checkHeader = () => {
+    csvHeader.map((header: string, index: number) => {
+      if (header != IMPORT_PLANT_HEADER[index]) {
+        console.log(IMPORT_PLANT_HEADER[index] + ' not same header ' + header);
+      }
+    });
+  };
+  checkHeader();
+  const mapRowData = () => {
+    const arr = [];
+    csvRows.map((item: string, index: number) => {
+      const rowData = item.split(',');
+      const rowObj = {
+        id: index + 1,
+        data: {
+          commonName: {
+            label: rowData[0],
+          },
+          scientificName: {
+            label: rowData[1],
+          },
+          family: {
+            label: rowData[2],
+          },
+          edibleUses: {
+            label: rowData[3],
+          },
+          edibleParts: {
+            label: rowData[4],
+          },
+          remarks: {
+            label: rowData[5],
+          },
+          comment: {
+            label: rowData[6],
+          },
+        },
+      };
+      arr.push(rowObj);
+    });
+    return arr;
+  };
+
+  const importGridData = {
+    page: 0,
+    totalResultCount: csvRows.length,
+    rowList: mapRowData(),
+  };
+
   return (
     <>
       <section className="middle-wrapper">
@@ -15,41 +66,20 @@ const ImportedData = () => {
               </div>
             </div>
           </div>
-          {/* <DataGrid
+          <DataGrid
             dataGridSettings={{
-              ...PLANT_GRID_SETTINGS,
-              headerKeyList: computeHeaders(PLANT_GRID_SETTINGS, authRoles),
-              filterList: computeFilters(PLANT_GRID_SETTINGS, authRoles),
-              dataGridClass: TASK_EDIT_PERMISSION.some((v) =>
-                authRoles?.includes(v)
-              )
-                ? 'plant-dashboard-data-grid-admin'
-                : 'plant-dashboard-data-grid',
+              ...IMPORT_GRID_SETTINGS,
             }}
             gridData={{
-              ...plantsGridData,
-              totalResultCount: plantsGridData.totalResultCount,
-              page: plantsGridData.page - 1,
+              ...importGridData,
+              totalResultCount: importGridData.totalResultCount,
+              page: importGridData.page - 1,
             }}
-            filterOptionsMap={plantsGridFilterOptions}
-            onAttrChange={handleGridAttrChange}
-            selectedRowList={selectedRowList}
-            selectionType="checkbox"
-            onRowsSelect={
-              TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v))
-                ? handleSelectedRows
-                : ''
-            }
-            onRowClick={handleRowClick}
-            customColumns={{
-              assignedTo: UserDateCell,
-              lastUpdatedBy: UserDateCell,
-            }}
-          /> */}
+          />
         </div>
       </section>
       <div>
-        <table>
+        {/* <table>
           <thead>
             <tr key={'header'}>
               {csvHeader.map((key) => (
@@ -68,7 +98,7 @@ const ImportedData = () => {
               const list = (
                 <tr style={{ border: '1px solid grey' }} key={rowData[0]}>
                   {rowData.map((val) => (
-                    <td style={{ borderWidth: '1px' }} key={rowData[0]}>
+                    <td style={{ borderWidth: '1px' }} key={val}>
                       {val}
                     </td>
                   ))}
@@ -77,7 +107,7 @@ const ImportedData = () => {
               return list;
             })}
           </tbody>
-        </table>
+        </table> */}
       </div>
     </>
   );
