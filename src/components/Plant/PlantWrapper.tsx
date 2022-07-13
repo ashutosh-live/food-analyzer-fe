@@ -41,12 +41,10 @@ const PlantWrapper = () => {
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
-  const { plantsData, plantFunctionalities, plantExtractions } = useAppSelector(
+  const { plantFunctionalities, plantExtractions } = useAppSelector(
     (state) => state.plantDetail
   );
   const authRoles = useAppSelector((state) => state.auth.userDetails?.roleIds);
-  if (!plantsData || !plantsData.commonName)
-    return <NotFound homeUrl="/plants" />;
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
