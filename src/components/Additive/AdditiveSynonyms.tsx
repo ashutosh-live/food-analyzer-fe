@@ -110,7 +110,7 @@ const AdditiveSynonyms = ({ additiveId }: AdditiveSynonymsProp) => {
   const handleUpdateSynonyms = () => {
     if (!synonymsError && !langaugeError && additiveSynonymId) {
       dispatch(
-        updateSynonyms(synonymFormData, additiveSynonymId, () => {
+        updateSynonyms(synonymFormData, additiveId, additiveSynonymId, () => {
           dispatch(getSynonyms(additiveId));
           handleToggle();
           setSynonymsError('');

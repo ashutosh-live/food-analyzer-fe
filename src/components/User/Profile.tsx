@@ -17,7 +17,9 @@ const Profile = () => {
   const dispatch = useAppDispatch();
   const userDetails = useAppSelector((state) => state.auth.userDetails);
   const profileStatus = useAppSelector((state) => state.auth.profileStatus);
-
+  const authUserId = useAppSelector((state) =>
+      state.auth.userDetails?.id != undefined ? state.auth.userDetails?.id : 0
+  );
   const [showAvatarBar, setShowAvatarBar] = useState(false);
   const [currentAvatar, setCurrentAvatar] = useState(
     userDetails?.avatar || 'no-image.png'
@@ -130,7 +132,7 @@ const Profile = () => {
     ) {
       return false;
     }
-    dispatch(updateProfile(inputProfile));
+    dispatch(updateProfile(inputProfile, authUserId));
   };
 
   const avatarList = useMemo(() => {
@@ -159,7 +161,7 @@ const Profile = () => {
       currentAvatar !== userDetails?.avatar
     ) {
       const updateDetails = { avatar: currentAvatar };
-      dispatch(updateProfile(updateDetails));
+      dispatch(updateProfile(updateDetails, authUserId));
     }
     // Update the document title using the browser API
     // eslint-disable-next-line react-hooks/exhaustive-deps

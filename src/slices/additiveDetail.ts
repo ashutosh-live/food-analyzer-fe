@@ -440,6 +440,7 @@ export const getSynonyms =
 export const updateSynonyms =
   (
     synonymFormData: { language: object | number; synonyms: string },
+    additiveId: number,
     additiveSynonymId: number,
     callback: VoidFunction
   ) =>
@@ -458,6 +459,7 @@ export const updateSynonyms =
     }
     const response = await AdditiveDetailService.updateSynonyms(
       synonymData,
+      additiveId,
       additiveSynonymId
     );
     if (!response.status) {

@@ -30,12 +30,11 @@ const AdditiveWrapper = () => {
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);
-  const { additiveName, additiveProps, additiveFunctionality } = useAppSelector(
+  const { additiveFunctionality } = useAppSelector(
     (state) => state.additiveDetail
   );
   const authRoles = useAppSelector((state) => state.auth.userDetails?.roleIds);
 
-  if (!additiveName || !additiveProps.additiveDetail) return <NotFound />;
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
