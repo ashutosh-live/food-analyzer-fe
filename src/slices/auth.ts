@@ -4,7 +4,7 @@ import type { RootState, AppDispatch } from '../store';
 import * as AuthService from '../services/auth';
 
 import { SERVICE_STATUS } from '../utils/types';
-import { notifyError, notifySuccess, toastNotifyError, toastNotifySucess } from './toast';
+import { toastNotifyError, toastNotifySucess } from './toast';
 
 interface UserDetails {
   email?: string;
