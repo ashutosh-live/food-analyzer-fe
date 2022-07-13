@@ -4,7 +4,7 @@ import type { RootState, AppDispatch } from '../store';
 import * as AuthService from '../services/auth';
 
 import { SERVICE_STATUS } from '../utils/types';
-import { notifyError, notifySuccess } from './toast';
+import { toastNotifyError, toastNotifySucess } from './toast';
 
 interface UserDetails {
   email?: string;
@@ -14,7 +14,7 @@ interface UserDetails {
   phone?: string;
   address?: string;
   avatar?: string;
-  roleIds: number[];
+  roleIds?: number[];
   token?: string;
 }
 
@@ -70,22 +70,16 @@ export const authSlice = createSlice({
       state.profileStatus = SERVICE_STATUS.INPROGRESS;
     },
     profileUpdateFailed: (state) => {
+      state.profileStatus = SERVICE_STATUS.FAILED;
+    },
+    profileUpdateSucceded: (state) => {
       state.profileStatus = SERVICE_STATUS.SUCCESS;
     },
-    profileUpdateSucceeded: (
+    getUpdatedAuthProfileSucceded: (
       state,
       action: PayloadAction<UserDetails | null>
     ) => {
-      const prevState = JSON.parse(JSON.stringify(state.userDetails));
-      const user = action.payload;
-      const updatedUserDetails = {
-        ...prevState,
-        firstName: user?.firstName || prevState.firstName,
-        lastName: user?.lastName || prevState.lastName,
-        phone: user?.phone || prevState.phone,
-        address: user?.address || prevState.address,
-        avatar: user?.avatar || prevState.avatar,
-      };
+      const updatedUserDetails = { ...state.userDetails, ...action.payload };
       state.profileStatus = SERVICE_STATUS.SUCCESS;
       state.userDetails = updatedUserDetails;
     },
@@ -99,8 +93,9 @@ export const {
   loginSucceeded,
   loginInProgress,
   profileUpdateInProgress,
-  profileUpdateSucceeded,
   profileUpdateFailed,
+  profileUpdateSucceded,
+  getUpdatedAuthProfileSucceded,
 } = authSlice.actions;
 
 // The function below is called a thunk and allows us to perform async logic. It
@@ -120,16 +115,30 @@ export const login =
     }
   };
 
-export const updateProfile =
-  (updateDetails: UserDetails) => async (dispatch: AppDispatch) => {
+  export const updateProfile =
+    (updateDetails: UserDetails, authUserId: number) =>
+    async (dispatch: AppDispatch) => {
     dispatch(profileUpdateInProgress());
     const response = await AuthService.updateProfile(updateDetails);
     if (!response.status) {
       dispatch(profileUpdateFailed());
-      dispatch(notifyError(response.data[0].msg));
+      dispatch(toastNotifyError(response.data[0].msg));
     } else {
-      dispatch(profileUpdateSucceeded(updateDetails));
-      dispatch(notifySuccess(response.message));
+      dispatch(profileUpdateSucceded());
+      dispatch(getUpdatedAuthProfile(authUserId));
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
+
+export const getUpdatedAuthProfile =
+  (authUserId: number) => async (dispatch: AppDispatch) => {
+    dispatch(profileUpdateInProgress());
+    const response = await AuthService.getAuthUserDetails(authUserId);
+    if (!response.status) {
+      dispatch(toastNotifyError(response.message));
+      dispatch(profileUpdateFailed());
+    } else {
+      dispatch(getUpdatedAuthProfileSucceded(response.data));
     }
   };
 
