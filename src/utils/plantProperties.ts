@@ -144,6 +144,12 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'number',
   },
   {
+    ID: 'emulsion_ability',
+    DbName: 'emulsion_ability',
+    Label: 'Emulsion ability',
+    Type: 'number',
+  },
+  {
     ID: 'foam_ability',
     DbName: 'foam_ability',
     Label: 'Foam Stability',
