@@ -48,3 +48,8 @@ export const ADDITIVE_MSG = {
   NOT_START_WITH_NUMBER: 'Synonym should not start with number',
   NOT_CONTAIN_SPECIAL_CHAR: 'Synonym should not contain special character',
 };
+
+export const PLANT_PROP_MSG = {
+  NUMBER: ' can only be number',
+  DECIMAL: ' can only be negative/positive upto 2 decimal places',
+};

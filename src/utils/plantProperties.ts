@@ -3,7 +3,7 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     ID: 'meltingFreezingPoint',
     DbName: 'melting_freezing_point',
     Label: 'Melting Freezing Point',
-    Type: 'number',
+    Type: 'decimalNegativePositive',
   },
   {
     ID: 'boilingPoint',
@@ -129,6 +129,48 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     ID: 'impact',
     DbName: 'impact',
     Label: 'Impact',
+    Type: 'number',
+  },
+  {
+    ID: 'antioxidant_acitivity',
+    DbName: 'antioxidant_acitivity',
+    Label: 'Antioxidant Acitivity',
+    Type: 'number',
+  },
+  {
+    ID: 'emulsion_stability',
+    DbName: 'emulsion_stability',
+    Label: 'Emulsion Stability',
+    Type: 'number',
+  },
+  {
+    ID: 'foam_ability',
+    DbName: 'foam_ability',
+    Label: 'Foam Stability',
+    Type: 'number',
+  },
+  {
+    ID: 'foam_capacity',
+    DbName: 'foam_capacity',
+    Label: 'Foam Capacity',
+    Type: 'number',
+  },
+  {
+    ID: 'water_holding_capacity',
+    DbName: 'water_holding_capacity',
+    Label: 'Water Holding Capacity',
+    Type: 'number',
+  },
+  {
+    ID: 'oil_holding_capacity',
+    DbName: 'oil_holding_capacity',
+    Label: 'Oil Holding Capacity',
+    Type: 'number',
+  },
+  {
+    ID: 'least_gelation_concentration',
+    DbName: 'least_gelation_concentration',
+    Label: 'Least Gelation Concentration',
     Type: 'number',
   },
   {

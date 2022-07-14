@@ -3,7 +3,12 @@ import { Link } from 'react-router-dom';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { getTabPropsValues, updatePlantProp } from '../../slices/plantDetail';
+import { PLANT_PROP_MSG } from '../../utils/messages';
 import { SERVICE_STATUS } from '../../utils/types';
+import {
+  validateNegativePostive,
+  validateNumber,
+} from '../../utils/validation';
 import ImageLoader from './../ImageLoader';
 interface TabPaneProps {
   tabID: string;
@@ -24,12 +29,12 @@ const PlantPropertiesForm = ({
   const { plantProps } = useAppSelector((state) => state.plantDetail);
   const progressStatus = useAppSelector((state) => state.plantDetail.status);
 
-  const [numberError, setNumberError] = useState('');
   const [activeTabPropId, setActiveTabPropId] = useState('');
   const [tabPropsValues, setTabPropsValues] = useState({
     ...(plantProps[tabID] || {}),
   });
   const [changeValue, setChangeValue] = useState(false);
+  const [fieldValidation, setFieldValidaton] = useState(false);
   useEffect(() => {
     if (plantExtractionId)
       dispatch(getTabPropsValues(tabID, dataID, plantExtractionId));
@@ -42,31 +47,30 @@ const PlantPropertiesForm = ({
     });
     // eslint-disable`-next-line react-hooks/exhaustive-deps
   }, [plantProps]);
-  const handleValidation = (
-    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement >,
-    ID: string,
-    Type: string,
-    Label: string
-  ) =>{
 
-    const {value} = event.currentTarget;
-    if(tabPropsValues[ID] != value && Type=="number" && (isNaN(Number(value)) && value !== "-" )){//if type is not number 
-        event.currentTarget.nextElementSibling.innerHTML = `${Label} only take numbers.`
-        return;
-      }else{
-        event.currentTarget.nextElementSibling.innerHTML = ``
-        handleChange(event,ID);
-      }
-  };
-  
   const handleChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-    ID: string
+    ID: string,
+    Type: string
   ) => {
-    const {value} = event.currentTarget;
+    const { value } = event.currentTarget;
     if (tabPropsValues[ID] != value) {
       setChangeValue(true);
+      setFieldValidaton(true);
     }
+    if (
+      value != '' &&
+      Type === 'decimalNegativePositive' &&
+      !validateNegativePostive(value)
+    ) {
+      setActiveTabPropId(ID);
+      setFieldValidaton(false);
+    }
+    if (value != '' && Type === 'number' && !validateNumber(value)) {
+      setActiveTabPropId(ID);
+      setFieldValidaton(false);
+    }
+
     const updatedTabPropsValues = {
       ...tabPropsValues,
       [ID]: value,
@@ -78,7 +82,7 @@ const PlantPropertiesForm = ({
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     ID: string
   ) => {
-    if (changeValue) {
+    if (changeValue && fieldValidation) {
       setChangeValue(false);
       setActiveTabPropId(ID);
       dispatch(
@@ -127,23 +131,30 @@ const PlantPropertiesForm = ({
                   key={ID}
                   name={DbName}
                   value={tabPropsValues[ID] || ''}
-                  onChange={(e) => handleChange(e, ID)}
+                  onChange={(e) => handleChange(e, ID, Type)}
                   onBlur={(e) => handleBlur(e, ID)}
                   readOnly={readOnly}
                 ></textarea>
               )}
-              {Type === 'number' && (
-                 <span>
+              {(Type === 'number' || 'decimalNegativePositive') && (
+                <span>
                   <input
                     type="text"
                     key={ID}
                     name={DbName}
                     value={tabPropsValues[ID] || ''}
-                    onChange={(e) => handleValidation(e, ID, Type, Label)}
+                    onChange={(e) => handleChange(e, ID, Type)}
                     onBlur={(e) => handleBlur(e, ID)}
                     readOnly={readOnly}
                   ></input>
-                      <p className="number-error-msz" >{numberError}</p>                  
+                  {activeTabPropId === ID && !fieldValidation && (
+                    <p className="number-error-msz">
+                      {Label}
+                      {Type === 'number'
+                        ? PLANT_PROP_MSG.NUMBER
+                        : PLANT_PROP_MSG.DECIMAL}
+                    </p>
+                  )}
                 </span>
               )}
               {Type === 'pagination_number' && (

@@ -125,3 +125,15 @@ export const validateSynonym = (value: string) => {
 
   return { synonymError, isValidSynonym };
 };
+
+export const validateNegativePostive = (value: string) => {
+  const negativePositiveRegex = /^-?\d*\.\d{1,2}$/;
+  value = value && value.trim();
+  return negativePositiveRegex.test(value);
+};
+
+export const validateNumber = (value: string) => {
+  const numberRegex = /^\d+$/;
+  value = value && value.trim();
+  return numberRegex.test(value);
+};
