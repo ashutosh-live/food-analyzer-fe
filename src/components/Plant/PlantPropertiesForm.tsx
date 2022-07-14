@@ -6,6 +6,7 @@ import { getTabPropsValues, updatePlantProp } from '../../slices/plantDetail';
 import { PLANT_PROP_MSG } from '../../utils/messages';
 import { SERVICE_STATUS } from '../../utils/types';
 import {
+  validatePlantProp,
   validateNegativePostive,
   validateNumber,
 } from '../../utils/validation';
@@ -34,7 +35,7 @@ const PlantPropertiesForm = ({
     ...(plantProps[tabID] || {}),
   });
   const [changeValue, setChangeValue] = useState(false);
-  const [fieldValidation, setFieldValidaton] = useState(false);
+  const [isFieldValidate, setIsFieldValidate] = useState(false);
   useEffect(() => {
     if (plantExtractionId)
       dispatch(getTabPropsValues(tabID, dataID, plantExtractionId));
@@ -56,21 +57,12 @@ const PlantPropertiesForm = ({
     const { value } = event.currentTarget;
     if (tabPropsValues[ID] != value) {
       setChangeValue(true);
-      setFieldValidaton(true);
+      setIsFieldValidate(true);
     }
-    if (
-      value != '' &&
-      Type === 'decimalNegativePositive' &&
-      !validateNegativePostive(value)
-    ) {
+    if (value != '' && !validatePlantProp(value, Type)) {
       setActiveTabPropId(ID);
-      setFieldValidaton(false);
+      setIsFieldValidate(false);
     }
-    if (value != '' && Type === 'number' && !validateNumber(value)) {
-      setActiveTabPropId(ID);
-      setFieldValidaton(false);
-    }
-
     const updatedTabPropsValues = {
       ...tabPropsValues,
       [ID]: value,
@@ -147,7 +139,7 @@ const PlantPropertiesForm = ({
                     onBlur={(e) => handleBlur(e, ID)}
                     readOnly={readOnly}
                   ></input>
-                  {activeTabPropId === ID && !fieldValidation && (
+                  {activeTabPropId === ID && !isFieldValidate && (
                     <p className="number-error-msz">
                       {Label}
                       {Type === 'number'

@@ -126,14 +126,13 @@ export const validateSynonym = (value: string) => {
   return { synonymError, isValidSynonym };
 };
 
-export const validateNegativePostive = (value: string) => {
+export const validatePlantProp = (value: string, type: string) => {
   const negativePositiveRegex = /^-?\d*\.\d{1,2}$/;
-  value = value && value.trim();
-  return negativePositiveRegex.test(value);
-};
-
-export const validateNumber = (value: string) => {
   const numberRegex = /^\d+$/;
   value = value && value.trim();
-  return numberRegex.test(value);
+  if (type === 'number') {
+    return numberRegex.test(value);
+  } else if (type === 'decimalNegativePositive') {
+    return negativePositiveRegex.test(value);
+  }
 };
