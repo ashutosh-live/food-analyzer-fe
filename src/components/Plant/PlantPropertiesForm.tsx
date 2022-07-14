@@ -5,11 +5,7 @@ import { useAppDispatch, useAppSelector } from '../../hooks';
 import { getTabPropsValues, updatePlantProp } from '../../slices/plantDetail';
 import { PLANT_PROP_MSG } from '../../utils/messages';
 import { SERVICE_STATUS } from '../../utils/types';
-import {
-  validatePlantProp,
-  validateNegativePostive,
-  validateNumber,
-} from '../../utils/validation';
+import { validatePlantProp } from '../../utils/validation';
 import ImageLoader from './../ImageLoader';
 interface TabPaneProps {
   tabID: string;
@@ -28,7 +24,9 @@ const PlantPropertiesForm = ({
 }: TabPaneProps) => {
   const dispatch = useAppDispatch();
   const { plantProps } = useAppSelector((state) => state.plantDetail);
-  const progressStatus = useAppSelector((state) => state.plantDetail.status);
+  const progressStatus = useAppSelector(
+    (state) => state.plantDetail.updatePropertyStatus
+  );
 
   const [activeTabPropId, setActiveTabPropId] = useState('');
   const [tabPropsValues, setTabPropsValues] = useState({
@@ -46,8 +44,8 @@ const PlantPropertiesForm = ({
     setTabPropsValues({
       ...(plantProps[tabID] || {}),
     });
-    // eslint-disable`-next-line react-hooks/exhaustive-deps
-  }, [plantProps]);
+    setChangeValue(false);
+  }, [plantProps, tabID]);
 
   const handleChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -65,7 +63,7 @@ const PlantPropertiesForm = ({
     }
     const updatedTabPropsValues = {
       ...tabPropsValues,
-      [ID]: value,
+      [ID]: event.currentTarget.value,
     };
     setTabPropsValues(updatedTabPropsValues);
   };
@@ -74,8 +72,9 @@ const PlantPropertiesForm = ({
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     ID: string
   ) => {
-    if (changeValue && fieldValidation) {
+    if (changeValue && isFieldValidate) {
       setChangeValue(false);
+      setIsFieldValidate(true);
       setActiveTabPropId(ID);
       dispatch(
         updatePlantProp(

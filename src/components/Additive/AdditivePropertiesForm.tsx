@@ -25,7 +25,9 @@ const AdditivePropertiesForm = ({
   const dispatch = useAppDispatch();
   const { additiveProps } = useAppSelector((state) => state.additiveDetail);
 
-  const progressStatus = useAppSelector((state) => state.additiveDetail.status);
+  const progressStatus = useAppSelector(
+    (state) => state.additiveDetail.updatePropertyStatus
+  );
 
   const [activeTabPropId, setActiveTabPropId] = useState('');
   const [activeTabPropError, setActiveTabPropError] = useState(false);
@@ -44,6 +46,7 @@ const AdditivePropertiesForm = ({
     setTabPropsValues({
       ...(additiveProps[tabID] || {}),
     });
+    setChangeValue(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveProps]);
 
@@ -51,7 +54,11 @@ const AdditivePropertiesForm = ({
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     ID: string
   ) => {
-    tabPropsValues[ID] != event.currentTarget.value ? setChangeValue(true) : '';
+    const { value } = event.currentTarget;
+    if (tabPropsValues[ID] != value) {
+      setChangeValue(true);
+    }
+
     const updatedTabPropsValues = {
       ...tabPropsValues,
       [ID]: event.currentTarget.value,
@@ -99,7 +106,7 @@ const AdditivePropertiesForm = ({
             return (
               <li key={ID}>
                 <label htmlFor={ID}>
-                  {`${Label}${Required ? ' *' : ''}`}
+                  {`${Label}${Required ? ' *' : ''}`} {progressStatus}
                   {progressStatus === SERVICE_STATUS.INPROGRESS &&
                     activeTabPropId === ID &&
                     !activeTabPropError && (
