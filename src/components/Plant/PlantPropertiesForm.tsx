@@ -40,20 +40,21 @@ const PlantPropertiesForm = ({
     setTabPropsValues({
       ...(plantProps[tabID] || {}),
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable`-next-line react-hooks/exhaustive-deps
   }, [plantProps]);
   const handleValidation = (
-    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement >,
     ID: string,
     Type: string,
     Label: string
   ) =>{
+
     const {value} = event.currentTarget;
     if(tabPropsValues[ID] != value && Type=="number" && (isNaN(Number(value)) && value !== "-" )){//if type is not number 
-        setNumberError(`${Label} only take numbers.`);
+        event.currentTarget.nextElementSibling.innerHTML = `${Label} only take numbers.`
         return;
       }else{
-        setNumberError('');
+        event.currentTarget.nextElementSibling.innerHTML = ``
         handleChange(event,ID);
       }
   };
@@ -142,10 +143,7 @@ const PlantPropertiesForm = ({
                     onBlur={(e) => handleBlur(e, ID)}
                     readOnly={readOnly}
                   ></input>
-                
-                    {numberError !=='' && (
-                      <p className="number-error-msz">{numberError}</p>
-                    )}
+                      <p className="number-error-msz" >{numberError}</p>                  
                 </span>
               )}
               {Type === 'pagination_number' && (
