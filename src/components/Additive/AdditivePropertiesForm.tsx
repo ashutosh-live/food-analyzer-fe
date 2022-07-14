@@ -9,7 +9,7 @@ import {
 } from '../../slices/additiveDetail';
 import { ADDITIVE_MSG, PROP_MSG } from '../../utils/messages';
 import { ComponentProps, SERVICE_STATUS } from '../../utils/types';
-import { validateProperty,  } from '../../utils/validation';
+import { validateProperty } from '../../utils/validation';
 import ImageLoader from '../ImageLoader';
 
 interface AdditivePropertiesFormProps {
