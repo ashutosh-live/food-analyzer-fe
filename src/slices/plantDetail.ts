@@ -14,8 +14,6 @@ import {
 } from '../utils/types';
 import { toastNotifySucess, toastNotifyError } from './toast';
 
-//import { PhysicoChemical } from '../utils/plantProperties';
-
 // Define a type for the slice state
 interface PlantDetail {
   status: SERVICE_STATUS;
@@ -208,12 +206,12 @@ export const plantDetailSlice = createSlice({
       state.plantsData.plantsImages = action.payload;
     },
     // Get Plant Properties
-    plantPropertySucceeded: (state) => {
+    updatePlantPropertySucceeded: (state) => {
       state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
-      state.updatePropertyStatus = SERVICE_STATUS.IDLE;
+      state.updatePropertyStatus = SERVICE_STATUS.SUCCESS;
     },
-    plantPropertyFailed: (state, action: PayloadAction<string>) => {
+    updatePlantPropertyFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
@@ -262,6 +260,7 @@ export const plantDetailSlice = createSlice({
       state.errorMsg = '';
       state.plantProps = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
+      state.updatePropertyStatus = SERVICE_STATUS.IDLE;
     },
     getPlantActivityLogsFailed: (state, action) => {
       state.errorMsg = action.payload;
@@ -299,8 +298,8 @@ export const {
   getPropsValueFailed,
   deletePlantImagesSucceeded,
   deletePlantImagesFailed,
-  plantPropertySucceeded,
-  plantPropertyFailed,
+  updatePlantPropertySucceeded,
+  updatePlantPropertyFailed,
   getPlantPartsLookUpFailed,
   getPlantPartsLookUpSucceeded,
   getSourceLookUpFailed,
@@ -603,10 +602,10 @@ export const updatePlantProp =
       propertyValue
     );
     if (!response.status) {
-      dispatch(plantPropertyFailed(response.message));
+      dispatch(updatePlantPropertyFailed(response.message));
       dispatch(toastNotifyError(response.message, response.data));
     } else {
-      dispatch(plantPropertySucceeded());
+      dispatch(updatePlantPropertySucceeded());
       callback();
     }
   };

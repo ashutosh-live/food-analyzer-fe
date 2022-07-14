@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { getTabPropsValues, updatePlantProp } from '../../slices/plantDetail';
-import { PLANT_PROP_MSG } from '../../utils/messages';
+import { PROP_MSG } from '../../utils/messages';
 import { SERVICE_STATUS } from '../../utils/types';
-import { validatePlantProp } from '../../utils/validation';
+import { validateProperty } from '../../utils/validation';
 import ImageLoader from './../ImageLoader';
 interface TabPaneProps {
   tabID: string;
@@ -57,7 +57,7 @@ const PlantPropertiesForm = ({
       setChangeValue(true);
       setIsFieldValidate(true);
     }
-    if (value != '' && !validatePlantProp(value, Type)) {
+    if (value != '' && !validateProperty(value, Type)) {
       setActiveTabPropId(ID);
       setIsFieldValidate(false);
     }
@@ -141,9 +141,7 @@ const PlantPropertiesForm = ({
                   {activeTabPropId === ID && !isFieldValidate && (
                     <p className="number-error-msz">
                       {Label}
-                      {Type === 'number'
-                        ? PLANT_PROP_MSG.NUMBER
-                        : PLANT_PROP_MSG.DECIMAL}
+                      {Type === 'number' ? PROP_MSG.NUMBER : PROP_MSG.DECIMAL}
                     </p>
                   )}
                 </span>

@@ -4,7 +4,7 @@ import './App.scss';
 
 import { Routes, Route, Navigate } from 'react-router-dom';
 
-import { AdminLayout, BaseLayout, PrivateLayout } from './components/Layouts';
+import { BaseLayout, PrivateLayout } from './components/Layouts';
 import LogIn from './components/User/LogIn';
 import ForgotPassword from './components/User/ForgotPassword';
 import NotFound from './components/NotFound';

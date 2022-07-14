@@ -126,7 +126,7 @@ export const validateSynonym = (value: string) => {
   return { synonymError, isValidSynonym };
 };
 
-export const validatePlantProp = (value: string, type: string) => {
+export const validateProperty = (value: string, type: string) => {
   const negativePositiveRegex = /^-?\d*\.\d{1,2}$/;
   const numberRegex = /^\d+$/;
   value = value && value.trim();
@@ -135,4 +135,22 @@ export const validatePlantProp = (value: string, type: string) => {
   } else if (type === 'decimalNegativePositive') {
     return negativePositiveRegex.test(value);
   }
+};
+
+export const validateAdditiveName = (value: string) => {
+  const additiveRegex = /^[a-zA-Z0-9\s]*$/;
+  const notNumberRegex = /^[0-9].*$/;
+  value = value && value.trim();
+  let additiveError = '';
+  let isValidAdditiveName = false;
+  if (!value) {
+    additiveError = ADDITIVE_MSG.ENTER_ADD_NAME;
+  } else if (notNumberRegex.test(value)) {
+    additiveError = ADDITIVE_MSG.ADDITIVE_NOT_START_WITH_NUMBER;
+  } else if (!additiveRegex.test(value)) {
+    additiveError = ADDITIVE_MSG.ADDITIVE_NOT_CONTAIN_SPECIAL_CHAR;
+  } else {
+    isValidAdditiveName = true;
+  }
+  return { additiveError, isValidAdditiveName };
 };

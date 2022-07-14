@@ -47,9 +47,12 @@ export const ADDITIVE_MSG = {
   SELECT_LANGUAGE: 'Please select the language',
   NOT_START_WITH_NUMBER: 'Synonym should not start with number',
   NOT_CONTAIN_SPECIAL_CHAR: 'Synonym should not contain special character',
+  ADDITIVE_NOT_START_WITH_NUMBER: 'Synonym should not start with number',
+  ADDITIVE_NOT_CONTAIN_SPECIAL_CHAR:
+    'Synonym should not contain special character',
 };
 
-export const PLANT_PROP_MSG = {
+export const PROP_MSG = {
   NUMBER: ' can only be number',
   DECIMAL: ' can only be negative/positive upto 2 decimal places',
 };
