@@ -14,8 +14,6 @@ import {
 } from '../utils/types';
 import { toastNotifySucess, toastNotifyError } from './toast';
 
-//import { PhysicoChemical } from '../utils/plantProperties';
-
 // Define a type for the slice state
 interface PlantDetail {
   status: SERVICE_STATUS;
@@ -28,8 +26,11 @@ interface PlantDetail {
   plantPartsLookUp: LookUp[];
   plantFormsLookUp: LookUp[];
   sourceLookup: LookUp[];
-  plantProps: object;
+  plantProps: {
+    [key: string]: object;
+  };
   plantLog: GridData;
+  updatePropertyStatus: SERVICE_STATUS;
 }
 
 // Define the initial state using that type
@@ -46,6 +47,7 @@ const initialState: PlantDetail = {
   sourceLookup: [],
   plantProps: {},
   plantLog: {},
+  updatePropertyStatus: SERVICE_STATUS.IDLE,
 };
 
 export const plantDetailSlice = createSlice({
@@ -204,11 +206,12 @@ export const plantDetailSlice = createSlice({
       state.plantsData.plantsImages = action.payload;
     },
     // Get Plant Properties
-    plantPropertySucceeded: (state) => {
+    updatePlantPropertySucceeded: (state) => {
       state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
+      state.updatePropertyStatus = SERVICE_STATUS.SUCCESS;
     },
-    plantPropertyFailed: (state, action: PayloadAction<string>) => {
+    updatePlantPropertyFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
@@ -243,10 +246,11 @@ export const plantDetailSlice = createSlice({
       state.status = SERVICE_STATUS.SUCCESS;
     },
     //plant properties
-    plantPropertyInProgress: (state) => {
+    updatePlantPropertyInProgress: (state) => {
       state.errorMsg = '';
       state.successMsg = '';
       state.status = SERVICE_STATUS.INPROGRESS;
+      state.updatePropertyStatus = SERVICE_STATUS.INPROGRESS;
     },
     getPropsValueFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
@@ -256,6 +260,7 @@ export const plantDetailSlice = createSlice({
       state.errorMsg = '';
       state.plantProps = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
+      state.updatePropertyStatus = SERVICE_STATUS.IDLE;
     },
     getPlantActivityLogsFailed: (state, action) => {
       state.errorMsg = action.payload;
@@ -293,15 +298,15 @@ export const {
   getPropsValueFailed,
   deletePlantImagesSucceeded,
   deletePlantImagesFailed,
-  plantPropertySucceeded,
-  plantPropertyFailed,
+  updatePlantPropertySucceeded,
+  updatePlantPropertyFailed,
   getPlantPartsLookUpFailed,
   getPlantPartsLookUpSucceeded,
   getSourceLookUpFailed,
   getSourceLookUpSucceeded,
   setDefaultImageFailed,
   setDefaultImageSucceeded,
-  plantPropertyInProgress,
+  updatePlantPropertyInProgress,
   savePlantFuncationlityFailed,
   savePlantFuncationlitySucceeded,
   updatePlantExtractionFailed,
@@ -588,7 +593,7 @@ export const updatePlantProp =
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
-    dispatch(plantPropertyInProgress());
+    dispatch(updatePlantPropertyInProgress());
     const response = await PlantDetailService.updatePlantProp(
       propertyType,
       plantId,
@@ -597,10 +602,10 @@ export const updatePlantProp =
       propertyValue
     );
     if (!response.status) {
-      dispatch(plantPropertyFailed(response.message));
+      dispatch(updatePlantPropertyFailed(response.message));
       dispatch(toastNotifyError(response.message, response.data));
     } else {
-      dispatch(plantPropertySucceeded());
+      dispatch(updatePlantPropertySucceeded());
       callback();
     }
   };
