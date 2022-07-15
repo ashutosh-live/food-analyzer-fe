@@ -127,7 +127,7 @@ const PlantPropertiesForm = ({
                   readOnly={readOnly}
                 ></textarea>
               )}
-              {(Type === 'number' || 'decimalNegativePositive') && (
+              {(Type === 'number' || Type === 'decimalNegativePositive') && (
                 <span>
                   <input
                     type="text"

@@ -135,6 +135,7 @@ export const validateProperty = (value: string, type: string) => {
   } else if (type === 'decimalNegativePositive') {
     return negativePositiveRegex.test(value);
   }
+  return true;
 };
 
 export const validateAdditiveName = (value: string) => {
