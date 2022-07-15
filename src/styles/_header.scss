@@ -230,6 +230,9 @@
                     @media screen and (max-width:1440px){
                         font-size:0.9rem;
                     }
+                    @media screen and (max-width:991px){
+                        font-size:0.7rem;
+                    }
                 }
 
                 label {
@@ -352,7 +355,8 @@
     flex-direction: row;    
     flex-wrap: nowrap;  
     justify-content:center; 
-    align-items: center;  
+    align-items: center; 
+    
     h3 {       
         margin: 0px 0 0 40px;
         color: #262726;
@@ -369,11 +373,14 @@
         @media screen and (max-width:1366px){
             font-size: 1.05rem;
         }
+        @media screen and (max-width:991px){
+            position:static;
+            margin:0px 40px 0px 0px;
+        }
     }
 
     .links-bottom {
-        margin: 0px;
-
+        margin: 0px;        
         li {
             float: left;
             margin-right:30px;
@@ -623,6 +630,9 @@
         margin: 0px 40px 0 0;
         position: absolute;
         right: 0; 
+        @media screen and (max-width:991px){
+            position:static;
+        }
         a{  
             color: #fff;    
             font-size: 1rem;    

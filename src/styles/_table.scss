@@ -1003,7 +1003,10 @@
         margin-bottom: 25px;
         color: #212529;
         vertical-align: top;
-        border-color: #dee2e6;        
+        border-color: #dee2e6;  
+        @media screen and (max-width:991px){
+            margin-bottom:0px;
+        }      
         thead {
             tr {
                 th {
@@ -1022,7 +1025,7 @@
                         padding: 10px 8px;
                     }
                     @media screen and (max-width:768px) {
-                        min-width:170px;   
+                        width:170px;   
                         &:first-child{
                             min-width:80px;   
                         }
@@ -2013,7 +2016,9 @@
                         width:70px;  
                         text-align:left;                         
                     }
-                    
+                    @media screen and (max-width:991px){
+                        width:200px;
+                    }                    
                 }
             }         
             tbody {
@@ -2032,7 +2037,7 @@
                     } 
                     &:last-child{
                         width:250px;
-                    }                                       
+                    }                                                         
                     div {                                            
                         white-space: nowrap;
                         overflow: hidden;
