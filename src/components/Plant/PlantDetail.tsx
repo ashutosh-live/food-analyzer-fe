@@ -158,7 +158,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
     }
   };
 
-  if (!plantsData || !plantsData.commonName) return <NotFound />;
+  if (!plantsData || !plantsData.commonName) return <div />;
 
   return (
     <>
