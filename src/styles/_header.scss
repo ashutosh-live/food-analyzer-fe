@@ -364,7 +364,11 @@
     flex-wrap: nowrap;  
     justify-content:center; 
     align-items: center; 
-    
+    @media screen and (max-width:991px) {
+        display: inline-block;
+        padding: 15px 50px;
+        height:220px;  
+    }
     h3 {       
         margin: 0px 0 0 40px;
         color: #262726;
@@ -383,12 +387,23 @@
         }
         @media screen and (max-width:991px){
             position:static;
-            margin:0px 40px 0px 0px;
+            margin:0px 0px 10px 0px;
+            text-align:left;   
         }
     }
 
     .links-bottom {
-        margin: 0px;        
+        margin: 0px;    
+        @media screen and (max-width:991px) {
+            display: -webkit-box;
+            display: -moz-box;
+            display: -ms-flexbox;
+            display: -moz-flex;
+            display: -webkit-flex;
+            display: flex;     
+            flex-flow: wrap;
+            gap:20px;
+        }    
         li {
             float: left;
             margin-right:30px;
@@ -396,7 +411,13 @@
             position: relative;
             height: 100px;
             align-items: center;
-            display: flex;            
+            display: flex;   
+            @media screen and (max-width:991px){
+                height:auto;  
+                flex: 0 48.5%;
+                display: inherit;
+                margin-right: 0;
+            }         
             &:after {
                 position: absolute;
                 height: 15px;
@@ -485,7 +506,10 @@
                 transform: translate(-50%, 0px);
                 -webkit-transform: translate(-50%, 0px);
                 -moz-transform: translate(-50%, 0px);
-                border-bottom: none;                
+                border-bottom: none;    
+                @media screen and (max-width:991px){
+                    width:100%;   
+                }            
                 &.flexWidth{
                     width:auto;
                 }
@@ -630,7 +654,27 @@
                         }   
                     }   
                 }   
-            }  
+            } 
+            &:nth-child(1){
+                .dropDown-Menu{
+                    bottom: 92px;
+                }    
+            } 
+            &:nth-child(2){
+                .dropDown-Menu{
+                    bottom: 92px;
+                }    
+            }
+            &:nth-child(3){
+                .dropDown-Menu{
+                    bottom:152px;
+                }    
+            }
+            &:nth-child(4){
+                .dropDown-Menu{
+                    bottom:152px;
+                }    
+            } 
         }
     }
     .btnSection-Fixed{  
@@ -639,7 +683,9 @@
         position: absolute;
         right: 0; 
         @media screen and (max-width:991px){
-            position:static;
+            position: static;
+            margin: 10px 0 0 0;
+            text-align: right;
         }
         a{  
             color: #fff;    
