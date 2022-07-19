@@ -19,7 +19,6 @@ import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import ConfirmModal from '../ConfirmModal';
 import { PLANT_MSG } from '../../utils/messages';
 import { PLANT_REQUIRED_IMAGES } from '../../utils/constants';
-import NotFound from '../NotFound';
 
 interface PlantDetailProps {
   plantId: number;
@@ -91,7 +90,7 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
   const uploadImage = (event: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFilesCount = event.currentTarget.files?.length || 0;
     const existingFilesCount = plantsData.plantsImages?.length || 0;
-    const requiredFilesCount = 10 - existingFilesCount;
+    const requiredFilesCount = PLANT_REQUIRED_IMAGES - existingFilesCount;
     if (selectedFilesCount > requiredFilesCount) {
       dispatch(
         toastNotifyError(`Please select maximum ${requiredFilesCount} images`)

@@ -31,7 +31,7 @@ export const TASK_EDIT_PERMISSION = [7, 4];
 export const PLANT_LOG_PERMISSION = [7, 4];
 export const ADDITIVE_LOG_PERMISSION = [7, 4];
 export const ADMIN_ROUTE_PERMISSION = [7];
-export const PLANT_REQUIRED_IMAGES = 11;
+export const PLANT_REQUIRED_IMAGES = 10;
 export const PATH_TITLE_MAP: Record<string, string> = {
   '/plants': 'Plants Dashboard',
   '/additives': 'Additives Dashboard',
