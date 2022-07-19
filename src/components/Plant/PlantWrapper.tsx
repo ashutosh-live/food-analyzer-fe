@@ -28,23 +28,27 @@ const PlantWrapper = () => {
   useEffect(() => {
     (async () => {
       dispatch(showOverlay());
-      await dispatch(getPlantData(plantId));
-      await dispatch(getPlantFunctionalities(plantId));
-      await dispatch(getPlantExtractions(plantId));
+      await dispatch(
+        getPlantData(plantId, () => {
+          dispatch(getPlantFunctionalities(plantId));
+          dispatch(getPlantExtractions(plantId));
+          dispatch(hideOverlay());
+          dispatch(getLookUp());
+          dispatch(getPlantPartsLookUp());
+          dispatch(getSourceLookUp());
+          dispatch(getPlantFormsLookUp());
+        })
+      );
       dispatch(hideOverlay());
     })();
 
-    dispatch(getLookUp());
-    dispatch(getPlantPartsLookUp());
-    dispatch(getSourceLookUp());
-    dispatch(getPlantFormsLookUp());
-
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
-  const { plantFunctionalities, plantExtractions } = useAppSelector(
+  const { plantFunctionalities, plantExtractions, errorMsg } = useAppSelector(
     (state) => state.plantDetail
   );
   const authRoles = useAppSelector((state) => state.auth.userDetails?.roleIds);
+  if (errorMsg && errorMsg === 'GEN0012') return <NotFound homeUrl="/plants" />;
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">

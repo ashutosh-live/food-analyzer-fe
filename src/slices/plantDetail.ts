@@ -75,8 +75,8 @@ export const plantDetailSlice = createSlice({
       state.status = SERVICE_STATUS.FAILED;
     },
     // Use the PayloadAction type to declare the contents of `action.payload`
-    getPlantDataFailed: (state, action: PayloadAction<string>) => {
-      state.errorMsg = action.payload;
+    getPlantDataFailed: (state, action) => {
+      state.errorMsg = action.payload.errorMsg;
       state.plantsData = {};
       state.status = SERVICE_STATUS.FAILED;
     },
@@ -90,6 +90,8 @@ export const plantDetailSlice = createSlice({
       state.successMsg = '';
       state.plantsData = {};
       state.plantLog = {};
+      state.plantFunctionalities = {};
+      state.plantExtractions = {};
       state.status = SERVICE_STATUS.INPROGRESS;
     },
     //plant data update
@@ -351,10 +353,14 @@ export const getPlantFormsLookUp = () => async (dispatch: AppDispatch) => {
 };
 
 export const getPlantData =
-  (plantId: number) => async (dispatch: AppDispatch) => {
+  (plantId: number, callback: VoidFunction) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(getPlantDataInProgress());
     const response = await PlantDetailService.getPlantDetail(plantId);
     if (!response.status) {
-      dispatch(getPlantDataFailed(response.message));
+      dispatch(
+        getPlantDataFailed({ errorMsg: response.code, data: response.message })
+      );
     } else {
       // TODO: After node change, this should be removed
       const updatedImages = response.data.plantsImages?.map((plantImage) => ({
@@ -363,6 +369,7 @@ export const getPlantData =
       }));
       response.data.plantsImages = updatedImages;
       dispatch(getPlantDataSucceeded(response.data));
+      callback();
     }
   };
 
