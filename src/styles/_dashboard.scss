@@ -482,7 +482,10 @@
     flex-flow: wrap;
     align-items: center;
     justify-content:space-between;
-    margin-bottom:0px;       
+    margin-bottom:0px;    
+    @media screen and (max-width:991px){
+        margin-top:30px;    
+    }   
     .small-title {
         float: left;
         width: 100%;

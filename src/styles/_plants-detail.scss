@@ -23,7 +23,7 @@
                 position: relative;
                 max-width:322px;
                 float: left;
-                width: 100%;
+                width: 100%;                
                 .carousel.carousel-slider{
                     width:100%!important;   
                     height: 241px;
@@ -168,6 +168,9 @@
         display: -moz-flex;
         display: -webkit-flex;
         display: flex;
+        @media screen and (max-width:991px){
+            display:block;
+        }
         .plantsSection {
             float: left;
             width: 100%;
@@ -175,10 +178,16 @@
             &.colSmall {
                 flex: 0 46.5%;
                 margin-top:340px;
+                @media screen and (max-width:991px){
+                    flex: 0 100%;
+                }
             }
 
             &.colBig {
                 flex: 0 53.5%;
+                @media screen and (max-width:991px){
+                    flex: 0 100%;
+                }
             }
 
             li {
@@ -402,6 +411,9 @@
                         align-items: center;
                         margin-bottom:30px;
                         flex: 0 48%;
+                        @media screen and (max-width:991px) {
+                            flex: 0 100%;
+                        }
                         &.fullCol{
                             flex: 0 100%;
                         }
@@ -780,7 +792,15 @@
         list-style: none;
         justify-content: center;
         border: none;
-
+        @media screen and (max-width:991px){ 
+            flex-wrap: inherit;          
+            overflow-x: auto;
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+            &::-webkit-scrollbar { 
+                display: none; 
+            }
+        }
         .nav-link {
             color: #69778B;
             font-size: 16px;
@@ -834,6 +854,9 @@
                     position: relative;
                     margin-bottom: 28px;
                     flex: 0 48%;
+                    @media screen and (max-width:991px){  
+                        flex: 0 100%;
+                    }
                     &:last-child {
                         margin-bottom: 0px;
                     }                       
