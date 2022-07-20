@@ -22,6 +22,7 @@
                 @media screen and (max-width:991px) {
                     font-size:18px; 
                     white-space: nowrap;  
+                    min-width:auto;   
                 }                
                 &.active{
                     background:#F5F7FB;
