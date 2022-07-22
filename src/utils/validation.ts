@@ -109,7 +109,7 @@ export const validateOTP = (otp: string) => {
 
 export const validateSynonym = (value: string) => {
   const synonymRegex = /^[a-zA-Z0-9\s]*$/;
-  const notNumberRegex = /^[0-9].*$/;
+  const notNumberRegex = /^[0-9][.*]$/;
   value = value && value.trim();
   let synonymError = '';
   let isValidSynonym = false;
@@ -127,13 +127,16 @@ export const validateSynonym = (value: string) => {
 };
 
 export const validateProperty = (value: string, type: string) => {
-  const negativePositiveRegex = /^-?\d*\.\d{1,2}$/;
+  const negativePositiveRegex = /^-?\d*(\.(\d{1,2})?)?$/;
+  const rangeRegex = /^\d*(\.(\d{1,2})?)?-?\d*(\.(\d{1,2})?)?$/;
   const numberRegex = /^\d+$/;
   value = value && value.trim();
   if (type === 'number') {
     return numberRegex.test(value);
   } else if (type === 'decimalNegativePositive') {
     return negativePositiveRegex.test(value);
+  } else if (type === 'range') {
+    return rangeRegex.test(value);
   }
   return true;
 };
