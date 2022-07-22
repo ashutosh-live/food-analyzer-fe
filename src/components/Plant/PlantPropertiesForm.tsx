@@ -58,7 +58,6 @@ const PlantPropertiesForm = ({
       setIsFieldValidate(true);
     }
     if (value != '' && !validateProperty(value, Type)) {
-      console.log(validateProperty(value, Type))
       setActiveTabPropId(ID);
       setIsFieldValidate(false);
       return;
