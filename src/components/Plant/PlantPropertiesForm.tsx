@@ -60,7 +60,9 @@ const PlantPropertiesForm = ({
     if (value != '' && !validateProperty(value, Type)) {
       setActiveTabPropId(ID);
       setIsFieldValidate(false);
+      return;
     }
+
     const updatedTabPropsValues = {
       ...tabPropsValues,
       [ID]: event.currentTarget.value,
@@ -127,7 +129,7 @@ const PlantPropertiesForm = ({
                   readOnly={readOnly}
                 ></textarea>
               )}
-              {(Type === 'number' || Type === 'decimalNegativePositive') && (
+              {(Type === 'number' || Type === 'decimalNegativePositive' || Type === 'range') && (
                 <span>
                   <input
                     type="text"
