@@ -245,8 +245,8 @@ export const ORGANOLETIC_SENSORY_PROPERTIES = [
 export const NUTRIONAL_PROPERTIES = [
   {
     ID: 'calories',
-    DbName: 'calories (KCAL/100G)',
-    Label: 'Calories',
+    DbName: 'calories',
+    Label: 'Calories  (KCAL/100G)',
     Type: 'decimalNegativePositive',
   },
   {
