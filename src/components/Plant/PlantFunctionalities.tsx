@@ -81,21 +81,9 @@ const PlantFunctionalities = ({
     selectID: string,
     selectedOption: { value: number; label: string }
   ) => {
-    selectID === 'functionality' &&
-      selectedOption.value === 0 &&
-      setFunctionalityError(true);
+    selectID === 'functionality' && setFunctionalityError(false);
 
-    selectID === 'plantPart' &&
-      selectedOption.value === 0 &&
-      setPlantPartError(true);
-
-    selectID === 'functionality' &&
-      selectedOption.value != 0 &&
-      setFunctionalityError(false);
-
-    selectID === 'plantPart' &&
-      selectedOption.value != 0 &&
-      setPlantPartError(false);
+    selectID === 'plantPart' && setPlantPartError(false);
 
     setValueChange(true);
 
