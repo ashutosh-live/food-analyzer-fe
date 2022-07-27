@@ -908,12 +908,3 @@ export const IMPORT_GRID_SETTINGS: GridSettings = {
     'comment',
   ],
 };
-export const IMPORT_PLANT_HEADER = [
-  'Common Name',
-  'Scientific Name',
-  'Family',
-  'Edible Uses',
-  'Edible Parts',
-  'Remarks',
-  'Comment',
-];
