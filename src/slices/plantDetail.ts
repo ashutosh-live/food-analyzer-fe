@@ -11,6 +11,7 @@ import {
   ImageData,
   GridData,
   LookUp,
+  PlantPartLookUp,
 } from '../utils/types';
 import { toastNotifySucess, toastNotifyError } from './toast';
 
@@ -23,7 +24,7 @@ interface PlantDetail {
   plantFunctionalities: GridData;
   plantFunctionalitiesLookup: LookUp[];
   plantExtractions: GridData;
-  plantPartsLookUp: LookUp[];
+  plantPartsLookUp: PlantPartLookUp[];
   plantFormsLookUp: LookUp[];
   sourceLookup: LookUp[];
   plantProps: {
@@ -144,7 +145,6 @@ export const plantDetailSlice = createSlice({
       state.errorMsg = '';
       state.plantFunctionalitiesLookup = lookUpValues;
       state.status = SERVICE_STATUS.SUCCESS;
-      console.log(action.payload);
     },
     // LookUp for plant parts
     getPlantPartsLookUpFailed: (state, action: PayloadAction<string>) => {
@@ -152,9 +152,13 @@ export const plantDetailSlice = createSlice({
       state.status = SERVICE_STATUS.FAILED;
     },
     getPlantPartsLookUpSucceeded: (state, action: PayloadAction<[]>) => {
-      const lookUpValues: LookUp[] = action.payload;
+      const lookUpValues: PlantPartLookUp[] = action.payload;
       lookUpValues.length > 0 &&
-        lookUpValues.unshift({ value: 0, label: 'Select...' });
+        lookUpValues.unshift({
+          value: 0,
+          label: 'Select...',
+          forms: [],
+        });
       state.errorMsg = '';
       state.plantPartsLookUp = lookUpValues;
       state.status = SERVICE_STATUS.SUCCESS;

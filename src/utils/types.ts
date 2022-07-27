@@ -195,6 +195,12 @@ export type LookUp = {
   className?: string;
 };
 
+export type PlantPartLookUp = {
+  value: number | string;
+  label: string;
+  forms: LookUp[];
+};
+
 export type TaskFormData = {
   dueDate: Date | number;
   assignedTo: LookUp;
