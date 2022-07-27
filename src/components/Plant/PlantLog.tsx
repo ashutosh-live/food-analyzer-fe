@@ -21,7 +21,6 @@ const PlantLog = ({ plantId }: PlantLogProp) => {
     }
   };
 
-  //console.log(plantLogdetail);
   return (
     <>
       <div className="showHideSection">

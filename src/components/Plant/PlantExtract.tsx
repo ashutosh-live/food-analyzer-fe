@@ -88,7 +88,7 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
 
   const handleSelectChange = (
     selectID: string,
-    selectedOption: { value: string; label: string; forms: [] }
+    selectedOption: { value: number; label: string; forms: [] }
   ) => {
     if (selectID === 'plantPart') {
       setPlantPartError(false);

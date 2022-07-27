@@ -11,6 +11,7 @@ import {
   ImageData,
   GridData,
   LookUp,
+  PlantPartLookUp,
 } from '../utils/types';
 import { toastNotifySucess, toastNotifyError } from './toast';
 
@@ -21,9 +22,9 @@ interface PlantDetail {
   successMsg: string;
   plantsData: Partial<PlantData>;
   plantFunctionalities: GridData;
-  plantFunctionalitiesLookup: [];
+  plantFunctionalitiesLookup: LookUp[];
   plantExtractions: GridData;
-  plantPartsLookUp: LookUp[];
+  plantPartsLookUp: PlantPartLookUp[];
   plantFormsLookUp: LookUp[];
   sourceLookup: LookUp[];
   plantProps: {
@@ -138,8 +139,11 @@ export const plantDetailSlice = createSlice({
       state.status = SERVICE_STATUS.FAILED;
     },
     getfunctionalitiesLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      const lookUpValues: LookUp[] = action.payload;
+      lookUpValues.length > 0 &&
+        lookUpValues.unshift({ value: 0, label: 'Select...' });
       state.errorMsg = '';
-      state.plantFunctionalitiesLookup = action.payload;
+      state.plantFunctionalitiesLookup = lookUpValues;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     // LookUp for plant parts
@@ -148,8 +152,15 @@ export const plantDetailSlice = createSlice({
       state.status = SERVICE_STATUS.FAILED;
     },
     getPlantPartsLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      const lookUpValues: PlantPartLookUp[] = action.payload;
+      lookUpValues.length > 0 &&
+        lookUpValues.unshift({
+          value: 0,
+          label: 'Select...',
+          forms: [],
+        });
       state.errorMsg = '';
-      state.plantPartsLookUp = action.payload;
+      state.plantPartsLookUp = lookUpValues;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     // LookUp for source
@@ -158,8 +169,11 @@ export const plantDetailSlice = createSlice({
       state.status = SERVICE_STATUS.FAILED;
     },
     getSourceLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      const lookUpValues: LookUp[] = action.payload;
+      lookUpValues.length > 0 &&
+        lookUpValues.unshift({ value: 0, label: 'Select...' });
       state.errorMsg = '';
-      state.sourceLookup = action.payload;
+      state.sourceLookup = lookUpValues;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     // LookUp Plant Form

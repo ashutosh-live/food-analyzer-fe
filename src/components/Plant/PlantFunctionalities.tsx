@@ -79,15 +79,18 @@ const PlantFunctionalities = ({
 
   const handleSelectChange = (
     selectID: string,
-    selectedOption: { value: string; label: string }
+    selectedOption: { value: number; label: string }
   ) => {
+    selectID === 'functionality' && setFunctionalityError(false);
+
+    selectID === 'plantPart' && setPlantPartError(false);
+
+    setValueChange(true);
+
     setFunctionalityFormData({
       ...functionalityFormData,
       [selectID]: selectedOption.value,
     });
-    setValueChange(true);
-    selectID === 'functionality' && setFunctionalityError(false);
-    selectID === 'plantPart' && setPlantPartError(false);
   };
   const handleFormChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
