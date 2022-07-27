@@ -88,10 +88,11 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
 
   const handleSelectChange = (
     selectID: string,
-    selectedOption: { value: string; label: string; forms: [] }
+    selectedOption: { value: number; label: string; forms: [] }
   ) => {
-    if (selectID === 'plantPart') {
+    if (selectID === 'plantPart' && selectedOption.value > 0) {
       setPlantPartError(false);
+      setPlantFormError(true);
       setPlantFormLookUp(selectedOption.forms);
       setExtractionFormData({
         ...extractionFormData,
@@ -99,13 +100,30 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
         ['plantForm']: '',
       });
       setValueChange(true);
-    } else if (selectID === 'plantForm') {
+    } else if (selectID === 'plantPart' && selectedOption.value === 0) {
+      setPlantPartError(true);
+      setPlantFormError(true);
+      setPlantFormLookUp(selectedOption.forms);
+      setExtractionFormData({
+        ...extractionFormData,
+        [selectID]: selectedOption.value,
+        ['plantForm']: '',
+      });
+      setValueChange(true);
+    } else if (selectID === 'plantForm' && selectedOption.value > 0) {
       setExtractionFormData({
         ...extractionFormData,
         [selectID]: selectedOption.value,
       });
       setValueChange(true);
       setPlantFormError(false);
+    } else if (selectID === 'plantForm' && selectedOption.value === 0) {
+      setExtractionFormData({
+        ...extractionFormData,
+        [selectID]: selectedOption.value,
+      });
+      setValueChange(true);
+      setPlantFormError(true);
     }
   };
   const handleFormChange = (
