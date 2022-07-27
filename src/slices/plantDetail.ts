@@ -21,7 +21,7 @@ interface PlantDetail {
   successMsg: string;
   plantsData: Partial<PlantData>;
   plantFunctionalities: GridData;
-  plantFunctionalitiesLookup: [];
+  plantFunctionalitiesLookup: LookUp[];
   plantExtractions: GridData;
   plantPartsLookUp: LookUp[];
   plantFormsLookUp: LookUp[];
@@ -138,9 +138,13 @@ export const plantDetailSlice = createSlice({
       state.status = SERVICE_STATUS.FAILED;
     },
     getfunctionalitiesLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      const lookUpValues: LookUp[] = action.payload;
+      lookUpValues.length > 0 &&
+        lookUpValues.unshift({ value: 0, label: 'Select...' });
       state.errorMsg = '';
-      state.plantFunctionalitiesLookup = action.payload;
+      state.plantFunctionalitiesLookup = lookUpValues;
       state.status = SERVICE_STATUS.SUCCESS;
+      console.log(action.payload);
     },
     // LookUp for plant parts
     getPlantPartsLookUpFailed: (state, action: PayloadAction<string>) => {
@@ -148,8 +152,11 @@ export const plantDetailSlice = createSlice({
       state.status = SERVICE_STATUS.FAILED;
     },
     getPlantPartsLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      const lookUpValues: LookUp[] = action.payload;
+      lookUpValues.length > 0 &&
+        lookUpValues.unshift({ value: 0, label: 'Select...' });
       state.errorMsg = '';
-      state.plantPartsLookUp = action.payload;
+      state.plantPartsLookUp = lookUpValues;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     // LookUp for source
