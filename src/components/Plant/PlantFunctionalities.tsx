@@ -43,7 +43,6 @@ const PlantFunctionalities = ({
 
   const { plantFunctionalitiesLookup, plantPartsLookUp, sourceLookup } =
     useAppSelector((state) => state.plantDetail);
-  console.log(typeof plantFunctionalitiesLookup);
   const [showAddFunctionality, setShowAddFunctionality] = useState(false);
   const [functionalityFormData, setFunctionalityFormData] = useState(
     getEditFuncFormData()

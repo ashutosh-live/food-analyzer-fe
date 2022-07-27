@@ -165,8 +165,11 @@ export const plantDetailSlice = createSlice({
       state.status = SERVICE_STATUS.FAILED;
     },
     getSourceLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      const lookUpValues: LookUp[] = action.payload;
+      lookUpValues.length > 0 &&
+        lookUpValues.unshift({ value: 0, label: 'Select...' });
       state.errorMsg = '';
-      state.sourceLookup = action.payload;
+      state.sourceLookup = lookUpValues;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     // LookUp Plant Form
