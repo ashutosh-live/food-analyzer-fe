@@ -159,7 +159,7 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     ID: 'water_holding_capacity',
     DbName: 'water_holding_capacity',
     Label: 'Water Holding Capacity',
-    Type: 'numdecimalNegativePositiveber',
+    Type: 'decimalNegativePositive',
   },
   {
     ID: 'oil_holding_capacity',

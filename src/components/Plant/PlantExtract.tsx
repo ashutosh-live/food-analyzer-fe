@@ -66,6 +66,7 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
     setPreparationError(false);
     setShowConfirmModel(false);
     setValueChange(false);
+    setPlantFormLookUp([]);
   };
 
   const handleEditClick = (rowItem: GridRow) => {
@@ -73,10 +74,12 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
     setShowAddExtraction(true);
     setExtractionFormData(getEditExtractionFormData(rowItem.data));
     //Need to optimise the code
+
     const indexForPlantPart = plantPartsLookUp.find(
       (object) => object.value === rowItem.data.plantPart.value
     );
     setPlantFormLookUp(indexForPlantPart.forms);
+
     //
     setPlantFormError(false);
     setPlantPartError(false);
