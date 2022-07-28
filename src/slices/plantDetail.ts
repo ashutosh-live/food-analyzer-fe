@@ -526,7 +526,7 @@ export const updatePlantFuncationlity =
   async (dispatch: AppDispatch) => {
     dispatch(inProgress());
     if (!functionalityFormData.source) {
-      delete functionalityFormData.source;
+      functionalityFormData.source = 0;
     }
     const response = await PlantDetailService.updatePlantFunctionality(
       functionalityFormData,
