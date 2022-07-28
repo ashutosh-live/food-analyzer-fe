@@ -48,7 +48,6 @@ const AdditivePropertiesForm = ({
     setTabPropsValues({
       ...(additiveProps[tabID] || {}),
     });
-    setChangeValue(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveProps]);
 
@@ -82,6 +81,7 @@ const AdditivePropertiesForm = ({
     const updatedAdditiveName = !!(
       ID === 'additiveName' && event.currentTarget.value === ''
     );
+
     if (
       changeValue &&
       ID === 'additiveName' &&
@@ -90,7 +90,9 @@ const AdditivePropertiesForm = ({
       setActiveTabPropId(ID);
       setActiveTabPropError(updatedAdditiveName);
     }
-    if (changeValue && (isFieldValidate || !updatedAdditiveName)) {
+
+    console.log(changeValue, isFieldValidate, updatedAdditiveName);
+    if (changeValue && isFieldValidate && !updatedAdditiveName) {
       setChangeValue(false);
       setActiveTabPropId(ID);
       dispatch(
