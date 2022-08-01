@@ -288,13 +288,13 @@ export const NUTRIONAL_PROPERTIES = [
   {
     ID: 'monoInsaturatedFats',
     DbName: 'mono_insaturated_fats',
-    Label: 'Mono Insaturated Fats (%)',
+    Label: 'Mono Unsaturated Fats (%)',
     Type: 'decimalNegativePositive',
   },
   {
     ID: 'polyInsaturatedFats',
     DbName: 'poly_insaturated_fats',
-    Label: 'Poly Insaturated Fats (%)',
+    Label: 'Poly Unsaturated Fats (%)',
     Type: 'decimalNegativePositive',
   },
   {
@@ -312,7 +312,7 @@ export const NUTRIONAL_PROPERTIES = [
   {
     ID: 'totalFiber',
     DbName: 'total_fiber',
-    Label: 'Poly Insaturated Fats (%)',
+    Label: 'Total Fiber',
     Type: 'decimalNegativePositive',
   },
   {

@@ -339,7 +339,7 @@ export const PLANT_DETAIL_TABS: TabPaneSettings = [
   },
   {
     ID: 'nutrional',
-    LABELS: ['Nutrional', 'Information'],
+    LABELS: ['Nutritional', 'Information'],
     COMPONENT: PlantPropertiesForm,
     PROPERTIES: NUTRIONAL_PROPERTIES,
   },
