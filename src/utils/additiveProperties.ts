@@ -135,7 +135,7 @@ export const ADDITIVE_PHYSICO_CHEMICAL_PROPERTIES = [
   {
     ID: 'viscosity',
     DbName: 'viscosity',
-    Label: 'Ciscosity',
+    Label: 'Viscosity',
     Type: 'number',
     ReadOnly: false,
   },
