@@ -27,6 +27,8 @@ export const USER_MSG = {
   PASSWORD_NUMBER: 'Password must contain at least one number.',
   PASSWORD_SPECIAL_CHAR:
     'Password must contain at least one special characters (@$.!%*#?&)',
+  INVALID_ROLE:
+    "Failed to log in. This user don't have access for Food Analyser",
 };
 
 export const PLANT_MSG = {
