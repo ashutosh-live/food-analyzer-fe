@@ -143,7 +143,7 @@ const SignIn = () => {
                   inputLoginError.email) && (
                   <p className="error-msz">
                     {errorMsg.code == 'AUTH0003'
-                      ? "Failed to log in. This user don't have access for Food Analyser"
+                      ? USER_MSG.INVALID_ROLE
                       : errorMsg.message || inputLoginError.email}
                   </p>
                 )}
