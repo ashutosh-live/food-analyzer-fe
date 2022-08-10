@@ -445,7 +445,6 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       id: 'assignedTo',
       label: 'Assigned To',
       type: GRID_FILTER_TYPE.SELECT,
-      role: [7, 4],
     },
     {
       id: 'assignedPeriod',
