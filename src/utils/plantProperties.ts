@@ -2,13 +2,13 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
   {
     ID: 'meltingFreezingPoint',
     DbName: 'melting_freezing_point',
-    Label: 'Melting Freezing Point',
+    Label: 'Melting Freezing Point (degree C)',
     Type: 'decimalNegativePositive',
   },
   {
     ID: 'boilingPoint',
     DbName: 'boiling_point',
-    Label: 'Boiling Point',
+    Label: 'Boiling Point (degree C)',
     Type: 'decimalNegativePositive',
   },
   {
@@ -20,25 +20,19 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
   {
     ID: 'moisture',
     DbName: 'moisture',
-    Label: 'Moisture',
-    Type: 'decimalNegativePositive',
-  },
-  {
-    ID: 'coefficentOfExpansion',
-    DbName: 'coefficent_of_expansion',
-    Label: 'Coefficent Of Expansion',
+    Label: 'Moisture (%)',
     Type: 'decimalNegativePositive',
   },
   {
     ID: 'porosity',
     DbName: 'porosity',
-    Label: 'Porosity',
+    Label: 'Porosity (%)',
     Type: 'textarea',
   },
   {
     ID: 'density',
     DbName: 'density',
-    Label: 'Density',
+    Label: 'Density (g/L)',
     Type: 'decimalNegativePositive',
   },
   {
@@ -56,13 +50,7 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
   {
     ID: 'viscosity',
     DbName: 'viscosity',
-    Label: 'Viscosity',
-    Type: 'textarea',
-  },
-  {
-    ID: 'gelificationEmulsification',
-    DbName: 'gelification_emulsification',
-    Label: 'Gelification Emulsification',
+    Label: 'Viscosity (cp)',
     Type: 'textarea',
   },
   {
@@ -84,22 +72,10 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'decimalNegativePositive',
   },
   {
-    ID: 'leaveningPower',
-    DbName: 'leavening_power',
-    Label: 'Leavening Power',
-    Type: 'decimalNegativePositive',
-  },
-  {
     ID: 'micMlcMicrobial',
     DbName: 'mic_mlc_microbial',
     Label: 'Mic Mlc Microbial',
     Type: 'textarea',
-  },
-  {
-    ID: 'oxidation',
-    DbName: 'oxidation',
-    Label: 'Oxidation',
-    Type: 'decimalNegativePositive',
   },
   {
     ID: 'compressiveStrength',
@@ -134,43 +110,43 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
   {
     ID: 'emulsion_stability',
     DbName: 'emulsion_stability',
-    Label: 'Emulsion Stability',
+    Label: 'Emulsion Stability (%)',
     Type: 'decimalNegativePositive',
   },
   {
     ID: 'emulsion_ability',
     DbName: 'emulsion_ability',
-    Label: 'Emulsion ability',
+    Label: 'Emulsion ability (%)',
     Type: 'textarea',
   },
   {
     ID: 'foam_ability',
     DbName: 'foam_ability',
-    Label: 'Foam Stability',
+    Label: 'Foam Stability (%)',
     Type: 'decimalNegativePositive',
   },
   {
     ID: 'foam_capacity',
     DbName: 'foam_capacity',
-    Label: 'Foam Capacity',
+    Label: 'Foam Capacity (%)',
     Type: 'decimalNegativePositive',
   },
   {
     ID: 'water_holding_capacity',
     DbName: 'water_holding_capacity',
-    Label: 'Water Holding Capacity',
+    Label: 'Water Holding Capacity (%)',
     Type: 'decimalNegativePositive',
   },
   {
     ID: 'oil_holding_capacity',
     DbName: 'oil_holding_capacity',
-    Label: 'Oil Holding Capacity',
+    Label: 'Oil Holding Capacity (%)',
     Type: 'decimalNegativePositive',
   },
   {
     ID: 'least_gelation_concentration',
     DbName: 'least_gelation_concentration',
-    Label: 'Least Gelation Concentration',
+    Label: 'Least Gelation Concentration (%)',
     Type: 'textarea',
   },
   {
@@ -246,67 +222,67 @@ export const NUTRIONAL_PROPERTIES = [
   {
     ID: 'calories',
     DbName: 'calories',
-    Label: 'Calories  (KCAL/100G)',
+    Label: 'Calories  (g/100G)',
     Type: 'decimalNegativePositive',
   },
   {
     ID: 'proteins',
     DbName: 'proteins',
-    Label: 'Proteins (%)',
+    Label: 'Proteins (g/100G)',
     Type: 'decimalNegativePositive',
   },
   {
     ID: 'netCarbohydrates',
     DbName: 'net_carbohydrates',
-    Label: 'Net Carbohydrates (%)',
+    Label: 'Net Carbohydrates (g/100G)',
     Type: 'decimalNegativePositive',
   },
   {
     ID: 'freeSugars',
     DbName: 'free_sugars',
-    Label: 'Free Sugars (%)',
+    Label: 'Free Sugars (g/100G)',
     Type: 'decimalNegativePositive',
   },
   {
     ID: 'sodium',
     DbName: 'sodium',
-    Label: 'Sodium (%)',
+    Label: 'Sodium (g/100G)',
     Type: 'decimalNegativePositive',
   },
   {
     ID: 'totalFats',
     DbName: 'total_fats',
-    Label: 'Total Fats (%)',
+    Label: 'Total Fats (g/100G)',
     Type: 'decimalNegativePositive',
   },
   {
     ID: 'saturatedFats',
     DbName: 'saturated_fats',
-    Label: 'Saturated Fats (%)',
+    Label: 'Saturated Fats (g/100G)',
     Type: 'decimalNegativePositive',
   },
   {
     ID: 'monoInsaturatedFats',
     DbName: 'mono_insaturated_fats',
-    Label: 'Mono Unsaturated Fats (%)',
+    Label: 'Mono Unsaturated Fats (g/100G)',
     Type: 'decimalNegativePositive',
   },
   {
     ID: 'polyInsaturatedFats',
     DbName: 'poly_insaturated_fats',
-    Label: 'Poly Unsaturated Fats (%)',
+    Label: 'Poly Unsaturated Fats (g/100G)',
     Type: 'decimalNegativePositive',
   },
   {
     ID: 'transFats',
     DbName: 'trans_fats',
-    Label: 'Trans Fats (%)',
+    Label: 'Trans Fats (g/100G)',
     Type: 'decimalNegativePositive',
   },
   {
     ID: 'cholesterol',
     DbName: 'cholesterol',
-    Label: 'Cholesterol (%)',
+    Label: 'Cholesterol (g/100G)',
     Type: 'decimalNegativePositive',
   },
   {
@@ -318,13 +294,13 @@ export const NUTRIONAL_PROPERTIES = [
   {
     ID: 'solubleFiber',
     DbName: 'soluble_fiber',
-    Label: 'Soluble Fiber (%)',
+    Label: 'Soluble Fiber (g/100G)',
     Type: 'decimalNegativePositive',
   },
   {
     ID: 'insolubleFiber',
     DbName: 'insoluble_fiber',
-    Label: 'Insoluble Fiber (%)',
+    Label: 'Insoluble Fiber (g/100G)',
     Type: 'decimalNegativePositive',
   },
   {
