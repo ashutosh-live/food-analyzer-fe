@@ -608,9 +608,9 @@ export const USER_GRID_SETTINGS: GridSettings = {
   dataGridClass: 'user-dashboard-data-grid',
   limit: LIMIT,
   stylesMap: {
-    currentStatus_Active: 'btn-complete',
-    currentStatus_Inactive: 'btn-pending',
-    currentStatus_Deleted: 'btn-rework-pending',
+    currentStatus_active: 'btn-complete',
+    currentStatus_inactive: 'btn-pending',
+    currentStatus_deleted: 'btn-rework-pending',
     email: 'email',
     header_role: 'header_role',
   },
