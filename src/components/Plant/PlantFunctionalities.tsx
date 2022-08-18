@@ -179,7 +179,7 @@ const PlantFunctionalities = ({
             </div>
             {showAddFunctionality && (
               <div className="formListing-block">
-                <div className="formSection-New">
+                <div className="formSection-New form-Alignment">
                   <ul className="formListing">
                     <li>
                       <label htmlFor="functionality">Functionality *</label>
@@ -267,7 +267,7 @@ const PlantFunctionalities = ({
                         )}
                       </strong>
                     </li>
-                    <li>
+                    <li className="topAlign">
                       <label htmlFor="sourceLink">Source link</label>
                       <strong>
                         <textarea
