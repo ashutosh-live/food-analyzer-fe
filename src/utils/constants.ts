@@ -95,7 +95,8 @@ export const USER_STATUS: LookUp[] = [
   { value: 1, label: 'Active', className: 'active' },
   { value: 2, label: 'Deleted', className: 'deleted' },
 ];
-
+export const PLANT_PART_EXCLUDE_IDS = [76]; //Generic Part
+export const PLANT_FORM_EXCLUDE_IDS = [18]; //Generic Form
 // stylesMap :: Style Maps IDs can be:
 // 1. For any filters: f_(FilterID)
 //        e.g f_assignedTo: 'test2',
