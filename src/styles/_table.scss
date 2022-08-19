@@ -1176,7 +1176,32 @@
                     &:first-child {
                         text-align: center;
                     }
-
+                    &.errorDanger{
+                        position:relative;
+                        &:after{                        
+                            border:1px solid red;                    
+                            position:absolute;
+                            left:0px;
+                            top:0px;
+                            right:0px;
+                            content:"";
+                            bottom:0px;
+                        }
+                    }  
+                    .editField{
+                        input[type="text"]{
+                            color:#6C7789;
+                            font-size:13px;
+                            border:2px solid #E9E9E9;
+                            display: block;
+                            width: 100%;
+                            height:40px;
+                            padding:5px 15px;
+                            background: transparent;
+                            box-sizing: border-box;
+                            outline: none;
+                        }    
+                    }  
                     .checkbox {
                         label {
                             display: inline-block;
@@ -1353,6 +1378,31 @@
                         }
                     }
 
+                    .research-pending{
+                        height: 28px;                        
+                        border-radius: 8px;
+                        -webkit-border-radius: 8px;
+                        -moz-border-radius: 8px;
+                        background-color: #F8F6FF;
+                        color: #9279FF;
+                        font-size: 12px;
+                        font-weight: bold;
+                        letter-spacing: 0;
+                        line-height: 28px;
+                        display: inline-block;
+                        text-align: center;
+                        padding:0 10px!important;
+                        max-width: 100%;
+                        @media screen and (max-width:1440px) {
+                            font-size:11px;   
+                            padding: 0 8px !important;                            
+                        }
+                        @media screen and (max-width:1280px) {
+                            font-size:10px;   
+                            padding: 0 7px !important;                            
+                        }
+                    }
+
                     .btn-unassigned {
                         height: 28px;                        
                         border-radius: 8px;
@@ -1374,8 +1424,7 @@
                             font-size:10px;   
                             padding: 0 7px !important;                        
                         }
-                    }
-
+                    }                    
                     .userSec {                        
                         span {
                             width:20px;

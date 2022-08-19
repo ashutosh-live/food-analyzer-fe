@@ -90,7 +90,8 @@ const ImportCsv = () => {
   }, []);
 
   return (
-    <li>
+  <ul className="rightOption">
+    <li className="spaceDiv">
       <Link className="downloadIcon" to="#" onClick={(e) => e.preventDefault()}>
         <span>
           <ImageLoader className="imgFirst img-fluid" name="upload.svg" />
@@ -139,6 +140,7 @@ const ImportCsv = () => {
         </li>
       </ol>
     </li>
+  </ul>  
   );
 };
 

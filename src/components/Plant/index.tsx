@@ -181,9 +181,9 @@ const PlantsDashboard = () => {
           <div className="row">
             <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
               <div className="main-title">
-                <h1>Plants Dashboard</h1>
-                <ImportCsv />
+                <h1>Plants Dashboard</h1>                
                 <div className="rightAction-btn">
+                  <ImportCsv />
                   <div className="toggleSwitches">
                     <Link
                       to=""
