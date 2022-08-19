@@ -202,21 +202,6 @@ const PlantFunctionalities = ({
                         )}
                       </strong>
                     </li>
-                    <li>
-                      <label htmlFor="source">Source</label>
-                      <strong>
-                        <Select
-                          name="source"
-                          options={sourceLookup}
-                          onChange={(selectedOption) =>
-                            handleSelectChange('source', selectedOption)
-                          }
-                          value={sourceLookup.filter(
-                            (obj) => obj.value === functionalityFormData.source
-                          )}
-                        />
-                      </strong>
-                    </li>
                     <li className="topAlign">
                       <label
                         className="lineHeight"
@@ -236,12 +221,27 @@ const PlantFunctionalities = ({
                         ></textarea>
                       </strong>
                     </li>
+                    <li>
+                      <label htmlFor="source">Source</label>
+                      <strong>
+                        <Select
+                          name="source"
+                          options={sourceLookup}
+                          onChange={(selectedOption) =>
+                            handleSelectChange('source', selectedOption)
+                          }
+                          value={sourceLookup.filter(
+                            (obj) => obj.value === functionalityFormData.source
+                          )}
+                        />
+                      </strong>
+                    </li>
                     <li className="topAlign">
-                      <label htmlFor="comment">Comment</label>
+                      <label htmlFor="sourceLink">Source link</label>
                       <strong>
                         <textarea
-                          name="comment"
-                          value={functionalityFormData?.comment || ''}
+                          name="sourceLink"
+                          defaultValue={functionalityFormData?.sourceLink || ''}
                           onChange={handleFormChange}
                         ></textarea>
                       </strong>
@@ -267,22 +267,23 @@ const PlantFunctionalities = ({
                         )}
                       </strong>
                     </li>
-                    <li className="topAlign">
-                      <label htmlFor="sourceLink">Source link</label>
-                      <strong>
-                        <textarea
-                          name="sourceLink"
-                          defaultValue={functionalityFormData?.sourceLink || ''}
-                          onChange={handleFormChange}
-                        ></textarea>
-                      </strong>
-                    </li>
+
                     <li className="topAlign">
                       <label htmlFor="explanation">Explanation</label>
                       <strong>
                         <textarea
                           name="explanation"
                           value={functionalityFormData?.explanation || ''}
+                          onChange={handleFormChange}
+                        ></textarea>
+                      </strong>
+                    </li>
+                    <li className="topAlign">
+                      <label htmlFor="comment">Comment</label>
+                      <strong>
+                        <textarea
+                          name="comment"
+                          value={functionalityFormData?.comment || ''}
                           onChange={handleFormChange}
                         ></textarea>
                       </strong>
