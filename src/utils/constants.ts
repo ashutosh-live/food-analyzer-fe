@@ -31,7 +31,7 @@ export const TASK_EDIT_PERMISSION = [7, 4];
 export const PLANT_LOG_PERMISSION = [7, 4];
 export const ADDITIVE_LOG_PERMISSION = [7, 4];
 export const ADMIN_ROUTE_PERMISSION = [7];
-export const PLANT_REQUIRED_IMAGES = 11;
+export const PLANT_REQUIRED_IMAGES = 10;
 export const PATH_TITLE_MAP: Record<string, string> = {
   '/plants': 'Plants Dashboard',
   '/additives': 'Additives Dashboard',
@@ -113,15 +113,15 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
   dataGridClass: 'plant-dashboard-data-grid',
   limit: LIMIT,
   stylesMap: {
-    currentStatus_Completed: 'btn-complete',
-    currentStatus_ResearchPending: 'btn-pending',
-    currentStatus_Unassigned: 'btn-unassigned',
-    currentStatus_ResearchCompleted: 'btn-complete',
-    currentStatus_QualityReviewPending: 'btn-pending',
-    currentStatus_QualityReviewCompleted: 'btn-complete',
-    currentStatus_SupervisorReviewPending: 'btn-pending',
-    currentStatus_SupervisorReviewCompleted: 'btn-complete',
-    currentStatus_ReworkPending: 'btn-rework-pending',
+    currentStatus_completed: 'btn-complete',
+    currentStatus_researchpending: 'btn-pending',
+    currentStatus_unassigned: 'btn-unassigned',
+    currentStatus_researchcompleted: 'btn-complete',
+    currentStatus_qualityreviewpending: 'btn-pending',
+    currentStatus_qualityreviewcompleted: 'btn-complete',
+    currentStatus_supervisorreviewpending: 'btn-pending',
+    currentStatus_supervisorreviewcompleted: 'btn-complete',
+    currentStatus_reworkpending: 'btn-rework-pending',
     header_commonName: 'header-commonName',
     header_scientificName: 'header-scientificName',
     header_currentComment: 'header-currentComment',
@@ -339,7 +339,7 @@ export const PLANT_DETAIL_TABS: TabPaneSettings = [
   },
   {
     ID: 'nutrional',
-    LABELS: ['Nutrional', 'Information'],
+    LABELS: ['Nutritional', 'Information'],
     COMPONENT: PlantPropertiesForm,
     PROPERTIES: NUTRIONAL_PROPERTIES,
   },
@@ -369,15 +369,15 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
   dataGridClass: 'additive-dashboard-data-grid',
   limit: LIMIT,
   stylesMap: {
-    currentStatus_Completed: 'btn-complete',
-    currentStatus_ResearchPending: 'btn-pending',
-    currentStatus_Unassigned: 'btn-unassigned',
-    currentStatus_ResearchCompleted: 'btn-complete',
-    currentStatus_QualityReviewPending: 'btn-pending',
-    currentStatus_QualityReviewCompleted: 'btn-complete',
-    currentStatus_SupervisorReviewPending: 'btn-pending',
-    currentStatus_SupervisorReviewCompleted: 'btn-complete',
-    currentStatus_ReworkPending: 'btn-rework-pending',
+    currentStatus_completed: 'btn-complete',
+    currentStatus_researchpending: 'btn-pending',
+    currentStatus_unassigned: 'btn-unassigned',
+    currentStatus_researchcompleted: 'btn-complete',
+    currentStatus_qualityreviewpending: 'btn-pending',
+    currentStatus_qualityreviewcompleted: 'btn-complete',
+    currentStatus_supervisorreviewpending: 'btn-pending',
+    currentStatus_supervisorreviewcompleted: 'btn-complete',
+    currentStatus_reworkpending: 'btn-rework-pending',
     header_additiveName: 'header-additiveName',
     header_foodCategory: 'header-foodCategory',
     header_assignedTo: 'header-assignedTo',
@@ -445,7 +445,6 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       id: 'assignedTo',
       label: 'Assigned To',
       type: GRID_FILTER_TYPE.SELECT,
-      role: [7, 4],
     },
     {
       id: 'assignedPeriod',
@@ -609,9 +608,9 @@ export const USER_GRID_SETTINGS: GridSettings = {
   dataGridClass: 'user-dashboard-data-grid',
   limit: LIMIT,
   stylesMap: {
-    currentStatus_Active: 'btn-complete',
-    currentStatus_Inactive: 'btn-pending',
-    currentStatus_Deleted: 'btn-rework-pending',
+    currentStatus_active: 'btn-complete',
+    currentStatus_inactive: 'btn-pending',
+    currentStatus_deleted: 'btn-rework-pending',
     email: 'email',
     header_role: 'header_role',
   },

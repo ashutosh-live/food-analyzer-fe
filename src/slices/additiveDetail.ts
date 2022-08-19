@@ -16,13 +16,12 @@ interface AdditiveDetail {
   status: SERVICE_STATUS;
   errorMsg: string;
   successMsg: string;
+  updatePropertyStatus: SERVICE_STATUS;
   additiveName: string;
   additiveFunctionality: number;
   additiveStatus: number;
   additiveProps: {
-    additiveDetail: object;
-    physicoChemical: object;
-    organoleptic: object;
+    [key: string]: object;
   };
   productCategoryLookUp: LookUp[];
   foodCategoryLookUp: LookUp[];
@@ -55,6 +54,7 @@ const initialState: AdditiveDetail = {
   plantFunctionalities: {},
   languagesLookUp: [],
   additiveLog: {},
+  updatePropertyStatus: SERVICE_STATUS.IDLE,
 };
 
 export const additiveDetailSlice = createSlice({
@@ -107,6 +107,7 @@ export const additiveDetailSlice = createSlice({
       state.additiveStatus = action.payload.data.additiveStatus;
       state.status = SERVICE_STATUS.SUCCESS;
       state.additiveLog = {};
+      state.updatePropertyStatus = SERVICE_STATUS.IDLE;
     },
     additivePropertyInProgress: (state) => {
       state.errorMsg = '';
@@ -115,7 +116,7 @@ export const additiveDetailSlice = createSlice({
       state.status = SERVICE_STATUS.INPROGRESS;
     },
     additivePropertySucceeded: (state) => {
-      state.status = SERVICE_STATUS.SUCCESS;
+      state.updatePropertyStatus = SERVICE_STATUS.SUCCESS;
     },
     additivePropertyFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
@@ -125,6 +126,7 @@ export const additiveDetailSlice = createSlice({
       state.errorMsg = '';
       state.successMsg = '';
       state.status = SERVICE_STATUS.INPROGRESS;
+      state.updatePropertyStatus = SERVICE_STATUS.INPROGRESS;
     },
     getReplacementsInProgress: (state) => {
       state.errorMsg = '';
@@ -440,6 +442,7 @@ export const getSynonyms =
 export const updateSynonyms =
   (
     synonymFormData: { language: object | number; synonyms: string },
+    additiveId: number,
     additiveSynonymId: number,
     callback: VoidFunction
   ) =>
@@ -458,6 +461,7 @@ export const updateSynonyms =
     }
     const response = await AdditiveDetailService.updateSynonyms(
       synonymData,
+      additiveId,
       additiveSynonymId
     );
     if (!response.status) {

@@ -185,6 +185,7 @@ const UsersList = () => {
             filterOptionsMap={usersGridFilterOptions}
             onAttrChange={handleGridAttrChange}
             selectedRowList={selectedRowList}
+            selectionType="checkbox"
             onRowsSelect={(rowList) => {
               setSelectedRowList(rowList);
             }}

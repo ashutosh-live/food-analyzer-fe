@@ -174,7 +174,6 @@ const PlantsDashboard = () => {
       });
     return filterList;
   };
-
   return (
     <>
       <section className="middle-wrapper">

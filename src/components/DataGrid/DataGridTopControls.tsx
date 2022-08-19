@@ -9,7 +9,7 @@ import getTime from 'date-fns/getTime';
 import ImageLoader from '../ImageLoader';
 import type { GridSettings, GridFilter } from '../../utils/types';
 import { GRID_FILTER_TYPE } from '../../utils/types';
-import ImportCsv from '../ImportCsv';
+import { DEFAULT_DATE_FORMAT } from '../../utils/constants';
 
 interface DataGridTopControlsProps {
   stylesMap: GridSettings['stylesMap'];
@@ -215,6 +215,7 @@ const DataGridTopControls = ({
                     onChangeRaw={(e) => e.preventDefault()}
                     selectsRange
                     isClearable
+                    dateFormat={DEFAULT_DATE_FORMAT}
                   />
                 </li>
               )

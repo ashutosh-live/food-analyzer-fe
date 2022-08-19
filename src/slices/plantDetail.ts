@@ -11,10 +11,9 @@ import {
   ImageData,
   GridData,
   LookUp,
+  PlantPartLookUp,
 } from '../utils/types';
 import { toastNotifySucess, toastNotifyError } from './toast';
-
-//import { PhysicoChemical } from '../utils/plantProperties';
 
 // Define a type for the slice state
 interface PlantDetail {
@@ -23,13 +22,16 @@ interface PlantDetail {
   successMsg: string;
   plantsData: Partial<PlantData>;
   plantFunctionalities: GridData;
-  plantFunctionalitiesLookup: [];
+  plantFunctionalitiesLookup: LookUp[];
   plantExtractions: GridData;
-  plantPartsLookUp: LookUp[];
+  plantPartsLookUp: PlantPartLookUp[];
   plantFormsLookUp: LookUp[];
   sourceLookup: LookUp[];
-  plantProps: object;
+  plantProps: {
+    [key: string]: object;
+  };
   plantLog: GridData;
+  updatePropertyStatus: SERVICE_STATUS;
 }
 
 // Define the initial state using that type
@@ -46,6 +48,7 @@ const initialState: PlantDetail = {
   sourceLookup: [],
   plantProps: {},
   plantLog: {},
+  updatePropertyStatus: SERVICE_STATUS.IDLE,
 };
 
 export const plantDetailSlice = createSlice({
@@ -73,8 +76,8 @@ export const plantDetailSlice = createSlice({
       state.status = SERVICE_STATUS.FAILED;
     },
     // Use the PayloadAction type to declare the contents of `action.payload`
-    getPlantDataFailed: (state, action: PayloadAction<string>) => {
-      state.errorMsg = action.payload;
+    getPlantDataFailed: (state, action) => {
+      state.errorMsg = action.payload.errorMsg;
       state.plantsData = {};
       state.status = SERVICE_STATUS.FAILED;
     },
@@ -88,6 +91,8 @@ export const plantDetailSlice = createSlice({
       state.successMsg = '';
       state.plantsData = {};
       state.plantLog = {};
+      state.plantFunctionalities = {};
+      state.plantExtractions = {};
       state.status = SERVICE_STATUS.INPROGRESS;
     },
     //plant data update
@@ -134,8 +139,11 @@ export const plantDetailSlice = createSlice({
       state.status = SERVICE_STATUS.FAILED;
     },
     getfunctionalitiesLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      const lookUpValues: LookUp[] = action.payload;
+      lookUpValues.length > 0 &&
+        lookUpValues.unshift({ value: 0, label: 'Select...' });
       state.errorMsg = '';
-      state.plantFunctionalitiesLookup = action.payload;
+      state.plantFunctionalitiesLookup = lookUpValues;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     // LookUp for plant parts
@@ -144,8 +152,15 @@ export const plantDetailSlice = createSlice({
       state.status = SERVICE_STATUS.FAILED;
     },
     getPlantPartsLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      const lookUpValues: PlantPartLookUp[] = action.payload;
+      lookUpValues.length > 0 &&
+        lookUpValues.unshift({
+          value: 0,
+          label: 'Select...',
+          forms: [],
+        });
       state.errorMsg = '';
-      state.plantPartsLookUp = action.payload;
+      state.plantPartsLookUp = lookUpValues;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     // LookUp for source
@@ -154,8 +169,11 @@ export const plantDetailSlice = createSlice({
       state.status = SERVICE_STATUS.FAILED;
     },
     getSourceLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      const lookUpValues: LookUp[] = action.payload;
+      lookUpValues.length > 0 &&
+        lookUpValues.unshift({ value: 0, label: 'Select...' });
       state.errorMsg = '';
-      state.sourceLookup = action.payload;
+      state.sourceLookup = lookUpValues;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     // LookUp Plant Form
@@ -204,11 +222,12 @@ export const plantDetailSlice = createSlice({
       state.plantsData.plantsImages = action.payload;
     },
     // Get Plant Properties
-    plantPropertySucceeded: (state) => {
+    updatePlantPropertySucceeded: (state) => {
       state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
+      state.updatePropertyStatus = SERVICE_STATUS.SUCCESS;
     },
-    plantPropertyFailed: (state, action: PayloadAction<string>) => {
+    updatePlantPropertyFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
@@ -243,10 +262,11 @@ export const plantDetailSlice = createSlice({
       state.status = SERVICE_STATUS.SUCCESS;
     },
     //plant properties
-    plantPropertyInProgress: (state) => {
+    updatePlantPropertyInProgress: (state) => {
       state.errorMsg = '';
       state.successMsg = '';
       state.status = SERVICE_STATUS.INPROGRESS;
+      state.updatePropertyStatus = SERVICE_STATUS.INPROGRESS;
     },
     getPropsValueFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
@@ -256,6 +276,7 @@ export const plantDetailSlice = createSlice({
       state.errorMsg = '';
       state.plantProps = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
+      state.updatePropertyStatus = SERVICE_STATUS.IDLE;
     },
     getPlantActivityLogsFailed: (state, action) => {
       state.errorMsg = action.payload;
@@ -293,15 +314,15 @@ export const {
   getPropsValueFailed,
   deletePlantImagesSucceeded,
   deletePlantImagesFailed,
-  plantPropertySucceeded,
-  plantPropertyFailed,
+  updatePlantPropertySucceeded,
+  updatePlantPropertyFailed,
   getPlantPartsLookUpFailed,
   getPlantPartsLookUpSucceeded,
   getSourceLookUpFailed,
   getSourceLookUpSucceeded,
   setDefaultImageFailed,
   setDefaultImageSucceeded,
-  plantPropertyInProgress,
+  updatePlantPropertyInProgress,
   savePlantFuncationlityFailed,
   savePlantFuncationlitySucceeded,
   updatePlantExtractionFailed,
@@ -346,10 +367,14 @@ export const getPlantFormsLookUp = () => async (dispatch: AppDispatch) => {
 };
 
 export const getPlantData =
-  (plantId: number) => async (dispatch: AppDispatch) => {
+  (plantId: number, callback: VoidFunction) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(getPlantDataInProgress());
     const response = await PlantDetailService.getPlantDetail(plantId);
     if (!response.status) {
-      dispatch(getPlantDataFailed(response.message));
+      dispatch(
+        getPlantDataFailed({ errorMsg: response.code, data: response.message })
+      );
     } else {
       // TODO: After node change, this should be removed
       const updatedImages = response.data.plantsImages?.map((plantImage) => ({
@@ -358,6 +383,7 @@ export const getPlantData =
       }));
       response.data.plantsImages = updatedImages;
       dispatch(getPlantDataSucceeded(response.data));
+      callback();
     }
   };
 
@@ -500,7 +526,7 @@ export const updatePlantFuncationlity =
   async (dispatch: AppDispatch) => {
     dispatch(inProgress());
     if (!functionalityFormData.source) {
-      delete functionalityFormData.source;
+      functionalityFormData.source = 0;
     }
     const response = await PlantDetailService.updatePlantFunctionality(
       functionalityFormData,
@@ -588,7 +614,7 @@ export const updatePlantProp =
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
-    dispatch(plantPropertyInProgress());
+    dispatch(updatePlantPropertyInProgress());
     const response = await PlantDetailService.updatePlantProp(
       propertyType,
       plantId,
@@ -597,10 +623,10 @@ export const updatePlantProp =
       propertyValue
     );
     if (!response.status) {
-      dispatch(plantPropertyFailed(response.message));
+      dispatch(updatePlantPropertyFailed(response.message));
       dispatch(toastNotifyError(response.message, response.data));
     } else {
-      dispatch(plantPropertySucceeded());
+      dispatch(updatePlantPropertySucceeded());
       callback();
     }
   };

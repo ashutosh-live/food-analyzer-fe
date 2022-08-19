@@ -7,8 +7,9 @@ import {
   getTabPropsValues,
   updateAdditiveProperty,
 } from '../../slices/additiveDetail';
-import { ADDITIVE_MSG } from '../../utils/messages';
+import { ADDITIVE_MSG, PROP_MSG } from '../../utils/messages';
 import { ComponentProps, SERVICE_STATUS } from '../../utils/types';
+import { validateProperty } from '../../utils/validation';
 import ImageLoader from '../ImageLoader';
 
 interface AdditivePropertiesFormProps {
@@ -25,7 +26,9 @@ const AdditivePropertiesForm = ({
   const dispatch = useAppDispatch();
   const { additiveProps } = useAppSelector((state) => state.additiveDetail);
 
-  const progressStatus = useAppSelector((state) => state.additiveDetail.status);
+  const progressStatus = useAppSelector(
+    (state) => state.additiveDetail.updatePropertyStatus
+  );
 
   const [activeTabPropId, setActiveTabPropId] = useState('');
   const [activeTabPropError, setActiveTabPropError] = useState(false);
@@ -34,6 +37,7 @@ const AdditivePropertiesForm = ({
     ...(additiveProps[tabID] || {}),
   });
   const [changeValue, setChangeValue] = useState(false);
+  const [isFieldValidate, setIsFieldValidate] = useState(false);
 
   useEffect(() => {
     if (dataID) dispatch(getTabPropsValues(tabID, dataID));
@@ -49,9 +53,19 @@ const AdditivePropertiesForm = ({
 
   const handleChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-    ID: string
+    ID: string,
+    Type: string
   ) => {
-    tabPropsValues[ID] != event.currentTarget.value ? setChangeValue(true) : '';
+    const { value } = event.currentTarget;
+    if (tabPropsValues[ID] != value) {
+      setChangeValue(true);
+      setIsFieldValidate(true);
+    }
+    if (value != '' && !validateProperty(value, Type)) {
+      setActiveTabPropId(ID);
+      setIsFieldValidate(false);
+    }
+
     const updatedTabPropsValues = {
       ...tabPropsValues,
       [ID]: event.currentTarget.value,
@@ -67,6 +81,7 @@ const AdditivePropertiesForm = ({
     const updatedAdditiveName = !!(
       ID === 'additiveName' && event.currentTarget.value === ''
     );
+
     if (
       changeValue &&
       ID === 'additiveName' &&
@@ -75,7 +90,9 @@ const AdditivePropertiesForm = ({
       setActiveTabPropId(ID);
       setActiveTabPropError(updatedAdditiveName);
     }
-    if (changeValue && !updatedAdditiveName) {
+
+    console.log(changeValue, isFieldValidate, updatedAdditiveName);
+    if (changeValue && isFieldValidate && !updatedAdditiveName) {
       setChangeValue(false);
       setActiveTabPropId(ID);
       dispatch(
@@ -121,23 +138,28 @@ const AdditivePropertiesForm = ({
                     )}
                 </label>
                 {Type === 'text' && (
-                  <input
-                    type="text"
-                    key={ID}
-                    name={DbName}
-                    value={tabPropsValues[ID] || ''}
-                    onChange={(e) => handleChange(e, ID)}
-                    onBlur={(e) => handleBlur(e, ID)}
-                    readOnly={ReadOnly}
-                    className={ClassName}
-                  />
+                  <span>
+                    <input
+                      type="text"
+                      key={ID}
+                      name={DbName}
+                      value={tabPropsValues[ID] || ''}
+                      onChange={(e) => handleChange(e, ID, Type)}
+                      onBlur={(e) => handleBlur(e, ID)}
+                      readOnly={ReadOnly}
+                      className={ClassName}
+                    />
+                    {activeTabPropError && activeTabPropId === ID && (
+                      <p className="error-msz">{ADDITIVE_MSG.ENTER_ADD_NAME}</p>
+                    )}
+                  </span>
                 )}
                 {Type === 'textarea' && (
                   <textarea
                     key={ID}
                     name={DbName}
                     value={tabPropsValues[ID] || ''}
-                    onChange={(e) => handleChange(e, ID)}
+                    onChange={(e) => handleChange(e, ID, Type)}
                     onBlur={(e) => handleBlur(e, ID)}
                   ></textarea>
                 )}
@@ -145,27 +167,25 @@ const AdditivePropertiesForm = ({
                   <Select name={DbName} isDisabled={ReadOnly} />
                 )}
 
-                {Type === 'number' && (
-                  <ol className="pagination">
-                    <li className="number">
-                      <span>1</span>
-                    </li>
-                    <li>
-                      <Link to="#">2</Link>
-                    </li>
-                    <li>
-                      <Link to="#">3</Link>
-                    </li>
-                    <li>
-                      <Link to="#">4</Link>
-                    </li>
-                    <li>
-                      <Link to="#">5</Link>
-                    </li>
-                  </ol>
-                )}
-                {activeTabPropError && activeTabPropId === ID && (
-                  <p className="error-msz">{ADDITIVE_MSG.ENTER_ADD_NAME}</p>
+                {(Type === 'number' || Type === 'decimalNegativePositive') && (
+                  <span>
+                    <input
+                      type="text"
+                      key={ID}
+                      name={DbName}
+                      value={tabPropsValues[ID] || ''}
+                      onChange={(e) => handleChange(e, ID, Type)}
+                      onBlur={(e) => handleBlur(e, ID)}
+                      readOnly={ReadOnly}
+                      className={ClassName}
+                    />
+                    {activeTabPropId === ID && !isFieldValidate && (
+                      <p className="number-error-msz">
+                        {Label}
+                        {Type === 'number' ? PROP_MSG.NUMBER : PROP_MSG.DECIMAL}
+                      </p>
+                    )}
+                  </span>
                 )}
               </li>
             );

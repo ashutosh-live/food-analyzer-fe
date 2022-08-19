@@ -27,6 +27,8 @@ export const USER_MSG = {
   PASSWORD_NUMBER: 'Password must contain at least one number.',
   PASSWORD_SPECIAL_CHAR:
     'Password must contain at least one special characters (@$.!%*#?&)',
+  INVALID_ROLE:
+    "Failed to log in. This user don't have access for Food Analyser",
 };
 
 export const PLANT_MSG = {
@@ -47,4 +49,12 @@ export const ADDITIVE_MSG = {
   SELECT_LANGUAGE: 'Please select the language',
   NOT_START_WITH_NUMBER: 'Synonym should not start with number',
   NOT_CONTAIN_SPECIAL_CHAR: 'Synonym should not contain special character',
+  ADDITIVE_NOT_START_WITH_NUMBER: 'Synonym should not start with number',
+  ADDITIVE_NOT_CONTAIN_SPECIAL_CHAR:
+    'Synonym should not contain special character',
+};
+
+export const PROP_MSG = {
+  NUMBER: ' can only be numeric value',
+  DECIMAL: ' can only be decimal value upto 2 places',
 };
