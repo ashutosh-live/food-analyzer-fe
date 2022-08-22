@@ -7,7 +7,10 @@ import DataGrid from '../DataGrid';
 import ImageLoader from '../ImageLoader';
 
 import { GridRow, GridCell, GridData, SERVICE_STATUS } from '../../utils/types';
-import { PLANT_FUNCTIONALITY_GRID_SETTINGS } from '../../utils/constants';
+import {
+  PLANT_FUNCTIONALITY_GRID_SETTINGS,
+  PLANT_PART_EXCLUDE_IDS,
+} from '../../utils/constants';
 import {
   getPlantFunctionalities,
   savePlantFuncationlity,
@@ -118,7 +121,9 @@ const PlantFunctionalities = ({
       !functionalityFormData || !functionalityFormData.functionality;
 
     const updatedPlantPartStatus =
-      !functionalityFormData || !functionalityFormData.plantPart;
+      !functionalityFormData ||
+      !functionalityFormData.plantPart ||
+      PLANT_PART_EXCLUDE_IDS.includes(functionalityFormData.plantPart);
 
     setFunctionalityError(updatedPlantFunctionalityStatus);
     setPlantPartError(updatedPlantPartStatus);

@@ -11,7 +11,11 @@ import {
   savePlantExtraction,
   updatePlantExtraction,
 } from '../../slices/plantDetail';
-import { PLANT_EXTRACTION_GRID_SETTINGS } from '../../utils/constants';
+import {
+  PLANT_EXTRACTION_GRID_SETTINGS,
+  PLANT_FORM_EXCLUDE_IDS,
+  PLANT_PART_EXCLUDE_IDS,
+} from '../../utils/constants';
 import ConfirmModal from '../ConfirmModal';
 import { PLANT_MSG } from '../../utils/messages';
 
@@ -78,7 +82,10 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
     const indexForPlantPart = plantPartsLookUp.find(
       (object) => object.value === rowItem.data.plantPart.value
     );
-    setPlantFormLookUp(indexForPlantPart.forms);
+    const plantPartForms =
+      typeof indexForPlantPart != 'undefined' ? indexForPlantPart.forms : [];
+
+    setPlantFormLookUp(plantPartForms);
 
     //
     setPlantFormError(false);
@@ -152,10 +159,15 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
 
   const validateExtraction = () => {
     const updatedPlantPartStatus = !!(
-      !extractionFormData || !extractionFormData.plantPart
+      !extractionFormData ||
+      !extractionFormData.plantPart ||
+      PLANT_PART_EXCLUDE_IDS.includes(extractionFormData.plantPart)
     );
     const updatedPlantFormStatus =
-      !extractionFormData || !extractionFormData.plantForm;
+      !extractionFormData ||
+      !extractionFormData.plantForm ||
+      PLANT_FORM_EXCLUDE_IDS.includes(extractionFormData.plantForm);
+
     const updatedPreparationStatus = !!(
       !extractionFormData || !extractionFormData.preparation
     );
