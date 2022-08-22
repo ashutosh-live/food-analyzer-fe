@@ -14,7 +14,6 @@ import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import AdditiveSynonyms from './AdditiveSynonyms';
 import AdditiveLog from './AdditiveLog';
 import { ADDITIVE_LOG_PERMISSION } from '../../utils/constants';
-import NotFound from '../NotFound';
 
 const AdditiveWrapper = () => {
   const dispatch = useAppDispatch();
@@ -33,7 +32,7 @@ const AdditiveWrapper = () => {
   const { additiveFunctionality } = useAppSelector(
     (state) => state.additiveDetail
   );
-  const authRoles = useAppSelector((state) => state.auth.userDetails?.roleIds);
+  const authRoles = useAppSelector((state) => state.auth.authRolesLabel);
 
   return (
     <section className="middle-wrapper">

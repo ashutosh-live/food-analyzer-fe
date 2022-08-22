@@ -47,7 +47,7 @@ const PlantWrapper = () => {
   const { plantFunctionalities, plantExtractions, errorMsg } = useAppSelector(
     (state) => state.plantDetail
   );
-  const authRoles = useAppSelector((state) => state.auth.userDetails?.roleIds);
+  const authRoles = useAppSelector((state) => state.auth.authRolesLabel);
   if (errorMsg && errorMsg === 'GEN0012') return <NotFound homeUrl="/plants" />;
   return (
     <section className="middle-wrapper">
