@@ -68,7 +68,7 @@ const getGridFilterSelection = ({
 };
 
 const AdditivesDashboard = () => {
-  const authRoles = useAppSelector((state) => state.auth.userDetails?.roleIds);
+  const authRoles = useAppSelector((state) => state.auth?.authRolesLabel);
   const taskScoreList = useAppSelector((state) => state.additive.taskScoreList);
   const additivesGridFilterOptions = useAppSelector(
     (state) => state.additive.additivesFilterOptions

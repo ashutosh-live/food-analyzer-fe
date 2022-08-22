@@ -53,7 +53,7 @@ export type GridFilter = {
   label: string;
   iconMap?: Record<string, string>;
   options?: GridFilterOptions; //BE MAPPING
-  role?: number[];
+  role?: string[];
 };
 
 // BE MAPPING
@@ -70,7 +70,7 @@ export type GridHeader = {
   columnType: GRID_COLUMN_TYPE;
   sortKey?: string;
   sortable?: boolean;
-  role?: number[];
+  role?: string[];
 };
 
 // BE MAPPING

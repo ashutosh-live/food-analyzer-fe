@@ -67,7 +67,7 @@ const getGridFilterSelection = ({
 };
 
 const PlantsDashboard = () => {
-  const authRoles = useAppSelector((state) => state.auth.userDetails?.roleIds);
+  const authRoles = useAppSelector((state) => state.auth?.authRolesLabel);
   const taskScoreList = useAppSelector((state) => state.plant.taskScoreList);
   const plantsGridFilterOptions = useAppSelector(
     (state) => state.plant.plantsFilterOptions
@@ -146,7 +146,7 @@ const PlantsDashboard = () => {
   };
   const computeHeaders = (
     plantGridSettings: GridSettings,
-    authRoles: number[] | undefined
+    authRoles: string[] | undefined
   ) => {
     const headerKeyList: string[] = plantGridSettings.headerKeyList;
     const gridHeaderMap = plantGridSettings.gridHeaderMap;
@@ -161,7 +161,7 @@ const PlantsDashboard = () => {
   };
   const computeFilters = (
     plantGridSettings: GridSettings,
-    authRoles: number[] | undefined
+    authRoles: string[] | undefined
   ) => {
     const filterList: GridFilter[] | undefined = plantGridSettings.filterList;
     filterList &&

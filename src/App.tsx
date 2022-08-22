@@ -32,11 +32,11 @@ const App = () => (
         <Route path="/profile" element={<Profile />} />
         <Route path="/change-password" element={<ChangeProfilePassword />} />
         <Route path="*" element={<NotFound />} />
-        {/* <Route element={<AdminLayout />}>
+        <Route element={<AdminLayout />}>
           <Route path="/users" element={<UsersList />} />
           <Route path="/users/:userId" element={<Profile />} />
           <Route path="/users/add" element={<Profile />} />
-        </Route> */}
+        </Route>
       </Route>
     </Route>
   </Routes>

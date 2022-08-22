@@ -13,7 +13,7 @@ const HeaderBar = () => {
 
   const authStatus = useAppSelector((state) => state.auth.status);
   const userDetails = useAppSelector((state) => state.auth.userDetails);
-  const authRoles = useAppSelector((state) => state.auth.authRoles);
+  const authRoles = useAppSelector((state) => state.auth?.authRolesLabel);
   const dispatch = useAppDispatch();
 
   const handleClick = () => {
@@ -51,7 +51,7 @@ const HeaderBar = () => {
                   >
                     <Link to="/additives">Additives</Link>
                   </li>
-                  {/* {checkPermission(ADMIN_ROUTE_PERMISSION, authRoles) && (
+                  {checkPermission(ADMIN_ROUTE_PERMISSION, authRoles) && (
                     <li
                       className={`list-item ${
                         location.pathname.includes('/users') ? 'active' : ''
@@ -59,7 +59,7 @@ const HeaderBar = () => {
                     >
                       <Link to="/users">Users</Link>
                     </li>
-                  )} */}
+                  )}
                 </ul>
               </div>
             </div>
