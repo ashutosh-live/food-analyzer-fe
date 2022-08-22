@@ -184,7 +184,7 @@ const PlantFunctionalities = ({
             </div>
             {showAddFunctionality && (
               <div className="formListing-block">
-                <div className="formSection-New">
+                <div className="formSection-New form-Alignment">
                   <ul className="formListing">
                     <li>
                       <label htmlFor="functionality">Functionality *</label>
@@ -207,51 +207,6 @@ const PlantFunctionalities = ({
                         )}
                       </strong>
                     </li>
-                    <li>
-                      <label htmlFor="plantPart">Plant Part *</label>
-                      <strong>
-                        <Select
-                          name="plantPart"
-                          options={plantPartsLookUp}
-                          onChange={(selectedOption) =>
-                            handleSelectChange('plantPart', selectedOption)
-                          }
-                          value={plantPartsLookUp.filter(
-                            (obj) =>
-                              obj.value === functionalityFormData.plantPart
-                          )}
-                        />
-                        {plantPartError && (
-                          <p className="error-msz">{PLANT_MSG.SELECT_PART}</p>
-                        )}
-                      </strong>
-                    </li>
-                    <li>
-                      <label htmlFor="source">Source</label>
-                      <strong>
-                        <Select
-                          name="source"
-                          options={sourceLookup}
-                          onChange={(selectedOption) =>
-                            handleSelectChange('source', selectedOption)
-                          }
-                          value={sourceLookup.filter(
-                            (obj) => obj.value === functionalityFormData.source
-                          )}
-                        />
-                      </strong>
-                    </li>
-                    <li>
-                      <label htmlFor="sourceLink">Source link</label>
-                      <strong>
-                        <input
-                          type="text"
-                          name="sourceLink"
-                          defaultValue={functionalityFormData?.sourceLink || ''}
-                          onChange={handleFormChange}
-                        />
-                      </strong>
-                    </li>
                     <li className="topAlign">
                       <label
                         className="lineHeight"
@@ -271,6 +226,53 @@ const PlantFunctionalities = ({
                         ></textarea>
                       </strong>
                     </li>
+                    <li>
+                      <label htmlFor="source">Source</label>
+                      <strong>
+                        <Select
+                          name="source"
+                          options={sourceLookup}
+                          onChange={(selectedOption) =>
+                            handleSelectChange('source', selectedOption)
+                          }
+                          value={sourceLookup.filter(
+                            (obj) => obj.value === functionalityFormData.source
+                          )}
+                        />
+                      </strong>
+                    </li>
+                    <li className="topAlign">
+                      <label htmlFor="sourceLink">Source link</label>
+                      <strong>
+                        <textarea
+                          name="sourceLink"
+                          defaultValue={functionalityFormData?.sourceLink || ''}
+                          onChange={handleFormChange}
+                        ></textarea>
+                      </strong>
+                    </li>
+                  </ul>
+                  <ul className="formListing">
+                    <li>
+                      <label htmlFor="plantPart">Plant Part *</label>
+                      <strong>
+                        <Select
+                          name="plantPart"
+                          options={plantPartsLookUp}
+                          onChange={(selectedOption) =>
+                            handleSelectChange('plantPart', selectedOption)
+                          }
+                          value={plantPartsLookUp.filter(
+                            (obj) =>
+                              obj.value === functionalityFormData.plantPart
+                          )}
+                        />
+                        {plantPartError && (
+                          <p className="error-msz">{PLANT_MSG.SELECT_PART}</p>
+                        )}
+                      </strong>
+                    </li>
+
                     <li className="topAlign">
                       <label htmlFor="explanation">Explanation</label>
                       <strong>
@@ -281,7 +283,6 @@ const PlantFunctionalities = ({
                         ></textarea>
                       </strong>
                     </li>
-
                     <li className="topAlign">
                       <label htmlFor="comment">Comment</label>
                       <strong>
