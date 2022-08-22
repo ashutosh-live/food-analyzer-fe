@@ -14,6 +14,7 @@ import {
   PlantPartLookUp,
 } from '../utils/types';
 import { toastNotifySucess, toastNotifyError } from './toast';
+import { PLANT_PART_EXCLUDE_IDS } from '../utils/constants';
 
 // Define a type for the slice state
 interface PlantDetail {
@@ -461,7 +462,10 @@ export const getPlantPartsLookUp = () => async (dispatch: AppDispatch) => {
   if (!response.status) {
     dispatch(getPlantPartsLookUpFailed(response.message));
   } else {
-    dispatch(getPlantPartsLookUpSucceeded(response.data));
+    const filterdData = response.data.filter(
+      (Obj) => !PLANT_PART_EXCLUDE_IDS.includes(Obj.value)
+    );
+    dispatch(getPlantPartsLookUpSucceeded(filterdData));
   }
 };
 export const getSourceLookUp = () => async (dispatch: AppDispatch) => {

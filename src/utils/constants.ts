@@ -27,11 +27,18 @@ import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesFor
 // UI CONSTANTS
 export const DEFAULT_DATE_FORMAT = 'dd-MM-yyyy';
 export const LIMIT = 50;
-export const TASK_EDIT_PERMISSION = [7, 4];
-export const PLANT_LOG_PERMISSION = [7, 4];
-export const ADDITIVE_LOG_PERMISSION = [7, 4];
-export const ADMIN_ROUTE_PERMISSION = [7];
 export const PLANT_REQUIRED_IMAGES = 10;
+export const ROLES = {
+  admin: 'Admin',
+  supervisor: 'Supervisor',
+  qa: 'QA',
+  foodScientist: 'Food Scientist',
+  user: 'User',
+};
+export const TASK_EDIT_PERMISSION = [ROLES.admin, ROLES.supervisor];
+export const PLANT_LOG_PERMISSION = [ROLES.admin, ROLES.supervisor];
+export const ADDITIVE_LOG_PERMISSION = [ROLES.admin, ROLES.supervisor];
+export const ADMIN_ROUTE_PERMISSION = [ROLES.admin];
 export const PATH_TITLE_MAP: Record<string, string> = {
   '/plants': 'Plants Dashboard',
   '/additives': 'Additives Dashboard',
@@ -95,7 +102,8 @@ export const USER_STATUS: LookUp[] = [
   { value: 1, label: 'Active', className: 'active' },
   { value: 2, label: 'Deleted', className: 'deleted' },
 ];
-
+export const PLANT_PART_EXCLUDE_IDS = [76]; //Generic Part
+export const PLANT_FORM_EXCLUDE_IDS = [18]; //Generic Form
 // stylesMap :: Style Maps IDs can be:
 // 1. For any filters: f_(FilterID)
 //        e.g f_assignedTo: 'test2',
@@ -114,7 +122,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
   limit: LIMIT,
   stylesMap: {
     currentStatus_completed: 'btn-complete',
-    currentStatus_researchpending: 'btn-pending',
+    currentStatus_researchpending: 'research-pending',
     currentStatus_unassigned: 'btn-unassigned',
     currentStatus_researchcompleted: 'btn-complete',
     currentStatus_qualityreviewpending: 'btn-pending',
@@ -187,13 +195,13 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
       id: 'lastUpdatedBy',
       label: 'Last Updated By',
       type: GRID_FILTER_TYPE.SELECT,
-      role: [7, 4],
+      role: ['Admin', 'Supervisor'],
     },
     {
       id: 'lastUpdatedPeriod',
       label: 'Last Updated Period',
       type: GRID_FILTER_TYPE.DATE,
-      role: [7, 4],
+      role: ['Admin', 'Supervisor'],
     },
     {
       id: 'dueDate',
@@ -229,12 +237,16 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
       label: 'Last Updated By',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
       sortKey: 'lastUpdatedBy',
-      role: [7, 4],
+      role: [ROLES.admin, ROLES.supervisor],
     },
     dueDate: {
       label: 'Due Date',
       columnType: GRID_COLUMN_TYPE.DATE,
     },
+    // sourceDatabase: {
+    //   label: 'Source',
+    //   columnType: GRID_COLUMN_TYPE.TEXT,
+    // },
     currentComment: {
       label: 'Current Comment',
       columnType: GRID_COLUMN_TYPE.TEXT,
@@ -247,6 +259,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     'assignedTo',
     'lastUpdatedBy',
     'dueDate',
+    //'sourceDatabase',
     'currentComment',
   ],
 };
@@ -370,7 +383,7 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
   limit: LIMIT,
   stylesMap: {
     currentStatus_completed: 'btn-complete',
-    currentStatus_researchpending: 'btn-pending',
+    currentStatus_researchpending: 'research-pending',
     currentStatus_unassigned: 'btn-unassigned',
     currentStatus_researchcompleted: 'btn-complete',
     currentStatus_qualityreviewpending: 'btn-pending',
@@ -450,19 +463,19 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       id: 'assignedPeriod',
       label: 'Assigned Period',
       type: GRID_FILTER_TYPE.DATE,
-      role: [7, 4],
+      role: [ROLES.admin, ROLES.supervisor],
     },
     {
       id: 'lastUpdatedBy',
       label: 'Last Updated By',
       type: GRID_FILTER_TYPE.SELECT,
-      role: [7, 4],
+      role: [ROLES.admin, ROLES.supervisor],
     },
     {
       id: 'lastUpdatedPeriod',
       label: 'Last Updated Period',
       type: GRID_FILTER_TYPE.DATE,
-      role: [7, 4],
+      role: [ROLES.admin, ROLES.supervisor],
     },
     {
       id: 'plantReplacement',
@@ -499,12 +512,12 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     assignedTo: {
       label: 'Assigned To',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
-      role: [7, 4],
+      role: [ROLES.admin, ROLES.supervisor],
     },
     lastUpdatedBy: {
       label: 'Last Updated By',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
-      role: [7, 4],
+      role: [ROLES.admin, ROLES.supervisor],
     },
     dueDate: {
       label: 'Due Date',
@@ -521,7 +534,7 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     researcher: {
       label: 'Researcher',
       columnType: GRID_COLUMN_TYPE.TEXT,
-      role: [7, 4],
+      role: [ROLES.admin, ROLES.supervisor],
     },
   },
   headerKeyList: [
@@ -608,9 +621,9 @@ export const USER_GRID_SETTINGS: GridSettings = {
   dataGridClass: 'user-dashboard-data-grid',
   limit: LIMIT,
   stylesMap: {
-    currentStatus_Active: 'btn-complete',
-    currentStatus_Inactive: 'btn-pending',
-    currentStatus_Deleted: 'btn-rework-pending',
+    currentStatus_active: 'btn-complete',
+    currentStatus_inactive: 'btn-pending',
+    currentStatus_deleted: 'btn-rework-pending',
     email: 'email',
     header_role: 'header_role',
   },

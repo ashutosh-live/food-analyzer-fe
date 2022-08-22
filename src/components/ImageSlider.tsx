@@ -90,10 +90,7 @@ const ImageSlider = ({
                       {index === 0 && (
                         <div className="tagsHeader">
                           <div className="tagsStar">
-                            <ImageLoader
-                              name="star-hover.svg"
-                              alt=""                              
-                            />
+                            <ImageLoader name="star-hover.svg" alt="" />
                           </div>
                         </div>
                       )}

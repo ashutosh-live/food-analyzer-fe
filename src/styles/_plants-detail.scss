@@ -168,6 +168,7 @@
         display: -moz-flex;
         display: -webkit-flex;
         display: flex;
+        justify-content: space-between;
         @media screen and (max-width:991px){
             display:block;
         }
@@ -176,7 +177,7 @@
             width: 100%;
 
             &.colSmall {
-                flex: 0 46.5%;
+                flex: 0 48%;
                 margin-top:340px;
                 @media screen and (max-width:991px){
                     flex: 0 100%;
@@ -184,7 +185,7 @@
             }
 
             &.colBig {
-                flex: 0 53.5%;
+                flex: 0 48%;
                 @media screen and (max-width:991px){
                     flex: 0 100%;
                 }
@@ -401,6 +402,11 @@
                 width: 100%;
                 float: left;
                 .formListing {
+                    display: -webkit-box;
+                    display: -moz-box;
+                    display: -ms-flexbox;
+                    display: -moz-flex;
+                    display: -webkit-flex;
                     display: flex;
                     flex-flow: wrap;
                     width:100%;   
@@ -544,6 +550,22 @@
                         &.topAlign {
                             align-items: start;
                         }
+                    }
+                }
+                &.form-Alignment{
+                    display: -webkit-box;
+                    display: -moz-box;
+                    display: -ms-flexbox;
+                    display: -moz-flex;
+                    display: -webkit-flex;
+                    display: flex;
+                    justify-content: space-between;  
+                    .formListing{
+                        width:48%;
+                        display: block;
+                        li{
+                            flex:0 100%;
+                        }   
                     }
                 }
             }
