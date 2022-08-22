@@ -115,7 +115,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
   limit: LIMIT,
   stylesMap: {
     currentStatus_completed: 'btn-complete',
-    currentStatus_researchpending: 'btn-pending',
+    currentStatus_researchpending: 'research-pending',
     currentStatus_unassigned: 'btn-unassigned',
     currentStatus_researchcompleted: 'btn-complete',
     currentStatus_qualityreviewpending: 'btn-pending',
@@ -371,7 +371,7 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
   limit: LIMIT,
   stylesMap: {
     currentStatus_completed: 'btn-complete',
-    currentStatus_researchpending: 'btn-pending',
+    currentStatus_researchpending: 'research-pending',
     currentStatus_unassigned: 'btn-unassigned',
     currentStatus_researchcompleted: 'btn-complete',
     currentStatus_qualityreviewpending: 'btn-pending',
