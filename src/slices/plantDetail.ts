@@ -23,6 +23,7 @@ interface PlantDetail {
   successMsg: string;
   plantsData: Partial<PlantData>;
   plantName: string;
+  plantCurrentStatus: number;
   plantFunctionalities: GridData;
   plantFunctionalitiesLookup: LookUp[];
   plantExtractions: GridData;
@@ -43,6 +44,7 @@ const initialState: PlantDetail = {
   successMsg: '',
   plantsData: {},
   plantName: '',
+  plantCurrentStatus: 0,
   plantFunctionalities: {},
   plantExtractions: {},
   plantFunctionalitiesLookup: [],
@@ -87,7 +89,13 @@ export const plantDetailSlice = createSlice({
     getPlantDataSucceeded: (state, action) => {
       state.plantsData = action.payload;
       state.plantLog = {};
-      state.plantName = state.plantsData.commonName;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getPlantNameSucceeded: (state, action) => {
+      console.log(action.payload);
+      state.plantName = action.payload.commonName;
+      state.plantCurrentStatus = action.payload.currentStatus;
+      state.plantLog = {};
       state.status = SERVICE_STATUS.SUCCESS;
     },
     getPlantDataInProgress: (state) => {
@@ -337,6 +345,7 @@ export const {
   updatePlantStatusSucceeded,
   getPlantActivityLogsFailed,
   getPlantActivityLogsSucceeded,
+  getPlantNameSucceeded,
 } = plantDetailSlice.actions;
 
 export const savePlantExtraction =
@@ -387,6 +396,20 @@ export const getPlantData =
       }));
       response.data.plantsImages = updatedImages;
       dispatch(getPlantDataSucceeded(response.data));
+      callback();
+    }
+  };
+export const getPlantName =
+  (plantId: number, callback: VoidFunction) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(getPlantDataInProgress());
+    const response = await PlantDetailService.getPlantDetail(plantId);
+    if (!response.status) {
+      dispatch(
+        getPlantDataFailed({ errorMsg: response.code, data: response.message })
+      );
+    } else {
+      dispatch(getPlantNameSucceeded(response.data));
       callback();
     }
   };

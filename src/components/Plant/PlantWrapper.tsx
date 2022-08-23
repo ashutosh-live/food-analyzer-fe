@@ -10,10 +10,10 @@ import {
   getLookUp,
   getPlantPartsLookUp,
   getSourceLookUp,
-  getPlantData,
   getPlantExtractions,
   getPlantFormsLookUp,
   updatePlantStatus,
+  getPlantName,
 } from '../../slices/plantDetail';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import PlantLog from './PlantLog';
@@ -34,7 +34,7 @@ const PlantWrapper = () => {
     (async () => {
       dispatch(showOverlay());
       await dispatch(
-        getPlantData(plantId, () => {
+        getPlantName(plantId, () => {
           dispatch(getPlantFunctionalities(plantId));
           dispatch(getPlantExtractions(plantId));
           dispatch(hideOverlay());
@@ -55,6 +55,7 @@ const PlantWrapper = () => {
     plantExtractions,
     errorMsg,
     plantName,
+    plantCurrentStatus,
   } = useAppSelector((state) => state.plantDetail);
   const authRoles = useAppSelector((state) => state.auth.authRolesLabel);
   const markComplete = () => {
@@ -85,29 +86,28 @@ const PlantWrapper = () => {
                   />
                 </Link>
               </li>
-              <li>{plantsData.commonName}</li>
+              <li>{plantName}</li>
             </ul>
           </div>
           <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
             <div className="main-title">
-              <h1>{plantsData.commonName}</h1>
+              <h1>{plantName}</h1>
               <div className="rightPanel">
                 <ul className="action-btn">
-                  {plantsData.currentStatus != 1 &&
-                    plantsData.currentStatus != 8 && (
-                      <li>
-                        <button
-                          className="btn btnNormal active"
-                          onClick={() => setShowConfirmModel(true)}
-                          disabled={
-                            plantsData.status === SERVICE_STATUS.INPROGRESS &&
-                            !isSaveBtnClick
-                          }
-                        >
-                          Mark complete
-                        </button>
-                      </li>
-                    )}
+                  {plantCurrentStatus != 1 && plantCurrentStatus != 8 && (
+                    <li>
+                      <button
+                        className="btn btnNormal active"
+                        onClick={() => setShowConfirmModel(true)}
+                        disabled={
+                          plantsData.status === SERVICE_STATUS.INPROGRESS &&
+                          !isSaveBtnClick
+                        }
+                      >
+                        Mark complete
+                      </button>
+                    </li>
+                  )}
                 </ul>
               </div>
             </div>
