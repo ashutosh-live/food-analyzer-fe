@@ -31,7 +31,7 @@ export const PLANT_REQUIRED_IMAGES = 10;
 export const ROLES = {
   admin: 'admin',
   supervisor: 'supervisor',
-  qa: 'qA',
+  qa: 'qa',
   foodScientist: 'food scientist',
   user: 'user',
 };
