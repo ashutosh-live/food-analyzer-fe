@@ -22,7 +22,7 @@ export const USER_MSG = {
   ENTER_OTP: 'Please enter OTP',
   INVALID_OTP: 'Invalid OTP; 6 digits required',
   PASSWORD_LENGTH: 'Password Must be at least 6 characters long.',
-  PASSWORD_ALPHABETS: 'Password must contain at least one capital letter.',
+  //PASSWORD_ALPHABETS: 'Password must contain at least one capital letter.',
   PASSWORD_NO_SPACE: 'Password should not contain white space.',
   PASSWORD_NUMBER: 'Password must contain at least one number.',
   PASSWORD_SPECIAL_CHAR:
