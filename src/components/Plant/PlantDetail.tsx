@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { Carousel } from 'react-responsive-carousel';
 
@@ -8,7 +7,7 @@ import {
   savePlantImages,
   setDefaultPlantImage,
   deletePlantImage,
-  updatePlantStatus,
+  getPlantData,
 } from '../../slices/plantDetail';
 
 import ImageLoader from '../ImageLoader';
@@ -16,12 +15,11 @@ import { PlantData, SERVICE_STATUS } from '../../utils/types';
 import ImageSlider from '../ImageSlider';
 import { toastNotifyError } from '../../slices/toast';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
-import ConfirmModal from '../ConfirmModal';
 import { PLANT_MSG } from '../../utils/messages';
 import { PLANT_REQUIRED_IMAGES } from '../../utils/constants';
 
 interface PlantDetailProps {
-  plantId: number;
+  dataID: number;
 }
 
 const getPlantFormData = (plantsData: Partial<PlantData>) => {
@@ -36,8 +34,9 @@ const getPlantFormData = (plantsData: Partial<PlantData>) => {
   };
 };
 
-const PlantDetail = ({ plantId }: PlantDetailProps) => {
+const PlantDetail = ({ dataID }: PlantDetailProps) => {
   const dispatch = useAppDispatch();
+  const plantId: number = dataID;
   const progressStatus = useAppSelector((state) => state.plantDetail.status);
   const { plantsData } = useAppSelector((state) => state.plantDetail);
   const [showModal, setShowModal] = useState(false);
@@ -45,17 +44,18 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
     getPlantFormData(plantsData)
   );
   const [commonNameError, setCommonNameError] = useState('');
-  const [isSaveBtnClick, setSaveBtnClick] = useState(false);
-  const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [changeField, setChangeField] = useState('');
   const [valueChange, setValueChange] = useState(false);
 
-  const handleConfirmModal = () => {
-    markComplete();
-  };
-  const handleCancelModal = () => {
-    setShowConfirmModel(false);
-  };
+  useEffect(() => {
+    dispatch(
+      getPlantData(plantId, () => {
+        dispatch(hideOverlay());
+      })
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [plantId]);
+
   useEffect(() => {
     setPlantsFormData(getPlantFormData(plantsData));
   }, [plantsData]);
@@ -138,17 +138,10 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
     dispatch(deletePlantImage(imageId, callback));
   };
 
-  const markComplete = () => {
-    setSaveBtnClick(false);
-    setShowConfirmModel(false);
-    dispatch(updatePlantStatus(plantId));
-  };
-
   const handleBlur = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     if (valueChange) {
-      setSaveBtnClick(true);
       setChangeField(event.target.name);
       if (commonNameError === '') {
         dispatch(savePlantData(plantsFormData, plantId));
@@ -161,47 +154,6 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
 
   return (
     <>
-      <div className="row">
-        <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
-          <ul className="breadcrumb-div">
-            <li>
-              <Link to="/plants">
-                <ImageLoader
-                  className="imgFirst img-fluid"
-                  name="home.svg"
-                  alt=""
-                  title=""
-                />
-              </Link>
-            </li>
-            <li>{plantsData.commonName || ''}</li>
-          </ul>
-        </div>
-        <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
-          <div className="main-title">
-            <h1>{plantsData.commonName || ''}</h1>
-            <div className="rightPanel">
-              <ul className="action-btn">
-                {plantsData.currentStatus != 1 &&
-                  plantsData.currentStatus != 8 && (
-                    <li>
-                      <button
-                        className="btn btnNormal active"
-                        onClick={() => setShowConfirmModel(true)}
-                        disabled={
-                          progressStatus === SERVICE_STATUS.INPROGRESS &&
-                          !isSaveBtnClick
-                        }
-                      >
-                        Mark complete
-                      </button>
-                    </li>
-                  )}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
       <div className="row">
         <div className="dashboard-form-container">
           <div className="sliderCustom">
@@ -503,14 +455,14 @@ const PlantDetail = ({ plantId }: PlantDetailProps) => {
           handleDefaultImageChange={handleDefaultImageChange}
         />
       )}
-      {isShowConfirmModel && (
+      {/* {isShowConfirmModel && (
         <ConfirmModal
           isShowModal={true}
           handleCancel={handleCancelModal}
           handleConfirm={handleConfirmModal}
           message={PLANT_MSG.MARK_COMPLETE}
         />
-      )}
+      )} */}
     </>
   );
 };

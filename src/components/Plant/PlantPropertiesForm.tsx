@@ -35,8 +35,9 @@ const PlantPropertiesForm = ({
   const [changeValue, setChangeValue] = useState(false);
   const [isFieldValidate, setIsFieldValidate] = useState(false);
   useEffect(() => {
-    if (plantExtractionId)
+    if (plantExtractionId > -1) {
       dispatch(getTabPropsValues(tabID, dataID, plantExtractionId));
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tabID, plantExtractionId]);
 
@@ -129,7 +130,9 @@ const PlantPropertiesForm = ({
                   readOnly={readOnly}
                 ></textarea>
               )}
-              {(Type === 'number' || Type === 'decimalNegativePositive' || Type === 'range') && (
+              {(Type === 'number' ||
+                Type === 'decimalNegativePositive' ||
+                Type === 'range') && (
                 <span>
                   <input
                     type="text"
