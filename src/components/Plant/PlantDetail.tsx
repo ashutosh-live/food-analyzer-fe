@@ -53,6 +53,7 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
         dispatch(hideOverlay());
       })
     );
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
 

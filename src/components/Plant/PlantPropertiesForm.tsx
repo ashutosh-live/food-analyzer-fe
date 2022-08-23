@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import { getTabPropsValues, updatePlantProp } from '../../slices/plantDetail';
 import { PROP_MSG } from '../../utils/messages';
 import { SERVICE_STATUS } from '../../utils/types';
