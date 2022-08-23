@@ -29,11 +29,11 @@ export const DEFAULT_DATE_FORMAT = 'dd-MM-yyyy';
 export const LIMIT = 50;
 export const PLANT_REQUIRED_IMAGES = 10;
 export const ROLES = {
-  admin: 'Admin',
-  supervisor: 'Supervisor',
-  qa: 'QA',
-  foodScientist: 'Food Scientist',
-  user: 'User',
+  admin: 'admin',
+  supervisor: 'supervisor',
+  qa: 'qa',
+  foodScientist: 'food scientist',
+  user: 'user',
 };
 export const TASK_EDIT_PERMISSION = [ROLES.admin, ROLES.supervisor];
 export const PLANT_LOG_PERMISSION = [ROLES.admin, ROLES.supervisor];
@@ -362,18 +362,18 @@ export const PLANT_DETAIL_TABS: TabPaneSettings = [
     COMPONENT: PlantPropertiesForm,
     PROPERTIES: TOXICITY_PROPERTIES,
   },
-  {
-    ID: 'sustainability',
-    LABELS: ['Sustainability'],
-    COMPONENT: PlantPropertiesForm,
-    PROPERTIES: SUSTAINABILITIES_PROPERTIES,
-  },
-  {
-    ID: 'ayurveda',
-    LABELS: ['Ayurveda'],
-    COMPONENT: PlantPropertiesForm,
-    PROPERTIES: AYURVEDAS_PROPERTIES,
-  },
+  // {
+  //   ID: 'sustainability',
+  //   LABELS: ['Sustainability'],
+  //   COMPONENT: PlantPropertiesForm,
+  //   PROPERTIES: SUSTAINABILITIES_PROPERTIES,
+  // },
+  // {
+  //   ID: 'ayurveda',
+  //   LABELS: ['Ayurveda'],
+  //   COMPONENT: PlantPropertiesForm,
+  //   PROPERTIES: AYURVEDAS_PROPERTIES,
+  // },
 ];
 
 // Additive Settings
