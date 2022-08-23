@@ -15,7 +15,7 @@ const UserDashboardScore = ({
 }: UserDashboardScoreProps) => (
   <div className="dashboard-bar">
     {USER_ROLE_LIST.map(({ ID, ROLE, TYPE, ICON }) => {
-      const dataItem = roleScoreList.find(({ roleId }) => roleId === ID);
+      const dataItem = roleScoreList.find(({ roleName }) => roleName === ROLE);
       return (
         <DashboardCountCard
           key={ID}
@@ -23,10 +23,10 @@ const UserDashboardScore = ({
           cardLabel={ROLE}
           cardIcon={ICON}
           cardScore={dataItem?.count || 0}
-          active={selectedScore?.value?.value === ID ? 'active' : ''}
+          active={selectedScore?.value?.label === ROLE ? 'active' : ''}
           handleScoreClick={() =>
             handleScoreClick(
-              selectedScore?.value?.value === ID ? {} : dataItem || {}
+              selectedScore?.value?.label === ROLE ? {} : dataItem || {}
             )
           }
           //cardProgress={dataItem?.percentage || 0}
