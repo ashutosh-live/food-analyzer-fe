@@ -46,7 +46,11 @@ const Profile = () => {
   const isProfile = location.pathname.includes('/profile');
   const isAddUser = location.pathname.includes('/add-user');
   const userDetails = useAppSelector((state) =>
-    isProfile ? state.auth.userDetails : state.user.userDetails
+    isAddUser
+      ? null
+      : isProfile
+      ? state.auth.userDetails
+      : state.user.userDetails
   );
   const { rolesLookUp } = useAppSelector((state) => state.user);
   const [showAvatarBar, setShowAvatarBar] = useState(false);
@@ -75,9 +79,9 @@ const Profile = () => {
   });
   useEffect(() => {
     if (!isAddUser) {
-      dispatch(getUserProfile(userId));
-      dispatch(getRolesList());
+      userId && dispatch(getUserProfile(userId));
     }
+    dispatch(getRolesList());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId > 0]);
 
@@ -85,7 +89,7 @@ const Profile = () => {
     showAvatarBar && setShowAvatarBar(false);
   };
   useEffect(() => {
-    setInputProfile(getInputProfile(userDetails));
+    !isAddUser && setInputProfile(getInputProfile(userDetails));
     setCurrentAvatar(userDetails?.avatar || 'no-image.png');
     isAddUser && setInputProfile((prev) => ({ ...prev, ['status']: 1 }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
