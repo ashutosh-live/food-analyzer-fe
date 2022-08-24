@@ -383,8 +383,7 @@ export const getPlantFormsLookUp = () => async (dispatch: AppDispatch) => {
 };
 
 export const getPlantData =
-  (plantId: number) =>
-  async (dispatch: AppDispatch) => {
+  (plantId: number) => async (dispatch: AppDispatch) => {
     dispatch(getPlantDataInProgress());
     const response = await PlantDetailService.getPlantDetail(plantId);
     if (!response.status) {
@@ -399,7 +398,7 @@ export const getPlantData =
       }));
       response.data.plantsImages = updatedImages;
       dispatch(getPlantDataSucceeded(response.data));
-     //callback();
+      //callback();
     }
   };
 export const getPlantName =
