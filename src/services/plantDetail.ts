@@ -330,6 +330,31 @@ export const updatePlantProp = (
         message: error,
       };
     });
+export const updateSustainabilityAyurvedaProp = (
+  propertyType: string,
+  plantId: number,
+  propertyName: string,
+  propertyValue: string
+) =>
+  fetcher(`/plants/update-sustainability-ayurveda-properties`, {
+    method: 'PUT',
+    body: JSON.stringify({
+      propertyType: propertyType,
+      plantId: plantId,
+      propertyName: propertyName,
+      propertyValue: propertyValue,
+    }),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
 export const updateStatus = (plantId: number) =>
   fetcher(`/plants/update-status/${plantId}`, {
     method: 'PUT',
