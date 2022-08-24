@@ -74,19 +74,19 @@ export const TASK_STATUS_LIST = [
 ];
 export const USER_ROLE_LIST = [
   {
-    ID: 4,
+    ID: 3,
     ROLE: 'Supervisor',
     TYPE: 'unassigned',
     ICON: 'unassigned.svg',
   },
   {
-    ID: 6,
+    ID: 2,
     ROLE: 'Food Scientist',
     TYPE: 'researchPending',
     ICON: 'research-pending.svg',
   },
   {
-    ID: 15,
+    ID: 4,
     ROLE: 'QA',
     TYPE: 'researchComplete',
     ICON: 'research-completed.svg',
