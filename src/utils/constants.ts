@@ -196,13 +196,13 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
       id: 'lastUpdatedBy',
       label: 'Last Updated By',
       type: GRID_FILTER_TYPE.SELECT,
-      role: ['Admin', 'Supervisor'],
+      role: [ROLES.admin, ROLES.supervisor],
     },
     {
       id: 'lastUpdatedPeriod',
       label: 'Last Updated Period',
       type: GRID_FILTER_TYPE.DATE,
-      role: ['Admin', 'Supervisor'],
+      role: [ROLES.admin, ROLES.supervisor],
     },
     {
       id: 'dueDate',
