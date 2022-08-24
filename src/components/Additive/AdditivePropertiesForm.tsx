@@ -91,7 +91,6 @@ const AdditivePropertiesForm = ({
       setActiveTabPropError(updatedAdditiveName);
     }
 
-    console.log(changeValue, isFieldValidate, updatedAdditiveName);
     if (changeValue && isFieldValidate && !updatedAdditiveName) {
       setChangeValue(false);
       setActiveTabPropId(ID);

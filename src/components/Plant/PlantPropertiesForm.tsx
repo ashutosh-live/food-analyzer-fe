@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import { getTabPropsValues, updatePlantProp } from '../../slices/plantDetail';
 import { PROP_MSG } from '../../utils/messages';
 import { SERVICE_STATUS } from '../../utils/types';
@@ -35,8 +36,9 @@ const PlantPropertiesForm = ({
   const [changeValue, setChangeValue] = useState(false);
   const [isFieldValidate, setIsFieldValidate] = useState(false);
   useEffect(() => {
-    if (plantExtractionId)
+    if (plantExtractionId > -1) {
       dispatch(getTabPropsValues(tabID, dataID, plantExtractionId));
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tabID, plantExtractionId]);
 
@@ -129,7 +131,9 @@ const PlantPropertiesForm = ({
                   readOnly={readOnly}
                 ></textarea>
               )}
-              {(Type === 'number' || Type === 'decimalNegativePositive' || Type === 'range') && (
+              {(Type === 'number' ||
+                Type === 'decimalNegativePositive' ||
+                Type === 'range') && (
                 <span>
                   <input
                     type="text"

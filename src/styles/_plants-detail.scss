@@ -274,7 +274,7 @@
                         display: block;
                         padding: 5px 15px;
                         box-sizing: border-box;
-                        background-color: #F5F5FA;
+                        background-color: #fff;
                         outline: none;
 
                         &:focus {
@@ -310,7 +310,7 @@
                         width: 100%;
                         height: 175px;
                         padding: 10px 15px;
-                        background: #F5F5FA;
+                        background: #fff;
                         box-sizing: border-box;
                         outline: none;
                         resize: none;
@@ -648,7 +648,7 @@
     .plantsListing {
         float: left;
         width: 100%;
-        margin:55px 0 0;
+        margin:55px 0 0px;
         padding: 0 56px;
         text-align:center;            
         @media screen and (max-width:1440px){ 
@@ -671,6 +671,7 @@
         li {
             margin-right:20px;
             display: inline-block; 
+            margin-bottom:15px;
             @media screen and (max-width:991px){ 
                 white-space: nowrap;  
             }
@@ -736,19 +737,8 @@
             }
         }
         &.plantsInner{
-            margin-top: 0;
-            padding: 0;
-            position: absolute;
-            width: auto;
-            left: 50%;
-            top: 140px;
-            transform: translate(-50%, -50%);
-            -webkit-transform: translate(-50%, -50%);
-            -moz-transform: translate(-50%, -50%);
-            z-index: 99999;
-            @media screen and (max-width:991px){ 
-                margin:0px;
-            }
+            margin:15px 0 0 0;
+            padding:0;            
             li{
                 margin-right:10px;
                 a{
@@ -820,7 +810,7 @@
 .plantsTabs {
     float: left;
     width: 94%;
-    margin:72px 3% 0px;
+    margin:40px 3% 0px;
     .nav {
         display: -webkit-box;
         display: -moz-box;
