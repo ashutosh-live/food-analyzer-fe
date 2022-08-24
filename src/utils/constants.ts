@@ -20,6 +20,7 @@ import {
 } from './additiveProperties';
 import PlantPropertiesForm from '../components/Plant/PlantPropertiesForm';
 import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesForm';
+import PlantDetail from '../components/Plant/PlantDetail';
 
 // APP TEXT
 // PAGES TITLE
@@ -337,7 +338,7 @@ export const PLANT_EXTRACTION_GRID_SETTINGS: GridSettings = {
   headerKeyList: ['plantPart', 'plantForm', 'preparation'],
 };
 
-export const PLANT_DETAIL_TABS: TabPaneSettings = [
+export const PLANT_TABS: TabPaneSettings = [
   {
     ID: 'physicoChemical',
     LABELS: ['Physico Chemical & ', 'Mechanical Properties'],
@@ -362,18 +363,6 @@ export const PLANT_DETAIL_TABS: TabPaneSettings = [
     COMPONENT: PlantPropertiesForm,
     PROPERTIES: TOXICITY_PROPERTIES,
   },
-  // {
-  //   ID: 'sustainability',
-  //   LABELS: ['Sustainability'],
-  //   COMPONENT: PlantPropertiesForm,
-  //   PROPERTIES: SUSTAINABILITIES_PROPERTIES,
-  // },
-  // {
-  //   ID: 'ayurveda',
-  //   LABELS: ['Ayurveda'],
-  //   COMPONENT: PlantPropertiesForm,
-  //   PROPERTIES: AYURVEDAS_PROPERTIES,
-  // },
 ];
 
 // Additive Settings
@@ -550,6 +539,26 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     'plantReplacement',
   ],
 };
+
+export const PLANT_DETAIL_TABS: TabPaneSettings = [
+  {
+    ID: 'plantDetail',
+    LABELS: ['Plant Details'],
+    COMPONENT: PlantDetail,
+  },
+  {
+    ID: 'sustainability',
+    LABELS: ['Sustainability'],
+    COMPONENT: PlantPropertiesForm,
+    PROPERTIES: SUSTAINABILITIES_PROPERTIES,
+  },
+  {
+    ID: 'ayurveda',
+    LABELS: ['Ayurveda'],
+    COMPONENT: PlantPropertiesForm,
+    PROPERTIES: AYURVEDAS_PROPERTIES,
+  },
+];
 
 export const ADDITIVE_DETAIL_TABS: TabPaneSettings = [
   {
