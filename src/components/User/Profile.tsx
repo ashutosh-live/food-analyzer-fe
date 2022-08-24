@@ -451,7 +451,7 @@ const Profile = () => {
                       value={inputProfile.email}
                       onChange={onInputProfileChange}
                       onFocus={hideAvatarBar}
-                      readOnly={!isAddUser}
+                      readOnly={isProfile}
                       onBlur={(e) =>
                         validateProfileInput(
                           e.target.name,
