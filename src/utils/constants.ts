@@ -208,11 +208,11 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
       label: 'Due Date',
       type: GRID_FILTER_TYPE.DATE,
     },
-    // {
-    //   id: 'sourceDatabase',
-    //   label: 'Source',
-    //   type: GRID_FILTER_TYPE.SELECT,
-    // },
+    {
+      id: 'sourceDatabase',
+      label: 'Source',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
   ],
   gridHeaderMap: {
     commonName: {
@@ -243,10 +243,10 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
       label: 'Due Date',
       columnType: GRID_COLUMN_TYPE.DATE,
     },
-    // sourceDatabase: {
-    //   label: 'Source',
-    //   columnType: GRID_COLUMN_TYPE.TEXT,
-    // },
+    source: {
+      label: 'Source',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
     currentComment: {
       label: 'Current Comment',
       columnType: GRID_COLUMN_TYPE.TEXT,
@@ -259,7 +259,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     'assignedTo',
     'lastUpdatedBy',
     'dueDate',
-    //'sourceDatabase',
+    'source',
     'currentComment',
   ],
 };
