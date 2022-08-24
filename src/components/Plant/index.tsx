@@ -225,7 +225,7 @@ const PlantsDashboard = () => {
                 authRoles?.includes(v)
               )
                 ? 'plant-dashboard-data-grid-admin'
-                : 'plant-dashboard-data-grid',
+                : 'plant-dashboard-data-grid-admin',
             }}
             gridData={{
               ...plantsGridData,
@@ -236,11 +236,12 @@ const PlantsDashboard = () => {
             onAttrChange={handleGridAttrChange}
             selectedRowList={selectedRowList}
             selectionType="checkbox"
-            onRowsSelect={
-              TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v))
-                ? handleSelectedRows
-                : ''
-            }
+            // onRowsSelect={
+            //   TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v))
+            //     ? handleSelectedRows
+            //     : ''
+            // }
+            onRowsSelect={handleSelectedRows}
             onRowClick={handleRowClick}
             customColumns={{
               assignedTo: UserDateCell,
@@ -255,6 +256,7 @@ const PlantsDashboard = () => {
           stagesLookUp={stagesLookUp}
           assignedToLookUp={assignedToLookUp}
           handleRecordSave={(formData: TaskFormData) => createTask(formData)}
+          authRoles={authRoles}
         />
       )}
     </>

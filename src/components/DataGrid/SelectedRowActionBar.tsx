@@ -6,6 +6,7 @@ import { LookUp, TaskFormData } from '../../utils/types';
 
 import ImageLoader from '../ImageLoader';
 import format from 'date-fns/format';
+import { TASK_EDIT_PERMISSION } from '../../utils/constants';
 
 const getDefaultLookUpObject = () => ({
   value: '',
@@ -34,6 +35,7 @@ interface SelectedRowActionBarProp {
   stagesLookUp: LookUp[];
   assignedToLookUp: LookUp[];
   handleRecordSave: VoidFunction;
+  authRoles: string[];
 }
 
 const SelectedRowActionBar = ({
@@ -41,6 +43,7 @@ const SelectedRowActionBar = ({
   stagesLookUp,
   assignedToLookUp,
   handleRecordSave,
+  authRoles,
 }: SelectedRowActionBarProp) => {
   const [formData, setFormData] = useState<TaskFormData>({
     dueDate: 0,
@@ -157,69 +160,79 @@ const SelectedRowActionBar = ({
             </div>
           </li>
         )}
-        <li className={formData.dueDate != 0 ? 'active' : ''}>
-          <strong>
-            <ImageLoader className="imgFirst img-fluid" name="calendar.svg" />
-            <ImageLoader
-              className="imghover img-fluid"
-              name="calendar-green.svg"
-            />
-          </strong>
-          <span>
-            <span className="statusHeading">Due Date</span>
-            {formData.dueDate != 0 || '' ? (
-              <span className="statusValue dateClose">
-                {format(formData.dueDate, 'dd-MM-yyyy')}
-                <Link to="#" onClick={() => onChange('dueDate', '')}>
-                  <ImageLoader name="close-icon-green.png" />
-                </Link>
-              </span>
-            ) : (
-              <span className="statusValue dateClose">Select</span>
-            )}
-          </span>
-          <div className="dropDown-Menu flexWidth">
-            <div className="optionType">
-              <DatePicker
-                selected={formData.dueDate}
-                minDate={new Date()}
-                onChange={(date) => onChange('dueDate', date)}
-                placeholderText="Select date"
-                inline
-                isClearable={true}
-              />
-            </div>
-          </div>
-        </li>
-        <li className={formData.comment != '' ? 'active' : ''}>
-          <strong>
-            <ImageLoader className="imgFirst img-fluid" name="comment.svg" />
-            <ImageLoader
-              className="imghover img-fluid"
-              name="comment-green.svg"
-            />
-          </strong>
-          <span>
-            <span className="statusHeading">Comment</span>
-            <span className="statusValue">
-              {formData.comment ? formData.comment : 'Enter Here '}
-            </span>
-          </span>
-          <div className="dropDown-Menu dropdownBig">
-            <div className="optionType">
-              <div className="textBlock">
-                <textarea
-                  name="comment"
-                  value={formData.comment}
-                  onChange={(e) =>
-                    onChange(e.currentTarget.name, e.currentTarget.value)
-                  }
-                  placeholder="Write your comment here"
+        {TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v)) && (
+          <>
+            <li className={formData.dueDate != 0 ? 'active' : ''}>
+              <strong>
+                <ImageLoader
+                  className="imgFirst img-fluid"
+                  name="calendar.svg"
                 />
+                <ImageLoader
+                  className="imghover img-fluid"
+                  name="calendar-green.svg"
+                />
+              </strong>
+              <span>
+                <span className="statusHeading">Due Date</span>
+                {formData.dueDate != 0 || '' ? (
+                  <span className="statusValue dateClose">
+                    {format(formData.dueDate, 'dd-MM-yyyy')}
+                    <Link to="#" onClick={() => onChange('dueDate', '')}>
+                      <ImageLoader name="close-icon-green.png" />
+                    </Link>
+                  </span>
+                ) : (
+                  <span className="statusValue dateClose">Select</span>
+                )}
+              </span>
+              <div className="dropDown-Menu flexWidth">
+                <div className="optionType">
+                  <DatePicker
+                    selected={formData.dueDate}
+                    minDate={new Date()}
+                    onChange={(date) => onChange('dueDate', date)}
+                    placeholderText="Select date"
+                    inline
+                    isClearable={true}
+                  />
+                </div>
               </div>
-            </div>
-          </div>
-        </li>
+            </li>
+            <li className={formData.comment != '' ? 'active' : ''}>
+              <strong>
+                <ImageLoader
+                  className="imgFirst img-fluid"
+                  name="comment.svg"
+                />
+                <ImageLoader
+                  className="imghover img-fluid"
+                  name="comment-green.svg"
+                />
+              </strong>
+              <span>
+                <span className="statusHeading">Comment</span>
+                <span className="statusValue">
+                  {formData.comment ? formData.comment : 'Enter Here '}
+                </span>
+              </span>
+              <div className="dropDown-Menu dropdownBig">
+                <div className="optionType">
+                  <div className="textBlock">
+                    <textarea
+                      name="comment"
+                      value={formData.comment}
+                      onChange={(e) =>
+                        onChange(e.currentTarget.name, e.currentTarget.value)
+                      }
+                      placeholder="Write your comment here"
+                    />
+                  </div>
+                </div>
+              </div>
+            </li>
+          </>
+        )}
       </ul>
       {showSaveButton && (
         <div
