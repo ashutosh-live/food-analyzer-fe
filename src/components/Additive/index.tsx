@@ -245,14 +245,13 @@ const AdditivesDashboard = () => {
             onAttrChange={handleGridAttrChange}
             selectedRowList={selectedRowList}
             selectionType="checkbox"
-            onRowsSelect={
-              TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v))
-                ? handleSelectedRows
-                : ''
-            }
-            // onRowEdit={(rowID) => {}}
+            // onRowsSelect={
+            //   TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v))
+            //     ? handleSelectedRows
+            //     : ''
+            // }
+            onRowsSelect={handleSelectedRows}
             onRowClick={handleRowClick}
-            onExport={() => {}}
             customColumns={{
               assignedTo: UserDateCell,
               lastUpdatedBy: UserDateCell,
@@ -266,6 +265,7 @@ const AdditivesDashboard = () => {
           stagesLookUp={stagesLookUp}
           assignedToLookUp={assignedToLookUp}
           handleRecordSave={(formData: TaskFormData) => createTask(formData)}
+          authRoles={authRoles}
         />
       )}
     </>
