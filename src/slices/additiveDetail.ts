@@ -200,6 +200,11 @@ export const additiveDetailSlice = createSlice({
       state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    updateReworkAdditiveStatusSucceeded: (state, action) => {
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+      state.additiveStatus = action.payload.currentStatus;
+    },
     updateReworkStatusFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
@@ -284,6 +289,7 @@ export const {
   updateSynonymsFailed,
   getAdditiveActivityLogsFailed,
   getAdditiveActivityLogsSucceeded,
+  updateReworkAdditiveStatusSucceeded,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -435,7 +441,7 @@ export const updateReworkAdditiveStatus =
       dispatch(updateAdditiveStatusFailed(response.message));
       dispatch(toastNotifyError(response.message));
     } else {
-      dispatch(updateAdditiveStatusSucceeded());
+      dispatch(updateReworkAdditiveStatusSucceeded(response.data));
       dispatch(toastNotifySucess(response.message));
     }
   };

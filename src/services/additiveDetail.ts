@@ -1,5 +1,4 @@
 import { fetcher } from '.';
-import { AddtiveSynonym } from '../utils/types';
 
 export const getAdditiveDetail = (additiveId: number) =>
   fetcher(`/additive/detail/${additiveId}`, {
