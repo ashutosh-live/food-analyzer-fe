@@ -36,16 +36,6 @@ export const ROLES = {
   foodScientist: 'food scientist',
   user: 'user',
 };
-export const TASK_EDIT_PERMISSION = [ROLES.admin, ROLES.supervisor];
-export const TASK_REWORK_PERMISSION = [ROLES.admin, ROLES.supervisor];
-export const PLANT_LOG_PERMISSION = [ROLES.admin, ROLES.supervisor];
-export const ADDITIVE_LOG_PERMISSION = [ROLES.admin, ROLES.supervisor];
-export const ADMIN_ROUTE_PERMISSION = [ROLES.admin];
-export const PATH_TITLE_MAP: Record<string, string> = {
-  '/plants': 'Plants Dashboard',
-  '/additives': 'Additives Dashboard',
-  '/users': 'Users Dashoard',
-};
 export const TASK_STATUS = {
   Unassigned: 1,
   Research_Pending: 2,
@@ -57,27 +47,37 @@ export const TASK_STATUS = {
   Completed: 8,
   Rework_Pending: 9,
 };
+export const TASK_EDIT_PERMISSION = [ROLES.admin, ROLES.supervisor];
+export const TASK_REWORK_PERMISSION = [ROLES.admin, ROLES.supervisor];
+export const PLANT_LOG_PERMISSION = [ROLES.admin, ROLES.supervisor];
+export const ADDITIVE_LOG_PERMISSION = [ROLES.admin, ROLES.supervisor];
+export const ADMIN_ROUTE_PERMISSION = [ROLES.admin];
+export const PATH_TITLE_MAP: Record<string, string> = {
+  '/plants': 'Plants Dashboard',
+  '/additives': 'Additives Dashboard',
+  '/users': 'Users Dashoard',
+};
 export const TASK_STATUS_LIST = [
   {
-    ID: 1,
+    ID: TASK_STATUS.Unassigned,
     STATUS: 'Unassigned',
     TYPE: '',
     ICON: 'unassigned.svg',
   },
   {
-    ID: 2,
+    ID: TASK_STATUS.Research_Pending,
     STATUS: 'Research Pending',
     TYPE: 'researchPending',
     ICON: 'research-pending.svg',
   },
   {
-    ID: 3,
+    ID: TASK_STATUS.Research_Completed,
     STATUS: 'Research Completed',
     TYPE: 'researchComplete',
     ICON: 'research-completed.svg',
   },
   {
-    ID: 9,
+    ID: TASK_STATUS.Rework_Pending,
     STATUS: 'Rework Pending',
     TYPE: 'reworkPending',
     ICON: 'rework-pending.svg',
@@ -85,26 +85,26 @@ export const TASK_STATUS_LIST = [
 ];
 export const USER_ROLE_LIST = [
   {
-    ID: 2,
+    ID: ROLES.foodScientist,
     ROLE: 'Food Scientist',
     TYPE: 'researchPending',
     ICON: 'research-pending.svg',
   },
   {
-    ID: 3,
+    ID: ROLES.supervisor,
     ROLE: 'Supervisor',
     TYPE: 'unassigned',
     ICON: 'unassigned.svg',
   },
 
   {
-    ID: 4,
+    ID: ROLES.qa,
     ROLE: 'QA',
     TYPE: 'researchComplete',
     ICON: 'research-completed.svg',
   },
   {
-    ID: 5,
+    ID: ROLES.user,
     ROLE: 'User',
     TYPE: 'reworkPending',
     ICON: 'rework-pending.svg',
