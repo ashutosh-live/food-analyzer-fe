@@ -421,10 +421,13 @@ export const getPlantActivityLogs = (plantId: number) =>
         message: error,
       };
     });
+
 export const updateReworkPending = (plantId: number) =>
-  fetcher(`/plants/updateReworkPending/${plantId}`, {
-    // to be updated//
-    method: 'POST',
+  fetcher(`/plants/add-status-to-rework`, {
+    method: 'PUT',
+    body: JSON.stringify({
+      plantId: plantId,
+    }),
   })
     .then((response) => response.json())
     .then((data) => data)

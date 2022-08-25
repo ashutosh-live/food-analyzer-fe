@@ -37,6 +37,7 @@ export const ROLES = {
   user: 'user',
 };
 export const TASK_EDIT_PERMISSION = [ROLES.admin, ROLES.supervisor];
+export const TASK_REWORK_PERMISSION = [ROLES.admin, ROLES.supervisor];
 export const PLANT_LOG_PERMISSION = [ROLES.admin, ROLES.supervisor];
 export const ADDITIVE_LOG_PERMISSION = [ROLES.admin, ROLES.supervisor];
 export const ADMIN_ROUTE_PERMISSION = [ROLES.admin];

@@ -23,6 +23,7 @@ import {
   PLANT_DETAIL_TABS,
   PLANT_LOG_PERMISSION,
   ROLES,
+  TASK_REWORK_PERMISSION,
 } from '../../utils/constants';
 import NotFound from '../NotFound';
 import TabPaneGrid from '../TabPaneGrid';
@@ -111,24 +112,26 @@ const PlantWrapper = () => {
               <h1>{plantName}</h1>
               <div className="rightPanel">
                 <ul className="action-btn">
-                  {plantCurrentStatus != 1 && plantCurrentStatus != 8 && (
-                    <li>
-                      {plantCurrentStatus !=
-                        ALL_TASK_STATUS_LIST.Rework_Pending &&
-                        authRoles?.includes(ROLES.supervisor) && (
-                          <button
-                            className="btn btnNormal"
-                            onClick={() =>
-                              handleCurrentModel('markReworkPending')
-                            }
-                            disabled={
-                              plantsData.status === SERVICE_STATUS.INPROGRESS &&
-                              !isSaveBtnClick
-                            }
-                          >
-                            Rework Pending
-                          </button>
-                        )}
+                  <li>
+                    {plantCurrentStatus !=
+                      ALL_TASK_STATUS_LIST.Rework_Pending &&
+                      TASK_REWORK_PERMISSION.some((v) =>
+                        authRoles?.includes(v)
+                      ) && (
+                        <button
+                          className="btn btnNormal"
+                          onClick={() =>
+                            handleCurrentModel('markReworkPending')
+                          }
+                          disabled={
+                            plantsData.status === SERVICE_STATUS.INPROGRESS &&
+                            !isSaveBtnClick
+                          }
+                        >
+                          Rework Pending
+                        </button>
+                      )}
+                    {plantCurrentStatus != 1 && plantCurrentStatus != 8 && (
                       <button
                         className="btn btnNormal active"
                         onClick={() => handleCurrentModel('markComplete')}
@@ -139,8 +142,8 @@ const PlantWrapper = () => {
                       >
                         Mark complete
                       </button>
-                    </li>
-                  )}
+                    )}
+                  </li>
                 </ul>
               </div>
             </div>
