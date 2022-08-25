@@ -3,7 +3,6 @@ import { useAppDispatch, useAppSelector } from '../../hooks';
 import {
   ADDITIVE_DETAIL_TABS,
   TASK_STATUS,
-  ROLES,
   TASK_REWORK_PERMISSION,
 } from '../../utils/constants';
 import { SERVICE_STATUS } from '../../utils/types';
