@@ -32,6 +32,8 @@ const AdditiveDetail = ({ additiveId }: AdditiveDetailProps) => {
   const [currentModal, setCurrentModal] = useState('');
 
   const handleConfirmModal = () => {
+    setSaveBtnClick(false);
+    setShowConfirmModel(false);
     currentModal == 'markReworkPending'
       ? handleReworkPending()
       : handleMarkComplete();
@@ -44,8 +46,6 @@ const AdditiveDetail = ({ additiveId }: AdditiveDetailProps) => {
     setShowConfirmModel(true);
   };
   const handleMarkComplete = () => {
-    setSaveBtnClick(false);
-    setShowConfirmModel(false);
     dispatch(updateAdditiveStatus(additiveId));
   };
   const handleReworkPending = () => {

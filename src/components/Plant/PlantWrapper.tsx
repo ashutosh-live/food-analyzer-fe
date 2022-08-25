@@ -66,14 +66,14 @@ const PlantWrapper = () => {
   } = useAppSelector((state) => state.plantDetail);
   const authRoles = useAppSelector((state) => state.auth.authRolesLabel);
   const markComplete = () => {
-    setSaveBtnClick(false);
-    setShowConfirmModel(false);
     dispatch(updatePlantStatus(plantId));
   };
   const handleReworkPending = () => {
     dispatch(updateReworkPending(plantId));
   };
   const handleConfirmModal = () => {
+    setSaveBtnClick(false);
+    setShowConfirmModel(false);
     currentModal == 'markReworkPending'
       ? handleReworkPending()
       : markComplete();
