@@ -92,7 +92,6 @@ export const plantDetailSlice = createSlice({
       state.status = SERVICE_STATUS.SUCCESS;
     },
     getPlantNameSucceeded: (state, action) => {
-      console.log(action.payload);
       state.plantName = action.payload.commonName;
       state.plantCurrentStatus = action.payload.currentStatus;
       state.plantLog = {};
