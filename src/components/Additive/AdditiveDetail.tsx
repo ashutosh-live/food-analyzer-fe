@@ -2,8 +2,9 @@ import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import {
   ADDITIVE_DETAIL_TABS,
-  ALL_TASK_STATUS_LIST,
+  TASK_STATUS,
   ROLES,
+  TASK_REWORK_PERMISSION,
 } from '../../utils/constants';
 import { SERVICE_STATUS } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
@@ -74,35 +75,36 @@ const AdditiveDetail = ({ additiveId }: AdditiveDetailProps) => {
             <h1>{additiveName}</h1>
             <div className="rightPanel">
               <ul className="action-btn">
-                {additiveStatus != 1 && additiveStatus != 8 && (
-                  <li>
-                    {additiveStatus != ALL_TASK_STATUS_LIST.Rework_Pending &&
-                      authRoles?.includes(ROLES.supervisor) && (
-                        <button
-                          className="btn btnNormal"
-                          onClick={() =>
-                            handleCurrentModel('markReworkPending')
-                          }
-                          disabled={
-                            progressStatus === SERVICE_STATUS.INPROGRESS &&
-                            !isSaveBtnClick
-                          }
-                        >
-                          Rework Pending
-                        </button>
-                      )}
-                    <button
-                      className="btn btnNormal active"
-                      onClick={() => handleCurrentModel('markComplete')}
-                      disabled={
-                        progressStatus === SERVICE_STATUS.INPROGRESS &&
-                        !isSaveBtnClick
-                      }
-                    >
-                      Mark complete
-                    </button>
-                  </li>
-                )}
+                <li>
+                  {additiveStatus != TASK_STATUS.Rework_Pending &&
+                    TASK_REWORK_PERMISSION.some((v) =>
+                      authRoles?.includes(v)
+                    ) && (
+                      <button
+                        className="btn btnNormal"
+                        onClick={() => handleCurrentModel('markReworkPending')}
+                        disabled={
+                          progressStatus === SERVICE_STATUS.INPROGRESS &&
+                          !isSaveBtnClick
+                        }
+                      >
+                        Rework Pending
+                      </button>
+                    )}
+                  {additiveStatus != TASK_STATUS.Unassigned &&
+                    additiveStatus != TASK_STATUS.Completed && (
+                      <button
+                        className="btn btnNormal active"
+                        onClick={() => handleCurrentModel('markComplete')}
+                        disabled={
+                          progressStatus === SERVICE_STATUS.INPROGRESS &&
+                          !isSaveBtnClick
+                        }
+                      >
+                        Mark complete
+                      </button>
+                    )}
+                </li>
               </ul>
             </div>
           </div>
