@@ -5,67 +5,36 @@
             "label": "Leaf",
             "forms": [
                 {
-                    "value":1,
-                    "label": "Extract" 
+                    "value": 1,
+                    "label": "Essential oil"
                 },
                 {
                     "value": 2,
-                    "label": "Volatile oil"
+                    "label": "Powder"
                 },
                 {
                     "value": 3,
-                    "label": "flour/Dried powder"
+                    "label": "Extract"
                 },
                 {
                     "value": 4,
-                    "label": "Protein"
-                },
-                {
-                    "value": 5,
-                    "label": "Juice"
-                },
-                {
-                    "value": 6,
-                    "label": "pulp"
+                    "label": "Paste"
                 }
-
             ],
             "subParts": [
                 {
-                    "value":1,
-                    "label": "Extract" 
-                },
-                {
-                    "value": 2,
-                    "label": "Volatile oil"
-                },
-                {
-                    "value": 3,
-                    "label": "flour/Dried powder"
-                },
-                {
-                    "value": 4,
-                    "label": "Protein"
-                },
-                {
-                    "value": 5,
-                    "label": "Juice"
-                },
-                {
-                    "value": 6,
-                    "label": "pulp"
+                    "value": 1,
+                    "label": "Whole leaf"
                 }
-
             ]
-
         },
         {
             "value": 2,
             "label": "Root",
             "forms": [
                 {
-                    "value":1,
-                    "label": "Flour" 
+                    "value": 1,
+                    "label": "Flour"
                 },
                 {
                     "value": 2,
@@ -79,34 +48,12 @@
                     "value": 4,
                     "label": "Syrup"
                 }
-
             ],
             "subParts": [
                 {
-                    "value":1,
-                    "label": "Extract" 
-                },
-                {
-                    "value": 2,
-                    "label": "Volatile oil"
-                },
-                {
-                    "value": 3,
-                    "label": "flour/Dried powder"
-                },
-                {
-                    "value": 4,
-                    "label": "Protein"
-                },
-                {
-                    "value": 5,
-                    "label": "Juice"
-                },
-                {
-                    "value": 6,
-                    "label": "pulp"
+                    "value": 1,
+                    "label": "Whole root"
                 }
-
             ]
         },
         {
@@ -114,12 +61,8 @@
             "label": "Stem",
             "forms": [
                 {
-                    "value":1,
-                    "label": "Flour" 
-                },
-                {
-                    "value": 2,
-                    "label": "Oil"
+                    "value": 1,
+                    "label": "Flour"
                 },
                 {
                     "value": 3,
@@ -127,165 +70,64 @@
                 },
                 {
                     "value": 4,
-                    "label": "Protein"
-                },
-                {
-                    "value": 4,
-                    "label": "Volatile Oil"
-                },
-                {
-                    "value": 4,
-                    "label": "Syrup"
+                    "label": "Powder"
                 }
-
             ],
-            "subParts": [
-                {
-                    "value":1,
-                    "label": "Extract" 
-                },
-                {
-                    "value": 2,
-                    "label": "Volatile oil"
-                },
-                {
-                    "value": 3,
-                    "label": "flour/Dried powder"
-                },
-                {
-                    "value": 4,
-                    "label": "Protein"
-                },
-                {
-                    "value": 5,
-                    "label": "Juice"
-                },
-                {
-                    "value": 6,
-                    "label": "pulp"
-                }
-
-            ]
+            "subParts": []
         },
         {
             "value": 4,
-            "label": "Grain",
+            "label": "Bark",
             "forms": [
                 {
-                    "value":1,
-                    "label": "Flour" 
+                    "value": 1,
+                    "label": "Powder"
                 },
                 {
                     "value": 2,
-                    "label": "Oil"
+                    "label": "Flour"
                 },
                 {
                     "value": 3,
-                    "label": "Starch"
+                    "label": "Essential oil"
                 },
                 {
                     "value": 4,
-                    "label": "Protein"
-                },
-                {
-                    "value": 4,
-                    "label": "Bran"
-                },
-                {
-                    "value": 4,
-                    "label": "Syrup"
-                },
-                {
-                    "value": 4,
-                    "label": "Bran Oil"
+                    "label": "Extract"
                 }
-
             ],
-            "subParts": [
-                {
-                    "value":1,
-                    "label": "Extract" 
-                },
-                {
-                    "value": 2,
-                    "label": "Volatile oil"
-                },
-                {
-                    "value": 3,
-                    "label": "flour/Dried powder"
-                },
-                {
-                    "value": 4,
-                    "label": "Protein"
-                },
-                {
-                    "value": 5,
-                    "label": "Juice"
-                },
-                {
-                    "value": 6,
-                    "label": "pulp"
-                }
-
-            ]
+            "subParts": []
         },
         {
             "value": 5,
-            "label": "Nutes",
+            "label": "Twig",
             "forms": [
                 {
-                    "value":1,
-                    "label": "Flour" 
-                },
-                {
-                    "value": 2,
-                    "label": "Oil"
-                },
-                {
-                    "value": 3,
-                    "label": "Starch"
+                    "value": 1,
+                    "label": "Powder"
                 }
-
             ],
-            "subParts": [
-                {
-                    "value":1,
-                    "label": "Extract" 
-                },
-                {
-                    "value": 2,
-                    "label": "Volatile oil"
-                },
-                {
-                    "value": 3,
-                    "label": "flour/Dried powder"
-                },
-                {
-                    "value": 4,
-                    "label": "Protein"
-                },
-                {
-                    "value": 5,
-                    "label": "Juice"
-                },
-                {
-                    "value": 6,
-                    "label": "pulp"
-                }
-
-            ]
+            "subParts": []
         },
         {
             "value": 5,
-            "label": "Fruit",
+            "label": "Seed",
             "forms": [
                 {
-                    "value":1,
-                    "label": "Pulp" 
+                    "value": 1,
+                    "label": "Mucilage"
                 },
                 {
                     "value": 2,
                     "label": "Oil"
+                },
+                {
+                    "value": 3,
+                    "label": "Powder"
+                },
+                {
+                    "value": 3,
+                    "label": "Flour"
                 },
                 {
                     "value": 3,
@@ -293,20 +135,30 @@
                 },
                 {
                     "value": 3,
-                    "label": "Fried/Dried Powder"
+                    "label": "Starch"
                 },
                 {
                     "value": 3,
-                    "label": "Volatile Oil"
+                    "label": "Essential oil"
                 },
                 {
                     "value": 3,
-                    "label": "Juice"
+                    "label": "Protein"
                 }
-
             ],
             "subParts": [
-
+                {
+                    "value": 3,
+                    "label": "Gum"
+                },
+                {
+                    "value": 3,
+                    "label": "Whole seed"
+                },
+                {
+                    "value": 3,
+                    "label": "Husk"
+                }
             ]
         }
     ]
