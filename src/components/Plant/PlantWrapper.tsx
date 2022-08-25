@@ -130,6 +130,8 @@ const PlantWrapper = () => {
                           Rework Pending
                         </button>
                       )}
+                  </li>
+                  <li>
                     {plantCurrentStatus != TASK_STATUS.Unassigned &&
                       plantCurrentStatus != TASK_STATUS.Completed && (
                         <button
