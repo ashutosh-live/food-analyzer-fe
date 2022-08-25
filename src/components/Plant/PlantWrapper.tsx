@@ -19,10 +19,9 @@ import {
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import PlantLog from './PlantLog';
 import {
-  ALL_TASK_STATUS_LIST,
+  TASK_STATUS,
   PLANT_DETAIL_TABS,
   PLANT_LOG_PERMISSION,
-  ROLES,
   TASK_REWORK_PERMISSION,
 } from '../../utils/constants';
 import NotFound from '../NotFound';
@@ -113,8 +112,8 @@ const PlantWrapper = () => {
               <div className="rightPanel">
                 <ul className="action-btn">
                   <li>
-                    {plantCurrentStatus !=
-                      ALL_TASK_STATUS_LIST.Rework_Pending &&
+                    {plantCurrentStatus != TASK_STATUS.Rework_Pending &&
+                      plantCurrentStatus != TASK_STATUS.Unassigned &&
                       TASK_REWORK_PERMISSION.some((v) =>
                         authRoles?.includes(v)
                       ) && (
@@ -131,18 +130,19 @@ const PlantWrapper = () => {
                           Rework Pending
                         </button>
                       )}
-                    {plantCurrentStatus != 1 && plantCurrentStatus != 8 && (
-                      <button
-                        className="btn btnNormal active"
-                        onClick={() => handleCurrentModel('markComplete')}
-                        disabled={
-                          plantsData.status === SERVICE_STATUS.INPROGRESS &&
-                          !isSaveBtnClick
-                        }
-                      >
-                        Mark complete
-                      </button>
-                    )}
+                    {plantCurrentStatus != TASK_STATUS.Unassigned &&
+                      plantCurrentStatus != TASK_STATUS.Completed && (
+                        <button
+                          className="btn btnNormal active"
+                          onClick={() => handleCurrentModel('markComplete')}
+                          disabled={
+                            plantsData.status === SERVICE_STATUS.INPROGRESS &&
+                            !isSaveBtnClick
+                          }
+                        >
+                          Mark complete
+                        </button>
+                      )}
                   </li>
                 </ul>
               </div>

@@ -46,7 +46,7 @@ export const PATH_TITLE_MAP: Record<string, string> = {
   '/additives': 'Additives Dashboard',
   '/users': 'Users Dashoard',
 };
-export const ALL_TASK_STATUS_LIST = {
+export const TASK_STATUS = {
   Unassigned: 1,
   Research_Pending: 2,
   Research_Completed: 3,
