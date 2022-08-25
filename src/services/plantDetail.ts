@@ -124,25 +124,25 @@ export const getLookUp = () =>
 //   return { status: true, ...data };
 // };
 
-export const getPlantPartsLookUp = () =>
-  fetcher(`/plants/get-plants-parts-list`, {
-    method: 'GET',
-  })
-    .then((response) => response.json())
-    .then((data) => data)
-    .catch((error) => {
-      console.error('Error:', error);
-      return {
-        status: false,
-        data: [],
-        message: error,
-      };
-    });
+// export const getPlantPartsLookUp = () =>
+//   fetcher(`/plants/get-plants-parts-list`, {
+//     method: 'GET',
+//   })
+//     .then((response) => response.json())
+//     .then((data) => data)
+//     .catch((error) => {
+//       console.error('Error:', error);
+//       return {
+//         status: false,
+//         data: [],
+//         message: error,
+//       };
+//     });
 
-// export const getPlantPartsLookUp = () => {
-//   const data = require('../mock-data/plantFormLookUp.json');
-//   return { status: true, ...data };
-// };
+export const getPlantPartsLookUp = () => {
+  const data = require('../mock-data/plantFormLookUp.json');
+  return { status: true, ...data };
+};
 
 export const getSourceLookUp = () =>
   fetcher(`/plants/source-list`, {

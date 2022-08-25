@@ -29,7 +29,35 @@
                     "label": "pulp"
                 }
 
+            ],
+            "subParts": [
+                {
+                    "value":1,
+                    "label": "Extract" 
+                },
+                {
+                    "value": 2,
+                    "label": "Volatile oil"
+                },
+                {
+                    "value": 3,
+                    "label": "flour/Dried powder"
+                },
+                {
+                    "value": 4,
+                    "label": "Protein"
+                },
+                {
+                    "value": 5,
+                    "label": "Juice"
+                },
+                {
+                    "value": 6,
+                    "label": "pulp"
+                }
+
             ]
+
         },
         {
             "value": 2,
@@ -50,6 +78,33 @@
                 {
                     "value": 4,
                     "label": "Syrup"
+                }
+
+            ],
+            "subParts": [
+                {
+                    "value":1,
+                    "label": "Extract" 
+                },
+                {
+                    "value": 2,
+                    "label": "Volatile oil"
+                },
+                {
+                    "value": 3,
+                    "label": "flour/Dried powder"
+                },
+                {
+                    "value": 4,
+                    "label": "Protein"
+                },
+                {
+                    "value": 5,
+                    "label": "Juice"
+                },
+                {
+                    "value": 6,
+                    "label": "pulp"
                 }
 
             ]
@@ -81,6 +136,33 @@
                 {
                     "value": 4,
                     "label": "Syrup"
+                }
+
+            ],
+            "subParts": [
+                {
+                    "value":1,
+                    "label": "Extract" 
+                },
+                {
+                    "value": 2,
+                    "label": "Volatile oil"
+                },
+                {
+                    "value": 3,
+                    "label": "flour/Dried powder"
+                },
+                {
+                    "value": 4,
+                    "label": "Protein"
+                },
+                {
+                    "value": 5,
+                    "label": "Juice"
+                },
+                {
+                    "value": 6,
+                    "label": "pulp"
                 }
 
             ]
@@ -118,6 +200,33 @@
                     "label": "Bran Oil"
                 }
 
+            ],
+            "subParts": [
+                {
+                    "value":1,
+                    "label": "Extract" 
+                },
+                {
+                    "value": 2,
+                    "label": "Volatile oil"
+                },
+                {
+                    "value": 3,
+                    "label": "flour/Dried powder"
+                },
+                {
+                    "value": 4,
+                    "label": "Protein"
+                },
+                {
+                    "value": 5,
+                    "label": "Juice"
+                },
+                {
+                    "value": 6,
+                    "label": "pulp"
+                }
+
             ]
         },
         {
@@ -135,6 +244,33 @@
                 {
                     "value": 3,
                     "label": "Starch"
+                }
+
+            ],
+            "subParts": [
+                {
+                    "value":1,
+                    "label": "Extract" 
+                },
+                {
+                    "value": 2,
+                    "label": "Volatile oil"
+                },
+                {
+                    "value": 3,
+                    "label": "flour/Dried powder"
+                },
+                {
+                    "value": 4,
+                    "label": "Protein"
+                },
+                {
+                    "value": 5,
+                    "label": "Juice"
+                },
+                {
+                    "value": 6,
+                    "label": "pulp"
                 }
 
             ]
@@ -167,6 +303,9 @@
                     "value": 3,
                     "label": "Juice"
                 }
+
+            ],
+            "subParts": [
 
             ]
         }
