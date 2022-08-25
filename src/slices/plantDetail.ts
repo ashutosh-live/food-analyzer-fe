@@ -303,6 +303,14 @@ export const plantDetailSlice = createSlice({
       state.plantLog = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    updateReworkPendingFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    updateReworkPendingSucceeded: (state) => {
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 export const {
@@ -349,6 +357,8 @@ export const {
   getPlantActivityLogsFailed,
   getPlantActivityLogsSucceeded,
   getPlantNameSucceeded,
+  updateReworkPendingFailed,
+  updateReworkPendingSucceeded,
 } = plantDetailSlice.actions;
 
 export const savePlantExtraction =
@@ -729,6 +739,16 @@ export const getPlantActivityLogs =
       dispatch(getPlantActivityLogsFailed(response.message));
     } else {
       dispatch(getPlantActivityLogsSucceeded(response.data));
+    }
+  };
+
+export const updateReworkPending =
+  (plantId: number) => async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.updateReworkPending(plantId);
+    if (!response.status) {
+      dispatch(updateReworkPendingFailed(response.message));
+    } else {
+      dispatch(updateReworkPendingSucceeded());
     }
   };
 

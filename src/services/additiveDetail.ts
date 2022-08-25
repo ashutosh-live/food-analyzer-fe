@@ -194,6 +194,23 @@ export const updateStatus = (additiveId: number) =>
         message: error,
       };
     });
+export const updateReworkStatus = (additiveId: number) =>
+  fetcher(`/additives/update-rework-status/${additiveId}`, {
+    method: 'PUT',
+    body: JSON.stringify({
+      additiveId: additiveId,
+    }),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
 export const getSynonyms = (additiveId: number) =>
   fetcher(`/additives/get-synonyms/${additiveId}`, {
     method: 'GET',

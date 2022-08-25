@@ -1,10 +1,17 @@
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import { ADDITIVE_DETAIL_TABS } from '../../utils/constants';
+import {
+  ADDITIVE_DETAIL_TABS,
+  ALL_TASK_STATUS_LIST,
+  ROLES,
+} from '../../utils/constants';
 import { SERVICE_STATUS } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
 import TabPaneGrid from '../TabPaneGrid';
-import { updateAdditiveStatus } from '../../slices/additiveDetail';
+import {
+  updateAdditiveStatus,
+  updateReworkAdditiveStatus,
+} from '../../slices/additiveDetail';
 import { useState } from 'react';
 import ConfirmModal from '../ConfirmModal';
 import { ADDITIVE_MSG } from '../../utils/messages';
@@ -15,22 +22,35 @@ interface AdditiveDetailProps {
 const AdditiveDetail = ({ additiveId }: AdditiveDetailProps) => {
   const dispatch = useAppDispatch();
   const progressStatus = useAppSelector((state) => state.additiveDetail.status);
+  const authRoles = useAppSelector((state) => state.auth.authRolesLabel);
   const { additiveStatus, additiveName } = useAppSelector(
     (state) => state.additiveDetail
   );
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [isSaveBtnClick, setSaveBtnClick] = useState(false);
+  const [currentModal, setCurrentModal] = useState('');
+
   const handleConfirmModal = () => {
-    handleMarkComplete();
+    currentModal == 'markReworkPending'
+      ? handleReworkPending()
+      : handleMarkComplete();
   };
   const handleCancelModal = () => {
     setShowConfirmModel(false);
+  };
+  const handleCurrentModel = (modal: string) => {
+    setCurrentModal(modal);
+    setShowConfirmModel(true);
   };
   const handleMarkComplete = () => {
     setSaveBtnClick(false);
     setShowConfirmModel(false);
     dispatch(updateAdditiveStatus(additiveId));
   };
+  const handleReworkPending = () => {
+    dispatch(updateReworkAdditiveStatus(additiveId));
+  };
+
   return (
     <>
       <div className="row">
@@ -56,9 +76,24 @@ const AdditiveDetail = ({ additiveId }: AdditiveDetailProps) => {
               <ul className="action-btn">
                 {additiveStatus != 1 && additiveStatus != 8 && (
                   <li>
+                    {additiveStatus != ALL_TASK_STATUS_LIST.Rework_Pending &&
+                      authRoles?.includes(ROLES.supervisor) && (
+                        <button
+                          className="btn btnNormal"
+                          onClick={() =>
+                            handleCurrentModel('markReworkPending')
+                          }
+                          disabled={
+                            progressStatus === SERVICE_STATUS.INPROGRESS &&
+                            !isSaveBtnClick
+                          }
+                        >
+                          Rework Pending
+                        </button>
+                      )}
                     <button
                       className="btn btnNormal active"
-                      onClick={() => setShowConfirmModel(true)}
+                      onClick={() => handleCurrentModel('markComplete')}
                       disabled={
                         progressStatus === SERVICE_STATUS.INPROGRESS &&
                         !isSaveBtnClick
@@ -87,7 +122,11 @@ const AdditiveDetail = ({ additiveId }: AdditiveDetailProps) => {
           isShowModal={true}
           handleCancel={handleCancelModal}
           handleConfirm={handleConfirmModal}
-          message={ADDITIVE_MSG.MARK_COMPLETE}
+          message={
+            currentModal == 'markReworkPending'
+              ? ADDITIVE_MSG.MARK_REWORK_PENDING
+              : ADDITIVE_MSG.MARK_COMPLETE
+          }
         />
       )}
     </>
