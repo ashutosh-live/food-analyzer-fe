@@ -194,11 +194,8 @@ export const updateStatus = (additiveId: number) =>
       };
     });
 export const updateReworkStatus = (additiveId: number) =>
-  fetcher(`/additives/add-status-to-rework`, {
+  fetcher(`/additives/add-status-to-rework/${additiveId}`, {
     method: 'PUT',
-    body: JSON.stringify({
-      additiveId: additiveId,
-    }),
   })
     .then((response) => response.json())
     .then((data) => data)
