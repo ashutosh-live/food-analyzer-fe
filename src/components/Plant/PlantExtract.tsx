@@ -5,7 +5,13 @@ import Select from 'react-select';
 
 import DataGrid from '../DataGrid';
 import ImageLoader from '../ImageLoader';
-import { GridCell, GridRow, GridData, SERVICE_STATUS } from '../../utils/types';
+import {
+  GridCell,
+  GridRow,
+  GridData,
+  SERVICE_STATUS,
+  LookUp,
+} from '../../utils/types';
 import {
   getPlantExtractions,
   savePlantExtraction,
@@ -42,6 +48,7 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
 
   const { plantPartsLookUp } = useAppSelector((state) => state.plantDetail);
   const [plantFormLookUp, setPlantFormLookUp] = useState([]);
+  const [plantSubPartsLookUp, setPlantSubPartsLookUp] = useState([]);
   const [extractionFormData, setExtractionFormData] = useState(
     getEditExtractionFormData()
   );
@@ -98,15 +105,23 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
 
   const handleSelectChange = (
     selectID: string,
-    selectedOption: { value: number; label: string; forms: [] }
+    selectedOption: { value: number; label: string; forms: []; subParts: [] }
   ) => {
     if (selectID === 'plantPart') {
       setPlantPartError(false);
       setPlantFormLookUp(selectedOption.forms);
+      setPlantSubPartsLookUp(selectedOption.subParts);
       setExtractionFormData({
         ...extractionFormData,
         [selectID]: selectedOption.value,
         ['plantForm']: '',
+        ['plantSubPart']: '',
+      });
+      setValueChange(true);
+    } else if (selectID === 'plantSubPart') {
+      setExtractionFormData({
+        ...extractionFormData,
+        [selectID]: selectedOption.value,
       });
       setValueChange(true);
     } else if (selectID === 'plantForm') {
@@ -231,6 +246,23 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
                         {plantPartError && (
                           <p className="error-msz">{PLANT_MSG.SELECT_PART}</p>
                         )}
+                      </strong>
+                    </li>
+
+                    <li>
+                      <label htmlFor="plantPart">Plant Sub Part</label>
+                      <strong>
+                        <Select
+                          name="plantPart"
+                          options={plantSubPartsLookUp}
+                          onChange={(selectedOption) =>
+                            handleSelectChange('plantSubPart', selectedOption)
+                          }
+                          value={plantSubPartsLookUp.filter(
+                            (obj) =>
+                              obj.value === extractionFormData.plantSubPart
+                          )}
+                        />
                       </strong>
                     </li>
 

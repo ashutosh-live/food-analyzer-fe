@@ -199,6 +199,7 @@ export type PlantPartLookUp = {
   value: number | string;
   label: string;
   forms: LookUp[];
+  subParts: LookUp[];
 };
 
 export type TaskFormData = {

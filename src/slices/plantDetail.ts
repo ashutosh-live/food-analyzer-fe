@@ -173,6 +173,7 @@ export const plantDetailSlice = createSlice({
           value: 0,
           label: 'Select...',
           forms: [],
+          subParts: [],
         });
       state.errorMsg = '';
       state.plantPartsLookUp = lookUpValues;
