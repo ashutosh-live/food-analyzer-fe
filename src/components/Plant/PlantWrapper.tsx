@@ -49,7 +49,7 @@ const PlantWrapper = () => {
           dispatch(getLookUp());
           dispatch(getPlantPartsLookUp());
           dispatch(getSourceLookUp());
-          dispatch(getPlantFormsLookUp());
+          // dispatch(getPlantFormsLookUp());
         })
       );
       dispatch(hideOverlay());
