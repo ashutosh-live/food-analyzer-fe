@@ -92,7 +92,6 @@ export const plantDetailSlice = createSlice({
       state.status = SERVICE_STATUS.SUCCESS;
     },
     getPlantNameSucceeded: (state, action) => {
-      console.log(action.payload);
       state.plantName = action.payload.commonName;
       state.plantCurrentStatus = action.payload.currentStatus;
       state.plantLog = {};
@@ -304,6 +303,15 @@ export const plantDetailSlice = createSlice({
       state.plantLog = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    updateReworkPendingFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    updateReworkPendingSucceeded: (state, action) => {
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+      state.plantCurrentStatus = action.payload.currentStatus;
+    },
   },
 });
 export const {
@@ -350,6 +358,8 @@ export const {
   getPlantActivityLogsFailed,
   getPlantActivityLogsSucceeded,
   getPlantNameSucceeded,
+  updateReworkPendingFailed,
+  updateReworkPendingSucceeded,
 } = plantDetailSlice.actions;
 
 export const savePlantExtraction =
@@ -730,6 +740,17 @@ export const getPlantActivityLogs =
       dispatch(getPlantActivityLogsFailed(response.message));
     } else {
       dispatch(getPlantActivityLogsSucceeded(response.data));
+    }
+  };
+
+export const updateReworkPending =
+  (plantId: number) => async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.updateReworkPending(plantId);
+    if (!response.status) {
+      dispatch(updateReworkPendingFailed(response.message));
+    } else {
+      dispatch(updateReworkPendingSucceeded(response.data));
+      dispatch(toastNotifySucess(response.message));
     }
   };
 

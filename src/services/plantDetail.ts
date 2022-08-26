@@ -421,3 +421,18 @@ export const getPlantActivityLogs = (plantId: number) =>
         message: error,
       };
     });
+
+export const updateReworkPending = (plantId: number) =>
+  fetcher(`/plants/add-status-to-rework/${plantId}`, {
+    method: 'PUT',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });

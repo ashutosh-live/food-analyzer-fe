@@ -200,6 +200,19 @@ export const additiveDetailSlice = createSlice({
       state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    updateReworkAdditiveStatusSucceeded: (state, action) => {
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+      state.additiveStatus = action.payload.currentStatus;
+    },
+    updateReworkStatusFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    updateReworkStatusSucceeded: (state) => {
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
     getLanguagesFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
@@ -276,6 +289,7 @@ export const {
   updateSynonymsFailed,
   getAdditiveActivityLogsFailed,
   getAdditiveActivityLogsSucceeded,
+  updateReworkAdditiveStatusSucceeded,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -416,6 +430,18 @@ export const updateAdditiveStatus =
       dispatch(toastNotifyError(response.message));
     } else {
       dispatch(updateAdditiveStatusSucceeded());
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
+export const updateReworkAdditiveStatus =
+  (plantId: number) => async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const response = await AdditiveDetailService.updateReworkStatus(plantId);
+    if (!response.status) {
+      dispatch(updateAdditiveStatusFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(updateReworkAdditiveStatusSucceeded(response.data));
       dispatch(toastNotifySucess(response.message));
     }
   };

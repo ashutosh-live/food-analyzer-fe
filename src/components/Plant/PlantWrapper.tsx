@@ -14,10 +14,16 @@ import {
   getPlantFormsLookUp,
   updatePlantStatus,
   getPlantName,
+  updateReworkPending,
 } from '../../slices/plantDetail';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import PlantLog from './PlantLog';
-import { PLANT_DETAIL_TABS, PLANT_LOG_PERMISSION } from '../../utils/constants';
+import {
+  TASK_STATUS,
+  PLANT_DETAIL_TABS,
+  PLANT_LOG_PERMISSION,
+  TASK_REWORK_PERMISSION,
+} from '../../utils/constants';
 import NotFound from '../NotFound';
 import TabPaneGrid from '../TabPaneGrid';
 import ImageLoader from '../ImageLoader';
@@ -30,6 +36,7 @@ const PlantWrapper = () => {
   const plantId = +(useParams().plantId || 0);
   const [isSaveBtnClick, setSaveBtnClick] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
+  const [currentModal, setCurrentModal] = useState('');
   useEffect(() => {
     (async () => {
       dispatch(showOverlay());
@@ -59,16 +66,26 @@ const PlantWrapper = () => {
   } = useAppSelector((state) => state.plantDetail);
   const authRoles = useAppSelector((state) => state.auth.authRolesLabel);
   const markComplete = () => {
-    setSaveBtnClick(false);
-    setShowConfirmModel(false);
     dispatch(updatePlantStatus(plantId));
   };
+  const handleReworkPending = () => {
+    dispatch(updateReworkPending(plantId));
+  };
   const handleConfirmModal = () => {
-    markComplete();
+    setSaveBtnClick(false);
+    setShowConfirmModel(false);
+    currentModal == 'markReworkPending'
+      ? handleReworkPending()
+      : markComplete();
   };
   const handleCancelModal = () => {
     setShowConfirmModel(false);
   };
+  const handleCurrentModel = (modal: string) => {
+    setCurrentModal(modal);
+    setShowConfirmModel(true);
+  };
+
   if (errorMsg && errorMsg === 'GEN0012') return <NotFound homeUrl="/plants" />;
   return (
     <section className="middle-wrapper">
@@ -94,20 +111,41 @@ const PlantWrapper = () => {
               <h1>{plantName}</h1>
               <div className="rightPanel">
                 <ul className="action-btn">
-                  {plantCurrentStatus != 1 && plantCurrentStatus != 8 && (
-                    <li>
-                      <button
-                        className="btn btnNormal active"
-                        onClick={() => setShowConfirmModel(true)}
-                        disabled={
-                          plantsData.status === SERVICE_STATUS.INPROGRESS &&
-                          !isSaveBtnClick
-                        }
-                      >
-                        Mark complete
-                      </button>
-                    </li>
-                  )}
+                  <li>
+                    {plantCurrentStatus != TASK_STATUS.Rework_Pending &&
+                      plantCurrentStatus != TASK_STATUS.Unassigned &&
+                      TASK_REWORK_PERMISSION.some((v) =>
+                        authRoles?.includes(v)
+                      ) && (
+                        <button
+                          className="btn btnNormal"
+                          onClick={() =>
+                            handleCurrentModel('markReworkPending')
+                          }
+                          disabled={
+                            plantsData.status === SERVICE_STATUS.INPROGRESS &&
+                            !isSaveBtnClick
+                          }
+                        >
+                          Rework Pending
+                        </button>
+                      )}
+                  </li>
+                  <li>
+                    {plantCurrentStatus != TASK_STATUS.Unassigned &&
+                      plantCurrentStatus != TASK_STATUS.Completed && (
+                        <button
+                          className="btn btnNormal active"
+                          onClick={() => handleCurrentModel('markComplete')}
+                          disabled={
+                            plantsData.status === SERVICE_STATUS.INPROGRESS &&
+                            !isSaveBtnClick
+                          }
+                        >
+                          Mark complete
+                        </button>
+                      )}
+                  </li>
                 </ul>
               </div>
             </div>
@@ -142,7 +180,11 @@ const PlantWrapper = () => {
           isShowModal={true}
           handleCancel={handleCancelModal}
           handleConfirm={handleConfirmModal}
-          message={PLANT_MSG.MARK_COMPLETE}
+          message={
+            currentModal == 'markReworkPending'
+              ? PLANT_MSG.MARK_REWORK_PENDING
+              : PLANT_MSG.MARK_COMPLETE
+          }
         />
       )}
     </section>
