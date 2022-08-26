@@ -36,7 +36,25 @@ export const ROLES = {
   foodScientist: 'food scientist',
   user: 'user',
 };
+export const TASK_STATUS = {
+  Unassigned: 1,
+  Research_Pending: 2,
+  Research_Completed: 3,
+  Quality_Review_Pending: 4,
+  Quality_Review_Completed: 5,
+  Supervisor_Review_Pending: 6,
+  Supervisor_Review_Completed: 7,
+  Completed: 8,
+  Rework_Pending: 9,
+};
+export const MARK_COMPLETE_ALLOWED = [
+  TASK_STATUS.Research_Pending,
+  TASK_STATUS.Quality_Review_Pending,
+  TASK_STATUS.Supervisor_Review_Pending,
+  TASK_STATUS.Rework_Pending,
+];
 export const TASK_EDIT_PERMISSION = [ROLES.admin, ROLES.supervisor];
+export const TASK_REWORK_PERMISSION = [ROLES.admin, ROLES.supervisor];
 export const PLANT_LOG_PERMISSION = [ROLES.admin, ROLES.supervisor];
 export const ADDITIVE_LOG_PERMISSION = [ROLES.admin, ROLES.supervisor];
 export const ADMIN_ROUTE_PERMISSION = [ROLES.admin];
@@ -45,28 +63,27 @@ export const PATH_TITLE_MAP: Record<string, string> = {
   '/additives': 'Additives Dashboard',
   '/users': 'Users Dashoard',
 };
-
 export const TASK_STATUS_LIST = [
   {
-    ID: 1,
+    ID: TASK_STATUS.Unassigned,
     STATUS: 'Unassigned',
     TYPE: '',
     ICON: 'unassigned.svg',
   },
   {
-    ID: 2,
+    ID: TASK_STATUS.Research_Pending,
     STATUS: 'Research Pending',
     TYPE: 'researchPending',
     ICON: 'research-pending.svg',
   },
   {
-    ID: 3,
+    ID: TASK_STATUS.Research_Completed,
     STATUS: 'Research Completed',
     TYPE: 'researchComplete',
     ICON: 'research-completed.svg',
   },
   {
-    ID: 9,
+    ID: TASK_STATUS.Rework_Pending,
     STATUS: 'Rework Pending',
     TYPE: 'reworkPending',
     ICON: 'rework-pending.svg',
@@ -74,25 +91,26 @@ export const TASK_STATUS_LIST = [
 ];
 export const USER_ROLE_LIST = [
   {
-    ID: 4,
-    ROLE: 'Supervisor',
-    TYPE: 'unassigned',
-    ICON: 'unassigned.svg',
-  },
-  {
-    ID: 6,
+    ID: ROLES.foodScientist,
     ROLE: 'Food Scientist',
     TYPE: 'researchPending',
     ICON: 'research-pending.svg',
   },
   {
-    ID: 15,
+    ID: ROLES.supervisor,
+    ROLE: 'Supervisor',
+    TYPE: 'unassigned',
+    ICON: 'unassigned.svg',
+  },
+
+  {
+    ID: ROLES.qa,
     ROLE: 'QA',
     TYPE: 'researchComplete',
     ICON: 'research-completed.svg',
   },
   {
-    ID: 5,
+    ID: ROLES.user,
     ROLE: 'User',
     TYPE: 'reworkPending',
     ICON: 'rework-pending.svg',
@@ -119,7 +137,7 @@ export const PLANT_FORM_EXCLUDE_IDS = [18]; //Generic Form
 
 export const PLANT_GRID_SETTINGS: GridSettings = {
   dataGridID: 'plant-dashboard-data-grid',
-  dataGridClass: 'plant-dashboard-data-grid',
+  dataGridClass: 'plant-dashboard-data-grid-admin',
   limit: LIMIT,
   stylesMap: {
     currentStatus_completed: 'btn-complete',
@@ -326,6 +344,10 @@ export const PLANT_EXTRACTION_GRID_SETTINGS: GridSettings = {
       label: 'Plant Part',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    plantSubPart: {
+      label: 'Sub Part',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
     plantForm: {
       label: 'Form',
       columnType: GRID_COLUMN_TYPE.TEXT,
@@ -335,7 +357,7 @@ export const PLANT_EXTRACTION_GRID_SETTINGS: GridSettings = {
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
   },
-  headerKeyList: ['plantPart', 'plantForm', 'preparation'],
+  headerKeyList: ['plantPart', 'plantSubPart', 'plantForm', 'preparation'],
 };
 
 export const PLANT_TABS: TabPaneSettings = [
@@ -368,7 +390,7 @@ export const PLANT_TABS: TabPaneSettings = [
 // Additive Settings
 export const ADDITIVE_GRID_SETTINGS: GridSettings = {
   dataGridID: 'additive-dashboard-data-grid',
-  dataGridClass: 'additive-dashboard-data-grid',
+  dataGridClass: 'additive-dashboard-data-grid-admin',
   limit: LIMIT,
   stylesMap: {
     currentStatus_completed: 'btn-complete',
