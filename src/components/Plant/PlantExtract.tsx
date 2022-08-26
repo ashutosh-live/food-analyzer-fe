@@ -250,10 +250,10 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
                     </li>
 
                     <li>
-                      <label htmlFor="plantPart">Plant Sub Part</label>
+                      <label htmlFor="plantSubPart">Plant Sub Part</label>
                       <strong>
                         <Select
-                          name="plantPart"
+                          name="plantSubPart"
                           options={plantSubPartsLookUp}
                           onChange={(selectedOption) =>
                             handleSelectChange('plantSubPart', selectedOption)
