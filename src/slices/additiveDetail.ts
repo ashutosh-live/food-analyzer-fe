@@ -196,9 +196,10 @@ export const additiveDetailSlice = createSlice({
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
-    updateAdditiveStatusSucceeded: (state) => {
+    updateAdditiveStatusSucceeded: (state, action) => {
       state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
+      state.additiveStatus = action.payload.currentStatus;
     },
     updateReworkAdditiveStatusSucceeded: (state, action) => {
       state.errorMsg = '';
@@ -429,7 +430,7 @@ export const updateAdditiveStatus =
       dispatch(updateAdditiveStatusFailed(response.message));
       dispatch(toastNotifyError(response.message));
     } else {
-      dispatch(updateAdditiveStatusSucceeded());
+      dispatch(updateAdditiveStatusSucceeded(response.data));
       dispatch(toastNotifySucess(response.message));
     }
   };

@@ -344,6 +344,10 @@ export const PLANT_EXTRACTION_GRID_SETTINGS: GridSettings = {
       label: 'Plant Part',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    plantSubPart: {
+      label: 'Sub Part',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
     plantForm: {
       label: 'Form',
       columnType: GRID_COLUMN_TYPE.TEXT,
@@ -353,7 +357,7 @@ export const PLANT_EXTRACTION_GRID_SETTINGS: GridSettings = {
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
   },
-  headerKeyList: ['plantPart', 'plantForm', 'preparation'],
+  headerKeyList: ['plantPart', 'plantSubPart', 'plantForm', 'preparation'],
 };
 
 export const PLANT_TABS: TabPaneSettings = [

@@ -272,9 +272,10 @@ export const plantDetailSlice = createSlice({
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
-    updatePlantStatusSucceeded: (state) => {
+    updatePlantStatusSucceeded: (state, action) => {
       state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
+      state.plantCurrentStatus = action.payload.currentStatus;
     },
     //plant properties
     updatePlantPropertyInProgress: (state) => {
@@ -698,7 +699,7 @@ export const updatePlantStatus =
       dispatch(updatePlantStatusFailed(response.message));
       dispatch(toastNotifyError(response.message));
     } else {
-      dispatch(updatePlantStatusSucceeded());
+      dispatch(updatePlantStatusSucceeded(response.data));
       dispatch(toastNotifySucess(response.message));
     }
   };
