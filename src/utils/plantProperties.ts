@@ -409,7 +409,7 @@ export const TOXICITY_PROPERTIES = [
     ID: 'toxicity',
     DbName: 'toxicity',
     Label: 'Toxicity',
-    Type: 'number',
+    Type: 'tinyInt',
   },
   {
     ID: 'healthRelatedConcern',

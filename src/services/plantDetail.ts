@@ -308,7 +308,7 @@ export const updatePlantProp = (
   plantId: number,
   plantExtractionId: number,
   propertyName: string,
-  propertyValue: string
+  propertyValue: string | number
 ) =>
   fetcher(`/plants/update-properties`, {
     method: 'PUT',
@@ -334,7 +334,7 @@ export const updateSustainabilityAyurvedaProp = (
   propertyType: string,
   plantId: number,
   propertyName: string,
-  propertyValue: string
+  propertyValue: string | number
 ) =>
   fetcher(`/plants/update-sustainability-ayurveda-properties`, {
     method: 'PUT',
