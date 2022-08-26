@@ -131,7 +131,7 @@ export const PLANT_FORM_EXCLUDE_IDS = [18]; //Generic Form
 
 export const PLANT_GRID_SETTINGS: GridSettings = {
   dataGridID: 'plant-dashboard-data-grid',
-  dataGridClass: 'plant-dashboard-data-grid',
+  dataGridClass: 'plant-dashboard-data-grid-admin',
   limit: LIMIT,
   stylesMap: {
     currentStatus_completed: 'btn-complete',
@@ -380,7 +380,7 @@ export const PLANT_TABS: TabPaneSettings = [
 // Additive Settings
 export const ADDITIVE_GRID_SETTINGS: GridSettings = {
   dataGridID: 'additive-dashboard-data-grid',
-  dataGridClass: 'additive-dashboard-data-grid',
+  dataGridClass: 'additive-dashboard-data-grid-admin',
   limit: LIMIT,
   stylesMap: {
     currentStatus_completed: 'btn-complete',
