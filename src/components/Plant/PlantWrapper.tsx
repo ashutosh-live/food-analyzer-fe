@@ -23,6 +23,7 @@ import {
   PLANT_DETAIL_TABS,
   PLANT_LOG_PERMISSION,
   TASK_REWORK_PERMISSION,
+  MARK_COMPLETE_ALLOWED,
 } from '../../utils/constants';
 import NotFound from '../NotFound';
 import TabPaneGrid from '../TabPaneGrid';
@@ -132,19 +133,18 @@ const PlantWrapper = () => {
                       )}
                   </li>
                   <li>
-                    {plantCurrentStatus != TASK_STATUS.Unassigned &&
-                      plantCurrentStatus != TASK_STATUS.Completed && (
-                        <button
-                          className="btn btnNormal active"
-                          onClick={() => handleCurrentModel('markComplete')}
-                          disabled={
-                            plantsData.status === SERVICE_STATUS.INPROGRESS &&
-                            !isSaveBtnClick
-                          }
-                        >
-                          Mark complete
-                        </button>
-                      )}
+                    {MARK_COMPLETE_ALLOWED.includes(plantCurrentStatus) && (
+                      <button
+                        className="btn btnNormal active"
+                        onClick={() => handleCurrentModel('markComplete')}
+                        disabled={
+                          plantsData.status === SERVICE_STATUS.INPROGRESS &&
+                          !isSaveBtnClick
+                        }
+                      >
+                        Mark complete
+                      </button>
+                    )}
                   </li>
                 </ul>
               </div>
