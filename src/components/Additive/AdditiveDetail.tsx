@@ -4,6 +4,7 @@ import {
   ADDITIVE_DETAIL_TABS,
   TASK_STATUS,
   TASK_REWORK_PERMISSION,
+  MARK_COMPLETE_ALLOWED,
 } from '../../utils/constants';
 import { SERVICE_STATUS } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
@@ -93,19 +94,18 @@ const AdditiveDetail = ({ additiveId }: AdditiveDetailProps) => {
                     )}
                 </li>
                 <li>
-                  {additiveStatus != TASK_STATUS.Unassigned &&
-                    additiveStatus != TASK_STATUS.Completed && (
-                      <button
-                        className="btn btnNormal active"
-                        onClick={() => handleCurrentModel('markComplete')}
-                        disabled={
-                          progressStatus === SERVICE_STATUS.INPROGRESS &&
-                          !isSaveBtnClick
-                        }
-                      >
-                        Mark complete
-                      </button>
-                    )}
+                  {MARK_COMPLETE_ALLOWED.includes(additiveStatus) && (
+                    <button
+                      className="btn btnNormal active"
+                      onClick={() => handleCurrentModel('markComplete')}
+                      disabled={
+                        progressStatus === SERVICE_STATUS.INPROGRESS &&
+                        !isSaveBtnClick
+                      }
+                    >
+                      Mark complete
+                    </button>
+                  )}
                 </li>
               </ul>
             </div>
