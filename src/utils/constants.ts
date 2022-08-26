@@ -47,6 +47,12 @@ export const TASK_STATUS = {
   Completed: 8,
   Rework_Pending: 9,
 };
+export const MARK_COMPLETE_ALLOWED = [
+  TASK_STATUS.Research_Pending,
+  TASK_STATUS.Quality_Review_Pending,
+  TASK_STATUS.Supervisor_Review_Pending,
+  TASK_STATUS.Rework_Pending,
+];
 export const TASK_EDIT_PERMISSION = [ROLES.admin, ROLES.supervisor];
 export const TASK_REWORK_PERMISSION = [ROLES.admin, ROLES.supervisor];
 export const PLANT_LOG_PERMISSION = [ROLES.admin, ROLES.supervisor];
