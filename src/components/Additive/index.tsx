@@ -11,10 +11,7 @@ import {
   createAdditiveTasks,
 } from '../../slices/additive';
 import { setGridSelections } from '../../slices/dataGrid';
-import {
-  ADDITIVE_GRID_SETTINGS,
-  TASK_EDIT_PERMISSION,
-} from '../../utils/constants';
+import { ADDITIVE_GRID_SETTINGS } from '../../utils/constants';
 import DataGrid, { computeFilters } from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
 import SelectedRowActionBar from '../DataGrid/SelectedRowActionBar';
@@ -151,36 +148,6 @@ const AdditivesDashboard = () => {
   };
   const handleSelectedRows = (rowList: []) => {
     setSelectedRowList(rowList);
-  };
-  const computeHeaders = (
-    additiveGridSettings: GridSettings,
-    authRoles: number[] | undefined
-  ) => {
-    const headerKeyList: string[] = additiveGridSettings.headerKeyList;
-    const gridHeaderMap = additiveGridSettings.gridHeaderMap;
-    headerKeyList &&
-      authRoles &&
-      headerKeyList.map((headerItem, index) => {
-        gridHeaderMap[headerItem].role &&
-          !gridHeaderMap[headerItem].role?.some((v) => authRoles.includes(v)) &&
-          headerKeyList.splice(index, 1);
-      });
-    return headerKeyList;
-  };
-  const computeFilters = (
-    additiveGridSettings: GridSettings,
-    authRoles: number[] | undefined
-  ) => {
-    const filterList: GridFilter[] | undefined =
-      additiveGridSettings.filterList;
-    filterList &&
-      authRoles &&
-      filterList.map((filter, index) => {
-        filter.role &&
-          !filter.role.some((v) => authRoles.includes(v)) &&
-          filterList.splice(index, 1);
-      });
-    return filterList;
   };
   return (
     <>

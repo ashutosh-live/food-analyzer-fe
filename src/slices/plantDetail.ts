@@ -651,7 +651,7 @@ export const updatePlantProp =
     plantId: number,
     plantExtractionId: number,
     propertyName: string,
-    propertyValue: string,
+    propertyValue: string | number,
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
