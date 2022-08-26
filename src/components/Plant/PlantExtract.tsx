@@ -52,7 +52,6 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
   const [extractionFormData, setExtractionFormData] = useState(
     getEditExtractionFormData()
   );
-
   const [showAddExtraction, setShowAddExtraction] = useState(false);
   const [plantExtractionId, setPlantExtractionId] = useState(0);
   const [plantFormError, setPlantFormError] = useState(false);
@@ -93,6 +92,11 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
       typeof indexForPlantPart != 'undefined' ? indexForPlantPart.forms : [];
 
     setPlantFormLookUp(plantPartForms);
+
+    const plantSubParts =
+      typeof indexForPlantPart != 'undefined' ? indexForPlantPart.subParts : [];
+
+    setPlantSubPartsLookUp(plantSubParts);
 
     //
     setPlantFormError(false);
