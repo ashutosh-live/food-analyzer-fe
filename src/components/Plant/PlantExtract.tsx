@@ -5,13 +5,23 @@ import Select from 'react-select';
 
 import DataGrid from '../DataGrid';
 import ImageLoader from '../ImageLoader';
-import { GridCell, GridRow, GridData, SERVICE_STATUS } from '../../utils/types';
+import {
+  GridCell,
+  GridRow,
+  GridData,
+  SERVICE_STATUS,
+  LookUp,
+} from '../../utils/types';
 import {
   getPlantExtractions,
   savePlantExtraction,
   updatePlantExtraction,
 } from '../../slices/plantDetail';
-import { PLANT_EXTRACTION_GRID_SETTINGS } from '../../utils/constants';
+import {
+  PLANT_EXTRACTION_GRID_SETTINGS,
+  PLANT_FORM_EXCLUDE_IDS,
+  PLANT_PART_EXCLUDE_IDS,
+} from '../../utils/constants';
 import ConfirmModal from '../ConfirmModal';
 import { PLANT_MSG } from '../../utils/messages';
 
@@ -38,10 +48,10 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
 
   const { plantPartsLookUp } = useAppSelector((state) => state.plantDetail);
   const [plantFormLookUp, setPlantFormLookUp] = useState([]);
+  const [plantSubPartsLookUp, setPlantSubPartsLookUp] = useState([]);
   const [extractionFormData, setExtractionFormData] = useState(
     getEditExtractionFormData()
   );
-
   const [showAddExtraction, setShowAddExtraction] = useState(false);
   const [plantExtractionId, setPlantExtractionId] = useState(0);
   const [plantFormError, setPlantFormError] = useState(false);
@@ -78,7 +88,15 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
     const indexForPlantPart = plantPartsLookUp.find(
       (object) => object.value === rowItem.data.plantPart.value
     );
-    setPlantFormLookUp(indexForPlantPart.forms);
+    const plantPartForms =
+      typeof indexForPlantPart != 'undefined' ? indexForPlantPart.forms : [];
+
+    setPlantFormLookUp(plantPartForms);
+
+    const plantSubParts =
+      typeof indexForPlantPart != 'undefined' ? indexForPlantPart.subParts : [];
+
+    setPlantSubPartsLookUp(plantSubParts);
 
     //
     setPlantFormError(false);
@@ -91,15 +109,23 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
 
   const handleSelectChange = (
     selectID: string,
-    selectedOption: { value: number; label: string; forms: [] }
+    selectedOption: { value: number; label: string; forms: []; subParts: [] }
   ) => {
     if (selectID === 'plantPart') {
       setPlantPartError(false);
       setPlantFormLookUp(selectedOption.forms);
+      setPlantSubPartsLookUp(selectedOption.subParts);
       setExtractionFormData({
         ...extractionFormData,
         [selectID]: selectedOption.value,
         ['plantForm']: '',
+        ['plantSubPart']: '',
+      });
+      setValueChange(true);
+    } else if (selectID === 'plantSubPart') {
+      setExtractionFormData({
+        ...extractionFormData,
+        [selectID]: selectedOption.value,
       });
       setValueChange(true);
     } else if (selectID === 'plantForm') {
@@ -152,10 +178,15 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
 
   const validateExtraction = () => {
     const updatedPlantPartStatus = !!(
-      !extractionFormData || !extractionFormData.plantPart
+      !extractionFormData ||
+      !extractionFormData.plantPart ||
+      PLANT_PART_EXCLUDE_IDS.includes(extractionFormData.plantPart)
     );
     const updatedPlantFormStatus =
-      !extractionFormData || !extractionFormData.plantForm;
+      !extractionFormData ||
+      !extractionFormData.plantForm ||
+      PLANT_FORM_EXCLUDE_IDS.includes(extractionFormData.plantForm);
+
     const updatedPreparationStatus = !!(
       !extractionFormData || !extractionFormData.preparation
     );
@@ -219,6 +250,23 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
                         {plantPartError && (
                           <p className="error-msz">{PLANT_MSG.SELECT_PART}</p>
                         )}
+                      </strong>
+                    </li>
+
+                    <li>
+                      <label htmlFor="plantSubPart">Plant Sub Part</label>
+                      <strong>
+                        <Select
+                          name="plantSubPart"
+                          options={plantSubPartsLookUp}
+                          onChange={(selectedOption) =>
+                            handleSelectChange('plantSubPart', selectedOption)
+                          }
+                          value={plantSubPartsLookUp.filter(
+                            (obj) =>
+                              obj.value === extractionFormData.plantSubPart
+                          )}
+                        />
                       </strong>
                     </li>
 

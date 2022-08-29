@@ -1,6 +1,6 @@
 export function checkPermission(
-  permissionRoles: number[],
-  authRoles: number[]
+  permissionRoles: string[],
+  authRoles: string[] | undefined
 ) {
   return (
     permissionRoles &&

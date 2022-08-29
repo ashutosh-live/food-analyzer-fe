@@ -10,7 +10,6 @@ import {
 import { USER_GRID_SETTINGS, USER_STATUS } from '../../utils/constants';
 import {
   GRID_FILTER_TYPE,
-  LookUp,
   SORT_ORDER,
   RoleScoreDetail,
   UserStatusData,

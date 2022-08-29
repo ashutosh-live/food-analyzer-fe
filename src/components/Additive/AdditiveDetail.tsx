@@ -1,10 +1,18 @@
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import { ADDITIVE_DETAIL_TABS } from '../../utils/constants';
+import {
+  ADDITIVE_DETAIL_TABS,
+  TASK_STATUS,
+  TASK_REWORK_PERMISSION,
+  MARK_COMPLETE_ALLOWED,
+} from '../../utils/constants';
 import { SERVICE_STATUS } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
 import TabPaneGrid from '../TabPaneGrid';
-import { updateAdditiveStatus } from '../../slices/additiveDetail';
+import {
+  updateAdditiveStatus,
+  updateReworkAdditiveStatus,
+} from '../../slices/additiveDetail';
 import { useState } from 'react';
 import ConfirmModal from '../ConfirmModal';
 import { ADDITIVE_MSG } from '../../utils/messages';
@@ -15,22 +23,35 @@ interface AdditiveDetailProps {
 const AdditiveDetail = ({ additiveId }: AdditiveDetailProps) => {
   const dispatch = useAppDispatch();
   const progressStatus = useAppSelector((state) => state.additiveDetail.status);
+  const authRoles = useAppSelector((state) => state.auth.authRolesLabel);
   const { additiveStatus, additiveName } = useAppSelector(
     (state) => state.additiveDetail
   );
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [isSaveBtnClick, setSaveBtnClick] = useState(false);
+  const [currentModal, setCurrentModal] = useState('');
+
   const handleConfirmModal = () => {
-    handleMarkComplete();
+    setSaveBtnClick(false);
+    setShowConfirmModel(false);
+    currentModal == 'markReworkPending'
+      ? handleReworkPending()
+      : handleMarkComplete();
   };
   const handleCancelModal = () => {
     setShowConfirmModel(false);
   };
+  const handleCurrentModel = (modal: string) => {
+    setCurrentModal(modal);
+    setShowConfirmModel(true);
+  };
   const handleMarkComplete = () => {
-    setSaveBtnClick(false);
-    setShowConfirmModel(false);
     dispatch(updateAdditiveStatus(additiveId));
   };
+  const handleReworkPending = () => {
+    dispatch(updateReworkAdditiveStatus(additiveId));
+  };
+
   return (
     <>
       <div className="row">
@@ -54,11 +75,29 @@ const AdditiveDetail = ({ additiveId }: AdditiveDetailProps) => {
             <h1>{additiveName}</h1>
             <div className="rightPanel">
               <ul className="action-btn">
-                {additiveStatus != 1 && additiveStatus != 8 && (
-                  <li>
+                <li>
+                  {additiveStatus != TASK_STATUS.Unassigned &&
+                    additiveStatus != TASK_STATUS.Rework_Pending &&
+                    TASK_REWORK_PERMISSION.some((v) =>
+                      authRoles?.includes(v)
+                    ) && (
+                      <button
+                        className="btn btnNormal"
+                        onClick={() => handleCurrentModel('markReworkPending')}
+                        disabled={
+                          progressStatus === SERVICE_STATUS.INPROGRESS &&
+                          !isSaveBtnClick
+                        }
+                      >
+                        Rework Pending
+                      </button>
+                    )}
+                </li>
+                <li>
+                  {MARK_COMPLETE_ALLOWED.includes(additiveStatus) && (
                     <button
                       className="btn btnNormal active"
-                      onClick={() => setShowConfirmModel(true)}
+                      onClick={() => handleCurrentModel('markComplete')}
                       disabled={
                         progressStatus === SERVICE_STATUS.INPROGRESS &&
                         !isSaveBtnClick
@@ -66,8 +105,8 @@ const AdditiveDetail = ({ additiveId }: AdditiveDetailProps) => {
                     >
                       Mark complete
                     </button>
-                  </li>
-                )}
+                  )}
+                </li>
               </ul>
             </div>
           </div>
@@ -87,7 +126,11 @@ const AdditiveDetail = ({ additiveId }: AdditiveDetailProps) => {
           isShowModal={true}
           handleCancel={handleCancelModal}
           handleConfirm={handleConfirmModal}
-          message={ADDITIVE_MSG.MARK_COMPLETE}
+          message={
+            currentModal == 'markReworkPending'
+              ? ADDITIVE_MSG.MARK_REWORK_PENDING
+              : ADDITIVE_MSG.MARK_COMPLETE
+          }
         />
       )}
     </>

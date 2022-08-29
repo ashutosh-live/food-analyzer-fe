@@ -11,10 +11,7 @@ import {
   createAdditiveTasks,
 } from '../../slices/additive';
 import { setGridSelections } from '../../slices/dataGrid';
-import {
-  ADDITIVE_GRID_SETTINGS,
-  TASK_EDIT_PERMISSION,
-} from '../../utils/constants';
+import { ADDITIVE_GRID_SETTINGS } from '../../utils/constants';
 import DataGrid, { computeFilters } from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
 import SelectedRowActionBar from '../DataGrid/SelectedRowActionBar';
@@ -68,7 +65,7 @@ const getGridFilterSelection = ({
 };
 
 const AdditivesDashboard = () => {
-  const authRoles = useAppSelector((state) => state.auth.userDetails?.roleIds);
+  const authRoles = useAppSelector((state) => state.auth?.authRolesLabel);
   const taskScoreList = useAppSelector((state) => state.additive.taskScoreList);
   const additivesGridFilterOptions = useAppSelector(
     (state) => state.additive.additivesFilterOptions
@@ -152,36 +149,6 @@ const AdditivesDashboard = () => {
   const handleSelectedRows = (rowList: []) => {
     setSelectedRowList(rowList);
   };
-  const computeHeaders = (
-    additiveGridSettings: GridSettings,
-    authRoles: number[] | undefined
-  ) => {
-    const headerKeyList: string[] = additiveGridSettings.headerKeyList;
-    const gridHeaderMap = additiveGridSettings.gridHeaderMap;
-    headerKeyList &&
-      authRoles &&
-      headerKeyList.map((headerItem, index) => {
-        gridHeaderMap[headerItem].role &&
-          !gridHeaderMap[headerItem].role?.some((v) => authRoles.includes(v)) &&
-          headerKeyList.splice(index, 1);
-      });
-    return headerKeyList;
-  };
-  const computeFilters = (
-    additiveGridSettings: GridSettings,
-    authRoles: number[] | undefined
-  ) => {
-    const filterList: GridFilter[] | undefined =
-      additiveGridSettings.filterList;
-    filterList &&
-      authRoles &&
-      filterList.map((filter, index) => {
-        filter.role &&
-          !filter.role.some((v) => authRoles.includes(v)) &&
-          filterList.splice(index, 1);
-      });
-    return filterList;
-  };
   return (
     <>
       <section className="middle-wrapper">
@@ -228,13 +195,13 @@ const AdditivesDashboard = () => {
           <DataGrid
             dataGridSettings={{
               ...ADDITIVE_GRID_SETTINGS,
-              headerKeyList: computeHeaders(ADDITIVE_GRID_SETTINGS, authRoles),
-              filterList: computeFilters(ADDITIVE_GRID_SETTINGS, authRoles),
-              dataGridClass: TASK_EDIT_PERMISSION.some((v) =>
-                authRoles?.includes(v)
-              )
-                ? 'additive-dashboard-data-grid-admin'
-                : 'additive-dashboard-data-grid',
+              // headerKeyList: computeHeaders(ADDITIVE_GRID_SETTINGS, authRoles),
+              // filterList: computeFilters(ADDITIVE_GRID_SETTINGS, authRoles),
+              // dataGridClass: TASK_EDIT_PERMISSION.some((v) =>
+              //   authRoles?.includes(v)
+              // )
+              //   ? 'additive-dashboard-data-grid-admin'
+              //   : 'additive-dashboard-data-grid',
             }}
             gridData={{
               ...additivesGridData,
@@ -245,14 +212,13 @@ const AdditivesDashboard = () => {
             onAttrChange={handleGridAttrChange}
             selectedRowList={selectedRowList}
             selectionType="checkbox"
-            onRowsSelect={
-              TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v))
-                ? handleSelectedRows
-                : ''
-            }
-            // onRowEdit={(rowID) => {}}
+            // onRowsSelect={
+            //   TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v))
+            //     ? handleSelectedRows
+            //     : ''
+            // }
+            onRowsSelect={handleSelectedRows}
             onRowClick={handleRowClick}
-            onExport={() => {}}
             customColumns={{
               assignedTo: UserDateCell,
               lastUpdatedBy: UserDateCell,
@@ -266,6 +232,7 @@ const AdditivesDashboard = () => {
           stagesLookUp={stagesLookUp}
           assignedToLookUp={assignedToLookUp}
           handleRecordSave={(formData: TaskFormData) => createTask(formData)}
+          authRoles={authRoles}
         />
       )}
     </>

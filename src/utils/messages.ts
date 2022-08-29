@@ -34,6 +34,7 @@ export const USER_MSG = {
 export const PLANT_MSG = {
   ENTER_COMMAN_NAME: 'Please enter the common name',
   MARK_COMPLETE: 'Are you sure you want to Mark Complete ?',
+  MARK_REWORK_PENDING: 'Are you sure you want to Mark Rework Pending ?',
   SELECT_PART: 'Please select plant part',
   SELECT_FORM: 'Please select form',
   ENTER_PREPARATION: 'Please enter preparation',
@@ -44,6 +45,7 @@ export const PLANT_MSG = {
 export const ADDITIVE_MSG = {
   ENTER_ADD_NAME: 'Please enter the additive name',
   MARK_COMPLETE: 'Are you sure you want to Mark Complete ?',
+  MARK_REWORK_PENDING: 'Are you sure you want to Mark Rework Pending ?',
   LEAVE_UNSAVED: 'Are you sure you want to leave? Unsaved changes may be lost.',
   ENTER_SYNONYM: 'Please enter the Synonym',
   SELECT_LANGUAGE: 'Please select the language',

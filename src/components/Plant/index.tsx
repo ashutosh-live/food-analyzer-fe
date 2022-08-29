@@ -12,10 +12,7 @@ import {
 } from '../../slices/plant';
 import { setGridSelections } from '../../slices/dataGrid';
 
-import {
-  PLANT_GRID_SETTINGS,
-  TASK_EDIT_PERMISSION,
-} from '../../utils/constants';
+import { PLANT_GRID_SETTINGS } from '../../utils/constants';
 import DataGrid, { computeFilters } from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
 import SelectedRowActionBar from '../DataGrid/SelectedRowActionBar';
@@ -68,7 +65,7 @@ const getGridFilterSelection = ({
 };
 
 const PlantsDashboard = () => {
-  const authRoles = useAppSelector((state) => state.auth.userDetails?.roleIds);
+  const authRoles = useAppSelector((state) => state.auth?.authRolesLabel);
   const taskScoreList = useAppSelector((state) => state.plant.taskScoreList);
   const plantsGridFilterOptions = useAppSelector(
     (state) => state.plant.plantsFilterOptions
@@ -145,35 +142,6 @@ const PlantsDashboard = () => {
   const handleSelectedRows = (rowList: []) => {
     setSelectedRowList(rowList);
   };
-  const computeHeaders = (
-    plantGridSettings: GridSettings,
-    authRoles: number[] | undefined
-  ) => {
-    const headerKeyList: string[] = plantGridSettings.headerKeyList;
-    const gridHeaderMap = plantGridSettings.gridHeaderMap;
-    headerKeyList &&
-      authRoles &&
-      headerKeyList.map((headerItem, index) => {
-        gridHeaderMap[headerItem].role &&
-          !gridHeaderMap[headerItem].role?.some((v) => authRoles.includes(v)) &&
-          headerKeyList.splice(index, 1);
-      });
-    return headerKeyList;
-  };
-  const computeFilters = (
-    plantGridSettings: GridSettings,
-    authRoles: number[] | undefined
-  ) => {
-    const filterList: GridFilter[] | undefined = plantGridSettings.filterList;
-    filterList &&
-      authRoles &&
-      filterList.map((filter, index) => {
-        filter.role &&
-          !filter.role?.some((v) => authRoles.includes(v)) &&
-          filterList.splice(index, 1);
-      });
-    return filterList;
-  };
   return (
     <>
       <section className="middle-wrapper">
@@ -221,13 +189,6 @@ const PlantsDashboard = () => {
           <DataGrid
             dataGridSettings={{
               ...PLANT_GRID_SETTINGS,
-              headerKeyList: computeHeaders(PLANT_GRID_SETTINGS, authRoles),
-              filterList: computeFilters(PLANT_GRID_SETTINGS, authRoles),
-              dataGridClass: TASK_EDIT_PERMISSION.some((v) =>
-                authRoles?.includes(v)
-              )
-                ? 'plant-dashboard-data-grid-admin'
-                : 'plant-dashboard-data-grid',
             }}
             gridData={{
               ...plantsGridData,
@@ -238,11 +199,7 @@ const PlantsDashboard = () => {
             onAttrChange={handleGridAttrChange}
             selectedRowList={selectedRowList}
             selectionType="checkbox"
-            onRowsSelect={
-              TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v))
-                ? handleSelectedRows
-                : ''
-            }
+            onRowsSelect={handleSelectedRows}
             onRowClick={handleRowClick}
             customColumns={{
               assignedTo: UserDateCell,
@@ -257,6 +214,7 @@ const PlantsDashboard = () => {
           stagesLookUp={stagesLookUp}
           assignedToLookUp={assignedToLookUp}
           handleRecordSave={(formData: TaskFormData) => createTask(formData)}
+          authRoles={authRoles}
         />
       )}
     </>

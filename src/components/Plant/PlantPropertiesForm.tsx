@@ -35,8 +35,9 @@ const PlantPropertiesForm = ({
   const [changeValue, setChangeValue] = useState(false);
   const [isFieldValidate, setIsFieldValidate] = useState(false);
   useEffect(() => {
-    if (plantExtractionId)
+    if (plantExtractionId > -1) {
       dispatch(getTabPropsValues(tabID, dataID, plantExtractionId));
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tabID, plantExtractionId]);
 
@@ -70,10 +71,7 @@ const PlantPropertiesForm = ({
     setTabPropsValues(updatedTabPropsValues);
   };
 
-  const handleBlur = (
-    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-    ID: string
-  ) => {
+  const handleBlur = (ID: string, DbName: string) => {
     if (changeValue && isFieldValidate) {
       setChangeValue(false);
       setIsFieldValidate(true);
@@ -83,7 +81,7 @@ const PlantPropertiesForm = ({
           tabID,
           dataID,
           plantExtractionId,
-          event.currentTarget.name,
+          DbName,
           tabPropsValues[ID],
           () => {
             dispatch(getTabPropsValues(tabID, dataID, plantExtractionId));
@@ -91,6 +89,23 @@ const PlantPropertiesForm = ({
         )
       );
     }
+  };
+  const handleTinyIntClick = (
+    ID: string,
+    DbName: string,
+    Value: number | string
+  ) => {
+    const updatedTabPropsValues = {
+      ...tabPropsValues,
+      [ID]: Value,
+    };
+    setTabPropsValues(updatedTabPropsValues);
+    setActiveTabPropId(ID);
+    dispatch(
+      updatePlantProp(tabID, dataID, plantExtractionId, DbName, Value, () => {
+        dispatch(getTabPropsValues(tabID, dataID, plantExtractionId));
+      })
+    );
   };
 
   return (
@@ -125,11 +140,13 @@ const PlantPropertiesForm = ({
                   name={DbName}
                   value={tabPropsValues[ID] || ''}
                   onChange={(e) => handleChange(e, ID, Type)}
-                  onBlur={(e) => handleBlur(e, ID)}
+                  onBlur={() => handleBlur(ID, DbName)}
                   readOnly={readOnly}
                 ></textarea>
               )}
-              {(Type === 'number' || Type === 'decimalNegativePositive' || Type === 'range') && (
+              {(Type === 'number' ||
+                Type === 'decimalNegativePositive' ||
+                Type === 'range') && (
                 <span>
                   <input
                     type="text"
@@ -137,7 +154,7 @@ const PlantPropertiesForm = ({
                     name={DbName}
                     value={tabPropsValues[ID] || ''}
                     onChange={(e) => handleChange(e, ID, Type)}
-                    onBlur={(e) => handleBlur(e, ID)}
+                    onBlur={() => handleBlur(ID, DbName)}
                     readOnly={readOnly}
                   ></input>
                   {activeTabPropId === ID && !isFieldValidate && (
@@ -147,6 +164,38 @@ const PlantPropertiesForm = ({
                     </p>
                   )}
                 </span>
+              )}
+              {Type === 'tinyInt' && (
+                <ol className="pagination">
+                  <li
+                    className={
+                      tabPropsValues[ID] === 1 ? 'number active' : 'number'
+                    }
+                  >
+                    <Link
+                      to="#"
+                      key={DbName}
+                      onClick={() => handleTinyIntClick(ID, DbName, 1)}
+                      className={DbName}
+                    >
+                      <span>Yes</span>
+                    </Link>
+                  </li>
+                  <li
+                    className={
+                      tabPropsValues[ID] === 0 ? 'number active' : 'number'
+                    }
+                  >
+                    <Link
+                      to="#"
+                      key={DbName}
+                      onClick={() => handleTinyIntClick(ID, DbName, 0)}
+                      className={DbName}
+                    >
+                      <span>No</span>
+                    </Link>
+                  </li>
+                </ol>
               )}
               {Type === 'pagination_number' && (
                 <ol className="pagination">

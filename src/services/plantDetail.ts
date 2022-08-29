@@ -308,7 +308,7 @@ export const updatePlantProp = (
   plantId: number,
   plantExtractionId: number,
   propertyName: string,
-  propertyValue: string
+  propertyValue: string | number
 ) =>
   fetcher(`/plants/update-properties`, {
     method: 'PUT',
@@ -316,6 +316,31 @@ export const updatePlantProp = (
       propertyType: propertyType,
       plantId: plantId,
       plantExtractionId: plantExtractionId,
+      propertyName: propertyName,
+      propertyValue: propertyValue,
+    }),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const updateSustainabilityAyurvedaProp = (
+  propertyType: string,
+  plantId: number,
+  propertyName: string,
+  propertyValue: string | number
+) =>
+  fetcher(`/plants/update-sustainability-ayurveda-properties`, {
+    method: 'PUT',
+    body: JSON.stringify({
+      propertyType: propertyType,
+      plantId: plantId,
       propertyName: propertyName,
       propertyValue: propertyValue,
     }),
@@ -385,6 +410,21 @@ export const getPlantExtractionsByPlantPart = (
 export const getPlantActivityLogs = (plantId: number) =>
   fetcher(`/plants/get-activity-log/${plantId}`, {
     method: 'POST',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+
+export const updateReworkPending = (plantId: number) =>
+  fetcher(`/plants/add-status-to-rework/${plantId}`, {
+    method: 'PUT',
   })
     .then((response) => response.json())
     .then((data) => data)

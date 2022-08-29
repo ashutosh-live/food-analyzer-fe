@@ -235,7 +235,7 @@ const ChangeProfilePassword = () => {
                   <h3>Password Must:</h3>
                   <ul className="password-list">
                     <li>{USER_MSG.PASSWORD_LENGTH}</li>
-                    <li>{USER_MSG.PASSWORD_ALPHABETS} </li>
+                    {/* <li>{USER_MSG.PASSWORD_ALPHABETS} </li> */}
                     <li>{USER_MSG.PASSWORD_NUMBER}</li>
                     <li>{USER_MSG.PASSWORD_NO_SPACE}</li>
                     <li>{USER_MSG.PASSWORD_SPECIAL_CHAR}</li>
