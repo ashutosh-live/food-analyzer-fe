@@ -216,73 +216,55 @@ const ImportedData = () => {
                   {error.headerError} {error.duplicateRowError} {error.rowError}
                 </div>
                 {/* <ImportCsv /> */}
-                <ul className="rightOption">
-                  <li className="spaceDiv">
-                    <Link
-                      className="downloadIcon"
-                      to="#"
-                      onClick={(e) => e.preventDefault()}
-                    >
-                      <span>
-                        <ImageLoader
-                          className="imgFirst img-fluid"
-                          name="upload.svg"
-                        />
-                        <ImageLoader
-                          className="imghover img-fluid"
-                          name="upload-green.svg"
-                        />
-                      </span>
-                    </Link>
-                    <ol ref={drop} className="user-image-timeline">
-                      <li className="centering-line"></li>
-                      <li className="item-timeline">
-                        <div className="inner-content">
-                          <div className="imageDropper">
-                            <div className="dragDrop-img">
-                              <div className="drop-uploadSec">
-                                <div className="drop-uploadBtn-Sec">
-                                  <ul>
-                                    <li>
-                                      <div className="imageDropperNew">
-                                        <Link to="#" onClick={handleChooseFile}>
-                                          <div className="dropText">
-                                            Choose File
-                                          </div>
-                                        </Link>
-                                        <input
-                                          accept=".csv"
-                                          type="file"
-                                          ref={inputFile}
-                                          id="csvInputFile"
-                                          style={{ display: 'none' }}
-                                          onChange={handleOnChange}
-                                        />
+              </div>
+              <div className="upload-container-block">                
+                <ul ref={drop} className="user-image-timeline">
+                  <li className="centering-line"></li>
+                  <li className="item-timeline">
+                    <div className="inner-content">
+                      <div className="imageDropper">
+                        <div className="dragDrop-img">
+                          <div className="drop-uploadSec">
+                            <div className="drop-uploadBtn-Sec">
+                              <ul>
+                                <li>
+                                  <div className="imageDropperNew">
+                                    <Link to="#" onClick={handleChooseFile}>
+                                      <div className="dropText">
+                                        Choose File
                                       </div>
-                                    </li>
-                                  </ul>
-                                </div>
-                                <div className="divider">
-                                  <span>or</span>
-                                </div>
-                                <div className="drop-uploadText">
-                                  Drag and drop
-                                  <br /> your CSV file here.
-                                </div>
-                                <div className="file-error">{fileError}</div>
-                              </div>
+                                    </Link>
+                                    <input
+                                      accept=".csv"
+                                      type="file"
+                                      ref={inputFile}
+                                      id="csvInputFile"
+                                      style={{ display: 'none' }}
+                                      onChange={handleOnChange}
+                                    />
+                                  </div>
+                                </li>
+                              </ul>
                             </div>
-                            <input
-                              accept="image/*"
-                              type="file"
-                              style={{ display: 'none' }}
-                            />
+                            <div className="divider">
+                              <span>or</span>
+                            </div>
+                            <div className="drop-uploadText">
+                              Drag and drop
+                              <br /> your CSV file here.
+                            </div>
+                            <div className="file-error">{fileError}</div>
                           </div>
                         </div>
-                      </li>
-                    </ol>
+                        <input
+                          accept="image/*"
+                          type="file"
+                          style={{ display: 'none' }}
+                        />
+                      </div>
+                    </div>
                   </li>
-                </ul>
+                </ul>                  
               </div>
             </div>
           </div>
