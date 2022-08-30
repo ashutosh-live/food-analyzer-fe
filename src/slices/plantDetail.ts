@@ -35,6 +35,7 @@ interface PlantDetail {
   };
   plantLog: GridData;
   updatePropertyStatus: SERVICE_STATUS;
+  bulkUploadData: [];
 }
 
 // Define the initial state using that type
@@ -54,6 +55,7 @@ const initialState: PlantDetail = {
   plantProps: {},
   plantLog: {},
   updatePropertyStatus: SERVICE_STATUS.IDLE,
+  bulkUploadData: [],
 };
 
 export const plantDetailSlice = createSlice({
@@ -313,6 +315,15 @@ export const plantDetailSlice = createSlice({
       state.status = SERVICE_STATUS.SUCCESS;
       state.plantCurrentStatus = action.payload.currentStatus;
     },
+    bulkUploadPlantFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    bulkUploadPlantSucceeded: (state, action: PayloadAction<[string]>) => {
+      state.bulkUploadData = action.payload;
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 export const {
@@ -361,6 +372,8 @@ export const {
   getPlantNameSucceeded,
   updateReworkPendingFailed,
   updateReworkPendingSucceeded,
+  bulkUploadPlantFailed,
+  bulkUploadPlantSucceeded,
 } = plantDetailSlice.actions;
 
 export const savePlantExtraction =
@@ -753,6 +766,19 @@ export const updateReworkPending =
       dispatch(updateReworkPendingSucceeded(response.data));
       dispatch(toastNotifySucess(response.message));
     }
+  };
+
+export const bulkUploadPlant =
+  (file: FormData, callback: VoidFunction) => async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.bulkUploadPlant(file);
+    if (!response.status) {
+      dispatch(bulkUploadPlantFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      // dispatch(bulkUploadPlantSucceeded(response.data));
+      dispatch(toastNotifySucess(response.message));
+    }
+    callback && callback(response);
   };
 
 export default plantDetailSlice.reducer;

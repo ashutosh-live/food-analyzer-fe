@@ -1,0 +1,31 @@
+{
+    "status": true,
+    "code": "GEN0013",
+    "message": "Csv Uploaded Successfully.",
+    "data": [
+        {
+            "created_at": "2022-08-30T10:49:33.667Z",
+            "id": 136997,
+            "name": "Test Plant 11new",
+            "status": 1,
+            "created_by": 16,
+            "scientific_name": "Scientific name 1",
+            "remarks": "Remarks1",
+            "comment": "Comment 1",
+            "edible_parts": "Uses",
+            "source_database": "common_plants"
+        },
+        {
+            "created_at": "2022-08-30T10:49:33.668Z",
+            "id": 136998,
+            "name": "Test Plant 22new",
+            "status": 1,
+            "created_by": 16,
+            "scientific_name": "Scientific name 2",
+            "remarks": "Remarks2",
+            "comment": "Comment 2",
+            "edible_parts": "Uses",
+            "source_database": "common_plants"
+        }
+    ]
+}
