@@ -1,5 +1,4 @@
 import { fetcher } from '.';
-import { AddtiveSynonym } from '../utils/types';
 
 export const getAdditiveDetail = (additiveId: number) =>
   fetcher(`/additive/detail/${additiveId}`, {
@@ -183,6 +182,20 @@ export const updateStatus = (additiveId: number) =>
     body: JSON.stringify({
       additiveId: additiveId,
     }),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const updateReworkStatus = (additiveId: number) =>
+  fetcher(`/additives/add-status-to-rework/${additiveId}`, {
+    method: 'PUT',
   })
     .then((response) => response.json())
     .then((data) => data)
