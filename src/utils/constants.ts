@@ -900,23 +900,22 @@ export const ADDITIVE_LOG_GRID_SETTINGS: GridSettings = {
     'taskComment',
   ],
 };
-export const IMPORT_GRID_SETTINGS: GridSettings = {
-  dataGridID: 'import-data-grid',
-  dataGridClass: 'import-data-grid',
-  limit: LIMIT,
+export const IMPORT_PLANT_DATA: GridSettings = {
+  dataGridID: 'import-plant-grid',
+  dataGridClass: 'import-plant-grid',
   stylesMap: {
-    header_commonName: 'header-commonName',
-    header_scientificName: 'header-scientificName',
-    header_currentComment: 'header-currentComment',
-    header_assignedTo: 'header-assignedTo',
-    header_lastUpdatedBy: 'header-lastUpdatedBy',
+    name: 'header-commonName',
+    scientific_name: '',
+    family: '',
+    edible_use: '',
+    edible_parts: '',
   },
   gridHeaderMap: {
-    commonName: {
+    name: {
       label: 'Common Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    scientificName: {
+    scientific_name: {
       label: 'Scientific Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
@@ -924,11 +923,11 @@ export const IMPORT_GRID_SETTINGS: GridSettings = {
       label: 'Family',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    edibleUses: {
+    edible_use: {
       label: 'Edible Uses',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    edibleParts: {
+    edible_parts: {
       label: 'Edible Parts',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
@@ -940,14 +939,19 @@ export const IMPORT_GRID_SETTINGS: GridSettings = {
       label: 'Comment',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    source_database: {
+      label: 'Source',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
   },
   headerKeyList: [
-    'commonName',
-    'scientificName',
+    'name',
+    'scientific_name',
     'family',
-    'edibleUses',
-    'edibleParts',
+    'edible_use',
+    'edible_parts',
     'remarks',
     'comment',
+    'source_database',
   ],
 };
