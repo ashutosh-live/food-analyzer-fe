@@ -943,6 +943,10 @@ export const IMPORT_PLANT_DATA: GridSettings = {
       label: 'Source',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    remove: {
+      label: 'Remove',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
   },
   headerKeyList: [
     'name',
@@ -953,5 +957,66 @@ export const IMPORT_PLANT_DATA: GridSettings = {
     'remarks',
     'comment',
     'source_database',
+    'remove',
+  ],
+};
+export const IMPORT_ADDITIVE_DATA: GridSettings = {
+  dataGridID: 'additive-plant-grid',
+  dataGridClass: 'additive-plant-grid',
+  stylesMap: {
+    additive_name: 'header-commonName',
+    scientific_name: '',
+    family: '',
+    edible_use: '',
+    edible_parts: '',
+  },
+  gridHeaderMap: {
+    additive_name: {
+      label: 'Common Name',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    food_category: {
+      label: 'Scientific Name',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    product_category: {
+      label: 'Family',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    function: {
+      label: 'Edible Uses',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    max_level: {
+      label: 'Edible Parts',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    e_number: {
+      label: 'Remarks',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    remarks: {
+      label: 'Comment',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    comment: {
+      label: 'Source',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    remove: {
+      label: 'Remove',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+  },
+  headerKeyList: [
+    'additive_name',
+    'food_category',
+    'product_category',
+    'function',
+    'max_level',
+    'e_number',
+    'remarks',
+    'comment',
+    'remove',
   ],
 };

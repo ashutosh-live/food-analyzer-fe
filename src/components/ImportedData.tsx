@@ -1,13 +1,18 @@
 import { ChangeEvent, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAppDispatch } from '../hooks';
+import { bulkUploadAdditive } from '../slices/additiveDetail';
 import { hideOverlay, showOverlay } from '../slices/Overlay';
-import { bulkUploadPlant } from '../slices/plantDetail';
-import { IMPORT_PLANT_DATA } from '../utils/constants';
+import { bulkUploadPlant, bulkUploadPlantJson } from '../slices/plantDetail';
+import { IMPORT_ADDITIVE_DATA, IMPORT_PLANT_DATA } from '../utils/constants';
 import ImageLoader from './ImageLoader';
 
 const ImportedData = () => {
+  const location = useLocation();
   const dispatch = useAppDispatch();
+  const isPlantUpload = location.pathname.includes('/plants');
+  const DATA_GRID = isPlantUpload ? IMPORT_PLANT_DATA : IMPORT_ADDITIVE_DATA;
+  console.log(isPlantUpload);
   const initialErrors = {
     headerError: '',
     rowError: '',
@@ -15,17 +20,18 @@ const ImportedData = () => {
   };
   const [error, setError] = useState(initialErrors);
   const [fileError, setFileError] = useState('');
-  const [files, setFiles] = useState<FileList>();
+  const [files, setFiles] = useState<FileList | null | undefined>(null);
   const inputFileRef = useRef<HTMLInputElement | null>(null);
   const dropRef = useRef(null);
-  const [bulkData, setBulkData] = useState({
+  const initialBulkState = {
     status: '',
     rowList: [],
     errorList: [],
     message: '',
     stage: 0,
     totalResultCount: 0,
-  });
+  };
+  const [bulkData, setBulkData] = useState(initialBulkState);
 
   console.log(bulkData);
   const handleChooseFile = (e: Event) => {
@@ -34,8 +40,60 @@ const ImportedData = () => {
   };
   const handleOnChange = async (e: ChangeEvent<HTMLInputElement>) => {
     setFileError('');
-    const files = e.target?.files;
+    const files = e.target.files;
     setFiles(files);
+  };
+
+  const handleCancel = () => {
+    setBulkData(initialBulkState);
+  };
+  const handleSubmit = async () => {
+    const bulkuploadList = {};
+    const tableRows = document.querySelectorAll('#import-plant-grid tbody tr');
+    for (let i = 0; i < tableRows.length; ++i) {
+      const key = i + 1;
+      bulkuploadList[key] = {};
+      for (let j = 0; j < tableRows[i].cells.length; j++) {
+        const tdData = tableRows[i].cells[j];
+        const isErrorData = tdData.classList.contains('errorDanger');
+        const dataKeyName = tdData.dataset.keyname;
+
+        if (isErrorData) {
+          const inputData = tdData.querySelector('.editField input').value;
+          bulkuploadList[key][dataKeyName] = inputData;
+        } else {
+          const innexText = tdData.querySelector('div').innerText;
+          bulkuploadList[key][dataKeyName] = innexText;
+        }
+      }
+    }
+    dispatch(showOverlay());
+    dispatch(
+      bulkUploadPlantJson(
+        { plantBulkuploadList: bulkuploadList },
+        (response) => {
+          console.log(response);
+        }
+      )
+    );
+    dispatch(hideOverlay());
+    console.log({ plantBulkuploadList: bulkuploadList });
+  };
+
+  const handleRemove = (rowIndex: number) => {
+    const rowList = [...bulkData.rowList];
+    const errorList = { ...bulkData.errorList };
+    console.log(errorList);
+    rowList.splice(rowIndex, 1);
+    console.log(errorList);
+    delete errorList[rowIndex + 1];
+    console.log(errorList);
+    setBulkData((prev) => ({
+      ...prev,
+      rowList: rowList,
+      totalResultCount: rowList.length,
+      errorList: errorList,
+    }));
   };
 
   const handleFilesUpload = (inputFile: File) => {
@@ -125,7 +183,7 @@ const ImportedData = () => {
                     />
                   </Link>
                 </li>
-                <li>Plant Import</li>
+                <li>{isPlantUpload ? 'Plant Import' : 'Additive Import'}</li>
                 {files && files[0]?.name && <li>{files[0].name}</li>}
               </ul>
             </div>
@@ -136,58 +194,60 @@ const ImportedData = () => {
                   {error.headerError} {error.duplicateRowError} {error.rowError}
                 </div>
               </div>
-              <div className="upload-container-block">
-                <ul ref={dropRef} className="user-image-timeline">
-                  <li className="centering-line"></li>
-                  <li className="item-timeline">
-                    <div className="inner-content">
-                      <div className="imageDropper">
-                        <div className="dragDrop-img">
-                          <div className="drop-uploadSec">
-                            <div className="drop-uploadBtn-Sec">
-                              <ul>
-                                <li>
-                                  <div className="imageDropperNew">
-                                    <Link to="#" onClick={handleChooseFile}>
-                                      <div className="dropText">
-                                        Choose File
-                                      </div>
-                                    </Link>
-                                    <input
-                                      accept=".csv"
-                                      type="file"
-                                      ref={inputFileRef}
-                                      id="csvInputFile"
-                                      style={{ display: 'none' }}
-                                      onChange={handleOnChange}
-                                      onClick={(event) => {
-                                        event.target.value = null;
-                                      }}
-                                    />
-                                  </div>
-                                </li>
-                              </ul>
+              {bulkData.totalResultCount == 0 && (
+                <div className="upload-container-block">
+                  <ul ref={dropRef} className="user-image-timeline">
+                    <li className="centering-line"></li>
+                    <li className="item-timeline">
+                      <div className="inner-content">
+                        <div className="imageDropper">
+                          <div className="dragDrop-img">
+                            <div className="drop-uploadSec">
+                              <div className="drop-uploadBtn-Sec">
+                                <ul>
+                                  <li>
+                                    <div className="imageDropperNew">
+                                      <Link to="#" onClick={handleChooseFile}>
+                                        <div className="dropText">
+                                          Choose File
+                                        </div>
+                                      </Link>
+                                      <input
+                                        accept=".csv"
+                                        type="file"
+                                        ref={inputFileRef}
+                                        id="csvInputFile"
+                                        style={{ display: 'none' }}
+                                        onChange={handleOnChange}
+                                        onClick={(event) => {
+                                          event.target.value = null;
+                                        }}
+                                      />
+                                    </div>
+                                  </li>
+                                </ul>
+                              </div>
+                              <div className="divider">
+                                <span>or</span>
+                              </div>
+                              <div className="drop-uploadText">
+                                Drag and drop
+                                <br /> your CSV file here.
+                              </div>
+                              <div className="file-error">{fileError}</div>
                             </div>
-                            <div className="divider">
-                              <span>or</span>
-                            </div>
-                            <div className="drop-uploadText">
-                              Drag and drop
-                              <br /> your CSV file here.
-                            </div>
-                            <div className="file-error">{fileError}</div>
                           </div>
+                          <input
+                            accept="image/*"
+                            type="file"
+                            style={{ display: 'none' }}
+                          />
                         </div>
-                        <input
-                          accept="image/*"
-                          type="file"
-                          style={{ display: 'none' }}
-                        />
                       </div>
-                    </div>
-                  </li>
-                </ul>
-              </div>
+                    </li>
+                  </ul>
+                </div>
+              )}
             </div>
           </div>
           {bulkData.totalResultCount != 0 && (
@@ -197,19 +257,39 @@ const ImportedData = () => {
                   <div className="totalResults">
                     <span>{bulkData.totalResultCount} Results</span>
                   </div>
+                  <div>
+                    <button onClick={handleSubmit}>Submit</button>
+                  </div>
+                  <div>
+                    <button onClick={handleCancel}>Cancel</button>
+                  </div>
                 </div>
                 <div className="results-right-side">
-                  <ul className="rightOption"></ul>
+                  <span className="">
+                    <span className="">
+                      Total Records: {bulkData.totalResultCount}
+                    </span>
+                    <span className="">
+                      Error Records:{' '}
+                      {Object.entries(bulkData.errorList).length || 0}
+                    </span>
+                  </span>
+                  <span className="">
+                    Errors: {Object.entries(bulkData.errorList).length || 0}
+                  </span>
                 </div>
               </div>
               <div className="row">
                 <div className="table-wrapper">
-                  <table className="table table-formating">
+                  <table
+                    className="table table-formating"
+                    id={DATA_GRID.dataGridID}
+                  >
                     <thead>
                       <tr>
-                        {IMPORT_PLANT_DATA.headerKeyList.map((obj) => (
+                        {DATA_GRID.headerKeyList.map((obj) => (
                           <th key={obj} className=" ">
-                            {IMPORT_PLANT_DATA.gridHeaderMap[obj].label}
+                            {DATA_GRID.gridHeaderMap[obj].label}
                           </th>
                         ))}
                       </tr>
@@ -219,34 +299,44 @@ const ImportedData = () => {
                         bulkData.rowList &&
                         bulkData.rowList.map((obj, rowIndex) => (
                           <tr key={rowIndex} className="">
-                            {IMPORT_PLANT_DATA.headerKeyList.map(
-                              (header, i) => {
-                                const errorIndex =
-                                  bulkData.errorList[rowIndex + 1];
-                                const isError =
-                                  errorIndex &&
-                                  errorIndex['commonName'] &&
-                                  header == 'name';
-                                return (
-                                  <td
-                                    key={obj[header] + i}
-                                    className={isError ? 'errorDanger' : ''}
-                                  >
-                                    {isError ? (
-                                      <div className="editField">
-                                        <input
-                                          type="text"
-                                          name=""
-                                          defaultValue={obj[header]}
-                                        />
-                                      </div>
-                                    ) : (
-                                      <div>{obj[header]}</div>
-                                    )}
-                                  </td>
-                                );
-                              }
-                            )}
+                            {DATA_GRID.headerKeyList.map((header, i) => {
+                              const errorIndex =
+                                bulkData.errorList[rowIndex + 1];
+                              // console.log(rowIndex);
+                              // console.log(errorIndex);
+                              const isError = errorIndex && errorIndex[header];
+                              return (
+                                <td
+                                  key={obj[header] + i}
+                                  className={isError ? 'errorDanger' : ''}
+                                  data-keyname={header}
+                                >
+                                  {header == 'remove' ? (
+                                    <div>
+                                      <span
+                                        role="button"
+                                        tabIndex={-1}
+                                        onKeyUp={(e) => e.preventDefault}
+                                        onClick={() =>
+                                          handleRemove(rowIndex, rowIndex + 1)
+                                        }
+                                      >
+                                        Remove
+                                      </span>
+                                    </div>
+                                  ) : isError ? (
+                                    <div className="editField">
+                                      <input
+                                        type="text"
+                                        defaultValue={obj[header]}
+                                      />
+                                    </div>
+                                  ) : (
+                                    <div>{obj[header]}</div>
+                                  )}
+                                </td>
+                              );
+                            })}
                           </tr>
                         ))}
                     </tbody>

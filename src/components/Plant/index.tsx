@@ -151,7 +151,6 @@ const PlantsDashboard = () => {
               <div className="main-title">
                 <h1>Plants Dashboard</h1>
                 <div className="rightAction-btn">
-                  {/* <ImportCsv /> */}
                   <div>
                     <Link to="/plants/imported-data">Import CSV</Link>
                   </div>

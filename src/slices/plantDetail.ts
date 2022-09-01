@@ -319,8 +319,7 @@ export const plantDetailSlice = createSlice({
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
-    bulkUploadPlantSucceeded: (state, action: PayloadAction<[string]>) => {
-      state.bulkUploadData = action.payload;
+    bulkUploadPlantSucceeded: (state) => {
       state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
     },
@@ -776,6 +775,21 @@ export const bulkUploadPlant =
       dispatch(toastNotifyError(response.message));
     } else {
       // dispatch(bulkUploadPlantSucceeded(response.data));
+      dispatch(toastNotifySucess(response.message));
+    }
+    callback && callback(response);
+  };
+
+export const bulkUploadPlantJson =
+  (plantJsonData: any, callback: VoidFunction) =>
+  async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.bulkUploadPlantJson(
+      plantJsonData
+    );
+    if (!response.status) {
+      dispatch(bulkUploadPlantFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
       dispatch(toastNotifySucess(response.message));
     }
     callback && callback(response);
