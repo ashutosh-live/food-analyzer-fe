@@ -188,12 +188,12 @@ const ImportedData = () => {
               </ul>
             </div>
             <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
-              <div className="main-title">
-                <h1>Import Bulk Data</h1>
-                <div>
-                  {error.headerError} {error.duplicateRowError} {error.rowError}
+              <div className="bulkUpload-header">
+                <div className="upload-title">
+                  <h1>Import Bulk Data</h1>                  
                 </div>
-              </div>
+                <div className="showRecord-top">{error.headerError} {error.duplicateRowError} {error.rowError}</div>                
+              </div>  
               {bulkData.totalResultCount == 0 && (
                 <div className="upload-container-block">
                   <ul ref={dropRef} className="user-image-timeline">
@@ -250,34 +250,34 @@ const ImportedData = () => {
               )}
             </div>
           </div>
-          {bulkData.totalResultCount != 0 && (
+          {bulkData.totalResultCount == 0 && (
             <div id="import-data-grid" className="import-data-grid">
-              <div className="filterContainer">
-                <div className="filterSection">
-                  <div className="totalResults">
+              <div className="uploadResult-Container">
+                <div className="upload-block-left">
+                  <div className="upload-Results">
                     <span>{bulkData.totalResultCount} Results</span>
                   </div>
-                  <div>
-                    <button onClick={handleSubmit}>Submit</button>
-                  </div>
-                  <div>
-                    <button onClick={handleCancel}>Cancel</button>
-                  </div>
-                </div>
-                <div className="results-right-side">
-                  <span className="">
-                    <span className="">
+                  <div className="upload-btn-set">
+                    <button className="btn-big" onClick={handleSubmit}>Submit</button>
+                    <button className="btn-big" onClick={handleCancel}>Cancel</button>
+                  </div>                  
+                </div>                
+                <div className="import-total-record">
+                  <div className="firstDiv">
+                    <span className="errorFirst">
                       Total Records: {bulkData.totalResultCount}
                     </span>
-                    <span className="">
+                    <span className="errorSecond">
                       Error Records:{' '}
                       {Object.entries(bulkData.errorList).length || 0}
                     </span>
-                  </span>
-                  <span className="">
-                    Errors: {Object.entries(bulkData.errorList).length || 0}
-                  </span>
-                </div>
+                  </div>
+                  <div className="secondDiv">
+                    <span className="totalError">
+                      Errors: {Object.entries(bulkData.errorList).length || 0}
+                    </span>
+                  </div>  
+                </div>                  
               </div>
               <div className="row">
                 <div className="table-wrapper">
@@ -294,10 +294,10 @@ const ImportedData = () => {
                         ))}
                       </tr>
                     </thead>
-                    <tbody>
+                    <tbody>                      
                       {bulkData &&
                         bulkData.rowList &&
-                        bulkData.rowList.map((obj, rowIndex) => (
+                        bulkData.rowList.map((obj, rowIndex) => (                          
                           <tr key={rowIndex} className="">
                             {DATA_GRID.headerKeyList.map((header, i) => {
                               const errorIndex =
