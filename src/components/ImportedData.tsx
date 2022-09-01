@@ -20,6 +20,7 @@ const ImportedData = () => {
   };
   const [error, setError] = useState(initialErrors);
   const [fileError, setFileError] = useState('');
+  const [successMsg, setSuccesMsg] = useState('');
   const [files, setFiles] = useState<FileList | null | undefined>(null);
   const inputFileRef = useRef<HTMLInputElement | null>(null);
   const dropRef = useRef(null);
@@ -36,6 +37,7 @@ const ImportedData = () => {
   console.log(bulkData);
   const handleChooseFile = (e: Event) => {
     e.preventDefault();
+    setSuccesMsg('');
     inputFileRef.current?.click();
   };
   const handleOnChange = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -73,6 +75,24 @@ const ImportedData = () => {
         { plantBulkuploadList: bulkuploadList },
         (response) => {
           console.log(response);
+          if (response && response.status) {
+            setSuccesMsg(
+              `${
+                Object.values(response.data).length
+              } Record Imported Successfuly`
+            );
+            setBulkData(initialBulkState);
+          } else if (response && !response.status && response.stage == 3) {
+            setBulkData((prev) => ({
+              ...prev,
+              status: response.status,
+              rowList: Object.entries(response.data.plantList),
+              errorList: response.data.data,
+              message: response.message,
+              stage: 3,
+              totalResultCount: Object.values(response.data.plantList).length,
+            }));
+          }
         }
       )
     );
@@ -81,13 +101,10 @@ const ImportedData = () => {
   };
 
   const handleRemove = (rowIndex: number) => {
-    const rowList = [...bulkData.rowList];
+    const rowList = [...bulkData.rowList].filter((v) => v[0] != rowIndex);
     const errorList = { ...bulkData.errorList };
-    console.log(errorList);
-    rowList.splice(rowIndex, 1);
-    console.log(errorList);
-    delete errorList[rowIndex + 1];
-    console.log(errorList);
+    delete errorList[rowIndex];
+
     setBulkData((prev) => ({
       ...prev,
       rowList: rowList,
@@ -104,20 +121,24 @@ const ImportedData = () => {
       bulkUploadPlant(formData, (response) => {
         console.log(response);
         if (response && response.status) {
-          setBulkData((prev) => ({
-            ...prev,
-            status: response.status,
-            rowList: response.data,
-            errorList: [],
-            message: response.message,
-            stage: 0,
-            totalResultCount: response.data.length,
-          }));
+          // setBulkData((prev) => ({
+          //   ...prev,
+          //   status: response.status,
+          //   rowList: response.data,
+          //   errorList: [],
+          //   message: response.message,
+          //   stage: 0,
+          //   totalResultCount: response.data.length,
+          // }));
+          setSuccesMsg(
+            `${Object.values(response.data).length} Record Imported Successfuly`
+          );
+          setBulkData(initialBulkState);
         } else if (response && !response.status && response.stage == 3) {
           setBulkData((prev) => ({
             ...prev,
             status: response.status,
-            rowList: Object.values(response.data.plantList),
+            rowList: Object.entries(response.data.plantList),
             errorList: response.data.data,
             message: response.message,
             stage: 3,
@@ -190,10 +211,11 @@ const ImportedData = () => {
             <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
               <div className="bulkUpload-header">
                 <div className="upload-title">
-                  <h1>Import Bulk Data</h1>                  
+                  <h1>Import Bulk Data</h1>
                 </div>
-                <div className="showRecord-top">{error.headerError} {error.duplicateRowError} {error.rowError}</div>                
-              </div>  
+                <div className="showRecord-top">{successMsg}</div>
+                <div>Bulk upload Template</div>
+              </div>
               {bulkData.totalResultCount == 0 && (
                 <div className="upload-container-block">
                   <ul ref={dropRef} className="user-image-timeline">
@@ -250,7 +272,7 @@ const ImportedData = () => {
               )}
             </div>
           </div>
-          {bulkData.totalResultCount == 0 && (
+          {bulkData.totalResultCount != 0 && (
             <div id="import-data-grid" className="import-data-grid">
               <div className="uploadResult-Container">
                 <div className="upload-block-left">
@@ -258,10 +280,14 @@ const ImportedData = () => {
                     <span>{bulkData.totalResultCount} Results</span>
                   </div>
                   <div className="upload-btn-set">
-                    <button className="btn-big" onClick={handleSubmit}>Submit</button>
-                    <button className="btn-big" onClick={handleCancel}>Cancel</button>
-                  </div>                  
-                </div>                
+                    <button className="btn-big" onClick={handleSubmit}>
+                      Submit
+                    </button>
+                    <button className="btn-big" onClick={handleCancel}>
+                      Cancel
+                    </button>
+                  </div>
+                </div>
                 <div className="import-total-record">
                   <div className="firstDiv">
                     <span className="errorFirst">
@@ -276,8 +302,8 @@ const ImportedData = () => {
                     <span className="totalError">
                       Errors: {Object.entries(bulkData.errorList).length || 0}
                     </span>
-                  </div>  
-                </div>                  
+                  </div>
+                </div>
               </div>
               <div className="row">
                 <div className="table-wrapper">
@@ -294,51 +320,57 @@ const ImportedData = () => {
                         ))}
                       </tr>
                     </thead>
-                    <tbody>                      
+                    <tbody>
                       {bulkData &&
                         bulkData.rowList &&
-                        bulkData.rowList.map((obj, rowIndex) => (                          
-                          <tr key={rowIndex} className="">
-                            {DATA_GRID.headerKeyList.map((header, i) => {
-                              const errorIndex =
-                                bulkData.errorList[rowIndex + 1];
-                              // console.log(rowIndex);
-                              // console.log(errorIndex);
-                              const isError = errorIndex && errorIndex[header];
-                              return (
-                                <td
-                                  key={obj[header] + i}
-                                  className={isError ? 'errorDanger' : ''}
-                                  data-keyname={header}
-                                >
-                                  {header == 'remove' ? (
-                                    <div>
-                                      <span
-                                        role="button"
-                                        tabIndex={-1}
-                                        onKeyUp={(e) => e.preventDefault}
-                                        onClick={() =>
-                                          handleRemove(rowIndex, rowIndex + 1)
-                                        }
-                                      >
-                                        Remove
-                                      </span>
-                                    </div>
-                                  ) : isError ? (
-                                    <div className="editField">
-                                      <input
-                                        type="text"
-                                        defaultValue={obj[header]}
-                                      />
-                                    </div>
-                                  ) : (
-                                    <div>{obj[header]}</div>
-                                  )}
-                                </td>
-                              );
-                            })}
-                          </tr>
-                        ))}
+                        bulkData.rowList.map((obj) => {
+                          const rowObj = obj[1];
+                          const rowKey = obj[0];
+                          return (
+                            <tr key={rowKey} className="">
+                              {DATA_GRID.headerKeyList.map((header, i) => {
+                                const errorIndex = bulkData.errorList[rowKey];
+                                const isError =
+                                  errorIndex && errorIndex[header];
+                                return (
+                                  <td
+                                    key={rowObj[header] + i}
+                                    className={isError ? 'errorDanger' : ''}
+                                    data-keyname={header}
+                                  >
+                                    {header == 'remove' ? (
+                                      <div>
+                                        <span
+                                          className="closeIcon"
+                                          role="button"
+                                          tabIndex={-1}
+                                          onKeyUp={(e) => e.preventDefault}
+                                          onClick={() => handleRemove(rowKey)}
+                                        >
+                                          <ImageLoader
+                                            className="img-fluid"
+                                            name="close-icon-small.png"
+                                            alt=""
+                                            title=""
+                                          />
+                                        </span>
+                                      </div>
+                                    ) : isError ? (
+                                      <div className="editField">
+                                        <input
+                                          type="text"
+                                          defaultValue={rowObj[header]}
+                                        />
+                                      </div>
+                                    ) : (
+                                      <div>{rowObj[header]}</div>
+                                    )}
+                                  </td>
+                                );
+                              })}
+                            </tr>
+                          );
+                        })}
                     </tbody>
                   </table>
                 </div>

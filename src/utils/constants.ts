@@ -964,14 +964,14 @@ export const IMPORT_ADDITIVE_DATA: GridSettings = {
   dataGridID: 'additive-plant-grid',
   dataGridClass: 'additive-plant-grid',
   stylesMap: {
-    additive_name: 'header-commonName',
+    name: 'header-commonName',
     scientific_name: '',
     family: '',
     edible_use: '',
     edible_parts: '',
   },
   gridHeaderMap: {
-    additive_name: {
+    name: {
       label: 'Common Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
@@ -1009,7 +1009,7 @@ export const IMPORT_ADDITIVE_DATA: GridSettings = {
     },
   },
   headerKeyList: [
-    'additive_name',
+    'name',
     'food_category',
     'product_category',
     'function',
