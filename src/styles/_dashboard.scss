@@ -597,6 +597,8 @@
                     letter-spacing: 0;
                     line-height: 20px;
                     text-align: right;
+                    float: left;
+                    margin-left: 15px;
                     span {
                         float: right;
                         margin-left: 7px;
@@ -1203,10 +1205,9 @@
             }
         }        
     }
-    .showRecord-top{
-        color: #262726;
+    .showRecord-top{        
         font-size:24px;
-        font-weight:400;
+        font-weight:600;
         letter-spacing: 0;
         line-height: 32px;
         margin: 0;
@@ -1224,6 +1225,62 @@
         }
         @media screen and (max-width:768px){
             font-size:16px;  
+        }
+        &.successMsz{
+            color:#6EB724;   
+        }
+        &.errorUploadMsz{
+            color:#D41C27;   
+        }
+    }
+    .upload-template{
+        position: relative;
+        min-width: 75px;
+        text-align: right;
+        a {
+            color: #6A7587;
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0;
+            line-height: 20px;
+            text-align: right;
+            float: left;
+            margin-left: 15px;
+            span {
+                float: left;
+                margin-right: 7px;
+
+                img {
+                    &.imgFirst {
+                        display: inline-block;
+                        opacity: 1;
+                    }
+
+                    &.imghover {
+                        display: none;
+                        opacity: 0;
+                    }
+                }
+            }
+
+            &:hover,
+            &.active {
+                color: #6EB724;
+
+                span {
+                    img {
+                        &.imgFirst {
+                            display: none;
+                            opacity: 0;
+                        }
+
+                        &.imghover {
+                            display: inline-block;
+                            opacity: 1;
+                        }
+                    }
+                }
+            }
         }
     }
 }        

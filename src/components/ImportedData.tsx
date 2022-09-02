@@ -211,8 +211,8 @@ const ImportedData = () => {
                   </h1>
                 </div>
                 <div className="showRecord-top">{successMsg}</div>
-                <div>
-                  <Link
+                <div className="upload-template">
+                  <Link                    
                     to={isPlantUpload ? plantCsvTemplate : addtiveCsvTemplate}
                     target="_blank"
                     download={
@@ -221,6 +221,16 @@ const ImportedData = () => {
                         : 'additive_upload_template.csv'
                     }
                   >
+                    <span>
+                      <ImageLoader
+                        name="exclamation_icon.png"
+                        className="imgFirst img-fluid"
+                      />
+                      <ImageLoader
+                        name="exclamation_icon-green.png"
+                        className="imghover img-fluid"
+                      />
+                    </span>
                     Bulk Upload Template
                   </Link>
                 </div>

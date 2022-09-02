@@ -151,10 +151,22 @@ const PlantsDashboard = () => {
               <div className="main-title">
                 <h1>Plants Dashboard</h1>
                 <div className="rightAction-btn">
-                  <div>
-                    <Link to="/plants/imported-data">Import CSV</Link>
+                  <div className="importCsv-icon">
+
                   </div>
                   <div className="toggleSwitches">
+                    <Link to="/plants/imported-data">Import CSV 
+                      <span>
+                        <ImageLoader
+                          name="upload-icon.png"
+                          className="imgFirst img-fluid"
+                        />
+                        <ImageLoader
+                          name="upload-icon-green.png"
+                          className="imghover img-fluid"
+                        />
+                      </span>
+                    </Link>
                     <Link
                       to=""
                       className=""
