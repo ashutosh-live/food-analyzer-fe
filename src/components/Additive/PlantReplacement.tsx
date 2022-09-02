@@ -41,7 +41,7 @@ const PlantReplacement = ({
 
   const loadOptions = useCallback(
     debounce((inputValue: string, callback: any) => {
-      getAsyncOptions(inputValue, functionality).then((options) =>
+      getAsyncOptions(inputValue, functionality, additiveId).then((options) =>
         callback(options)
       );
     }, 500),
@@ -51,40 +51,25 @@ const PlantReplacement = ({
   const getAsyncOptions = (inputValue: string, functionalityId: number) =>
     getPlantReplacementSuggestions(inputValue, functionalityId).then(
       (response) => {
-        const obj = [
-          {
-            value: '38',
-            label: 'Chinese cabbage',
-            commonName: true,
-            scientificName: false,
-          },
-          {
-            value: '132375',
-            label: 'Chicory',
-            commonName: false,
-            scientificName: true,
-          },
-        ];
-        console.log(response.data);
-        return obj;
-        // return response.data;
+        return response.data;
       }
     );
   const formatOptionLabel = ({
-    value,
     label,
-    commonName,
-    scientificName,
+    commonNameFlag,
+    scientificNameFlag,
   }: {
     value: string;
     label: string;
-    commonName: boolean;
-    scientificName: boolean;
+    commonNameFlag: boolean;
+    scientificNameFlag: boolean;
   }) => (
     <div className="css-searchText">
       <div className="label-option">{label}</div>
-      {commonName && <div className="css-scientificName-option">Common Name</div>}
-      {scientificName && (
+      {commonNameFlag && (
+        <div className="css-scientificName-option">Common Name</div>
+      )}
+      {scientificNameFlag && (
         <div className="css-scientificName-option">Scientific name</div>
       )}
     </div>
