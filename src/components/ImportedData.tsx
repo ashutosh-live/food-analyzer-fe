@@ -210,9 +210,11 @@ const ImportedData = () => {
                       `(Total Records: ${bulkData.totalResultCount})`}
                   </h1>
                 </div>
-                <div className="showRecord-top">{successMsg}</div>
+                {successMsg && (
+                  <div className="showRecord-top successMsz">{successMsg}</div>
+                )}
                 <div className="upload-template">
-                  <Link                    
+                  <Link
                     to={isPlantUpload ? plantCsvTemplate : addtiveCsvTemplate}
                     target="_blank"
                     download={
