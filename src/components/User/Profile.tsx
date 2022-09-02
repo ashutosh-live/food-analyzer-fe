@@ -52,7 +52,9 @@ const Profile = () => {
       ? state.auth.userDetails
       : state.user.userDetails
   );
-  const { rolesLookUp } = useAppSelector((state) => state.user);
+  const { rolesLookUp, isUserExistState } = useAppSelector(
+    (state) => state.user
+  );
   const [showAvatarBar, setShowAvatarBar] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [userStatusModal, setUserStatusModal] = useState({
@@ -146,6 +148,12 @@ const Profile = () => {
           if (!validEmail) {
             stateObj['email'] = USER_MSG.INVALID_EMAIL;
           }
+          if (validEmail && !isProfile && userDetails?.email !== value) {
+            dispatch(userExist(value));
+            if (isUserExistState == SERVICE_STATUS.FAILED) {
+              stateObj['email'] = USER_MSG.EMAIL_ALREADY_EXIST;
+            }
+          }
           break;
         case 'phone':
           const validPhone = validatePhone(value);
@@ -177,13 +185,13 @@ const Profile = () => {
   ) => {
     event.preventDefault();
     setShowAvatarBar(false);
-    Object.keys(inputProfile).map((key) => {
-      validateProfileInput(
-        key,
-        inputProfile[key as keyof typeof inputProfile],
-        true
-      );
-    });
+    // Object.keys(inputProfile).map((key) => {
+    //   validateProfileInput(
+    //     key,
+    //     inputProfile[key as keyof typeof inputProfile],
+    //     true
+    //   );
+    // });
     if (
       !inputProfile['firstName'].trim() ||
       !inputProfile['email'] ||
@@ -196,7 +204,8 @@ const Profile = () => {
       (profileError.firstName ||
         profileError.lastName ||
         profileError.phone ||
-        profileError.address)
+        profileError.address ||
+        profileError.email)
     ) {
       return false;
     }
@@ -451,7 +460,7 @@ const Profile = () => {
                       value={inputProfile.email}
                       onChange={onInputProfileChange}
                       onFocus={hideAvatarBar}
-                      readOnly={!isAddUser}
+                      readOnly={isProfile}
                       onBlur={(e) =>
                         validateProfileInput(
                           e.target.name,
