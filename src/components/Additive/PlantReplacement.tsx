@@ -56,29 +56,40 @@ const PlantReplacement = ({
             value: '38',
             label: 'Chinese cabbage',
             commonName: true,
-            additiveName: false,
+            scientificName: false,
           },
           {
             value: '132375',
             label: 'Chicory',
             commonName: false,
-            additiveName: true,
+            scientificName: true,
           },
         ];
         console.log(response.data);
-        // return response.data;
         return obj;
+        // return response.data;
       }
     );
-  const formatOptionLabel = ({ value, label, commonName, additiveName }) => (
-    <div style={{ display: 'flex' }}>
-      <div>{label}</div>
-      <div style={{ marginLeft: '20px', color: 'red' }}>
-        {commonName ? 'commons name  ' : ''}
-      </div>
-      <div>{additiveName ? 'additive name' : ''}</div>
+  const formatOptionLabel = ({
+    value,
+    label,
+    commonName,
+    scientificName,
+  }: {
+    value: string;
+    label: string;
+    commonName: boolean;
+    scientificName: boolean;
+  }) => (
+    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+      <div className="label-option">{label}</div>
+      {commonName && <div className="commonName-option">Common Name</div>}
+      {scientificName && (
+        <div className="scientificName-option">Scientific name</div>
+      )}
     </div>
   );
+
   const handleRowClick = (rowItem: {
     id: number | string;
     data: { plantName: { value: number; label: string } };
