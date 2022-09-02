@@ -95,7 +95,7 @@ const PlantReplacement = ({
                 onChange={(selectedOption) => handleOnChange(selectedOption)}
                 // defaultOptions
                 onInputChange={handleInputChange}
-                placeholder="Search By Common Name ..."
+                placeholder="Search By Common Name, Scientific Name ..."
                 value={selectedValue}
               />
               {selectedValue && (
