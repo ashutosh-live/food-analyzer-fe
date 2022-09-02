@@ -49,6 +49,14 @@ module.exports = {
         ],
       },
       {
+        test: /\.csv$/,
+        loader: 'file-loader',
+        options: {
+          dynamicTyping: true,
+          header: true,
+        },
+      },
+      {
         test: /\.(?:ico|gif|png|jpg|jpeg)$/i,
         type: 'asset/resource',
       },

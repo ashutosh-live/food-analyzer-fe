@@ -1,17 +1,24 @@
 import { ChangeEvent, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAppDispatch } from '../hooks';
-import { bulkUploadAdditive } from '../slices/additiveDetail';
+import {
+  bulkUploadAdditive,
+  bulkUploadAdditiveJson,
+} from '../slices/additiveDetail';
 import { hideOverlay, showOverlay } from '../slices/Overlay';
 import { bulkUploadPlant, bulkUploadPlantJson } from '../slices/plantDetail';
 import { IMPORT_ADDITIVE_DATA, IMPORT_PLANT_DATA } from '../utils/constants';
 import ImageLoader from './ImageLoader';
+import plantCsvTemplate from '../assets/template/plantUploadTemplate.csv';
+import addtiveCsvTemplate from '../assets/template/additiveUploadTemplate.csv';
 
+console.log(plantCsvTemplate);
 const ImportedData = () => {
   const location = useLocation();
   const dispatch = useAppDispatch();
   const isPlantUpload = location.pathname.includes('/plants');
   const DATA_GRID = isPlantUpload ? IMPORT_PLANT_DATA : IMPORT_ADDITIVE_DATA;
+
   console.log(isPlantUpload);
   const initialErrors = {
     headerError: '',
@@ -47,56 +54,47 @@ const ImportedData = () => {
   };
 
   const handleCancel = () => {
+    setFiles(null);
     setBulkData(initialBulkState);
   };
   const handleSubmit = async () => {
     const bulkuploadList = {};
-    const tableRows = document.querySelectorAll('#import-plant-grid tbody tr');
-    for (let i = 0; i < tableRows.length; ++i) {
-      const key = i + 1;
-      bulkuploadList[key] = {};
-      for (let j = 0; j < tableRows[i].cells.length; j++) {
-        const tdData = tableRows[i].cells[j];
-        const isErrorData = tdData.classList.contains('errorDanger');
-        const dataKeyName = tdData.dataset.keyname;
+    const bulkUploadJson = isPlantUpload
+      ? bulkUploadPlantJson
+      : bulkUploadAdditiveJson;
 
-        if (isErrorData) {
-          const inputData = tdData.querySelector('.editField input').value;
-          bulkuploadList[key][dataKeyName] = inputData;
-        } else {
-          const innexText = tdData.querySelector('div').innerText;
-          bulkuploadList[key][dataKeyName] = innexText;
-        }
-      }
-    }
-    dispatch(showOverlay());
-    dispatch(
-      bulkUploadPlantJson(
-        { plantBulkuploadList: bulkuploadList },
-        (response) => {
-          console.log(response);
-          if (response && response.status) {
-            setSuccesMsg(
-              `${
-                Object.values(response.data).length
-              } Record Imported Successfuly`
-            );
-            setBulkData(initialBulkState);
-          } else if (response && !response.status && response.stage == 3) {
-            setBulkData((prev) => ({
-              ...prev,
-              status: response.status,
-              rowList: Object.entries(response.data.plantList),
-              errorList: response.data.data,
-              message: response.message,
-              stage: 3,
-              totalResultCount: Object.values(response.data.plantList).length,
-            }));
+    const tableRows = document.querySelectorAll(
+      `#${DATA_GRID.dataGridID} tbody tr`
+    );
+    try {
+      dispatch(showOverlay());
+      for (let i = 0; i < tableRows.length; ++i) {
+        const key = i + 1;
+        bulkuploadList[key] = {};
+        for (let j = 0; j < tableRows[i].cells.length; j++) {
+          const tdData = tableRows[i].cells[j];
+          const isErrorData = tdData.classList.contains('errorDanger');
+          const dataKeyName = tdData.dataset.keyname;
+
+          if (isErrorData) {
+            const inputData = tdData.querySelector('.editField input').value;
+            bulkuploadList[key][dataKeyName] = inputData;
+          } else {
+            const innexText = tdData.querySelector('div').innerText;
+            bulkuploadList[key][dataKeyName] = innexText;
           }
         }
-      )
-    );
-    dispatch(hideOverlay());
+      }
+
+      dispatch(
+        bulkUploadJson({ plantBulkuploadList: bulkuploadList }, (response) => {
+          handleResponseData(response);
+        })
+      );
+      dispatch(hideOverlay());
+    } catch (err) {
+      dispatch(hideOverlay());
+    }
     console.log({ plantBulkuploadList: bulkuploadList });
   };
 
@@ -114,42 +112,37 @@ const ImportedData = () => {
   };
 
   const handleFilesUpload = (inputFile: File) => {
+    const bulkUploadCsv = isPlantUpload ? bulkUploadPlant : bulkUploadAdditive;
     const formData = new FormData();
     formData.append('file', inputFile, inputFile?.name);
     dispatch(showOverlay());
     dispatch(
-      bulkUploadPlant(formData, (response) => {
+      bulkUploadCsv(formData, (response) => {
         console.log(response);
-        if (response && response.status) {
-          // setBulkData((prev) => ({
-          //   ...prev,
-          //   status: response.status,
-          //   rowList: response.data,
-          //   errorList: [],
-          //   message: response.message,
-          //   stage: 0,
-          //   totalResultCount: response.data.length,
-          // }));
-          setSuccesMsg(
-            `${Object.values(response.data).length} Record Imported Successfuly`
-          );
-          setBulkData(initialBulkState);
-        } else if (response && !response.status && response.stage == 3) {
-          setBulkData((prev) => ({
-            ...prev,
-            status: response.status,
-            rowList: Object.entries(response.data.plantList),
-            errorList: response.data.data,
-            message: response.message,
-            stage: 3,
-            totalResultCount: Object.values(response.data.plantList).length,
-          }));
-        }
+        handleResponseData(response);
         dispatch(hideOverlay());
       })
     );
   };
-
+  const handleResponseData = (response) => {
+    if (response && response.status) {
+      setSuccesMsg(
+        `${Object.values(response.data).length} Record Imported Successfuly`
+      );
+      setFiles(null);
+      setBulkData(initialBulkState);
+    } else if (response && !response.status && response.stage == 3) {
+      setBulkData((prev) => ({
+        ...prev,
+        status: response.status,
+        rowList: Object.entries(response.data.plantList),
+        errorList: response.data.data,
+        message: response.message,
+        stage: 3,
+        totalResultCount: Object.values(response.data.plantList).length,
+      }));
+    }
+  };
   const handleDragOver = (e: DragEvent) => {
     console.log('inside');
     e.preventDefault();
@@ -211,10 +204,26 @@ const ImportedData = () => {
             <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
               <div className="bulkUpload-header">
                 <div className="upload-title">
-                  <h1>Import Bulk Data</h1>
+                  <h1>
+                    Import Bulk Data{' '}
+                    {bulkData.totalResultCount != 0 &&
+                      `(Total Records: ${bulkData.totalResultCount})`}
+                  </h1>
                 </div>
                 <div className="showRecord-top">{successMsg}</div>
-                <div>Bulk upload Template</div>
+                <div>
+                  <Link
+                    to={isPlantUpload ? plantCsvTemplate : addtiveCsvTemplate}
+                    target="_blank"
+                    download={
+                      isPlantUpload
+                        ? 'plant_upload_template.csv'
+                        : 'additive_upload_template.csv'
+                    }
+                  >
+                    Bulk Upload Template
+                  </Link>
+                </div>
               </div>
               {bulkData.totalResultCount == 0 && (
                 <div className="upload-container-block">
@@ -276,9 +285,9 @@ const ImportedData = () => {
             <div id="import-data-grid" className="import-data-grid">
               <div className="uploadResult-Container">
                 <div className="upload-block-left">
-                  <div className="upload-Results">
+                  {/* <div className="upload-Results">
                     <span>{bulkData.totalResultCount} Results</span>
-                  </div>
+                  </div> */}
                   <div className="upload-btn-set">
                     <button className="btn-big" onClick={handleSubmit}>
                       Submit
@@ -290,9 +299,9 @@ const ImportedData = () => {
                 </div>
                 <div className="import-total-record">
                   <div className="firstDiv">
-                    <span className="errorFirst">
+                    {/* <span className="errorFirst">
                       Total Records: {bulkData.totalResultCount}
-                    </span>
+                    </span> */}
                     <span className="errorSecond">
                       Error Records:{' '}
                       {Object.entries(bulkData.errorList).length || 0}
