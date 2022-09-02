@@ -22,6 +22,8 @@ const PlantReplacement = ({
   const [plantId, setPlantId] = useState(0);
   const [plantName, setPlantName] = useState('');
   const [selectedValue, setSelectedValue] = useState('');
+  console.log(selectedValue);
+
   const [extractionID, setExtractionID] = useState(0);
   const [plantFunctionalityId, setPlantFunctionalityId] = useState(0);
   const { replacementGridData } = useAppSelector(
@@ -35,6 +37,7 @@ const PlantReplacement = ({
     setPlantId(+selectedOption.value);
     setPlantName(selectedOption.label);
     setSelectedValue(selectedOption);
+    console.log(selectedOption);
     setExtractionID(0);
     setPlantFunctionalityId(0);
   };
@@ -83,7 +86,9 @@ const PlantReplacement = ({
   }) => (
     <div className="css-searchText">
       <div className="label-option">{label}</div>
-      {commonName && <div className="css-scientificName-option">Common Name</div>}
+      {commonName && (
+        <div className="css-scientificName-option">Common Name</div>
+      )}
       {scientificName && (
         <div className="css-scientificName-option">Scientific name</div>
       )}

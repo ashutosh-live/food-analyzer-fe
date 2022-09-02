@@ -565,7 +565,10 @@ select {
    color: #73788E!important; 
 }
 .css-qc6sy-singleValue{
-   color: #73788E!important;    
+   color: #73788E!important;
+   .css-scientificName-option {
+        display: none;
+   }    
 }
 .css-26l3qy-menu{
     margin-top:0px!important;
