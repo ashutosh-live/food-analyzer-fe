@@ -81,11 +81,11 @@ const PlantReplacement = ({
     commonName: boolean;
     scientificName: boolean;
   }) => (
-    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+    <div className="css-searchText">
       <div className="label-option">{label}</div>
-      {commonName && <div className="commonName-option">Common Name</div>}
+      {commonName && <div className="css-scientificName-option">Common Name</div>}
       {scientificName && (
-        <div className="scientificName-option">Scientific name</div>
+        <div className="css-scientificName-option">Scientific name</div>
       )}
     </div>
   );

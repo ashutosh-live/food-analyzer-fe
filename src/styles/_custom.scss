@@ -605,3 +605,21 @@ select {
     color: #fff!important;
     font-weight: 400!important;
 }
+.css-searchText{
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -moz-flex;
+    display: -webkit-flex;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.css-scientificName-option{
+    font-size: 12px;
+    color: #fff;
+    background: #8cbd53;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: 800;
+}
