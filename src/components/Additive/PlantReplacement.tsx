@@ -50,8 +50,35 @@ const PlantReplacement = ({
 
   const getAsyncOptions = (inputValue: string, functionalityId: number) =>
     getPlantReplacementSuggestions(inputValue, functionalityId).then(
-      (response) => response.data
+      (response) => {
+        const obj = [
+          {
+            value: '38',
+            label: 'Chinese cabbage',
+            commonName: true,
+            additiveName: false,
+          },
+          {
+            value: '132375',
+            label: 'Chicory',
+            commonName: false,
+            additiveName: true,
+          },
+        ];
+        console.log(response.data);
+        // return response.data;
+        return obj;
+      }
     );
+  const formatOptionLabel = ({ value, label, commonName, additiveName }) => (
+    <div style={{ display: 'flex' }}>
+      <div>{label}</div>
+      <div style={{ marginLeft: '20px', color: 'red' }}>
+        {commonName ? 'commons name  ' : ''}
+      </div>
+      <div>{additiveName ? 'additive name' : ''}</div>
+    </div>
+  );
   const handleRowClick = (rowItem: {
     id: number | string;
     data: { plantName: { value: number; label: string } };
@@ -67,6 +94,7 @@ const PlantReplacement = ({
             <div className="main-search">
               <AsyncSelect
                 cacheOptions
+                formatOptionLabel={formatOptionLabel}
                 loadOptions={loadOptions}
                 onChange={(selectedOption) => handleOnChange(selectedOption)}
                 // defaultOptions
