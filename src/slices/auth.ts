@@ -115,10 +115,6 @@ export const login =
       dispatch(loginFailed(response));
     } else {
       const data = response.data;
-      // data.userRole = response.data.roleIds.map(
-      //   (obj) => obj && obj.role_name.toLowerCase()
-      // );
-      // data.roleIds = response.data.roleIds.map((obj) => obj && obj.role_id);
       dispatch(loginSucceeded(data));
       callback();
     }
@@ -128,6 +124,7 @@ export const updateProfile =
   (updateDetails: UserDetails, authUserId: number) =>
   async (dispatch: AppDispatch) => {
     dispatch(profileUpdateInProgress());
+    delete updateDetails.email;
     const response = await AuthService.updateProfile(updateDetails);
     if (!response.status) {
       dispatch(profileUpdateFailed());
