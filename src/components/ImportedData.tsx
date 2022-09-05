@@ -53,11 +53,13 @@ const ImportedData = () => {
     setFiles(files);
   };
 
-  const handleCancel = () => {
+  const handleCancel = (event: Event) => {
+    event.preventDefault();
     setFiles(null);
     setBulkData(initialBulkState);
   };
-  const handleSubmit = async () => {
+  const handleSubmit = async (event: Event) => {
+    event.preventDefault();
     const bulkuploadList = {};
     const bulkUploadJson = isPlantUpload
       ? bulkUploadPlantJson
@@ -127,7 +129,7 @@ const ImportedData = () => {
   const handleResponseData = (response) => {
     if (response && response.status) {
       setSuccesMsg(
-        `${Object.values(response.data).length} Record Imported Successfuly`
+        `${Object.values(response.data).length} Record Imported Successfully`
       );
       setFiles(null);
       setBulkData(initialBulkState);
@@ -135,11 +137,11 @@ const ImportedData = () => {
       setBulkData((prev) => ({
         ...prev,
         status: response.status,
-        rowList: Object.entries(response.data.plantList),
+        rowList: Object.entries(response.data.dataList),
         errorList: response.data.data,
         message: response.message,
         stage: 3,
-        totalResultCount: Object.values(response.data.plantList).length,
+        totalResultCount: Object.values(response.data.dataList).length,
       }));
     }
   };
@@ -210,9 +212,11 @@ const ImportedData = () => {
                       `(Total Records: ${bulkData.totalResultCount})`}
                   </h1>
                 </div>
-                <div className="showRecord-top">{successMsg}</div>
+                {successMsg && (
+                  <div className="showRecord-top successMsz">{successMsg}</div>
+                )}
                 <div className="upload-template">
-                  <Link                    
+                  <Link
                     to={isPlantUpload ? plantCsvTemplate : addtiveCsvTemplate}
                     target="_blank"
                     download={
