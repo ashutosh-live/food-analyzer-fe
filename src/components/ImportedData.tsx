@@ -9,6 +9,8 @@ import { hideOverlay, showOverlay } from '../slices/Overlay';
 import { bulkUploadPlant, bulkUploadPlantJson } from '../slices/plantDetail';
 import { IMPORT_ADDITIVE_DATA, IMPORT_PLANT_DATA } from '../utils/constants';
 import ImageLoader from './ImageLoader';
+import Select from 'react-select';
+
 import plantCsvTemplate from '../assets/template/plantUploadTemplate.csv';
 import addtiveCsvTemplate from '../assets/template/additiveUploadTemplate.csv';
 
@@ -35,6 +37,7 @@ const ImportedData = () => {
     status: '',
     rowList: [],
     errorList: [],
+    lookup: {},
     message: '',
     stage: 0,
     totalResultCount: 0,
@@ -81,16 +84,18 @@ const ImportedData = () => {
 
           if (isErrorData) {
             const inputData = tdData.querySelector('.editField input').value;
-            bulkuploadList[key][dataKeyName] = inputData;
+            bulkuploadList[key][dataKeyName] = inputData.trim();
           } else {
             const innexText = tdData.querySelector('div').innerText;
             bulkuploadList[key][dataKeyName] = innexText;
           }
         }
       }
-
+      const bulkUploadListKey = isPlantUpload
+        ? 'plantBulkuploadList'
+        : 'additiveBulkuploadList';
       dispatch(
-        bulkUploadJson({ plantBulkuploadList: bulkuploadList }, (response) => {
+        bulkUploadJson({ [bulkUploadListKey]: bulkuploadList }, (response) => {
           handleResponseData(response);
         })
       );
@@ -141,13 +146,11 @@ const ImportedData = () => {
           status: response.status,
           rowList: Object.entries(response.data.dataList),
           errorList: response.data.data,
+          lookup: response.data.lookup,
           message: response.message,
           stage: 3,
           totalResultCount: Object.values(response.data.dataList).length,
         }));
-      } else if (response.stage == 2) {
-        console.log('here');
-        setErrorMsg(response.message);
       }
     }
   };
@@ -389,11 +392,19 @@ const ImportedData = () => {
                                           />
                                         </span>
                                       </div>
-                                    ) : isError ? (
+                                    ) : isError && isPlantUpload ? (
                                       <div className="editField">
                                         <input
                                           type="text"
                                           defaultValue={rowObj[header]}
+                                        />
+                                      </div>
+                                    ) : isError ? (
+                                      <div className="editField">
+                                        <Select
+                                          name={header}
+                                          onChange={() => {}}
+                                          options={bulkData.lookup[header]}
                                         />
                                       </div>
                                     ) : (

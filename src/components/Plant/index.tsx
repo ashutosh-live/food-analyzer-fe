@@ -27,7 +27,6 @@ import {
   TaskScoreDetail,
 } from '../../utils/types';
 import PlantDashboardScore from './PlantDashboardScore';
-import ImportCsv from '../ImportCsv';
 
 const getGridFilterSelection = ({
   page = 1,
@@ -151,11 +150,9 @@ const PlantsDashboard = () => {
               <div className="main-title">
                 <h1>Plants Dashboard</h1>
                 <div className="rightAction-btn">
-                  <div className="importCsv-icon">
-
-                  </div>
                   <div className="toggleSwitches">
-                    <Link to="/plants/imported-data">Import CSV 
+                    <Link to="/plants/import">
+                      Import CSV
                       <span>
                         <ImageLoader
                           name="upload-icon.png"

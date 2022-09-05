@@ -309,3 +309,8 @@ export const bulkUploadAdditiveJson = (plantJsonData: any) =>
         message: error,
       };
     });
+
+// export const bulkUploadAdditive = (file: FormData) => {
+//   const data = require('../mock-data/bulkUploadAdditive.json');
+//   return { status: true, ...data };
+// };

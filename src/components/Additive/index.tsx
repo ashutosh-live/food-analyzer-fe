@@ -158,10 +158,20 @@ const AdditivesDashboard = () => {
               <div className="main-title">
                 <h1>Additives Dashboard</h1>
                 <div className="rightAction-btn">
-                  <div>
-                    <Link to="/additives/imported-data">Import CSV</Link>
-                  </div>
                   <div className="toggleSwitches">
+                    <Link to="/additives/import">
+                      Import CSV
+                      <span>
+                        <ImageLoader
+                          name="upload-icon.png"
+                          className="imgFirst img-fluid"
+                        />
+                        <ImageLoader
+                          name="upload-icon-green.png"
+                          className="imghover img-fluid"
+                        />
+                      </span>
+                    </Link>
                     <Link
                       to=""
                       className=""

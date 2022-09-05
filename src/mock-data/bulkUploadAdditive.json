@@ -1,0 +1,594 @@
+{
+    "status": false,
+    "stage": 3,
+    "code": "VAL0012",
+    "message": "Invalid Field Data",
+    "data": {
+        "dataList": {
+            "1": {
+                "name": "Test additive 11",
+                "functionality": "Stabilizer",
+                "productCategory": "dairy",
+                "foodCategory": "Heat-treated processed comminuted meat,",
+                "maxLevel": null,
+                "eNumber": null,
+                "remarks": "Remarks1",
+                "comments": "Comment 1"
+            },
+            "2": {
+                "name": "Test additive 22",
+                "functionality": "Sequestrant",
+                "productCategory": "Bakery",
+                "foodCategory": "Fluid buttermilk (plain)",
+                "maxLevel": null,
+                "eNumber": null,
+                "remarks": "Remarks2",
+                "comments": "Comment 2"
+            }
+        },
+        "data": {
+            "1": {
+                "functionality": "Combination of functionality, product category, food category already exist.",
+                "productCategory": "Combination of functionality, product category, food category already exist.",
+                "foodCategory": "Combination of functionality, product category, food category already exist."
+            },
+            "2": {
+                "functionality": "Combination of functionality, product category, food category already exist.",
+                "productCategory": "Combination of functionality, product category, food category already exist.",
+                "foodCategory": "Combination of functionality, product category, food category already exist."
+            }
+        },
+        "field": {
+            "1": [
+                "functionality",
+                "product category",
+                "food category"
+            ],
+            "2": [
+                "functionality",
+                "product category",
+                "food category"
+            ]
+        },
+        "lookup": {
+            "functionalitity": [
+                {
+                    "id": 210,
+                    "name": "Carrier"
+                },
+                {
+                    "id": 211,
+                    "name": "Emulsifier"
+                },
+                {
+                    "id": 212,
+                    "name": "Preservative"
+                },
+                {
+                    "id": 213,
+                    "name": "Sweetener"
+                },
+                {
+                    "id": 214,
+                    "name": "Stabilizer"
+                },
+                {
+                    "id": 215,
+                    "name": "Antioxidant"
+                },
+                {
+                    "id": 216,
+                    "name": "Sequestrant"
+                },
+                {
+                    "id": 217,
+                    "name": "Thickener"
+                },
+                {
+                    "id": 218,
+                    "name": "Flavour enhancer"
+                },
+                {
+                    "id": 219,
+                    "name": "Foaming agent"
+                },
+                {
+                    "id": 220,
+                    "name": "Bulking agent"
+                },
+                {
+                    "id": 221,
+                    "name": "Colour"
+                },
+                {
+                    "id": 222,
+                    "name": "Raising agent"
+                },
+                {
+                    "id": 223,
+                    "name": "Acidity regulator"
+                },
+                {
+                    "id": 224,
+                    "name": "Anticaking agent"
+                },
+                {
+                    "id": 225,
+                    "name": "Antifoaming agent"
+                },
+                {
+                    "id": 226,
+                    "name": "Glazing agent"
+                },
+                {
+                    "id": 227,
+                    "name": "Colour retention agent"
+                },
+                {
+                    "id": 228,
+                    "name": "Humectant"
+                },
+                {
+                    "id": 229,
+                    "name": "Gelling agent"
+                },
+                {
+                    "id": 230,
+                    "name": "Bleaching agent"
+                },
+                {
+                    "id": 231,
+                    "name": "mineral"
+                },
+                {
+                    "id": 232,
+                    "name": "Firming agent"
+                },
+                {
+                    "id": 233,
+                    "name": "Emulsifying salt"
+                },
+                {
+                    "id": 234,
+                    "name": "Vitamins"
+                },
+                {
+                    "id": 235,
+                    "name": "Flour treatment agent"
+                },
+                {
+                    "id": 236,
+                    "name": "Color"
+                },
+                {
+                    "id": 237,
+                    "name": "color retention agent"
+                },
+                {
+                    "id": 238,
+                    "name": "Packaging gas"
+                },
+                {
+                    "id": 239,
+                    "name": "Carbonating agent"
+                },
+                {
+                    "id": 240,
+                    "name": "Propellant"
+                },
+                {
+                    "id": 241,
+                    "name": "Data deficient"
+                },
+                {
+                    "id": 242,
+                    "name": "Toxic in nature"
+                },
+                {
+                    "id": 243,
+                    "name": "Medicinal properties"
+                },
+                {
+                    "id": 244,
+                    "name": "Nutrient supplement"
+                }
+            ],
+            "productCategory": [
+                {
+                    "id": 28,
+                    "name": "confectionery"
+                },
+                {
+                    "id": 29,
+                    "name": "meat"
+                },
+                {
+                    "id": 30,
+                    "name": "dairy"
+                },
+                {
+                    "id": 31,
+                    "name": "Bakery"
+                }
+            ],
+            "foodCategory": [
+                {
+                    "id": 382,
+                    "name": "Cocoa and chocolate products"
+                },
+                {
+                    "id": 383,
+                    "name": "Fresh meat, poultry, and game, comminute"
+                },
+                {
+                    "id": 384,
+                    "name": "Renneted milk (plain)"
+                },
+                {
+                    "id": 385,
+                    "name": "Sterilized and UHT creams, whipping and "
+                },
+                {
+                    "id": 386,
+                    "name": "Cocoa mixes (syrups)"
+                },
+                {
+                    "id": 387,
+                    "name": "Fermented milks (plain), heat-treated af"
+                },
+                {
+                    "id": 388,
+                    "name": "Pasteurized cream (plain)"
+                },
+                {
+                    "id": 389,
+                    "name": "Beverage whiteners"
+                },
+                {
+                    "id": 390,
+                    "name": "Fresh meat, poultry, and game, whole pie"
+                },
+                {
+                    "id": 391,
+                    "name": "Fermented milks (plain), not heat-treate"
+                },
+                {
+                    "id": 392,
+                    "name": "Heat-treated processed meat, poultry, an"
+                },
+                {
+                    "id": 393,
+                    "name": "Cured (including salted) non-heat treate  "
+                },
+                {
+                    "id": 394,
+                    "name": "Dairy-based desserts (e.g. pudding, frui"
+                },
+                {
+                    "id": 395,
+                    "name": "Cheese analogues"
+                },
+                {
+                    "id": 396,
+                    "name": "Cream analogues"
+                },
+                {
+                    "id": 397,
+                    "name": "Heat-treated processed comminuted meat, "
+                },
+                {
+                    "id": 398,
+                    "name": "Frozen processed meat, poultry, and game"
+                },
+                {
+                    "id": 399,
+                    "name": "Processed meat, poultry, and game produc"
+                },
+                {
+                    "id": 400,
+                    "name": "Processed comminuted meat, poultry, and "
+                },
+                {
+                    "id": 401,
+                    "name": "Imitation chocolate, chocolate substitut"
+                },
+                {
+                    "id": 402,
+                    "name": "Burger "
+                },
+                {
+                    "id": 403,
+                    "name": "Chicken nuggets"
+                },
+                {
+                    "id": 404,
+                    "name": "Ice cream"
+                },
+                {
+                    "id": 405,
+                    "name": "Flavoured fluid milk drinks"
+                },
+                {
+                    "id": 406,
+                    "name": "Cocoa-based spreads, including fillings"
+                },
+                {
+                    "id": 407,
+                    "name": "Cocoa mixes (powders) and cocoa mass/cak"
+                },
+                {
+                    "id": 408,
+                    "name": "Other fluid milk (plain)"
+                },
+                {
+                    "id": 409,
+                    "name": "Edible casings (e.g. sausage casings)"
+                },
+                {
+                    "id": 410,
+                    "name": "Processed cheese"
+                },
+                {
+                    "id": 411,
+                    "name": "Fluid buttermilk (plain)"
+                },
+                {
+                    "id": 412,
+                    "name": "Cured (including salted) and dried non-h"
+                },
+                {
+                    "id": 413,
+                    "name": "Milk and cream powder analogues"
+                },
+                {
+                    "id": 414,
+                    "name": "Dried whey and whey products, excluding "
+                },
+                {
+                    "id": 415,
+                    "name": "Fluid milk (plain)"
+                },
+                {
+                    "id": 416,
+                    "name": "Bread"
+                },
+                {
+                    "id": 417,
+                    "name": "Fermented non-heat treated processed com"
+                },
+                {
+                    "id": 418,
+                    "name": "Cream"
+                },
+                {
+                    "id": 419,
+                    "name": "Cream cheese"
+                },
+                {
+                    "id": 420,
+                    "name": "Fresh meat, poultry, and game"
+                },
+                {
+                    "id": 421,
+                    "name": "Clotted cream (plain)"
+                },
+                {
+                    "id": 422,
+                    "name": "Milk powder and cream powder (plain)"
+                },
+                {
+                    "id": 423,
+                    "name": "Fermented and renneted milk products (pl"
+                },
+                {
+                    "id": 424,
+                    "name": "Whey protein cheese"
+                },
+                {
+                    "id": 425,
+                    "name": "Frozen processed comminuted meat, poultr"
+                },
+                {
+                    "id": 426,
+                    "name": "Cake"
+                },
+                {
+                    "id": 427,
+                    "name": "Non-heat treated processed meat, poultry"
+                },
+                {
+                    "id": 428,
+                    "name": "Non-heat treated processed comminuted me"
+                },
+                {
+                    "id": 429,
+                    "name": "Cookies"
+                },
+                {
+                    "id": 430,
+                    "name": "Unripened cheese"
+                },
+                {
+                    "id": 431,
+                    "name": "Cocoa products and chocolate products in"
+                },
+                {
+                    "id": 432,
+                    "name": "Cheese powder (for reconstitution; e.g. "
+                },
+                {
+                    "id": 433,
+                    "name": "Ripened cheese, includes rind"
+                },
+                {
+                    "id": 434,
+                    "name": "Flavoured processed cheese, including co"
+                },
+                {
+                    "id": 435,
+                    "name": "Muffin"
+                },
+                {
+                    "id": 436,
+                    "name": "Meat and meat products, including poultr"
+                },
+                {
+                    "id": 437,
+                    "name": "Rind of ripened cheese"
+                },
+                {
+                    "id": 438,
+                    "name": "Cream (plain) and the like"
+                },
+                {
+                    "id": 439,
+                    "name": "Ripened cheese"
+                },
+                {
+                    "id": 440,
+                    "name": "Liquid whey and whey products, excluding"
+                },
+                {
+                    "id": 441,
+                    "name": "Condensed milk (plain)"
+                },
+                {
+                    "id": 442,
+                    "name": "Fermented non-heat treated processed mea"
+                },
+                {
+                    "id": 443,
+                    "name": "Whey cheese"
+                },
+                {
+                    "id": 444,
+                    "name": "Fermented milks (plain)"
+                },
+                {
+                    "id": 445,
+                    "name": "Whey and whey products, excluding whey c"
+                },
+                {
+                    "id": 446,
+                    "name": "Pies"
+                },
+                {
+                    "id": 447,
+                    "name": "Flavoured processed cheese, including containing fruit, vegetables, meat, etc."
+                },
+                {
+                    "id": 448,
+                    "name": "Cured (including salted) and dried non-heat treated processed comminuted meat, poultry, and game products"
+                },
+                {
+                    "id": 449,
+                    "name": "Fresh meat, poultry, and game, comminuted"
+                },
+                {
+                    "id": 450,
+                    "name": "Cured (including salted) and dried non-heat treated processed meat, poultry, and game products in whole pieces or cuts"
+                },
+                {
+                    "id": 451,
+                    "name": "Fresh meat, poultry, and game, whole pieces or cuts"
+                },
+                {
+                    "id": 452,
+                    "name": "Cured (including salted) non-heat treated processed comminuted meat, poultry, and game products"
+                },
+                {
+                    "id": 453,
+                    "name": "Cocoa mixes (powders) and cocoa mass/cake"
+                },
+                {
+                    "id": 454,
+                    "name": "Dairy-based desserts (e.g. pudding, fruit or flavoured yoghurt)"
+                },
+                {
+                    "id": 455,
+                    "name": "Frozen processed comminuted meat, poultry, and game products"
+                },
+                {
+                    "id": 456,
+                    "name": "Heat-treated processed meat, poultry, and game products in whole pieces or cuts"
+                },
+                {
+                    "id": 457,
+                    "name": "Fermented milks (plain), not heat-treated after fermentation"
+                },
+                {
+                    "id": 458,
+                    "name": "Cocoa products and chocolate products including imitations and chocolate substitutes"
+                },
+                {
+                    "id": 459,
+                    "name": "Heat-treated processed comminuted meat, poultry, and game products"
+                },
+                {
+                    "id": 460,
+                    "name": "Processed meat, poultry, and game products in whole pieces or cuts"
+                },
+                {
+                    "id": 461,
+                    "name": "Imitation chocolate, chocolate substitute products"
+                },
+                {
+                    "id": 462,
+                    "name": "Sterilized and UHT creams, whipping and whipped creams, and reduced fat creams (plain)"
+                },
+                {
+                    "id": 463,
+                    "name": "Fermented non-heat treated processed comminuted meat, poultry, and game products"
+                },
+                {
+                    "id": 464,
+                    "name": "Fermented and renneted milk products (plain)"
+                },
+                {
+                    "id": 465,
+                    "name": "Cured (including salted) non-heat treated processed meat, poultry, and game products in whole pieces or cuts"
+                },
+                {
+                    "id": 466,
+                    "name": "Meat and meat products, including poultry and game"
+                },
+                {
+                    "id": 467,
+                    "name": "Frozen processed meat, poultry, and game products in whole pieces or cuts"
+                },
+                {
+                    "id": 468,
+                    "name": "Non-heat treated processed meat, poultry, and game products in whole pieces or cuts"
+                },
+                {
+                    "id": 469,
+                    "name": "Fermented non-heat treated processed meat, poultry, and game products in whole pieces or cuts"
+                },
+                {
+                    "id": 470,
+                    "name": "Whey and whey products, excluding whey cheeses"
+                },
+                {
+                    "id": 471,
+                    "name": "Processed comminuted meat, poultry, and game products"
+                },
+                {
+                    "id": 472,
+                    "name": "Cheese powder (for reconstitution; e.g. for cheese sauces)"
+                },
+                {
+                    "id": 473,
+                    "name": "Liquid whey and whey products, excluding whey cheeses"
+                },
+                {
+                    "id": 474,
+                    "name": "Fermented milks (plain), heat-treated after fermentation"
+                },
+                {
+                    "id": 475,
+                    "name": "Non-heat treated processed comminuted meat, poultry, and game products"
+                }
+            ]
+        }
+    }
+}

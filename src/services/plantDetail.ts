@@ -472,7 +472,7 @@ export const bulkUploadPlantJson = (plantJsonData: any) =>
       };
     });
 
-export const bulkUploadPlants = (file: FormData) => {
-  const data = require('../mock-data/bulkUploadPlant.json');
-  return { status: true, ...data };
-};
+// export const bulkUploadPlants = (file: FormData) => {
+//   const data = require('../mock-data/bulkUploadPlant.json');
+//   return { status: true, ...data };
+// };

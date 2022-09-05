@@ -32,8 +32,8 @@ const App = () => (
         <Route path="/additives" element={<AdditivesDashboard />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/change-password" element={<ChangeProfilePassword />} />
-        <Route path="/plants/imported-data" element={<ImportedData />} />
-        <Route path="/additives/imported-data" element={<ImportedData />} />
+        <Route path="/plants/import" element={<ImportedData />} />
+        <Route path="/additives/import" element={<ImportedData />} />
         <Route path="*" element={<NotFound />} />
         <Route element={<AdminLayout />}>
           <Route path="/users" element={<UsersList />} />
