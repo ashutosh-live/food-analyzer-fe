@@ -41,7 +41,7 @@ const PlantReplacement = ({
 
   const loadOptions = useCallback(
     debounce((inputValue: string, callback: any) => {
-      getAsyncOptions(inputValue, functionality, additiveId).then((options) =>
+      getAsyncOptions(inputValue, functionality).then((options) =>
         callback(options)
       );
     }, 500),
