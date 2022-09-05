@@ -20,14 +20,14 @@ const ImportedData = () => {
   const DATA_GRID = isPlantUpload ? IMPORT_PLANT_DATA : IMPORT_ADDITIVE_DATA;
 
   console.log(isPlantUpload);
-  const initialErrors = {
-    headerError: '',
-    rowError: '',
-    duplicateRowError: '',
-  };
-  const [error, setError] = useState(initialErrors);
+  // const initialErrors = {
+  //   headerError: '',
+  //   rowError: '',
+  //   duplicateRowError: '',
+  // };
   const [fileError, setFileError] = useState('');
   const [successMsg, setSuccesMsg] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
   const [files, setFiles] = useState<FileList | null | undefined>(null);
   const inputFileRef = useRef<HTMLInputElement | null>(null);
   const dropRef = useRef(null);
@@ -45,6 +45,7 @@ const ImportedData = () => {
   const handleChooseFile = (e: Event) => {
     e.preventDefault();
     setSuccesMsg('');
+    setErrorMsg('');
     inputFileRef.current?.click();
   };
   const handleOnChange = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -133,16 +134,21 @@ const ImportedData = () => {
       );
       setFiles(null);
       setBulkData(initialBulkState);
-    } else if (response && !response.status && response.stage == 3) {
-      setBulkData((prev) => ({
-        ...prev,
-        status: response.status,
-        rowList: Object.entries(response.data.dataList),
-        errorList: response.data.data,
-        message: response.message,
-        stage: 3,
-        totalResultCount: Object.values(response.data.dataList).length,
-      }));
+    } else if (response && !response.status) {
+      if (response.stage == 3) {
+        setBulkData((prev) => ({
+          ...prev,
+          status: response.status,
+          rowList: Object.entries(response.data.dataList),
+          errorList: response.data.data,
+          message: response.message,
+          stage: 3,
+          totalResultCount: Object.values(response.data.dataList).length,
+        }));
+      } else if (response.stage == 2) {
+        console.log('here');
+        setErrorMsg(response.message);
+      }
     }
   };
   const handleDragOver = (e: DragEvent) => {
@@ -214,6 +220,11 @@ const ImportedData = () => {
                 </div>
                 {successMsg && (
                   <div className="showRecord-top successMsz">{successMsg}</div>
+                )}
+                {errorMsg && (
+                  <div className="showRecord-top errorUploadMsz">
+                    {errorMsg}
+                  </div>
                 )}
                 <div className="upload-template">
                   <Link
