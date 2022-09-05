@@ -50,9 +50,7 @@ const PlantReplacement = ({
 
   const getAsyncOptions = (inputValue: string, functionalityId: number) =>
     getPlantReplacementSuggestions(inputValue, functionalityId).then(
-      (response) => {
-        return response.data;
-      }
+      (response) => response.data
     );
   const formatOptionLabel = ({
     label,
