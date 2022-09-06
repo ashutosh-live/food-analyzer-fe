@@ -13,20 +13,14 @@ import Select from 'react-select';
 
 import plantCsvTemplate from '../assets/template/plantUploadTemplate.csv';
 import addtiveCsvTemplate from '../assets/template/additiveUploadTemplate.csv';
+import { GRID_COLUMN_TYPE } from '../utils/types';
 
-console.log(plantCsvTemplate);
 const ImportedData = () => {
   const location = useLocation();
   const dispatch = useAppDispatch();
   const isPlantUpload = location.pathname.includes('/plants');
   const DATA_GRID = isPlantUpload ? IMPORT_PLANT_DATA : IMPORT_ADDITIVE_DATA;
 
-  console.log(isPlantUpload);
-  // const initialErrors = {
-  //   headerError: '',
-  //   rowError: '',
-  //   duplicateRowError: '',
-  // };
   const [fileError, setFileError] = useState('');
   const [successMsg, setSuccesMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
@@ -44,7 +38,6 @@ const ImportedData = () => {
   };
   const [bulkData, setBulkData] = useState(initialBulkState);
 
-  console.log(bulkData);
   const handleChooseFile = (e: Event) => {
     e.preventDefault();
     setSuccesMsg('');
@@ -80,14 +73,27 @@ const ImportedData = () => {
         for (let j = 0; j < tableRows[i].cells.length; j++) {
           const tdData = tableRows[i].cells[j];
           const isErrorData = tdData.classList.contains('errorDanger');
+          const isInputError = tdData.querySelector('.inputFields');
+          const isSelectError = tdData.querySelector('.selectFields');
+
           const dataKeyName = tdData.dataset.keyname;
 
           if (isErrorData) {
-            const inputData = tdData.querySelector('.editField input').value;
+            let inputData = '';
+            if (isInputError) {
+              inputData = tdData.querySelector('.editField input').value;
+            } else {
+              inputData = tdData.querySelector(
+                '.editField input[type="hidden"]'
+              ).value;
+            }
+
             bulkuploadList[key][dataKeyName] = inputData.trim();
           } else {
             const innexText = tdData.querySelector('div').innerText;
-            bulkuploadList[key][dataKeyName] = innexText;
+            if (dataKeyName != 'remove') {
+              bulkuploadList[key][dataKeyName] = innexText;
+            }
           }
         }
       }
@@ -101,9 +107,9 @@ const ImportedData = () => {
       );
       dispatch(hideOverlay());
     } catch (err) {
+      console.log(err);
       dispatch(hideOverlay());
     }
-    console.log({ plantBulkuploadList: bulkuploadList });
   };
 
   const handleRemove = (rowIndex: number) => {
@@ -119,14 +125,13 @@ const ImportedData = () => {
     }));
   };
 
-  const handleFilesUpload = (inputFile: File) => {
+  const handleFilesUpload = async (inputFile: File) => {
     const bulkUploadCsv = isPlantUpload ? bulkUploadPlant : bulkUploadAdditive;
     const formData = new FormData();
     formData.append('file', inputFile, inputFile?.name);
     dispatch(showOverlay());
-    dispatch(
+    await dispatch(
       bulkUploadCsv(formData, (response) => {
-        console.log(response);
         handleResponseData(response);
         dispatch(hideOverlay());
       })
@@ -140,7 +145,7 @@ const ImportedData = () => {
       setFiles(null);
       setBulkData(initialBulkState);
     } else if (response && !response.status) {
-      if (response.stage == 3) {
+      if (response.data) {
         setBulkData((prev) => ({
           ...prev,
           status: response.status,
@@ -148,20 +153,18 @@ const ImportedData = () => {
           errorList: response.data.data,
           lookup: response.data.lookup,
           message: response.message,
-          stage: 3,
-          totalResultCount: Object.values(response.data.dataList).length,
+          stage: response.stage,
+          totalResultCount: Object.keys(response.data.dataList).length,
         }));
       }
     }
   };
   const handleDragOver = (e: DragEvent) => {
-    console.log('inside');
     e.preventDefault();
     e.stopPropagation();
   };
 
   const handleDrop = (e: DragEvent) => {
-    console.log('droppped');
     e.preventDefault();
     e.stopPropagation();
     setFileError('');
@@ -337,7 +340,7 @@ const ImportedData = () => {
                   </div>
                   <div className="secondDiv">
                     <span className="totalError">
-                      Errors: {Object.entries(bulkData.errorList).length || 0}
+                      Errors: {Object.keys(bulkData.errorList).length || 0}
                     </span>
                   </div>
                 </div>
@@ -367,12 +370,17 @@ const ImportedData = () => {
                             <tr key={rowKey} className="">
                               {DATA_GRID.headerKeyList.map((header, i) => {
                                 const errorIndex = bulkData.errorList[rowKey];
-                                const isError =
+                                const isErrorField =
                                   errorIndex && errorIndex[header];
+                                const isSelectField =
+                                  DATA_GRID.gridHeaderMap[header].columnType ==
+                                  GRID_COLUMN_TYPE.CUSTOM;
                                 return (
                                   <td
                                     key={rowObj[header] + i}
-                                    className={isError ? 'errorDanger' : ''}
+                                    className={
+                                      isErrorField ? 'errorDanger' : ''
+                                    }
                                     data-keyname={header}
                                   >
                                     {header == 'remove' ? (
@@ -392,19 +400,21 @@ const ImportedData = () => {
                                           />
                                         </span>
                                       </div>
-                                    ) : isError && isPlantUpload ? (
-                                      <div className="editField">
-                                        <input
-                                          type="text"
+                                    ) : isErrorField && isSelectField ? (
+                                      <div className="editField selectFields">
+                                        <Select
+                                          name={header}
+                                          id={header + rowKey}
+                                          options={bulkData.lookup[header]}
                                           defaultValue={rowObj[header]}
                                         />
                                       </div>
-                                    ) : isError ? (
-                                      <div className="editField">
-                                        <Select
+                                    ) : isErrorField ? (
+                                      <div className="editField inputFields">
+                                        <input
+                                          type="text"
                                           name={header}
-                                          onChange={() => {}}
-                                          options={bulkData.lookup[header]}
+                                          defaultValue={rowObj[header]}
                                         />
                                       </div>
                                     ) : (

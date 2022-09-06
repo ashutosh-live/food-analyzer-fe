@@ -977,15 +977,15 @@ export const IMPORT_ADDITIVE_DATA: GridSettings = {
     },
     foodCategory: {
       label: 'Food Category',
-      columnType: GRID_COLUMN_TYPE.TEXT,
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
     },
     productCategory: {
       label: 'Product Category',
-      columnType: GRID_COLUMN_TYPE.TEXT,
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
     },
     functionality: {
       label: 'Function',
-      columnType: GRID_COLUMN_TYPE.TEXT,
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
     },
     remarks: {
       label: 'Remarks',
