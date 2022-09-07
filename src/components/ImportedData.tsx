@@ -27,7 +27,15 @@ const ImportedData = () => {
   const [files, setFiles] = useState<FileList | null | undefined>(null);
   const inputFileRef = useRef<HTMLInputElement | null>(null);
   const dropRef = useRef(null);
-  const initialBulkState = {
+  const initialBulkState: {
+    status: string;
+    rowList: Array<string | any>;
+    errorList: Record<number, []>;
+    lookup: object;
+    message: string;
+    stage: number;
+    totalResultCount: number;
+  } = {
     status: '',
     rowList: [],
     errorList: [],
@@ -57,7 +65,7 @@ const ImportedData = () => {
   };
   const handleSubmit = async (event: Event) => {
     event.preventDefault();
-    const bulkuploadList = {};
+    const bulkuploadList: Record<number, object> = {};
     const bulkUploadJson = isPlantUpload
       ? bulkUploadPlantJson
       : bulkUploadAdditiveJson;
@@ -74,17 +82,17 @@ const ImportedData = () => {
           const tdData = tableRows[i].cells[j];
           const isErrorData = tdData.classList.contains('errorDanger');
           const isInputError = tdData.querySelector('.inputFields');
-          const isSelectError = tdData.querySelector('.selectFields');
+          // const isSelectError = tdData.querySelector('.selectFields');
 
           const dataKeyName = tdData.dataset.keyname;
 
           if (isErrorData) {
             let inputData = '';
             if (isInputError) {
-              inputData = tdData.querySelector('.editField input').value;
+              inputData = tdData.querySelector('.inputFields input').value;
             } else {
               inputData = tdData.querySelector(
-                '.editField input[type="hidden"]'
+                '.selectFields input[type="hidden"]'
               ).value;
             }
 
@@ -137,7 +145,7 @@ const ImportedData = () => {
       })
     );
   };
-  const handleResponseData = (response) => {
+  const handleResponseData = (response: any) => {
     if (response && response.status) {
       setSuccesMsg(
         `${Object.values(response.data).length} Record Imported Successfully`
@@ -160,6 +168,7 @@ const ImportedData = () => {
     }
   };
   const handleDragOver = (e: DragEvent) => {
+    setFiles(null);
     e.preventDefault();
     e.stopPropagation();
   };
@@ -171,11 +180,18 @@ const ImportedData = () => {
     setFiles(e.dataTransfer?.files);
   };
   useEffect(() => {
+    const uploadExtAllowed = [
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      'application/vnd.ms-excel',
+      'text/csv',
+    ];
+    // application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+    // application/vnd.ms-excel
     if (!files) {
       setFileError('No files uploaded!');
     } else if (files && files.length > 1) {
       setFileError('Please select 1 file at a time.');
-    } else if (files[0] && files[0].type != 'text/csv') {
+    } else if (files[0] && !uploadExtAllowed.includes(files[0].type)) {
       setFileError('only .CSV files are allowed');
     } else if (files && files.length == 1) {
       handleFilesUpload(files[0]);
@@ -275,7 +291,7 @@ const ImportedData = () => {
                                         </div>
                                       </Link>
                                       <input
-                                        accept=".csv"
+                                        accept=".csv,.xls,.xlsx"
                                         type="file"
                                         ref={inputFileRef}
                                         id="csvInputFile"

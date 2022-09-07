@@ -12,7 +12,10 @@ import {
 } from '../../slices/plant';
 import { setGridSelections } from '../../slices/dataGrid';
 
-import { PLANT_GRID_SETTINGS } from '../../utils/constants';
+import {
+  ADMIN_ROUTE_PERMISSION,
+  PLANT_GRID_SETTINGS,
+} from '../../utils/constants';
 import DataGrid, { computeFilters } from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
 import SelectedRowActionBar from '../DataGrid/SelectedRowActionBar';
@@ -27,6 +30,7 @@ import {
   TaskScoreDetail,
 } from '../../utils/types';
 import PlantDashboardScore from './PlantDashboardScore';
+import { checkPermission } from '../../utils/common';
 
 const getGridFilterSelection = ({
   page = 1,
@@ -151,19 +155,21 @@ const PlantsDashboard = () => {
                 <h1>Plants Dashboard</h1>
                 <div className="rightAction-btn">
                   <div className="toggleSwitches">
-                    <Link to="/plants/import">
-                      Import CSV
-                      <span>
-                        <ImageLoader
-                          name="upload-icon.png"
-                          className="imgFirst img-fluid"
-                        />
-                        <ImageLoader
-                          name="upload-icon-green.png"
-                          className="imghover img-fluid"
-                        />
-                      </span>
-                    </Link>
+                    {checkPermission(ADMIN_ROUTE_PERMISSION, authRoles) && (
+                      <Link to="/plants/import">
+                        Import CSV
+                        <span>
+                          <ImageLoader
+                            name="upload-icon.png"
+                            className="imgFirst img-fluid"
+                          />
+                          <ImageLoader
+                            name="upload-icon-green.png"
+                            className="imghover img-fluid"
+                          />
+                        </span>
+                      </Link>
+                    )}
                     <Link
                       to=""
                       className=""
