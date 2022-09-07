@@ -591,7 +591,7 @@ export const updatePlantFuncationlity =
       dispatch(updatePlantFunctionalityFailed(response.message));
       dispatch(toastNotifyError(response.message));
     } else {
-      dispatch(updatePlantDataSucceeded());
+      //dispatch(updatePlantDataSucceeded());
       dispatch(updatePlantFunctionalitySucceeded());
       callback();
       dispatch(toastNotifySucess(response.message));

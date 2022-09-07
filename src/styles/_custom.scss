@@ -565,7 +565,10 @@ select {
    color: #73788E!important; 
 }
 .css-qc6sy-singleValue{
-   color: #73788E!important;    
+   color: #73788E!important;
+   .css-scientificName-option {
+        display: none;
+   }    
 }
 .css-26l3qy-menu{
     margin-top:0px!important;
@@ -604,4 +607,22 @@ select {
     background:#7FB541!important;
     color: #fff!important;
     font-weight: 400!important;
+}
+.css-searchText{
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -moz-flex;
+    display: -webkit-flex;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.css-scientificName-option{
+    font-size: 12px;
+    color: #fff;
+    background: #8cbd53;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: 800;
 }
