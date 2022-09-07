@@ -582,5 +582,13 @@ export const bulkUploadAdditiveJson =
     }
     callback && callback(response);
   };
+export const additiveFieldsLookup = (callback: VoidFunction) => async () => {
+  const response = await AdditiveDetailService.additiveFieldsLookup();
+  if (!response.status) {
+    callback && callback([]);
+  } else {
+    callback && callback(response.data);
+  }
+};
 
 export default additiveDetailSlice.reducer;

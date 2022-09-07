@@ -309,6 +309,22 @@ export const bulkUploadAdditiveJson = (plantJsonData: any) =>
         message: error,
       };
     });
+export const additiveFieldsLookup = () =>
+  fetcher(`/additives/additive-fields-lookup`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
 
 // export const bulkUploadAdditive = (file: FormData) => {
 //   const data = require('../mock-data/bulkUploadAdditive.json');

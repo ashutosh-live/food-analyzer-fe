@@ -2,6 +2,7 @@ import { ChangeEvent, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAppDispatch } from '../hooks';
 import {
+  additiveFieldsLookup,
   bulkUploadAdditive,
   bulkUploadAdditiveJson,
 } from '../slices/additiveDetail';
@@ -28,9 +29,11 @@ const ImportedData = () => {
   const [fileError, setFileError] = useState('');
   const [successMsg, setSuccesMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
+  const [additiveLookup, setAdditiveLookup] = useState([]);
   const [files, setFiles] = useState<FileList | null | undefined>(null);
   const inputFileRef = useRef<HTMLInputElement | null>(null);
   const dropRef = useRef(null);
+  console.log(additiveLookup);
   const initialBulkState: {
     status: string;
     rowList: Array<string | any>;
@@ -48,8 +51,9 @@ const ImportedData = () => {
     stage: 0,
     totalResultCount: 0,
   };
-  const [bulkData, setBulkData] = useState(initialBulkState);
 
+  const [bulkData, setBulkData] = useState(initialBulkState);
+  console.log(bulkData);
   const handleChooseFile = (e: Event) => {
     e.preventDefault();
     setSuccesMsg('');
@@ -67,6 +71,7 @@ const ImportedData = () => {
     setFiles(null);
     setBulkData(initialBulkState);
   };
+
   const handleSubmit = async (event: Event) => {
     event.preventDefault();
     const bulkuploadList: Record<number, object> = {};
@@ -165,7 +170,7 @@ const ImportedData = () => {
           ...prev,
           status: response.status,
           rowList: dataList,
-          errorList: response.data.data ? response.data.data : [],
+          errorList: response.data.data ? response.data.data : {},
           lookup: response.data.lookup ? response.data.lookup : [],
           message: response.message ? response.message : '',
           stage: response.stage ? response.stage : null,
@@ -211,6 +216,13 @@ const ImportedData = () => {
     };
   }, []);
 
+  useEffect(() => {
+    dispatch(
+      additiveFieldsLookup((response) => {
+        setAdditiveLookup(response);
+      })
+    );
+  }, []);
   return (
     <>
       <section className="middle-wrapper">
@@ -427,7 +439,7 @@ const ImportedData = () => {
                                         <Select
                                           name={header}
                                           id={header + rowKey}
-                                          options={bulkData.lookup[header]}
+                                          options={additiveLookup[header]}
                                           defaultValue={rowObj[header]}
                                         />
                                       </div>
