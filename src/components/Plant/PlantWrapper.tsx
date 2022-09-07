@@ -1,7 +1,5 @@
-import { useEffect } from 'react';
-import { useParams } from 'react-router-dom';
-
-import PlantDetail from './PlantDetail';
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import PlantFunctionalities from './PlantFunctionalities';
 import PlantProperties from './PlantProperties';
 import PlantExtract from './PlantExtract';
@@ -12,43 +10,157 @@ import {
   getLookUp,
   getPlantPartsLookUp,
   getSourceLookUp,
-  getPlantData,
   getPlantExtractions,
   getPlantFormsLookUp,
+  updatePlantStatus,
+  getPlantName,
+  updateReworkPending,
 } from '../../slices/plantDetail';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import PlantLog from './PlantLog';
-import { PLANT_LOG_PERMISSION } from '../../utils/constants';
+import {
+  TASK_STATUS,
+  PLANT_DETAIL_TABS,
+  PLANT_LOG_PERMISSION,
+  TASK_REWORK_PERMISSION,
+  MARK_COMPLETE_ALLOWED,
+} from '../../utils/constants';
 import NotFound from '../NotFound';
+import TabPaneGrid from '../TabPaneGrid';
+import ImageLoader from '../ImageLoader';
+import { SERVICE_STATUS } from '../../utils/types';
+import ConfirmModal from '../ConfirmModal';
+import { PLANT_MSG } from '../../utils/messages';
 
 const PlantWrapper = () => {
   const dispatch = useAppDispatch();
   const plantId = +(useParams().plantId || 0);
-
+  const [isSaveBtnClick, setSaveBtnClick] = useState(false);
+  const [isShowConfirmModel, setShowConfirmModel] = useState(false);
+  const [currentModal, setCurrentModal] = useState('');
   useEffect(() => {
     (async () => {
       dispatch(showOverlay());
-      await dispatch(getPlantData(plantId));
-      await dispatch(getPlantFunctionalities(plantId));
-      await dispatch(getPlantExtractions(plantId));
+      await dispatch(
+        getPlantName(plantId, () => {
+          dispatch(getPlantFunctionalities(plantId));
+          dispatch(getPlantExtractions(plantId));
+          dispatch(hideOverlay());
+          dispatch(getLookUp());
+          dispatch(getPlantPartsLookUp());
+          dispatch(getSourceLookUp());
+          // dispatch(getPlantFormsLookUp());
+        })
+      );
       dispatch(hideOverlay());
     })();
 
-    dispatch(getLookUp());
-    dispatch(getPlantPartsLookUp());
-    dispatch(getSourceLookUp());
-    dispatch(getPlantFormsLookUp());
-
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
-  const { plantFunctionalities, plantExtractions } = useAppSelector(
-    (state) => state.plantDetail
-  );
-  const authRoles = useAppSelector((state) => state.auth.userDetails?.roleIds);
+  const {
+    plantsData,
+    plantFunctionalities,
+    plantExtractions,
+    errorMsg,
+    plantName,
+    plantCurrentStatus,
+  } = useAppSelector((state) => state.plantDetail);
+  const authRoles = useAppSelector((state) => state.auth.authRolesLabel);
+  const markComplete = () => {
+    dispatch(updatePlantStatus(plantId));
+  };
+  const handleReworkPending = () => {
+    dispatch(updateReworkPending(plantId));
+  };
+  const handleConfirmModal = () => {
+    setSaveBtnClick(false);
+    setShowConfirmModel(false);
+    currentModal == 'markReworkPending'
+      ? handleReworkPending()
+      : markComplete();
+  };
+  const handleCancelModal = () => {
+    setShowConfirmModel(false);
+  };
+  const handleCurrentModel = (modal: string) => {
+    setCurrentModal(modal);
+    setShowConfirmModel(true);
+  };
+
+  if (errorMsg && errorMsg === 'GEN0012') return <NotFound homeUrl="/plants" />;
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
-        <PlantDetail plantId={plantId} />
+        <div className="row">
+          <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <ul className="breadcrumb-div">
+              <li>
+                <Link to="/plants">
+                  <ImageLoader
+                    className="imgFirst img-fluid"
+                    name="home.svg"
+                    alt=""
+                    title=""
+                  />
+                </Link>
+              </li>
+              <li>{plantName}</li>
+            </ul>
+          </div>
+          <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div className="main-title">
+              <h1>{plantName}</h1>
+              <div className="rightPanel">
+                <ul className="action-btn">
+                  <li>
+                    {plantCurrentStatus != TASK_STATUS.Rework_Pending &&
+                      plantCurrentStatus != TASK_STATUS.Unassigned &&
+                      TASK_REWORK_PERMISSION.some((v) =>
+                        authRoles?.includes(v)
+                      ) && (
+                        <button
+                          className="btn btnNormal"
+                          onClick={() =>
+                            handleCurrentModel('markReworkPending')
+                          }
+                          disabled={
+                            plantsData.status === SERVICE_STATUS.INPROGRESS &&
+                            !isSaveBtnClick
+                          }
+                        >
+                          Rework Pending
+                        </button>
+                      )}
+                  </li>
+                  <li>
+                    {MARK_COMPLETE_ALLOWED.includes(plantCurrentStatus) && (
+                      <button
+                        className="btn btnNormal active"
+                        onClick={() => handleCurrentModel('markComplete')}
+                        disabled={
+                          plantsData.status === SERVICE_STATUS.INPROGRESS &&
+                          !isSaveBtnClick
+                        }
+                      >
+                        Mark complete
+                      </button>
+                    )}
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="row">
+          <div className="additiveDetails-tabs">
+            <TabPaneGrid
+              tabList={PLANT_DETAIL_TABS}
+              activeTab="plantDetail"
+              dataID={plantId}
+              plantExtractionId={0}
+            />
+          </div>
+        </div>
         <PlantFunctionalities
           plantId={plantId}
           plantFunctionalities={plantFunctionalities}
@@ -63,6 +175,18 @@ const PlantWrapper = () => {
           <PlantLog plantId={plantId} />
         )}
       </div>
+      {isShowConfirmModel && (
+        <ConfirmModal
+          isShowModal={true}
+          handleCancel={handleCancelModal}
+          handleConfirm={handleConfirmModal}
+          message={
+            currentModal == 'markReworkPending'
+              ? PLANT_MSG.MARK_REWORK_PENDING
+              : PLANT_MSG.MARK_COMPLETE
+          }
+        />
+      )}
     </section>
   );
 };

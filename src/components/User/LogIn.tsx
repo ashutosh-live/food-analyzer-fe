@@ -126,6 +126,7 @@ const SignIn = () => {
                   authStatus === SERVICE_STATUS.FAILED &&
                   (errorMsg.code == 'AUTH0005' ||
                     errorMsg.code == 'AUTH0008' ||
+                    errorMsg.code == 'AUTH0003' ||
                     inputLoginError.email)
                     ? `error-Danger`
                     : ''
@@ -138,9 +139,12 @@ const SignIn = () => {
               {authStatus === SERVICE_STATUS.FAILED &&
                 (errorMsg.code == 'AUTH0005' ||
                   errorMsg.code == 'AUTH0008' ||
+                  errorMsg.code == 'AUTH0003' ||
                   inputLoginError.email) && (
                   <p className="error-msz">
-                    {errorMsg.message || inputLoginError.email}
+                    {errorMsg.code == 'AUTH0003'
+                      ? USER_MSG.INVALID_ROLE
+                      : errorMsg.message || inputLoginError.email}
                   </p>
                 )}
             </li>

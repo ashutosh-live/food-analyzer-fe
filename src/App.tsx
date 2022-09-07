@@ -13,6 +13,7 @@ import PlantWrapper from './components/Plant/PlantWrapper';
 import AdditivesDashboard from './components/Additive';
 import AdditiveWrapper from './components/Additive/AdditiveWrapper';
 import VerifyOtp from './components/User/VerifyOtp';
+import UsersList from './components/User';
 import Profile from './components/User/Profile';
 import ChangeProfilePassword from './components/User/ChangeProfilePassword';
 import ImportedData from './components/ImportedData';
@@ -31,8 +32,14 @@ const App = () => (
         <Route path="/additives" element={<AdditivesDashboard />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/change-password" element={<ChangeProfilePassword />} />
-        <Route path="/imported-data" element={<ImportedData />} />
         <Route path="*" element={<NotFound />} />
+        <Route element={<AdminLayout />}>
+          <Route path="/users" element={<UsersList />} />
+          <Route path="/users/:userId" element={<Profile />} />
+          <Route path="/users/add" element={<Profile />} />
+          <Route path="/plants/import" element={<ImportedData />} />
+          <Route path="/additives/import" element={<ImportedData />} />
+        </Route>
       </Route>
     </Route>
   </Routes>

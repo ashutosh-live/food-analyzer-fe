@@ -20,6 +20,7 @@ import {
 } from './additiveProperties';
 import PlantPropertiesForm from '../components/Plant/PlantPropertiesForm';
 import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesForm';
+import PlantDetail from '../components/Plant/PlantDetail';
 
 // APP TEXT
 // PAGES TITLE
@@ -27,38 +28,62 @@ import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesFor
 // UI CONSTANTS
 export const DEFAULT_DATE_FORMAT = 'dd-MM-yyyy';
 export const LIMIT = 50;
-export const TASK_EDIT_PERMISSION = [7, 4];
-export const PLANT_LOG_PERMISSION = [7, 4];
-export const ADDITIVE_LOG_PERMISSION = [7, 4];
-export const ADMIN_ROUTE_PERMISSION = [7];
-export const PLANT_REQUIRED_IMAGES = 11;
+export const PLANT_REQUIRED_IMAGES = 10;
+export const ROLES = {
+  admin: 'admin',
+  supervisor: 'supervisor',
+  qa: 'qa',
+  foodScientist: 'food scientist',
+  user: 'user',
+};
+export const TASK_STATUS = {
+  Unassigned: 1,
+  Research_Pending: 2,
+  Research_Completed: 3,
+  Quality_Review_Pending: 4,
+  Quality_Review_Completed: 5,
+  Supervisor_Review_Pending: 6,
+  Supervisor_Review_Completed: 7,
+  Completed: 8,
+  Rework_Pending: 9,
+};
+export const MARK_COMPLETE_ALLOWED = [
+  TASK_STATUS.Research_Pending,
+  TASK_STATUS.Quality_Review_Pending,
+  TASK_STATUS.Supervisor_Review_Pending,
+  TASK_STATUS.Rework_Pending,
+];
+export const TASK_EDIT_PERMISSION = [ROLES.admin, ROLES.supervisor];
+export const TASK_REWORK_PERMISSION = [ROLES.admin, ROLES.supervisor];
+export const PLANT_LOG_PERMISSION = [ROLES.admin, ROLES.supervisor];
+export const ADDITIVE_LOG_PERMISSION = [ROLES.admin, ROLES.supervisor];
+export const ADMIN_ROUTE_PERMISSION = [ROLES.admin];
 export const PATH_TITLE_MAP: Record<string, string> = {
   '/plants': 'Plants Dashboard',
   '/additives': 'Additives Dashboard',
   '/users': 'Users Dashoard',
 };
-
 export const TASK_STATUS_LIST = [
   {
-    ID: 1,
+    ID: TASK_STATUS.Unassigned,
     STATUS: 'Unassigned',
     TYPE: '',
     ICON: 'unassigned.svg',
   },
   {
-    ID: 2,
+    ID: TASK_STATUS.Research_Pending,
     STATUS: 'Research Pending',
     TYPE: 'researchPending',
     ICON: 'research-pending.svg',
   },
   {
-    ID: 3,
+    ID: TASK_STATUS.Research_Completed,
     STATUS: 'Research Completed',
     TYPE: 'researchComplete',
     ICON: 'research-completed.svg',
   },
   {
-    ID: 9,
+    ID: TASK_STATUS.Rework_Pending,
     STATUS: 'Rework Pending',
     TYPE: 'reworkPending',
     ICON: 'rework-pending.svg',
@@ -66,25 +91,26 @@ export const TASK_STATUS_LIST = [
 ];
 export const USER_ROLE_LIST = [
   {
-    ID: 4,
-    ROLE: 'Supervisor',
-    TYPE: 'unassigned',
-    ICON: 'unassigned.svg',
-  },
-  {
-    ID: 6,
+    ID: ROLES.foodScientist,
     ROLE: 'Food Scientist',
     TYPE: 'researchPending',
     ICON: 'research-pending.svg',
   },
   {
-    ID: 15,
+    ID: ROLES.supervisor,
+    ROLE: 'Supervisor',
+    TYPE: 'unassigned',
+    ICON: 'unassigned.svg',
+  },
+
+  {
+    ID: ROLES.qa,
     ROLE: 'QA',
     TYPE: 'researchComplete',
     ICON: 'research-completed.svg',
   },
   {
-    ID: 5,
+    ID: ROLES.user,
     ROLE: 'User',
     TYPE: 'reworkPending',
     ICON: 'rework-pending.svg',
@@ -95,7 +121,8 @@ export const USER_STATUS: LookUp[] = [
   { value: 1, label: 'Active', className: 'active' },
   { value: 2, label: 'Deleted', className: 'deleted' },
 ];
-
+export const PLANT_PART_EXCLUDE_IDS = [76]; //Generic Part
+export const PLANT_FORM_EXCLUDE_IDS = [18]; //Generic Form
 // stylesMap :: Style Maps IDs can be:
 // 1. For any filters: f_(FilterID)
 //        e.g f_assignedTo: 'test2',
@@ -110,18 +137,18 @@ export const USER_STATUS: LookUp[] = [
 
 export const PLANT_GRID_SETTINGS: GridSettings = {
   dataGridID: 'plant-dashboard-data-grid',
-  dataGridClass: 'plant-dashboard-data-grid',
+  dataGridClass: 'plant-dashboard-data-grid-admin',
   limit: LIMIT,
   stylesMap: {
-    currentStatus_Completed: 'btn-complete',
-    currentStatus_ResearchPending: 'btn-pending',
-    currentStatus_Unassigned: 'btn-unassigned',
-    currentStatus_ResearchCompleted: 'btn-complete',
-    currentStatus_QualityReviewPending: 'btn-pending',
-    currentStatus_QualityReviewCompleted: 'btn-complete',
-    currentStatus_SupervisorReviewPending: 'btn-pending',
-    currentStatus_SupervisorReviewCompleted: 'btn-complete',
-    currentStatus_ReworkPending: 'btn-rework-pending',
+    currentStatus_completed: 'btn-complete',
+    currentStatus_researchpending: 'research-pending',
+    currentStatus_unassigned: 'btn-unassigned',
+    currentStatus_researchcompleted: 'btn-complete',
+    currentStatus_qualityreviewpending: 'btn-pending',
+    currentStatus_qualityreviewcompleted: 'btn-complete',
+    currentStatus_supervisorreviewpending: 'btn-pending',
+    currentStatus_supervisorreviewcompleted: 'btn-complete',
+    currentStatus_reworkpending: 'btn-rework-pending',
     header_commonName: 'header-commonName',
     header_scientificName: 'header-scientificName',
     header_currentComment: 'header-currentComment',
@@ -187,24 +214,24 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
       id: 'lastUpdatedBy',
       label: 'Last Updated By',
       type: GRID_FILTER_TYPE.SELECT,
-      role: [7, 4],
+      role: [ROLES.admin, ROLES.supervisor],
     },
     {
       id: 'lastUpdatedPeriod',
       label: 'Last Updated Period',
       type: GRID_FILTER_TYPE.DATE,
-      role: [7, 4],
+      role: [ROLES.admin, ROLES.supervisor],
     },
     {
       id: 'dueDate',
       label: 'Due Date',
       type: GRID_FILTER_TYPE.DATE,
     },
-    // {
-    //   id: 'sourceDatabase',
-    //   label: 'Source',
-    //   type: GRID_FILTER_TYPE.SELECT,
-    // },
+    {
+      id: 'sourceDatabase',
+      label: 'Source',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
   ],
   gridHeaderMap: {
     commonName: {
@@ -229,11 +256,15 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
       label: 'Last Updated By',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
       sortKey: 'lastUpdatedBy',
-      role: [7, 4],
+      role: [ROLES.admin, ROLES.supervisor],
     },
     dueDate: {
       label: 'Due Date',
       columnType: GRID_COLUMN_TYPE.DATE,
+    },
+    source: {
+      label: 'Source',
+      columnType: GRID_COLUMN_TYPE.TEXT,
     },
     currentComment: {
       label: 'Current Comment',
@@ -247,6 +278,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
     'assignedTo',
     'lastUpdatedBy',
     'dueDate',
+    'source',
     'currentComment',
   ],
 };
@@ -312,6 +344,10 @@ export const PLANT_EXTRACTION_GRID_SETTINGS: GridSettings = {
       label: 'Plant Part',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    plantSubPart: {
+      label: 'Sub Part',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
     plantForm: {
       label: 'Form',
       columnType: GRID_COLUMN_TYPE.TEXT,
@@ -321,10 +357,10 @@ export const PLANT_EXTRACTION_GRID_SETTINGS: GridSettings = {
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
   },
-  headerKeyList: ['plantPart', 'plantForm', 'preparation'],
+  headerKeyList: ['plantPart', 'plantSubPart', 'plantForm', 'preparation'],
 };
 
-export const PLANT_DETAIL_TABS: TabPaneSettings = [
+export const PLANT_TABS: TabPaneSettings = [
   {
     ID: 'physicoChemical',
     LABELS: ['Physico Chemical & ', 'Mechanical Properties'],
@@ -339,7 +375,7 @@ export const PLANT_DETAIL_TABS: TabPaneSettings = [
   },
   {
     ID: 'nutrional',
-    LABELS: ['Nutrional', 'Information'],
+    LABELS: ['Nutritional', 'Information'],
     COMPONENT: PlantPropertiesForm,
     PROPERTIES: NUTRIONAL_PROPERTIES,
   },
@@ -349,35 +385,23 @@ export const PLANT_DETAIL_TABS: TabPaneSettings = [
     COMPONENT: PlantPropertiesForm,
     PROPERTIES: TOXICITY_PROPERTIES,
   },
-  {
-    ID: 'sustainability',
-    LABELS: ['Sustainability'],
-    COMPONENT: PlantPropertiesForm,
-    PROPERTIES: SUSTAINABILITIES_PROPERTIES,
-  },
-  {
-    ID: 'ayurveda',
-    LABELS: ['Ayurveda'],
-    COMPONENT: PlantPropertiesForm,
-    PROPERTIES: AYURVEDAS_PROPERTIES,
-  },
 ];
 
 // Additive Settings
 export const ADDITIVE_GRID_SETTINGS: GridSettings = {
   dataGridID: 'additive-dashboard-data-grid',
-  dataGridClass: 'additive-dashboard-data-grid',
+  dataGridClass: 'additive-dashboard-data-grid-admin',
   limit: LIMIT,
   stylesMap: {
-    currentStatus_Completed: 'btn-complete',
-    currentStatus_ResearchPending: 'btn-pending',
-    currentStatus_Unassigned: 'btn-unassigned',
-    currentStatus_ResearchCompleted: 'btn-complete',
-    currentStatus_QualityReviewPending: 'btn-pending',
-    currentStatus_QualityReviewCompleted: 'btn-complete',
-    currentStatus_SupervisorReviewPending: 'btn-pending',
-    currentStatus_SupervisorReviewCompleted: 'btn-complete',
-    currentStatus_ReworkPending: 'btn-rework-pending',
+    currentStatus_completed: 'btn-complete',
+    currentStatus_researchpending: 'research-pending',
+    currentStatus_unassigned: 'btn-unassigned',
+    currentStatus_researchcompleted: 'btn-complete',
+    currentStatus_qualityreviewpending: 'btn-pending',
+    currentStatus_qualityreviewcompleted: 'btn-complete',
+    currentStatus_supervisorreviewpending: 'btn-pending',
+    currentStatus_supervisorreviewcompleted: 'btn-complete',
+    currentStatus_reworkpending: 'btn-rework-pending',
     header_additiveName: 'header-additiveName',
     header_foodCategory: 'header-foodCategory',
     header_assignedTo: 'header-assignedTo',
@@ -445,25 +469,24 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       id: 'assignedTo',
       label: 'Assigned To',
       type: GRID_FILTER_TYPE.SELECT,
-      role: [7, 4],
     },
     {
       id: 'assignedPeriod',
       label: 'Assigned Period',
       type: GRID_FILTER_TYPE.DATE,
-      role: [7, 4],
+      role: [ROLES.admin, ROLES.supervisor],
     },
     {
       id: 'lastUpdatedBy',
       label: 'Last Updated By',
       type: GRID_FILTER_TYPE.SELECT,
-      role: [7, 4],
+      role: [ROLES.admin, ROLES.supervisor],
     },
     {
       id: 'lastUpdatedPeriod',
       label: 'Last Updated Period',
       type: GRID_FILTER_TYPE.DATE,
-      role: [7, 4],
+      role: [ROLES.admin, ROLES.supervisor],
     },
     {
       id: 'plantReplacement',
@@ -500,12 +523,12 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     assignedTo: {
       label: 'Assigned To',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
-      role: [7, 4],
+      role: [ROLES.admin, ROLES.supervisor],
     },
     lastUpdatedBy: {
       label: 'Last Updated By',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
-      role: [7, 4],
+      role: [ROLES.admin, ROLES.supervisor],
     },
     dueDate: {
       label: 'Due Date',
@@ -522,7 +545,7 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     researcher: {
       label: 'Researcher',
       columnType: GRID_COLUMN_TYPE.TEXT,
-      role: [7, 4],
+      role: [ROLES.admin, ROLES.supervisor],
     },
   },
   headerKeyList: [
@@ -538,6 +561,26 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     'plantReplacement',
   ],
 };
+
+export const PLANT_DETAIL_TABS: TabPaneSettings = [
+  {
+    ID: 'plantDetail',
+    LABELS: ['Plant Details'],
+    COMPONENT: PlantDetail,
+  },
+  {
+    ID: 'sustainability',
+    LABELS: ['Sustainability'],
+    COMPONENT: PlantPropertiesForm,
+    PROPERTIES: SUSTAINABILITIES_PROPERTIES,
+  },
+  {
+    ID: 'ayurveda',
+    LABELS: ['Ayurveda'],
+    COMPONENT: PlantPropertiesForm,
+    PROPERTIES: AYURVEDAS_PROPERTIES,
+  },
+];
 
 export const ADDITIVE_DETAIL_TABS: TabPaneSettings = [
   {
@@ -609,9 +652,9 @@ export const USER_GRID_SETTINGS: GridSettings = {
   dataGridClass: 'user-dashboard-data-grid',
   limit: LIMIT,
   stylesMap: {
-    currentStatus_Active: 'btn-complete',
-    currentStatus_Inactive: 'btn-pending',
-    currentStatus_Deleted: 'btn-rework-pending',
+    currentStatus_active: 'btn-complete',
+    currentStatus_inactive: 'btn-pending',
+    currentStatus_deleted: 'btn-rework-pending',
     email: 'email',
     header_role: 'header_role',
   },
@@ -857,23 +900,22 @@ export const ADDITIVE_LOG_GRID_SETTINGS: GridSettings = {
     'taskComment',
   ],
 };
-export const IMPORT_GRID_SETTINGS: GridSettings = {
-  dataGridID: 'import-data-grid',
-  dataGridClass: 'import-data-grid',
-  limit: LIMIT,
+export const IMPORT_PLANT_DATA: GridSettings = {
+  dataGridID: 'import-plant-grid',
+  dataGridClass: 'import-plant-grid',
   stylesMap: {
-    header_commonName: 'header-commonName',
-    header_scientificName: 'header-scientificName',
-    header_currentComment: 'header-currentComment',
-    header_assignedTo: 'header-assignedTo',
-    header_lastUpdatedBy: 'header-lastUpdatedBy',
+    name: 'header-commonName',
+    scientific_name: '',
+    family: '',
+    edible_use: '',
+    edible_parts: '',
   },
   gridHeaderMap: {
-    commonName: {
+    name: {
       label: 'Common Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    scientificName: {
+    scientific_name: {
       label: 'Scientific Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
@@ -881,11 +923,11 @@ export const IMPORT_GRID_SETTINGS: GridSettings = {
       label: 'Family',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    edibleUses: {
+    edible_use: {
       label: 'Edible Uses',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    edibleParts: {
+    edible_parts: {
       label: 'Edible Parts',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
@@ -897,23 +939,90 @@ export const IMPORT_GRID_SETTINGS: GridSettings = {
       label: 'Comment',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    source_database: {
+      label: 'Source',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    remove: {
+      label: 'Remove',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
   },
   headerKeyList: [
-    'commonName',
-    'scientificName',
+    'name',
+    'scientific_name',
     'family',
-    'edibleUses',
-    'edibleParts',
+    'edible_use',
+    'edible_parts',
     'remarks',
     'comment',
+    'source_database',
+    'remove',
   ],
 };
-export const IMPORT_PLANT_HEADER = [
-  'Common Name',
-  'Scientific Name',
-  'Family',
-  'Edible Uses',
-  'Edible Parts',
-  'Remarks',
-  'Comment',
+export const IMPORT_ADDITIVE_DATA: GridSettings = {
+  dataGridID: 'additive-plant-grid',
+  dataGridClass: 'additive-plant-grid',
+  stylesMap: {
+    name: 'header-commonName',
+    foodCategory: '',
+    productCategory: '',
+    functionality: '',
+    remarks: '',
+  },
+  gridHeaderMap: {
+    name: {
+      label: 'Additive Name',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    foodCategory: {
+      label: 'Food Category',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
+    productCategory: {
+      label: 'Product Category',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
+    functionality: {
+      label: 'Function',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
+    eNumber: {
+      label: 'E Number',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    maxLevel: {
+      label: 'Max Level',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    remarks: {
+      label: 'Remarks',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    comments: {
+      label: 'Comment',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    remove: {
+      label: 'Remove',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+  },
+  headerKeyList: [
+    'name',
+    'foodCategory',
+    'productCategory',
+    'functionality',
+    'eNumber',
+    'maxLevel',
+    'remarks',
+    'comments',
+    'remove',
+  ],
+};
+
+export const BULK_EXT_ALLOWED = [
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'application/vnd.ms-excel',
+  'text/csv',
 ];

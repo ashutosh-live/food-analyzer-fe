@@ -203,9 +203,9 @@ const DataGridRecords = ({
                           key={headerItem}
                           className={
                             stylesMap[
-                              `${headerItem}_${rowItem.data[
-                                headerItem
-                              ]?.label?.replace(/ /g, '')}`
+                              `${headerItem}_${rowItem.data[headerItem]?.label
+                                ?.replace(/ /g, '')
+                                .toLowerCase()}`
                             ]
                           }
                           customColumns={customColumns}

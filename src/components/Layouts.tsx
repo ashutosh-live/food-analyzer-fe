@@ -32,8 +32,7 @@ export const PrivateLayout = () => {
   );
 };
 export const AdminLayout = () => {
-  //const authStatus = useAppSelector((state) => state.auth.status);
-  const authRoles = useAppSelector((state) => state.auth.authRoles);
+  const authRoles = useAppSelector((state) => state.auth.authRolesLabel);
   const location = useLocation();
   if (!checkPermission(ADMIN_ROUTE_PERMISSION, authRoles)) {
     return <Navigate to="/login" state={{ from: location }} replace />;

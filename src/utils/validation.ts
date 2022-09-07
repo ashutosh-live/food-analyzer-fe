@@ -1,4 +1,3 @@
-import additive from '../slices/additive';
 import { ADDITIVE_MSG, USER_MSG } from './messages';
 
 export const validatePassword = (password: string) => {
@@ -124,4 +123,37 @@ export const validateSynonym = (value: string) => {
   }
 
   return { synonymError, isValidSynonym };
+};
+
+export const validateProperty = (value: string, type: string) => {
+  const negativePositiveRegex = /^-?\d*(\.(\d{1,2})?)?$/;
+  const rangeRegex = /^\d*(\.(\d{1,2})?)?-?\d*(\.(\d{1,2})?)?$/;
+  const numberRegex = /^\d+$/;
+  value = value && value.trim();
+  if (type === 'number') {
+    return numberRegex.test(value);
+  } else if (type === 'decimalNegativePositive') {
+    return negativePositiveRegex.test(value);
+  } else if (type === 'range') {
+    return rangeRegex.test(value);
+  }
+  return true;
+};
+
+export const validateAdditiveName = (value: string) => {
+  const additiveRegex = /^[a-zA-Z0-9\s]*$/;
+  const notNumberRegex = /^[0-9].*$/;
+  value = value && value.trim();
+  let additiveError = '';
+  let isValidAdditiveName = false;
+  if (!value) {
+    additiveError = ADDITIVE_MSG.ENTER_ADD_NAME;
+  } else if (notNumberRegex.test(value)) {
+    additiveError = ADDITIVE_MSG.ADDITIVE_NOT_START_WITH_NUMBER;
+  } else if (!additiveRegex.test(value)) {
+    additiveError = ADDITIVE_MSG.ADDITIVE_NOT_CONTAIN_SPECIAL_CHAR;
+  } else {
+    isValidAdditiveName = true;
+  }
+  return { additiveError, isValidAdditiveName };
 };

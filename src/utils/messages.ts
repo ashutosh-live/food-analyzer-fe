@@ -27,11 +27,15 @@ export const USER_MSG = {
   PASSWORD_NUMBER: 'Password must contain at least one number.',
   PASSWORD_SPECIAL_CHAR:
     'Password must contain at least one special characters (@$.!%*#?&)',
+  INVALID_ROLE:
+    "Failed to log in. This user don't have access for Food Analyser",
+  EMAIL_ALREADY_EXIST: 'Email already exist',
 };
 
 export const PLANT_MSG = {
   ENTER_COMMAN_NAME: 'Please enter the common name',
   MARK_COMPLETE: 'Are you sure you want to Mark Complete ?',
+  MARK_REWORK_PENDING: 'Are you sure you want to Mark Rework Pending ?',
   SELECT_PART: 'Please select plant part',
   SELECT_FORM: 'Please select form',
   ENTER_PREPARATION: 'Please enter preparation',
@@ -42,9 +46,18 @@ export const PLANT_MSG = {
 export const ADDITIVE_MSG = {
   ENTER_ADD_NAME: 'Please enter the additive name',
   MARK_COMPLETE: 'Are you sure you want to Mark Complete ?',
+  MARK_REWORK_PENDING: 'Are you sure you want to Mark Rework Pending ?',
   LEAVE_UNSAVED: 'Are you sure you want to leave? Unsaved changes may be lost.',
   ENTER_SYNONYM: 'Please enter the Synonym',
   SELECT_LANGUAGE: 'Please select the language',
   NOT_START_WITH_NUMBER: 'Synonym should not start with number',
   NOT_CONTAIN_SPECIAL_CHAR: 'Synonym should not contain special character',
+  ADDITIVE_NOT_START_WITH_NUMBER: 'Synonym should not start with number',
+  ADDITIVE_NOT_CONTAIN_SPECIAL_CHAR:
+    'Synonym should not contain special character',
+};
+
+export const PROP_MSG = {
+  NUMBER: ' can only be numeric value',
+  DECIMAL: ' can only be decimal value upto 2 places',
 };

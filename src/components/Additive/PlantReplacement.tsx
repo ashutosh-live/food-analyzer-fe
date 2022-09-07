@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import AsyncSelect from 'react-select/async';
 import { debounce } from 'underscore';
+import { useAppSelector } from '../../hooks';
 
 import { getPlantReplacementSuggestions } from '../../services/additiveDetail';
 import SearchPlantReplacement from './SearchPlantReplacement';
@@ -8,7 +9,7 @@ import { LookUp } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
 import DataGrid from '../DataGrid';
 import { ADDITIVE_REPLACEMENT_GRID_SETTINGS } from '../../utils/constants';
-import { useAppSelector } from '../../hooks';
+
 interface PlantReplacementProps {
   additiveId: number;
   functionality: number;
@@ -51,7 +52,33 @@ const PlantReplacement = ({
     getPlantReplacementSuggestions(inputValue, functionalityId).then(
       (response) => response.data
     );
+  const formatOptionLabel = ({
+    label,
+    commonNameFlag,
+    scientificNameFlag,
+  }: {
+    value: string;
+    label: string;
+    commonNameFlag: boolean;
+    scientificNameFlag: boolean;
+  }) => (
+    <div className="css-searchText">
+      <div className="label-option">{label}</div>
+      {commonNameFlag && (
+        <div className="css-scientificName-option">Common Name</div>
+      )}
+      {scientificNameFlag && (
+        <div className="css-scientificName-option">Scientific name</div>
+      )}
+    </div>
+  );
 
+  const handleRowClick = (rowItem: {
+    id: number | string;
+    data: { plantName: { value: number; label: string } };
+  }) => {
+    window.open(`/plants/${rowItem.data.plantName.value}`, '_blank');
+  };
   return (
     <div className="row">
       <div className="additivesContanier plantsParts-container">
@@ -61,11 +88,12 @@ const PlantReplacement = ({
             <div className="main-search">
               <AsyncSelect
                 cacheOptions
+                formatOptionLabel={formatOptionLabel}
                 loadOptions={loadOptions}
                 onChange={(selectedOption) => handleOnChange(selectedOption)}
                 // defaultOptions
                 onInputChange={handleInputChange}
-                placeholder="Search By Common Name ..."
+                placeholder="Search By Common Name, Scientific Name ..."
                 value={selectedValue}
               />
               {selectedValue && (
@@ -124,6 +152,7 @@ const PlantReplacement = ({
             ...replacementGridData,
             totalResultCount: replacementGridData.totalResultCount,
           }}
+          onRowClick={handleRowClick}
         />
       </div>
     </div>

@@ -16,6 +16,7 @@ interface UserDetails {
   avatar?: string;
   roleIds?: number[];
   token?: string;
+  userRole?: string[];
 }
 
 // Define a type for the slice state
@@ -25,7 +26,8 @@ interface AuthState {
   successMsg: string;
   userDetails: UserDetails | null;
   profileStatus: SERVICE_STATUS;
-  authRoles: number[];
+  authRoles?: number[];
+  authRolesLabel?: string[];
 }
 
 // Define the initial state using that type
@@ -36,6 +38,7 @@ const initialState: AuthState = {
   userDetails: null,
   profileStatus: SERVICE_STATUS.IDLE,
   authRoles: [],
+  authRolesLabel: [],
 };
 
 export const authSlice = createSlice({
@@ -58,6 +61,7 @@ export const authSlice = createSlice({
     loginSucceeded: (state, action: PayloadAction<UserDetails>) => {
       state.userDetails = action.payload;
       state.authRoles = action.payload.roleIds;
+      state.authRolesLabel = action.payload.userRole;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     loginInProgress: (state) => {
@@ -110,15 +114,17 @@ export const login =
     if (!response.status) {
       dispatch(loginFailed(response));
     } else {
-      dispatch(loginSucceeded(response.data));
+      const data = response.data;
+      dispatch(loginSucceeded(data));
       callback();
     }
   };
 
-  export const updateProfile =
-    (updateDetails: UserDetails, authUserId: number) =>
-    async (dispatch: AppDispatch) => {
+export const updateProfile =
+  (updateDetails: UserDetails, authUserId: number) =>
+  async (dispatch: AppDispatch) => {
     dispatch(profileUpdateInProgress());
+    delete updateDetails.email;
     const response = await AuthService.updateProfile(updateDetails);
     if (!response.status) {
       dispatch(profileUpdateFailed());

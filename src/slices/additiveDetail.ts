@@ -16,13 +16,12 @@ interface AdditiveDetail {
   status: SERVICE_STATUS;
   errorMsg: string;
   successMsg: string;
+  updatePropertyStatus: SERVICE_STATUS;
   additiveName: string;
   additiveFunctionality: number;
   additiveStatus: number;
   additiveProps: {
-    additiveDetail: object;
-    physicoChemical: object;
-    organoleptic: object;
+    [key: string]: object;
   };
   productCategoryLookUp: LookUp[];
   foodCategoryLookUp: LookUp[];
@@ -55,6 +54,7 @@ const initialState: AdditiveDetail = {
   plantFunctionalities: {},
   languagesLookUp: [],
   additiveLog: {},
+  updatePropertyStatus: SERVICE_STATUS.IDLE,
 };
 
 export const additiveDetailSlice = createSlice({
@@ -107,6 +107,7 @@ export const additiveDetailSlice = createSlice({
       state.additiveStatus = action.payload.data.additiveStatus;
       state.status = SERVICE_STATUS.SUCCESS;
       state.additiveLog = {};
+      state.updatePropertyStatus = SERVICE_STATUS.IDLE;
     },
     additivePropertyInProgress: (state) => {
       state.errorMsg = '';
@@ -115,7 +116,7 @@ export const additiveDetailSlice = createSlice({
       state.status = SERVICE_STATUS.INPROGRESS;
     },
     additivePropertySucceeded: (state) => {
-      state.status = SERVICE_STATUS.SUCCESS;
+      state.updatePropertyStatus = SERVICE_STATUS.SUCCESS;
     },
     additivePropertyFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
@@ -125,6 +126,7 @@ export const additiveDetailSlice = createSlice({
       state.errorMsg = '';
       state.successMsg = '';
       state.status = SERVICE_STATUS.INPROGRESS;
+      state.updatePropertyStatus = SERVICE_STATUS.INPROGRESS;
     },
     getReplacementsInProgress: (state) => {
       state.errorMsg = '';
@@ -194,7 +196,21 @@ export const additiveDetailSlice = createSlice({
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
-    updateAdditiveStatusSucceeded: (state) => {
+    updateAdditiveStatusSucceeded: (state, action) => {
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+      state.additiveStatus = action.payload.currentStatus;
+    },
+    updateReworkAdditiveStatusSucceeded: (state, action) => {
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+      state.additiveStatus = action.payload.currentStatus;
+    },
+    updateReworkStatusFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    updateReworkStatusSucceeded: (state) => {
       state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
     },
@@ -232,6 +248,14 @@ export const additiveDetailSlice = createSlice({
     getAdditiveActivityLogsSucceeded: (state, action) => {
       state.errorMsg = '';
       state.additiveLog = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    bulkUploadAdditiveFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    bulkUploadAdditiveSucceeded: (state) => {
+      state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
     },
   },
@@ -274,6 +298,9 @@ export const {
   updateSynonymsFailed,
   getAdditiveActivityLogsFailed,
   getAdditiveActivityLogsSucceeded,
+  updateReworkAdditiveStatusSucceeded,
+  bulkUploadAdditiveFailed,
+  bulkUploadAdditiveSucceeded,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -413,7 +440,19 @@ export const updateAdditiveStatus =
       dispatch(updateAdditiveStatusFailed(response.message));
       dispatch(toastNotifyError(response.message));
     } else {
-      dispatch(updateAdditiveStatusSucceeded());
+      dispatch(updateAdditiveStatusSucceeded(response.data));
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
+export const updateReworkAdditiveStatus =
+  (plantId: number) => async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const response = await AdditiveDetailService.updateReworkStatus(plantId);
+    if (!response.status) {
+      dispatch(updateAdditiveStatusFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(updateReworkAdditiveStatusSucceeded(response.data));
       dispatch(toastNotifySucess(response.message));
     }
   };
@@ -517,5 +556,39 @@ export const getAdditiveActivityLogs =
       dispatch(getAdditiveActivityLogsSucceeded(response.data));
     }
   };
+export const bulkUploadAdditive =
+  (file: FormData, callback: VoidFunction) => async (dispatch: AppDispatch) => {
+    const response = await AdditiveDetailService.bulkUploadAdditive(file);
+    if (!response.status) {
+      dispatch(bulkUploadAdditiveFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(toastNotifySucess(response.message));
+    }
+    callback && callback(response);
+  };
+
+export const bulkUploadAdditiveJson =
+  (plantJsonData: any, callback: VoidFunction) =>
+  async (dispatch: AppDispatch) => {
+    const response = await AdditiveDetailService.bulkUploadAdditiveJson(
+      plantJsonData
+    );
+    if (!response.status) {
+      dispatch(bulkUploadAdditiveFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(toastNotifySucess(response.message));
+    }
+    callback && callback(response);
+  };
+export const additiveFieldsLookup = (callback: VoidFunction) => async () => {
+  const response = await AdditiveDetailService.additiveFieldsLookup();
+  if (!response.status) {
+    callback && callback([]);
+  } else {
+    callback && callback(response.data);
+  }
+};
 
 export default additiveDetailSlice.reducer;

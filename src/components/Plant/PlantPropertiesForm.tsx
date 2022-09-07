@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { getTabPropsValues, updatePlantProp } from '../../slices/plantDetail';
+import { PROP_MSG } from '../../utils/messages';
 import { SERVICE_STATUS } from '../../utils/types';
+import { validateProperty } from '../../utils/validation';
 import ImageLoader from './../ImageLoader';
 interface TabPaneProps {
   tabID: string;
@@ -22,17 +24,20 @@ const PlantPropertiesForm = ({
 }: TabPaneProps) => {
   const dispatch = useAppDispatch();
   const { plantProps } = useAppSelector((state) => state.plantDetail);
-  const progressStatus = useAppSelector((state) => state.plantDetail.status);
+  const progressStatus = useAppSelector(
+    (state) => state.plantDetail.updatePropertyStatus
+  );
 
-  const [numberError, setNumberError] = useState('');
   const [activeTabPropId, setActiveTabPropId] = useState('');
   const [tabPropsValues, setTabPropsValues] = useState({
     ...(plantProps[tabID] || {}),
   });
   const [changeValue, setChangeValue] = useState(false);
+  const [isFieldValidate, setIsFieldValidate] = useState(false);
   useEffect(() => {
-    if (plantExtractionId)
+    if (plantExtractionId > -1) {
       dispatch(getTabPropsValues(tabID, dataID, plantExtractionId));
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tabID, plantExtractionId]);
 
@@ -40,53 +45,43 @@ const PlantPropertiesForm = ({
     setTabPropsValues({
       ...(plantProps[tabID] || {}),
     });
-    // eslint-disable`-next-line react-hooks/exhaustive-deps
-  }, [plantProps]);
-  const handleValidation = (
-    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement >,
-    ID: string,
-    Type: string,
-    Label: string
-  ) =>{
+    setChangeValue(false);
+  }, [plantProps, tabID]);
 
-    const {value} = event.currentTarget;
-    if(tabPropsValues[ID] != value && Type=="number" && (isNaN(Number(value)) && value !== "-" )){//if type is not number 
-        event.currentTarget.nextElementSibling.innerHTML = `${Label} only take numbers.`
-        return;
-      }else{
-        event.currentTarget.nextElementSibling.innerHTML = ``
-        handleChange(event,ID);
-      }
-  };
-  
   const handleChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-    ID: string
+    ID: string,
+    Type: string
   ) => {
-    const {value} = event.currentTarget;
+    const { value } = event.currentTarget;
     if (tabPropsValues[ID] != value) {
       setChangeValue(true);
+      setIsFieldValidate(true);
     }
+    if (value != '' && !validateProperty(value, Type)) {
+      setActiveTabPropId(ID);
+      setIsFieldValidate(false);
+      return;
+    }
+
     const updatedTabPropsValues = {
       ...tabPropsValues,
-      [ID]: value,
+      [ID]: event.currentTarget.value,
     };
     setTabPropsValues(updatedTabPropsValues);
   };
 
-  const handleBlur = (
-    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-    ID: string
-  ) => {
-    if (changeValue) {
+  const handleBlur = (ID: string, DbName: string) => {
+    if (changeValue && isFieldValidate) {
       setChangeValue(false);
+      setIsFieldValidate(true);
       setActiveTabPropId(ID);
       dispatch(
         updatePlantProp(
           tabID,
           dataID,
           plantExtractionId,
-          event.currentTarget.name,
+          DbName,
           tabPropsValues[ID],
           () => {
             dispatch(getTabPropsValues(tabID, dataID, plantExtractionId));
@@ -94,6 +89,23 @@ const PlantPropertiesForm = ({
         )
       );
     }
+  };
+  const handleTinyIntClick = (
+    ID: string,
+    DbName: string,
+    Value: number | string
+  ) => {
+    const updatedTabPropsValues = {
+      ...tabPropsValues,
+      [ID]: Value,
+    };
+    setTabPropsValues(updatedTabPropsValues);
+    setActiveTabPropId(ID);
+    dispatch(
+      updatePlantProp(tabID, dataID, plantExtractionId, DbName, Value, () => {
+        dispatch(getTabPropsValues(tabID, dataID, plantExtractionId));
+      })
+    );
   };
 
   return (
@@ -127,24 +139,63 @@ const PlantPropertiesForm = ({
                   key={ID}
                   name={DbName}
                   value={tabPropsValues[ID] || ''}
-                  onChange={(e) => handleChange(e, ID)}
-                  onBlur={(e) => handleBlur(e, ID)}
+                  onChange={(e) => handleChange(e, ID, Type)}
+                  onBlur={() => handleBlur(ID, DbName)}
                   readOnly={readOnly}
                 ></textarea>
               )}
-              {Type === 'number' && (
-                 <span>
+              {(Type === 'number' ||
+                Type === 'decimalNegativePositive' ||
+                Type === 'range') && (
+                <span>
                   <input
                     type="text"
                     key={ID}
                     name={DbName}
                     value={tabPropsValues[ID] || ''}
-                    onChange={(e) => handleValidation(e, ID, Type, Label)}
-                    onBlur={(e) => handleBlur(e, ID)}
+                    onChange={(e) => handleChange(e, ID, Type)}
+                    onBlur={() => handleBlur(ID, DbName)}
                     readOnly={readOnly}
                   ></input>
-                      <p className="number-error-msz" >{numberError}</p>                  
+                  {activeTabPropId === ID && !isFieldValidate && (
+                    <p className="number-error-msz">
+                      {Label}
+                      {Type === 'number' ? PROP_MSG.NUMBER : PROP_MSG.DECIMAL}
+                    </p>
+                  )}
                 </span>
+              )}
+              {Type === 'tinyInt' && (
+                <ol className="pagination">
+                  <li
+                    className={
+                      tabPropsValues[ID] === 1 ? 'number active' : 'number'
+                    }
+                  >
+                    <Link
+                      to="#"
+                      key={DbName}
+                      onClick={() => handleTinyIntClick(ID, DbName, 1)}
+                      className={DbName}
+                    >
+                      <span>Yes</span>
+                    </Link>
+                  </li>
+                  <li
+                    className={
+                      tabPropsValues[ID] === 0 ? 'number active' : 'number'
+                    }
+                  >
+                    <Link
+                      to="#"
+                      key={DbName}
+                      onClick={() => handleTinyIntClick(ID, DbName, 0)}
+                      className={DbName}
+                    >
+                      <span>No</span>
+                    </Link>
+                  </li>
+                </ol>
               )}
               {Type === 'pagination_number' && (
                 <ol className="pagination">

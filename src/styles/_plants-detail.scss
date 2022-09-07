@@ -23,7 +23,7 @@
                 position: relative;
                 max-width:322px;
                 float: left;
-                width: 100%;
+                width: 100%;                
                 .carousel.carousel-slider{
                     width:100%!important;   
                     height: 241px;
@@ -168,17 +168,27 @@
         display: -moz-flex;
         display: -webkit-flex;
         display: flex;
+        justify-content: space-between;
+        @media screen and (max-width:991px){
+            display:block;
+        }
         .plantsSection {
             float: left;
             width: 100%;
 
             &.colSmall {
-                flex: 0 46.5%;
+                flex: 0 48%;
                 margin-top:340px;
+                @media screen and (max-width:991px){
+                    flex: 0 100%;
+                }
             }
 
             &.colBig {
-                flex: 0 53.5%;
+                flex: 0 48%;
+                @media screen and (max-width:991px){
+                    flex: 0 100%;
+                }
             }
 
             li {
@@ -264,7 +274,7 @@
                         display: block;
                         padding: 5px 15px;
                         box-sizing: border-box;
-                        background-color: #F5F5FA;
+                        background-color: #fff;
                         outline: none;
 
                         &:focus {
@@ -300,7 +310,7 @@
                         width: 100%;
                         height: 175px;
                         padding: 10px 15px;
-                        background: #F5F5FA;
+                        background: #fff;
                         box-sizing: border-box;
                         outline: none;
                         resize: none;
@@ -392,6 +402,11 @@
                 width: 100%;
                 float: left;
                 .formListing {
+                    display: -webkit-box;
+                    display: -moz-box;
+                    display: -ms-flexbox;
+                    display: -moz-flex;
+                    display: -webkit-flex;
                     display: flex;
                     flex-flow: wrap;
                     width:100%;   
@@ -401,7 +416,10 @@
                         position: relative;
                         align-items: center;
                         margin-bottom:30px;
-                        flex: 0 48%;
+                        flex: 0 31%;
+                        @media screen and (max-width:991px) {
+                            flex: 0 100%;
+                        }
                         &.fullCol{
                             flex: 0 100%;
                         }
@@ -534,6 +552,22 @@
                         }
                     }
                 }
+                &.form-Alignment{
+                    display: -webkit-box;
+                    display: -moz-box;
+                    display: -ms-flexbox;
+                    display: -moz-flex;
+                    display: -webkit-flex;
+                    display: flex;
+                    justify-content: space-between;  
+                    .formListing{
+                        width:48%;
+                        display: block;
+                        li{
+                            flex:0 100%;
+                        }   
+                    }
+                }
             }
 
             .action-btn {                
@@ -614,15 +648,33 @@
     .plantsListing {
         float: left;
         width: 100%;
-        margin:55px 0 0;
+        margin:55px 0 0px;
         padding: 0 56px;
         text-align:center;            
         @media screen and (max-width:1440px){ 
             padding: 0 40px;
+        }
+        @media screen and (max-width:991px){ 
+            padding:0 30px;
+            display: flex;
+            overflow: auto;
+            width:100%;            
+            margin: 55px 0 0;
+            overflow-x: auto;
+            justify-content:center;
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+            &::-webkit-scrollbar { 
+                display: none; 
+            }
         }        
         li {
             margin-right:20px;
             display: inline-block; 
+            margin-bottom:15px;
+            @media screen and (max-width:991px){ 
+                white-space: nowrap;  
+            }
             &:last-child {
                 margin-right: 0px;
             }
@@ -685,16 +737,8 @@
             }
         }
         &.plantsInner{
-            margin-top: 0;
-            padding: 0;
-            position: absolute;
-            width: auto;
-            left: 50%;
-            top: 140px;
-            transform: translate(-50%, -50%);
-            -webkit-transform: translate(-50%, -50%);
-            -moz-transform: translate(-50%, -50%);
-            z-index: 99999;
+            margin:15px 0 0 0;
+            padding:0;            
             li{
                 margin-right:10px;
                 a{
@@ -766,7 +810,7 @@
 .plantsTabs {
     float: left;
     width: 94%;
-    margin:72px 3% 0px;
+    margin:40px 3% 0px;
     .nav {
         display: -webkit-box;
         display: -moz-box;
@@ -780,7 +824,16 @@
         list-style: none;
         justify-content: center;
         border: none;
-
+        @media screen and (max-width:991px){ 
+            flex-wrap: inherit;  
+            justify-content: normal;        
+            overflow-x: auto;
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+            &::-webkit-scrollbar { 
+                display: none; 
+            }
+        }
         .nav-link {
             color: #69778B;
             font-size: 16px;
@@ -798,6 +851,10 @@
             @media screen and (max-width:1366px){ 
                 padding: 22px 35px;
             }
+            @media screen and (max-width:991px){ 
+                min-width: 200px;
+                white-space: nowrap; 
+            }
             &.active {
                 font-weight: bold;
             }
@@ -807,10 +864,14 @@
     .tab-content {
         background: #fff;
         border-radius: 16px;
+        -webkit-border-radius: 16px;
+        -moz-border-radius: 16px;
         float: left;
         width: 100%;
         padding: 56px 48px;
-
+        @media screen and (max-width:991px){  
+            border-radius: 0 0 16px 16px;
+        }
         .tabsDetail-container {
             float: left;
             width: 100%;
@@ -834,6 +895,9 @@
                     position: relative;
                     margin-bottom: 28px;
                     flex: 0 48%;
+                    @media screen and (max-width:991px){  
+                        flex: 0 100%;
+                    }
                     &:last-child {
                         margin-bottom: 0px;
                     }                       
