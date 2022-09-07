@@ -7,7 +7,11 @@ import {
 } from '../slices/additiveDetail';
 import { hideOverlay, showOverlay } from '../slices/Overlay';
 import { bulkUploadPlant, bulkUploadPlantJson } from '../slices/plantDetail';
-import { IMPORT_ADDITIVE_DATA, IMPORT_PLANT_DATA } from '../utils/constants';
+import {
+  BULK_EXT_ALLOWED,
+  IMPORT_ADDITIVE_DATA,
+  IMPORT_PLANT_DATA,
+} from '../utils/constants';
 import ImageLoader from './ImageLoader';
 import Select from 'react-select';
 
@@ -66,6 +70,9 @@ const ImportedData = () => {
   const handleSubmit = async (event: Event) => {
     event.preventDefault();
     const bulkuploadList: Record<number, object> = {};
+    const bulkUploadListKey = isPlantUpload
+      ? 'plantBulkuploadList'
+      : 'additiveBulkuploadList';
     const bulkUploadJson = isPlantUpload
       ? bulkUploadPlantJson
       : bulkUploadAdditiveJson;
@@ -105,9 +112,7 @@ const ImportedData = () => {
           }
         }
       }
-      const bulkUploadListKey = isPlantUpload
-        ? 'plantBulkuploadList'
-        : 'additiveBulkuploadList';
+
       dispatch(
         bulkUploadJson({ [bulkUploadListKey]: bulkuploadList }, (response) => {
           handleResponseData(response);
@@ -150,22 +155,25 @@ const ImportedData = () => {
       setSuccesMsg(
         `${Object.values(response.data).length} Record Imported Successfully`
       );
-      setFiles(null);
       setBulkData(initialBulkState);
     } else if (response && !response.status) {
       if (response.data) {
+        const dataList = response.data.dataList
+          ? Object.entries(response.data.dataList)
+          : [];
         setBulkData((prev) => ({
           ...prev,
           status: response.status,
-          rowList: Object.entries(response.data.dataList),
-          errorList: response.data.data,
-          lookup: response.data.lookup,
-          message: response.message,
-          stage: response.stage,
-          totalResultCount: Object.keys(response.data.dataList).length,
+          rowList: dataList,
+          errorList: response.data.data ? response.data.data : [],
+          lookup: response.data.lookup ? response.data.lookup : [],
+          message: response.message ? response.message : '',
+          stage: response.stage ? response.stage : null,
+          totalResultCount: dataList.length,
         }));
       }
     }
+    setFiles(null);
   };
   const handleDragOver = (e: DragEvent) => {
     setFiles(null);
@@ -180,19 +188,12 @@ const ImportedData = () => {
     setFiles(e.dataTransfer?.files);
   };
   useEffect(() => {
-    const uploadExtAllowed = [
-      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      'application/vnd.ms-excel',
-      'text/csv',
-    ];
-    // application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
-    // application/vnd.ms-excel
     if (!files) {
       setFileError('No files uploaded!');
     } else if (files && files.length > 1) {
       setFileError('Please select 1 file at a time.');
-    } else if (files[0] && !uploadExtAllowed.includes(files[0].type)) {
-      setFileError('only .CSV files are allowed');
+    } else if (files[0] && !BULK_EXT_ALLOWED.includes(files[0].type)) {
+      setFileError('only .CSV, .xlsx, .xls files are allowed');
     } else if (files && files.length == 1) {
       handleFilesUpload(files[0]);
     } else {
@@ -351,12 +352,17 @@ const ImportedData = () => {
                     </span> */}
                     <span className="errorSecond">
                       Error Records:{' '}
-                      {Object.entries(bulkData.errorList).length || 0}
+                      {(bulkData.errorList &&
+                        Object.entries(bulkData.errorList).length) ||
+                        0}
                     </span>
                   </div>
                   <div className="secondDiv">
                     <span className="totalError">
-                      Errors: {Object.keys(bulkData.errorList).length || 0}
+                      Errors:{' '}
+                      {(bulkData.errorList &&
+                        Object.keys(bulkData.errorList).length) ||
+                        0}
                     </span>
                   </div>
                 </div>

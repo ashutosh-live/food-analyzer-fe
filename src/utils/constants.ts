@@ -987,6 +987,14 @@ export const IMPORT_ADDITIVE_DATA: GridSettings = {
       label: 'Function',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
     },
+    eNumber: {
+      label: 'E Number',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    maxLevel: {
+      label: 'Max Level',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
     remarks: {
       label: 'Remarks',
       columnType: GRID_COLUMN_TYPE.TEXT,
@@ -1005,8 +1013,16 @@ export const IMPORT_ADDITIVE_DATA: GridSettings = {
     'foodCategory',
     'productCategory',
     'functionality',
+    'eNumber',
+    'maxLevel',
     'remarks',
     'comments',
     'remove',
   ],
 };
+
+export const BULK_EXT_ALLOWED = [
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'application/vnd.ms-excel',
+  'text/csv',
+];
