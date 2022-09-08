@@ -11,7 +11,10 @@ import {
   createAdditiveTasks,
 } from '../../slices/additive';
 import { setGridSelections } from '../../slices/dataGrid';
-import { ADDITIVE_GRID_SETTINGS } from '../../utils/constants';
+import {
+  ADDITIVE_GRID_SETTINGS,
+  ADMIN_ROUTE_PERMISSION,
+} from '../../utils/constants';
 import DataGrid, { computeFilters } from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
 import SelectedRowActionBar from '../DataGrid/SelectedRowActionBar';
@@ -26,6 +29,7 @@ import {
   TaskScoreDetail,
 } from '../../utils/types';
 import AdditiveDashboardScore from './AdditiveDashboardScore';
+import { checkPermission } from '../../utils/common';
 
 const getGridFilterSelection = ({
   page = 1,
@@ -159,6 +163,21 @@ const AdditivesDashboard = () => {
                 <h1>Additives Dashboard</h1>
                 <div className="rightAction-btn">
                   <div className="toggleSwitches">
+                    {checkPermission(ADMIN_ROUTE_PERMISSION, authRoles) && (
+                      <Link to="/additives/import">
+                        Import CSV
+                        <span>
+                          <ImageLoader
+                            name="upload-icon.png"
+                            className="imgFirst img-fluid"
+                          />
+                          <ImageLoader
+                            name="upload-icon-green.png"
+                            className="imghover img-fluid"
+                          />
+                        </span>
+                      </Link>
+                    )}
                     <Link
                       to=""
                       className=""

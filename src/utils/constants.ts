@@ -900,3 +900,129 @@ export const ADDITIVE_LOG_GRID_SETTINGS: GridSettings = {
     'taskComment',
   ],
 };
+export const IMPORT_PLANT_DATA: GridSettings = {
+  dataGridID: 'import-plant-grid',
+  dataGridClass: 'import-plant-grid',
+  stylesMap: {
+    name: 'header-commonName',
+    scientific_name: '',
+    family: '',
+    edible_use: '',
+    edible_parts: '',
+  },
+  gridHeaderMap: {
+    name: {
+      label: 'Common Name',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    scientific_name: {
+      label: 'Scientific Name',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    family: {
+      label: 'Family',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    edible_use: {
+      label: 'Edible Uses',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    edible_parts: {
+      label: 'Edible Parts',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    remarks: {
+      label: 'Remarks',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    comment: {
+      label: 'Comment',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    source_database: {
+      label: 'Source',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    remove: {
+      label: 'Remove',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+  },
+  headerKeyList: [
+    'name',
+    'scientific_name',
+    'family',
+    'edible_use',
+    'edible_parts',
+    'remarks',
+    'comment',
+    'source_database',
+    'remove',
+  ],
+};
+export const IMPORT_ADDITIVE_DATA: GridSettings = {
+  dataGridID: 'additive-plant-grid',
+  dataGridClass: 'additive-plant-grid',
+  stylesMap: {
+    name: 'header-commonName',
+    foodCategory: '',
+    productCategory: '',
+    functionality: '',
+    remarks: '',
+  },
+  gridHeaderMap: {
+    name: {
+      label: 'Additive Name',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    foodCategory: {
+      label: 'Food Category',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
+    productCategory: {
+      label: 'Product Category',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
+    functionality: {
+      label: 'Function',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
+    eNumber: {
+      label: 'E Number',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    maxLevel: {
+      label: 'Max Level',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    remarks: {
+      label: 'Remarks',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    comments: {
+      label: 'Comment',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    remove: {
+      label: 'Remove',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+  },
+  headerKeyList: [
+    'name',
+    'foodCategory',
+    'productCategory',
+    'functionality',
+    'eNumber',
+    'maxLevel',
+    'remarks',
+    'comments',
+    'remove',
+  ],
+};
+
+export const BULK_EXT_ALLOWED = [
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'application/vnd.ms-excel',
+  'text/csv',
+];

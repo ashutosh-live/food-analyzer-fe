@@ -436,3 +436,43 @@ export const updateReworkPending = (plantId: number) =>
         message: error,
       };
     });
+export const bulkUploadPlant = (file: FormData) =>
+  fetcher(`/plants/plant-csv-bulkupload`, {
+    method: 'POST',
+    headers: {},
+    body: file,
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const bulkUploadPlantJson = (plantJsonData: any) =>
+  fetcher(`/plants/json-bulkupload`, {
+    method: 'POST',
+    body: JSON.stringify(plantJsonData),
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+
+// export const bulkUploadPlants = (file: FormData) => {
+//   const data = require('../mock-data/bulkUploadPlant.json');
+//   return { status: true, ...data };
+// };
