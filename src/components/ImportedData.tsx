@@ -39,7 +39,7 @@ const ImportedData = () => {
   const [files, setFiles] = useState<FileList | null | undefined>(null);
   const inputFileRef = useRef<HTMLInputElement | null>(null);
   const dropRef = useRef(null);
-  
+
   const initialBulkState: {
     status: string;
     rowList: Array<string | any>;
@@ -59,7 +59,7 @@ const ImportedData = () => {
   };
 
   const [bulkData, setBulkData] = useState(initialBulkState);
-  
+
   const handleChooseFile = (e: Event) => {
     e.preventDefault();
     setSuccesMsg('');
@@ -222,11 +222,12 @@ const ImportedData = () => {
   }, []);
 
   useEffect(() => {
-   !(isPlantUpload) &&  dispatch(
-      additiveFieldsLookup((response) => {
-        setAdditiveLookup(response);
-      })
-    );
+    !isPlantUpload &&
+      dispatch(
+        additiveFieldsLookup((response) => {
+          setAdditiveLookup(response);
+        })
+      );
   }, []);
   return (
     <>
@@ -452,7 +453,14 @@ const ImportedData = () => {
                                           name={header}
                                           id={header + rowKey}
                                           options={additiveLookup[header]}
-                                          defaultValue={rowObj[header]}
+                                          defaultValue={additiveLookup[
+                                            header
+                                          ].filter(
+                                            (selObj: {
+                                              value: string;
+                                              label: string;
+                                            }) => selObj.value == rowObj[header]
+                                          )}
                                         />
                                       </div>
                                     ) : isErrorField ? (
