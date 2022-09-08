@@ -1287,6 +1287,25 @@
 .import-data-grid{
     float:left;
     width:100%;
+    .table-wrapper{
+        .table-formating{
+            tbody{
+                tr{
+                    td{
+                        &:first-child{
+                            text-align:left;
+                        }
+                        &.input-error-td{
+                            width:250px;                        
+                        }
+                        &.select-error-td{
+                            width:250px;                        
+                        }
+                    }
+                } 
+            } 
+        } 
+    } 
     .uploadResult-Container{
         display: -webkit-box;
         display: -moz-box;
