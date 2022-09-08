@@ -416,11 +416,16 @@ const ImportedData = () => {
                                 const isSelectField =
                                   DATA_GRID.gridHeaderMap[header].columnType ==
                                   GRID_COLUMN_TYPE.CUSTOM;
+                                const classList = isSelectField
+                                  ? 'select-error-td'
+                                  : 'input-error-td';
                                 return (
                                   <td
                                     key={rowObj[header] + i}
                                     className={
-                                      isErrorField ? 'errorDanger' : ''
+                                      isErrorField
+                                        ? `errorDanger ${classList}`
+                                        : ''
                                     }
                                     data-keyname={header}
                                   >
