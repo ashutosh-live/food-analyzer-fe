@@ -39,7 +39,7 @@ const ImportedData = () => {
   const [files, setFiles] = useState<FileList | null | undefined>(null);
   const inputFileRef = useRef<HTMLInputElement | null>(null);
   const dropRef = useRef(null);
-  console.log(additiveLookup);
+  
   const initialBulkState: {
     status: string;
     rowList: Array<string | any>;
@@ -59,7 +59,7 @@ const ImportedData = () => {
   };
 
   const [bulkData, setBulkData] = useState(initialBulkState);
-  console.log(bulkData);
+  
   const handleChooseFile = (e: Event) => {
     e.preventDefault();
     setSuccesMsg('');
@@ -222,7 +222,7 @@ const ImportedData = () => {
   }, []);
 
   useEffect(() => {
-    dispatch(
+   !(isPlantUpload) &&  dispatch(
       additiveFieldsLookup((response) => {
         setAdditiveLookup(response);
       })
@@ -236,7 +236,7 @@ const ImportedData = () => {
             <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
               <ul className="breadcrumb-div">
                 <li>
-                  <Link to="/plants">
+                  <Link to={isPlantUpload ? '/plants' : '/additives'}>
                     <ImageLoader
                       className="imgFirst img-fluid"
                       name="home.svg"
