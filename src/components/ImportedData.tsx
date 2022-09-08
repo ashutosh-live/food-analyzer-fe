@@ -1,4 +1,10 @@
-import { ChangeEvent, useEffect, useRef, useState } from 'react';
+import {
+  ChangeEvent,
+  MouseEventHandler,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAppDispatch } from '../hooks';
 import {
@@ -66,14 +72,12 @@ const ImportedData = () => {
     setFiles(files);
   };
 
-  const handleCancel = (event: Event) => {
-    event.preventDefault();
+  const handleCancel = () => {
     setFiles(null);
     setBulkData(initialBulkState);
   };
 
-  const handleSubmit = async (event: Event) => {
-    event.preventDefault();
+  const handleSubmit = async () => {
     const bulkuploadList: Record<number, object> = {};
     const bulkUploadListKey = isPlantUpload
       ? 'plantBulkuploadList'
@@ -207,12 +211,13 @@ const ImportedData = () => {
   }, [files]);
 
   useEffect(() => {
-    dropRef.current?.addEventListener('dragover', handleDragOver);
-    dropRef.current?.addEventListener('drop', handleDrop);
+    const dropReference = dropRef.current;
+    dropReference?.addEventListener('dragover', handleDragOver);
+    dropReference?.addEventListener('drop', handleDrop);
 
     return () => {
-      dropRef.current?.removeEventListener('dragover', handleDragOver);
-      dropRef.current?.removeEventListener('drop', handleDrop);
+      dropReference?.removeEventListener('dragover', handleDragOver);
+      dropReference?.removeEventListener('drop', handleDrop);
     };
   }, []);
 
@@ -372,9 +377,11 @@ const ImportedData = () => {
                   <div className="secondDiv">
                     <span className="totalError">
                       Errors:{' '}
-                      {(bulkData.errorList &&
-                        Object.keys(bulkData.errorList).length) ||
-                        0}
+                      {bulkData.errorList &&
+                        Object.values(bulkData.errorList).reduce(
+                          (acc, err) => acc + Object.keys(err).length,
+                          0
+                        )}
                     </span>
                   </div>
                 </div>
