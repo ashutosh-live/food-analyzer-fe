@@ -38,7 +38,9 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
   const dispatch = useAppDispatch();
   const plantId: number = dataID;
   const progressStatus = useAppSelector((state) => state.plantDetail.status);
-  const { plantsData } = useAppSelector((state) => state.plantDetail);
+  const { plantsData, plantsImages } = useAppSelector(
+    (state) => state.plantDetail
+  );
   const [showModal, setShowModal] = useState(false);
   const [plantsFormData, setPlantsFormData] = useState(
     getPlantFormData(plantsData)
@@ -86,7 +88,7 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
   //Function to upload plant images
   const uploadImage = (event: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFilesCount = event.currentTarget.files?.length || 0;
-    const existingFilesCount = plantsData.plantsImages?.length || 0;
+    const existingFilesCount = plantsImages?.length || 0;
     const requiredFilesCount = PLANT_REQUIRED_IMAGES - existingFilesCount;
     if (selectedFilesCount > requiredFilesCount) {
       dispatch(
@@ -166,33 +168,31 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
                   max={5}
                   accept="image/*"
                 />
-                {plantsData.plantsImages &&
-                  plantsData.plantsImages.length < PLANT_REQUIRED_IMAGES && (
-                    <label className="addBtn" htmlFor="formFile">
-                      <ImageLoader
-                        className="imgFirst img-fluid"
-                        name="plus.svg"
-                        alt=""
-                        title=""
-                      />
-                      <ImageLoader
-                        className="imghover img-fluid"
-                        name="plus-green.svg"
-                        alt=""
-                        title=""
-                      />
-                    </label>
-                  )}
+                {plantsImages && plantsImages.length < PLANT_REQUIRED_IMAGES && (
+                  <label className="addBtn" htmlFor="formFile">
+                    <ImageLoader
+                      className="imgFirst img-fluid"
+                      name="plus.svg"
+                      alt=""
+                      title=""
+                    />
+                    <ImageLoader
+                      className="imghover img-fluid"
+                      name="plus-green.svg"
+                      alt=""
+                      title=""
+                    />
+                  </label>
+                )}
                 <div className="plants-bigPhoto">
-                  {plantsData.plantsImages &&
-                  plantsData.plantsImages?.length > 0 ? (
+                  {plantsImages && plantsImages?.length > 0 ? (
                     <Carousel
                       width={204}
                       showArrows={false}
                       thumbWidth={58}
                       onClickItem={() => setShowModal(true)}
                     >
-                      {plantsData.plantsImages?.map((plantImage, index) => (
+                      {plantsImages?.map((plantImage, index) => (
                         <div key={plantImage.filePath}>
                           <img
                             src={`${process.env.IMAGE_PATH}${plantsData.id}/${plantImage.filePath}`}
@@ -446,7 +446,7 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
       {showModal && (
         <ImageSlider
           sliderID={plantId}
-          imagesList={plantsData.plantsImages || []}
+          imagesList={plantsImages || []}
           handleClose={() => setShowModal(false)}
           handleDeleteImage={handleDeleteImage}
           handleDefaultImageChange={handleDefaultImageChange}

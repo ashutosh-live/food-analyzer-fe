@@ -22,6 +22,7 @@ interface PlantDetail {
   errorMsg: string;
   successMsg: string;
   plantsData: Partial<PlantData>;
+  plantsImages: ImageData[];
   plantName: string;
   plantCurrentStatus: number;
   plantFunctionalities: GridData;
@@ -44,6 +45,7 @@ const initialState: PlantDetail = {
   errorMsg: '',
   successMsg: '',
   plantsData: {},
+  plantsImages: [],
   plantName: '',
   plantCurrentStatus: 0,
   plantFunctionalities: {},
@@ -90,6 +92,16 @@ export const plantDetailSlice = createSlice({
     },
     getPlantDataSucceeded: (state, action) => {
       state.plantsData = action.payload;
+      state.plantLog = {};
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getPlantImagesFailed: (state, action) => {
+      state.errorMsg = action.payload.errorMsg;
+      state.plantsImages = [];
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    getPlantImagesSucceeded: (state, action) => {
+      state.plantsImages = action.payload;
       state.plantLog = {};
       state.status = SERVICE_STATUS.SUCCESS;
     },
@@ -209,10 +221,7 @@ export const plantDetailSlice = createSlice({
       state.status = SERVICE_STATUS.FAILED;
     },
     uploadPlantImagesSucceeded: (state, action: PayloadAction<[string]>) => {
-      state.plantsData.plantsImages = [
-        ...state.plantsData.plantsImages,
-        ...action.payload,
-      ];
+      state.plantsImages = [...state.plantsImages, ...action.payload];
       state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
     },
@@ -220,7 +229,7 @@ export const plantDetailSlice = createSlice({
     deletePlantImagesSucceeded: (state, action: PayloadAction<number>) => {
       state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
-      state.plantsData.plantsImages = state.plantsData.plantsImages.filter(
+      state.plantsImages = state.plantsImages.filter(
         ({ imageId }) => action.payload !== imageId
       );
     },
@@ -236,7 +245,7 @@ export const plantDetailSlice = createSlice({
     setDefaultImageSucceeded: (state, action: PayloadAction<ImageData[]>) => {
       state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
-      state.plantsData.plantsImages = action.payload;
+      state.plantsImages = action.payload;
     },
     // Get Plant Properties
     updatePlantPropertySucceeded: (state) => {
@@ -336,6 +345,8 @@ export const {
   getPlantFormsLookUpSucceeded,
   getPlantDataFailed,
   getPlantDataSucceeded,
+  getPlantImagesFailed,
+  getPlantImagesSucceeded,
   getPlantDataInProgress,
   getFunctionalitiesFailed,
   getFunctionalitiesSucceeded,
@@ -421,6 +432,8 @@ export const getPlantData =
         imageId: plantImage.plantImageId,
       }));
       response.data.plantsImages = updatedImages;
+      //updating plant Images seprately, so plant state remains same no data lost
+      dispatch(getPlantImagesSucceeded(response.data.plantsImages));
       dispatch(getPlantDataSucceeded(response.data));
       //callback();
     }
