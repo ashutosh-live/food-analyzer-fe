@@ -1154,7 +1154,7 @@
                     } 
                     .tooltipHover{                          
                         position: absolute;
-                        background: rgba(0,0,0,0.95);
+                        background:#999;
                         padding: 8px 10px;
                         border-radius: 5px;
                         -webkit-border-radius: 5px;
@@ -1185,7 +1185,7 @@
                             position: absolute;
                             pointer-events: none;
                             border-color: rgba(41, 41, 41, 0);
-                            border-top-color: #292929;
+                            border-top-color: #999;
                             border-width:6px;
                             margin-left: -6px; 
                         }
@@ -1199,7 +1199,7 @@
                             position: absolute;
                             pointer-events: none;
                             border-color: rgba(0, 0, 0, 0);
-                            border-top-color:#292929; 
+                            border-top-color:#999; 
                             border-width: 6px;
                             margin-left: -6px;
                         }                                                                                                       
