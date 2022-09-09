@@ -98,7 +98,6 @@ const ImportedData = () => {
           const tdData = tableRows[i].cells[j];
           const isErrorData = tdData.classList.contains('errorDanger');
           const isInputError = tdData.querySelector('.inputFields');
-          // const isSelectError = tdData.querySelector('.selectFields');
 
           const dataKeyName = tdData.dataset.keyname;
 
@@ -413,7 +412,8 @@ const ImportedData = () => {
                               {DATA_GRID.headerKeyList.map((header, i) => {
                                 const errorIndex = bulkData.errorList[rowKey];
                                 const isErrorField =
-                                  errorIndex && errorIndex[header];
+                                  errorIndex &&
+                                  typeof errorIndex[header] != 'undefined';
                                 const isSelectField =
                                   DATA_GRID.gridHeaderMap[header].columnType ==
                                   GRID_COLUMN_TYPE.CUSTOM;
@@ -462,6 +462,9 @@ const ImportedData = () => {
                                             }) => selObj.value == rowObj[header]
                                           )}
                                         />
+                                        <div className="tooltipHover">
+                                          {errorIndex[header]}
+                                        </div>
                                       </div>
                                     ) : isErrorField ? (
                                       <div className="editField inputFields">
@@ -470,6 +473,9 @@ const ImportedData = () => {
                                           name={header}
                                           defaultValue={rowObj[header]}
                                         />
+                                        <div className="tooltipHover">
+                                          {errorIndex[header]}
+                                        </div>
                                       </div>
                                     ) : (
                                       <div>{rowObj[header]}</div>
