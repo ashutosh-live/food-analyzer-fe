@@ -274,3 +274,59 @@ export const getAdditiveActivityLogs = (additiveId: number) =>
         message: error,
       };
     });
+export const bulkUploadAdditive = (file: FormData) =>
+  fetcher(`/additives/csv-bulkupload`, {
+    method: 'POST',
+    headers: {},
+    body: file,
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const bulkUploadAdditiveJson = (plantJsonData: any) =>
+  fetcher(`/additives/json-bulkupload`, {
+    method: 'POST',
+    body: JSON.stringify(plantJsonData),
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const additiveFieldsLookup = () =>
+  fetcher(`/additives/additive-fields-lookup`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+
+// export const bulkUploadAdditive = (file: FormData) => {
+//   const data = require('../mock-data/bulkUploadAdditive.json');
+//   return { status: true, ...data };
+// };

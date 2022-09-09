@@ -250,6 +250,14 @@ export const additiveDetailSlice = createSlice({
       state.additiveLog = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    bulkUploadAdditiveFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    bulkUploadAdditiveSucceeded: (state) => {
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 export const {
@@ -291,6 +299,8 @@ export const {
   getAdditiveActivityLogsFailed,
   getAdditiveActivityLogsSucceeded,
   updateReworkAdditiveStatusSucceeded,
+  bulkUploadAdditiveFailed,
+  bulkUploadAdditiveSucceeded,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -546,5 +556,39 @@ export const getAdditiveActivityLogs =
       dispatch(getAdditiveActivityLogsSucceeded(response.data));
     }
   };
+export const bulkUploadAdditive =
+  (file: FormData, callback: VoidFunction) => async (dispatch: AppDispatch) => {
+    const response = await AdditiveDetailService.bulkUploadAdditive(file);
+    if (!response.status) {
+      dispatch(bulkUploadAdditiveFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(toastNotifySucess(response.message));
+    }
+    callback && callback(response);
+  };
+
+export const bulkUploadAdditiveJson =
+  (plantJsonData: any, callback: VoidFunction) =>
+  async (dispatch: AppDispatch) => {
+    const response = await AdditiveDetailService.bulkUploadAdditiveJson(
+      plantJsonData
+    );
+    if (!response.status) {
+      dispatch(bulkUploadAdditiveFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(toastNotifySucess(response.message));
+    }
+    callback && callback(response);
+  };
+export const additiveFieldsLookup = (callback: VoidFunction) => async () => {
+  const response = await AdditiveDetailService.additiveFieldsLookup();
+  if (!response.status) {
+    callback && callback([]);
+  } else {
+    callback && callback(response.data);
+  }
+};
 
 export default additiveDetailSlice.reducer;

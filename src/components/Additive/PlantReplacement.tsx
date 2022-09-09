@@ -52,6 +52,24 @@ const PlantReplacement = ({
     getPlantReplacementSuggestions(inputValue, functionalityId).then(
       (response) => response.data
     );
+  const formatOptionLabel = ({
+    label,
+    scientificName,
+  }: {
+    value: string;
+    label: string;
+    scientificName: string;
+  }) => (
+    <div className="css-searchText">
+      <div className="label-option">{label}</div>
+      {scientificName && (
+        <div className="css-scientificName-option">
+          Sciencetific Name - ({scientificName})
+        </div>
+      )}
+    </div>
+  );
+
   const handleRowClick = (rowItem: {
     id: number | string;
     data: { plantName: { value: number; label: string } };
@@ -67,11 +85,12 @@ const PlantReplacement = ({
             <div className="main-search">
               <AsyncSelect
                 cacheOptions
+                //formatOptionLabel={formatOptionLabel}
                 loadOptions={loadOptions}
                 onChange={(selectedOption) => handleOnChange(selectedOption)}
                 // defaultOptions
                 onInputChange={handleInputChange}
-                placeholder="Search By Common Name ..."
+                placeholder="Search By Common Name, Scientific Name ..."
                 value={selectedValue}
               />
               {selectedValue && (
