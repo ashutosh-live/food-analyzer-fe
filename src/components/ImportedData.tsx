@@ -218,7 +218,7 @@ const ImportedData = () => {
       dropReference?.removeEventListener('dragover', handleDragOver);
       dropReference?.removeEventListener('drop', handleDrop);
     };
-  }, []);
+  }, [bulkData.totalResultCount]);
 
   useEffect(() => {
     !isPlantUpload &&
