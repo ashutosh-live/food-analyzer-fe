@@ -54,21 +54,18 @@ const PlantReplacement = ({
     );
   const formatOptionLabel = ({
     label,
-    commonNameFlag,
-    scientificNameFlag,
+    scientificName,
   }: {
     value: string;
     label: string;
-    commonNameFlag: boolean;
-    scientificNameFlag: boolean;
+    scientificName: string;
   }) => (
     <div className="css-searchText">
       <div className="label-option">{label}</div>
-      {commonNameFlag && (
-        <div className="css-scientificName-option">Common Name</div>
-      )}
-      {scientificNameFlag && (
-        <div className="css-scientificName-option">Scientific name</div>
+      {scientificName && (
+        <div className="css-scientificName-option">
+          Sciencetific Name - ({scientificName})
+        </div>
       )}
     </div>
   );

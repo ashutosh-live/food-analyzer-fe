@@ -357,7 +357,7 @@ export const SUSTAINABILITIES_PROPERTIES = [
     ID: 'socialConcerns',
     DbName: 'social_concerns',
     Label: 'Social Concerns',
-    Type: 'textarea',
+    Type: 'tinyInt',
   },
   {
     ID: 'socialConcernsExplanation',
