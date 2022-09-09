@@ -88,7 +88,7 @@ const PlantReplacement = ({
             <div className="main-search">
               <AsyncSelect
                 cacheOptions
-                formatOptionLabel={formatOptionLabel}
+                //formatOptionLabel={formatOptionLabel}
                 loadOptions={loadOptions}
                 onChange={(selectedOption) => handleOnChange(selectedOption)}
                 // defaultOptions
