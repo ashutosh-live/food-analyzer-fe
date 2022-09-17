@@ -184,12 +184,12 @@ export const ORGANOLETIC_SENSORY_PROPERTIES = [
   {
     ID: 'juiciness',
     DbName: 'juiciness',
-    Label: 'Juiciness',
+    Label: 'Juiciness (0-5)',
     Type: 'number',
   },
   {
     ID: 'greasiness',
-    DbName: 'greasiness',
+    DbName: 'greasiness (0-5)',
     Label: 'Greasiness',
     Type: 'number',
   },
@@ -202,7 +202,7 @@ export const ORGANOLETIC_SENSORY_PROPERTIES = [
   {
     ID: 'hardness',
     DbName: 'hardness',
-    Label: 'Hardness',
+    Label: 'Hardness (0-5)',
     Type: 'number',
   },
   {
@@ -222,7 +222,7 @@ export const NUTRIONAL_PROPERTIES = [
   {
     ID: 'calories',
     DbName: 'calories',
-    Label: 'Calories  (g/100G)',
+    Label: 'Calories  (Kcal/100G)',
     Type: 'decimalNegativePositive',
   },
   {
@@ -246,7 +246,7 @@ export const NUTRIONAL_PROPERTIES = [
   {
     ID: 'sodium',
     DbName: 'sodium',
-    Label: 'Sodium (g/100G)',
+    Label: 'Sodium (mg/100G)',
     Type: 'decimalNegativePositive',
   },
   {
@@ -288,7 +288,7 @@ export const NUTRIONAL_PROPERTIES = [
   {
     ID: 'totalFiber',
     DbName: 'total_fiber',
-    Label: 'Total Fiber',
+    Label: 'Total Fiber (g/100G)',
     Type: 'decimalNegativePositive',
   },
   {
@@ -326,13 +326,13 @@ export const SUSTAINABILITIES_PROPERTIES = [
   {
     ID: 'landConsumption',
     DbName: 'land_consumption',
-    Label: 'Land Consumption',
+    Label: 'Land Consumption (Hectare)',
     Type: 'number',
   },
   {
     ID: 'waterConsumption',
     DbName: 'water_consumption',
-    Label: 'Water Consumption',
+    Label: 'Water Consumption (Litre)',
     Type: 'number',
   },
   {
@@ -344,7 +344,7 @@ export const SUSTAINABILITIES_PROPERTIES = [
   {
     ID: 'timeConsumption',
     DbName: 'time_consumption',
-    Label: 'Time Consumption',
+    Label: 'Time Consumption (Months)',
     Type: 'number',
   },
   {
