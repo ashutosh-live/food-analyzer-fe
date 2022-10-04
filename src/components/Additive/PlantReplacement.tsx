@@ -33,7 +33,6 @@ const PlantReplacement = ({
   );
   const dispatch = useAppDispatch();
   useEffect(() => {
-    console.log(functionality);
     dispatch(searchPlantsReplacementSuggestion(functionality));
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
