@@ -332,7 +332,7 @@ export const additiveFieldsLookup = () =>
 // };
 
 export const searchPlantsReplacementSuggestions = (functionality: number) =>
-  fetcher(`/plants/search-for-replacement/${functionality}`, {
+  fetcher(`/plants/search-plant-replacement-suggestion/${functionality}`, {
     method: 'GET',
   })
     .then((response) => response.json())

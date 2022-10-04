@@ -33,6 +33,7 @@ const PlantReplacement = ({
   );
   const dispatch = useAppDispatch();
   useEffect(() => {
+    console.log(functionality);
     dispatch(searchPlantsReplacementSuggestion(functionality));
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -87,6 +88,16 @@ const PlantReplacement = ({
   }) => {
     window.open(`/plants/${rowItem.data.plantName.value}`, '_blank');
   };
+
+  const handleSuggestionClick = (rowItem: {
+    id: number | string;
+    data: { plantName: { value: number; label: string } };
+  }) => {
+    setPlantId(+rowItem.data.plantName.value);
+    setPlantName(rowItem.data.plantName.label);
+    setExtractionID(0);
+    setPlantFunctionalityId(0);
+  };
   console.log(replacementSuggestions);
   return (
     <div className="row">
@@ -134,6 +145,21 @@ const PlantReplacement = ({
             </div>
           </div>
         </div>
+        <div className="subHeading">
+          <h2>Replacements Suggestions</h2>
+        </div>
+        <DataGrid
+          dataGridSettings={{
+            ...ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID,
+            limit: 3,
+            showResult: false,
+          }}
+          gridData={{
+            ...replacementSuggestions,
+            totalResultCount: 3,
+          }}
+          onRowClick={handleSuggestionClick}
+        />
         {plantId > 0 && (
           <SearchPlantReplacement
             additiveId={additiveId}
@@ -148,21 +174,7 @@ const PlantReplacement = ({
             setPlantFunctionalityId={setPlantFunctionalityId}
           />
         )}
-        <div className="subHeading">
-          <h2>Replacements Suggestions</h2>
-        </div>
-        <DataGrid
-          dataGridSettings={{
-            ...ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID,
-            limit: 3,
-            showResult: false,
-          }}
-          gridData={{
-            ...replacementSuggestions,
-            totalResultCount: 3,
-          }}
-          onRowClick={handleRowClick}
-        />
+
         <div className="subHeading">
           <h2>Prior Replacements</h2>
         </div>

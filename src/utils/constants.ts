@@ -1043,6 +1043,14 @@ export const ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID: GridSettings = {
       label: 'Plant Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    functionalityName: {
+      label: 'Functionality',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plantPartName: {
+      label: 'Plant Part',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
   },
-  headerKeyList: ['plantId', 'plantName'],
+  headerKeyList: ['plantId', 'plantName', 'functionalityName', 'plantPartName'],
 };
