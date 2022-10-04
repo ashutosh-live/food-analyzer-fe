@@ -330,3 +330,18 @@ export const additiveFieldsLookup = () =>
 //   const data = require('../mock-data/bulkUploadAdditive.json');
 //   return { status: true, ...data };
 // };
+
+export const searchPlantsReplacementSuggestions = (functionality: number) =>
+  fetcher(`/plants/search-for-replacement/${functionality}`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });

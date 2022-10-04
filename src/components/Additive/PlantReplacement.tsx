@@ -1,14 +1,18 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import AsyncSelect from 'react-select/async';
 import { debounce } from 'underscore';
-import { useAppSelector } from '../../hooks';
+import { useAppDispatch, useAppSelector } from '../../hooks';
 
 import { getPlantReplacementSuggestions } from '../../services/additiveDetail';
+import { searchPlantsReplacementSuggestion } from '../../slices/additiveDetail';
 import SearchPlantReplacement from './SearchPlantReplacement';
 import { LookUp } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
 import DataGrid from '../DataGrid';
-import { ADDITIVE_REPLACEMENT_GRID_SETTINGS } from '../../utils/constants';
+import {
+  ADDITIVE_REPLACEMENT_GRID_SETTINGS,
+  ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID,
+} from '../../utils/constants';
 
 interface PlantReplacementProps {
   additiveId: number;
@@ -24,9 +28,16 @@ const PlantReplacement = ({
   const [selectedValue, setSelectedValue] = useState('');
   const [extractionID, setExtractionID] = useState(0);
   const [plantFunctionalityId, setPlantFunctionalityId] = useState(0);
-  const { replacementGridData } = useAppSelector(
+  const { replacementGridData, replacementSuggestions } = useAppSelector(
     (state) => state.additiveDetail
   );
+  const dispatch = useAppDispatch();
+  useEffect(() => {
+    dispatch(searchPlantsReplacementSuggestion(functionality));
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [additiveId]);
+
   const handleInputChange = (newValue: string) => {
     newValue.replace(/\W/g, '');
   };
@@ -76,6 +87,7 @@ const PlantReplacement = ({
   }) => {
     window.open(`/plants/${rowItem.data.plantName.value}`, '_blank');
   };
+  console.log(replacementSuggestions);
   return (
     <div className="row">
       <div className="additivesContanier plantsParts-container">
@@ -136,6 +148,21 @@ const PlantReplacement = ({
             setPlantFunctionalityId={setPlantFunctionalityId}
           />
         )}
+        <div className="subHeading">
+          <h2>Replacements Suggestions</h2>
+        </div>
+        <DataGrid
+          dataGridSettings={{
+            ...ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID,
+            limit: 3,
+            showResult: false,
+          }}
+          gridData={{
+            ...replacementSuggestions,
+            totalResultCount: 3,
+          }}
+          onRowClick={handleRowClick}
+        />
         <div className="subHeading">
           <h2>Prior Replacements</h2>
         </div>

@@ -31,6 +31,7 @@ interface AdditiveDetail {
   plantFunctionalities: GridData;
   languagesLookUp: LookUp[];
   additiveLog: GridData;
+  replacementSuggestions: GridData;
 }
 
 // Define the initial state using that type
@@ -55,6 +56,7 @@ const initialState: AdditiveDetail = {
   languagesLookUp: [],
   additiveLog: {},
   updatePropertyStatus: SERVICE_STATUS.IDLE,
+  replacementSuggestions: {},
 };
 
 export const additiveDetailSlice = createSlice({
@@ -258,6 +260,16 @@ export const additiveDetailSlice = createSlice({
       state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    getReplacementSuggestionsSuccess: (state, action) => {
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+      state.replacementSuggestions = action.payload;
+    },
+    getReplacementSuggestionsFailed: (state, action) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+      state.replacementSuggestions = {};
+    },
   },
 });
 export const {
@@ -301,6 +313,8 @@ export const {
   updateReworkAdditiveStatusSucceeded,
   bulkUploadAdditiveFailed,
   bulkUploadAdditiveSucceeded,
+  getReplacementSuggestionsSuccess,
+  getReplacementSuggestionsFailed,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -591,4 +605,17 @@ export const additiveFieldsLookup = (callback: VoidFunction) => async () => {
   }
 };
 
+export const searchPlantsReplacementSuggestion =
+  (functionalityId: number) => async (dispatch: AppDispatch) => {
+    dispatch(getSynonymsInProgress());
+    const response =
+      await AdditiveDetailService.searchPlantsReplacementSuggestions(
+        functionalityId
+      );
+    if (!response.status) {
+      dispatch(getReplacementSuggestionsFailed(response.message));
+    } else {
+      dispatch(getReplacementSuggestionsSuccess(response.data));
+    }
+  };
 export default additiveDetailSlice.reducer;
