@@ -50,7 +50,7 @@ export const TASK_STATUS = {
 export const MARK_COMPLETE_ALLOWED = [
   TASK_STATUS.Research_Pending,
   TASK_STATUS.Quality_Review_Pending,
-  TASK_STATUS.Supervisor_Review_Pending
+  TASK_STATUS.Supervisor_Review_Pending,
 ];
 export const TASK_EDIT_PERMISSION = [ROLES.admin, ROLES.supervisor];
 export const TASK_REWORK_PERMISSION = [ROLES.admin, ROLES.supervisor];
@@ -1025,3 +1025,32 @@ export const BULK_EXT_ALLOWED = [
   'application/vnd.ms-excel',
   'text/csv',
 ];
+
+export const ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID: GridSettings = {
+  dataGridID: 'additive-replacement-data-grid',
+  dataGridClass: 'additive-replacement-data-grid',
+  stylesMap: {
+    currentStatus_Completed: 'btn-complete',
+    currentStatus_Pending: 'btn-pending',
+    currentStatus_Unassigned: 'btn-unassigned',
+  },
+  gridHeaderMap: {
+    plantId: {
+      label: 'Plant ID',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plantName: {
+      label: 'Plant Name',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    functionalityName: {
+      label: 'Functionality',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plantPartName: {
+      label: 'Plant Part',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+  },
+  headerKeyList: ['plantId', 'plantName', 'functionalityName', 'plantPartName'],
+};
