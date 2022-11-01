@@ -1,10 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import AsyncSelect from 'react-select/async';
 import { debounce } from 'underscore';
-import { useAppDispatch, useAppSelector } from '../../hooks';
+import { useAppSelector } from '../../hooks';
 
 import { getPlantReplacementSuggestions } from '../../services/additiveDetail';
-import { searchPlantsReplacementSuggestion } from '../../slices/additiveDetail';
 import SearchPlantReplacement from './SearchPlantReplacement';
 import { LookUp } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
@@ -31,12 +30,6 @@ const PlantReplacement = ({
   const { replacementGridData, replacementSuggestions } = useAppSelector(
     (state) => state.additiveDetail
   );
-  const dispatch = useAppDispatch();
-  useEffect(() => {
-    dispatch(searchPlantsReplacementSuggestion(functionality));
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [additiveId]);
 
   const handleInputChange = (newValue: string) => {
     newValue.replace(/\W/g, '');
