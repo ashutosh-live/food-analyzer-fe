@@ -101,7 +101,7 @@ const PlantReplacement = ({
   return (
     <div className="row">
       <div className="additivesContanier plantsParts-container">
-        <div className="plantReplacement-Block">
+        <div className="plantReplacement-Block addtiveFull-Bar">
           <div className="filterSection">
             <h2>Search Plant</h2>
             <div className="main-search">
@@ -142,7 +142,60 @@ const PlantReplacement = ({
                 />
               </button>
             </div>
+            <div className="filterBtn">
+              <button id="filterToggle">
+                <span>
+                  <img className="imgFirst" src="img/Filter.svg" alt="" title="" />
+                  <img className="imghover" src="img/Filter-green.svg" alt="" title="" />
+                </span>
+                <label>Filters</label>
+              </button>
+            </div>
+            <div className="totalResults">
+              <span>136112 Results</span>
+            </div>
           </div>
+          <div className="additive-Pagination-right-side">
+            <ul className="rightOption">                
+              <li>
+                <a href="javascript:void(0);">
+                  <span>
+                    <img className="imgFirst" src="img/left-arrow-deactive.svg" alt="" title="" />
+                    <img className="imghover" src="img/left-arrow-active.svg" alt="" title="" />
+                  </span>
+                </a>
+                <span>1-50 results</span>
+                <a href="javascript:void(0);">
+                  <span>
+                    <img className="imgFirst" src="img/right-arrow-deactive.svg" alt="" title="" />
+                    <img className="imghover" src="img/right-arrow-active.svg" alt="" title="" />
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="additive-filter-listing">
+          <ul class="filterType">
+            <li>
+              <label>Status</label> 
+              <select>
+                <option>Select</option>
+              </select>
+            </li>                                   
+            <li>
+              <label>Due date:</label>
+              <input type="text" name="" placeholder="From date" />              
+            </li>
+            <li>
+              <label>Source</label>
+              <input type="text" name="" value="" /> 
+            </li>
+            <li>
+              <label>&nbsp;</label>
+              <button class="reworkBtn" type="button" value="">Search</button>
+            </li>
+          </ul>           
         </div>
         <div className="subHeading">
           <h2>Replacements Suggestions</h2>
