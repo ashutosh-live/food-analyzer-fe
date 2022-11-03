@@ -8,6 +8,7 @@ import {
   getSynonyms,
   getTabPropsValues,
   getLanguagesLookUp,
+  searchPlantsReplacementSuggestion,
 } from '../../slices/additiveDetail';
 import PlantReplacement from './PlantReplacement';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
@@ -25,6 +26,7 @@ const AdditiveWrapper = () => {
       dispatch(getTabPropsValues('additiveDetail', additiveId));
       await dispatch(getSynonyms(additiveId));
       await dispatch(getReplacementGridData(additiveId));
+      await dispatch(searchPlantsReplacementSuggestion(additiveId));
       dispatch(hideOverlay());
       dispatch(getLanguagesLookUp());
     })();
@@ -44,7 +46,7 @@ const AdditiveWrapper = () => {
           additiveId={additiveId}
           functionality={additiveFunctionality}
         />
-        {/* <PriorReplacements /> */}
+        <PriorReplacements />
         {ADDITIVE_LOG_PERMISSION.some((v) => authRoles?.includes(v)) && (
           <AdditiveLog additiveId={additiveId} />
         )}

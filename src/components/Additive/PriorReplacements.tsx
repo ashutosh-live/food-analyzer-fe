@@ -8,7 +8,7 @@ import { useAppSelector } from '../../hooks';
 // }
 
 const PriorReplacements = () => {
-  const { replacementGridData, replacementSuggestions } = useAppSelector(
+  const { replacementGridData } = useAppSelector(
     (state) => state.additiveDetail
   );
   const handleRowClick = (rowItem: {
@@ -17,7 +17,6 @@ const PriorReplacements = () => {
   }) => {
     window.open(`/plants/${rowItem.data.plantName.value}`, '_blank');
   };
-  console.log(replacementSuggestions);
   return (
     <>
       <div className="subHeading">

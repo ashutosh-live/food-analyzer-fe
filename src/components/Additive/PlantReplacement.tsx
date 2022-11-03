@@ -1,10 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import AsyncSelect from 'react-select/async';
-import { debounce, filter } from 'underscore';
+import { debounce } from 'underscore';
 import { useAppDispatch, useAppSelector } from '../../hooks';
-
 import { getPlantReplacementSuggestions } from '../../services/additiveDetail';
-import { searchPlantsReplacementSuggestion } from '../../slices/additiveDetail';
 import SearchPlantReplacement from './SearchPlantReplacement';
 import { LookUp } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
@@ -36,12 +34,6 @@ const PlantReplacement = ({
   const [additiveSuggestionFilters, setAdditiveSuggestionFilters] = useState(
     []
   );
-
-  useEffect(() => {
-    dispatch(searchPlantsReplacementSuggestion(functionality, {}));
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [additiveId]);
 
   const handleFilterToggle = () => {
     setShowFilters(!showFilters);
