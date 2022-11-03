@@ -1058,16 +1058,13 @@ export const ADDITIVE_SUGGESION_FILTERS = [
   {
     id: 'boilingPoint',
     label: 'Boiling Point (degree C)',
-    type: GRID_FILTER_TYPE.INPUT,
   },
   {
     id: 'phMaximumConcentration',
     label: 'Ph Maximum Concentration',
-    type: GRID_FILTER_TYPE.INPUT,
   },
   {
     id: 'meltingFreezingPoint',
     label: 'Melting Freezing Point (degree C)',
-    type: GRID_FILTER_TYPE.INPUT,
   },
 ];
