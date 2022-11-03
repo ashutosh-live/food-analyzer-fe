@@ -15,6 +15,7 @@ import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import AdditiveSynonyms from './AdditiveSynonyms';
 import AdditiveLog from './AdditiveLog';
 import { ADDITIVE_LOG_PERMISSION } from '../../utils/constants';
+import PriorReplacements from './PriorReplacements';
 
 const AdditiveWrapper = () => {
   const dispatch = useAppDispatch();
@@ -45,6 +46,7 @@ const AdditiveWrapper = () => {
           additiveId={additiveId}
           functionality={additiveFunctionality}
         />
+        <PriorReplacements />
         {ADDITIVE_LOG_PERMISSION.some((v) => authRoles?.includes(v)) && (
           <AdditiveLog additiveId={additiveId} />
         )}

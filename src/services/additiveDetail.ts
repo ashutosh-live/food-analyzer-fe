@@ -331,9 +331,13 @@ export const additiveFieldsLookup = () =>
 //   return { status: true, ...data };
 // };
 
-export const searchPlantsReplacementSuggestions = (additiveId: number) =>
+export const searchPlantsReplacementSuggestions = (
+  additiveId: number,
+  payload: any
+) =>
   fetcher(`/plants/search-plant-replacement-suggestion/${additiveId}`, {
-    method: 'GET',
+    method: 'POST',
+    body: JSON.stringify(payload),
   })
     .then((response) => response.json())
     .then((data) => data)

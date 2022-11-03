@@ -67,7 +67,6 @@ const DataGridTopControls = ({
       });
     }
   };
-
   return (
     <>
       <div className="filterContainer">

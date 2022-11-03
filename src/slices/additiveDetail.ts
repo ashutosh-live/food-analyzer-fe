@@ -606,11 +606,20 @@ export const additiveFieldsLookup = (callback: VoidFunction) => async () => {
 };
 
 export const searchPlantsReplacementSuggestion =
-  (additiveId: number) => async (dispatch: AppDispatch) => {
+  (additiveId: number, payload: any) => async (dispatch: AppDispatch) => {
     dispatch(getSynonymsInProgress());
+    for (const key in payload) {
+      if (payload.hasOwnProperty(key)) {
+        console.log(key + ' -> ' + payload[key]);
+        if (payload[key] == '') {
+          delete payload[key];
+        }
+      }
+    }
     const response =
       await AdditiveDetailService.searchPlantsReplacementSuggestions(
-        additiveId
+        additiveId,
+        payload
       );
     if (!response.status) {
       dispatch(getReplacementSuggestionsFailed(response.message));
