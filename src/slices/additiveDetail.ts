@@ -606,11 +606,12 @@ export const additiveFieldsLookup = (callback: VoidFunction) => async () => {
 };
 
 export const searchPlantsReplacementSuggestion =
-  (functionalityId: number) => async (dispatch: AppDispatch) => {
+  (additiveId: number, payload: any) => async (dispatch: AppDispatch) => {
     dispatch(getSynonymsInProgress());
     const response =
       await AdditiveDetailService.searchPlantsReplacementSuggestions(
-        functionalityId
+        additiveId,
+        payload
       );
     if (!response.status) {
       dispatch(getReplacementSuggestionsFailed(response.message));

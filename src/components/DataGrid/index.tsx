@@ -63,6 +63,7 @@ export const computeFilters = (
       filterColumnList.push(filter);
     }
   });
+  console.log(filterColumnList);
   return { searchColumnList, filterColumnList };
 };
 

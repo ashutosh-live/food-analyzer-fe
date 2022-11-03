@@ -1026,9 +1026,9 @@ export const BULK_EXT_ALLOWED = [
   'text/csv',
 ];
 
-export const ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID: GridSettings = {
-  dataGridID: 'additive-replacement-data-grid',
-  dataGridClass: 'additive-replacement-data-grid',
+export const ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'additive-replacement-suggestion-grid',
+  dataGridClass: 'additive-replacement-suggestion-grid',
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_Pending: 'btn-pending',
@@ -1054,3 +1054,20 @@ export const ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID: GridSettings = {
   },
   headerKeyList: ['plantId', 'plantName', 'functionalityName', 'plantPartName'],
 };
+export const ADDITIVE_SUGGESION_FILTERS = [
+  {
+    id: 'boilingPoint',
+    label: 'Boiling Point (degree C)',
+    type: GRID_FILTER_TYPE.INPUT,
+  },
+  {
+    id: 'phMaximumConcentration',
+    label: 'Ph Maximum Concentration',
+    type: GRID_FILTER_TYPE.INPUT,
+  },
+  {
+    id: 'meltingFreezingPoint',
+    label: 'Melting Freezing Point (degree C)',
+    type: GRID_FILTER_TYPE.INPUT,
+  },
+];

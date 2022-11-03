@@ -13,6 +13,7 @@ import {
 import { setGridSelections } from '../../slices/dataGrid';
 import {
   ADDITIVE_GRID_SETTINGS,
+  ADDITIVE_GRID_SETTINGS2,
   ADMIN_ROUTE_PERMISSION,
 } from '../../utils/constants';
 import DataGrid, { computeFilters } from '../DataGrid';
