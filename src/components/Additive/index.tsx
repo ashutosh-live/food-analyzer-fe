@@ -13,7 +13,6 @@ import {
 import { setGridSelections } from '../../slices/dataGrid';
 import {
   ADDITIVE_GRID_SETTINGS,
-  ADDITIVE_GRID_SETTINGS2,
   ADMIN_ROUTE_PERMISSION,
 } from '../../utils/constants';
 import DataGrid, { computeFilters } from '../DataGrid';
@@ -22,8 +21,6 @@ import SelectedRowActionBar from '../DataGrid/SelectedRowActionBar';
 import ImageLoader from '../ImageLoader';
 
 import {
-  GridFilter,
-  GridSettings,
   GRID_FILTER_TYPE,
   SORT_ORDER,
   TaskFormData,
