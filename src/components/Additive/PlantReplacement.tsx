@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import AsyncSelect from 'react-select/async';
-import { debounce } from 'underscore';
+import { debounce, filter } from 'underscore';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 
 import { getPlantReplacementSuggestions } from '../../services/additiveDetail';
@@ -23,6 +23,7 @@ const PlantReplacement = ({
   additiveId,
   functionality,
 }: PlantReplacementProps) => {
+  const dispatch = useAppDispatch();
   const [plantId, setPlantId] = useState(0);
   const [plantName, setPlantName] = useState('');
   const [selectedValue, setSelectedValue] = useState('');
@@ -32,9 +33,12 @@ const PlantReplacement = ({
     (state) => state.additiveDetail
   );
   const [showFilters, setShowFilters] = useState(false);
-  const dispatch = useAppDispatch();
+  const [additiveSuggestionFilters, setAdditiveSuggestionFilters] = useState(
+    []
+  );
+
   useEffect(() => {
-    dispatch(searchPlantsReplacementSuggestion(functionality));
+    dispatch(searchPlantsReplacementSuggestion(functionality, {}));
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);
@@ -68,30 +72,23 @@ const PlantReplacement = ({
     getPlantReplacementSuggestions(inputValue, functionalityId).then(
       (response) => response.data
     );
-  const formatOptionLabel = ({
-    label,
-    scientificName,
-  }: {
-    value: string;
-    label: string;
-    scientificName: string;
-  }) => (
-    <div className="css-searchText">
-      <div className="label-option">{label}</div>
-      {scientificName && (
-        <div className="css-scientificName-option">
-          Sciencetific Name - ({scientificName})
-        </div>
-      )}
-    </div>
-  );
-
-  // const handleRowClick = (rowItem: {
-  //   id: number | string;
-  //   data: { plantName: { value: number; label: string } };
-  // }) => {
-  //   window.open(`/plants/${rowItem.data.plantName.value}`, '_blank');
-  // };
+  // const formatOptionLabel = ({
+  //   label,
+  //   scientificName,
+  // }: {
+  //   value: string;
+  //   label: string;
+  //   scientificName: string;
+  // }) => (
+  //   <div className="css-searchText">
+  //     <div className="label-option">{label}</div>
+  //     {scientificName && (
+  //       <div className="css-scientificName-option">
+  //         Sciencetific Name - ({scientificName})
+  //       </div>
+  //     )}
+  //   </div>
+  // );
 
   const handleSuggestionClick = (rowItem: {
     id: number | string;
@@ -103,12 +100,18 @@ const PlantReplacement = ({
     setPlantFunctionalityId(0);
   };
 
-  const handleFilterChange = (e) => {
-    //need to set the local state for filters and pass in the below function
-    console.log(e);
-    dispatch(searchPlantsReplacementSuggestion(additiveId, payload));
+  const handleFilterChange = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const e = event.currentTarget;
+    const updateFilters = {
+      ...additiveSuggestionFilters,
+      [e.name]: e.value,
+    };
+    setAdditiveSuggestionFilters(updateFilters);
+    dispatch(searchPlantsReplacementSuggestion(additiveId, updateFilters));
   };
-  console.log(replacementSuggestions);
+  console.log(additiveSuggestionFilters);
   return (
     <div className="row">
       <div className="additivesContanier plantsParts-container">
@@ -216,7 +219,7 @@ const PlantReplacement = ({
                     <input
                       type="text"
                       name={filter.id}
-                      value=""
+                      value={additiveSuggestionFilters[filter.id] || ''}
                       onChange={(e) => handleFilterChange(e)}
                     />
                   </li>
