@@ -29,7 +29,6 @@ export enum GRID_FILTER_TYPE {
   SELECT = 'SELECT',
   DATE = 'DATE',
   TEXT = 'TEXT', //TEXT was created to use for selected row popover save feature.
-  INPUT = 'INPUT',
 }
 
 // FE MAPPING
