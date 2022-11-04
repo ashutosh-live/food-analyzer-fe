@@ -11,6 +11,7 @@ import {
   ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID_SETTINGS,
   ADDITIVE_SUGGESION_FILTERS,
 } from '../../utils/constants';
+import { searchPlantsReplacementSuggestion } from '../../slices/additiveDetail';
 
 interface PlantReplacementProps {
   additiveId: number;
