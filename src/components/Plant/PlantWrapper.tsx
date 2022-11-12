@@ -32,6 +32,7 @@ import { SERVICE_STATUS } from '../../utils/types';
 import ConfirmModal from '../ConfirmModal';
 import { PLANT_MSG } from '../../utils/messages';
 import PlantExtractLabValidation from './PlantExtractLabValidation';
+import PlantExtractLabValidationProperties from './PlantExtractLabValidationProperties';
 
 const PlantWrapper = () => {
   const dispatch = useAppDispatch();
@@ -167,10 +168,15 @@ const PlantWrapper = () => {
           plantFunctionalities={plantFunctionalities}
         />
         <PlantExtract plantId={plantId} plantExtractions={plantExtractions} />
-        <PlantExtractLabValidation plantId={plantId}
-          plantExtractionSamples={plantExtractions} 
-          plantExtractions={plantExtractions} />
         <PlantProperties
+          plantId={plantId}
+          plantExtractions={plantExtractions}
+          readOnly={false}
+        />
+        <PlantExtractLabValidation plantId={plantId}
+          plantExtractionSamples={plantExtractions}
+          plantExtractions={plantExtractions} />
+        <PlantExtractLabValidationProperties
           plantId={plantId}
           plantExtractions={plantExtractions}
           readOnly={false}

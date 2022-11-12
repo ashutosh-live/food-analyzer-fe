@@ -27,8 +27,8 @@ import { PLANT_MSG } from '../../utils/messages';
 
 interface PlantExtractLabValidationProp {
   plantId: number;
-  plantExtractionSamples: GridData;
   plantExtractions: GridData;
+  plantExtractionSamples: GridData;
 }
 const getEditExtractionFormData = (
   plantFuncRow: Record<string, GridCell> | undefined = {}
@@ -42,7 +42,7 @@ const getEditExtractionFormData = (
     {}
   );
 
-const PlantExtractLabValidation = ({ plantId, plantExtractionSamples }: PlantExtractLabValidationProp) => {
+const PlantExtractLabValidation = ({ plantId, plantExtractions, plantExtractionSamples }: PlantExtractLabValidationProp) => {
   const dispatch = useAppDispatch();
   const progressStatus = useAppSelector((state) => state.plantDetail.status);
   const extractRef = useRef<HTMLDivElement>(null);
@@ -293,11 +293,34 @@ const PlantExtractLabValidation = ({ plantId, plantExtractionSamples }: PlantExt
                         )}
                       </strong>
                     </li>
+
+                    <li>
+                      <label htmlFor="supplier">Supplier *</label>
+                      <strong>
+                        <Select
+                          name="supplier"
+                          options={plantFormLookUp}
+                          onChange={(selectedOption) =>
+                            handleSelectChange('plantForm', selectedOption)
+                          }
+                          value={
+                            plantFormLookUp &&
+                            plantFormLookUp.filter(
+                              (obj) =>
+                                obj.value === extractionFormData.plantForm
+                            )
+                          }
+                        />
+                        {plantFormError && (
+                          <p className="error-msz">{PLANT_MSG.SELECT_FORM}</p>
+                        )}
+                      </strong>
+                    </li>
                     <li className="fullCol topAlign">
-                      <label htmlFor="preparation">Preparation *</label>
+                      <label htmlFor="description">Description *</label>
                       <strong>
                         <textarea
-                          name="preparation"
+                          name="description"
                           value={extractionFormData?.preparation || ''}
                           onChange={handleFormChange}
                         ></textarea>
@@ -326,8 +349,8 @@ const PlantExtractLabValidation = ({ plantId, plantExtractionSamples }: PlantExt
                       }
                     >
                       {plantExtractionId
-                        ? 'Save Preparation'
-                        : 'Add Preparation'}
+                        ? 'Save Sample'
+                        : 'Add Sample'}
                     </button>
                   </li>
                 </ul>
@@ -337,12 +360,12 @@ const PlantExtractLabValidation = ({ plantId, plantExtractionSamples }: PlantExt
             <DataGrid
               dataGridSettings={{
                 ...PLANT_EXTRACTION_GRID_SETTINGS,
-                limit: plantExtractionSamples.totalResultCount,
+                limit: plantExtractions.totalResultCount,
                 showResult: false,
               }}
               gridData={{
-                ...plantExtractionSamples,
-                totalResultCount: plantExtractionSamples.totalResultCount,
+                ...plantExtractions,
+                totalResultCount: plantExtractions.totalResultCount,
               }}
               onRowEdit={handleEditClick}
             />

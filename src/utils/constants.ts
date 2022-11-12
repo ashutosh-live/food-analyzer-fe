@@ -22,6 +22,16 @@ import PlantPropertiesForm from '../components/Plant/PlantPropertiesForm';
 import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesForm';
 import PlantDetail from '../components/Plant/PlantDetail';
 
+import phForm  from "../components/Plant/LabValidation/phForm";
+import densityForm from '../components/Plant/LabValidation/densityForm';
+import whcForm from '../components/Plant/LabValidation/whcForm';
+import ohcForm from '../components/Plant/LabValidation/ohcForm';
+import fcForm from '../components/Plant/LabValidation/fcForm';
+import fsForm from '../components/Plant/LabValidation/fsForm';
+import lgcForm from '../components/Plant/LabValidation/lgcForm';
+import moistureForm from '../components/Plant/LabValidation/moistureForm';
+import dsgForm from '../components/Plant/LabValidation/dsgForm';
+
 // APP TEXT
 // PAGES TITLE
 
@@ -384,6 +394,63 @@ export const PLANT_TABS: TabPaneSettings = [
     COMPONENT: PlantPropertiesForm,
     PROPERTIES: TOXICITY_PROPERTIES,
   },
+];
+
+export const LAB_VALIDATION_TABS: TabPaneSettings = [
+  {
+    ID: 'ph',
+    LABELS: ['pH'],
+    COMPONENT: phForm,
+    PROPERTIES: PHYSICO_CHEMICAL_PROPERTIES,
+  },
+  {
+    ID: 'dsg',
+    LABELS: ['Density specific gravity %'],
+    COMPONENT: dsgForm,
+    PROPERTIES: NUTRIONAL_PROPERTIES,
+  },
+  {
+    ID: 'density',
+    LABELS: ['Density g/L'],
+    COMPONENT: densityForm,
+    PROPERTIES: ORGANOLETIC_SENSORY_PROPERTIES,
+  },
+  {
+    ID: 'whc',
+    LABELS: ['WHC %'],
+    COMPONENT: whcForm,
+    PROPERTIES: NUTRIONAL_PROPERTIES,
+  },
+  {
+    ID: 'ohc',
+    LABELS: ['OHC %'],
+    COMPONENT: ohcForm,
+    PROPERTIES: TOXICITY_PROPERTIES,
+  },
+  {
+    ID: 'fc',
+    LABELS: ['FC %'],
+    COMPONENT: fcForm,
+    PROPERTIES: TOXICITY_PROPERTIES,
+  },
+  {
+    ID: 'fs',
+    LABELS: ['FS %'],
+    COMPONENT: fsForm,
+    PROPERTIES: TOXICITY_PROPERTIES,
+  },
+  {
+    ID: 'lgc',
+    LABELS: ['LGC %'],
+    COMPONENT: lgcForm,
+    PROPERTIES: TOXICITY_PROPERTIES,
+  },
+  {
+    ID: 'moisture',
+    LABELS: ['Moisture %'],
+    COMPONENT: moistureForm,
+    PROPERTIES: TOXICITY_PROPERTIES,
+  }
 ];
 
 // Additive Settings
