@@ -150,6 +150,12 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'textarea',
   },
   {
+    ID: 'hlb',
+    DbName: 'hlb',
+    Label: 'HLB',
+    Type: 'textarea',
+  },
+  {
     ID: 'others',
     DbName: 'others',
     Label: 'Others',
