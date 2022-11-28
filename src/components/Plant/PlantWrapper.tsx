@@ -11,11 +11,12 @@ import {
   getPlantPartsLookUp,
   getSourceLookUp,
   getPlantExtractions,
-  getPlantFormsLookUp,
   updatePlantStatus,
   getPlantName,
   updateReworkPending,
+  getLabSamplesByPlantId,
 } from '../../slices/plantDetail';
+
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import PlantLog from './PlantLog';
 import {
@@ -31,8 +32,7 @@ import ImageLoader from '../ImageLoader';
 import { SERVICE_STATUS } from '../../utils/types';
 import ConfirmModal from '../ConfirmModal';
 import { PLANT_MSG } from '../../utils/messages';
-import PlantExtractLabValidation from './PlantExtractLabValidation';
-import PlantExtractLabValidationProperties from './PlantExtractLabValidationProperties';
+import SamplesLabValidation from '../../modules/labValidation/components/SamplesLabValidation';
 
 const PlantWrapper = () => {
   const dispatch = useAppDispatch();
@@ -52,6 +52,7 @@ const PlantWrapper = () => {
           dispatch(getPlantPartsLookUp());
           dispatch(getSourceLookUp());
           // dispatch(getPlantFormsLookUp());
+          dispatch(getLabSamplesByPlantId(plantId));
         })
       );
       dispatch(hideOverlay());
@@ -66,7 +67,9 @@ const PlantWrapper = () => {
     errorMsg,
     plantName,
     plantCurrentStatus,
+    labSamples,
   } = useAppSelector((state) => state.plantDetail);
+
   const authRoles = useAppSelector((state) => state.auth.authRolesLabel);
   const markComplete = () => {
     dispatch(updatePlantStatus(plantId));
@@ -173,14 +176,9 @@ const PlantWrapper = () => {
           plantExtractions={plantExtractions}
           readOnly={false}
         />
-        <PlantExtractLabValidation plantId={plantId}
-          plantExtractionSamples={plantExtractions}
-          plantExtractions={plantExtractions} />
-        <PlantExtractLabValidationProperties
-          plantId={plantId}
-          plantExtractions={plantExtractions}
-          readOnly={false}
-        />
+        <SamplesLabValidation plantId={plantId}
+          labSamples={labSamples} />
+
         {PLANT_LOG_PERMISSION.some((v) => authRoles?.includes(v)) && (
           <PlantLog plantId={plantId} />
         )}

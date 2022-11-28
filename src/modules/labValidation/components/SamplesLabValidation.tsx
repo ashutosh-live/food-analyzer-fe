@@ -1,0 +1,773 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useAppDispatch, useAppSelector } from '../../../hooks';
+import Select from 'react-select';
+
+import DataGrid from '../../../components/DataGrid';
+import ImageLoader from '../../../components/ImageLoader';
+import {
+  GridCell,
+  GridRow,
+  GridData,
+  SERVICE_STATUS,
+  LookUp,
+} from '../../../utils/types';
+import {
+  createLabSample,
+  getLabSamplesByPlantId,
+  updateLabSample
+} from '../../../slices/plantDetail';
+import {
+  PLANT_FORM_EXCLUDE_IDS,
+  PLANT_PART_EXCLUDE_IDS,
+  SAMPLES_GRID_SETTINGS,
+} from '../../../utils/constants';
+import ConfirmModal from '../../../components/ConfirmModal';
+import { PLANT_MSG } from '../../../utils/messages';
+import Modal from 'react-bootstrap/Modal';
+import SamplesLabValidationModalTabs from './SamplesLabValidationModalTabs';
+import { Button } from 'react-bootstrap';
+import { getSuppliers } from '../../../slices/suppliers';
+import { LabSampleValidationApiResponseType, UpdateLabSampleType, ValidationInfoModalDataType } from '../types/types';
+
+interface SamplesLabValidationProp {
+  plantId: number;
+  labSamples: GridData;
+}
+const getEditLabSampleFormData = (
+  plantFuncRow: Record<string, GridCell> | undefined = {}
+) =>
+  Object.keys(plantFuncRow).reduce(
+    (acc, rowCellKey) => ({
+      ...acc,
+      [rowCellKey]:
+        plantFuncRow[rowCellKey].value || plantFuncRow[rowCellKey].label,
+    }),
+    {}
+  );
+
+const getLabSampleItem = (list: Array<any>, id: number) => list.filter(item => item.id == id)[0];
+
+
+const SamplesLabValidation = ({ plantId, labSamples }: SamplesLabValidationProp) => {
+
+  const dispatch = useAppDispatch();
+  const progressStatus = useAppSelector((state) => state.plantDetail.status);
+  const extractRef = useRef<HTMLDivElement>(null);
+
+  const { plantPartsLookUp } = useAppSelector((state) => state.plantDetail);
+  const [plantFormLookUp, setPlantFormLookUp] = useState([]);
+  const [plantSubPartsLookUp, setPlantSubPartsLookUp] = useState(Array<LookUp>);
+
+  const [labSampleFormData, setLabSampleFormData] = useState(
+    getEditLabSampleFormData()
+  );
+  const [showAddLabSample, setShowAddLabSample] = useState(false);
+  const [selectedLabSampleId, setSelectedLabSampleId] = useState(0);
+  const emptyLabSampleValidationApiResponseObj: LabSampleValidationApiResponseType = {
+    id: -1,
+    data: {
+      labSampleInfo: {
+        sampleNo: '',
+        plantPart: -1,
+        plantForm: -1,
+        plantSubPart: -1,
+        preparation: '',
+        supplierId: -1,
+        plantId: ''
+      },
+      labValidation: {
+        id: -1,
+        ph: -1,
+        ohc: -1,
+        dsg: -1,
+        whc: -1,
+        bd: -1,
+        fc: -1,
+        fs: -1,
+        lgc: -1,
+        moisture: -1,
+        analysis_status: -1,
+        disposal_status: -1,
+        created_at: undefined,
+        created_by: undefined,
+        updated_at: undefined,
+        updated_by: undefined,
+        observation_inputs: {
+          ph: {
+            concentration: -1,
+            sampleWeight: -1,
+            volumeMakeUp: -1,
+            pH: -1,
+            phMeter: ''
+          },
+          ohc: {
+            w0_1: -1,
+            w1_1: -1,
+            w2_1: -1,
+            ohc_1: -1,
+            w0_2: -1,
+            w1_2: -1,
+            w2_2: -1,
+            ohc_2: -1,
+            ohc: -1,
+            balance: '',
+            centrifuge: ''
+          },
+          fc: {
+            v0_1: -1,
+            v1_1: -1,
+            fc_1: -1,
+            v0_2: -1,
+            v1_2: -1,
+            fc_2: -1,
+            fc: -1,
+            balance: '',
+            equipment: ''
+          },
+          fs: {
+            v0_1: -1,
+            v1_1: -1,
+            v2_1: -1,
+            fs_1: -1,
+            v0_2: -1,
+            v1_2: -1,
+            v2_2: -1,
+            fs_2: -1,
+            fs: -1,
+            balance: '',
+            equipment: ''
+          },
+          lgc: {
+            weight: -1,
+            volumeMakeUp: -1,
+            lgc: -1,
+            balance: '',
+            waterbath: ''
+          },
+          dsg: {
+            w0: -1,
+            w1: -1,
+            w2: -1,
+            dsg: -1,
+            balance: ''
+          },
+          bd: {
+            weight: -1,
+            volume: -1,
+            bd: -1,
+            balance: ''
+          },
+          moisture: {
+            e0: -1,
+            e1: -1,
+            e2: -1,
+            moisture: -1,
+            balance: '',
+            Oven: ''
+          },
+          whc: {
+            w0_1: -1,
+            w1_1: -1,
+            w2_1: -1,
+            whc_1: -1,
+            w0_2: -1,
+            w1_2: -1,
+            w2_2: -1,
+            whc_2: -1,
+            whc: -1,
+            balance: '',
+            centrifuge: ''
+          }
+        }
+      },
+      ph: undefined,
+      ohc: undefined,
+      fc: undefined,
+      fs: undefined,
+      lgc: undefined,
+      dsg: undefined,
+      bd: undefined,
+      moisture: undefined,
+      whc: undefined,
+      sampleNo: undefined,
+      plantPart: undefined,
+      plantForm: undefined,
+      plantSubPart: undefined,
+      preparation: undefined,
+      supplier: undefined
+    }
+  };
+  const [selectedLabSampleData, setSelectedLabSampleData] = useState<LabSampleValidationApiResponseType>(emptyLabSampleValidationApiResponseObj);
+  const [plantFormError, setPlantFormError] = useState(false);
+  const [plantPartError, setPlantPartError] = useState(false);
+  const [preparationError, setPreparationError] = useState(false);
+  const [sampleNoError, setSampleNoError] = useState(false);
+  const [supplierError, setSupplierError] = useState(false);
+
+  const [isExtractButton, setExtractButton] = useState(false);
+  const [isShowConfirmModel, setShowConfirmModel] = useState(false);
+  const [valueChange, setValueChange] = useState(false);
+
+  const [showSampleModel, setShowSampleModel] = useState(false);
+
+  const emptyValidationObj: ValidationInfoModalDataType = {
+    labValidationId: -1,
+    labSample: {
+      labSampleId: '',
+      sampleNo: '',
+      plantPart: -1,
+      plantForm: -1,
+      plantSubPart: -1,
+      preparation: '',
+      supplierId: -1,
+      plantId: ''
+    },
+    observationInputs: {
+      ph: {
+        concentration: -1,
+        sampleWeight: -1,
+        volumeMakeUp: -1,
+        pH: -1,
+        phMeter: ''
+      },
+      ohc: {
+        w0_1: -1,
+        w1_1: -1,
+        w2_1: -1,
+        ohc_1: -1,
+        w0_2: -1,
+        w1_2: -1,
+        w2_2: -1,
+        ohc_2: -1,
+        ohc: -1,
+        balance: '',
+        centrifuge: ''
+      },
+      fc: {
+        v0_1: -1,
+        v1_1: -1,
+        fc_1: -1,
+        v0_2: -1,
+        v1_2: -1,
+        fc_2: -1,
+        fc: -1,
+        balance: '',
+        equipment: ''
+      },
+      fs: {
+        v0_1: -1,
+        v1_1: -1,
+        v2_1: -1,
+        fs_1: -1,
+        v0_2: -1,
+        v1_2: -1,
+        v2_2: -1,
+        fs_2: -1,
+        fs: -1,
+        balance: '',
+        equipment: ''
+      },
+      lgc: {
+        weight: -1,
+        volumeMakeUp: -1,
+        lgc: -1,
+        balance: '',
+        waterbath: ''
+      },
+      dsg: {
+        w0: -1,
+        w1: -1,
+        w2: -1,
+        dsg: -1,
+        balance: ''
+      },
+      bd: {
+        weight: -1,
+        volume: -1,
+        bd: -1,
+        balance: ''
+      },
+      moisture: {
+        e0: -1,
+        e1: -1,
+        e2: -1,
+        moisture: -1,
+        balance: '',
+        Oven: ''
+      },
+      whc: {
+        w0_1: -1,
+        w1_1: -1,
+        w2_1: -1,
+        whc_1: -1,
+        w0_2: -1,
+        w1_2: -1,
+        w2_2: -1,
+        whc_2: -1,
+        whc: -1,
+        balance: '',
+        centrifuge: ''
+      }
+    }
+  };
+  const [validationInfoModalData, setValidationInfoModalData] = useState<ValidationInfoModalDataType>(emptyValidationObj);
+  const [validationInfoModalDataFinal, setValidationInfoModalDataFinal] = useState<ValidationInfoModalDataType>(emptyValidationObj);
+
+  const {
+    suppliers
+  } = useAppSelector((state) => state.suppliers);
+
+  useEffect(() => {
+    dispatch(getSuppliers());
+  }, []);
+
+  useEffect(() => {
+    validationInfoModalData.labSample = { ...selectedLabSampleData?.data?.labSampleInfo, labSampleId: selectedLabSampleData?.id }
+    validationInfoModalData.labValidationId = selectedLabSampleData?.data?.labValidation?.id
+    validationInfoModalData.observationInputs.bd = { ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.bd };
+    validationInfoModalData.observationInputs.dsg = { ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.dsg };
+    validationInfoModalData.observationInputs.fc = { ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.fc };
+    validationInfoModalData.observationInputs.fs = { ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.fs };
+    validationInfoModalData.observationInputs.lgc = { ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.lgc };
+    validationInfoModalData.observationInputs.moisture = { ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.moisture };
+    validationInfoModalData.observationInputs.ohc = { ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.ohc };
+    validationInfoModalData.observationInputs.ph = { ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.ph };
+    validationInfoModalData.observationInputs.whc = { ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.whc };
+
+    setValidationInfoModalData(validationInfoModalData);
+  }, [selectedLabSampleData])
+
+  let updateValidationInfo = (validationInfoFinalObj: ValidationInfoModalDataType) => {
+    setValidationInfoModalDataFinal({ ...validationInfoFinalObj });
+  }
+
+  const handleConfirmModal = () => {
+    handleToggle();
+  };
+  const handleCancelModal = () => {
+    setShowConfirmModel(false);
+  };
+  const handleToggle = () => {
+    setShowAddLabSample(!showAddLabSample);
+    setLabSampleFormData({});
+    setSelectedLabSampleId(0);
+    setPlantFormError(false);
+    setPlantPartError(false);
+    setPreparationError(false);
+    setShowConfirmModel(false);
+    setValueChange(false);
+    setPlantFormLookUp([]);
+  };
+
+  const handleOpenSampleModel = (rowItem: GridRow) => {
+    let selectedData = getLabSampleItem(labSamples.rowList, Number(rowItem.id));
+    setSelectedLabSampleData(selectedData);
+
+    const indexForPlantPart = plantPartsLookUp.find(
+      (object) => object.value === rowItem.data.plantPart.value
+    );
+    const plantPartForms =
+      typeof indexForPlantPart != 'undefined' ? indexForPlantPart.forms : [];
+
+    setPlantFormLookUp(plantPartForms);
+
+    const plantSubParts =
+      typeof indexForPlantPart != 'undefined' ? indexForPlantPart.subParts : [];
+
+    setPlantSubPartsLookUp(plantSubParts);
+
+    //
+    setPlantFormError(false);
+    setPlantPartError(false);
+    setPreparationError(false);
+    setValueChange(false);
+    extractRef.current !== null &&
+      extractRef.current.scrollIntoView({ behavior: 'smooth' });
+
+    setShowSampleModel(true);
+  };
+
+  const handleEditClick = (rowItem: GridRow) => {
+    setShowSampleModel(false);
+
+    setSelectedLabSampleId(Number(rowItem.id));
+    setShowAddLabSample(true);
+    setLabSampleFormData(getEditLabSampleFormData(rowItem.data));
+    //Need to optimise the code
+
+    const indexForPlantPart = plantPartsLookUp.find(
+      (object) => object.value === rowItem.data.plantPart.value
+    );
+    const plantPartForms =
+      typeof indexForPlantPart != 'undefined' ? indexForPlantPart.forms : [];
+
+    setPlantFormLookUp(plantPartForms);
+
+    const plantSubParts =
+      typeof indexForPlantPart != 'undefined' ? indexForPlantPart.subParts : [];
+
+    setPlantSubPartsLookUp(plantSubParts);
+
+    //
+    setPlantFormError(false);
+    setPlantPartError(false);
+    setPreparationError(false);
+    setValueChange(false);
+    extractRef.current !== null &&
+      extractRef.current.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleSelectChange = (
+    selectID: string,
+    selectedOption: { value: number; label: string; forms: []; subParts: [] }
+  ) => {
+    if (selectID === 'plantPart') {
+      setPlantPartError(false);
+      setPlantFormLookUp(selectedOption.forms);
+      setPlantSubPartsLookUp(selectedOption.subParts);
+      setLabSampleFormData({
+        ...labSampleFormData,
+        [selectID]: selectedOption.value,
+        ['plantForm']: '',
+        ['plantSubPart']: '',
+      });
+      setValueChange(true);
+    } else if (selectID === 'plantSubPart') {
+      setLabSampleFormData({
+        ...labSampleFormData,
+        [selectID]: selectedOption.value,
+      });
+      setValueChange(true);
+    } else if (selectID === 'plantForm') {
+      setLabSampleFormData({
+        ...labSampleFormData,
+        [selectID]: selectedOption.value,
+      });
+      setValueChange(true);
+      setPlantFormError(false);
+    } else if (selectID === "supplierId") {
+      console.log(selectedOption.value);
+
+      setLabSampleFormData({
+        ...labSampleFormData,
+        [selectID]: selectedOption.value,
+      });
+
+      if (selectedOption.value < 1)
+        setSupplierError(true);
+
+      setValueChange(true);
+    }
+  };
+
+  const handleFormChange = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    event.currentTarget.value === ''
+      ? setPreparationError(true)
+      : setPreparationError(false);
+    setLabSampleFormData({
+      ...labSampleFormData,
+      [event.currentTarget.name]: event.currentTarget.value,
+    });
+    setValueChange(true);
+  };
+
+  // Save-Update Plant Functionality
+  const modifyLabSample = () => {
+
+    let updateLabSampleData: UpdateLabSampleType = {
+      labSampleId: validationInfoModalDataFinal?.labSample?.labSampleId,
+      sampleNo: validationInfoModalDataFinal.labSample?.sampleNo,
+      plantPart: validationInfoModalDataFinal.labSample?.plantPart,
+      plantForm: validationInfoModalDataFinal?.labSample?.plantForm,
+      plantSubPart: validationInfoModalDataFinal?.labSample?.plantSubPart,
+      preparation: validationInfoModalDataFinal?.labSample?.preparation,
+      supplierId: validationInfoModalDataFinal?.labSample?.supplierId,
+      labValidation: {
+        id: validationInfoModalDataFinal?.labValidationId,
+        ph: validationInfoModalDataFinal?.observationInputs?.ph?.pH,
+        ohc: validationInfoModalDataFinal?.observationInputs?.ohc?.ohc,
+        dsg: validationInfoModalDataFinal?.observationInputs?.dsg?.dsg,
+        whc: validationInfoModalDataFinal?.observationInputs?.whc?.whc,
+        bd: validationInfoModalDataFinal?.observationInputs?.bd?.bd,
+        fc: validationInfoModalDataFinal?.observationInputs?.fc?.fc,
+        fs: validationInfoModalDataFinal?.observationInputs?.fs?.fs,
+        lgc: validationInfoModalDataFinal?.observationInputs?.lgc?.lgc,
+        moisture: validationInfoModalDataFinal?.observationInputs?.moisture?.moisture,
+        analysis_status: 1,
+        disposal_status: 1,
+        observation_inputs: {
+          ph: { ...validationInfoModalDataFinal?.observationInputs?.ph },
+          ohc: { ...validationInfoModalDataFinal?.observationInputs?.ohc },
+          fc: { ...validationInfoModalDataFinal?.observationInputs?.fc },
+          fs: { ...validationInfoModalDataFinal?.observationInputs?.fs },
+          lgc: { ...validationInfoModalDataFinal?.observationInputs?.lgc },
+          dsg: { ...validationInfoModalDataFinal?.observationInputs?.dsg },
+          bd: { ...validationInfoModalDataFinal?.observationInputs?.bd },
+          moisture: { ...validationInfoModalDataFinal?.observationInputs?.moisture },
+          whc: { ...validationInfoModalDataFinal?.observationInputs?.whc }
+        }
+      }
+    }
+
+    dispatch(
+      updateLabSample(updateLabSampleData, () => {
+        dispatch(getLabSamplesByPlantId(plantId));
+        //handleToggle();
+        //setPlantFormError(false);
+        //setPlantPartError(false);
+        //setPreparationError(false);
+      }));
+
+  };
+
+  const saveLabSample = () => {
+    dispatch(
+      createLabSample(labSampleFormData, plantId, () => {
+        dispatch(getLabSamplesByPlantId(plantId));
+        handleToggle();
+        setPlantFormError(false);
+        setPlantPartError(false);
+        setPreparationError(false);
+      })
+    )
+  };
+
+  const validateLabSample = () => {
+    const updatedPlantPartStatus = !!(
+      !labSampleFormData ||
+      !labSampleFormData.plantPart ||
+      PLANT_PART_EXCLUDE_IDS.includes(labSampleFormData.plantPart)
+    );
+    const updatedPlantFormStatus =
+      !labSampleFormData ||
+      !labSampleFormData.plantForm ||
+      PLANT_FORM_EXCLUDE_IDS.includes(labSampleFormData.plantForm);
+
+    const updatedPreparationStatus = !!(
+      !labSampleFormData || !labSampleFormData.preparation
+    );
+
+    setPlantFormError(updatedPlantFormStatus);
+    setPlantPartError(updatedPlantPartStatus);
+    setPreparationError(updatedPreparationStatus);
+    console.log(labSampleFormData)
+    setSampleNoError(!(labSampleFormData?.sampleNo && labSampleFormData?.sampleNo !== ''));
+    setSupplierError(!(labSampleFormData?.supplierId && labSampleFormData?.supplierId > 0));
+
+    if (
+      !updatedPlantFormStatus &&
+      !updatedPlantPartStatus &&
+      !updatedPreparationStatus
+    ) {
+      setExtractButton(true);
+      //selectedLabSampleId ? updateLabSample() : 
+      saveLabSample();
+    }
+  };
+  //Cancel Click
+  const handleOnCancel = () => {
+    valueChange && setShowConfirmModel(true);
+    !valueChange && handleToggle();
+  };
+  return (
+    <>
+      <div className="row" ref={extractRef}>
+        <div className="plantsParts-container">
+          <div className="add-functionalities">
+            <div className="small-title">
+              <h2>Lab Validation Samples</h2>
+              {!showAddLabSample && (
+                <Link to="#" className="addBtn" onClick={handleToggle}>
+                  <span>
+                    <ImageLoader
+                      className="imgFirst img-fluid"
+                      name="plus.svg"
+                    />
+                    <ImageLoader
+                      className="imghover img-fluid"
+                      name="plus-green.svg"
+                    />
+                  </span>
+                </Link>
+              )}
+            </div>
+            {showAddLabSample && (
+              <div className="formListing-block">
+                <div className="formSection-New">
+                  <ul className="formListing">
+                    <li>
+                      <label htmlFor="sampleNo">Sample No *</label>
+                      <strong>
+                        <input
+                          type="text"
+                          name="sampleNo"
+                          onChange={handleFormChange}
+                          value={labSampleFormData?.sampleNo || ''}
+                        />
+                        {sampleNoError && (
+                          <p className="error-msz">
+                            Enter Sample No
+                          </p>
+                        )}
+                      </strong>
+                    </li>
+                    <li>
+                      <label htmlFor="plantPart">Plant Part *</label>
+                      <strong>
+                        <Select
+                          name="plantPart"
+                          options={plantPartsLookUp}
+                          onChange={(selectedOption) =>
+                            handleSelectChange('plantPart', selectedOption)
+                          }
+                          value={plantPartsLookUp.filter(
+                            (obj) => obj.value === labSampleFormData.plantPart
+                          )}
+                        />
+                        {plantPartError && (
+                          <p className="error-msz">{PLANT_MSG.SELECT_PART}</p>
+                        )}
+                      </strong>
+                    </li>
+                    <li>
+                      <label htmlFor="plantSubPart">Plant Sub Part</label>
+                      <strong>
+                        <Select
+                          name="plantSubPart"
+                          options={plantSubPartsLookUp}
+                          onChange={(selectedOption) =>
+                            handleSelectChange('plantSubPart', selectedOption)
+                          }
+                          value={plantSubPartsLookUp.filter(
+                            (obj) =>
+                              obj.value === labSampleFormData.plantSubPart
+                          )}
+                        />
+                      </strong>
+                    </li>
+                    <li className="topAlign">
+                      <label htmlFor="plantForm">Plant Form *</label>
+                      <strong>
+                        <Select
+                          name="plantForm"
+                          options={plantFormLookUp}
+                          onChange={(selectedOption) =>
+                            handleSelectChange('plantForm', selectedOption)
+                          }
+                          value={
+                            plantFormLookUp &&
+                            plantFormLookUp.filter(
+                              (obj) =>
+                                obj.value === labSampleFormData.plantForm
+                            )
+                          }
+                        />
+                        {plantFormError && (
+                          <p className="error-msz">{PLANT_MSG.SELECT_FORM}</p>
+                        )}
+                      </strong>
+                    </li>
+                    <li className="topAlign">
+                      <label htmlFor="supplier">Supplier *</label>
+                      <strong>
+                        <Select
+                          name="supplier"
+                          options={suppliers}
+                          onChange={(selectedOption) =>
+                            handleSelectChange('supplierId', selectedOption)
+                          }
+                          value={suppliers.filter((obj) => obj.value === labSampleFormData?.supplierId)}
+                        />
+                        {supplierError && (
+                          <p className="error-msz">Select a supplier</p>
+                        )}
+                      </strong>
+                    </li>
+                    <li className="topAlign">
+                      <label htmlFor="preparation">Preparation *</label>
+                      <strong>
+                        <textarea
+                          name="preparation"
+                          onChange={handleFormChange}
+                          value={labSampleFormData?.preparation || ''}
+                        ></textarea>
+                        {preparationError && (
+                          <p className="error-msz">
+                            {PLANT_MSG.ENTER_PREPARATION}
+                          </p>
+                        )}
+                      </strong>
+                    </li>
+                  </ul>
+                </div>
+                <ul className="action-btn">
+                  <li>
+                    <button className="btn btnNormal" onClick={handleOnCancel}>
+                      Cancel
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      className="active btn btnNormal"
+                      onClick={validateLabSample}
+                      disabled={
+                        progressStatus === SERVICE_STATUS.INPROGRESS &&
+                        isExtractButton
+                      }
+                    >
+                      Add Sample
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            )}
+
+            <DataGrid
+              key='samplesGrid'
+              dataGridSettings={{
+                ...SAMPLES_GRID_SETTINGS,
+                limit: labSamples?.totalResultCount,
+                showResult: false,
+              }}
+              gridData={{
+                ...labSamples,
+                totalResultCount: labSamples?.totalResultCount,
+              }}
+              //onRowEdit={handleEditClick}
+              onRowClick={handleOpenSampleModel}
+            />
+          </div>
+        </div>
+      </div>
+      {isShowConfirmModel && (
+        <ConfirmModal
+          isShowModal={true}
+          handleCancel={handleCancelModal}
+          handleConfirm={handleConfirmModal}
+          message={PLANT_MSG.LEAVE_UNSAVED}
+        />
+      )}
+
+      <Modal show={showSampleModel} dialogClassName='modal-95w' backdrop="static" keyboard={false} onHide={() => { setShowSampleModel(false) }}>
+        <Modal.Header closeButton>
+          <Modal.Title>{selectedLabSampleData?.data?.plantPart?.label + ' ' + selectedLabSampleData?.data?.plantSubPart?.label + '-' + selectedLabSampleData?.data?.plantForm?.label + ' from ' + selectedLabSampleData?.data?.supplier?.label}</Modal.Title>
+        </Modal.Header>
+        <Modal.Body style={{ margin: 0, padding: 0 }}>
+          <SamplesLabValidationModalTabs callback={updateValidationInfo} validationInfo={validationInfoModalData} />
+        </Modal.Body>
+        <Modal.Footer>
+          <Button style={{ color: '#7FB541', background: 'transparent', borderColor: 'transparent' }} onClick={() => { setShowSampleModel(false) }}>
+            Close
+          </Button>
+          <Button style={{ backgroundColor: '#7FB541', color: '#fffff', borderRadius: '4px', borderColor: '#7FB541' }} onClick={modifyLabSample}>
+            Save
+          </Button>
+        </Modal.Footer>
+      </Modal>
+    </>
+  );
+};
+export default SamplesLabValidation;

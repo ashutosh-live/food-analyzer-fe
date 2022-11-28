@@ -1,42 +1,76 @@
 import { useEffect, useState } from "react";
+import _ from "underscore";
+import { OhcType } from "../types/types";
 
-const ohcForm = () => {
-    const [w0, setW0] = useState<number>(-1);
-    const [w1, setW1] = useState<number>(-1);
-    const [w2, setW2] = useState<number>(-1);
-    const [ohc, setOHC] = useState<number>(-1);
-    const [w0_2, setW0_2] = useState<number>(-1);
-    const [w1_2, setW1_2] = useState<number>(-1);
-    const [w2_2, setW2_2] = useState<number>(-1);
-    const [ohc_2, setOHC_2] = useState<number>(-1);
-    const [average_ohc, setAverage_OHC] = useState<number>(-1);
-    const [balance, setBalance] = useState('');
-    const [centrifuge, setCentrifuge] = useState('');
+type OhcInfoProps = {
+    ohc: OhcType,
+    updateFunc: (ohcObj: OhcType) => void
+};
+const OhcForm = (props: OhcInfoProps) => {
+    const emptyObj: OhcType = {
+        w0_1: -1,
+        w1_1: -1,
+        w2_1: -1,
+        ohc_1: -1,
+        w0_2: -1,
+        w1_2: -1,
+        w2_2: -1,
+        ohc_2: -1,
+        ohc: -1,
+        balance: "",
+        centrifuge: ""
+    }
+    const [ohcObj, setOhcObj] = useState<OhcType>(emptyObj);
 
     useEffect(() => {
-        console.log("calculating ohc...");
+        if (_.isEqual(ohcObj, emptyObj))
+            setOhcObj(props.ohc);
+    }, []);
+
+    useEffect(() => {
+        if (_.isEqual(ohcObj, emptyObj))
+            setOhcObj(props.ohc);
+    }, [props]);
+
+    useEffect(() => {
         calculateOHC();
-    }, [w0, w0_2, w1, w1_2, w2, w2_2, ohc, ohc_2])
+    }, [ohcObj.w0_1, ohcObj.w0_2, ohcObj.w1_1, ohcObj.w1_2, ohcObj.w2_1, ohcObj.w2_2, ohcObj.ohc_1, ohcObj.ohc_2])
+
+    useEffect(() => {
+        props.updateFunc(ohcObj);
+    }, [ohcObj]);
+
+    const handleFormChange = (
+        event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    ) => {
+        let value: any = parseFloat(event.currentTarget.value);
+
+        if (isNaN(value)) {
+            value = event.currentTarget.value
+        }
+
+        setOhcObj({
+            ...ohcObj,
+            [event.currentTarget.name]: value,
+
+        });
+    };
 
     const calculateOHC = () => {
         try {
-            if (w0 >= 0 && w1 >= 0 && w2 >= 0) {
-                let w0_w1 = w0 + w1;
-                let w2_w0_w1 = w2 - w0_w1;
-                let _ohc = 100 * w2_w0_w1 / w0;
-                setOHC(_ohc);
-                console.log(_ohc);
+            if (ohcObj.w0_1 >= 0 && ohcObj.w1_1 >= 0 && ohcObj.w2_1 >= 0) {
+                let w0_w1 = ohcObj.w0_1 + ohcObj.w1_1;
+                let w2_w0_w1 = ohcObj.w2_1 - w0_w1;
+                ohcObj.ohc_1 = 100 * w2_w0_w1 / ohcObj.w0_1;
             }
-            if (w0_2 >= 0 && w1_2 >= 0 && w2_2 >= 0) {
-                let w0_w1_2 = w0_2 + w1_2;
-                let w2_w0_w1_2 = w2_2 - w0_w1_2;
-                let _ohc = 100 * w2_w0_w1_2 / w0_2;
-                setOHC_2(_ohc);
-                console.log(_ohc);
+            if (ohcObj.w0_2 >= 0 && ohcObj.w1_2 >= 0 && ohcObj.w2_2 >= 0) {
+                let w0_w1_2 = ohcObj.w0_2 + ohcObj.w1_2;
+                let w2_w0_w1_2 = ohcObj.w2_2 - w0_w1_2;
+                ohcObj.ohc_2 = 100 * w2_w0_w1_2 / ohcObj.w0_2;
             }
 
-            let ohc_avg = (ohc > -1) ? (ohc_2 > -1) ? (ohc + ohc_2) / 2 : ohc : -1;
-            setAverage_OHC(ohc_avg);
+            ohcObj.ohc = (ohcObj.ohc_1 > -1) ? (ohcObj.ohc_2 > -1) ? (ohcObj.ohc_1 + ohcObj.ohc_2) / 2 : ohcObj.ohc_1 : -1;
+            setOhcObj(ohcObj);
         } catch (error) {
 
         }
@@ -51,103 +85,112 @@ const ohcForm = () => {
                     <label>Sample Weight (W0)</label>
                     <span>
                         <input
+                            name='w0_1'
                             type="number"
-                            value={w0 > -1 ? w0 : ''}
-                            onChange={(e) => setW0(parseFloat(e.target.value))}
+                            value={ohcObj.w0_1 > -1 ? ohcObj.w0_1 : ''}
+                            onChange={handleFormChange}
                             onBlur={() => () => { }}
                             readOnly={false}
                         ></input>
                     </span>
                 </li>
-                <li key=''>
+                <li>
                     <label>Weight 1 (W1)</label>
                     <span>
                         <input
+                            name='w1_1'
                             type="number"
-                            value={w1 > -1 ? w1 : ''}
-                            onChange={(e) => setW1(parseFloat(e.target.value))}
+                            value={ohcObj.w1_1 > -1 ? ohcObj.w1_1 : ''}
+                            onChange={handleFormChange}
                             onBlur={() => () => { }}
                             readOnly={false}
                         ></input>
                     </span>
                 </li>
-                <li key=''>
+                <li>
                     <label>Weight 2 (W2)</label>
                     <span>
                         <input
+                            name='w2_1'
                             type="number"
-                            value={w2 > -1 ? w2 : ''}
-                            onChange={(e) => setW2(parseFloat(e.target.value))}
+                            value={ohcObj.w2_1 > -1 ? ohcObj.w2_1 : ''}
+                            onChange={handleFormChange}
                             onBlur={() => () => { }}
                             readOnly={false}
                         ></input>
                     </span>
                 </li>
-                <li key=''>
+                <li>
                     <label>OHC %</label>
                     <span>
                         <input
+                            name='ohc_1'
                             type="number"
-                            value={ohc > -1 ? ohc : ''}
+                            value={ohcObj.ohc_1}
                             readOnly={true}
                         ></input>
                     </span>
                 </li>
                 <li><h5>Observation #2</h5></li>
                 <li></li>
-                <li key=''>
+                <li>
                     <label>Sample Weight (W0)</label>
                     <span>
                         <input
+                            name='w0_2'
                             type="number"
-                            value={w0_2 > -1 ? w0_2 : ''}
-                            onChange={(e) => setW0_2(parseFloat(e.target.value))}
+                            value={ohcObj.w0_2 > -1 ? ohcObj.w0_2 : ''}
+                            onChange={handleFormChange}
                             onBlur={() => () => { }}
                             readOnly={false}
                         ></input>
                     </span>
                 </li>
-                <li key=''>
+                <li>
                     <label>Weight 1 (W1)</label>
                     <span>
                         <input
+                            name='w1_2'
                             type="number"
-                            value={w1_2 > -1 ? w1_2 : ''}
-                            onChange={(e) => setW1_2(parseFloat(e.target.value))}
+                            value={ohcObj.w1_2 > -1 ? ohcObj.w1_2 : ''}
+                            onChange={handleFormChange}
                             onBlur={() => () => { }}
                             readOnly={false}
                         ></input>
                     </span>
                 </li>
-                <li key=''>
+                <li>
                     <label>Weight 2 (W2)</label>
                     <span>
                         <input
+                            name='w2_2'
                             type="number"
-                            value={w2_2 > -1 ? w2_2 : ''}
-                            onChange={(e) => setW2_2(parseFloat(e.target.value))}
+                            value={ohcObj.w2_2 > -1 ? ohcObj.w2_2 : ''}
+                            onChange={handleFormChange}
                             onBlur={() => () => { }}
                             readOnly={false}
                         ></input>
                     </span>
                 </li>
-                <li key=''>
+                <li>
                     <label>OHC %</label>
                     <span>
                         <input
+                            name='ohc_2'
                             type="number"
-                            value={ohc_2 > -1 ? ohc_2 : ''}
+                            value={ohcObj.ohc_2}
                             onBlur={() => () => { }}
                             readOnly={true}
                         ></input>
                     </span>
                 </li>
-                <li key=''>
+                <li>
                     <label>Average OHC %</label>
                     <span>
                         <input
+                            name='ohc'
                             type="number"
-                            value={average_ohc > -1 ? average_ohc : ''}
+                            value={ohcObj.ohc}
                             onBlur={() => () => { }}
                             readOnly={true}
                         ></input>
@@ -156,27 +199,29 @@ const ohcForm = () => {
                 <li></li>
                 <li><h5>Equipment</h5></li>
                 <li></li>
-                <li key=''>
+                <li>
                     <label>Balance</label>
                     <span>
                         <input
+                            name='balance'
                             type="text"
-                            value={balance}
-                            onChange={(e) => setBalance(e.target.value)}
+                            value={ohcObj.balance || 'TLGC-IN-EQ-001'}
+                            onChange={handleFormChange}
                             onBlur={() => () => { }}
                             readOnly={false}
                         ></input>
                     </span>
                 </li>
-                <li key=''>
+                <li>
                     <label>Centrifuge</label>
                     <span>
                         <input
+                            name='centrifuge'
                             type="text"
-                            value={centrifuge}
-                            onChange={(e) => setCentrifuge(e.target.value)}
+                            value={ohcObj.centrifuge || 'TLGC-IN-EQ-002'}
+                            onChange={handleFormChange}
                             onBlur={() => () => { }}
-                            readOnly={false}
+                            readOnly={true}
                         ></input>
                     </span>
                 </li>
@@ -185,4 +230,4 @@ const ohcForm = () => {
     </div>
 }
 
-export default ohcForm;
+export default OhcForm;

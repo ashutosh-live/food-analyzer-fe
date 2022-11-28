@@ -22,15 +22,16 @@ import PlantPropertiesForm from '../components/Plant/PlantPropertiesForm';
 import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesForm';
 import PlantDetail from '../components/Plant/PlantDetail';
 
-import phForm  from "../components/Plant/LabValidation/phForm";
-import densityForm from '../components/Plant/LabValidation/densityForm';
-import whcForm from '../components/Plant/LabValidation/whcForm';
-import ohcForm from '../components/Plant/LabValidation/ohcForm';
-import fcForm from '../components/Plant/LabValidation/fcForm';
-import fsForm from '../components/Plant/LabValidation/fsForm';
-import lgcForm from '../components/Plant/LabValidation/lgcForm';
-import moistureForm from '../components/Plant/LabValidation/moistureForm';
-import dsgForm from '../components/Plant/LabValidation/dsgForm';
+import PhForm from "../modules/labValidation/components/PhForm";
+import BulkDensityForm from '../modules/labValidation/components/BulkDensityForm';
+import WhcForm from '../modules/labValidation/components/WhcForm';
+import OhcForm from '../modules/labValidation/components/OhcForm';
+import FcForm from '../modules/labValidation/components/FcForm';
+import FsForm from '../modules/labValidation/components/FsForm';
+import LgcForm from '../modules/labValidation/components/LgcForm';
+import MoistureForm from '../modules/labValidation/components/MoistureForm';
+import DsgForm from '../modules/labValidation/components/DsgForm';
+import GeneralInfo from '../modules/labValidation/components/GeneralInfo';
 
 // APP TEXT
 // PAGES TITLE
@@ -396,60 +397,124 @@ export const PLANT_TABS: TabPaneSettings = [
   },
 ];
 
+export const SAMPLES_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'samples-data-grid',
+  dataGridClass: 'samples-data-grid',
+  stylesMap: {
+    currentStatus_Completed: 'btn-complete',
+    currentStatus_Pending: 'btn-pending',
+    currentStatus_Unassigned: 'btn-unassigned',
+  },
+  gridHeaderMap: {
+    sampleNo: {
+      label: 'Sample No',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plantPart: {
+      label: 'Plant Part',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plantSubPart: {
+      label: 'Sub Part',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plantForm: {
+      label: 'Form',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    preparation: {
+      label: 'Preparation',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    ph: {
+      label: 'pH',
+      columnType: GRID_COLUMN_TYPE.TEXT
+    },
+    ohc: {
+      label: 'OHC',
+      columnType: GRID_COLUMN_TYPE.TEXT
+    },
+    dsg: {
+      label: 'DSG',
+      columnType: GRID_COLUMN_TYPE.TEXT
+    },
+    fc: {
+      label: 'FC',
+      columnType: GRID_COLUMN_TYPE.TEXT
+    },
+    fs: {
+      label: 'FS',
+      columnType: GRID_COLUMN_TYPE.TEXT
+    },
+    bd: {
+      label: 'BD',
+      columnType: GRID_COLUMN_TYPE.TEXT
+    },
+    whc: {
+      label: 'WHC',
+      columnType: GRID_COLUMN_TYPE.TEXT
+    },
+    lgc: {
+      label: 'LGC',
+      columnType: GRID_COLUMN_TYPE.TEXT
+    },
+    moisture: {
+      label: 'Moisture',
+      columnType: GRID_COLUMN_TYPE.TEXT
+    }
+  },
+  headerKeyList: ['sampleNo', 'plantPart', 'plantSubPart', 'plantForm', 'preparation', 'ph', 'ohc', 'dsg', 'fc', 'fs', 'bd', 'whc', 'lgc', 'moisture']
+};
 export const LAB_VALIDATION_TABS: TabPaneSettings = [
+  {
+    ID: 'general',
+    LABELS: ['General'],
+    COMPONENT: GeneralInfo,
+  },
   {
     ID: 'ph',
     LABELS: ['pH'],
-    COMPONENT: phForm,
-    PROPERTIES: PHYSICO_CHEMICAL_PROPERTIES,
+    COMPONENT: PhForm,
   },
   {
     ID: 'dsg',
     LABELS: ['Density specific gravity %'],
-    COMPONENT: dsgForm,
-    PROPERTIES: NUTRIONAL_PROPERTIES,
+    COMPONENT: DsgForm,
   },
   {
     ID: 'density',
     LABELS: ['Density g/L'],
-    COMPONENT: densityForm,
-    PROPERTIES: ORGANOLETIC_SENSORY_PROPERTIES,
+    COMPONENT: BulkDensityForm,
   },
   {
     ID: 'whc',
     LABELS: ['WHC %'],
-    COMPONENT: whcForm,
-    PROPERTIES: NUTRIONAL_PROPERTIES,
+    COMPONENT: WhcForm,
   },
   {
     ID: 'ohc',
     LABELS: ['OHC %'],
-    COMPONENT: ohcForm,
-    PROPERTIES: TOXICITY_PROPERTIES,
+    COMPONENT: OhcForm,
   },
   {
     ID: 'fc',
     LABELS: ['FC %'],
-    COMPONENT: fcForm,
-    PROPERTIES: TOXICITY_PROPERTIES,
+    COMPONENT: FcForm,
   },
   {
     ID: 'fs',
     LABELS: ['FS %'],
-    COMPONENT: fsForm,
-    PROPERTIES: TOXICITY_PROPERTIES,
+    COMPONENT: FsForm,
   },
   {
     ID: 'lgc',
     LABELS: ['LGC %'],
-    COMPONENT: lgcForm,
-    PROPERTIES: TOXICITY_PROPERTIES,
+    COMPONENT: LgcForm,
   },
   {
     ID: 'moisture',
     LABELS: ['Moisture %'],
-    COMPONENT: moistureForm,
-    PROPERTIES: TOXICITY_PROPERTIES,
+    COMPONENT: MoistureForm,
   }
 ];
 

@@ -1,38 +1,73 @@
 import { useState, useEffect } from "react";
+import _ from "underscore";
+import { FsType } from "../types/types";
 
-const fsForm = () => {
-    const [v0, setV0] = useState<number>(-1);
-    const [v1, setV1] = useState<number>(-1);
-    const [v2, setV2] = useState<number>(-1);
-    const [fs, setFS] = useState<number>(-1);
-    const [v0_2, setV0_2] = useState<number>(-1);
-    const [v1_2, setV1_2] = useState<number>(-1);
-    const [v2_2, setV2_2] = useState<number>(-1);
-    const [fs_2, setFS_2] = useState<number>(-1);
-    const [average_fs, setAverage_FS] = useState<number>(-1);
-    const [balance, setBalance] = useState('');
-    const [equipment, setEquipment] = useState('');
+type FsInfoProps = {
+    fs: FsType,
+    updateFunc: (fsObj: FsType) => void
+};
+
+const FsForm = (props: FsInfoProps) => {
+    const emptyObj: FsType = {
+        v0_1: -1,
+        v1_1: -1,
+        v2_1: -1,
+        fs_1: -1,
+        v0_2: -1,
+        v1_2: -1,
+        v2_2: -1,
+        fs_2: -1,
+        fs: -1,
+        balance: "",
+        equipment: ""
+    }
+    const [fsObj, setFsObj] = useState<FsType>(emptyObj);
 
     useEffect(() => {
-        console.log("calculating Fd...", v0, v1, v2, v0_2, v1_2, v2_2, fs, fs_2);
+        if (_.isEqual(fsObj, emptyObj))
+            setFsObj(props.fs);
+    }, []);
+
+    useEffect(() => {
+        if (_.isEqual(fsObj, emptyObj))
+            setFsObj(props.fs);
+    }, [props]);
+
+    useEffect(() => {
         calculateFS();
-    }, [v0, v1, v2, v0_2, v1_2, v2_2, fs, fs_2]);
+    }, [fsObj.v0_1, fsObj.v1_1, fsObj.v2_1, fsObj.v0_2, fsObj.v1_2, fsObj.v2_2, fsObj.fs_1, fsObj.fs_2]);
+
+    useEffect(() => {
+        props.updateFunc(fsObj);
+    }, [fsObj]);
+
+    const handleFormChange = (
+        event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    ) => {
+        let value: any = parseFloat(event.currentTarget.value);
+
+        if (isNaN(value)) {
+            value = event.currentTarget.value
+        }
+
+        setFsObj({
+            ...fsObj,
+            [event.currentTarget.name]: value,
+
+        });
+    };
 
     const calculateFS = () => {
         try {
-            if (v0 >= 0 && v1 >= 0 && v2 >= 0) {
-                let _fs = 100 * (v2 - v1) / (v0 - v1);
-                setFS(_fs);
-                console.log(_fs);
+            if (fsObj.v0_1 >= 0 && fsObj.v1_1 >= 0 && fsObj.v2_1 >= 0) {
+                fsObj.fs_1 = 100 * (fsObj.v2_1 - fsObj.v1_1) / (fsObj.v0_1 - fsObj.v1_1);
             }
-            if (v0_2 >= 0 && v1_2 >= 0) {
-                let _fs = 100 * (v2_2 - v1_2) / (v0_2 - v1_2);
-                setFS_2(_fs);
-                console.log(_fs);
+            if (fsObj.v0_2 >= 0 && fsObj.v1_2 >= 0) {
+                fsObj.fs_2 = 100 * (fsObj.v2_2 - fsObj.v1_2) / (fsObj.v0_2 - fsObj.v1_2);
             }
 
-            let fc_avg = (fs > -1) ? (fs_2 > -1) ? (fs + fs_2) / 2 : fs : -1;
-            setAverage_FS(fc_avg);
+            fsObj.fs = (fsObj.fs_1 > -1) ? (fsObj.fs_2 > -1) ? (fsObj.fs_1 + fsObj.fs_2) / 2 : fsObj.fs_1 : -1;
+            setFsObj(fsObj);
         } catch (error) {
 
         }
@@ -47,9 +82,10 @@ const fsForm = () => {
                     <label>Volume after standing (ml)</label>
                     <span>
                         <input
+                            name="v2_1"
                             type="number"
-                            value={v2 > -1 ? v2 : ''}
-                            onChange={(e) => setV2(parseFloat(e.target.value))}
+                            value={fsObj.v2_1 > -1 ? fsObj.v2_1 : ''}
+                            onChange={handleFormChange}
                             onBlur={() => () => { }}
                             readOnly={false}
                         ></input>
@@ -59,32 +95,36 @@ const fsForm = () => {
                     <label>Volume after Wipping (ml)</label>
                     <span>
                         <input
+                            name="v0_1"
                             type="number"
-                            value={v0 > -1 ? v0 : ''}
-                            onChange={(e) => setV0(parseFloat(e.target.value))}
+                            value={fsObj.v0_1 > -1 ? fsObj.v0_1 : ''}
+                            onChange={handleFormChange}
                             onBlur={() => () => { }}
                             readOnly={false}
                         ></input>
                     </span>
                 </li>
-                <li key=''>
+                <li>
                     <label>Volume before Wipping (ml)</label>
                     <span>
                         <input
+                            name="v1_1"
                             type="number"
-                            value={v1 > -1 ? v1 : ''}
-                            onChange={(e) => setV1(parseFloat(e.target.value))}
+                            value={fsObj.v1_1 > -1 ? fsObj.v1_1 : ''}
+                            onChange={handleFormChange}
                             onBlur={() => () => { }}
                             readOnly={false}
                         ></input>
                     </span>
                 </li>
-                <li key=''>
+                <li>
                     <label>FC(%)</label>
                     <span>
                         <input
+                            name="fs_1"
+
                             type="number"
-                            value={fs > -1 ? fs : ''}
+                            value={fsObj.fs_1 > -1 ? fsObj.fs_1 : ''}
                             readOnly={true}
                         ></input>
                     </span>
@@ -95,55 +135,60 @@ const fsForm = () => {
                     <label>Volume after standing (ml)</label>
                     <span>
                         <input
+                            name="v2_2"
                             type="number"
-                            value={v2_2 > -1 ? v2_2 : ''}
-                            onChange={(e) => setV2_2(parseFloat(e.target.value))}
+                            value={fsObj.v2_2 > -1 ? fsObj.v2_2 : ''}
+                            onChange={handleFormChange}
                             onBlur={() => () => { }}
                             readOnly={false}
                         ></input>
                     </span>
                 </li>
-                <li key=''>
+                <li>
                     <label>Volume after Wipping (ml)</label>
                     <span>
                         <input
+                            name="v0_2"
                             type="number"
-                            value={v0_2 > -1 ? v0_2 : ''}
-                            onChange={(e) => setV0_2(parseFloat(e.target.value))}
+                            value={fsObj.v0_2 > -1 ? fsObj.v0_2 : ''}
+                            onChange={handleFormChange}
                             onBlur={() => () => { }}
                             readOnly={false}
                         ></input>
                     </span>
                 </li>
-                <li key=''>
+                <li>
                     <label>Volume before Wipping (ml)</label>
                     <span>
                         <input
+                            name="v1_2"
                             type="number"
-                            value={v1_2 > -1 ? v1_2 : ''}
-                            onChange={(e) => setV1_2(parseFloat(e.target.value))}
+                            value={fsObj.v1_2 > -1 ? fsObj.v1_2 : ''}
+                            onChange={handleFormChange}
                             onBlur={() => () => { }}
                             readOnly={false}
                         ></input>
                     </span>
                 </li>
-                <li key=''>
+                <li>
                     <label>FC(%)</label>
                     <span>
                         <input
+                            name="fs_2"
                             type="number"
-                            value={fs_2 > -1 ? fs_2 : ''}
+                            value={fsObj.fs_2 > -1 ? fsObj.fs_2 : ''}
                             onBlur={() => () => { }}
                             readOnly={true}
                         ></input>
                     </span>
                 </li>
-                <li key=''>
+                <li>
                     <label>Average FC(%)</label>
                     <span>
                         <input
+                            name="fs"
                             type="number"
-                            value={average_fs > -1 ? average_fs : ''}
+                            value={fsObj.fs > -1 ? fsObj.fs : ''}
                             onBlur={() => () => { }}
                             readOnly={true}
                         ></input>
@@ -152,27 +197,29 @@ const fsForm = () => {
                 <li></li>
                 <li><h5>Equipment Info</h5></li>
                 <li></li>
-                <li key=''>
+                <li>
                     <label>Balance</label>
                     <span>
                         <input
+                            name="balance"
                             type="text"
-                            value={balance}
-                            onChange={(e) => setBalance(e.target.value)}
+                            value={fsObj.balance || 'TLGC-IN-EQ-001'}
+                            onChange={handleFormChange}
                             onBlur={() => () => { }}
-                            readOnly={false}
+                            readOnly={true}
                         ></input>
                     </span>
                 </li>
-                <li key=''>
+                <li>
                     <label>Equipment</label>
                     <span>
                         <input
+                            name="equipment"
                             type="text"
-                            value={equipment}
-                            onChange={(e) => setEquipment(e.target.value)}
+                            value={fsObj.equipment || 'TLGC-IN-EQ-008'}
+                            onChange={handleFormChange}
                             onBlur={() => () => { }}
-                            readOnly={false}
+                            readOnly={true}
                         ></input>
                     </span>
                 </li>
@@ -181,4 +228,4 @@ const fsForm = () => {
     </div>
 }
 
-export default fsForm;
+export default FsForm;
