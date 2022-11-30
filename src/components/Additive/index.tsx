@@ -21,8 +21,6 @@ import SelectedRowActionBar from '../DataGrid/SelectedRowActionBar';
 import ImageLoader from '../ImageLoader';
 
 import {
-  GridFilter,
-  GridSettings,
   GRID_FILTER_TYPE,
   SORT_ORDER,
   TaskFormData,

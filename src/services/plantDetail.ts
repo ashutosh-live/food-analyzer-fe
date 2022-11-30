@@ -41,7 +41,11 @@ export const getPlantExtractions = (plantId: number) =>
     method: 'POST',
   })
     .then((response) => response.json())
-    .then((data) => data)
+    .then((data) => {
+      console.log(`/plants/get-plant-extraction/${plantId}`, data);
+
+      return data;
+    })
     .catch((error) => {
       console.error('Error:', error);
       return {
@@ -398,8 +402,11 @@ export const getPlantExtractionsByPlantPart = (
     method: 'POST',
   })
     .then((response) => response.json())
-    .then((data) => data)
-    .catch((error) => {
+    .then((data) => {
+      console.log(`/plants/get-plant-extraction/${plantId}/${plantPart}`, data);
+
+      return data;
+    }).catch((error) => {
       console.error('Error:', error);
       return {
         status: false,
