@@ -194,7 +194,7 @@ const DataGridTopControls = ({
                     }
                     value={selectedFilters[gridFilter.id]?.value || null}
                     isClearable
-                    isSearchable={false}
+                    isSearchable={true}
                   />
                 </li>
               ) : (
