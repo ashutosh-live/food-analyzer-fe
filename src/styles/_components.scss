@@ -1,12 +1,12 @@
-.modal-dialog{
-    &.confirmation-modal{
+.modal-dialog {
+    &.confirmation-modal {
         float: left;
         width: 100%;
         padding: 0;
         max-width: 100%;
         margin: 0;
         height: 100%;
-        .modal-content{
+        .modal-content {
             border-radius: 20px;
             -webkit-border-radius: 20px;
             -moz-border-radius: 20px;
@@ -14,24 +14,24 @@
             margin-top: 120px;
             width: auto;
             margin: 120px auto 0;
-            .modal-header{
-                border:none;
-                padding:20px 22px 0;
-            }            
-            .modal-body{
-                .modal-messages{
-                    float:left;
-                    width:100%;      
-                    text-align:center;  
-                    label{
-                        float:left;
-                        width:100%;
-                        margin:0 0 35px;
-                        img{
-                            width:100px;
+            .modal-header {
+                border: none;
+                padding: 20px 22px 0;
+            }
+            .modal-body {
+                .modal-messages {
+                    float: left;
+                    width: 100%;
+                    text-align: center;
+                    label {
+                        float: left;
+                        width: 100%;
+                        margin: 0 0 35px;
+                        img {
+                            width: 100px;
                         }
-                    }    
-                    span{
+                    }
+                    span {
                         font-size: 28px;
                         font-weight: 400;
                         color: #707070;
@@ -39,15 +39,15 @@
                         padding: 0 100px;
                         box-sizing: border-box;
                         float: left;
-                        width: 100%;                
+                        width: 100%;
                     }
                 }
-            } 
-            .modal-footer{
-                justify-content: center; 
-                border:none;
-                padding:20px 40px 40px;
-                .btnSmall{
+            }
+            .modal-footer {
+                justify-content: center;
+                border: none;
+                padding: 20px 40px 40px;
+                .btnSmall {
                     color: #7FB541;
                     font-size: 1.3rem;
                     letter-spacing: 0;
@@ -60,19 +60,25 @@
                     border: 2px solid #7FB541;
                     border-radius: 35px;
                     min-width: 150px;
-                    &:hover, &.active{
-                        background:#7FB541;
-                        color:#fff;
+                    &:hover,
+                    &.active {
+                        background: #7FB541;
+                        color: #fff;
                     }
-                    &.active{
-                        &:focus{
-                            box-shadow:none;
-                            -webkit-box-shadow:none;
-                            -moz-box-shadow:none;
+                    &.active {
+                        &:focus {
+                            box-shadow: none;
+                            -webkit-box-shadow: none;
+                            -moz-box-shadow: none;
                         }
                     }
-                } 
+                }
             }
-        }                    
+        }
     }
+}
+
+.modal-95w {
+    width: 95%;
+    max-width: none !important;
 }

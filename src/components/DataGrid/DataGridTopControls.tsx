@@ -67,7 +67,6 @@ const DataGridTopControls = ({
       });
     }
   };
-
   return (
     <>
       <div className="filterContainer">
@@ -195,7 +194,7 @@ const DataGridTopControls = ({
                     }
                     value={selectedFilters[gridFilter.id]?.value || null}
                     isClearable
-                    isSearchable={false}
+                    isSearchable={true}
                   />
                 </li>
               ) : (
