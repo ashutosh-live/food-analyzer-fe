@@ -158,6 +158,18 @@ const PlantWrapper = () => {
         </div>
         <div className="row">
           <div className="additiveDetails-tabs">
+            <div className="radioBtn-Type">
+              <div className="radio">
+                <p>
+                  <input type="radio" name="radio-group" id="radio1" value="" />
+                  <label for="radio1">Mobile Apps</label>
+                </p>              
+                <p>
+                  <input type="radio" name="radio-group" id="radio2" value="" />
+                  <label for="radio2">Web Apps</label>
+                </p>                
+              </div>              
+            </div>
             <TabPaneGrid
               tabList={PLANT_DETAIL_TABS}
               activeTab="plantDetail"

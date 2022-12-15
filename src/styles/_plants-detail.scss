@@ -24,6 +24,9 @@
                 max-width: 322px;
                 float: left;
                 width: 100%;
+                @media screen and (max-width:480px) {
+                    max-width:200px;
+                }
                 .carousel.carousel-slider {
                     width: 100%!important;
                     height: 241px;
@@ -177,6 +180,7 @@
                 margin-top: 340px;
                 @media screen and (max-width: 991px) {
                     flex: 0 100%;
+                    margin-top:200px;
                 }
             }
             &.colBig {
