@@ -330,3 +330,22 @@ export const additiveFieldsLookup = () =>
 //   const data = require('../mock-data/bulkUploadAdditive.json');
 //   return { status: true, ...data };
 // };
+
+export const searchPlantsReplacementSuggestions = (
+  additiveId: number,
+  payload: any
+) =>
+  fetcher(`/plants/search-plant-replacement-suggestion/${additiveId}`, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });

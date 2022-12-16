@@ -1,14 +1,17 @@
 import { useCallback, useState } from 'react';
 import AsyncSelect from 'react-select/async';
 import { debounce } from 'underscore';
-import { useAppSelector } from '../../hooks';
-
+import { useAppDispatch, useAppSelector } from '../../hooks';
 import { getPlantReplacementSuggestions } from '../../services/additiveDetail';
 import SearchPlantReplacement from './SearchPlantReplacement';
 import { LookUp } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
 import DataGrid from '../DataGrid';
-import { ADDITIVE_REPLACEMENT_GRID_SETTINGS } from '../../utils/constants';
+import {
+  ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID_SETTINGS,
+  ADDITIVE_SUGGESION_FILTERS,
+} from '../../utils/constants';
+import { searchPlantsReplacementSuggestion } from '../../slices/additiveDetail';
 
 interface PlantReplacementProps {
   additiveId: number;
@@ -19,14 +22,24 @@ const PlantReplacement = ({
   additiveId,
   functionality,
 }: PlantReplacementProps) => {
+  const dispatch = useAppDispatch();
   const [plantId, setPlantId] = useState(0);
   const [plantName, setPlantName] = useState('');
   const [selectedValue, setSelectedValue] = useState('');
   const [extractionID, setExtractionID] = useState(0);
   const [plantFunctionalityId, setPlantFunctionalityId] = useState(0);
-  const { replacementGridData } = useAppSelector(
+  const { replacementSuggestions } = useAppSelector(
     (state) => state.additiveDetail
   );
+  const [showFilters, setShowFilters] = useState(false);
+  const [additiveSuggestionFilters, setAdditiveSuggestionFilters] = useState(
+    []
+  );
+
+  const handleFilterToggle = () => {
+    setShowFilters(!showFilters);
+  };
+
   const handleInputChange = (newValue: string) => {
     newValue.replace(/\W/g, '');
   };
@@ -52,34 +65,50 @@ const PlantReplacement = ({
     getPlantReplacementSuggestions(inputValue, functionalityId).then(
       (response) => response.data
     );
-  const formatOptionLabel = ({
-    label,
-    scientificName,
-  }: {
-    value: string;
-    label: string;
-    scientificName: string;
-  }) => (
-    <div className="css-searchText">
-      <div className="label-option">{label}</div>
-      {scientificName && (
-        <div className="css-scientificName-option">
-          Sciencetific Name - ({scientificName})
-        </div>
-      )}
-    </div>
-  );
+  // const formatOptionLabel = ({
+  //   label,
+  //   scientificName,
+  // }: {
+  //   value: string;
+  //   label: string;
+  //   scientificName: string;
+  // }) => (
+  //   <div className="css-searchText">
+  //     <div className="label-option">{label}</div>
+  //     {scientificName && (
+  //       <div className="css-scientificName-option">
+  //         Sciencetific Name - ({scientificName})
+  //       </div>
+  //     )}
+  //   </div>
+  // );
 
-  const handleRowClick = (rowItem: {
+  const handleSuggestionClick = (rowItem: {
     id: number | string;
     data: { plantName: { value: number; label: string } };
   }) => {
-    window.open(`/plants/${rowItem.data.plantName.value}`, '_blank');
+    setPlantId(+rowItem.data.plantName.value);
+    setPlantName(rowItem.data.plantName.label);
+    setExtractionID(0);
+    setPlantFunctionalityId(0);
   };
+
+  const handleFilterChange = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const e = event.currentTarget;
+    const updateFilters = {
+      ...additiveSuggestionFilters,
+      [e.name]: e.value,
+    };
+    setAdditiveSuggestionFilters(updateFilters);
+    dispatch(searchPlantsReplacementSuggestion(additiveId, updateFilters));
+  };
+  console.log(additiveSuggestionFilters);
   return (
     <div className="row">
       <div className="additivesContanier plantsParts-container">
-        <div className="plantReplacement-Block">
+        <div className="plantReplacement-Block addtiveFull-Bar">
           <div className="filterSection">
             <h2>Search Plant</h2>
             <div className="main-search">
@@ -120,8 +149,94 @@ const PlantReplacement = ({
                 />
               </button>
             </div>
+            <div className="filterBtn">
+              <button id="filterToggle" onClick={handleFilterToggle}>
+                <span>
+                  <ImageLoader className="imgFirst" name="Filter.svg" />
+                  <ImageLoader className="imghover" name="Filter-green.svg" />
+                </span>
+                <label>Filters</label>
+              </button>
+            </div>
+            {/* <div className="totalResults">
+              <span>136112 Results</span>
+            </div> */}
           </div>
+          {/* <div className="additive-Pagination-right-side">
+            <ul className="rightOption">
+              <li>
+                <a href="javascript:void(0);">
+                  <span>
+                    <img
+                      className="imgFirst"
+                      src="img/left-arrow-deactive.svg"
+                      alt=""
+                      title=""
+                    />
+                    <img
+                      className="imghover"
+                      src="img/left-arrow-active.svg"
+                      alt=""
+                      title=""
+                    />
+                  </span>
+                </a>
+                <span>1-50 results</span>
+                <a href="javascript:void(0);">
+                  <span>
+                    <img
+                      className="imgFirst"
+                      src="img/right-arrow-deactive.svg"
+                      alt=""
+                      title=""
+                    />
+                    <img
+                      className="imghover"
+                      src="img/right-arrow-active.svg"
+                      alt=""
+                      title=""
+                    />
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </div> */}
         </div>
+        {showFilters && (
+          <div className="additive-filter-listing">
+            <ul className="filterType">
+              {ADDITIVE_SUGGESION_FILTERS.map((filter, KEY) => {
+                return (
+                  <li key={KEY}>
+                    <label>{filter.label}</label>
+                    <input
+                      type="text"
+                      name={filter.id}
+                      value={additiveSuggestionFilters[filter.id] || ''}
+                      onChange={(e) => handleFilterChange(e)}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+
+        <div className="subHeading">
+          <h2>Replacements Suggestions</h2>
+        </div>
+        <DataGrid
+          dataGridSettings={{
+            ...ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID_SETTINGS,
+            limit: 3,
+            showResult: false,
+          }}
+          gridData={{
+            ...replacementSuggestions,
+            totalResultCount: 3,
+          }}
+          onRowClick={handleSuggestionClick}
+        />
         {plantId > 0 && (
           <SearchPlantReplacement
             additiveId={additiveId}
@@ -136,21 +251,6 @@ const PlantReplacement = ({
             setPlantFunctionalityId={setPlantFunctionalityId}
           />
         )}
-        <div className="subHeading">
-          <h2>Prior Replacements</h2>
-        </div>
-        <DataGrid
-          dataGridSettings={{
-            ...ADDITIVE_REPLACEMENT_GRID_SETTINGS,
-            limit: replacementGridData.totalResultCount,
-            showResult: false,
-          }}
-          gridData={{
-            ...replacementGridData,
-            totalResultCount: replacementGridData.totalResultCount,
-          }}
-          onRowClick={handleRowClick}
-        />
       </div>
     </div>
   );

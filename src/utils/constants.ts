@@ -22,6 +22,17 @@ import PlantPropertiesForm from '../components/Plant/PlantPropertiesForm';
 import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesForm';
 import PlantDetail from '../components/Plant/PlantDetail';
 
+import PhForm from "../modules/labValidation/components/PhForm";
+import BulkDensityForm from '../modules/labValidation/components/BulkDensityForm';
+import WhcForm from '../modules/labValidation/components/WhcForm';
+import OhcForm from '../modules/labValidation/components/OhcForm';
+import FcForm from '../modules/labValidation/components/FcForm';
+import FsForm from '../modules/labValidation/components/FsForm';
+import LgcForm from '../modules/labValidation/components/LgcForm';
+import MoistureForm from '../modules/labValidation/components/MoistureForm';
+import DsgForm from '../modules/labValidation/components/DsgForm';
+import GeneralInfo from '../modules/labValidation/components/GeneralInfo';
+
 // APP TEXT
 // PAGES TITLE
 
@@ -50,7 +61,7 @@ export const TASK_STATUS = {
 export const MARK_COMPLETE_ALLOWED = [
   TASK_STATUS.Research_Pending,
   TASK_STATUS.Quality_Review_Pending,
-  TASK_STATUS.Supervisor_Review_Pending
+  TASK_STATUS.Supervisor_Review_Pending,
 ];
 export const TASK_EDIT_PERMISSION = [ROLES.admin, ROLES.supervisor];
 export const TASK_REWORK_PERMISSION = [ROLES.admin, ROLES.supervisor];
@@ -384,6 +395,127 @@ export const PLANT_TABS: TabPaneSettings = [
     COMPONENT: PlantPropertiesForm,
     PROPERTIES: TOXICITY_PROPERTIES,
   },
+];
+
+export const SAMPLES_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'samples-data-grid',
+  dataGridClass: 'samples-data-grid',
+  stylesMap: {
+    currentStatus_Completed: 'btn-complete',
+    currentStatus_Pending: 'btn-pending',
+    currentStatus_Unassigned: 'btn-unassigned',
+  },
+  gridHeaderMap: {
+    sampleNo: {
+      label: 'Sample No',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plantPart: {
+      label: 'Plant Part',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plantSubPart: {
+      label: 'Sub Part',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plantForm: {
+      label: 'Form',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    preparation: {
+      label: 'Preparation',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    ph: {
+      label: 'pH',
+      columnType: GRID_COLUMN_TYPE.TEXT
+    },
+    ohc: {
+      label: 'OHC',
+      columnType: GRID_COLUMN_TYPE.TEXT
+    },
+    dsg: {
+      label: 'DSG',
+      columnType: GRID_COLUMN_TYPE.TEXT
+    },
+    fc: {
+      label: 'FC',
+      columnType: GRID_COLUMN_TYPE.TEXT
+    },
+    fs: {
+      label: 'FS',
+      columnType: GRID_COLUMN_TYPE.TEXT
+    },
+    bd: {
+      label: 'BD',
+      columnType: GRID_COLUMN_TYPE.TEXT
+    },
+    whc: {
+      label: 'WHC',
+      columnType: GRID_COLUMN_TYPE.TEXT
+    },
+    lgc: {
+      label: 'LGC',
+      columnType: GRID_COLUMN_TYPE.TEXT
+    },
+    moisture: {
+      label: 'Moisture',
+      columnType: GRID_COLUMN_TYPE.TEXT
+    }
+  },
+  headerKeyList: ['sampleNo', 'plantPart', 'plantSubPart', 'plantForm', 'preparation', 'ph', 'ohc', 'dsg', 'fc', 'fs', 'bd', 'whc', 'lgc', 'moisture']
+};
+export const LAB_VALIDATION_TABS: TabPaneSettings = [
+  {
+    ID: 'general',
+    LABELS: ['General'],
+    COMPONENT: GeneralInfo,
+  },
+  {
+    ID: 'ph',
+    LABELS: ['pH'],
+    COMPONENT: PhForm,
+  },
+  {
+    ID: 'dsg',
+    LABELS: ['Density specific gravity %'],
+    COMPONENT: DsgForm,
+  },
+  {
+    ID: 'density',
+    LABELS: ['Density g/L'],
+    COMPONENT: BulkDensityForm,
+  },
+  {
+    ID: 'whc',
+    LABELS: ['WHC %'],
+    COMPONENT: WhcForm,
+  },
+  {
+    ID: 'ohc',
+    LABELS: ['OHC %'],
+    COMPONENT: OhcForm,
+  },
+  {
+    ID: 'fc',
+    LABELS: ['FC %'],
+    COMPONENT: FcForm,
+  },
+  {
+    ID: 'fs',
+    LABELS: ['FS %'],
+    COMPONENT: FsForm,
+  },
+  {
+    ID: 'lgc',
+    LABELS: ['LGC %'],
+    COMPONENT: LgcForm,
+  },
+  {
+    ID: 'moisture',
+    LABELS: ['Moisture %'],
+    COMPONENT: MoistureForm,
+  }
 ];
 
 // Additive Settings
@@ -1024,4 +1156,47 @@ export const BULK_EXT_ALLOWED = [
   'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   'application/vnd.ms-excel',
   'text/csv',
+];
+
+export const ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'additive-replacement-suggestion-grid',
+  dataGridClass: 'additive-replacement-suggestion-grid',
+  stylesMap: {
+    currentStatus_Completed: 'btn-complete',
+    currentStatus_Pending: 'btn-pending',
+    currentStatus_Unassigned: 'btn-unassigned',
+  },
+  gridHeaderMap: {
+    plantId: {
+      label: 'Plant ID',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plantName: {
+      label: 'Plant Name',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    functionalityName: {
+      label: 'Functionality',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plantPartName: {
+      label: 'Plant Part',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+  },
+  headerKeyList: ['plantId', 'plantName', 'functionalityName', 'plantPartName'],
+};
+export const ADDITIVE_SUGGESION_FILTERS = [
+  {
+    id: 'boilingPoint',
+    label: 'Boiling Point (degree C)',
+  },
+  {
+    id: 'phMaximumConcentration',
+    label: 'Ph Maximum Concentration',
+  },
+  {
+    id: 'meltingFreezingPoint',
+    label: 'Melting Freezing Point (degree C)',
+  },
 ];
