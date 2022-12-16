@@ -21,16 +21,16 @@ import {
 import PlantPropertiesForm from '../components/Plant/PlantPropertiesForm';
 import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesForm';
 import PlantDetail from '../components/Plant/PlantDetail';
-import PhForm from '../components/labValidation/PhForm';
-import BulkDensityForm from '../components/labValidation/BulkDensityForm';
-import WhcForm from '../components/labValidation/WhcForm';
-import OhcForm from '../components/labValidation/OhcForm';
-import FcForm from '../components/labValidation/FcForm';
-import FsForm from '../components/labValidation/FsForm';
-import LgcForm from '../components/labValidation/LgcForm';
-import MoistureForm from '../components/labValidation/MoistureForm';
-import DsgForm from '../components/labValidation/DsgForm';
-import GeneralInfo from '../components/labValidation/GeneralInfo';
+import PhForm from '../components/LabValidation/PhForm';
+import BulkDensityForm from '../components/LabValidation/BulkDensityForm';
+import WhcForm from '../components/LabValidation/WhcForm';
+import OhcForm from '../components/LabValidation/OhcForm';
+import FcForm from '../components/LabValidation/FcForm';
+import FsForm from '../components/LabValidation/FsForm';
+import LgcForm from '../components/LabValidation/LgcForm';
+import MoistureForm from '../components/LabValidation/MoistureForm';
+import DsgForm from '../components/LabValidation/DsgForm';
+import GeneralInfo from '../components/LabValidation/GeneralInfo';
 
 // APP TEXT
 // PAGES TITLE

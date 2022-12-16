@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import Select from 'react-select';
 
-import DataGrid from '../../components/DataGrid';
-import ImageLoader from '../../components/ImageLoader';
+import DataGrid from '../DataGrid';
+import ImageLoader from '../ImageLoader';
 import {
   GridCell,
   GridRow,
@@ -25,7 +25,7 @@ import {
   PLANT_PART_EXCLUDE_IDS,
   SAMPLES_GRID_SETTINGS,
 } from '../../utils/constants';
-import ConfirmModal from '../../components/ConfirmModal';
+import ConfirmModal from '../ConfirmModal';
 import { PLANT_MSG } from '../../utils/messages';
 import Modal from 'react-bootstrap/Modal';
 import SamplesLabValidationModalTabs from './SamplesLabValidationModalTabs';
