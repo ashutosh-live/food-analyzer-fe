@@ -3,7 +3,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as PlantDetailService from '../services/plantDetail';
 
-import * as LabSampleValidationService from '../modules/labValidation/services/labSampleValidationService'
+import * as LabSampleValidationService from '../services/labSampleValidationService';
 
 import {
   SERVICE_STATUS,
@@ -16,12 +16,14 @@ import {
   PlantPartLookUp,
 } from '../utils/types';
 import { toastNotifySucess, toastNotifyError } from './toast';
-<<<<<<< HEAD
-import { PLANT_FORM_EXCLUDE_IDS, PLANT_PART_EXCLUDE_IDS } from '../utils/constants';
-=======
-import { PLANT_PART_EXCLUDE_IDS } from '../utils/constants';
-import { AddLabSampleType, UpdateLabSampleType } from '../modules/labValidation/types/types';
->>>>>>> cedf028c9bdc4b2b592fdec972bcc38e909e11a4
+import {
+  PLANT_FORM_EXCLUDE_IDS,
+  PLANT_PART_EXCLUDE_IDS,
+} from '../utils/constants';
+import {
+  AddLabSampleType,
+  UpdateLabSampleType,
+} from '../modules/labValidation/types/types';
 
 // Define a type for the slice state
 interface PlantDetail {
@@ -405,7 +407,7 @@ export const {
   bulkUploadPlantFailed,
   bulkUploadPlantSucceeded,
   getlabSamplesFailed,
-  getLabSamplesSucceeded
+  getLabSamplesSucceeded,
 } = plantDetailSlice.actions;
 
 export const savePlantExtraction =
@@ -414,21 +416,21 @@ export const savePlantExtraction =
     plantId: number,
     callback: VoidFunction
   ) =>
-    async (dispatch: AppDispatch) => {
-      dispatch(inProgress());
-      extractionFormData.plantId = plantId;
-      const response = await PlantDetailService.savePlantExtraction(
-        extractionFormData
-      );
-      if (!response.status) {
-        dispatch(failed(response.message));
-        dispatch(toastNotifyError(response.message));
-      } else {
-        dispatch(succeeded(response.message));
-        callback();
-        dispatch(toastNotifySucess(response.message));
-      }
-    };
+  async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    extractionFormData.plantId = plantId;
+    const response = await PlantDetailService.savePlantExtraction(
+      extractionFormData
+    );
+    if (!response.status) {
+      dispatch(failed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(succeeded(response.message));
+      callback();
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
 
 export const getPlantFormsLookUp = () => async (dispatch: AppDispatch) => {
   const response = await PlantDetailService.getPlantFormsLookUp();
@@ -465,18 +467,18 @@ export const getPlantData =
   };
 export const getPlantName =
   (plantId: number, callback: VoidFunction) =>
-    async (dispatch: AppDispatch) => {
-      dispatch(getPlantDataInProgress());
-      const response = await PlantDetailService.getPlantDetail(plantId);
-      if (!response.status) {
-        dispatch(
-          getPlantDataFailed({ errorMsg: response.code, data: response.message })
-        );
-      } else {
-        dispatch(getPlantNameSucceeded(response.data));
-        callback();
-      }
-    };
+  async (dispatch: AppDispatch) => {
+    dispatch(getPlantDataInProgress());
+    const response = await PlantDetailService.getPlantDetail(plantId);
+    if (!response.status) {
+      dispatch(
+        getPlantDataFailed({ errorMsg: response.code, data: response.message })
+      );
+    } else {
+      dispatch(getPlantNameSucceeded(response.data));
+      callback();
+    }
+  };
 
 // Get Plant Extractions
 export const getPlantExtractions =
@@ -518,25 +520,25 @@ export const savePlantData =
 
 export const savePlantImages =
   (uploadPlantImages: FormData, plantId: number, callback: VoidFunction) =>
-    async (dispatch: AppDispatch) => {
-      const response = await PlantDetailService.savePlantImages(
-        uploadPlantImages,
-        plantId
-      );
-      if (!response.status) {
-        dispatch(uploadPlantImagesFailed(response.message));
-      } else {
-        // TODO: After node change, this should be removed
-        const updatedImages = response.data?.map((plantImage) => ({
-          ...plantImage,
-          imageId: plantImage.plantImageId,
-        }));
+  async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.savePlantImages(
+      uploadPlantImages,
+      plantId
+    );
+    if (!response.status) {
+      dispatch(uploadPlantImagesFailed(response.message));
+    } else {
+      // TODO: After node change, this should be removed
+      const updatedImages = response.data?.map((plantImage) => ({
+        ...plantImage,
+        imageId: plantImage.plantImageId,
+      }));
 
-        dispatch(uploadPlantImagesSucceeded(updatedImages));
-        dispatch(toastNotifySucess(response.message));
-      }
-      callback && callback();
-    };
+      dispatch(uploadPlantImagesSucceeded(updatedImages));
+      dispatch(toastNotifySucess(response.message));
+    }
+    callback && callback();
+  };
 
 export const getLookUp = () => async (dispatch: AppDispatch) => {
   const response = await PlantDetailService.getLookUp();
@@ -572,21 +574,21 @@ export const savePlantFuncationlity =
     plantId: number,
     callback: VoidFunction
   ) =>
-    async (dispatch: AppDispatch) => {
-      dispatch(inProgress());
-      functionalityFormData.plantId = plantId;
-      const response = await PlantDetailService.savePlantFunctionality(
-        functionalityFormData
-      );
-      if (!response.status) {
-        dispatch(savePlantFuncationlityFailed(response.message));
-        dispatch(toastNotifyError(response.message));
-      } else {
-        dispatch(savePlantFuncationlitySucceeded());
-        callback();
-        dispatch(toastNotifySucess(response.message));
-      }
-    };
+  async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    functionalityFormData.plantId = plantId;
+    const response = await PlantDetailService.savePlantFunctionality(
+      functionalityFormData
+    );
+    if (!response.status) {
+      dispatch(savePlantFuncationlityFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(savePlantFuncationlitySucceeded());
+      callback();
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
 
 export const updatePlantExtraction =
   (
@@ -594,86 +596,86 @@ export const updatePlantExtraction =
     plantExtractionId: number,
     callback: VoidFunction
   ) =>
-    async (dispatch: AppDispatch) => {
-      dispatch(inProgress());
-      const response = await PlantDetailService.updatePlantExtraction(
-        extractionFormData,
-        plantExtractionId
-      );
-      if (!response.status) {
-        dispatch(updatePlantExtractionFailed(response.message));
-        dispatch(toastNotifyError(response.message));
-      } else {
-        dispatch(succeeded(response.message));
-        dispatch(updatePlantExtractionSucceeded(response.message));
-        callback();
-        dispatch(toastNotifySucess(response.message));
-      }
-    };
+  async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const response = await PlantDetailService.updatePlantExtraction(
+      extractionFormData,
+      plantExtractionId
+    );
+    if (!response.status) {
+      dispatch(updatePlantExtractionFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(succeeded(response.message));
+      dispatch(updatePlantExtractionSucceeded(response.message));
+      callback();
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
 export const updatePlantFuncationlity =
   (
     functionalityFormData: PlantFunctionality,
     plantFunctionalityId: number,
     callback: VoidFunction
   ) =>
-    async (dispatch: AppDispatch) => {
-      dispatch(inProgress());
-      if (!functionalityFormData.source) {
-        functionalityFormData.source = 0;
-      }
-      const response = await PlantDetailService.updatePlantFunctionality(
-        functionalityFormData,
-        plantFunctionalityId
-      );
-      if (!response.status) {
-        dispatch(updatePlantFunctionalityFailed(response.message));
-        dispatch(toastNotifyError(response.message));
-      } else {
-        //dispatch(updatePlantDataSucceeded());
-        dispatch(updatePlantFunctionalitySucceeded());
-        callback();
-        dispatch(toastNotifySucess(response.message));
-      }
-    };
+  async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    if (!functionalityFormData.source) {
+      functionalityFormData.source = 0;
+    }
+    const response = await PlantDetailService.updatePlantFunctionality(
+      functionalityFormData,
+      plantFunctionalityId
+    );
+    if (!response.status) {
+      dispatch(updatePlantFunctionalityFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      //dispatch(updatePlantDataSucceeded());
+      dispatch(updatePlantFunctionalitySucceeded());
+      callback();
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
 export const getTabPropsValues =
   (tabId: string, plantId: number, plantExtractionId: number) =>
-    async (dispatch: AppDispatch) => {
-      const params = {
-        physicoChemical: false,
-        organoleptic: false,
-        nutrional: false,
-        toxicology: false,
-        sustainability: false,
-        ayurveda: false,
-      };
-
-      params[tabId as keyof typeof params] = true;
-
-      const response = await PlantDetailService.getPlantProperties(
-        plantId,
-        plantExtractionId,
-        params
-      );
-      if (!response.status) {
-        dispatch(getPropsValueFailed(response.message));
-      } else {
-        dispatch(getPropsValueSucceeded(response.data));
-      }
+  async (dispatch: AppDispatch) => {
+    const params = {
+      physicoChemical: false,
+      organoleptic: false,
+      nutrional: false,
+      toxicology: false,
+      sustainability: false,
+      ayurveda: false,
     };
+
+    params[tabId as keyof typeof params] = true;
+
+    const response = await PlantDetailService.getPlantProperties(
+      plantId,
+      plantExtractionId,
+      params
+    );
+    if (!response.status) {
+      dispatch(getPropsValueFailed(response.message));
+    } else {
+      dispatch(getPropsValueSucceeded(response.data));
+    }
+  };
 
 export const deletePlantImage =
   (imageId: number, callback: VoidFunction) =>
-    async (dispatch: AppDispatch) => {
-      const response = await PlantDetailService.deletePlantImage(imageId);
-      if (!response.status) {
-        dispatch(deletePlantImagesFailed(response.message));
-        dispatch(toastNotifyError(response.message));
-      } else {
-        dispatch(deletePlantImagesSucceeded(imageId));
-        callback();
-        dispatch(toastNotifySucess(response.message));
-      }
-    };
+  async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.deletePlantImage(imageId);
+    if (!response.status) {
+      dispatch(deletePlantImagesFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(deletePlantImagesSucceeded(imageId));
+      callback();
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
 
 export const setDefaultPlantImage =
   (
@@ -682,20 +684,20 @@ export const setDefaultPlantImage =
     updatedSliderImages: ImageData[],
     callback: VoidFunction
   ) =>
-    async (dispatch: AppDispatch) => {
-      const response = await PlantDetailService.setDefaultPlantImage(
-        plantId,
-        imageId
-      );
-      if (!response.status) {
-        dispatch(setDefaultImageFailed(response.message));
-        dispatch(toastNotifyError(response.message));
-      } else {
-        dispatch(setDefaultImageSucceeded(updatedSliderImages));
-        callback();
-        dispatch(toastNotifySucess(response.message));
-      }
-    };
+  async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.setDefaultPlantImage(
+      plantId,
+      imageId
+    );
+    if (!response.status) {
+      dispatch(setDefaultImageFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(setDefaultImageSucceeded(updatedSliderImages));
+      callback();
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
 
 export const updatePlantProp =
   (
@@ -706,40 +708,40 @@ export const updatePlantProp =
     propertyValue: string | number,
     callback: VoidFunction
   ) =>
-    async (dispatch: AppDispatch) => {
-      dispatch(updatePlantPropertyInProgress());
-      if (propertyType === 'sustainability' || propertyType === 'ayurveda') {
-        const response =
-          await PlantDetailService.updateSustainabilityAyurvedaProp(
-            propertyType,
-            plantId,
-            propertyName,
-            propertyValue
-          );
-        if (!response.status) {
-          dispatch(updatePlantPropertyFailed(response.message));
-          dispatch(toastNotifyError(response.message, response.data));
-        } else {
-          dispatch(updatePlantPropertySucceeded());
-          callback();
-        }
-      } else {
-        const response = await PlantDetailService.updatePlantProp(
+  async (dispatch: AppDispatch) => {
+    dispatch(updatePlantPropertyInProgress());
+    if (propertyType === 'sustainability' || propertyType === 'ayurveda') {
+      const response =
+        await PlantDetailService.updateSustainabilityAyurvedaProp(
           propertyType,
           plantId,
-          plantExtractionId,
           propertyName,
           propertyValue
         );
-        if (!response.status) {
-          dispatch(updatePlantPropertyFailed(response.message));
-          dispatch(toastNotifyError(response.message, response.data));
-        } else {
-          dispatch(updatePlantPropertySucceeded());
-          callback();
-        }
+      if (!response.status) {
+        dispatch(updatePlantPropertyFailed(response.message));
+        dispatch(toastNotifyError(response.message, response.data));
+      } else {
+        dispatch(updatePlantPropertySucceeded());
+        callback();
       }
-    };
+    } else {
+      const response = await PlantDetailService.updatePlantProp(
+        propertyType,
+        plantId,
+        plantExtractionId,
+        propertyName,
+        propertyValue
+      );
+      if (!response.status) {
+        dispatch(updatePlantPropertyFailed(response.message));
+        dispatch(toastNotifyError(response.message, response.data));
+      } else {
+        dispatch(updatePlantPropertySucceeded());
+        callback();
+      }
+    }
+  };
 
 export const updatePlantStatus =
   (plantId: number) => async (dispatch: AppDispatch) => {
@@ -820,23 +822,25 @@ export const bulkUploadPlant =
 
 export const bulkUploadPlantJson =
   (plantJsonData: any, callback: VoidFunction) =>
-    async (dispatch: AppDispatch) => {
-      const response = await PlantDetailService.bulkUploadPlantJson(
-        plantJsonData
-      );
-      if (!response.status) {
-        dispatch(bulkUploadPlantFailed(response.message));
-        dispatch(toastNotifyError(response.message));
-      } else {
-        dispatch(toastNotifySucess(response.message));
-      }
-      callback && callback(response);
-    };
+  async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.bulkUploadPlantJson(
+      plantJsonData
+    );
+    if (!response.status) {
+      dispatch(bulkUploadPlantFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(toastNotifySucess(response.message));
+    }
+    callback && callback(response);
+  };
 
 // Get Plant Extractions
 export const getLabSamplesByPlantId =
   (plantId: number) => async (dispatch: AppDispatch) => {
-    const response = await LabSampleValidationService.getLabSamplesByPlantId(plantId);
+    const response = await LabSampleValidationService.getLabSamplesByPlantId(
+      plantId
+    );
     if (!response.status) {
       dispatch(getlabSamplesFailed(response.message));
     } else {
@@ -850,41 +854,41 @@ export const createLabSample =
     plantId: number,
     callback: VoidFunction
   ) =>
-    async (dispatch: AppDispatch) => {
-      console.log("createLabSample");
+  async (dispatch: AppDispatch) => {
+    console.log('createLabSample');
 
-      dispatch(inProgress());
-      labSampleFormData.plantId = plantId;
-      const response = await LabSampleValidationService.addLabSample(labSampleFormData);
-      if (!response.status) {
-        dispatch(failed(response.message));
-        dispatch(toastNotifyError(response.message));
-      } else {
-        dispatch(succeeded(response.message));
-        callback();
-        dispatch(toastNotifySucess(response.message));
-      }
-    };
+    dispatch(inProgress());
+    labSampleFormData.plantId = plantId;
+    const response = await LabSampleValidationService.addLabSample(
+      labSampleFormData
+    );
+    if (!response.status) {
+      dispatch(failed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(succeeded(response.message));
+      callback();
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
 
 export const updateLabSample =
-  (
-    labSampleFormData: UpdateLabSampleType,
-    callback: VoidFunction
-  ) =>
-    async (dispatch: AppDispatch) => {
-      console.log("updateLabSample");
+  (labSampleFormData: UpdateLabSampleType, callback: VoidFunction) =>
+  async (dispatch: AppDispatch) => {
+    console.log('updateLabSample');
 
-      dispatch(inProgress());
-      const response = await LabSampleValidationService.updateLabSample(labSampleFormData);
-      if (!response.status) {
-        dispatch(failed(response.message));
-        dispatch(toastNotifyError(response.message));
-      } else {
-        dispatch(succeeded(response.message));
-        callback();
-        dispatch(toastNotifySucess(response.message));
-      }
-    };
-
+    dispatch(inProgress());
+    const response = await LabSampleValidationService.updateLabSample(
+      labSampleFormData
+    );
+    if (!response.status) {
+      dispatch(failed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(succeeded(response.message));
+      callback();
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
 
 export default plantDetailSlice.reducer;
