@@ -14,16 +14,14 @@ import {
   GridData,
   LookUp,
   PlantPartLookUp,
+  AddLabSampleType,
+  UpdateLabSampleType,
 } from '../utils/types';
 import { toastNotifySucess, toastNotifyError } from './toast';
 import {
   PLANT_FORM_EXCLUDE_IDS,
   PLANT_PART_EXCLUDE_IDS,
 } from '../utils/constants';
-import {
-  AddLabSampleType,
-  UpdateLabSampleType,
-} from '../modules/labValidation/types/types';
 
 // Define a type for the slice state
 interface PlantDetail {
@@ -875,8 +873,6 @@ export const createLabSample =
 export const updateLabSample =
   (labSampleFormData: UpdateLabSampleType, callback: VoidFunction) =>
   async (dispatch: AppDispatch) => {
-    console.log('updateLabSample');
-
     dispatch(inProgress());
     const response = await LabSampleValidationService.updateLabSample(
       labSampleFormData
@@ -890,5 +886,22 @@ export const updateLabSample =
       dispatch(toastNotifySucess(response.message));
     }
   };
-
+export const updateIsOriginal =
+  (plantId: number, isOriginal: string, scientificName: string | undefined) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const response = await PlantDetailService.markPlantAsOriginal(
+      plantId,
+      isOriginal,
+      scientificName
+    );
+    if (!response.status) {
+      dispatch(failed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      console.log(response);
+      dispatch(succeeded(response.message));
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
 export default plantDetailSlice.reducer;

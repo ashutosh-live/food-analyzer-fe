@@ -2,6 +2,79 @@
     float:left;
     margin-bottom:0px;		
     width:100%;   
+    position: relative;
+    .radioBtn-Type{
+        margin-top: 0;
+        text-align: center;
+        position: absolute;
+        right:15px;
+        width: auto;
+        top:15px;   
+        @media screen and (max-width:480px) {
+            top:-30px;   
+        }     
+        .radio{  
+            display: inline-block;              
+            p{
+                display:inline-block; 
+                margin-right:20px;                 
+                &:last-child{
+                    margin-right:0px; 
+                }
+            }    
+            label{
+                display: inline-block; 
+                position: relative;                               
+                font-size: 16px;                      
+                font-weight:600;
+                color: #69778B; 
+                line-height: 25px; 
+                margin: 0;    
+                cursor:pointer;            
+                &:before{
+                    content: "";
+                    display: inline-block;                   
+                    width:24px;
+                    height:24px;                                  
+                    border:2px solid #73788e;
+                    background-color: #fff;    
+                    border-radius:100%;
+                    -webkit-border-radius:100%;              
+                    -moz-border-radius:100%;              
+                    float: left;
+                    margin-right:7px;
+                    cursor: pointer;
+                }
+                &:after{               
+                    display: inline-block;                  
+                    width:24px;
+                    line-height: 23px; 
+                    cursor: pointer;
+                    height:24px; 
+                    float: left;                  
+                    border:2px solid #73788e;
+                    margin-right:7px;
+                    border-radius:100%;
+                    -webkit-border-radius:100%;              
+                    -moz-border-radius:100%;                        
+                }  
+            }      
+            input[type="radio"]{
+                opacity: 0;
+                display: none;                
+            }
+            input[type="radio"]:checked + label::after{
+                background:#6EB724 url(assets/images/tick-white.svg) no-repeat;
+                content:"";                   
+                border-color:#6EB724;  
+                background-position: center;
+                background-size: 16px;
+            }
+            input[type="radio"]:checked + label::before {
+              display:none;    
+            }
+        }    
+    }            
     .plantsTabs{
         float: left;
         width: 100%;
