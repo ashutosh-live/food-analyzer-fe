@@ -1,0 +1,180 @@
+import { useEffect, useState } from 'react';
+
+import { Tabs, Tab } from 'react-bootstrap';
+import PhForm from './PhForm';
+import GeneralInfo from './GeneralInfo';
+import DsgForm from './DsgForm';
+import BulkDensityForm from './BulkDensityForm';
+import WhcForm from './WhcForm';
+import OhcForm from './OhcForm';
+import FcForm from './FcForm';
+import FsForm from './FsForm';
+import LgcForm from './LgcForm';
+import MoistureForm from './MoistureForm';
+import {
+  PhType,
+  ValidationInfoModalDataType,
+  LabSampleType,
+  OhcType,
+  FcType,
+  FsType,
+  WhcType,
+  MoistureType,
+  LgcType,
+  BulkDensityType,
+} from '../../utils/types';
+
+interface SamplePropertiesProps {
+  validationInfo: ValidationInfoModalDataType;
+  callback: any;
+}
+
+const SamplesLabValidationModalTabs = ({
+  validationInfo,
+  callback,
+}: SamplePropertiesProps) => {
+  const [validationInfoFinal, setValidationInfoFinal] =
+    useState(validationInfo);
+  const [labSampleEntry, setlabSampleEntry] = useState<LabSampleType>();
+  const [phEntry, setPhEntry] = useState<PhType>();
+  const [ohcEntry, setOhcEntry] = useState<OhcType>();
+  const [dsgEntry, setDsgEntry] = useState<DsgType>();
+  const [fcEntry, setFcEntry] = useState<FcType>();
+  const [fsEntry, setFsEntry] = useState<FsType>();
+  const [whcEntry, setWhcEntry] = useState<WhcType>();
+  const [moistureEntry, setMoistureEntry] = useState<MoistureType>();
+  const [lgcEntry, setLgcEntry] = useState<LgcType>();
+  const [densityEntry, setDensityEntry] = useState<BulkDensityType>();
+
+  useEffect(() => {
+    setlabSampleEntry(validationInfo?.labSample);
+    setPhEntry(validationInfo?.observationInputs?.ph);
+    setDsgEntry(validationInfo?.observationInputs?.dsg);
+    setOhcEntry(validationInfo?.observationInputs?.ohc);
+    setFcEntry(validationInfo?.observationInputs?.fc);
+    setFsEntry(validationInfo?.observationInputs?.fs);
+    setDensityEntry(validationInfo?.observationInputs?.bd);
+    setWhcEntry(validationInfo?.observationInputs?.whc);
+    setLgcEntry(validationInfo?.observationInputs?.lgc);
+    setMoistureEntry(validationInfo?.observationInputs?.moisture);
+
+    setValidationInfoFinal(validationInfo);
+  }, [validationInfo]);
+
+  useEffect(() => {}, [validationInfoFinal]);
+
+  const updateGeneralInfo = (labSample: LabSampleType) => {
+    validationInfoFinal.labSample = { ...labSample };
+    setValidationInfoFinal(validationInfoFinal);
+    callback(validationInfoFinal);
+  };
+
+  const updatePhInfo = (phInfo: PhType) => {
+    validationInfoFinal.observationInputs.ph = { ...phInfo };
+    setValidationInfoFinal(validationInfoFinal);
+    callback(validationInfoFinal);
+  };
+
+  const updateDsgInfo = (dsgInfo: DsgType) => {
+    validationInfoFinal.observationInputs.dsg = { ...dsgInfo };
+    setValidationInfoFinal(validationInfoFinal);
+    callback(validationInfoFinal);
+  };
+
+  const updateOhcInfo = (ohcInfo: OhcType) => {
+    validationInfoFinal.observationInputs.ohc = { ...ohcInfo };
+    setValidationInfoFinal(validationInfoFinal);
+    callback(validationInfoFinal);
+  };
+
+  const updateFcInfo = (fcInfo: FcType) => {
+    validationInfoFinal.observationInputs.fc = { ...fcInfo };
+    setValidationInfoFinal(validationInfoFinal);
+    callback(validationInfoFinal);
+  };
+
+  const updateFsInfo = (fsInfo: FsType) => {
+    validationInfoFinal.observationInputs.fs = { ...fsInfo };
+    setValidationInfoFinal(validationInfoFinal);
+    callback(validationInfoFinal);
+  };
+
+  const updateDensityInfo = (densityInfo: BulkDensityType) => {
+    validationInfoFinal.observationInputs.bd = { ...densityInfo };
+    setValidationInfoFinal(validationInfoFinal);
+    callback(validationInfoFinal);
+  };
+
+  const updateWhcInfo = (whcInfo: WhcType) => {
+    validationInfoFinal.observationInputs.whc = { ...whcInfo };
+    setValidationInfoFinal(validationInfoFinal);
+    callback(validationInfoFinal);
+  };
+
+  const updateLgcInfo = (lgcInfo: LgcType) => {
+    validationInfoFinal.observationInputs.lgc = { ...lgcInfo };
+    setValidationInfoFinal(validationInfoFinal);
+    callback(validationInfoFinal);
+  };
+
+  const updateMoistureInfo = (moistureInfo: MoistureType) => {
+    validationInfoFinal.observationInputs.moisture = { ...moistureInfo };
+    setValidationInfoFinal(validationInfoFinal);
+    callback(validationInfoFinal);
+  };
+
+  return (
+    <div className="plantsTabs-container" style={{ margin: 0, padding: 0 }}>
+      <div className="plantsTabs">
+        <Tabs defaultActiveKey="general">
+          <Tab eventKey="general" title="General Info">
+            {labSampleEntry && (
+              <GeneralInfo
+                labSampleItem={labSampleEntry}
+                updateFunc={updateGeneralInfo}
+              />
+            )}
+          </Tab>
+          <Tab eventKey="ph" title="pH">
+            {phEntry && <PhForm ph={phEntry} updateFunc={updatePhInfo} />}
+          </Tab>
+          <Tab eventKey="ohc" title="OHC">
+            {ohcEntry && <OhcForm ohc={ohcEntry} updateFunc={updateOhcInfo} />}
+          </Tab>
+          <Tab eventKey="dsg" title="DSG">
+            {dsgEntry && <DsgForm dsg={dsgEntry} updateFunc={updateDsgInfo} />}
+          </Tab>
+          <Tab eventKey="fc" title="FC">
+            {fcEntry && <FcForm fc={fcEntry} updateFunc={updateFcInfo} />}
+          </Tab>
+          <Tab eventKey="fs" title="FS">
+            {fsEntry && <FsForm fs={fsEntry} updateFunc={updateFsInfo} />}
+          </Tab>
+          <Tab eventKey="density" title="BD">
+            {densityEntry && (
+              <BulkDensityForm
+                bd={densityEntry}
+                updateFunc={updateDensityInfo}
+              />
+            )}
+          </Tab>
+          <Tab eventKey="whc" title="WHC">
+            {whcEntry && <WhcForm whc={whcEntry} updateFunc={updateWhcInfo} />}
+          </Tab>
+          <Tab eventKey="lgc" title="LGC">
+            {lgcEntry && <LgcForm lgc={lgcEntry} updateFunc={updateLgcInfo} />}
+          </Tab>
+          <Tab eventKey="moisture" title="Moisture">
+            {moistureEntry && (
+              <MoistureForm
+                moisture={moistureEntry}
+                updateFunc={updateMoistureInfo}
+              />
+            )}
+          </Tab>
+        </Tabs>
+      </div>
+    </div>
+  );
+};
+export default SamplesLabValidationModalTabs;
