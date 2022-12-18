@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import _ from "underscore";
-import { BulkDensityType } from "../types/types";
+import { BulkDensityType } from "../../utils/labValidationTypes";
 
 type BulkDensityInfoProps = {
     bd: BulkDensityType,

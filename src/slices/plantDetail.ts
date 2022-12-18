@@ -3,7 +3,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as PlantDetailService from '../services/plantDetail';
 
-import * as LabSampleValidationService from '../modules/labValidation/services/labSampleValidationService'
+import * as LabSampleValidationService from '../services/labSampleValidationService'
 
 import {
   SERVICE_STATUS,
@@ -17,7 +17,7 @@ import {
 } from '../utils/types';
 import { toastNotifySucess, toastNotifyError } from './toast';
 import { PLANT_PART_EXCLUDE_IDS } from '../utils/constants';
-import { AddLabSampleType, UpdateLabSampleType } from '../modules/labValidation/types/types';
+import { AddLabSampleType, UpdateLabSampleType } from '../utils/labValidationTypes';
 
 // Define a type for the slice state
 interface PlantDetail {

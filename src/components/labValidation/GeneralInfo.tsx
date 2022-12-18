@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { useAppSelector } from "../../../hooks";
-import { GridCell, LookUp } from "../../../utils/types";
+import { useAppSelector } from "../../hooks";
+import { GridCell, LookUp } from "../../utils/types";
 import Select from 'react-select';
-import { PLANT_MSG } from "../../../utils/messages";
-import { LabSampleType, UpdateLabSampleType } from "../types/types";
+import { PLANT_MSG } from "../../utils/messages";
+import { LabSampleType, UpdateLabSampleType } from "../../utils/labValidationTypes";
 import _ from "underscore";
 
 type GeneralInfoProps = {

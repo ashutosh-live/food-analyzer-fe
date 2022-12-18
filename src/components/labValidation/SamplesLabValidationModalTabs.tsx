@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LAB_VALIDATION_TABS, PLANT_DETAIL_TABS, PLANT_TABS } from '../../../utils/constants';
 import { GridData } from '../../../utils/types';
-import TabPaneGrid from '../../../components/TabPaneGrid';
+import TabPaneGrid from '../../TabPaneGrid';
 import { Tabs, Tab } from 'react-bootstrap';
 import PhForm from './PhForm';
 import GeneralInfo from './GeneralInfo';

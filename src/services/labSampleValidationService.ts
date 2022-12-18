@@ -1,6 +1,6 @@
-import { fetcher } from '../../../services';
-import { TaskFormData } from '../../../utils/types';
-import { AddLabSampleType, UpdateLabSampleType } from '../types/types';
+import { fetcher } from '.';
+import { TaskFormData } from '../utils/types';
+import { AddLabSampleType, UpdateLabSampleType } from '../utils/labValidationTypes';
 
 export const getLabSamplesByPlantId = (plantId: number) =>
   fetcher(`/plants/get-lab-sample/${plantId}`, {

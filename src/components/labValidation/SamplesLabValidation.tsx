@@ -1,33 +1,33 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useAppDispatch, useAppSelector } from '../../../hooks';
+import { useAppDispatch, useAppSelector } from '../../hooks';
 import Select from 'react-select';
 
-import DataGrid from '../../../components/DataGrid';
-import ImageLoader from '../../../components/ImageLoader';
+import DataGrid from '../DataGrid';
+import ImageLoader from '../ImageLoader';
 import {
   GridCell,
   GridRow,
   GridData,
   SERVICE_STATUS,
   LookUp,
-} from '../../../utils/types';
+} from '../../utils/types';
 import {
   createLabSample,
   getLabSamplesByPlantId,
   updateLabSample
-} from '../../../slices/plantDetail';
+} from '../../slices/plantDetail';
 import {
   PLANT_FORM_EXCLUDE_IDS,
   PLANT_PART_EXCLUDE_IDS,
   SAMPLES_GRID_SETTINGS,
-} from '../../../utils/constants';
-import ConfirmModal from '../../../components/ConfirmModal';
-import { PLANT_MSG } from '../../../utils/messages';
+} from '../../utils/constants';
+import ConfirmModal from '../ConfirmModal';
+import { PLANT_MSG } from '../../utils/messages';
 import Modal from 'react-bootstrap/Modal';
 import SamplesLabValidationModalTabs from './SamplesLabValidationModalTabs';
 import { Button } from 'react-bootstrap';
-import { getSuppliers } from '../../../slices/suppliers';
+import { getSuppliers } from '../../slices/suppliers';
 import { LabSampleValidationApiResponseType, LabValidationResponseType, UpdateLabSampleType, ValidationInfoModalDataType } from '../types/types';
 
 interface SamplesLabValidationProp {
