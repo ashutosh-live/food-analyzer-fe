@@ -50,12 +50,6 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
   const [valueChange, setValueChange] = useState(false);
 
   useEffect(() => {
-    dispatch(getPlantData(plantId));
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [plantId]);
-
-  useEffect(() => {
     setPlantsFormData(getPlantFormData(plantsData));
   }, [plantsData]);
 
