@@ -46,8 +46,10 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
   const progressStatus = useAppSelector((state) => state.plantDetail.status);
   const extractRef = useRef<HTMLDivElement>(null);
 
-  const { plantPartsLookUp } = useAppSelector((state) => state.plantDetail);
-  const [plantFormLookUp, setPlantFormLookUp] = useState([]);
+  const { plantPartsLookUp, plantFormsLookUp } = useAppSelector(
+    (state) => state.plantDetail
+  );
+  //const [plantFormLookUp, setPlantFormLookUp] = useState([]);
   const [plantSubPartsLookUp, setPlantSubPartsLookUp] = useState([]);
   const [extractionFormData, setExtractionFormData] = useState(
     getEditExtractionFormData()
@@ -76,7 +78,7 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
     setPreparationError(false);
     setShowConfirmModel(false);
     setValueChange(false);
-    setPlantFormLookUp([]);
+    // setPlantFormLookUp([]);
   };
 
   const handleEditClick = (rowItem: GridRow) => {
@@ -88,10 +90,10 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
     const indexForPlantPart = plantPartsLookUp.find(
       (object) => object.value === rowItem.data.plantPart.value
     );
-    const plantPartForms =
-      typeof indexForPlantPart != 'undefined' ? indexForPlantPart.forms : [];
+    // const plantPartForms =
+    //   typeof indexForPlantPart != 'undefined' ? indexForPlantPart.forms : [];
 
-    setPlantFormLookUp(plantPartForms);
+    //setPlantFormLookUp(plantPartForms);
 
     const plantSubParts =
       typeof indexForPlantPart != 'undefined' ? indexForPlantPart.subParts : [];
@@ -113,12 +115,12 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
   ) => {
     if (selectID === 'plantPart') {
       setPlantPartError(false);
-      setPlantFormLookUp(selectedOption.forms);
+      //setPlantFormLookUp(selectedOption.forms);
       setPlantSubPartsLookUp(selectedOption.subParts);
       setExtractionFormData({
         ...extractionFormData,
         [selectID]: selectedOption.value,
-        ['plantForm']: '',
+        //['plantForm']: '',
         ['plantSubPart']: '',
       });
       setValueChange(true);
@@ -208,6 +210,7 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
     valueChange && setShowConfirmModel(true);
     !valueChange && handleToggle();
   };
+  //console.log(plantFormsLookUp);
   return (
     <>
       <div className="row" ref={extractRef}>
@@ -275,13 +278,13 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
                       <strong>
                         <Select
                           name="plantForm"
-                          options={plantFormLookUp}
+                          options={plantFormsLookUp}
                           onChange={(selectedOption) =>
                             handleSelectChange('plantForm', selectedOption)
                           }
                           value={
-                            plantFormLookUp &&
-                            plantFormLookUp.filter(
+                            plantFormsLookUp &&
+                            plantFormsLookUp.filter(
                               (obj) =>
                                 obj.value === extractionFormData.plantForm
                             )
