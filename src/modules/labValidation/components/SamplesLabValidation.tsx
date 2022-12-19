@@ -28,7 +28,7 @@ import Modal from 'react-bootstrap/Modal';
 import SamplesLabValidationModalTabs from './SamplesLabValidationModalTabs';
 import { Button } from 'react-bootstrap';
 import { getSuppliers } from '../../../slices/suppliers';
-import { LabSampleValidationApiResponseType, LabValidationResponseType, UpdateLabSampleType, ValidationInfoModalDataType } from '../types/types';
+import { LabSampleValidationApiResponseType, UpdateLabSampleType, ValidationInfoModalDataType } from '../types/types';
 
 interface SamplesLabValidationProp {
   plantId: number;
@@ -322,40 +322,32 @@ const SamplesLabValidation = ({ plantId, labSamples }: SamplesLabValidationProp)
     dispatch(getSuppliers());
   }, []);
 
-  //useEffect(() => {
-
-  //}, [selectedLabSampleData])
-
-  const updateValidationInfo = (validationInfoFinalObj: ValidationInfoModalDataType) => {
-    setValidationInfoModalDataFinal({ ...validationInfoFinalObj });
-  }
-
-  const updateValidationInfoModalData = (labSampleData: LabSampleValidationApiResponseType) => {
-    console.log("updateValidationInfoModalData", labSampleData, validationInfoModalData);
-
-    validationInfoModalData.labSample = { ...labSampleData?.data?.labSampleInfo, labSampleId: labSampleData?.id }
-    validationInfoModalData.labValidationId = labSampleData?.data?.labValidation?.id
-    validationInfoModalData.observationInputs.bd = { ...labSampleData?.data?.labValidation?.observation_inputs?.bd };
-    validationInfoModalData.observationInputs.dsg = { ...labSampleData?.data?.labValidation?.observation_inputs?.dsg };
-    validationInfoModalData.observationInputs.fc = { ...labSampleData?.data?.labValidation?.observation_inputs?.fc };
-    validationInfoModalData.observationInputs.fs = { ...labSampleData?.data?.labValidation?.observation_inputs?.fs };
-    validationInfoModalData.observationInputs.lgc = { ...labSampleData?.data?.labValidation?.observation_inputs?.lgc };
-    validationInfoModalData.observationInputs.moisture = { ...labSampleData?.data?.labValidation?.observation_inputs?.moisture };
-    validationInfoModalData.observationInputs.ohc = { ...labSampleData?.data?.labValidation?.observation_inputs?.ohc };
-    validationInfoModalData.observationInputs.ph = { ...labSampleData?.data?.labValidation?.observation_inputs?.ph };
-    validationInfoModalData.observationInputs.whc = { ...labSampleData?.data?.labValidation?.observation_inputs?.whc };
+  useEffect(() => {
+    validationInfoModalData.labSample = { ...selectedLabSampleData?.data?.labSampleInfo, labSampleId: selectedLabSampleData?.id }
+    validationInfoModalData.labValidationId = selectedLabSampleData?.data?.labValidation?.id
+    validationInfoModalData.observationInputs.bd = { ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.bd };
+    validationInfoModalData.observationInputs.dsg = { ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.dsg };
+    validationInfoModalData.observationInputs.fc = { ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.fc };
+    validationInfoModalData.observationInputs.fs = { ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.fs };
+    validationInfoModalData.observationInputs.lgc = { ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.lgc };
+    validationInfoModalData.observationInputs.moisture = { ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.moisture };
+    validationInfoModalData.observationInputs.ohc = { ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.ohc };
+    validationInfoModalData.observationInputs.ph = { ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.ph };
+    validationInfoModalData.observationInputs.whc = { ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.whc };
 
     setValidationInfoModalData(validationInfoModalData);
+  }, [selectedLabSampleData])
+
+  let updateValidationInfo = (validationInfoFinalObj: ValidationInfoModalDataType) => {
+    setValidationInfoModalDataFinal({ ...validationInfoFinalObj });
   }
 
   const handleConfirmModal = () => {
     handleToggle();
   };
-
   const handleCancelModal = () => {
     setShowConfirmModel(false);
   };
-
   const handleToggle = () => {
     setShowAddLabSample(!showAddLabSample);
     setLabSampleFormData({});
@@ -370,9 +362,7 @@ const SamplesLabValidation = ({ plantId, labSamples }: SamplesLabValidationProp)
 
   const handleOpenSampleModel = (rowItem: GridRow) => {
     let selectedData = getLabSampleItem(labSamples.rowList, Number(rowItem.id));
-    updateValidationInfoModalData(selectedData);
-
-    //setSelectedLabSampleData(selectedData);
+    setSelectedLabSampleData(selectedData);
 
     const indexForPlantPart = plantPartsLookUp.find(
       (object) => object.value === rowItem.data.plantPart.value
