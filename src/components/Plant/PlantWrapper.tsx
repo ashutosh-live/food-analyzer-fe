@@ -15,7 +15,6 @@ import {
   getPlantName,
   updateReworkPending,
   getLabSamplesByPlantId,
-  getPlantData,
   updateIsOriginal,
   getPlantFormsLookUp,
 } from '../../slices/plantDetail';
@@ -51,14 +50,14 @@ const PlantWrapper = () => {
     plantName,
     plantCurrentStatus,
     labSamples,
+    isOriginal,
   } = useAppSelector((state) => state.plantDetail);
-
+  const [currentIsOriginal, setCurrentIsOriginal] = useState<string>('');
   useEffect(() => {
     (async () => {
       dispatch(showOverlay());
       await dispatch(
         getPlantName(plantId, () => {
-          dispatch(getPlantData(plantId));
           dispatch(getPlantFunctionalities(plantId));
           dispatch(getPlantExtractions(plantId));
           dispatch(hideOverlay());
@@ -73,6 +72,13 @@ const PlantWrapper = () => {
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
+
+  useEffect(() => {
+    console.log(isOriginal);
+    setCurrentIsOriginal(isOriginal);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [plantsData]);
+
   const authRoles = useAppSelector((state) => state.auth.authRolesLabel);
   const markComplete = () => {
     dispatch(updatePlantStatus(plantId));
@@ -96,6 +102,7 @@ const PlantWrapper = () => {
   };
 
   const handleIsOriginal = (value: string) => {
+    setCurrentIsOriginal(value);
     dispatch(updateIsOriginal(plantId, value, plantsData.scientificName));
   };
 
@@ -198,7 +205,7 @@ const PlantWrapper = () => {
                     id="isOriginal-1"
                     value="1"
                     onChange={() => handleIsOriginal('1')}
-                    checked={plantsData.isOriginal == 1}
+                    checked={currentIsOriginal == '1'}
                   />
                   <label htmlFor="isOriginal-1">Original</label>
                 </p>
@@ -209,7 +216,7 @@ const PlantWrapper = () => {
                     id="isOriginal-2"
                     value="0"
                     onChange={() => handleIsOriginal('0')}
-                    checked={plantsData.isOriginal == 0}
+                    checked={currentIsOriginal == '0'}
                   />
                   <label htmlFor="isOriginal-2">Duplicate</label>
                 </p>

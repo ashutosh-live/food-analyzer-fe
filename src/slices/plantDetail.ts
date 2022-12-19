@@ -44,6 +44,7 @@ interface PlantDetail {
   plantLog: GridData;
   updatePropertyStatus: SERVICE_STATUS;
   bulkUploadData: [];
+  isOriginal: string;
 }
 
 // Define the initial state using that type
@@ -66,6 +67,7 @@ const initialState: PlantDetail = {
   plantLog: {},
   updatePropertyStatus: SERVICE_STATUS.IDLE,
   bulkUploadData: [],
+  isOriginal: '',
 };
 
 export const plantDetailSlice = createSlice({
@@ -116,6 +118,8 @@ export const plantDetailSlice = createSlice({
     getPlantNameSucceeded: (state, action) => {
       state.plantName = action.payload.commonName;
       state.plantCurrentStatus = action.payload.currentStatus;
+      state.isOriginal = action.payload.isOriginal;
+      state.plantsData = action.payload;
       state.plantLog = {};
       state.status = SERVICE_STATUS.SUCCESS;
     },
@@ -126,6 +130,10 @@ export const plantDetailSlice = createSlice({
       state.plantLog = {};
       state.plantFunctionalities = {};
       state.plantExtractions = {};
+      state.plantName = '';
+      state.plantCurrentStatus = 0;
+      state.plantLog = {};
+      state.isOriginal = '';
       state.status = SERVICE_STATUS.INPROGRESS;
     },
     //plant data update
@@ -351,6 +359,16 @@ export const plantDetailSlice = createSlice({
       state.labSamples = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    //plant original/duplicate
+    updatePlantIsOriginalFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    updatePlantIsOriginalSucceeded: (state, action) => {
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+      state.isOriginal = action.payload.isOriginal;
+    },
   },
 });
 export const {
@@ -358,6 +376,8 @@ export const {
   inProgress,
   succeeded,
   failed,
+  updatePlantIsOriginalFailed,
+  updatePlantIsOriginalSucceeded,
   getPlantExtractionsFailed,
   getPlantExtractionsSucceeded,
   getPlantFormsLookUpFailed,
@@ -849,8 +869,6 @@ export const createLabSample =
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
-    console.log('createLabSample');
-
     dispatch(inProgress());
     labSampleFormData.plantId = plantId;
     const response = await LabSampleValidationService.addLabSample(
@@ -893,10 +911,9 @@ export const updateIsOriginal =
     );
     if (!response.status) {
       dispatch(failed(response.message));
-      dispatch(toastNotifyError(response.message));
+      dispatch(updatePlantIsOriginalFailed(response.message));
     } else {
-      console.log(response);
-      dispatch(succeeded(response.message));
+      dispatch(updatePlantIsOriginalSucceeded(response.message));
       dispatch(toastNotifySucess(response.message));
     }
   };

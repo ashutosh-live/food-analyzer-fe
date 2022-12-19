@@ -3,10 +3,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as suppliersService from '../services/suppliers';
 
-import {
-  SERVICE_STATUS,
-  LookUp,
-} from '../utils/types';
+import { SERVICE_STATUS, LookUp } from '../utils/types';
 
 // Define a type for the slice state
 interface SupplierDetail {
@@ -14,15 +11,14 @@ interface SupplierDetail {
   errorMsg: string;
   successMsg: string;
   status: SERVICE_STATUS;
-
 }
 
 // Define the initial state using that type
 const initialState: SupplierDetail = {
   status: SERVICE_STATUS.IDLE,
   suppliers: [],
-  errorMsg:'',
-  successMsg:''
+  errorMsg: '',
+  successMsg: '',
 };
 
 export const suppliersSlice = createSlice({
@@ -74,19 +70,17 @@ export const {
   succeeded,
   failed,
   getSuppliersFailed,
-  getSuppliersSucceeded
+  getSuppliersSucceeded,
 } = suppliersSlice.actions;
 
 // Get Suppliers
-export const getSuppliers =
-  () => async (dispatch: AppDispatch) => {
-    const response = await suppliersService.getSuppliers();
-    if (!response.status) {
-      dispatch(getSuppliersFailed(response.message));
-    } else {
-      dispatch(getSuppliersSucceeded(response.data));
-    }
-  };
-
+export const getSuppliers = () => async (dispatch: AppDispatch) => {
+  const response = await suppliersService.getSuppliers();
+  if (!response.status) {
+    dispatch(getSuppliersFailed(response.message));
+  } else {
+    dispatch(getSuppliersSucceeded(response.data));
+  }
+};
 
 export default suppliersSlice.reducer;
