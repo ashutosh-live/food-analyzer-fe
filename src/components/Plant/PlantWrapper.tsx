@@ -15,6 +15,8 @@ import {
   getPlantName,
   updateReworkPending,
   getLabSamplesByPlantId,
+  updateIsOriginal,
+  getPlantFormsLookUp,
 } from '../../slices/plantDetail';
 
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
@@ -40,6 +42,17 @@ const PlantWrapper = () => {
   const [isSaveBtnClick, setSaveBtnClick] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [currentModal, setCurrentModal] = useState('');
+  const {
+    plantsData,
+    plantFunctionalities,
+    plantExtractions,
+    errorMsg,
+    plantName,
+    plantCurrentStatus,
+    labSamples,
+    isOriginal,
+  } = useAppSelector((state) => state.plantDetail);
+  const [currentIsOriginal, setCurrentIsOriginal] = useState<string>('');
   useEffect(() => {
     (async () => {
       dispatch(showOverlay());
@@ -51,24 +64,20 @@ const PlantWrapper = () => {
           dispatch(getLookUp());
           dispatch(getPlantPartsLookUp());
           dispatch(getSourceLookUp());
-          // dispatch(getPlantFormsLookUp());
+          dispatch(getPlantFormsLookUp());
           dispatch(getLabSamplesByPlantId(plantId));
         })
       );
       dispatch(hideOverlay());
     })();
-
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
-  const {
-    plantsData,
-    plantFunctionalities,
-    plantExtractions,
-    errorMsg,
-    plantName,
-    plantCurrentStatus,
-    labSamples,
-  } = useAppSelector((state) => state.plantDetail);
+
+  useEffect(() => {
+    console.log(isOriginal);
+    setCurrentIsOriginal(isOriginal);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [plantsData]);
 
   const authRoles = useAppSelector((state) => state.auth.authRolesLabel);
   const markComplete = () => {
@@ -90,6 +99,20 @@ const PlantWrapper = () => {
   const handleCurrentModel = (modal: string) => {
     setCurrentModal(modal);
     setShowConfirmModel(true);
+  };
+
+  const handleIsOriginal = (value: string) => {
+    setCurrentIsOriginal(value);
+    dispatch(updateIsOriginal(plantId, value, plantsData.scientificName));
+  };
+
+  const handleShowMorePlants = () => {
+    const otherPlants = plantsData.otherPlants;
+    otherPlants &&
+      otherPlants.length > 0 &&
+      otherPlants?.map((plant: any, index: number) => {
+        window.open(`/plants/${plant.id}`, `${index}`);
+      });
   };
 
   if (errorMsg && errorMsg === 'GEN0012') return <NotFound homeUrl="/plants" />;
@@ -124,7 +147,11 @@ const PlantWrapper = () => {
                         authRoles?.includes(v)
                       ) && (
                         <button
-                          className="btn btnNormal"
+                          className={
+                            MARK_COMPLETE_ALLOWED.includes(plantCurrentStatus)
+                              ? 'btn btnNormal'
+                              : 'btn btnNormal active'
+                          }
                           onClick={() =>
                             handleCurrentModel('markReworkPending')
                           }
@@ -151,6 +178,17 @@ const PlantWrapper = () => {
                       </button>
                     )}
                   </li>
+                  {plantsData.otherPlants && plantsData.otherPlants.length > 0 && (
+                    <li>
+                      <button
+                        className="btn btnNormal active"
+                        onClick={handleShowMorePlants}
+                      >
+                        {' '}
+                        Show More Plants
+                      </button>
+                    </li>
+                  )}
                 </ul>
               </div>
             </div>
@@ -158,6 +196,32 @@ const PlantWrapper = () => {
         </div>
         <div className="row">
           <div className="additiveDetails-tabs">
+            <div className="radioBtn-Type">
+              <div className="radio">
+                <p>
+                  <input
+                    type="radio"
+                    name="isOriginal"
+                    id="isOriginal-1"
+                    value="1"
+                    onChange={() => handleIsOriginal('1')}
+                    checked={currentIsOriginal == '1'}
+                  />
+                  <label htmlFor="isOriginal-1">Original</label>
+                </p>
+                <p>
+                  <input
+                    type="radio"
+                    name="isOriginal"
+                    id="isOriginal-2"
+                    value="0"
+                    onChange={() => handleIsOriginal('0')}
+                    checked={currentIsOriginal == '0'}
+                  />
+                  <label htmlFor="isOriginal-2">Duplicate</label>
+                </p>
+              </div>
+            </div>
             <TabPaneGrid
               tabList={PLANT_DETAIL_TABS}
               activeTab="plantDetail"
@@ -176,8 +240,7 @@ const PlantWrapper = () => {
           plantExtractions={plantExtractions}
           readOnly={false}
         />
-        <SamplesLabValidation plantId={plantId}
-          labSamples={labSamples} />
+        <SamplesLabValidation plantId={plantId} labSamples={labSamples} />
 
         {PLANT_LOG_PERMISSION.some((v) => authRoles?.includes(v)) && (
           <PlantLog plantId={plantId} />

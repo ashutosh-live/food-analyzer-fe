@@ -132,6 +132,8 @@ export type PlantData = {
   status: number;
   plantsImages: ImageData[];
   currentStatus: number;
+  isOriginal: string;
+  otherPlants: object[];
 };
 
 export type PlantFunctionality = {

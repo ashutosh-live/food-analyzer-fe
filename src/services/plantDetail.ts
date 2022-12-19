@@ -406,7 +406,8 @@ export const getPlantExtractionsByPlantPart = (
       console.log(`/plants/get-plant-extraction/${plantId}/${plantPart}`, data);
 
       return data;
-    }).catch((error) => {
+    })
+    .catch((error) => {
       console.error('Error:', error);
       return {
         status: false,
@@ -483,3 +484,26 @@ export const bulkUploadPlantJson = (plantJsonData: any) =>
 //   const data = require('../mock-data/bulkUploadPlant.json');
 //   return { status: true, ...data };
 // };
+
+export const markPlantAsOriginal = (
+  plantId: number,
+  isOriginal: string,
+  scientificName: string | undefined
+) =>
+  fetcher(`/plants/mark-plant-original/${plantId}`, {
+    method: 'POST',
+    body: JSON.stringify({
+      isOriginal: isOriginal,
+      scientificName: scientificName,
+    }),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
