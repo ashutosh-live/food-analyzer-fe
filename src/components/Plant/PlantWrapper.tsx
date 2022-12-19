@@ -17,6 +17,7 @@ import {
   getLabSamplesByPlantId,
   getPlantData,
   updateIsOriginal,
+  getPlantFormsLookUp,
 } from '../../slices/plantDetail';
 
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
@@ -64,7 +65,7 @@ const PlantWrapper = () => {
           dispatch(getLookUp());
           dispatch(getPlantPartsLookUp());
           dispatch(getSourceLookUp());
-          // dispatch(getPlantFormsLookUp());
+          dispatch(getPlantFormsLookUp());
           dispatch(getLabSamplesByPlantId(plantId));
         })
       );
