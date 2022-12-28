@@ -107,7 +107,7 @@ export const validateOTP = (otp: string) => {
 };
 
 export const validateSynonym = (value: string) => {
-  const synonymRegex = /^[a-zA-Z0-9_-]*$/;
+  const synonymRegex = /^[a-zA-Z 0-9_-]*$/;
   const notNumberRegex = /^[0-9].*$/;
   value = value && value.trim();
   let synonymError = '';
