@@ -23,6 +23,7 @@ import additiveDetail from './slices/additiveDetail';
 import overlayReducer from './slices/Overlay';
 import userReducer from './slices/user';
 import supplierReducer from './slices/suppliers';
+import dialogReducer from './slices/dialog';
 
 const persistConfig = {
   key: 'root',
@@ -40,7 +41,8 @@ const appReducer = combineReducers({
   additiveDetail: additiveDetail,
   overlay: overlayReducer,
   user: userReducer,
-  suppliers:supplierReducer
+  suppliers: supplierReducer,
+  dialog: dialogReducer,
 });
 
 const rootReducer = (state: any, action: AnyAction) => {

@@ -12,6 +12,8 @@ import {
   getPlantExtractionsByPlantPart,
   getPlantFunctionalitiesByFunctionality,
 } from '../../slices/additiveDetail';
+import { ADD_REPLACEMENT_GROUP } from '../DialogComponents';
+import { openDialog } from '../../slices/dialog';
 
 interface SearchPlantReplacementProps {
   additiveId: number;
@@ -66,16 +68,38 @@ const SearchPlantReplacement = ({
 
   const handleAddReplacement = () => {
     if (additiveId && plantFunctionalityId && extractionID) {
-      dispatch(
-        addReplacement(additiveId, plantFunctionalityId, extractionID, () => {
-          dispatch(getReplacementGridData(additiveId));
-          setPlantId(0);
-          setSelectedValue('');
-          setExtractionID(0);
-          setPlantFunctionalityId(0);
-        })
-      );
+      // dispatch(
+      //   addReplacement(additiveId, plantFunctionalityId, extractionID, () => {
+      //     dispatch(getReplacementGridData(additiveId));
+      //     setPlantId(0);
+      //     setSelectedValue('');
+      //     setExtractionID(0);
+      //     setPlantFunctionalityId(0);
+      //   })
+      // );
+      openAddProductFormulationModal(ADD_REPLACEMENT_GROUP, {});
     }
+  };
+  const openAddProductFormulationModal = (
+    configSettings: object,
+    editGroup: any
+  ) => {
+    dispatch(
+      openDialog({
+        config: configSettings,
+        options: {
+          submit: async () => {
+            console.log('test');
+          },
+          defaultTags: [],
+          existingTags: [],
+          filteredData: {},
+          productId: {},
+          currentEditGroup: editGroup,
+          productAdditivePicklist: {},
+        },
+      })
+    );
   };
   return (
     <div className="plantsTabs-container">
