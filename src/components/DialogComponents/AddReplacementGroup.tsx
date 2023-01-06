@@ -1,6 +1,7 @@
 import React from 'react';
 
 const AddReplacementGroup = () => {
+  alert('I am herew');
   return (
     <>
       <div>

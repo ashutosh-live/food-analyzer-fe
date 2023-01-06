@@ -84,6 +84,7 @@ const SearchPlantReplacement = ({
     configSettings: object,
     editGroup: any
   ) => {
+    console.log(configSettings);
     dispatch(
       openDialog({
         config: configSettings,

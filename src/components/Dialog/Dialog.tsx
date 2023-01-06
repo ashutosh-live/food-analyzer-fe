@@ -1,4 +1,4 @@
-import { Component, useEffect } from 'react';
+import { useEffect } from 'react';
 import { useAppDispatch } from '../../hooks';
 import { closeDialog } from '../../slices/dialog';
 import ImageLoader from '../ImageLoader';
@@ -10,7 +10,7 @@ const Dialog = (props: any) => {
     dispatch(closeDialog());
   };
 
-  const { className, COMPONENT, ...otherProps } = props;
+  const { className, component, ...otherProps } = props;
 
   useEffect(() => {
     document.body.style.overflow = 'hidden';
@@ -26,8 +26,8 @@ const Dialog = (props: any) => {
       close();
     }
   };
-
-  const DialogComponent = COMPONENT;
+  console.log(component);
+  const DialogComponent = component;
   return (
     <>
       <div
