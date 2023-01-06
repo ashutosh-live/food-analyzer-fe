@@ -104,7 +104,7 @@ const PlantReplacement = ({
     setAdditiveSuggestionFilters(updateFilters);
     dispatch(searchPlantsReplacementSuggestion(additiveId, updateFilters));
   };
-  console.log(additiveSuggestionFilters);
+
   return (
     <div className="row">
       <div className="additivesContanier plantsParts-container">

@@ -11,6 +11,7 @@ import App from './App';
 import reportWebVitals from './reportWebVitals';
 import ToastNotification from './components/ToastNotification';
 import Overlay from './components/Overlay';
+import DialogContainer from './components/Dialog/DialogContainer';
 
 const container = document.getElementById('root');
 // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
@@ -25,6 +26,7 @@ root.render(
           <App />
           <Overlay />
           <ToastNotification />
+          <DialogContainer />
         </BrowserRouter>
       </PersistGate>
     </Provider>
