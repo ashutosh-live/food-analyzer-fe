@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import Select from 'react-select';
 import { Button, Modal } from 'react-bootstrap';
 import { LookUp } from '../../utils/types';
@@ -24,11 +24,10 @@ const ReplacementTagging = ({
   setSelectedFoodCategory,
   setSelectedProductCategory,
 }: ReplacementTaggingProp) => {
-  //   const [selectedFoodCategory, setSelectedFoodCategory] = useState([]);
-  //   const [selectedProductCategory, setSelectedFoodCategory] = useState([]);
   const dispatch = useAppDispatch();
-  const { productCategoryLookUp, foodCategoryLookUp, additiveReplacementId } =
-    useAppSelector((state) => state.additiveDetail);
+  const { productCategoryLookUp, foodCategoryLookUp } = useAppSelector(
+    (state) => state.additiveDetail
+  );
 
   useEffect(() => {
     dispatch(getProductCategoriesLookUp());
@@ -46,10 +45,6 @@ const ReplacementTagging = ({
     } else if (selectID === 'productCategory') {
       setSelectedProductCategory(selectedOption);
     }
-  };
-
-  const handleDone = () => {
-    console.log(additiveId);
   };
 
   return (

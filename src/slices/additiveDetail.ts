@@ -32,7 +32,6 @@ interface AdditiveDetail {
   languagesLookUp: LookUp[];
   additiveLog: GridData;
   replacementSuggestions: GridData;
-  additiveReplacementId: number;
 }
 
 // Define the initial state using that type
@@ -58,7 +57,6 @@ const initialState: AdditiveDetail = {
   additiveLog: {},
   updatePropertyStatus: SERVICE_STATUS.IDLE,
   replacementSuggestions: {},
-  additiveReplacementId: 0,
 };
 
 export const additiveDetailSlice = createSlice({
@@ -112,13 +110,11 @@ export const additiveDetailSlice = createSlice({
       state.status = SERVICE_STATUS.SUCCESS;
       state.additiveLog = {};
       state.updatePropertyStatus = SERVICE_STATUS.IDLE;
-      state.additiveReplacementId = 0;
     },
     additivePropertyInProgress: (state) => {
       state.errorMsg = '';
       state.successMsg = '';
       state.additiveLog = {};
-      state.additiveReplacementId = 0;
       state.status = SERVICE_STATUS.INPROGRESS;
     },
     additivePropertySucceeded: (state) => {
@@ -153,8 +149,7 @@ export const additiveDetailSlice = createSlice({
       state.successMsg = '';
       state.status = SERVICE_STATUS.INPROGRESS;
     },
-    addReplacementsSucceeded: (state, action: PayloadAction<number>) => {
-      state.additiveReplacementId = action.payload.additiveReplacementId;
+    addReplacementsSucceeded: (state) => {
       state.status = SERVICE_STATUS.SUCCESS;
     },
     addReplacementsFailed: (state, action: PayloadAction<string>) => {
