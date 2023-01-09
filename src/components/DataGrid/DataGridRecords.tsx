@@ -59,6 +59,7 @@ interface DataGridRecordsProps {
   onRowClick?: (rowID: number) => void;
   onRowsSelect?: (rowIDList: any) => void;
   onRowEdit?: (rowID: any) => void;
+  onRowDelete?: (rowID: any) => void;
   dateFormat: string;
   customColumns: Record<string, UserDateCellProps>;
 }
@@ -71,6 +72,7 @@ const DataGridRecords = ({
   selectedRowList,
   onRowsSelect,
   onRowEdit,
+  onRowDelete,
   onRowClick,
   dateFormat,
   customColumns,
@@ -152,6 +154,7 @@ const DataGridRecords = ({
                 </th>
               ))}
               {onRowEdit && <th />}
+              {onRowDelete && <th />}
             </tr>
           </thead>
           <tbody>
@@ -230,6 +233,17 @@ const DataGridRecords = ({
                           </Link>
                         </td>
                       )}
+                      {onRowDelete && (
+                        <td>
+                          <Link
+                            to=""
+                            className="btnSmall"
+                            onClick={() => onRowDelete(rowItem)}
+                          >
+                            Delete
+                          </Link>
+                        </td>
+                      )}
                     </tr>
                   ))
                 ) : (
@@ -238,7 +252,8 @@ const DataGridRecords = ({
                       colSpan={
                         headerList.length +
                         (onRowsSelect ? 1 : 0) +
-                        (onRowEdit ? 1 : 0)
+                        (onRowEdit ? 1 : 0) +
+                        (onRowDelete ? 1 : 0)
                       }
                     >
                       <span>No Records found</span>

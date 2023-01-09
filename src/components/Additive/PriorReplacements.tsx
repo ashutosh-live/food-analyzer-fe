@@ -17,6 +17,10 @@ const PriorReplacements = () => {
   }) => {
     window.open(`/plants/${rowItem.data.plantName.value}`, '_blank');
   };
+
+  const handleRowDelete = (rowItem: { id: number | string }) => {
+    console.log(rowItem.id);
+  };
   return (
     <>
       <div className="subHeading">
@@ -32,6 +36,7 @@ const PriorReplacements = () => {
           ...replacementGridData,
           totalResultCount: replacementGridData.totalResultCount,
         }}
+        onRowDelete={handleRowDelete}
         onRowClick={handleRowClick}
       />
     </>
