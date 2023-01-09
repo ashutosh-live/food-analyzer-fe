@@ -633,4 +633,18 @@ export const searchPlantsReplacementSuggestion =
       dispatch(getReplacementSuggestionsSuccess(response.data));
     }
   };
+export const deleteAdditivePlantReplacement =
+  (additiveReplacementId: number | string) => async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const response = await AdditiveDetailService.deleteAdditiveReplacement(
+      additiveReplacementId
+    );
+    if (!response.status) {
+      dispatch(failed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(succeeded(response.data));
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
 export default additiveDetailSlice.reducer;

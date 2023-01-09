@@ -1,6 +1,7 @@
 import DataGrid from '../DataGrid';
 import { ADDITIVE_REPLACEMENT_GRID_SETTINGS } from '../../utils/constants';
-import { useAppSelector } from '../../hooks';
+import { useAppDispatch, useAppSelector } from '../../hooks';
+import { deleteAdditivePlantReplacement } from '../../slices/additiveDetail';
 
 // interface PriorReplacementsProps {
 //   additiveId: number;
@@ -8,6 +9,7 @@ import { useAppSelector } from '../../hooks';
 // }
 
 const PriorReplacements = () => {
+  const dispatch = useAppDispatch();
   const { replacementGridData } = useAppSelector(
     (state) => state.additiveDetail
   );
@@ -20,6 +22,7 @@ const PriorReplacements = () => {
 
   const handleRowDelete = (rowItem: { id: number | string }) => {
     console.log(rowItem.id);
+    dispatch(deleteAdditivePlantReplacement(rowItem.id));
   };
   return (
     <>

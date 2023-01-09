@@ -354,3 +354,19 @@ export const searchPlantsReplacementSuggestions = (
         message: error,
       };
     });
+export const deleteAdditiveReplacement = (
+  additiveReplacementId: number | string
+) =>
+  fetcher(`/additives/delete-plant-replacement/${additiveReplacementId}`, {
+    method: 'DELETE',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
