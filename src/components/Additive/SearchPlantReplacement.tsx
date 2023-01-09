@@ -82,8 +82,12 @@ const SearchPlantReplacement = ({
   // };
   const handleCancelModal = () => {
     setShowReplacementTagging(false);
-    console.log(selectedFoodCategory);
-    console.log(selectedProductCategory);
+    setSelectedProductCategory([]);
+    setSelectedFoodCategory([]);
+    saveAdditivePlantReplacement();
+  };
+  const handleDoneModal = () => {
+    setShowReplacementTagging(false);
     saveAdditivePlantReplacement();
   };
   const handleAddReplacement = () => {
@@ -95,6 +99,8 @@ const SearchPlantReplacement = ({
   };
   const saveAdditivePlantReplacement = () => {
     if (additiveId && plantFunctionalityId && extractionID) {
+      console.log(selectedFoodCategory);
+      console.log(selectedProductCategory);
       dispatch(
         addReplacement(
           additiveId,
@@ -230,6 +236,7 @@ const SearchPlantReplacement = ({
           additiveId={additiveId}
           productCategoryLookUp={productCategoryLookUp}
           foodCategoryLookUp={foodCategoryLookUp}
+          handleDoneModal={handleDoneModal}
           handleCancel={handleCancelModal}
           setSelectedFoodCategory={setSelectedFoodCategory}
           setSelectedProductCategory={setSelectedProductCategory}

@@ -13,6 +13,7 @@ interface ReplacementTaggingProp {
   productCategoryLookUp: LookUp[];
   foodCategoryLookUp: LookUp[];
   handleCancel?: VoidFunction;
+  handleDoneModal?: VoidFunction;
   setSelectedFoodCategory: (inputText: LookUp[]) => void;
   setSelectedProductCategory: (inputText: LookUp[]) => void;
 }
@@ -21,6 +22,7 @@ const ReplacementTagging = ({
   additiveId,
   showReplacementTagging,
   handleCancel,
+  handleDoneModal,
   setSelectedFoodCategory,
   setSelectedProductCategory,
 }: ReplacementTaggingProp) => {
@@ -39,7 +41,6 @@ const ReplacementTagging = ({
     selectID: string,
     selectedOption: { value: number; label: string }
   ) => {
-    console.log(selectedOption);
     if (selectID === 'foodCategory') {
       setSelectedFoodCategory(selectedOption);
     } else if (selectID === 'productCategory') {
@@ -62,16 +63,16 @@ const ReplacementTagging = ({
             <ul className="replacementTagging-list">
               <li>
                 <Select
-                name="productCategory"
-                isMulti
-                options={productCategoryLookUp}
-                onChange={(selectedOption) =>
-                  handleSelectChange('productCategory', selectedOption)
-                }
-                //value={selectedProductCategory}
-                // value={productCategoryLookUp.filter(
-                //   (obj) => obj.value === selectedFoodCategory.productCategory
-                // )}
+                  name="productCategory"
+                  isMulti
+                  options={productCategoryLookUp}
+                  onChange={(selectedOption) =>
+                    handleSelectChange('productCategory', selectedOption)
+                  }
+                  //value={selectedProductCategory}
+                  // value={productCategoryLookUp.filter(
+                  //   (obj) => obj.value === selectedFoodCategory.productCategory
+                  // )}
                 />
               </li>
               <li>
@@ -86,7 +87,7 @@ const ReplacementTagging = ({
                 />
               </li>
             </ul>
-          </div>  
+          </div>
         </Modal.Body>
         <Modal.Footer>
           <Button bsPrefix="btn btnSmall" variant="" onClick={handleCancel}>
@@ -95,7 +96,7 @@ const ReplacementTagging = ({
           <Button
             bsPrefix="btn btnSmall active"
             variant=""
-            onClick={handleCancel}
+            onClick={handleDoneModal}
           >
             Done
           </Button>
