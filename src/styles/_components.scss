@@ -75,6 +75,48 @@
                 }
             }
         }
+        &.replacementTagging-modal{
+            .modal-content{
+                max-width:1000px; 
+                .modal-body{
+                    padding: 0 25px;
+                    .replacementTagging-container{
+                        float:left;
+                        width:100%;
+                        h3{
+                            float:left;
+                            width:100%;
+                            margin-bottom:15px;
+                            color: #262726;
+                            font-size: 20px;
+                            font-weight: bold;
+                            letter-spacing: 0;
+                            line-height: 26px;
+                        }
+                        .replacementTagging-list{
+                            float:left;
+                            width:100%;
+                            li{
+                                float:left;
+                                width:100%; 
+                                margin-bottom:25px; 
+                                .css-1s2u09g-control{
+                                    height:auto!important;
+                                }
+                                .css-1s2u09g-control, .css-1pahdxg-control{
+                                    height:auto!important;
+                                }
+                                .css-6j8wv5-Input{
+                                    input{
+                                        height:auto;
+                                    }
+                                }  
+                            }
+                        }
+                    }                    
+               }
+            }
+        }
     }
 }
 
