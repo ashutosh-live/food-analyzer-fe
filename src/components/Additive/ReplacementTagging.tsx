@@ -56,33 +56,42 @@ const ReplacementTagging = ({
     <>
       <Modal
         show={showReplacementTagging}
-        dialogClassName="confirmation-modal"
+        dialogClassName="confirmation-modal replacementTagging-modal"
         onHide={handleCancel}
         animation={false}
       >
         <Modal.Header closeButton></Modal.Header>
         <Modal.Body>
-          <Select
-            name="productCategory"
-            isMulti
-            options={productCategoryLookUp}
-            onChange={(selectedOption) =>
-              handleSelectChange('productCategory', selectedOption)
-            }
-            //value={selectedProductCategory}
-            // value={productCategoryLookUp.filter(
-            //   (obj) => obj.value === selectedFoodCategory.productCategory
-            // )}
-          />
-          <Select
-            name="foodCategory"
-            isMulti
-            options={foodCategoryLookUp}
-            onChange={(selectedOption) =>
-              handleSelectChange('foodCategory', selectedOption)
-            }
-            //value={selectedFoodCategory}
-          />
+          <div className="replacementTagging-container">
+            <h3>Replacement Tagging Form</h3>
+            <ul className="replacementTagging-list">
+              <li>
+                <Select
+                name="productCategory"
+                isMulti
+                options={productCategoryLookUp}
+                onChange={(selectedOption) =>
+                  handleSelectChange('productCategory', selectedOption)
+                }
+                //value={selectedProductCategory}
+                // value={productCategoryLookUp.filter(
+                //   (obj) => obj.value === selectedFoodCategory.productCategory
+                // )}
+                />
+              </li>
+              <li>
+                <Select
+                  name="foodCategory"
+                  isMulti
+                  options={foodCategoryLookUp}
+                  onChange={(selectedOption) =>
+                    handleSelectChange('foodCategory', selectedOption)
+                  }
+                  //value={selectedFoodCategory}
+                />
+              </li>
+            </ul>
+          </div>  
         </Modal.Body>
         <Modal.Footer>
           <Button bsPrefix="btn btnSmall" variant="" onClick={handleCancel}>
