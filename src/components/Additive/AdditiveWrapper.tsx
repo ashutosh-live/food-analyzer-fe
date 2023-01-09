@@ -26,7 +26,7 @@ const AdditiveWrapper = () => {
       dispatch(getTabPropsValues('additiveDetail', additiveId));
       await dispatch(getSynonyms(additiveId));
       await dispatch(getReplacementGridData(additiveId));
-      await dispatch(searchPlantsReplacementSuggestion(additiveId, ''));
+      await dispatch(searchPlantsReplacementSuggestion(additiveId, {}));
       dispatch(hideOverlay());
       dispatch(getLanguagesLookUp());
     })();
