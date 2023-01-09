@@ -634,7 +634,8 @@ export const searchPlantsReplacementSuggestion =
     }
   };
 export const deleteAdditivePlantReplacement =
-  (additiveReplacementId: number | string) => async (dispatch: AppDispatch) => {
+  (additiveReplacementId: number | string, callback: VoidFunction) =>
+  async (dispatch: AppDispatch) => {
     dispatch(inProgress());
     const response = await AdditiveDetailService.deleteAdditiveReplacement(
       additiveReplacementId
@@ -643,6 +644,7 @@ export const deleteAdditivePlantReplacement =
       dispatch(failed(response.message));
       dispatch(toastNotifyError(response.message));
     } else {
+      callback();
       dispatch(succeeded(response.data));
       dispatch(toastNotifySucess(response.message));
     }

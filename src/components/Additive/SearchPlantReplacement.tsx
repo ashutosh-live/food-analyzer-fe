@@ -13,6 +13,7 @@ import {
   getPlantFunctionalitiesByFunctionality,
   getFoodCategoriesLookUp,
   getProductCategoriesLookUp,
+  searchPlantsReplacementSuggestion,
 } from '../../slices/additiveDetail';
 import ReplacementTagging from './ReplacementTagging';
 
@@ -99,8 +100,6 @@ const SearchPlantReplacement = ({
   };
   const saveAdditivePlantReplacement = () => {
     if (additiveId && plantFunctionalityId && extractionID) {
-      console.log(selectedFoodCategory);
-      console.log(selectedProductCategory);
       dispatch(
         addReplacement(
           additiveId,
@@ -110,6 +109,7 @@ const SearchPlantReplacement = ({
           selectedProductCategory,
           () => {
             dispatch(getReplacementGridData(additiveId));
+            dispatch(searchPlantsReplacementSuggestion(additiveId, {}));
             setPlantId(0);
             setSelectedValue('');
             setExtractionID(0);

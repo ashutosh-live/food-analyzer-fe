@@ -1,18 +1,24 @@
 import DataGrid from '../DataGrid';
 import { ADDITIVE_REPLACEMENT_GRID_SETTINGS } from '../../utils/constants';
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import { deleteAdditivePlantReplacement } from '../../slices/additiveDetail';
+import {
+  deleteAdditivePlantReplacement,
+  getReplacementGridData,
+} from '../../slices/additiveDetail';
+import { useState } from 'react';
+import ConfirmModal from '../ConfirmModal';
 
-// interface PriorReplacementsProps {
-//   additiveId: number;
-//   functionality: number;
-// }
+interface PriorReplacementsProps {
+  additiveId: number;
+}
 
-const PriorReplacements = () => {
+const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
   const dispatch = useAppDispatch();
   const { replacementGridData } = useAppSelector(
     (state) => state.additiveDetail
   );
+  const [isShowConfirmModel, setShowConfirmModel] = useState(false);
+  const [additiveReplacementId, setAdditiveReplacementId] = useState(0);
   const handleRowClick = (rowItem: {
     id: number | string;
     data: { plantName: { value: number; label: string } };
@@ -21,8 +27,19 @@ const PriorReplacements = () => {
   };
 
   const handleRowDelete = (rowItem: { id: number | string }) => {
-    console.log(rowItem.id);
-    dispatch(deleteAdditivePlantReplacement(rowItem.id));
+    setShowConfirmModel(true);
+    setAdditiveReplacementId(rowItem.id);
+  };
+  const handleConfirmModal = () => {
+    setShowConfirmModel(false);
+    dispatch(
+      deleteAdditivePlantReplacement(additiveReplacementId, () => {
+        dispatch(getReplacementGridData(additiveId));
+      })
+    );
+  };
+  const handleCancelModal = () => {
+    setShowConfirmModel(false);
   };
   return (
     <>
@@ -40,8 +57,16 @@ const PriorReplacements = () => {
           totalResultCount: replacementGridData.totalResultCount,
         }}
         onRowDelete={handleRowDelete}
-        onRowClick={handleRowClick}
+        onRowView={handleRowClick}
       />
+      {isShowConfirmModel && (
+        <ConfirmModal
+          isShowModal={true}
+          handleCancel={handleCancelModal}
+          handleConfirm={handleConfirmModal}
+          message={'Are you sure do you want to delete ?'}
+        />
+      )}
     </>
   );
 };

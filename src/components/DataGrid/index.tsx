@@ -36,11 +36,13 @@ interface DataGridPropsTypeOne extends DataGridBaseProps {
   onRowsSelect?: (rowIDList: any) => void;
   onRowEdit?: never;
   onRowDelete?: never;
+  onRowView?: never;
 }
 interface DataGridPropsTypeTwo extends DataGridBaseProps {
   onRowsSelect?: never;
   onRowEdit?: (rowID: any) => void;
   onRowDelete?: (rowID: any) => void;
+  onRowView?: (rowID: any) => void;
 }
 
 type DataGridProps = DataGridPropsTypeOne | DataGridPropsTypeTwo;
@@ -108,6 +110,7 @@ const DataGrid = ({
   onRowsSelect, // Only one is possible, either onRowsSelect or onRowEdit
   onRowEdit, // Only one is possible, either onRowsSelect or onRowEdit
   onRowDelete, // Only one is possible, either onRowsSelect or onRowEdit
+  onRowView,
   onRowClick,
 }: DataGridProps) => {
   const dispatch = useAppDispatch();
@@ -294,6 +297,7 @@ const DataGrid = ({
         onRowsSelect={onRowsSelect}
         onRowEdit={onRowEdit}
         onRowDelete={onRowDelete}
+        onRowView={onRowView}
         onRowClick={onRowClick}
         dateFormat={dateFormat}
         customColumns={customColumns}

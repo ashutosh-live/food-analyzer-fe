@@ -46,7 +46,7 @@ const AdditiveWrapper = () => {
           additiveId={additiveId}
           functionality={additiveFunctionality}
         />
-        <PriorReplacements />
+        <PriorReplacements additiveId={additiveId} />
         {ADDITIVE_LOG_PERMISSION.some((v) => authRoles?.includes(v)) && (
           <AdditiveLog additiveId={additiveId} />
         )}
