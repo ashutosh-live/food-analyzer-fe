@@ -1,4 +1,5 @@
 import { fetcher } from '.';
+import { LookUp } from '../utils/types';
 
 export const getAdditiveDetail = (additiveId: number) =>
   fetcher(`/additive/detail/${additiveId}`, {
@@ -122,7 +123,9 @@ export const getReplacements = (additiveId: number) =>
 export const addReplacements = (
   additiveId: number,
   plantFunctionalityId: number,
-  plantExtractionId: number
+  plantExtractionId: number,
+  productCategory: LookUp[],
+  foodCategory: LookUp[]
 ) =>
   fetcher(`/additives/add-replacements`, {
     method: 'POST',
@@ -130,6 +133,8 @@ export const addReplacements = (
       additiveId: additiveId,
       plantFunctionalityId: plantFunctionalityId,
       plantExtractionId: plantExtractionId,
+      productCategory: productCategory,
+      foodCategory: foodCategory,
     }),
   })
     .then((response) => response.json())

@@ -3,7 +3,7 @@ import PlantProperties from '../Plant/PlantProperties';
 import { Link } from 'react-router-dom';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import { GridRow } from '../../utils/types';
+import { GridRow, LookUp } from '../../utils/types';
 import DataGrid from '../DataGrid';
 import { PLANT_FUNCTIONALITY_GRID_SETTINGS } from '../../utils/constants';
 import {
@@ -11,9 +11,10 @@ import {
   getReplacementGridData,
   getPlantExtractionsByPlantPart,
   getPlantFunctionalitiesByFunctionality,
+  getFoodCategoriesLookUp,
+  getProductCategoriesLookUp,
 } from '../../slices/additiveDetail';
-import { ADD_REPLACEMENT_GROUP } from '../DialogComponents';
-import { openDialog } from '../../slices/dialog';
+import ReplacementTagging from './ReplacementTagging';
 
 interface SearchPlantReplacementProps {
   additiveId: number;
@@ -41,15 +42,29 @@ const SearchPlantReplacement = ({
 }: SearchPlantReplacementProps) => {
   const dispatch = useAppDispatch();
   const [activeRowId, setActiveRowId] = useState('');
+  const [showReplacementTagging, setShowReplacementTagging] = useState(false);
+  const [selectedFoodCategory, setSelectedFoodCategory] = useState<LookUp[]>(
+    []
+  );
+  const [selectedProductCategory, setSelectedProductCategory] = useState<
+    LookUp[]
+  >([]);
+
+  const additivePlantReplacementTagging = true;
 
   useEffect(() => {
     dispatch(getPlantFunctionalitiesByFunctionality(plantId, functionality));
+    dispatch(getProductCategoriesLookUp());
+    dispatch(getFoodCategoriesLookUp());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
 
-  const { plantFunctionalities, plantExtractions } = useAppSelector(
-    (state) => state.additiveDetail
-  );
+  const {
+    plantFunctionalities,
+    plantExtractions,
+    productCategoryLookUp,
+    foodCategoryLookUp,
+  } = useAppSelector((state) => state.additiveDetail);
 
   const handleSelectedRows = (rowItem: GridRow) => {
     const plantPart: any = rowItem.data?.plantPart?.value;
@@ -65,42 +80,38 @@ const SearchPlantReplacement = ({
   //   setPlantFunctionalityId(+rowItem.id);
   //   dispatch(getPlantExtractionsByPlantPart(plantId, +plantPart));
   // };
-
+  const handleCancelModal = () => {
+    setShowReplacementTagging(false);
+    console.log(selectedFoodCategory);
+    console.log(selectedProductCategory);
+    saveAdditivePlantReplacement();
+  };
   const handleAddReplacement = () => {
-    if (additiveId && plantFunctionalityId && extractionID) {
-      // dispatch(
-      //   addReplacement(additiveId, plantFunctionalityId, extractionID, () => {
-      //     dispatch(getReplacementGridData(additiveId));
-      //     setPlantId(0);
-      //     setSelectedValue('');
-      //     setExtractionID(0);
-      //     setPlantFunctionalityId(0);
-      //   })
-      // );
-      openAddProductFormulationModal(ADD_REPLACEMENT_GROUP, {});
+    if (additivePlantReplacementTagging) {
+      setShowReplacementTagging(!showReplacementTagging);
+    } else {
+      saveAdditivePlantReplacement();
     }
   };
-  const openAddProductFormulationModal = (
-    configSettings: object,
-    editGroup: any
-  ) => {
-    console.log(configSettings);
-    dispatch(
-      openDialog({
-        config: configSettings,
-        options: {
-          submit: async () => {
-            console.log('test');
-          },
-          defaultTags: [],
-          existingTags: [],
-          filteredData: {},
-          productId: {},
-          currentEditGroup: editGroup,
-          productAdditivePicklist: {},
-        },
-      })
-    );
+  const saveAdditivePlantReplacement = () => {
+    if (additiveId && plantFunctionalityId && extractionID) {
+      dispatch(
+        addReplacement(
+          additiveId,
+          plantFunctionalityId,
+          extractionID,
+          selectedFoodCategory,
+          selectedProductCategory,
+          () => {
+            dispatch(getReplacementGridData(additiveId));
+            setPlantId(0);
+            setSelectedValue('');
+            setExtractionID(0);
+            setPlantFunctionalityId(0);
+          }
+        )
+      );
+    }
   };
   return (
     <div className="plantsTabs-container">
@@ -212,6 +223,17 @@ const SearchPlantReplacement = ({
             </ul>
           </div>
         </div>
+      )}
+      {showReplacementTagging && (
+        <ReplacementTagging
+          showReplacementTagging={showReplacementTagging}
+          additiveId={additiveId}
+          productCategoryLookUp={productCategoryLookUp}
+          foodCategoryLookUp={foodCategoryLookUp}
+          handleCancel={handleCancelModal}
+          setSelectedFoodCategory={setSelectedFoodCategory}
+          setSelectedProductCategory={setSelectedProductCategory}
+        />
       )}
     </div>
   );

@@ -23,7 +23,6 @@ import additiveDetail from './slices/additiveDetail';
 import overlayReducer from './slices/Overlay';
 import userReducer from './slices/user';
 import supplierReducer from './slices/suppliers';
-import dialogReducer from './slices/dialog';
 
 const persistConfig = {
   key: 'root',
@@ -43,7 +42,6 @@ const appReducer = combineReducers({
   overlay: overlayReducer,
   user: userReducer,
   suppliers: supplierReducer,
-  dialog: dialogReducer,
 });
 
 const rootReducer = (state: any, action: AnyAction) => {
@@ -62,10 +60,9 @@ export const store = configureStore({
   reducer: persistedReducer,
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
-      serializableCheck: false,
-      // serializableCheck: {
-      //   ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
-      // },
+      serializableCheck: {
+        ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
+      },
     }),
   devTools: process.env.NODE_ENV !== 'production',
 });
