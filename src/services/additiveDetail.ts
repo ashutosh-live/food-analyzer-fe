@@ -370,12 +370,48 @@ export const deleteAdditiveReplacement = (
         message: error,
       };
     });
+
+export const getReplacementGroups = (additiveId: number) =>
+  fetcher(`/additives/get-replacements-groups/${additiveId}`, {
+    method: 'POST',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+
 export const createReplacementGroup = (
   additiveId: number,
   replacementData: ReplacementData
 ) =>
   fetcher(`/products/${additiveId}/create-replacement-group`, {
     method: 'POST',
+    body: JSON.stringify(replacementData),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+
+export const updateReplacementGroup = (
+  additiveId: number,
+  groupId: number,
+  replacementData: ReplacementData
+) =>
+  fetcher(`/products/${additiveId}/${groupId}/update-replacement-group`, {
+    method: 'PUT',
     body: JSON.stringify(replacementData),
   })
     .then((response) => response.json())

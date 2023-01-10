@@ -1225,3 +1225,18 @@ export const ADDITIVE_SUGGESION_FILTERS = [
     label: 'Melting Freezing Point (degree C)',
   },
 ];
+export const ADDITIVE_REPLACEMENT_GROUPS_SETTING: GridSettings = {
+  dataGridID: 'additive-replacement-groups-grid',
+  dataGridClass: 'additive-replacement-groups-grid',
+  gridHeaderMap: {
+    groupName: {
+      label: 'Group Name',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    replacements: {
+      label: 'Replacements',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+  },
+  headerKeyList: ['groupName', 'replacements'],
+};

@@ -2,14 +2,16 @@ import React, { useState } from 'react';
 import { Button, Modal } from 'react-bootstrap';
 import _ from 'underscore';
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import { createReplacementGroup } from '../../slices/additiveDetail';
-import { toastNotifyError } from '../../slices/toast';
+import {
+  createReplacementGroup,
+  getReplacementGroupGridData,
+} from '../../slices/additiveDetail';
 type Props = {
   title: string;
   additiveId: number;
   currentEditGroup?: any;
   productAdditivePicklist?: [];
-  handleCancel?: VoidFunction;
+  handleCancel: VoidFunction;
   isShowModal: boolean;
 };
 
@@ -162,7 +164,11 @@ const AddReplacementGroup = (props: Props) => {
       };
       setReplacementGroupData(updatedData);
       console.log(updatedData);
-      dispatch(createReplacementGroup(additiveId, updatedData, handleCancel));
+      dispatch(
+        createReplacementGroup(additiveId, updatedData, () => {
+          dispatch(getReplacementGroupGridData(additiveId)), handleCancel;
+        })
+      );
     } else {
       setErrorMessage('Group Name is required');
     }

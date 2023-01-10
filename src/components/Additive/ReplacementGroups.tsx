@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import ImageLoader from '../ImageLoader';
 import { GridRow } from '../../utils/types';
-import { ADDITIVE_SYNONYMS_GRID_SETTING } from '../../utils/constants';
+import { ADDITIVE_REPLACEMENT_GROUPS_SETTING, ADDITIVE_SYNONYMS_GRID_SETTING } from '../../utils/constants';
 import DataGrid from '../DataGrid';
 import AddReplacementGroup from './AddReplacementGroup';
 
@@ -15,7 +15,9 @@ const ReplacementGroups = ({ additiveId }: ReplacementGroupsProp) => {
 
   const [isShowModal, setIsShowModal] = useState(false);
   const [showAddReplacementGroup, setShowAddReplacementGroup] = useState(false);
-  const { synonymsGridData } = useAppSelector((state) => state.additiveDetail);
+  const { replacementGroupGridData, synonymsGridData } = useAppSelector(
+    (state) => state.additiveDetail
+  );
   const handleToggle = () => {
     setShowAddReplacementGroup(!showAddReplacementGroup);
     setIsShowModal(!isShowModal);
@@ -52,12 +54,12 @@ const ReplacementGroups = ({ additiveId }: ReplacementGroupsProp) => {
           </div>
           <DataGrid
             dataGridSettings={{
-              ...ADDITIVE_SYNONYMS_GRID_SETTING,
-              limit: synonymsGridData.totalResultCount,
+              ...ADDITIVE_REPLACEMENT_GROUPS_SETTING,
+              limit: replacementGroupGridData.totalResultCount,
               showResult: false,
             }}
             gridData={{
-              ...synonymsGridData,
+              ...replacementGroupGridData,
               totalResultCount: synonymsGridData.totalResultCount,
             }}
           />

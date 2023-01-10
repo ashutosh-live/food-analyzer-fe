@@ -9,6 +9,7 @@ import {
   getTabPropsValues,
   getLanguagesLookUp,
   searchPlantsReplacementSuggestion,
+  getReplacementGroupGridData,
 } from '../../slices/additiveDetail';
 import PlantReplacement from './PlantReplacement';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
@@ -28,6 +29,7 @@ const AdditiveWrapper = () => {
       await dispatch(getSynonyms(additiveId));
       await dispatch(getReplacementGridData(additiveId));
       await dispatch(searchPlantsReplacementSuggestion(additiveId, {}));
+      await dispatch(getReplacementGroupGridData(additiveId));
       dispatch(hideOverlay());
       dispatch(getLanguagesLookUp());
     })();

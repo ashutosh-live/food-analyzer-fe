@@ -33,6 +33,7 @@ interface AdditiveDetail {
   languagesLookUp: LookUp[];
   additiveLog: GridData;
   replacementSuggestions: GridData;
+  replacementGroupGridData: GridData;
 }
 
 // Define the initial state using that type
@@ -58,6 +59,7 @@ const initialState: AdditiveDetail = {
   additiveLog: {},
   updatePropertyStatus: SERVICE_STATUS.IDLE,
   replacementSuggestions: {},
+  replacementGroupGridData: {},
 };
 
 export const additiveDetailSlice = createSlice({
@@ -271,6 +273,21 @@ export const additiveDetailSlice = createSlice({
       state.status = SERVICE_STATUS.FAILED;
       state.replacementSuggestions = {};
     },
+    getReplacementGroupsInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.replacementGroupGridData = {};
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
+    getReplacementGroupsSucceeded: (state, action) => {
+      state.replacementGroupGridData = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getReplacementGroupsFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.replacementGroupGridData = {};
+      state.status = SERVICE_STATUS.FAILED;
+    },
   },
 });
 export const {
@@ -316,6 +333,9 @@ export const {
   bulkUploadAdditiveSucceeded,
   getReplacementSuggestionsSuccess,
   getReplacementSuggestionsFailed,
+  getReplacementGroupsInProgress,
+  getReplacementGroupsSucceeded,
+  getReplacementGroupsFailed,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -650,6 +670,21 @@ export const deleteAdditivePlantReplacement =
       dispatch(toastNotifySucess(response.message));
     }
   };
+
+export const getReplacementGroupGridData =
+  (additiveId: number) => async (dispatch: AppDispatch) => {
+    dispatch(getReplacementGroupsInProgress());
+
+    const response = await AdditiveDetailService.getReplacementGroups(
+      additiveId
+    );
+    if (!response.status) {
+      dispatch(getReplacementGroupsFailed(response.message));
+    } else {
+      dispatch(getReplacementGroupsSucceeded(response.data));
+    }
+  };
+
 export const createReplacementGroup =
   (
     additiveId: number,
@@ -668,6 +703,37 @@ export const createReplacementGroup =
     } else {
       const response = await AdditiveDetailService.createReplacementGroup(
         additiveId,
+        replacementData
+      );
+      if (!response.status) {
+        dispatch(toastNotifyError(response.message));
+      } else {
+        callback();
+        dispatch(toastNotifySucess(response.message));
+      }
+    }
+  };
+
+export const updateReplacementGroup =
+  (
+    additiveId: number,
+    groupId: number,
+    replacementData: ReplacementData,
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    let totalPercentage = 0;
+    Object.entries(replacementData.groupData).forEach(([key, value]: any) => {
+      totalPercentage = totalPercentage + value.percent;
+    });
+    if (totalPercentage <= 0 || totalPercentage > 100) {
+      dispatch(
+        toastNotifyError('Total percentage should be less than or equal to 100')
+      );
+    } else {
+      const response = await AdditiveDetailService.updateReplacementGroup(
+        additiveId,
+        groupId,
         replacementData
       );
       if (!response.status) {
