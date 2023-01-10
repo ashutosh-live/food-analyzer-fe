@@ -58,6 +58,7 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
         }}
         onIconDelete={handleRowDelete}
         onIconView={handleRowClick}
+        onIconEdit={handleRowClick}
       />
       {isShowConfirmModel && (
         <ConfirmModal

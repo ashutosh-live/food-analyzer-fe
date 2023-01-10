@@ -1,15 +1,30 @@
 import React, { useState } from 'react';
-import { Modal } from 'react-bootstrap';
+import { Button, Modal } from 'react-bootstrap';
+import _ from 'underscore';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { toastNotifyError } from '../../slices/toast';
 type Props = {
   title: string;
-  productId: number;
-  currentEditGroup: any;
-  productAdditivePicklist: [];
+  additiveId: number;
+  currentEditGroup?: any;
+  productAdditivePicklist?: [];
   handleCancel?: VoidFunction;
   isShowModal: boolean;
 };
+
+// const getEditSynonymFormData = (
+//   plantFuncRow: Record<string, GridCell> | undefined = {}
+// ) =>
+//   Object.keys(plantFuncRow).reduce(
+//     (acc, rowCellKey) => ({
+//       ...acc,
+//       [rowCellKey]:
+//         plantFuncRow[rowCellKey].label ||
+//         plantFuncRow[rowCellKey].value ||
+//         plantFuncRow[rowCellKey],
+//     }),
+//     {}
+//   );
 
 export const setGroupDataFunc = (currentEditGroup: any) => {
   const groupData: any = {};
@@ -61,10 +76,18 @@ export const setReplacementGroupDataFunc = (
 
 const AddReplacementGroup = (props: Props) => {
   const dispatch = useAppDispatch();
-  const { title, productId, currentEditGroup, productAdditivePicklist } = props;
+  const {
+    isShowModal,
+    title,
+    additiveId,
+    currentEditGroup,
+    productAdditivePicklist,
+    handleCancel,
+  } = props;
   const { replacementGridData } = useAppSelector(
     (state) => state.additiveDetail
   );
+
   const [groupData, setGroupData] = useState<any>(
     setGroupDataFunc(currentEditGroup)
   );
@@ -148,7 +171,7 @@ const AddReplacementGroup = (props: Props) => {
     ) {
       const updatedData = {
         ...replacementGroupData,
-        ['productId']: productId,
+        ['additiveId']: additiveId,
         ['additives']: selectedAdditives,
       };
       setReplacementGroupData(updatedData);
@@ -171,7 +194,7 @@ const AddReplacementGroup = (props: Props) => {
   return (
     <>
       <Modal
-        show={showReplacementTagging}
+        show={isShowModal}
         dialogClassName="confirmation-modal replacementTagging-modal"
         onHide={handleCancel}
         animation={false}
@@ -212,7 +235,6 @@ const AddReplacementGroup = (props: Props) => {
                   <th scope="col">Select</th>
                   <th scope="col">Plant name</th>
                   <th scope="col">Functionalities</th>
-                  <th scope="col">Additives</th>
                   <th scope="col">Percentage</th>
                 </tr>
               </thead>
@@ -222,8 +244,9 @@ const AddReplacementGroup = (props: Props) => {
                   <>
                     {_.map(
                       replacementGridData.rowList,
-                      (replacement: any, index: number) => {
-                        console.log(replacement);
+                      (replacementData: any, index: number) => {
+                        const replacement = replacementData.data;
+
                         return (
                           <tr key={index}>
                             <td>
@@ -244,46 +267,33 @@ const AddReplacementGroup = (props: Props) => {
                             </td>
                             <td>
                               <div className="d-flex align-items-center">
-                                <span>{replacement.plantName}</span>
+                                <span>{replacement.plantName.label}</span>
                               </div>
                             </td>
                             <td>
                               <div className="d-flex align-items-center">
-                                <span>{replacement.functionalities}</span>
-                              </div>
-                            </td>
-                            <td>
-                              <div className="d-flex align-items-center">
-                                <span>{replacement.additive_name}</span>
+                                <span>{replacement.functionality.label}</span>
                               </div>
                             </td>
                             <td>
                               <input
                                 type="text"
-                                id={replacement.additives_plant_replacement_id}
+                                id={replacement.replacementId.value}
                                 className={
                                   activeTabPropId.includes(
-                                    replacement.additives_plant_replacement_id
+                                    replacement.replacementId.value
                                   )
                                     ? 'groupField-Input  hide-Input'
                                     : 'groupField-Input'
                                 }
-                                name={
-                                  replacement.additives_plant_replacement_id
-                                }
+                                name={replacement.replacementId.value}
                                 readOnly={
-                                  !groupData[
-                                    replacement.additives_plant_replacement_id
-                                  ]
+                                  !groupData[replacement.replacementId.value]
                                 }
                                 value={
-                                  groupData[
-                                    replacement.additives_plant_replacement_id
-                                  ]
-                                    ? groupData[
-                                        replacement
-                                          .additives_plant_replacement_id
-                                      ].percent
+                                  groupData[replacement.replacementId.value]
+                                    ? groupData[replacement.replacementId.value]
+                                        .percent
                                     : ''
                                 }
                                 onChange={onPercentChange}
@@ -312,16 +322,6 @@ const AddReplacementGroup = (props: Props) => {
               </tbody>
             </table>
           </div>
-
-          <div className="d-flex flex-wrap justify-content-end">
-            <button
-              type="button"
-              className="btn btn-primary ms-2"
-              onClick={handleSubmit}
-            >
-              Submit
-            </button>
-          </div>
         </Modal.Body>
         <Modal.Footer>
           <Button bsPrefix="btn btnSmall" variant="" onClick={handleCancel}>
@@ -330,9 +330,9 @@ const AddReplacementGroup = (props: Props) => {
           <Button
             bsPrefix="btn btnSmall active"
             variant=""
-            onClick={handleDoneModal}
+            onClick={handleSubmit}
           >
-            Done
+            Submit
           </Button>
         </Modal.Footer>
       </Modal>

@@ -1,59 +1,37 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import Select from 'react-select';
 import ImageLoader from '../ImageLoader';
-import { GridCell, GridRow } from '../../utils/types';
+import { GridRow } from '../../utils/types';
 import { ADDITIVE_SYNONYMS_GRID_SETTING } from '../../utils/constants';
 import DataGrid from '../DataGrid';
-import {
-  getSynonyms,
-  updateSynonyms,
-  saveSynonyms,
-} from '../../slices/additiveDetail';
-import { ADDITIVE_MSG } from '../../utils/messages';
-import { validateSynonym } from '../../utils/validation';
+import AddReplacementGroup from './AddReplacementGroup';
 
 interface ReplacementGroupsProp {
   additiveId: number;
 }
-
-const getEditSynonymFormData = (
-  plantFuncRow: Record<string, GridCell> | undefined = {}
-) =>
-  Object.keys(plantFuncRow).reduce(
-    (acc, rowCellKey) => ({
-      ...acc,
-      [rowCellKey]:
-        plantFuncRow[rowCellKey].label ||
-        plantFuncRow[rowCellKey].value ||
-        plantFuncRow[rowCellKey],
-    }),
-    {}
-  );
-
 const ReplacementGroups = ({ additiveId }: ReplacementGroupsProp) => {
   const dispatch = useAppDispatch();
 
   const [isShowModal, setIsShowModal] = useState(false);
-  const [showAddReplacementGroup, setShowAddReplacementGroup] = userState(false);
-
+  const [showAddReplacementGroup, setShowAddReplacementGroup] = useState(false);
+  const { synonymsGridData } = useAppSelector((state) => state.additiveDetail);
   const handleToggle = () => {
-    setShowAddSynonyms(!showAddSynonyms);
-    setSynonymFormData({
-      ['language']: languagesLookUp[0].value,
-    });
-    setSelectedLanguages([]);
-    setAdditiveSynonymId(0);
+    setShowAddReplacementGroup(!showAddReplacementGroup);
+    setIsShowModal(!isShowModal);
   };
 
-  const handleEditClick = (rowItem: GridRow) => {
-    setSynonymFormData(getEditSynonymFormData(rowItem.data));
-    setShowAddSynonyms(true);
-    setAdditiveSynonymId(+rowItem.id);
-    setSelectedLanguages(rowItem.data.language);
+  // const handleEditClick = (rowItem: GridRow) => {
+  //   setSynonymFormData(getEditSynonymFormData(rowItem.data));
+  //   setShowAddSynonyms(true);
+  //   setAdditiveSynonymId(+rowItem.id);
+  //   setSelectedLanguages(rowItem.data.language);
+  // };
+  const handleCancelModal = () => {
+    setIsShowModal(!isShowModal);
+    setShowAddReplacementGroup(!showAddReplacementGroup);
   };
-
+  console.log(additiveId);
   return (
     <div className="row">
       <div className="plantsParts-container">
@@ -82,10 +60,18 @@ const ReplacementGroups = ({ additiveId }: ReplacementGroupsProp) => {
               ...synonymsGridData,
               totalResultCount: synonymsGridData.totalResultCount,
             }}
-            onRowEdit={handleEditClick}
           />
         </div>
       </div>
+      {isShowModal && (
+        <AddReplacementGroup
+          isShowModal={isShowModal}
+          title={'Create Replacement Group'}
+          additiveId={additiveId}
+          productAdditivePicklist={[]}
+          handleCancel={handleCancelModal}
+        />
+      )}
     </div>
   );
 };
