@@ -56,12 +56,13 @@ const ReplacementTagging = ({
         onHide={handleCancel}
         animation={false}
       >
-        <Modal.Header closeButton></Modal.Header>
+        <Modal.Header closeButton><h3>Replacement Tagging Form</h3></Modal.Header>
         <Modal.Body>
           <div className="replacementTagging-container">
-            <h3>Replacement Tagging Form</h3>
+            
             <ul className="replacementTagging-list">
               <li>
+                <label>Heading 1</label>
                 <Select
                   name="productCategory"
                   isMulti
@@ -76,6 +77,7 @@ const ReplacementTagging = ({
                 />
               </li>
               <li>
+                <label>Heading 2</label>
                 <Select
                   name="foodCategory"
                   isMulti
