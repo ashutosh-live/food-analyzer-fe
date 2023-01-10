@@ -243,11 +243,7 @@ const DataGridRecords = ({
                           <ul className="action-Icon">
                             {onIconEdit && (
                               <li>
-                                <Link
-                                  to=""
-                                  className="btnSmall"
-                                  onClick={() => onIconEdit(rowItem)}
-                                >
+                                <Link to="" onClick={() => onIconEdit(rowItem)}>
                                   <ImageLoader
                                     name="edit-icon.png"
                                     alt="edit-icon.png"
@@ -257,11 +253,7 @@ const DataGridRecords = ({
                             )}
                             {onIconView && (
                               <li>
-                                <Link
-                                  to=""
-                                  className="btnSmall"
-                                  onClick={() => onIconView(rowItem)}
-                                >
+                                <Link to="" onClick={() => onIconView(rowItem)}>
                                   <ImageLoader
                                     name="view-icon.png"
                                     alt="view-icon.png"
@@ -273,7 +265,6 @@ const DataGridRecords = ({
                               <li>
                                 <Link
                                   to=""
-                                  className="btnSmall"
                                   onClick={() => onIconDelete(rowItem)}
                                 >
                                   <ImageLoader
