@@ -182,19 +182,19 @@ const AddReplacementGroup = (props: Props) => {
         onHide={handleCancel}
         animation={false}
       >
-        <Modal.Header closeButton></Modal.Header>
+        <Modal.Header closeButton>
+          <h4 className="commanHeading">
+            {/* <img src={Images.PlusCircleSvg} className="me-3 " alt="" />  */}
+            {title}
+          </h4>
+        </Modal.Header>
         <Modal.Body>
-          <div>
-            <h4 className="d-flex align-items-center">
-              {/* <img src={Images.PlusCircleSvg} className="me-3 " alt="" />  */}
-              {title}
-            </h4>
-
-            <div className="form-outline formInput">
-              <label className="form-label fmtBold" htmlFor="form2Example1">
+          <div className="create_Replacement_Group">
+            <div className="create_Replacement-header">
+              <label className="fmtBold" htmlFor="form2Example1">
                 Group Name
               </label>
-              <div className="groupName">
+              <div className="create-groupName">
                 <input
                   type="text"
                   id="groupName"
@@ -212,98 +212,102 @@ const AddReplacementGroup = (props: Props) => {
                 )}
               </div>
             </div>
+            <div className="table-wrapper table-responsive create_Replacement_Table">
+              <table className="table table-formating">
+                <thead>
+                  <tr>
+                    <th scope="col">Select</th>
+                    <th scope="col">Plant name</th>
+                    <th scope="col">Functionalities</th>
+                    <th scope="col">Percentage</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {replacementGridData &&
+                  replacementGridData.rowList.length > 0 ? (
+                    <>
+                      {_.map(
+                        replacementGridData.rowList,
+                        (replacementData: any, index: number) => {
+                          const replacement = replacementData.data;
+
+                          return (
+                            <tr key={index}>
+                              <td>
+                                <div class="checkbox">
+                                  <input id="additives_plant_replacement_ids" name="additives_plant_replacement_ids" value={replacement.replacementId.value} checked={
+                                    !!groupData[replacement.replacementId.value]
+                                  }
+                                  onChange={onChangeCheckBox} type="checkbox" />
+                                  <label for="additives_plant_replacement_ids"></label>
+                                </div>
+                                //<input
+                                  type="checkbox"
+                                  id="additives_plant_replacement_ids"
+                                  name="additives_plant_replacement_ids"
+                                  value={replacement.replacementId.value}
+                                  checked={
+                                    !!groupData[replacement.replacementId.value]
+                                  }
+                                  onChange={onChangeCheckBox}
+                                />//
+                              </td>
+                              <td>
+                                {replacement.plantName.label}
+                              </td>
+                              <td>
+                                {replacement.functionality.label}
+                              </td>
+                              <td>
+                                <input
+                                  type="text"
+                                  id={replacement.replacementId.value}
+                                  className={
+                                    activeTabPropId.includes(
+                                      replacement.replacementId.value
+                                    )
+                                      ? 'groupField-Input  hide-Input'
+                                      : 'groupField-Input'
+                                  }
+                                  name={replacement.replacementId.value}
+                                  readOnly={
+                                    !groupData[replacement.replacementId.value]
+                                  }
+                                  value={
+                                    groupData[replacement.replacementId.value]
+                                      ? groupData[replacement.replacementId.value]
+                                          .percent
+                                      : ''
+                                  }
+                                  onChange={onPercentChange}
+                                />
+                              </td>
+                            </tr>
+                          );
+                        }
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <tr>
+                        <td colSpan={6}>
+                          <div
+                            className={
+                              'd-flex mt-2 justify-content-center align-items-center flex-wrap'
+                            }
+                          >
+                            No Record Present
+                          </div>
+                        </td>
+                      </tr>
+                    </>
+                  )}
+                </tbody>
+              </table>
+            </div>
           </div>
 
-          <div className="table-responsive addGroupTable tableSticky-hideScroll">
-            <table className="table withoutStrips">
-              <thead>
-                <tr>
-                  <th scope="col">Select</th>
-                  <th scope="col">Plant name</th>
-                  <th scope="col">Functionalities</th>
-                  <th scope="col">Percentage</th>
-                </tr>
-              </thead>
-              <tbody>
-                {replacementGridData &&
-                replacementGridData.rowList.length > 0 ? (
-                  <>
-                    {_.map(
-                      replacementGridData.rowList,
-                      (replacementData: any, index: number) => {
-                        const replacement = replacementData.data;
-
-                        return (
-                          <tr key={index}>
-                            <td>
-                              <input
-                                type="checkbox"
-                                id="additives_plant_replacement_ids"
-                                name="additives_plant_replacement_ids"
-                                value={replacement.replacementId.value}
-                                checked={
-                                  !!groupData[replacement.replacementId.value]
-                                }
-                                onChange={onChangeCheckBox}
-                              />
-                            </td>
-                            <td>
-                              <div className="d-flex align-items-center">
-                                <span>{replacement.plantName.label}</span>
-                              </div>
-                            </td>
-                            <td>
-                              <div className="d-flex align-items-center">
-                                <span>{replacement.functionality.label}</span>
-                              </div>
-                            </td>
-                            <td>
-                              <input
-                                type="text"
-                                id={replacement.replacementId.value}
-                                className={
-                                  activeTabPropId.includes(
-                                    replacement.replacementId.value
-                                  )
-                                    ? 'groupField-Input  hide-Input'
-                                    : 'groupField-Input'
-                                }
-                                name={replacement.replacementId.value}
-                                readOnly={
-                                  !groupData[replacement.replacementId.value]
-                                }
-                                value={
-                                  groupData[replacement.replacementId.value]
-                                    ? groupData[replacement.replacementId.value]
-                                        .percent
-                                    : ''
-                                }
-                                onChange={onPercentChange}
-                              />
-                            </td>
-                          </tr>
-                        );
-                      }
-                    )}
-                  </>
-                ) : (
-                  <>
-                    <tr>
-                      <td colSpan={6}>
-                        <div
-                          className={
-                            'd-flex mt-2 justify-content-center align-items-center flex-wrap'
-                          }
-                        >
-                          No Record Present
-                        </div>
-                      </td>
-                    </tr>
-                  </>
-                )}
-              </tbody>
-            </table>
-          </div>
+          
         </Modal.Body>
         <Modal.Footer>
           <Button bsPrefix="btn btnSmall" variant="" onClick={handleCancel}>

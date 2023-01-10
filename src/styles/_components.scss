@@ -78,6 +78,12 @@
         &.replacementTagging-modal{
             .modal-content{
                 max-width:1000px; 
+                @media screen and (max-width: 1440px){
+                    margin: 60px auto 0;
+                }
+                @media screen and (max-width: 1366px){
+                    margin:50px auto 0;
+                }
                 .modal-header{
                     h3{
                         color: #262726;
@@ -128,8 +134,70 @@
                                 }  
                             }
                         }
-                    }                    
-               }
+                    }  
+                    .create_Replacement_Group{
+                        float:left;
+                        width:100%;
+                        margin-top: 15px;
+                        .create_Replacement-header{
+                            float:left;
+                            width:100%;
+                            .fmtBold{
+                                float: left;
+                                width: 100%;
+                                font-weight: 500;
+                                color: #73788E;
+                                font-family: "PT Sans";
+                                font-size: 14px;
+                                letter-spacing: 0;
+                                line-height: 20px;
+                                text-align: left;
+                                width: 100%;
+                                margin-bottom: 4px; 
+                            }
+                            .create-groupName{
+                                float:left;
+                                width:100%;  
+                                input[type="text"]{
+                                    max-width:350px;
+                                    height:40px;   
+                                    padding: 5px 10px;     
+                                }    
+                                .error-msz{
+                                    margin: 5px 0 0 0;
+                                    color: red;
+                                    font-weight: 500;
+                                }                                                          
+                            }    
+                        } 
+                        .create_Replacement_Table{
+                            float:left;
+                            width:100%;  
+                            margin-top: 20px;    
+                            height: 370px;
+                            overflow: auto;
+                            @media screen and (max-width: 1366px){
+                                height: 300px;
+                            }
+                            .table{
+                                tr{
+                                    td{
+                                        &:first-child{
+                                            text-align:left;
+                                        }
+                                        input[type="text"]{
+                                            height:40px;   
+                                            padding: 5px 10px;     
+                                        }
+                                    }
+                                }                                    
+                            }
+                        }     
+                    }    
+                }
+                .modal-footer {
+                    padding:20px 40px 20px;
+                }
             }
         }
     }
