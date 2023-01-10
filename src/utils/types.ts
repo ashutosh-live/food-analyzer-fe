@@ -268,3 +268,12 @@ export type UpdateUserStatus = {
   status: number;
   userId: number;
 };
+export type ReplacementData = {
+  groupName: string;
+  groupData: GroupData[];
+  additiveId: string;
+};
+export type GroupData = {
+  checked: boolean;
+  percent: number;
+};

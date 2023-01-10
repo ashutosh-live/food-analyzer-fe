@@ -7,6 +7,7 @@ import {
   AddtiveSynonymData,
   GridData,
   LookUp,
+  ReplacementData,
   SERVICE_STATUS,
 } from '../utils/types';
 import { toastNotifyError, toastNotifySucess } from './toast';
@@ -647,6 +648,34 @@ export const deleteAdditivePlantReplacement =
       callback();
       dispatch(succeeded(response.data));
       dispatch(toastNotifySucess(response.message));
+    }
+  };
+export const createReplacementGroup =
+  (
+    additiveId: number,
+    replacementData: ReplacementData,
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    let totalPercentage = 0;
+    Object.entries(replacementData.groupData).forEach(([key, value]: any) => {
+      totalPercentage = totalPercentage + value.percent;
+    });
+    if (totalPercentage <= 0 || totalPercentage > 100) {
+      dispatch(
+        toastNotifyError('Total percentage should be less than or equal to 100')
+      );
+    } else {
+      const response = await AdditiveDetailService.createReplacementGroup(
+        additiveId,
+        replacementData
+      );
+      if (!response.status) {
+        dispatch(toastNotifyError(response.message));
+      } else {
+        callback();
+        dispatch(toastNotifySucess(response.message));
+      }
     }
   };
 export default additiveDetailSlice.reducer;

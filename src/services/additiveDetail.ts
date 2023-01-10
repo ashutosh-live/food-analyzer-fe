@@ -1,5 +1,5 @@
 import { fetcher } from '.';
-import { LookUp } from '../utils/types';
+import { LookUp, ReplacementData } from '../utils/types';
 
 export const getAdditiveDetail = (additiveId: number) =>
   fetcher(`/additive/detail/${additiveId}`, {
@@ -359,6 +359,24 @@ export const deleteAdditiveReplacement = (
 ) =>
   fetcher(`/additives/delete-plant-replacement/${additiveReplacementId}`, {
     method: 'DELETE',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const createReplacementGroup = (
+  additiveId: number,
+  replacementData: ReplacementData
+) =>
+  fetcher(`/products/${additiveId}/create-replacement-group`, {
+    method: 'POST',
+    body: JSON.stringify(replacementData),
   })
     .then((response) => response.json())
     .then((data) => data)

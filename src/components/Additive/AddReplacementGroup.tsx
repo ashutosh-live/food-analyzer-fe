@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Button, Modal } from 'react-bootstrap';
 import _ from 'underscore';
 import { useAppDispatch, useAppSelector } from '../../hooks';
+import { createReplacementGroup } from '../../slices/additiveDetail';
 import { toastNotifyError } from '../../slices/toast';
 type Props = {
   title: string;
@@ -161,17 +162,7 @@ const AddReplacementGroup = (props: Props) => {
       };
       setReplacementGroupData(updatedData);
       console.log(updatedData);
-      let totalPercentage = 0;
-      Object.entries(updatedData.groupData).forEach(([key, value]: any) => {
-        totalPercentage = totalPercentage + value.percent;
-      });
-      totalPercentage <= 0 || totalPercentage > 100
-        ? dispatch(
-            toastNotifyError(
-              'Total percentage should be less than or equal to 100'
-            )
-          )
-        : '';
+      dispatch(createReplacementGroup(additiveId, updatedData, handleCancel));
     } else {
       setErrorMessage('Group Name is required');
     }
