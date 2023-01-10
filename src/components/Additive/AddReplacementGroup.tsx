@@ -12,20 +12,6 @@ type Props = {
   isShowModal: boolean;
 };
 
-// const getEditSynonymFormData = (
-//   plantFuncRow: Record<string, GridCell> | undefined = {}
-// ) =>
-//   Object.keys(plantFuncRow).reduce(
-//     (acc, rowCellKey) => ({
-//       ...acc,
-//       [rowCellKey]:
-//         plantFuncRow[rowCellKey].label ||
-//         plantFuncRow[rowCellKey].value ||
-//         plantFuncRow[rowCellKey],
-//     }),
-//     {}
-//   );
-
 export const setGroupDataFunc = (currentEditGroup: any) => {
   const groupData: any = {};
   if (
@@ -97,9 +83,9 @@ const AddReplacementGroup = (props: Props) => {
 
   const [errorMessage, setErrorMessage] = useState<string>('');
   const [activeTabPropId, setActiveTabPropId] = useState([]);
-  const [selectedAdditives, setSelectedAdditives] = useState(
-    replacementGroupData.additives
-  );
+  //   const [selectedAdditives, setSelectedAdditives] = useState(
+  //     replacementGroupData.additives
+  //   );
 
   const handleGroup = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -172,9 +158,9 @@ const AddReplacementGroup = (props: Props) => {
       const updatedData = {
         ...replacementGroupData,
         ['additiveId']: additiveId,
-        ['additives']: selectedAdditives,
       };
       setReplacementGroupData(updatedData);
+      console.log(updatedData);
       let totalPercentage = 0;
       Object.entries(updatedData.groupData).forEach(([key, value]: any) => {
         totalPercentage = totalPercentage + value.percent;
@@ -224,6 +210,9 @@ const AddReplacementGroup = (props: Props) => {
                   value={replacementGroupData.groupName}
                   onChange={(e) => handleGroup(e)}
                 />
+                {errorMessage && errorMessage != '' && (
+                  <p className="error-msz">{errorMessage}</p>
+                )}
               </div>
             </div>
           </div>
@@ -254,13 +243,9 @@ const AddReplacementGroup = (props: Props) => {
                                 type="checkbox"
                                 id="additives_plant_replacement_ids"
                                 name="additives_plant_replacement_ids"
-                                value={
-                                  replacement.additives_plant_replacement_id
-                                }
+                                value={replacement.replacementId.value}
                                 checked={
-                                  !!groupData[
-                                    replacement.additives_plant_replacement_id
-                                  ]
+                                  !!groupData[replacement.replacementId.value]
                                 }
                                 onChange={onChangeCheckBox}
                               />
