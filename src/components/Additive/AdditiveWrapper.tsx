@@ -16,6 +16,7 @@ import AdditiveSynonyms from './AdditiveSynonyms';
 import AdditiveLog from './AdditiveLog';
 import { ADDITIVE_LOG_PERMISSION } from '../../utils/constants';
 import PriorReplacements from './PriorReplacements';
+import ReplacementGroups from './ReplacementGroups';
 
 const AdditiveWrapper = () => {
   const dispatch = useAppDispatch();
@@ -47,6 +48,7 @@ const AdditiveWrapper = () => {
           functionality={additiveFunctionality}
         />
         <PriorReplacements additiveId={additiveId} />
+        <ReplacementGroups additiveId={additiveId} />
         {ADDITIVE_LOG_PERMISSION.some((v) => authRoles?.includes(v)) && (
           <AdditiveLog additiveId={additiveId} />
         )}

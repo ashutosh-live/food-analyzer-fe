@@ -56,8 +56,8 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
           ...replacementGridData,
           totalResultCount: replacementGridData.totalResultCount,
         }}
-        onRowDelete={handleRowDelete}
-        onRowView={handleRowClick}
+        onIconDelete={handleRowDelete}
+        onIconView={handleRowClick}
       />
       {isShowConfirmModel && (
         <ConfirmModal

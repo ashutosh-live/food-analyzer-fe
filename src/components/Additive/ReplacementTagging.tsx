@@ -62,6 +62,7 @@ const ReplacementTagging = ({
             <h3>Replacement Tagging Form</h3>
             <ul className="replacementTagging-list">
               <li>
+                <label htmlFor="productCategory">Product Category</label>
                 <Select
                   name="productCategory"
                   isMulti
@@ -76,6 +77,7 @@ const ReplacementTagging = ({
                 />
               </li>
               <li>
+                <label htmlFor="foodCategory">Food Category</label>
                 <Select
                   name="foodCategory"
                   isMulti

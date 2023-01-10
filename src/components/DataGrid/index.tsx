@@ -35,14 +35,16 @@ interface DataGridBaseProps {
 interface DataGridPropsTypeOne extends DataGridBaseProps {
   onRowsSelect?: (rowIDList: any) => void;
   onRowEdit?: never;
-  onRowDelete?: never;
-  onRowView?: never;
+  onIconDelete?: never;
+  onIconView?: never;
+  onIconEdit?: never;
 }
 interface DataGridPropsTypeTwo extends DataGridBaseProps {
   onRowsSelect?: never;
   onRowEdit?: (rowID: any) => void;
-  onRowDelete?: (rowID: any) => void;
-  onRowView?: (rowID: any) => void;
+  onIconDelete?: (rowID: any) => void;
+  onIconEdit?: (rowID: any) => void;
+  onIconView?: (rowID: any) => void;
 }
 
 type DataGridProps = DataGridPropsTypeOne | DataGridPropsTypeTwo;
@@ -109,8 +111,9 @@ const DataGrid = ({
   onExport,
   onRowsSelect, // Only one is possible, either onRowsSelect or onRowEdit
   onRowEdit, // Only one is possible, either onRowsSelect or onRowEdit
-  onRowDelete, // Only one is possible, either onRowsSelect or onRowEdit
-  onRowView,
+  onIconDelete, // Only one is possible, either onRowsSelect or onRowEdit
+  onIconView,
+  onIconEdit,
   onRowClick,
 }: DataGridProps) => {
   const dispatch = useAppDispatch();
@@ -296,8 +299,9 @@ const DataGrid = ({
         selectedRowList={selectedRowList}
         onRowsSelect={onRowsSelect}
         onRowEdit={onRowEdit}
-        onRowDelete={onRowDelete}
-        onRowView={onRowView}
+        onIconDelete={onIconDelete}
+        onIconView={onIconView}
+        onIconEdit={onIconEdit}
         onRowClick={onRowClick}
         dateFormat={dateFormat}
         customColumns={customColumns}

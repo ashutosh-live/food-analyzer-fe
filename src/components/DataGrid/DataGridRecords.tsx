@@ -59,8 +59,9 @@ interface DataGridRecordsProps {
   onRowClick?: (rowID: number) => void;
   onRowsSelect?: (rowIDList: any) => void;
   onRowEdit?: (rowID: any) => void;
-  onRowDelete?: (rowID: any) => void;
-  onRowView?: (rowID: any) => void;
+  onIconDelete?: (rowID: any) => void;
+  onIconView?: (rowID: any) => void;
+  onIconEdit?: (rowID: any) => void;
   dateFormat: string;
   customColumns: Record<string, UserDateCellProps>;
 }
@@ -73,8 +74,9 @@ const DataGridRecords = ({
   selectedRowList,
   onRowsSelect,
   onRowEdit,
-  onRowDelete,
-  onRowView,
+  onIconDelete,
+  onIconView,
+  onIconEdit,
   onRowClick,
   dateFormat,
   customColumns,
@@ -155,9 +157,9 @@ const DataGridRecords = ({
                   )}
                 </th>
               ))}
-              {onRowEdit && <th />}
-              {onRowDelete && <th />}
-              {onRowView && <th />}
+              {(onRowEdit || onIconDelete || onIconView || onIconEdit) && (
+                <th />
+              )}
             </tr>
           </thead>
           <tbody>
@@ -236,26 +238,52 @@ const DataGridRecords = ({
                           </Link>
                         </td>
                       )}
-                      {onRowView && (
+                      {(onIconEdit || onIconView || onIconDelete) && (
                         <td>
-                          <Link
-                            to=""
-                            className="btnSmall"
-                            onClick={() => onRowView(rowItem)}
-                          >
-                            View
-                          </Link>
-                        </td>
-                      )}
-                      {onRowDelete && (
-                        <td>
-                          <Link
-                            to=""
-                            className="btnSmall"
-                            onClick={() => onRowDelete(rowItem)}
-                          >
-                            Delete
-                          </Link>
+                          <ul className="action-Icon">
+                            {onIconEdit && (
+                              <li>
+                                <Link
+                                  to=""
+                                  className="btnSmall"
+                                  onClick={() => onIconEdit(rowItem)}
+                                >
+                                  <ImageLoader
+                                    name="edit-icon.png"
+                                    alt="edit-icon.png"
+                                  />
+                                </Link>
+                              </li>
+                            )}
+                            {onIconView && (
+                              <li>
+                                <Link
+                                  to=""
+                                  className="btnSmall"
+                                  onClick={() => onIconView(rowItem)}
+                                >
+                                  <ImageLoader
+                                    name="view-icon.png"
+                                    alt="view-icon.png"
+                                  />
+                                </Link>
+                              </li>
+                            )}
+                            {onIconDelete && (
+                              <li>
+                                <Link
+                                  to=""
+                                  className="btnSmall"
+                                  onClick={() => onIconDelete(rowItem)}
+                                >
+                                  <ImageLoader
+                                    name="delete-icon.png"
+                                    alt="delete-icon.png"
+                                  />
+                                </Link>
+                              </li>
+                            )}
+                          </ul>
                         </td>
                       )}
                     </tr>
@@ -267,8 +295,9 @@ const DataGridRecords = ({
                         headerList.length +
                         (onRowsSelect ? 1 : 0) +
                         (onRowEdit ? 1 : 0) +
-                        (onRowView ? 1 : 0) +
-                        (onRowDelete ? 1 : 0)
+                        (onIconView ? 1 : 0) +
+                        (onIconEdit ? 1 : 0) +
+                        (onIconDelete ? 1 : 0)
                       }
                     >
                       <span>No Records found</span>
