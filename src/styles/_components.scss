@@ -194,10 +194,179 @@
                                 }                                    
                             }
                         }     
-                    }    
+                    } 
+                    .main-section-new{
+                        float:left;
+                        width:100%;
+                        margin-top:20px;
+                        .productDetail{
+                            float:left;
+                            width:100%;
+                            h4{
+                                font-weight: 400;
+                                font-size: 24px;
+                                line-height: 28px;
+                                color: #5e8e22;
+                                text-transform: capitalize;
+                                margin-bottom: 2px;
+                            }
+                            span{
+                                font-weight: 700;
+                                font-size: 16px;
+                                line-height: 22px;
+                                margin-bottom: 10px;
+                                color: #7a8188;
+                                text-transform: capitalize;
+                                display: inline-block;
+                                width: 100%;
+                            }
+                            p{
+                                font-weight: 400;
+                                font-size: 14px;
+                                line-height: 18px;
+                                color: #000000;
+                                margin-bottom: 3px;
+                            }
+                        }
+                        .additivesList{
+                            float:left;
+                            width:100%;
+                            margin-top: 15px;
+                            h4{
+                                font-weight: 700;
+                                font-size: 20px;
+                                line-height: 32px;
+                                color: #000000;
+                                font-family: 'PT Sans';
+                                margin-bottom: 10px;
+                            }
+                            .smallBOx {
+                                display: flex;
+                                margin-bottom:10px;
+                                width: 100%;
+                                .prdctImg {
+                                    width: 100px;
+                                    height: 100px;
+                                    margin-right: 28px;
+                                    border-radius: 8px;
+                                    img {
+                                        width: 100%;
+                                        height: 100%;
+                                        border-radius: 8px;
+                                    }
+                                }
+                                .prdcttext {
+                                    flex: 1;
+                                    h6{
+                                        margin-bottom: 4px;
+                                        font-weight: 400;
+                                        font-size: 20px;
+                                        line-height: 26px;
+                                        color: #000000;
+                                    }
+                                    span{
+                                        font-weight: 400;
+                                        font-size: 14px;
+                                        line-height:20px;
+                                        color: #666666;
+                                        display: inline-block;
+                                        width: 100%;
+                                    }
+                                    strong {
+                                        font-weight: 400;
+                                        font-size: 14px;
+                                        line-height: 18px;
+                                        color: #000000;
+                                    }
+                                }
+                            }
+                            .addTables{
+                                float:left;
+                                width:100%;
+                                .edit-block-div{
+                                    float:left;
+                                    width:100%;
+                                    label{
+                                        font-weight: 700;
+                                        font-size: 16px;
+                                        line-height: 22px;
+                                        color: #4f4f4f;
+                                        display: inline-block;
+                                        width: 100%;
+                                        margin-bottom: 7px;
+                                    }
+                                }                                
+                            }
+                            .formInput-div{
+                                float:left;
+                                width:100%;
+                                margin: 20px 0;
+                                label{
+                                    font-weight: 700;
+                                    font-size: 16px;
+                                    line-height: 22px;
+                                    color: #4f4f4f;
+                                    display: inline-block;
+                                    width: 100%;
+                                    margin-bottom: 7px;
+                                }
+                                input[type="text"]{                                    
+                                    height:40px;   
+                                    padding: 5px 10px;     
+                                }
+                            }
+                            .docSection-div{
+                                float:left;
+                                width:100%;
+                                label{
+                                    font-weight: 700;
+                                    font-size: 16px;
+                                    line-height: 22px;
+                                    color: #4f4f4f;
+                                    display: inline-block;
+                                    width: 100%;
+                                    margin-bottom: 7px;
+                                }
+                                .uploadSec {
+                                    display: flex;
+                                    flex-direction: column;
+                                    justify-content: center;
+                                    text-align: center;
+                                }
+                                .dummy {
+                                    height: 62px;
+                                }
+                                .dragAndDrop {
+                                    background: #ffffff;
+                                    border: 2px dashed #c5c5c5;
+                                    border-radius: 8px;
+                                    width: auto;
+                                    display: inline-flex;
+                                    flex-direction: column;
+                                    justify-content: center;
+                                    align-items: center;
+                                    padding: 10px;
+                                    max-height: 400px;
+                                    span {
+                                        font-weight: 400;
+                                        font-size: 16px;
+                                        line-height: 20px;
+                                        text-align: center;
+                                        color: #646969;
+                                        margin-top: 15px;
+                                    }
+                                }
+                            }
+                        }
+                    }   
                 }
                 .modal-footer {
                     padding:20px 40px 20px;
+                }
+            }
+            &.modalHeightFix{
+                .modal-content{
+                    margin: 50px auto 50px; 
                 }
             }
         }

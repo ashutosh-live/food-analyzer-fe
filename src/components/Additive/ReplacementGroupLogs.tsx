@@ -234,7 +234,7 @@ export const ReplacementGroupLogs = ({
             />
           )}
         </div>
-        <span className="file-name">{fileName}</span>
+        <span className="file-name">{fileName}</span> 
       </div>
     );
   };
@@ -242,7 +242,7 @@ export const ReplacementGroupLogs = ({
     <>
       <Modal
         show={isShowAddLog}
-        dialogClassName="confirmation-modal replacementTagging-modal"
+        dialogClassName="confirmation-modal replacementTagging-modal modalHeightFix"
         onHide={handleCancel}
         animation={false}
       >
@@ -253,190 +253,202 @@ export const ReplacementGroupLogs = ({
           </h4>
         </Modal.Header>
         <Modal.Body>
-          <section className="main-section">
-            <div className="container">
-              <div className="inner-section">
-                <div className="additivesList addLOgs">
-                  {replacementGroupData && (
-                    <>
-                      <h4>
-                        Replacement Group - {currentEditGroup.data.group.label}
-                      </h4>
-                    </>
-                  )}
+          <div className="main-section-new">  
+            <div class="productDetail">
+              {replacementGroupData && (
+                <>
                   <h4>
-                    {replacementGroupLogData && replacementGroupLogData.id
-                      ? 'Edit Logs'
-                      : 'Add Logs'}
+                    Replacement Group - {currentEditGroup.data.group.label}
                   </h4>
-                  {!replacementGroupLogData.id ? (
-                    <>
-                      <div className="addTables">
-                        <div className="form-outline mb-4 position-relative">
-                          <label htmlFor="comments">Comments</label>
-                          <TinyMCEEditor
-                            value={replacementGroupLogData.comment}
-                            init={{
-                              height: 250,
-                              menubar: false,
-                              branding: false,
-                              setup: (editor: any) => {
-                                editor.on('focus', function (e: any) {
-                                  const element = editor.getContainer();
-                                  if (element) {
-                                    element.style.borderColor = '#eee';
-                                  }
-                                });
-                                editor.on('blur', function (e: any) {
-                                  const element = editor.getContainer();
-                                  if (element) {
-                                    element.style.borderColor = 'red';
-                                  }
-                                });
-                              },
-                            }}
-                            className={`error`}
-                            onFocus={resetErrorMessage}
-                            onBlur={checkValidationError}
-                            onEditorChange={handleCommentChange}
-                          />
-                        </div>
-                      </div>
-                      <div className="form-outline mb-4 formInput">
-                        <label className="form-label" htmlFor="form2Example1">
-                          Tags
-                        </label>
-                        <div className="form-group Tag">
-                          <MultipleSelectTag
-                            placeholder={'Add Tags'}
-                            name={'tag'}
-                            className={'multi-select-tag'}
-                            onChange={changeEvent}
-                            value={state.tags}
-                            options={replacementTags}
-                          />
-                        </div>
-                      </div>
-                      <div className="row docS">
-                        {documentUploaded && (
-                          <div className="col-sm-7">
-                            <label htmlFor="documents">Documents/Images</label>
+                </>
+              )}
+              <span>Dairy</span>
+              <p>Antioxidant vitamin e,Low in calories and With added calcium and vitamins</p>
+            </div> 
+            <div className="additivesList">
+              <h4>Replacement</h4>
+              <div className="smallBOx">
+                <div className="prdctImg">
+                  <img alt="" src="/a5528cf520920606eef6.jpeg" component="plants" />
+                </div>
+                <div className="prdcttext">
+                    <h6>avocado</h6>
+                    <span><strong>Part of Plant: </strong>Generic Part</span><span><strong>Form: </strong>Generic Form</span><span><strong>Functionalities: </strong>N/A</span>
+                 </div>
+              </div> 
+            </div>          
+            <div className="additivesList">
+              <h4>
+                {replacementGroupLogData && replacementGroupLogData.id
+                  ? 'Edit Logs'
+                  : 'Add Logs'}
+              </h4>
+              {!replacementGroupLogData.id ? (
+                <>
+                  <div className="addTables">
+                    <div className="edit-block-div">
+                      <label htmlFor="comments">Comments</label>
+                      <TinyMCEEditor
+                        value={replacementGroupLogData.comment}
+                        init={{
+                          height: 250,
+                          menubar: false,
+                          branding: false,
+                          setup: (editor: any) => {
+                            editor.on('focus', function (e: any) {
+                              const element = editor.getContainer();
+                              if (element) {
+                                element.style.borderColor = '#eee';
+                              }
+                            });
+                            editor.on('blur', function (e: any) {
+                              const element = editor.getContainer();
+                              if (element) {
+                                element.style.borderColor = 'red';
+                              }
+                            });
+                          },
+                        }}
+                        className={`error`}
+                        onFocus={resetErrorMessage}
+                        onBlur={checkValidationError}
+                        onEditorChange={handleCommentChange}
+                      />
+                    </div>
+                  </div>
+                  <div className="formInput-div">
+                    <label className="form-label" htmlFor="form2Example1">
+                      Tags
+                    </label>
+                    <div className="form-group Tag">
+                      <MultipleSelectTag
+                        placeholder={'Add Tags'}
+                        name={'tag'}
+                        className={'multi-select-tag'}
+                        onChange={changeEvent}
+                        value={state.tags}
+                        options={replacementTags}
+                      />
+                    </div>
+                  </div>
+                  <div className="docSection-div">
+                    <div className="row">
+                      {documentUploaded && (
+                        <div className="col-md-6">
+                          <label htmlFor="documents">Documents/Images</label>
 
-                            <UploadedDocumentView
-                              existingDocuments={state.existingDocuments}
-                              newDocuments={state.newDocuments}
-                              deletedIds={state.existingDocumentDeletedIds}
-                              removeDocument={RemoveDocument}
-                            />
-                          </div>
-                        )}
-                        <div className={'col-sm-5'}>
-                          <div className="form-outline mb-4 position-relative">
-                            <label htmlFor="documents">Documents/Images</label>
-                            <div className="dragAndDrop w-100">
-                              <FileUploader
-                                handleChange={handleDocument}
-                                name="file"
-                                multiple={true}
-                                className="form-control"
-                                id="formFile"
-                                types={[
-                                  'doc',
-                                  'docx',
-                                  'odt',
-                                  'pdf',
-                                  'rtf',
-                                  'txt',
-                                  'xls',
-                                  'xlsx',
-                                  'jpg',
-                                  'jpeg',
-                                  'png',
-                                  'webp',
-                                ]}
-                              >
-                                <label
-                                  className="cursor-pointer  combineDocument uploadSec cursor-pointer"
-                                  htmlFor="formFile"
-                                >
-                                  <ImageLoader
-                                    name="combo.svg"
-                                    alt="combo.svg"
-                                  />
-
-                                  <div>
-                                    <div className="mt-2">
-                                      Drag and drop documents or images
-                                    </div>
-                                    <div>
-                                      <span className="">
-                                        Extensions allowed are doc, docx, odt,
-                                        pdf, rtf, txt, xls, xlsx, jpg, jpeg, png
-                                        and webp.
-                                      </span>
-                                    </div>
-                                  </div>
-                                </label>
-                              </FileUploader>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </>
-                  ) : (
-                    <>
-                      {/* <div className="addTables addLogs">
-                        <div className="commentSec">
-                          Comments
-                          <span
-                            className="EditICOn cursor-pointer"
-                            onClick={() => toggleValue('editForm')}
-                            aria-hidden="true"
-                          >
-                            Edit
-                            <img
-                              src={Images.EditGreenSvg}
-                              className="edit-comment"
-                              alt=""
-                            />
-                          </span>
-                        </div>
-
-                        <ReadOnlyEditor value={state.comment} />
-                        <label htmlFor="documents">Documents/Images</label>
-                        {state.existingDocuments &&
-                        state.existingDocuments.length ? (
                           <UploadedDocumentView
                             existingDocuments={state.existingDocuments}
-                            disabled={true}
+                            newDocuments={state.newDocuments}
+                            deletedIds={state.existingDocumentDeletedIds}
                             removeDocument={RemoveDocument}
                           />
-                        ) : (
-                          <div className={'mt-2 mb-4'}>
-                            No Document Available.
-                          </div>
-                        )}
+                        </div>
+                      )}
+                      <div className={'col-sm-6'}>                        
+                        <label htmlFor="documents">Documents/Images</label>
+                        <div className="dragAndDrop w-100">
+                          <FileUploader
+                            handleChange={handleDocument}
+                            name="file"
+                            multiple={true}
+                            className="form-control"
+                            id="formFile"
+                            types={[
+                              'doc',
+                              'docx',
+                              'odt',
+                              'pdf',
+                              'rtf',
+                              'txt',
+                              'xls',
+                              'xlsx',
+                              'jpg',
+                              'jpeg',
+                              'png',
+                              'webp',
+                            ]}
+                          >
+                            <label
+                              className="cursor-pointer  combineDocument uploadSec cursor-pointer"
+                              htmlFor="formFile"
+                            >
+                              <ImageLoader
+                                name="combo.svg"
+                                alt="combo.svg" className="dummy"
+                              />
 
-                        <label htmlFor="tags">Tags</label>
+                              <div>
+                                <div className="mt-2">
+                                  Drag and drop documents or images
+                                </div>
+                                <div>
+                                  <span className="">
+                                    Extensions allowed are doc, docx, odt,
+                                    pdf, rtf, txt, xls, xlsx, jpg, jpeg, png
+                                    and webp.
+                                  </span>
+                                </div>
+                              </div>
+                            </label>
+                          </FileUploader>
+                        </div>
+                      </div>
+                    </div>
+                  </div>  
+                </>
+              ) : (
+                <>
+                  {/* <div className="addTables addLogs">
+                    <div className="commentSec">
+                      Comments
+                      <span
+                        className="EditICOn cursor-pointer"
+                        onClick={() => toggleValue('editForm')}
+                        aria-hidden="true"
+                      >
+                        Edit
+                        <img
+                          src={Images.EditGreenSvg}
+                          className="edit-comment"
+                          alt=""
+                        />
+                      </span>
+                    </div>
 
-                        {state.tags && state.tags.length ? (
-                          <ul className="ulTags">
-                            {state.tags.map(
-                              (ingredient: string, key: number) => (
-                                <li key={key}>{ingredient}</li>
-                              )
-                            )}
-                          </ul>
-                        ) : (
-                          <div className={'mt-2'}>No Tags Available.</div>
+                    <ReadOnlyEditor value={state.comment} />
+                    <label htmlFor="documents">Documents/Images</label>
+                    {state.existingDocuments &&
+                    state.existingDocuments.length ? (
+                      <UploadedDocumentView
+                        existingDocuments={state.existingDocuments}
+                        disabled={true}
+                        removeDocument={RemoveDocument}
+                      />
+                    ) : (
+                      <div className={'mt-2 mb-4'}>
+                        No Document Available.
+                      </div>
+                    )}
+
+                    <label htmlFor="tags">Tags</label>
+
+                    {state.tags && state.tags.length ? (
+                      <ul className="ulTags">
+                        {state.tags.map(
+                          (ingredient: string, key: number) => (
+                            <li key={key}>{ingredient}</li>
+                          )
                         )}
-                      </div> */}
-                    </>
-                  )}
-                </div>
-              </div>
-            </div>
-          </section>
+                      </ul>
+                    ) : (
+                      <div className={'mt-2'}>No Tags Available.</div>
+                    )}
+                  </div> */}
+                </>
+              )}
+            </div>              
+          </div>
         </Modal.Body>
         <Modal.Footer>
           <Button bsPrefix="btn btnSmall" variant="" onClick={handleCancel}>
