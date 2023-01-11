@@ -17,7 +17,10 @@ type Props = {
 
 export const setGroupDataFunc = (currentEditGroupData: GridRow) => {
   const groupData: any = {};
-  const currentEditGroup = currentEditGroupData.data;
+  const currentEditGroup =
+    currentEditGroupData && currentEditGroupData.data
+      ? currentEditGroupData.data
+      : {};
   if (
     currentEditGroup &&
     currentEditGroup.groupData &&
@@ -39,7 +42,10 @@ export const setGroupDataFunc = (currentEditGroupData: GridRow) => {
 
 export const setReplacementGroupDataFunc = (currentEditGroupData: GridRow) => {
   const replacementGroupData: any = {};
-  const currentEditGroup = currentEditGroupData.data;
+  const currentEditGroup =
+    currentEditGroupData && currentEditGroupData.data
+      ? currentEditGroupData.data
+      : {};
   if (
     currentEditGroup &&
     currentEditGroup.groupData &&
