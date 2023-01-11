@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import ImageLoader from '../ImageLoader';
-import { GridRow } from '../../utils/types';
+import { GridCell, GridRow } from '../../utils/types';
 import { ADDITIVE_REPLACEMENT_GROUPS_SETTING } from '../../utils/constants';
 import DataGrid from '../DataGrid';
 import AddReplacementGroup from './AddReplacementGroup';
@@ -11,6 +11,7 @@ import {
   deleteAdditivePlantReplacementGroup,
   getReplacementGroupGridData,
 } from '../../slices/additiveDetail';
+import ReplacementGroupLogs from './ReplacementGroupLogs';
 
 interface ReplacementGroupsProp {
   additiveId: number;
@@ -22,37 +23,35 @@ const ReplacementGroups = ({
   functionality,
 }: ReplacementGroupsProp) => {
   const dispatch = useAppDispatch();
-
-  const [isShowAddReplacement, setIsShowAddReplacement] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
-  const [currentEditGroup, setCurrentEditGroup] = useState<object>({});
+  const [isShowAddReplacement, setIsShowAddReplacement] = useState(false);
+  const [isShowAddLog, setIsShowAddLog] = useState(false);
+  const [currentEditGroup, setCurrentEditGroup] = useState<GridRow>();
   const [groupId, setGroupId] = useState<number>(0);
   const { replacementGroupGridData } = useAppSelector(
     (state) => state.additiveDetail
   );
 
   const handleToggle = () => {
-    setShowConfirmModel(!isShowConfirmModel);
+    setShowConfirmModel(false);
+    setIsShowAddLog(false);
     setIsShowAddReplacement(!isShowAddReplacement);
   };
 
   const handleCancelModal = () => {
     setIsShowAddReplacement(false);
     setShowConfirmModel(false);
+    setIsShowAddLog(false);
   };
 
-  const handleRowClick = (rowItem: {
-    id: number | string;
-    data: { plantName: { value: number; label: string } };
-  }) => {
-    console.log('-----', rowItem.data.plantName.value);
-    setIsShowAddReplacement(true);
-    //window.open(`/plants/${rowItem.data.plantName.value}`, '_blank');
+  const handleRowPlus = (rowItem: GridRow) => {
+    setCurrentEditGroup(rowItem);
+    setIsShowAddLog(true);
   };
 
   const handleRowEdit = (rowItem: GridRow) => {
     setIsShowAddReplacement(true);
-    setCurrentEditGroup(rowItem.data);
+    setCurrentEditGroup(rowItem);
   };
 
   const handleRowDelete = (rowItem: { id: number | string }) => {
@@ -99,7 +98,7 @@ const ReplacementGroups = ({
               ...replacementGroupGridData,
               totalResultCount: replacementGroupGridData.totalResultCount,
             }}
-            onIconPlus={handleRowClick}
+            onIconPlus={handleRowPlus}
             onIconEdit={handleRowEdit}
             onIconDelete={handleRowDelete}
           />
@@ -122,6 +121,15 @@ const ReplacementGroups = ({
           handleCancel={handleCancelModal}
           handleConfirm={handleConfirmModal}
           message={'Are you sure do you want to delete ?'}
+        />
+      )}
+      {isShowAddLog && (
+        <ReplacementGroupLogs
+          isShowAddLog={isShowAddLog}
+          additiveId={additiveId}
+          functionality={functionality}
+          currentEditGroup={currentEditGroup}
+          handleCancel={handleCancelModal}
         />
       )}
     </div>

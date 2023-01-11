@@ -387,7 +387,7 @@ export const createReplacementGroup = (
   additiveId: number,
   replacementData: ReplacementData
 ) =>
-  fetcher(`/additives/${additiveId}/create-replacement-group`, {
+  fetcher(`/additives/create-replacement-group/${additiveId}`, {
     method: 'POST',
     body: JSON.stringify(replacementData),
   })
@@ -447,5 +447,11 @@ export const getProductCategoriesLookUp = () => {
 
 export const getFoodCategoriesLookUp = () => {
   const data = require('../mock-data/foodCategoryLookUp.json');
+  return { status: true, ...data };
+};
+
+export const getReplacementGroupLog = (additiveId: number, groupId: number) => {
+  console.log(additiveId, groupId);
+  const data = require('../mock-data/replacementGroupLog.json');
   return { status: true, ...data };
 };

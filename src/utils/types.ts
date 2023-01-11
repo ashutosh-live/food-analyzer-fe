@@ -271,9 +271,38 @@ export type UpdateUserStatus = {
 export type ReplacementData = {
   groupName: string;
   groupData: GroupData[];
+  replacement: string;
   additiveId: string;
+  functionalityId: number;
 };
 export type GroupData = {
   checked: boolean;
   percent: number;
+  extractionId: number;
 };
+export type ReplacementGroupLog = {
+  id: number;
+  userProductId: number;
+  userProductReplacementGroupId: number;
+  comment: string;
+  tags: [];
+  productReplacementGroupLogsFiles: ReplacementGroupLogsFiles[];
+  productReplacementGroupLogsTags: ReplacementGroupLogsTags[];
+};
+export type ReplacementGroupLogsFiles = {
+  id: number;
+  user_product_replacement_group_log_id: number;
+  file: string;
+};
+
+export type ReplacementGroupLogsTags = {
+  id: number;
+  user_product_replacement_group_log_id: number;
+  tag: string;
+};
+export interface ReactMultiSelectInterface {
+  target: {
+    name: string | null;
+    value: string[];
+  };
+}

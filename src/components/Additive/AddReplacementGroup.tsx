@@ -3,25 +3,26 @@ import React, { useState } from 'react';
 import { Button, Modal } from 'react-bootstrap';
 import _ from 'underscore';
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import {
-  createReplacementGroup,
-  getReplacementGroupGridData,
-} from '../../slices/additiveDetail';
+import { createReplacementGroup } from '../../slices/additiveDetail';
+import { GridRow } from '../../utils/types';
 type Props = {
   title: string;
   additiveId: number;
-  currentEditGroup?: any;
+  currentEditGroup?: GridRow;
   productAdditivePicklist?: [];
   handleCancel: VoidFunction;
   isShowAddReplacement: boolean;
   functionality: number;
 };
 
-export const setGroupDataFunc = (currentEditGroup: any) => {
+export const setGroupDataFunc = (currentEditGroupData: GridRow) => {
   const groupData: any = {};
+  const currentEditGroup = currentEditGroupData.data;
   if (
     currentEditGroup &&
     currentEditGroup.groupData &&
+    currentEditGroup.group &&
+    currentEditGroup.group.value &&
     currentEditGroup.group.value > 0
   ) {
     currentEditGroup.groupData.map((grp: any) => {
@@ -36,16 +37,19 @@ export const setGroupDataFunc = (currentEditGroup: any) => {
   return groupData;
 };
 
-export const setReplacementGroupDataFunc = (currentEditGroup: any) => {
+export const setReplacementGroupDataFunc = (currentEditGroupData: GridRow) => {
   const replacementGroupData: any = {};
+  const currentEditGroup = currentEditGroupData.data;
   if (
     currentEditGroup &&
     currentEditGroup.groupData &&
+    currentEditGroup.group &&
+    currentEditGroup.group.value &&
     currentEditGroup.group.value > 0
   ) {
     replacementGroupData.groupId = currentEditGroup.group.value;
     replacementGroupData.groupName = currentEditGroup.group.label;
-    replacementGroupData.groupData = setGroupDataFunc(currentEditGroup);
+    replacementGroupData.groupData = setGroupDataFunc(currentEditGroupData);
   }
   return replacementGroupData;
 };
@@ -154,12 +158,7 @@ const AddReplacementGroup = (props: Props) => {
         ['functionalityId']: functionality,
       };
       setReplacementGroupData(updatedData);
-      console.log(updatedData);
-      dispatch(
-        createReplacementGroup(additiveId, updatedData, () => {
-          dispatch(getReplacementGroupGridData(additiveId)), handleCancel;
-        })
-      );
+      dispatch(createReplacementGroup(additiveId, updatedData, handleCancel));
     } else {
       setErrorMessage('Group Name is required');
     }

@@ -8,6 +8,7 @@ import {
   GridData,
   LookUp,
   ReplacementData,
+  ReplacementGroupLog,
   SERVICE_STATUS,
 } from '../utils/types';
 import { toastNotifyError, toastNotifySucess } from './toast';
@@ -34,6 +35,7 @@ interface AdditiveDetail {
   additiveLog: GridData;
   replacementSuggestions: GridData;
   replacementGroupGridData: GridData;
+  replacementGroupLogData: ReplacementGroupLog;
 }
 
 // Define the initial state using that type
@@ -60,6 +62,7 @@ const initialState: AdditiveDetail = {
   updatePropertyStatus: SERVICE_STATUS.IDLE,
   replacementSuggestions: {},
   replacementGroupGridData: {},
+  replacementGroupLogData: <ReplacementGroupLog>{},
 };
 
 export const additiveDetailSlice = createSlice({
@@ -288,6 +291,22 @@ export const additiveDetailSlice = createSlice({
       state.replacementGroupGridData = {};
       state.status = SERVICE_STATUS.FAILED;
     },
+    //replacement log
+    getReplacementGroupLogInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.replacementGroupLogData = {};
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
+    getReplacementGroupLogSucceeded: (state, action) => {
+      state.replacementGroupLogData = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getReplacementGroupLogFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.replacementGroupLogData = {};
+      state.status = SERVICE_STATUS.FAILED;
+    },
   },
 });
 export const {
@@ -336,6 +355,9 @@ export const {
   getReplacementGroupsInProgress,
   getReplacementGroupsSucceeded,
   getReplacementGroupsFailed,
+  getReplacementGroupLogInProgress,
+  getReplacementGroupLogSucceeded,
+  getReplacementGroupLogFailed,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -708,8 +730,9 @@ export const createReplacementGroup =
       if (!response.status) {
         dispatch(toastNotifyError(response.message));
       } else {
-        callback();
+        dispatch(getReplacementGroupGridData(additiveId));
         dispatch(toastNotifySucess(response.message));
+        callback();
       }
     }
   };
@@ -762,4 +785,19 @@ export const deleteAdditivePlantReplacementGroup =
       dispatch(toastNotifySucess(response.message));
     }
   };
+
+export const getReplacementGroupLogData =
+  (additiveId: number, groupId: number) => async (dispatch: AppDispatch) => {
+    dispatch(getReplacementGroupLogInProgress());
+    const response = await AdditiveDetailService.getReplacementGroupLog(
+      additiveId,
+      groupId
+    );
+    if (!response.status) {
+      dispatch(getReplacementGroupLogFailed(response.message));
+    } else {
+      dispatch(getReplacementGroupLogSucceeded(response));
+    }
+  };
+
 export default additiveDetailSlice.reducer;
