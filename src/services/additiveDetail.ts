@@ -376,13 +376,6 @@ export const deleteAdditiveReplacement = (
 //         message: error,
 //       };
 //     });
-
-export const getReplacementGroups = (additiveId: number) => {
-  console.log(additiveId);
-  const data = require('../mock-data/replacementGroupData.json');
-  return { status: true, ...data };
-};
-
 export const createReplacementGroup = (
   additiveId: number,
   replacementData: ReplacementData
@@ -407,7 +400,7 @@ export const updateReplacementGroup = (
   groupId: number,
   replacementData: ReplacementData
 ) =>
-  fetcher(`/additives/${additiveId}/${groupId}/update-replacement-group`, {
+  fetcher(`/additives/update-replacement-group/${additiveId}/${groupId}`, {
     method: 'PUT',
     body: JSON.stringify(replacementData),
   })
@@ -440,6 +433,11 @@ export const deleteAdditiveReplacementGroup = (
       };
     });
 
+export const getReplacementGroups = (additiveId: number) => {
+  console.log(additiveId);
+  const data = require('../mock-data/replacementGroupData.json');
+  return { status: true, ...data };
+};
 export const getProductCategoriesLookUp = () => {
   const data = require('../mock-data/productCategoryLookUp.json');
   return { status: true, ...data };
