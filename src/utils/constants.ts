@@ -1229,14 +1229,14 @@ export const ADDITIVE_REPLACEMENT_GROUPS_SETTING: GridSettings = {
   dataGridID: 'additive-replacement-groups-grid',
   dataGridClass: 'additive-replacement-groups-grid',
   gridHeaderMap: {
-    groupName: {
+    group: {
       label: 'Group Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    replacements: {
+    replacement: {
       label: 'Replacements',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
   },
-  headerKeyList: ['groupName', 'replacements'],
+  headerKeyList: ['group', 'replacement'],
 };

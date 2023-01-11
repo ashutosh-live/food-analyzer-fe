@@ -681,7 +681,7 @@ export const getReplacementGroupGridData =
     if (!response.status) {
       dispatch(getReplacementGroupsFailed(response.message));
     } else {
-      dispatch(getReplacementGroupsSucceeded(response.data));
+      dispatch(getReplacementGroupsSucceeded(response));
     }
   };
 
@@ -742,6 +742,24 @@ export const updateReplacementGroup =
         callback();
         dispatch(toastNotifySucess(response.message));
       }
+    }
+  };
+
+export const deleteAdditivePlantReplacementGroup =
+  (additiveId: number, groupId: number, callback: VoidFunction) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const response = await AdditiveDetailService.deleteAdditiveReplacementGroup(
+      additiveId,
+      groupId
+    );
+    if (!response.status) {
+      dispatch(failed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      callback();
+      dispatch(succeeded(response.data));
+      dispatch(toastNotifySucess(response.message));
     }
   };
 export default additiveDetailSlice.reducer;

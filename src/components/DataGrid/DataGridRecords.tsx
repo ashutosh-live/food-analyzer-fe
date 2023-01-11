@@ -60,6 +60,7 @@ interface DataGridRecordsProps {
   onRowsSelect?: (rowIDList: any) => void;
   onRowEdit?: (rowID: any) => void;
   onIconDelete?: (rowID: any) => void;
+  onIconPlus?: (rowID: any) => void;
   onIconView?: (rowID: any) => void;
   onIconEdit?: (rowID: any) => void;
   dateFormat: string;
@@ -73,11 +74,12 @@ const DataGridRecords = ({
   selectionType,
   selectedRowList,
   onRowsSelect,
+  onRowClick,
   onRowEdit,
   onIconDelete,
+  onIconPlus,
   onIconView,
   onIconEdit,
-  onRowClick,
   dateFormat,
   customColumns,
   page,
@@ -157,9 +159,11 @@ const DataGridRecords = ({
                   )}
                 </th>
               ))}
-              {(onRowEdit || onIconDelete || onIconView || onIconEdit) && (
-                <th />
-              )}
+              {(onRowEdit ||
+                onIconDelete ||
+                onIconView ||
+                onIconEdit ||
+                onIconPlus) && <th />}
             </tr>
           </thead>
           <tbody>
@@ -238,9 +242,22 @@ const DataGridRecords = ({
                           </Link>
                         </td>
                       )}
-                      {(onIconEdit || onIconView || onIconDelete) && (
+                      {(onIconEdit ||
+                        onIconView ||
+                        onIconDelete ||
+                        onIconPlus) && (
                         <td>
                           <ul className="action-Icon">
+                            {onIconPlus && (
+                              <li>
+                                <Link to="" onClick={() => onIconPlus(rowItem)}>
+                                  <ImageLoader
+                                    name="plus-icon.png"
+                                    alt="plus-icon.png"
+                                  />
+                                </Link>
+                              </li>
+                            )}
                             {onIconEdit && (
                               <li>
                                 <Link to="" onClick={() => onIconEdit(rowItem)}>
@@ -288,6 +305,7 @@ const DataGridRecords = ({
                         (onRowEdit ? 1 : 0) +
                         (onIconView ? 1 : 0) +
                         (onIconEdit ? 1 : 0) +
+                        (onIconPlus ? 1 : 0) +
                         (onIconDelete ? 1 : 0)
                       }
                     >

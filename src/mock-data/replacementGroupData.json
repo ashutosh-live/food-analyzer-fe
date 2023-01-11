@@ -1,0 +1,68 @@
+{
+    "page": 1,
+    "totalResultCount": 5,
+    "rowList": [
+        {
+            "id": 4688,
+            "data": {
+                "group": {
+                    "value": 1355,
+                    "label": "eeee"
+                },
+                "replacement": {
+                    "value": "Rose hip 4 %, avocado 2%",
+                    "label": "Rose hip 4 %, avocado 2%"
+                },
+                "groupData": [
+                    {
+                        "groupId": 85,
+                        "groupName": "eeee",
+                        "name": "Rose hip",
+                        "additivesPlantReplacementId": 6755,
+                        "extractionId": "431109",
+                        "percentage": 4
+                    },
+                    {
+                        "groupId": 85,
+                        "groupName": "eeee",
+                        "name": "avocado",
+                        "additivesPlantReplacementId": 6753,
+                        "extractionId": "431109",
+                        "percentage": 2
+                    }
+                ]
+            }
+        },
+        {
+            "id": 4689,
+            "data": {
+                "group": {
+                    "value": 1355,
+                    "label": "eeee"
+                },
+                "replacement": {
+                    "value": "Rose hip 4 %, avocado 2%",
+                    "label": "Rose hip 4 %, avocado 2%"
+                },
+                "groupData": [
+                    {
+                        "groupId": 85,
+                        "groupName": "eeee",
+                        "name": "Rose hip",
+                        "additivesPlantReplacementId": 6755,
+                        "extractionId": "431109",
+                        "percentage": 4
+                    },
+                    {
+                        "groupId": 85,
+                        "groupName": "eeee",
+                        "name": "avocado",
+                        "additivesPlantReplacementId": 6753,
+                        "extractionId": "431109",
+                        "percentage": 2
+                    }
+                ]
+            }
+        }
+    ]
+}

@@ -15,15 +15,6 @@ export const getAdditiveDetail = (additiveId: number) =>
         message: error,
       };
     });
-export const getProductCategoriesLookUp = () => {
-  const data = require('../mock-data/productCategoryLookUp.json');
-  return { status: true, ...data };
-};
-
-export const getFoodCategoriesLookUp = () => {
-  const data = require('../mock-data/foodCategoryLookUp.json');
-  return { status: true, ...data };
-};
 
 // export const getLanguageLookUp = () => {
 //   const data = require('../mock-data/languageLookUp.json');
@@ -371,26 +362,32 @@ export const deleteAdditiveReplacement = (
       };
     });
 
-export const getReplacementGroups = (additiveId: number) =>
-  fetcher(`/additives/get-replacements-groups/${additiveId}`, {
-    method: 'POST',
-  })
-    .then((response) => response.json())
-    .then((data) => data)
-    .catch((error) => {
-      console.error('Error:', error);
-      return {
-        status: false,
-        data: [],
-        message: error,
-      };
-    });
+// export const getReplacementGroups = (additiveId: number) =>
+//   fetcher(`/products/${additiveId}/get-replacement-groups`, {
+//     method: 'GET',
+//   })
+//     .then((response) => response.json())
+//     .then((data) => data)
+//     .catch((error) => {
+//       console.error('Error:', error);
+//       return {
+//         status: false,
+//         data: [],
+//         message: error,
+//       };
+//     });
+
+export const getReplacementGroups = (additiveId: number) => {
+  console.log(additiveId);
+  const data = require('../mock-data/replacementGroupData.json');
+  return { status: true, ...data };
+};
 
 export const createReplacementGroup = (
   additiveId: number,
   replacementData: ReplacementData
 ) =>
-  fetcher(`/products/${additiveId}/create-replacement-group`, {
+  fetcher(`/additives/${additiveId}/create-replacement-group`, {
     method: 'POST',
     body: JSON.stringify(replacementData),
   })
@@ -410,7 +407,7 @@ export const updateReplacementGroup = (
   groupId: number,
   replacementData: ReplacementData
 ) =>
-  fetcher(`/products/${additiveId}/${groupId}/update-replacement-group`, {
+  fetcher(`/additives/${additiveId}/${groupId}/update-replacement-group`, {
     method: 'PUT',
     body: JSON.stringify(replacementData),
   })
@@ -424,3 +421,31 @@ export const updateReplacementGroup = (
         message: error,
       };
     });
+
+export const deleteAdditiveReplacementGroup = (
+  additiveId: number | string,
+  groupId: number
+) =>
+  fetcher(`/additives/delete-replacement-group/${additiveId}/${groupId}`, {
+    method: 'DELETE',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+
+export const getProductCategoriesLookUp = () => {
+  const data = require('../mock-data/productCategoryLookUp.json');
+  return { status: true, ...data };
+};
+
+export const getFoodCategoriesLookUp = () => {
+  const data = require('../mock-data/foodCategoryLookUp.json');
+  return { status: true, ...data };
+};

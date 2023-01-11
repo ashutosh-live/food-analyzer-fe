@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/label-has-associated-control */
 import React, { useState } from 'react';
 import { Button, Modal } from 'react-bootstrap';
 import _ from 'underscore';
@@ -12,7 +13,8 @@ type Props = {
   currentEditGroup?: any;
   productAdditivePicklist?: [];
   handleCancel: VoidFunction;
-  isShowModal: boolean;
+  isShowAddReplacement: boolean;
+  functionality: number;
 };
 
 export const setGroupDataFunc = (currentEditGroup: any) => {
@@ -20,7 +22,7 @@ export const setGroupDataFunc = (currentEditGroup: any) => {
   if (
     currentEditGroup &&
     currentEditGroup.groupData &&
-    currentEditGroup.groupId > 0
+    currentEditGroup.group.value > 0
   ) {
     currentEditGroup.groupData.map((grp: any) => {
       Object.assign(groupData, {
@@ -34,31 +36,16 @@ export const setGroupDataFunc = (currentEditGroup: any) => {
   return groupData;
 };
 
-export const setReplacementGroupDataFunc = (
-  currentEditGroup: any,
-  productAdditivePicklist: any
-) => {
+export const setReplacementGroupDataFunc = (currentEditGroup: any) => {
   const replacementGroupData: any = {};
   if (
     currentEditGroup &&
     currentEditGroup.groupData &&
-    currentEditGroup.groupId > 0
+    currentEditGroup.group.value > 0
   ) {
-    replacementGroupData.groupId = currentEditGroup.groupId;
-    replacementGroupData.groupName = currentEditGroup.groupName;
+    replacementGroupData.groupId = currentEditGroup.group.value;
+    replacementGroupData.groupName = currentEditGroup.group.label;
     replacementGroupData.groupData = setGroupDataFunc(currentEditGroup);
-    replacementGroupData.additives = [];
-    currentEditGroup.additives.length > 0 &&
-      currentEditGroup.additives.forEach((element: any) => {
-        const productAdditivePicklistIndex =
-          productAdditivePicklist &&
-          productAdditivePicklist.findIndex(
-            (item: any) => item.value === element
-          );
-        replacementGroupData.additives.push(
-          productAdditivePicklist[productAdditivePicklistIndex]
-        );
-      });
   }
   return replacementGroupData;
 };
@@ -66,29 +53,27 @@ export const setReplacementGroupDataFunc = (
 const AddReplacementGroup = (props: Props) => {
   const dispatch = useAppDispatch();
   const {
-    isShowModal,
+    isShowAddReplacement,
     title,
     additiveId,
     currentEditGroup,
-    productAdditivePicklist,
     handleCancel,
+    functionality,
   } = props;
   const { replacementGridData } = useAppSelector(
     (state) => state.additiveDetail
   );
 
+  console.log(currentEditGroup);
   const [groupData, setGroupData] = useState<any>(
     setGroupDataFunc(currentEditGroup)
   );
   const [replacementGroupData, setReplacementGroupData] = useState(
-    setReplacementGroupDataFunc(currentEditGroup, productAdditivePicklist)
+    setReplacementGroupDataFunc(currentEditGroup)
   );
 
   const [errorMessage, setErrorMessage] = useState<string>('');
   const [activeTabPropId, setActiveTabPropId] = useState([]);
-  //   const [selectedAdditives, setSelectedAdditives] = useState(
-  //     replacementGroupData.additives
-  //   );
 
   const handleGroup = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -101,7 +86,6 @@ const AddReplacementGroup = (props: Props) => {
 
   const onChangeCheckBox = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { value: groupDataId } = event.currentTarget;
-
     if (groupData[groupDataId]) {
       const { [groupDataId]: removeKey, ...updatedGroupData } = groupData;
       setGroupData(updatedGroupData);
@@ -112,7 +96,11 @@ const AddReplacementGroup = (props: Props) => {
     } else {
       const updatedArray = {
         ...groupData,
-        [groupDataId]: { checked: true, percent: 0 },
+        [groupDataId]: {
+          checked: true,
+          percent: 0,
+          extractionId: event.currentTarget.id,
+        },
       };
       setGroupData(updatedArray);
       setReplacementGroupData({
@@ -129,6 +117,7 @@ const AddReplacementGroup = (props: Props) => {
       ...groupData,
       [event.currentTarget.name]: {
         checked: true,
+        extractionId: event.currentTarget.id,
         percent:
           !isNaN(+event.currentTarget.value) &&
           +event.currentTarget.value <= 100
@@ -142,6 +131,7 @@ const AddReplacementGroup = (props: Props) => {
         ...groupData,
         [event.currentTarget.name]: {
           checked: true,
+          extractionId: event.currentTarget.id,
           percent:
             !isNaN(+event.currentTarget.value) &&
             +event.currentTarget.value <= 100
@@ -161,6 +151,7 @@ const AddReplacementGroup = (props: Props) => {
       const updatedData = {
         ...replacementGroupData,
         ['additiveId']: additiveId,
+        ['functionalityId']: functionality,
       };
       setReplacementGroupData(updatedData);
       console.log(updatedData);
@@ -173,11 +164,10 @@ const AddReplacementGroup = (props: Props) => {
       setErrorMessage('Group Name is required');
     }
   };
-
   return (
     <>
       <Modal
-        show={isShowModal}
+        show={isShowAddReplacement}
         dialogClassName="confirmation-modal replacementTagging-modal"
         onHide={handleCancel}
         animation={false}
@@ -208,7 +198,7 @@ const AddReplacementGroup = (props: Props) => {
                   onChange={(e) => handleGroup(e)}
                 />
                 {errorMessage && errorMessage != '' && (
-                  <p className="error-msz">{errorMessage}</p>
+                  <p className="create-groupName error-msz">{errorMessage}</p>
                 )}
               </div>
             </div>
@@ -234,14 +224,25 @@ const AddReplacementGroup = (props: Props) => {
                           return (
                             <tr key={index}>
                               <td>
-                                <div class="checkbox">
-                                  <input id="additives_plant_replacement_ids" name="additives_plant_replacement_ids" value={replacement.replacementId.value} checked={
-                                    !!groupData[replacement.replacementId.value]
-                                  }
-                                  onChange={onChangeCheckBox} type="checkbox" />
-                                  <label for="additives_plant_replacement_ids"></label>
+                                <div className="checkbox">
+                                  <input
+                                    id={replacement.preparation.value}
+                                    name="additives_plant_replacement_ids"
+                                    value={replacement.replacementId.value}
+                                    checked={
+                                      !!groupData[
+                                        replacement.replacementId.value
+                                      ]
+                                    }
+                                    onChange={onChangeCheckBox}
+                                    type="checkbox"
+                                  />
+                                  <label
+                                    htmlFor={replacement.preparation.value}
+                                  ></label>
                                 </div>
-                                //<input
+                                {/* //
+                                <input
                                   type="checkbox"
                                   id="additives_plant_replacement_ids"
                                   name="additives_plant_replacement_ids"
@@ -250,18 +251,15 @@ const AddReplacementGroup = (props: Props) => {
                                     !!groupData[replacement.replacementId.value]
                                   }
                                   onChange={onChangeCheckBox}
-                                />//
+                                />
+                                // */}
                               </td>
-                              <td>
-                                {replacement.plantName.label}
-                              </td>
-                              <td>
-                                {replacement.functionality.label}
-                              </td>
+                              <td>{replacement.plantName.label}</td>
+                              <td>{replacement.functionality.label}</td>
                               <td>
                                 <input
                                   type="text"
-                                  id={replacement.replacementId.value}
+                                  id={replacement.preparation.value}
                                   className={
                                     activeTabPropId.includes(
                                       replacement.replacementId.value
@@ -275,8 +273,9 @@ const AddReplacementGroup = (props: Props) => {
                                   }
                                   value={
                                     groupData[replacement.replacementId.value]
-                                      ? groupData[replacement.replacementId.value]
-                                          .percent
+                                      ? groupData[
+                                          replacement.replacementId.value
+                                        ].percent
                                       : ''
                                   }
                                   onChange={onPercentChange}
@@ -306,8 +305,6 @@ const AddReplacementGroup = (props: Props) => {
               </table>
             </div>
           </div>
-
-          
         </Modal.Body>
         <Modal.Footer>
           <Button bsPrefix="btn btnSmall" variant="" onClick={handleCancel}>
