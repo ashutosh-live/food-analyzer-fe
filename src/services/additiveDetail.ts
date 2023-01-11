@@ -432,7 +432,53 @@ export const deleteAdditiveReplacementGroup = (
         message: error,
       };
     });
+//add replacement log
+export const addReplacementGroupLog = async (
+  additiveId: number,
+  replacementGroupId: number,
+  formData: FormData
+) =>
+  fetcher(
+    `additives/${additiveId}/replacement-group-log-add/${replacementGroupId}`,
+    {
+      method: 'POST',
+      body: JSON.stringify(formData),
+    }
+  )
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
 
+export const updateReplacementGroupLog = async (
+  additiveId: number,
+  replacementGroupId: number,
+  replacementGroupLogId: number,
+  formData: FormData
+) =>
+  fetcher(
+    `additives/${additiveId}/${replacementGroupId}/replacement-group-log-edit/${replacementGroupLogId}`,
+    {
+      method: 'PUT',
+      body: JSON.stringify(formData),
+    }
+  )
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
 export const getReplacementGroups = (additiveId: number) => {
   console.log(additiveId);
   const data = require('../mock-data/replacementGroupData.json');

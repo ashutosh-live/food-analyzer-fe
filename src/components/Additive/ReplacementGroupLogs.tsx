@@ -3,10 +3,13 @@ import { Button, Modal } from 'react-bootstrap';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import {
+  addReplacementGroupLog,
+  getReplacementGroupLog,
   getReplacementGroupLogData,
   getReplacementTagsData,
+  updateReplacementGroupLog,
 } from '../../slices/additiveDetail';
-import TinyMCEEditor from '../Editor';
+import TinyMCEEditor, { ReadOnlyEditor } from '../Editor';
 import {
   GridRow,
   ReactMultiSelectInterface,
@@ -26,6 +29,31 @@ interface ReplacementGroupLogsProp {
   currentEditGroup: GridRow;
   handleCancel: VoidFunction;
 }
+export const setDefaultState = (
+  replacementGroupLogData: ReplacementGroupLog
+) => {
+  return {
+    loading: false,
+    comment: replacementGroupLogData.comment,
+    commentError: '',
+    commentState: replacementGroupLogData.id ? 'existing' : 'new',
+    tags: replacementGroupLogData.tags || [],
+    newDocuments: [],
+    existingDocuments: replacementGroupLogData.replacementGroupLogsFiles
+      ? replacementGroupLogData.replacementGroupLogsFiles
+      : [],
+    existingDocumentDeletedIds: [],
+    documentsError: '',
+    editForm: replacementGroupLogData.id ? false : true,
+    additiveId: 0,
+    replacementGroupId: 0,
+    id: replacementGroupLogData.id,
+    replacementGroupLogId: replacementGroupLogData.id,
+    replacementGroupData: replacementGroupLogData,
+    replacementGroupLogsFiles: [],
+    replacementGroupLogsTags: [],
+  };
+};
 
 export const ReplacementGroupLogs = ({
   isShowAddLog,
@@ -46,7 +74,7 @@ export const ReplacementGroupLogs = ({
   const replacementGroupData: GridRow[] = replacementGroupGridData.rowList;
   const [groupId, setGroupId] = useState<string | number>(currentEditGroup.id);
   const [state, setState] = useState<ReplacementGroupLog>(
-    replacementGroupLogData
+    setDefaultState(replacementGroupLogData)
   );
   console.log(replacementData);
   console.log(currentEditGroup);
@@ -56,6 +84,8 @@ export const ReplacementGroupLogs = ({
     async function GetData() {
       await dispatch(getReplacementGroupLogData(additiveId, +groupId));
       await dispatch(getReplacementTagsData());
+      setState((prevProps) => ({ ...prevProps, additiveId: additiveId }));
+      setState((prevProps) => ({ ...prevProps, replacementGroupId: +groupId }));
     }
     GetData();
   }, []);
@@ -234,9 +264,69 @@ export const ReplacementGroupLogs = ({
             />
           )}
         </div>
-        <span className="file-name">{fileName}</span> 
+        <span className="file-name">{fileName}</span>
       </div>
     );
+  };
+
+  const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    if (!checkValidationError()) {
+      const {
+        tags,
+        comment,
+        newDocuments,
+        replacementGroupId,
+        replacementGroupLogId,
+        existingDocumentDeletedIds,
+      } = state;
+      const formData = new FormData();
+      formData.append(`tags`, tags.join(','));
+      newDocuments &&
+        _.map(newDocuments, async (imageFile: File, index: number) => {
+          formData.append(`file${index + 1}`, imageFile);
+        });
+      formData.append('comment', comment);
+      if (existingDocumentDeletedIds && existingDocumentDeletedIds.length) {
+        formData.append('fileIds', existingDocumentDeletedIds.join(','));
+      }
+      await setState((prevState) => ({ ...prevState, loading: true }));
+      console.log('---------->', state);
+      if (replacementGroupLogId) {
+        await dispatch(
+          updateReplacementGroupLog(
+            additiveId,
+            replacementGroupId,
+            replacementGroupLogId,
+            formData,
+            async () => {
+              await dispatch(
+                getReplacementGroupLog(additiveId, replacementGroupId)
+              );
+              setState((prevState) => ({ ...prevState, editForm: false }));
+              scrollTo(0, 0);
+            }
+          )
+        );
+      } else {
+        await dispatch(
+          addReplacementGroupLog(
+            additiveId,
+            replacementGroupId,
+            formData,
+            async ({ id }: any) => {
+              scrollTo(0, 0);
+              setState((prevState) => ({
+                ...prevState,
+                editForm: false,
+                replacementGroupLogId: id,
+              }));
+            }
+          )
+        );
+      }
+      await setState((prevState) => ({ ...prevState, loading: false }));
+    }
   };
   return (
     <>
@@ -248,13 +338,17 @@ export const ReplacementGroupLogs = ({
       >
         <Modal.Header closeButton>
           <h4 className="commanHeading">
-            {/* <img src={Images.PlusCircleSvg} className="me-3 " alt="" />  */}
-            Add Replacement Logs
+            <ImageLoader
+              name="plusCircle.svg"
+              className="me-3 "
+              alt="plusCircle.svg"
+            />
+            Add Replacement Group Logs
           </h4>
         </Modal.Header>
         <Modal.Body>
-          <div className="main-section-new">  
-            <div class="productDetail">
+          <div className="main-section-new">
+            <div className="productDetail">
               {replacementGroupData && (
                 <>
                   <h4>
@@ -263,20 +357,35 @@ export const ReplacementGroupLogs = ({
                 </>
               )}
               <span>Dairy</span>
-              <p>Antioxidant vitamin e,Low in calories and With added calcium and vitamins</p>
-            </div> 
+              <p>
+                Antioxidant vitamin e,Low in calories and With added calcium and
+                vitamins
+              </p>
+            </div>
             <div className="additivesList">
               <h4>Replacement</h4>
               <div className="smallBOx">
                 <div className="prdctImg">
-                  <img alt="" src="/a5528cf520920606eef6.jpeg" component="plants" />
+                  <img
+                    alt=""
+                    src="/a5528cf520920606eef6.jpeg"
+                    component="plants"
+                  />
                 </div>
                 <div className="prdcttext">
-                    <h6>avocado</h6>
-                    <span><strong>Part of Plant: </strong>Generic Part</span><span><strong>Form: </strong>Generic Form</span><span><strong>Functionalities: </strong>N/A</span>
-                 </div>
-              </div> 
-            </div>          
+                  <h6>avocado</h6>
+                  <span>
+                    <strong>Part of Plant: </strong>Generic Part
+                  </span>
+                  <span>
+                    <strong>Form: </strong>Generic Form
+                  </span>
+                  <span>
+                    <strong>Functionalities: </strong>N/A
+                  </span>
+                </div>
+              </div>
+            </div>
             <div className="additivesList">
               <h4>
                 {replacementGroupLogData && replacementGroupLogData.id
@@ -295,13 +404,13 @@ export const ReplacementGroupLogs = ({
                           menubar: false,
                           branding: false,
                           setup: (editor: any) => {
-                            editor.on('focus', function (e: any) {
+                            editor.on('focus', function () {
                               const element = editor.getContainer();
                               if (element) {
                                 element.style.borderColor = '#eee';
                               }
                             });
-                            editor.on('blur', function (e: any) {
+                            editor.on('blur', function () {
                               const element = editor.getContainer();
                               if (element) {
                                 element.style.borderColor = 'red';
@@ -316,21 +425,6 @@ export const ReplacementGroupLogs = ({
                       />
                     </div>
                   </div>
-                  <div className="formInput-div">
-                    <label className="form-label" htmlFor="form2Example1">
-                      Tags
-                    </label>
-                    <div className="form-group Tag">
-                      <MultipleSelectTag
-                        placeholder={'Add Tags'}
-                        name={'tag'}
-                        className={'multi-select-tag'}
-                        onChange={changeEvent}
-                        value={state.tags}
-                        options={replacementTags}
-                      />
-                    </div>
-                  </div>
                   <div className="docSection-div">
                     <div className="row">
                       {documentUploaded && (
@@ -342,10 +436,11 @@ export const ReplacementGroupLogs = ({
                             newDocuments={state.newDocuments}
                             deletedIds={state.existingDocumentDeletedIds}
                             removeDocument={RemoveDocument}
+                            disabled={false}
                           />
                         </div>
                       )}
-                      <div className={'col-sm-6'}>                        
+                      <div className={'col-sm-6'}>
                         <label htmlFor="documents">Documents/Images</label>
                         <div className="dragAndDrop w-100">
                           <FileUploader
@@ -375,7 +470,8 @@ export const ReplacementGroupLogs = ({
                             >
                               <ImageLoader
                                 name="combo.svg"
-                                alt="combo.svg" className="dummy"
+                                alt="combo.svg"
+                                className="dummy"
                               />
 
                               <div>
@@ -384,9 +480,9 @@ export const ReplacementGroupLogs = ({
                                 </div>
                                 <div>
                                   <span className="">
-                                    Extensions allowed are doc, docx, odt,
-                                    pdf, rtf, txt, xls, xlsx, jpg, jpeg, png
-                                    and webp.
+                                    Extensions allowed are doc, docx, odt, pdf,
+                                    rtf, txt, xls, xlsx, jpg, jpeg, png and
+                                    webp.
                                   </span>
                                 </div>
                               </div>
@@ -395,23 +491,43 @@ export const ReplacementGroupLogs = ({
                         </div>
                       </div>
                     </div>
-                  </div>  
+                  </div>
+                  <div className="formInput-div">
+                    <label className="form-label" htmlFor="form2Example1">
+                      Tags
+                    </label>
+                    <div className="form-group Tag">
+                      <MultipleSelectTag
+                        placeholder={'Add Tags'}
+                        name={'tag'}
+                        className={'multi-select-tag'}
+                        onChange={changeEvent}
+                        value={state.tags}
+                        options={replacementTags}
+                      />
+                    </div>
+                  </div>
                 </>
               ) : (
                 <>
-                  {/* <div className="addTables addLogs">
+                  <div className="addTables addLogs">
                     <div className="commentSec">
                       Comments
                       <span
                         className="EditICOn cursor-pointer"
-                        onClick={() => toggleValue('editForm')}
+                        onClick={() => {
+                          setState((prevState) => ({
+                            ...prevState,
+                            editForm: !state.editForm,
+                          }));
+                        }}
                         aria-hidden="true"
                       >
                         Edit
-                        <img
-                          src={Images.EditGreenSvg}
+                        <ImageLoader
+                          name="editGreen.svg"
+                          alt="editGreen.svg"
                           className="edit-comment"
-                          alt=""
                         />
                       </span>
                     </div>
@@ -426,28 +542,24 @@ export const ReplacementGroupLogs = ({
                         removeDocument={RemoveDocument}
                       />
                     ) : (
-                      <div className={'mt-2 mb-4'}>
-                        No Document Available.
-                      </div>
+                      <div className={'mt-2 mb-4'}>No Document Available.</div>
                     )}
 
                     <label htmlFor="tags">Tags</label>
 
                     {state.tags && state.tags.length ? (
                       <ul className="ulTags">
-                        {state.tags.map(
-                          (ingredient: string, key: number) => (
-                            <li key={key}>{ingredient}</li>
-                          )
-                        )}
+                        {state.tags.map((ingredient: string, key: number) => (
+                          <li key={key}>{ingredient}</li>
+                        ))}
                       </ul>
                     ) : (
                       <div className={'mt-2'}>No Tags Available.</div>
                     )}
-                  </div> */}
+                  </div>
                 </>
               )}
-            </div>              
+            </div>
           </div>
         </Modal.Body>
         <Modal.Footer>
@@ -457,7 +569,7 @@ export const ReplacementGroupLogs = ({
           <Button
             bsPrefix="btn btnSmall active"
             variant=""
-            //onClick={handleCancel}
+            onClick={handleSubmit}
           >
             Submit
           </Button>

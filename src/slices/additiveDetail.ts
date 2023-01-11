@@ -823,4 +823,65 @@ export const getReplacementTagsData = () => async (dispatch: AppDispatch) => {
   }
 };
 
+export const addReplacementGroupLog =
+  (
+    additiveId: number,
+    replacementGroupId: number,
+    formData: FormData,
+    callback: ({}) => void
+  ) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const response: any = await AdditiveDetailService.addReplacementGroupLog(
+      additiveId,
+      replacementGroupId,
+      formData
+    );
+    if (!response.status) {
+      dispatch(failed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(toastNotifySucess(response.message));
+      callback && callback(response.data);
+    }
+  };
+
+export const updateReplacementGroupLog =
+  (
+    additiveId: number,
+    replacementGroupId: number,
+    replacementGroupLogId: number,
+    formData: FormData,
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const response: any = await AdditiveDetailService.updateReplacementGroupLog(
+      additiveId,
+      replacementGroupId,
+      replacementGroupLogId,
+      formData
+    );
+    if (!response.status) {
+      dispatch(toastNotifyError(response.message));
+    } else {
+      callback();
+      dispatch(toastNotifySucess(response.message));
+    }
+  };
+
+export const getReplacementGroupLog =
+  (additiveId: number, replacementGroupId: number) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const response: any = await AdditiveDetailService.getReplacementGroupLog(
+      additiveId,
+      replacementGroupId
+    );
+    if (!response.status) {
+      dispatch(getReplacementGroupLogFailed(response.message));
+    } else {
+      dispatch(getReplacementGroupLogSucceeded(response.data));
+    }
+  };
 export default additiveDetailSlice.reducer;

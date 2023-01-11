@@ -282,10 +282,15 @@ export type GroupData = {
 };
 export type ReplacementGroupLog = {
   id: number;
+  editForm: boolean;
+  loading: boolean;
+  commentError: string;
+  commentState: string;
   additiveId: number;
   replacementGroupId: number;
+  replacementGroupLogId: number;
   comment: string;
-  tags: [];
+  tags: string[];
   newDocuments: File[];
   existingDocuments: ReplacementGroupLogsFiles[];
   existingDocumentDeletedIds: number[];
@@ -293,6 +298,7 @@ export type ReplacementGroupLog = {
   replacementGroupLogsFiles: ReplacementGroupLogsFiles[];
   replacementGroupLogsTags: ReplacementGroupLogsTags[];
 };
+
 export type ReplacementGroupLogsFiles = {
   id: number;
   replacementGroupLogId: number;
@@ -313,7 +319,7 @@ export interface ReactMultiSelectInterface {
 export type UploadedDocumentViewPropInterface = {
   existingDocuments: ReplacementGroupLogsFiles[] | null;
   newDocuments?: File[];
-  removeDocument: VoidFunction;
+  removeDocument: (key: number, newDocument?: boolean) => void;
   disabled: boolean;
   deletedIds?: number[];
 };
