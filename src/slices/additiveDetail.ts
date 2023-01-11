@@ -36,6 +36,7 @@ interface AdditiveDetail {
   replacementSuggestions: GridData;
   replacementGroupGridData: GridData;
   replacementGroupLogData: ReplacementGroupLog;
+  replacementTags: string[];
 }
 
 // Define the initial state using that type
@@ -63,6 +64,7 @@ const initialState: AdditiveDetail = {
   replacementSuggestions: {},
   replacementGroupGridData: {},
   replacementGroupLogData: <ReplacementGroupLog>{},
+  replacementTags: [],
 };
 
 export const additiveDetailSlice = createSlice({
@@ -295,7 +297,7 @@ export const additiveDetailSlice = createSlice({
     getReplacementGroupLogInProgress: (state) => {
       state.errorMsg = '';
       state.successMsg = '';
-      state.replacementGroupLogData = {};
+      state.replacementGroupLogData = <ReplacementGroupLog>{};
       state.status = SERVICE_STATUS.INPROGRESS;
     },
     getReplacementGroupLogSucceeded: (state, action) => {
@@ -304,7 +306,16 @@ export const additiveDetailSlice = createSlice({
     },
     getReplacementGroupLogFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
-      state.replacementGroupLogData = {};
+      state.replacementGroupLogData = <ReplacementGroupLog>{};
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    getReplacementTagSucceeded: (state, action) => {
+      state.replacementTags = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getReplacementTagFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.replacementTags = [];
       state.status = SERVICE_STATUS.FAILED;
     },
   },
@@ -358,6 +369,8 @@ export const {
   getReplacementGroupLogInProgress,
   getReplacementGroupLogSucceeded,
   getReplacementGroupLogFailed,
+  getReplacementTagSucceeded,
+  getReplacementTagFailed,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -799,5 +812,15 @@ export const getReplacementGroupLogData =
       dispatch(getReplacementGroupLogSucceeded(response));
     }
   };
+
+export const getReplacementTagsData = () => async (dispatch: AppDispatch) => {
+  dispatch(inProgress());
+  const response = await AdditiveDetailService.getReplacementTags();
+  if (!response.status) {
+    dispatch(getReplacementTagFailed(response.message));
+  } else {
+    dispatch(getReplacementTagSucceeded(response.data));
+  }
+};
 
 export default additiveDetailSlice.reducer;

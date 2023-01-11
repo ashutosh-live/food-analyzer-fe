@@ -282,22 +282,26 @@ export type GroupData = {
 };
 export type ReplacementGroupLog = {
   id: number;
-  userProductId: number;
-  userProductReplacementGroupId: number;
+  additiveId: number;
+  replacementGroupId: number;
   comment: string;
   tags: [];
-  productReplacementGroupLogsFiles: ReplacementGroupLogsFiles[];
-  productReplacementGroupLogsTags: ReplacementGroupLogsTags[];
+  newDocuments: File[];
+  existingDocuments: ReplacementGroupLogsFiles[];
+  existingDocumentDeletedIds: number[];
+  documentsError: string;
+  replacementGroupLogsFiles: ReplacementGroupLogsFiles[];
+  replacementGroupLogsTags: ReplacementGroupLogsTags[];
 };
 export type ReplacementGroupLogsFiles = {
   id: number;
-  user_product_replacement_group_log_id: number;
+  replacementGroupLogId: number;
   file: string;
 };
 
 export type ReplacementGroupLogsTags = {
   id: number;
-  user_product_replacement_group_log_id: number;
+  replacementGroupLogId: number;
   tag: string;
 };
 export interface ReactMultiSelectInterface {
@@ -306,3 +310,10 @@ export interface ReactMultiSelectInterface {
     value: string[];
   };
 }
+export type UploadedDocumentViewPropInterface = {
+  existingDocuments: ReplacementGroupLogsFiles[] | null;
+  newDocuments?: File[];
+  removeDocument: VoidFunction;
+  disabled: boolean;
+  deletedIds?: number[];
+};

@@ -455,3 +455,8 @@ export const getReplacementGroupLog = (additiveId: number, groupId: number) => {
   const data = require('../mock-data/replacementGroupLog.json');
   return { status: true, ...data };
 };
+
+export const getReplacementTags = () => {
+  const data = require('../mock-data/replacementTags.json');
+  return { status: true, ...data };
+};

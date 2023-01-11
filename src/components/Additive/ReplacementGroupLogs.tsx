@@ -2,10 +2,22 @@ import React, { useEffect, useState } from 'react';
 import { Button, Modal } from 'react-bootstrap';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import { getReplacementGroupLogData } from '../../slices/additiveDetail';
+import {
+  getReplacementGroupLogData,
+  getReplacementTagsData,
+} from '../../slices/additiveDetail';
 import TinyMCEEditor from '../Editor';
-import { GridRow, ReactMultiSelectInterface, ReplacementGroupLog } from '../../utils/types';
+import {
+  GridRow,
+  ReactMultiSelectInterface,
+  ReplacementGroupLog,
+  UploadedDocumentViewPropInterface,
+} from '../../utils/types';
 import { MultipleSelectTag } from '../Select';
+import { FileUploader } from 'react-drag-drop-files';
+import { toastNotifyError } from '../../slices/toast';
+import ImageLoader from '../ImageLoader';
+import _ from 'underscore';
 
 interface ReplacementGroupLogsProp {
   isShowAddLog: boolean;
@@ -28,6 +40,7 @@ export const ReplacementGroupLogs = ({
     replacementGroupLogData,
     replacementGridData,
     replacementGroupGridData,
+    replacementTags,
   } = useAppSelector((state) => state.additiveDetail);
   const replacementData: GridRow[] = replacementGridData.rowList;
   const replacementGroupData: GridRow[] = replacementGroupGridData.rowList;
@@ -42,6 +55,7 @@ export const ReplacementGroupLogs = ({
     console.log(functionality);
     async function GetData() {
       await dispatch(getReplacementGroupLogData(additiveId, +groupId));
+      await dispatch(getReplacementTagsData());
     }
     GetData();
   }, []);
@@ -85,7 +99,145 @@ export const ReplacementGroupLogs = ({
     const { value } = event.target;
     setState((prevProps) => ({ ...prevProps, tags: value }));
   };
-  console.log(state);
+  const handleDocument = (files: File[]) => {
+    if (files && files.length > 0) {
+      const fileData = _.map(files, (file) => file);
+      const fixSizeExceeded = fileData.find((data) => data.size > 10 * 1024000);
+      if (fixSizeExceeded) {
+        dispatch(toastNotifyError('documentUpload.exceedSizeLimit10mb'));
+      }
+      state.newDocuments
+        ? setState((prevState) => ({
+            ...prevState,
+            newDocuments: [...prevState.newDocuments, ...fileData],
+            documentsError: '',
+          }))
+        : setState((prevState) => ({
+            ...prevState,
+            newDocuments: [...fileData],
+            documentsError: '',
+          }));
+    }
+  };
+  const RemoveDocument = (key: number, newDocument?: boolean) => {
+    if (newDocument) {
+      const newDocuments = [
+        ...state.newDocuments
+          .slice(0, key)
+          .concat(...state.newDocuments.slice(key + 1)),
+      ];
+      setState((prevState) => ({
+        ...prevState,
+        newDocuments: newDocuments,
+        documentsError: '',
+      }));
+    } else {
+      const existingDocuments = [
+        ...state.existingDocuments
+          .slice(0, key)
+          .concat(...state.existingDocuments.slice(key + 1)),
+      ];
+      setState((prevState) => ({
+        ...prevState,
+        existingDocuments: existingDocuments,
+        existingDocumentDeletedIds: [...state.existingDocumentDeletedIds, key],
+      }));
+    }
+  };
+
+  const existingDocuments = state.existingDocuments
+    ? state.existingDocuments.length
+    : 0;
+  const newDocuments = state.newDocuments ? state.newDocuments.length : 0;
+  const documentUploaded = existingDocuments + newDocuments > 0;
+
+  const UploadedDocumentView = (props: UploadedDocumentViewPropInterface) => {
+    const {
+      existingDocuments,
+      newDocuments,
+      removeDocument,
+      disabled,
+      deletedIds,
+    } = props;
+    return (
+      <>
+        <div className="docUpload">
+          {existingDocuments &&
+            existingDocuments.length > 0 &&
+            existingDocuments.map((file: any, key: number) => {
+              if (deletedIds && deletedIds.includes(file.id)) {
+                return null;
+              }
+              return (
+                <UploadedDocFile
+                  onDelete={() => removeDocument(file.id)}
+                  fileName={file.file}
+                  image={file}
+                  type={'existing'}
+                  key={key}
+                  disabled={disabled}
+                  fileType={file.file}
+                />
+              );
+            })}
+          {newDocuments &&
+            newDocuments.length > 0 &&
+            newDocuments.map((file: File, key: number) => (
+              <UploadedDocFile
+                onDelete={() => removeDocument(key, true)}
+                fileName={file.name}
+                type={'new'}
+                image={file}
+                key={key}
+                disabled={disabled}
+                fileType={file.type}
+              />
+            ))}
+        </div>
+      </>
+    );
+  };
+  const UploadedDocFile = (props: any) => {
+    let { onDelete, fileName, fileType, disabled, image, type } = props;
+    fileName = fileName;
+    disabled = disabled;
+    onDelete = onDelete;
+    image = image;
+    type = type;
+    fileType = fileType.split('/').join('.').split('.');
+    fileType = fileType[fileType.length - 1];
+    return (
+      <div className="docUploadInner">
+        <div className="docImg">
+          {!disabled && (
+            <button className="removeBox" onClick={onDelete}>
+              <ImageLoader name="crossGray.svg" alt="crossGray.svg" />
+            </button>
+          )}
+          {['png', 'jpg', 'jpeg', 'webp'].includes(fileType) ? (
+            <>
+              {type === 'existing' ? (
+                <ImageLoader name="imageFile.svg" alt={image} />
+              ) : (
+                <img
+                  src={image ? URL.createObjectURL(image) : ''}
+                  className="document-image"
+                  alt={image}
+                />
+              )}
+            </>
+          ) : (
+            <ImageLoader
+              name={fileType === 'pdf' ? 'pdfFile.svg' : 'docFile.svg'}
+              alt=""
+              className="document-image"
+            />
+          )}
+        </div>
+        <span className="file-name">{fileName}</span>
+      </div>
+    );
+  };
   return (
     <>
       <Modal
@@ -156,14 +308,78 @@ export const ReplacementGroupLogs = ({
                         </label>
                         <div className="form-group Tag">
                           <MultipleSelectTag
-                            //disabled={state.loading}
                             placeholder={'Add Tags'}
                             name={'tag'}
                             className={'multi-select-tag'}
                             onChange={changeEvent}
                             value={state.tags}
-                            options={replacementTags ?? []}
+                            options={replacementTags}
                           />
+                        </div>
+                      </div>
+                      <div className="row docS">
+                        {documentUploaded && (
+                          <div className="col-sm-7">
+                            <label htmlFor="documents">Documents/Images</label>
+
+                            <UploadedDocumentView
+                              existingDocuments={state.existingDocuments}
+                              newDocuments={state.newDocuments}
+                              deletedIds={state.existingDocumentDeletedIds}
+                              removeDocument={RemoveDocument}
+                            />
+                          </div>
+                        )}
+                        <div className={'col-sm-5'}>
+                          <div className="form-outline mb-4 position-relative">
+                            <label htmlFor="documents">Documents/Images</label>
+                            <div className="dragAndDrop w-100">
+                              <FileUploader
+                                handleChange={handleDocument}
+                                name="file"
+                                multiple={true}
+                                className="form-control"
+                                id="formFile"
+                                types={[
+                                  'doc',
+                                  'docx',
+                                  'odt',
+                                  'pdf',
+                                  'rtf',
+                                  'txt',
+                                  'xls',
+                                  'xlsx',
+                                  'jpg',
+                                  'jpeg',
+                                  'png',
+                                  'webp',
+                                ]}
+                              >
+                                <label
+                                  className="cursor-pointer  combineDocument uploadSec cursor-pointer"
+                                  htmlFor="formFile"
+                                >
+                                  <ImageLoader
+                                    name="combo.svg"
+                                    alt="combo.svg"
+                                  />
+
+                                  <div>
+                                    <div className="mt-2">
+                                      Drag and drop documents or images
+                                    </div>
+                                    <div>
+                                      <span className="">
+                                        Extensions allowed are doc, docx, odt,
+                                        pdf, rtf, txt, xls, xlsx, jpg, jpeg, png
+                                        and webp.
+                                      </span>
+                                    </div>
+                                  </div>
+                                </label>
+                              </FileUploader>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </>

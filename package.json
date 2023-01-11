@@ -53,7 +53,8 @@
     "redux-persist": "^6.0.0",
     "underscore": "^1.13.4",
     "web-vitals": "^2.1.4",
-    "@tinymce/tinymce-react": "^4.1.0"
+    "@tinymce/tinymce-react": "^4.1.0",
+    "react-drag-drop-files": "^2.3.7"
   },
   "devDependencies": {
     "@babel/core": "^7.18.5",

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import ImageLoader from '../ImageLoader';
-import { GridCell, GridRow } from '../../utils/types';
+import { GridRow } from '../../utils/types';
 import { ADDITIVE_REPLACEMENT_GROUPS_SETTING } from '../../utils/constants';
 import DataGrid from '../DataGrid';
 import AddReplacementGroup from './AddReplacementGroup';

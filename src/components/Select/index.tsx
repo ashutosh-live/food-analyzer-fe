@@ -146,9 +146,10 @@ export const MultipleSelectTag = (props: MultiSelectTagProps) => {
 };
 
 function GetSortedValue(options: any, keyword: string): any[] {
+  console.log(options);
   if (keyword && keyword.length > 0 && options) {
-    let keywordLength = keyword.length;
-    let searched: any[] = [],
+    const keywordLength = keyword.length;
+    const searched: any[] = [],
       notSearched: any[] = [];
     try {
       options = options.slice().sort((a, b) => a.length - b.length);
