@@ -317,6 +317,7 @@
                             }
                             .docSection-div{
                                 float:left;
+                                margin-top:20px;
                                 width:100%;
                                 label{
                                     font-weight: 700;
@@ -355,6 +356,50 @@
                                         color: #646969;
                                         margin-top: 15px;
                                     }
+                                }
+                                .docUpload {
+                                    display: flex;
+                                    flex-wrap: wrap;
+                                    margin: 0 -5px 25px;
+                                }
+                                .docUploadInner {
+                                    text-align: center;
+                                    margin: 0 5px 10px;
+                                    span{
+                                        font-weight: 400;
+                                        font-size: 12px;
+                                        line-height: 16px;
+                                        color: #000000;
+                                        margin-top: 5px;
+                                        display: inline-block;
+                                        width: 100%;
+                                    }
+                                }
+                                .docImg {
+                                    background: #edf2f4;
+                                    border-radius: 8px !important;
+                                    width: 115px;
+                                    height: 115px;
+                                    display: flex;
+                                    position: relative;
+                                    align-items: center;
+                                    justify-content: center;
+                                }
+                                .removeBox {
+                                    position: absolute;
+                                    right: 0px;
+                                    top: 0;
+                                    border: none;
+                                    background: transparent;
+                                    img {
+                                        width: 12px;
+                                        
+                                    }
+                                }
+                                .document-image {
+                                    /* border-radius: 8px !important; */
+                                    width: 90%;
+                                    max-height: 115px;
                                 }
                             }
                         }
