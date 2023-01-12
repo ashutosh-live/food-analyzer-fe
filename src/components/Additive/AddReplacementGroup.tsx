@@ -73,8 +73,6 @@ const AddReplacementGroup = (props: Props) => {
   const { replacementGridData } = useAppSelector(
     (state) => state.additiveDetail
   );
-
-  console.log(currentEditGroup);
   const [groupData, setGroupData] = useState<any>(
     setGroupDataFunc(currentEditGroup)
   );

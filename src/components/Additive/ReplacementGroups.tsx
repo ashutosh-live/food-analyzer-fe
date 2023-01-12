@@ -36,6 +36,7 @@ const ReplacementGroups = ({
     setShowConfirmModel(false);
     setIsShowAddLog(false);
     setIsShowAddReplacement(!isShowAddReplacement);
+    setCurrentEditGroup({});
   };
 
   const handleCancelModal = () => {

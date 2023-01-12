@@ -4,6 +4,7 @@ import type { AppDispatch } from '../store';
 import * as AdditiveDetailService from '../services/additiveDetail';
 
 import {
+  AdditiveData,
   AddtiveSynonymData,
   GridData,
   LookUp,
@@ -23,7 +24,10 @@ interface AdditiveDetail {
   additiveFunctionality: number;
   additiveStatus: number;
   additiveProps: {
-    [key: string]: object;
+    additiveDetail: AdditiveData;
+    physicoChemical: object;
+    organoleptic: object;
+    //[key: string]: object;
   };
   productCategoryLookUp: LookUp[];
   foodCategoryLookUp: LookUp[];
@@ -48,7 +52,7 @@ const initialState: AdditiveDetail = {
   additiveFunctionality: 0,
   additiveStatus: 0,
   additiveProps: {
-    additiveDetail: {},
+    additiveDetail: <AdditiveData>{},
     physicoChemical: {},
     organoleptic: {},
   },
@@ -729,6 +733,7 @@ export const createReplacementGroup =
   async (dispatch: AppDispatch) => {
     let totalPercentage = 0;
     Object.entries(replacementData.groupData).forEach(([key, value]: any) => {
+      console.log(value);
       totalPercentage = totalPercentage + value.percent;
     });
     if (totalPercentage <= 0 || totalPercentage > 100) {
@@ -857,7 +862,6 @@ export const updateReplacementGroupLog =
   ) =>
   async (dispatch: AppDispatch) => {
     dispatch(inProgress());
-    console.log(formData);
     const response: any = await AdditiveDetailService.updateReplacementGroupLog(
       additiveId,
       replacementGroupId,

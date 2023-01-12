@@ -57,7 +57,6 @@ export const setDefaultState = (
 export const ReplacementGroupLogs = ({
   isShowAddLog,
   additiveId,
-  functionality,
   currentEditGroup,
   handleCancel,
 }: ReplacementGroupLogsProp) => {
@@ -68,28 +67,28 @@ export const ReplacementGroupLogs = ({
     replacementGridData,
     replacementGroupGridData,
     replacementTags,
+    additiveProps,
   } = useAppSelector((state) => state.additiveDetail);
   const replacementData: GridRow[] = replacementGridData.rowList;
   const replacementGroupData: GridRow[] = replacementGroupGridData.rowList;
-  const [groupId, setGroupId] = useState<string | number>(currentEditGroup.id);
   const [state, setState] = useState<ReplacementGroupLog>(
     setDefaultState(replacementGroupLogData)
   );
-  console.log(replacementData);
-  console.log(currentEditGroup);
   useEffect(() => {
-    console.log(additiveId);
-    console.log(functionality);
     async function GetData() {
-      await dispatch(getReplacementGroupLogData(additiveId, +groupId));
+      await dispatch(
+        getReplacementGroupLogData(additiveId, +currentEditGroup.id)
+      );
       await dispatch(getReplacementTagsData());
       setState((prevProps) => ({ ...prevProps, additiveId: additiveId }));
-      setState((prevProps) => ({ ...prevProps, replacementGroupId: +groupId }));
+      setState((prevProps) => ({
+        ...prevProps,
+        replacementGroupId: +currentEditGroup.id,
+      }));
     }
     GetData();
   }, []);
   const handleCommentChange = (comment: string) => {
-    console.log(comment);
     setState((prevState) => ({ ...prevState, comment: comment }));
   };
 
@@ -330,7 +329,10 @@ export const ReplacementGroupLogs = ({
       <Modal
         show={isShowAddLog}
         dialogClassName="confirmation-modal replacementTagging-modal modalHeightFix"
-        onHide={handleCancel}
+        onHide={() => {
+          setState(setDefaultState({}));
+          handleCancel();
+        }}
         animation={false}
       >
         <Modal.Header closeButton>
@@ -349,20 +351,85 @@ export const ReplacementGroupLogs = ({
               {replacementGroupData && (
                 <>
                   <h4>
-                    Replacement Group - {currentEditGroup.data.group.label}
+                    {additiveProps.additiveDetail.additiveName ?? 'N/A'}
                     <button className="btn btnSmall btnApp">Approved</button>
                   </h4>
                 </>
               )}
-              <span>Dairy</span>
-              <p>
-                Antioxidant vitamin e,Low in calories and With added calcium and
-                vitamins
-              </p>
+              <span>
+                <strong>Functionality: </strong>
+                {additiveProps.additiveDetail.functionalityName ?? 'N/A'}
+              </span>
+              <span>
+                <strong>Food Category: </strong>
+                {additiveProps.additiveDetail.foodCategoryName ?? 'N/A'}
+              </span>
+              <span>
+                <strong>Product Category: </strong>
+                {additiveProps.additiveDetail.productCategoryName ?? 'N/A'}
+              </span>
+              <span>
+                <strong>eNumber: </strong>
+                {additiveProps.additiveDetail.eNumber ?? 'N/A'}
+              </span>
             </div>
             <div className="additivesList">
-              <h4>Replacement</h4>
+              <h4>
+                Replacement Group
+                {currentEditGroup.data.group.label
+                  ? ' - ' + currentEditGroup.data.group.label
+                  : ''}
+              </h4>
               <div className="smallBOx">
+                <div className="prdcttext custom-3Col">
+                  {replacementData
+                    .reduce((acc, rData) => {
+                      const rgData = (
+                        currentEditGroup.data.groupData || []
+                      ).find(
+                        ({ additivesPlantReplacementId }) =>
+                          additivesPlantReplacementId === rData.id
+                      );
+                      return rgData ? [...acc, { ...rData, ...rgData }] : acc;
+                    }, [])
+                    .map((data: any) => {
+                      return (
+                        <div
+                          className="smallBOx smallBOx-inner"
+                          key={data.additives_plant_replacement_id}
+                        >
+                          <div className="prdctImg">
+                            {/* <S3PlantImage
+                              image={data.plantImage}
+                              src={Images.DefaultProduct}
+                              alt=""
+                            /> */}
+                          </div>
+                          <div className="prdcttext">
+                            <h6>{data.plantName}</h6>
+                            <span>
+                              <strong>Part of Plant: </strong>
+                              {data.data.plantPart.label ?? 'N/A'}
+                            </span>
+                            <span>
+                              <strong>Form: </strong>
+                              {data.data.plantForm.label ?? 'N/A'}
+                            </span>
+                            <span>
+                              <strong>Functionalities: </strong>
+                              {data.data.functionality.label ?? 'N/A'}
+                            </span>
+                            <span>
+                              <strong>Percentage: </strong>
+                              {`${data.percentage}%`}
+                            </span>
+                          </div>
+                        </div>
+                      );
+                    })}
+                </div>
+              </div>
+              {/* <div className="smallBOx">
                 <div className="prdctImg">
                   <img
                     alt=""
@@ -382,7 +449,7 @@ export const ReplacementGroupLogs = ({
                     <strong>Functionalities: </strong>N/A
                   </span>
                 </div>
-              </div>
+              </div> */}
             </div>
             <div className="additivesList">
               <h4>
@@ -561,7 +628,14 @@ export const ReplacementGroupLogs = ({
           </div>
         </Modal.Body>
         <Modal.Footer>
-          <Button bsPrefix="btn btnSmall" variant="" onClick={handleCancel}>
+          <Button
+            bsPrefix="btn btnSmall"
+            variant=""
+            onClick={() => {
+              setState(setDefaultState({}));
+              handleCancel();
+            }}
+          >
             Cancel
           </Button>
           <Button

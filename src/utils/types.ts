@@ -221,16 +221,21 @@ export type CreatePlantTask = {
 };
 
 export type AdditiveData = {
+  additiveId: number;
   additiveName: string;
-  productCategory: string;
-  foodCategory: string;
-  functionality: string;
+  productCategoryId: number;
+  productCategoryName: string;
+  foodCategoryId: number;
+  foodCategoryName: string;
+  functionalityId: number;
+  functionalityName: string;
   eNumber?: number;
   synonyms?: string;
   maxLevel?: string;
   comments?: string;
   remarks?: string;
 };
+
 export type CreateAdditiveTask = {
   dueDate?: Date | number;
   assignedTo?: number | string;
