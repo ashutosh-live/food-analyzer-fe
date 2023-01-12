@@ -329,10 +329,11 @@ export const ReplacementGroupLogs = ({
       <Modal
         show={isShowAddLog}
         dialogClassName="confirmation-modal replacementTagging-modal modalHeightFix"
-        onHide={() => {
-          setState(setDefaultState({}));
-          handleCancel();
-        }}
+        // onHide={() => {
+        //   setState(setDefaultState({}));
+        //   handleCancel();
+        // }}
+        onHide={handleCancel}
         animation={false}
       >
         <Modal.Header closeButton>
@@ -628,14 +629,7 @@ export const ReplacementGroupLogs = ({
           </div>
         </Modal.Body>
         <Modal.Footer>
-          <Button
-            bsPrefix="btn btnSmall"
-            variant=""
-            onClick={() => {
-              setState(setDefaultState({}));
-              handleCancel();
-            }}
-          >
+          <Button bsPrefix="btn btnSmall" variant="" onClick={handleCancel}>
             Cancel
           </Button>
           <Button

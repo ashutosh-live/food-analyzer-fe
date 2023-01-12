@@ -261,10 +261,7 @@ const DataGridRecords = ({
                             {onIconEdit && (
                               <li>
                                 <Link to="" onClick={() => onIconEdit(rowItem)}>
-                                  <ImageLoader
-                                    name="edit-icon.png"
-                                    alt="edit-icon.png"
-                                  />
+                                  <ImageLoader name="edit.svg" alt="edit.svg" />
                                 </Link>
                               </li>
                             )}
