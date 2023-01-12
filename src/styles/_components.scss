@@ -17,6 +17,7 @@
             .modal-header {
                 border: none;
                 padding: 20px 22px 0;
+                align-items: flex-start;
             }
             .modal-body {
                 .modal-messages {
@@ -209,6 +210,28 @@
                                 color: #5e8e22;
                                 text-transform: capitalize;
                                 margin-bottom: 2px;
+                                .btnApp{
+                                    font-weight:600;
+                                    font-size: 14px;
+                                    font-family: 'PT Sans';
+                                    float: right;
+                                    color: #7FB541;
+                                    font-size: 14px;
+                                    letter-spacing: 0;
+                                    line-height: 25px;
+                                    text-align: center;
+                                    display: inline-block;
+                                    padding: 2px 15px;
+                                    height: 34px;
+                                    background: #fff;
+                                    border:2px solid #7FB541;
+                                    border-radius: 5px;
+                                    background: #fff;
+                                    &:hover{
+                                        background:#7FB541;
+                                        color:#fff;
+                                    }
+                                }
                             }
                             span{
                                 font-weight: 700;
