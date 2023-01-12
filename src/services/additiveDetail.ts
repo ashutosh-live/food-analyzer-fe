@@ -481,20 +481,68 @@ export const updateReplacementGroupLog = async (
         message: error,
       };
     });
-export const getReplacementGroups = (additiveId: number) => {
-  console.log(additiveId);
-  const data = require('../mock-data/replacementGroupData.json');
-  return { status: true, ...data };
-};
-export const getProductCategoriesLookUp = () => {
-  const data = require('../mock-data/productCategoryLookUp.json');
-  return { status: true, ...data };
-};
-
-export const getFoodCategoriesLookUp = () => {
-  const data = require('../mock-data/foodCategoryLookUp.json');
-  return { status: true, ...data };
-};
+// export const getReplacementGroups = (additiveId: number) => {
+//   console.log(additiveId);
+//   const data = require('../mock-data/replacementGroupData.json');
+//   return { status: true, ...data };
+// };
+export const getReplacementGroups = (additiveId: number) =>
+  fetcher(`/additives/get-additive-replacement-groups/${additiveId}`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      console.log(data);
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+// export const getProductCategoriesLookUp = () => {
+//   const data = require('../mock-data/productCategoryLookUp.json');
+//   return { status: true, ...data };
+// };
+export const getProductCategoriesLookUp = () =>
+  fetcher(`/additives/product-categories-lookup`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+// export const getFoodCategoriesLookUp = () => {
+//   const data = require('../mock-data/foodCategoryLookUp.json');
+//   return { status: true, ...data };
+// };
+export const getFoodCategoriesLookUp = () =>
+  fetcher(`/additives/food-categories-lookup`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
 
 export const getReplacementGroupLog = (additiveId: number, groupId: number) => {
   console.log(additiveId, groupId);

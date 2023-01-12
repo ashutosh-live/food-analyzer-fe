@@ -716,7 +716,7 @@ export const getReplacementGroupGridData =
     if (!response.status) {
       dispatch(getReplacementGroupsFailed(response.message));
     } else {
-      dispatch(getReplacementGroupsSucceeded(response));
+      dispatch(getReplacementGroupsSucceeded(response.data));
     }
   };
 
