@@ -28,7 +28,7 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
 
   const handleRowDelete = (rowItem: { id: number | string }) => {
     setShowConfirmModel(true);
-    setAdditiveReplacementId(rowItem.id);
+    setAdditiveReplacementId(+rowItem.id);
   };
   const handleConfirmModal = () => {
     setShowConfirmModel(false);

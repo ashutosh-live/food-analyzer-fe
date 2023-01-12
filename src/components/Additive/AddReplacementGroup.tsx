@@ -211,7 +211,10 @@ const AddReplacementGroup = (props: Props) => {
                   <tr>
                     <th scope="col">Select</th>
                     <th scope="col">Plant name</th>
-                    <th scope="col">Functionalities</th>
+                    <th scope="col">Plant Part</th>
+                    <th scope="col">Form</th>
+                    <th scope="col">Functionality</th>
+                    <th scope="col">Preparation</th>
                     <th scope="col">Percentage</th>
                   </tr>
                 </thead>
@@ -258,7 +261,10 @@ const AddReplacementGroup = (props: Props) => {
                                 // */}
                               </td>
                               <td>{replacement.plantName.label}</td>
+                              <td>{replacement.plantPart.label}</td>
+                              <td>{replacement.plantForm.label}</td>
                               <td>{replacement.functionality.label}</td>
+                              <td>{replacement.preparation.label}</td>
                               <td>
                                 <input
                                   type="text"

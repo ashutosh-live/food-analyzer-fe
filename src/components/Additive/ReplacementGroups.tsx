@@ -58,7 +58,6 @@ const ReplacementGroups = ({
   const handleRowDelete = (rowItem: { id: number | string }) => {
     setShowConfirmModel(true);
     setGroupId(+rowItem.id);
-    console.log(rowItem.id);
   };
 
   const handleConfirmModal = () => {
