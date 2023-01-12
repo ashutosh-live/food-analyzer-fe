@@ -353,6 +353,7 @@ export const ReplacementGroupLogs = ({
                 <>
                   <h4>
                     Replacement Group - {currentEditGroup.data.group.label}
+                    <button className="btn btnSmall btnApp">Approved</button>
                   </h4>
                 </>
               )}
