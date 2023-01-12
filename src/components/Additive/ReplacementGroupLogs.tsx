@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { Button, Modal } from 'react-bootstrap';
-import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import {
   addReplacementGroupLog,
@@ -273,25 +272,23 @@ export const ReplacementGroupLogs = ({
     event.preventDefault();
     if (!checkValidationError()) {
       const {
-        tags,
-        comment,
-        newDocuments,
         replacementGroupId,
         replacementGroupLogId,
         existingDocumentDeletedIds,
       } = state;
       const formData = new FormData();
-      formData.append(`tags`, tags.join(','));
-      newDocuments &&
-        _.map(newDocuments, async (imageFile: File, index: number) => {
+      formData.append(`tags`, state.tags.join(','));
+      state.newDocuments &&
+        _.map(state.newDocuments, async (imageFile: File, index: number) => {
           formData.append(`file${index + 1}`, imageFile);
         });
-      formData.append('comment', comment);
-      if (existingDocumentDeletedIds && existingDocumentDeletedIds.length) {
+      formData.append('comment', state.comment);
+      if (
+        state.existingDocumentDeletedIds &&
+        state.existingDocumentDeletedIds.length
+      ) {
         formData.append('fileIds', existingDocumentDeletedIds.join(','));
       }
-      await setState((prevState) => ({ ...prevState, loading: true }));
-      console.log('---------->', state);
       if (replacementGroupLogId) {
         await dispatch(
           updateReplacementGroupLog(

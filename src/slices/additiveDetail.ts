@@ -831,6 +831,7 @@ export const addReplacementGroupLog =
     callback: ({}) => void
   ) =>
   async (dispatch: AppDispatch) => {
+    console.log(formData);
     dispatch(inProgress());
     const response: any = await AdditiveDetailService.addReplacementGroupLog(
       additiveId,
@@ -856,6 +857,7 @@ export const updateReplacementGroupLog =
   ) =>
   async (dispatch: AppDispatch) => {
     dispatch(inProgress());
+    console.log(formData);
     const response: any = await AdditiveDetailService.updateReplacementGroupLog(
       additiveId,
       replacementGroupId,

@@ -442,7 +442,8 @@ export const addReplacementGroupLog = async (
     `additives/${additiveId}/replacement-group-log-add/${replacementGroupId}`,
     {
       method: 'POST',
-      body: JSON.stringify(formData),
+      headers: {},
+      body: formData,
     }
   )
     .then((response) => response.json())
@@ -466,7 +467,8 @@ export const updateReplacementGroupLog = async (
     `additives/${additiveId}/${replacementGroupId}/replacement-group-log-edit/${replacementGroupLogId}`,
     {
       method: 'PUT',
-      body: JSON.stringify(formData),
+      headers: {},
+      body: formData,
     }
   )
     .then((response) => response.json())
