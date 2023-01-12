@@ -1382,19 +1382,7 @@
                         gap:2px;
                         justify-content: end;
                         li{
-                            padding:0px;
-                            a{
-                                padding:0px;
-                                display:inline-block;
-                                img{
-                                    width:22px;
-                                }
-                                &:hover{
-                                    img{
-                                        opacity:0.7;
-                                    }
-                                }
-                            }
+                            padding:0px;                            
                         }
                     }
                     .btn-complete {
@@ -3091,4 +3079,14 @@
         }
     }
 }
-
+#additive-replacement-data-grid, #additive-replacement-suggestion-grid{
+    .table-wrapper {
+        .table-formating {                
+            thead th, tbody td{                
+                &:nth-child(1) {                        
+                    text-align: left;
+                }
+            }
+        }
+    }    
+}                    

@@ -250,33 +250,33 @@ const DataGridRecords = ({
                           <ul className="action-Icon">
                             {onIconPlus && (
                               <li>
-                                <Link to="" onClick={() => onIconPlus(rowItem)}>
+                                <Link to="" className="tableBtnNew" onClick={() => onIconPlus(rowItem)}>
                                   <ImageLoader
-                                    name="plus-icon.png"
-                                    alt="plus-icon.png"
-                                    className=""
+                                    name="plus-icon.svg"
+                                    alt="plus-icon.svg"
+                                    className="small-icon"
                                   />
                                 </Link>
                               </li>
                             )}
                             {onIconEdit && (
                               <li>
-                                <Link to="" onClick={() => onIconEdit(rowItem)}>
+                                <Link to="" className="tableBtnNew" onClick={() => onIconEdit(rowItem)}>
                                   <ImageLoader
                                     name="edit.svg"
                                     alt="edit.svg"
-                                    className=""
+                                    className="small-icon"
                                   />
                                 </Link>
                               </li>
                             )}
                             {onIconView && (
                               <li>
-                                <Link to="" onClick={() => onIconView(rowItem)}>
+                                <Link to="" className="tableBtnNew" onClick={() => onIconView(rowItem)}>
                                   <ImageLoader
-                                    name="view-icon.png"
-                                    alt="view-icon.png"
-                                    className=""
+                                    name="edit.svg"
+                                    alt="edit.svg"
+                                    className="small-icon"
                                   />
                                 </Link>
                               </li>
@@ -284,12 +284,13 @@ const DataGridRecords = ({
                             {onIconDelete && (
                               <li>
                                 <Link
-                                  to=""
+                                  to="" className="tableBtnNew"
                                   onClick={() => onIconDelete(rowItem)}
                                 >
                                   <ImageLoader
-                                    name="delete-icon.png"
-                                    alt="delete-icon.png"
+                                    name="dlt.svg"
+                                    alt="dlt.svg"
+                                    className="small-icon"
                                   />
                                 </Link>
                               </li>

@@ -162,7 +162,14 @@
                                 input[type="text"]{
                                     max-width:350px;
                                     height:40px;   
-                                    padding: 5px 10px;     
+                                    padding: 5px 10px; 
+                                    color:#707070;
+                                    font-weight:500;
+                                    &:focus{
+                                        border-color:#E9E9E9;
+                                        color:#707070;
+                                        font-weight:500;
+                                    }    
                                 }    
                                 .error-msz{
                                     margin: 5px 0 0 0;
@@ -187,9 +194,19 @@
                                         &:first-child{
                                             text-align:left;
                                         }
+                                        &:last-child{
+                                            width:150px;
+                                        }
                                         input[type="text"]{
                                             height:40px;   
-                                            padding: 5px 10px;     
+                                            padding: 5px 10px; 
+                                            color:#707070;
+                                            font-weight:500;
+                                            &:focus{
+                                                border-color:#E9E9E9;
+                                                color:#707070;
+                                                font-weight:500;
+                                            }    
                                         }
                                     }
                                 }                                    
@@ -234,14 +251,18 @@
                                 }
                             }
                             span{
-                                font-weight: 700;
-                                font-size: 16px;
-                                line-height: 22px;
-                                margin-bottom: 10px;
-                                color: #7a8188;
-                                text-transform: capitalize;
+                                font-weight: 400;
+                                font-size: 14px;
+                                line-height: 20px;
+                                color: #666666;
                                 display: inline-block;
                                 width: 100%;
+                                strong{
+                                    font-weight: 400;
+                                    font-size: 14px;
+                                    line-height: 18px;
+                                    color: #000000;
+                                }
                             }
                             p{
                                 font-weight: 400;
@@ -263,45 +284,54 @@
                                 font-family: 'PT Sans';
                                 margin-bottom: 10px;
                             }
-                            .smallBOx {
+                            .smallBOx{
                                 display: flex;
                                 margin-bottom:10px;
                                 width: 100%;
-                                .prdctImg {
-                                    width: 100px;
-                                    height: 100px;
-                                    margin-right: 28px;
-                                    border-radius: 8px;
-                                    img {
-                                        width: 100%;
-                                        height: 100%;
-                                        border-radius: 8px;
+                                .custom-3Col{
+                                    display: flex;                                    
+                                    flex-flow: wrap;
+                                    .smallBOx-inner{
+                                        display: flex;
+                                        width: 33.33%;
+                                        padding-right: 15px;
+                                        margin-bottom: 25px;  
+                                        .prdctImg {
+                                            width: 100px;
+                                            height: 100px;
+                                            margin-right: 28px;
+                                            border-radius: 8px;
+                                            img {
+                                                width: 100%;
+                                                height: 100%;
+                                                border-radius: 8px;
+                                            }
+                                        }
+                                        .prdcttext {
+                                            h6{
+                                                margin-bottom: 4px;
+                                                font-weight: 400;
+                                                font-size: 20px;
+                                                line-height: 26px;
+                                                color: #000000;
+                                            }
+                                            span{
+                                                font-weight: 400;
+                                                font-size: 14px;
+                                                line-height:20px;
+                                                color: #666666;
+                                                display: inline-block;
+                                                width: 100%;
+                                            }
+                                            strong {
+                                                font-weight: 400;
+                                                font-size: 14px;
+                                                line-height: 18px;
+                                                color: #000000;
+                                            }
+                                        }
                                     }
-                                }
-                                .prdcttext {
-                                    flex: 1;
-                                    h6{
-                                        margin-bottom: 4px;
-                                        font-weight: 400;
-                                        font-size: 20px;
-                                        line-height: 26px;
-                                        color: #000000;
-                                    }
-                                    span{
-                                        font-weight: 400;
-                                        font-size: 14px;
-                                        line-height:20px;
-                                        color: #666666;
-                                        display: inline-block;
-                                        width: 100%;
-                                    }
-                                    strong {
-                                        font-weight: 400;
-                                        font-size: 14px;
-                                        line-height: 18px;
-                                        color: #000000;
-                                    }
-                                }
+                                }                                
                             }
                             .addTables{
                                 float:left;
@@ -444,4 +474,26 @@
 .modal-95w {
     width: 95%;
     max-width: none !important;
+}
+
+.tableBtnNew{
+    width: 25px;
+    height: 25px;
+    background-color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    transition: all 0.3s ease-in-out 0s;
+    .small-icon{
+        width:15px;
+        height:15px;     
+    }
+    &:hover {
+        background: #5e8e22;
+        transition: all 0.3s ease-in-out 0s;
+        img{
+            filter: brightness(0) invert(1);
+        }
+    }
 }

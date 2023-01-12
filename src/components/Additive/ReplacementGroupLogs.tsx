@@ -396,7 +396,7 @@ export const ReplacementGroupLogs = ({
                     .map((data: any) => {
                       return (
                         <div
-                          className="smallBOx smallBOx-inner"
+                          className="smallBOx-inner"
                           key={data.additives_plant_replacement_id}
                         >
                           <div className="prdctImg">
