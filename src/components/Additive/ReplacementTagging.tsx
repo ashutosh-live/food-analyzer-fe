@@ -1,12 +1,7 @@
-import React, { useEffect } from 'react';
 import Select from 'react-select';
 import { Button, Modal } from 'react-bootstrap';
 import { LookUp } from '../../utils/types';
-import {
-  getFoodCategoriesLookUp,
-  getProductCategoriesLookUp,
-} from '../../slices/additiveDetail';
-import { useAppDispatch, useAppSelector } from '../../hooks';
+import { useAppSelector } from '../../hooks';
 interface ReplacementTaggingProp {
   showReplacementTagging: boolean;
   additiveId: number;
@@ -16,26 +11,21 @@ interface ReplacementTaggingProp {
   handleDoneModal?: VoidFunction;
   setSelectedFoodCategory: (inputText: LookUp[]) => void;
   setSelectedProductCategory: (inputText: LookUp[]) => void;
+  selectedProductCategory?: LookUp[];
+  selectedFoodCategory?: LookUp[];
 }
 
 const ReplacementTagging = ({
-  additiveId,
   showReplacementTagging,
   handleCancel,
   handleDoneModal,
   setSelectedFoodCategory,
   setSelectedProductCategory,
+  selectedProductCategory,
+  selectedFoodCategory,
 }: ReplacementTaggingProp) => {
-  const dispatch = useAppDispatch();
-  const { productCategoryLookUp, foodCategoryLookUp } = useAppSelector(
-    (state) => state.additiveDetail
-  );
-
-  useEffect(() => {
-    dispatch(getProductCategoriesLookUp());
-    dispatch(getFoodCategoriesLookUp());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [additiveId]);
+  const { productCategoryLookUp, foodCategoryLookUp, replacementTagData } =
+    useAppSelector((state) => state.additiveDetail);
 
   const handleSelectChange = (
     selectID: string,
@@ -48,6 +38,7 @@ const ReplacementTagging = ({
     }
   };
 
+  console.log(replacementTagData);
   return (
     <>
       <Modal
@@ -71,10 +62,7 @@ const ReplacementTagging = ({
                   onChange={(selectedOption) =>
                     handleSelectChange('productCategory', selectedOption)
                   }
-                  //value={selectedProductCategory}
-                  // value={productCategoryLookUp.filter(
-                  //   (obj) => obj.value === selectedFoodCategory.productCategory
-                  // )}
+                  value={selectedProductCategory}
                 />
               </li>
               <li>
@@ -86,7 +74,7 @@ const ReplacementTagging = ({
                   onChange={(selectedOption) =>
                     handleSelectChange('foodCategory', selectedOption)
                   }
-                  //value={selectedFoodCategory}
+                  value={selectedFoodCategory}
                 />
               </li>
             </ul>

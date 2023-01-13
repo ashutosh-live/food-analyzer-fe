@@ -10,6 +10,7 @@ import {
   LookUp,
   ReplacementData,
   ReplacementGroupLog,
+  ReplacementTagData,
   SERVICE_STATUS,
 } from '../utils/types';
 import { toastNotifyError, toastNotifySucess } from './toast';
@@ -40,7 +41,8 @@ interface AdditiveDetail {
   replacementSuggestions: GridData;
   replacementGroupGridData: GridData;
   replacementGroupLogData: ReplacementGroupLog;
-  replacementTags: string[];
+  replacementGroupLogTags: string[];
+  replacementTagData: ReplacementTagData;
 }
 
 // Define the initial state using that type
@@ -68,7 +70,8 @@ const initialState: AdditiveDetail = {
   replacementSuggestions: {},
   replacementGroupGridData: {},
   replacementGroupLogData: <ReplacementGroupLog>{},
-  replacementTags: [],
+  replacementGroupLogTags: [],
+  replacementTagData: <ReplacementTagData>{},
 };
 
 export const additiveDetailSlice = createSlice({
@@ -313,13 +316,30 @@ export const additiveDetailSlice = createSlice({
       state.replacementGroupLogData = <ReplacementGroupLog>{};
       state.status = SERVICE_STATUS.FAILED;
     },
+    getReplacementGroupLogTagSucceeded: (state, action) => {
+      state.replacementGroupLogTags = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getReplacementGroupLogTagFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.replacementGroupLogTags = [];
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    //replacement tag data
+    //replacement log
+    getReplacementTagInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.replacementTagData = <ReplacementTagData>{};
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
     getReplacementTagSucceeded: (state, action) => {
-      state.replacementTags = action.payload;
+      state.replacementTagData = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     getReplacementTagFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
-      state.replacementTags = [];
+      state.replacementTagData = <ReplacementTagData>{};
       state.status = SERVICE_STATUS.FAILED;
     },
   },
@@ -373,6 +393,9 @@ export const {
   getReplacementGroupLogInProgress,
   getReplacementGroupLogSucceeded,
   getReplacementGroupLogFailed,
+  getReplacementGroupLogTagSucceeded,
+  getReplacementGroupLogTagFailed,
+  getReplacementTagInProgress,
   getReplacementTagSucceeded,
   getReplacementTagFailed,
 } = additiveDetailSlice.actions;
@@ -816,15 +839,16 @@ export const getReplacementGroupLogData =
     }
   };
 
-export const getReplacementTagsData = () => async (dispatch: AppDispatch) => {
-  dispatch(inProgress());
-  const response = await AdditiveDetailService.getReplacementTags();
-  if (!response.status) {
-    dispatch(getReplacementTagFailed(response.message));
-  } else {
-    dispatch(getReplacementTagSucceeded(response.data));
-  }
-};
+export const getReplacementGroupLogTagsData =
+  () => async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const response = await AdditiveDetailService.getReplacementGroupLogTags();
+    if (!response.status) {
+      dispatch(getReplacementGroupLogTagFailed(response.message));
+    } else {
+      dispatch(getReplacementGroupLogTagSucceeded(response.data));
+    }
+  };
 
 export const addReplacementGroupLog =
   (
@@ -908,6 +932,22 @@ export const updateReplacementGroupStatus =
     } else {
       dispatch(toastNotifySucess(response.message));
       callback();
+    }
+  };
+
+export const getAdditiveReplacementTags =
+  (additiveId: number, additiveReplacementId: number, callback: ({}) => void) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(getReplacementTagInProgress());
+    const response = await AdditiveDetailService.getAdditiveReplacementTagData(
+      additiveId,
+      additiveReplacementId
+    );
+    if (!response.status) {
+      dispatch(getReplacementTagFailed(response.message));
+    } else {
+      dispatch(getReplacementTagSucceeded(response));
+      callback && callback(response);
     }
   };
 export default additiveDetailSlice.reducer;

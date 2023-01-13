@@ -573,7 +573,7 @@ export const getReplacementGroupLog = (additiveId: number, groupId: number) =>
 //   const data = require('../mock-data/replacementTags.json');
 //   return { status: true, ...data };
 // };
-export const getReplacementTags = () =>
+export const getReplacementGroupLogTags = () =>
   fetcher(`/additives/replacement-group-log-tags`, {
     method: 'GET',
   })
@@ -614,3 +614,11 @@ export const updateReplacementGroupStatus = (
         message: error,
       };
     });
+export const getAdditiveReplacementTagData = (
+  additiveId: number,
+  additiveReplacementId: number
+) => {
+  console.log(additiveId, additiveReplacementId);
+  const data = require('../mock-data/replacementGroupTagData.json');
+  return { status: true, ...data };
+};

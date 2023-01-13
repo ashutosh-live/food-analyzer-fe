@@ -94,7 +94,7 @@ export const ReplacementGroupLogs = ({
   const {
     replacementGridData,
     replacementGroupGridData,
-    replacementTags,
+    replacementGroupLogTags,
     additiveProps,
   } = useAppSelector((state) => state.additiveDetail);
   const replacementData: GridRow[] = replacementGridData.rowList;
@@ -455,7 +455,8 @@ export const ReplacementGroupLogs = ({
                         >
                           <div className="prdctImg">
                             {data.data.plantImage.value != '' &&
-                            data.data.plantImage.label != '' && data.data.plantImage.label != null ? (
+                            data.data.plantImage.label != '' &&
+                            data.data.plantImage.label != null ? (
                               <img
                                 src={`${process.env.IMAGE_PATH}${data.data.plantName.value}/${data.data.plantImage.label}`}
                                 alt={data.data.plantName.label}
@@ -606,7 +607,7 @@ export const ReplacementGroupLogs = ({
                         className={'multi-select-tag'}
                         onChange={changeEvent}
                         value={state.tags}
-                        options={replacementTags}
+                        options={replacementGroupLogTags}
                       />
                     </div>
                   </div>

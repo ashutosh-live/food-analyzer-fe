@@ -10,6 +10,8 @@ import {
   getLanguagesLookUp,
   searchPlantsReplacementSuggestion,
   getReplacementGroupGridData,
+  getProductCategoriesLookUp,
+  getFoodCategoriesLookUp,
 } from '../../slices/additiveDetail';
 import PlantReplacement from './PlantReplacement';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
@@ -32,6 +34,8 @@ const AdditiveWrapper = () => {
       await dispatch(getReplacementGroupGridData(additiveId));
       dispatch(hideOverlay());
       dispatch(getLanguagesLookUp());
+      dispatch(getProductCategoriesLookUp());
+      dispatch(getFoodCategoriesLookUp());
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);

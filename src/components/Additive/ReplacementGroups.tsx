@@ -11,10 +11,9 @@ import {
   deleteAdditivePlantReplacementGroup,
   getReplacementGroupGridData,
   getReplacementGroupLogData,
-  getReplacementTagsData,
+  getReplacementGroupLogTagsData,
 } from '../../slices/additiveDetail';
-import ReplacementGroupLogs from './ReplacementGroupLogs';
-import { showOverlay } from '../../slices/Overlay';
+import ReplacementGroupLogsComp from './ReplacementGroupLogs';
 
 interface ReplacementGroupsProp {
   additiveId: number;
@@ -52,7 +51,7 @@ const ReplacementGroups = ({
     setCurrentEditGroup(rowItem);
     setIsShowAddLog(true);
     dispatch(getReplacementGroupLogData(additiveId, +rowItem.id));
-    dispatch(getReplacementTagsData());
+    dispatch(getReplacementGroupLogTagsData());
   };
 
   const handleRowEdit = (rowItem: GridRow) => {
@@ -129,7 +128,7 @@ const ReplacementGroups = ({
         />
       )}
       {isShowAddLog && (
-        <ReplacementGroupLogs
+        <ReplacementGroupLogsComp
           isShowAddLog={isShowAddLog}
           additiveId={additiveId}
           functionality={functionality}
