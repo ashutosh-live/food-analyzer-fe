@@ -161,7 +161,11 @@ export const ReplacementGroupLogs = ({
       const fileData = _.map(files, (file) => file);
       const fixSizeExceeded = fileData.find((data) => data.size > 10 * 1024000);
       if (fixSizeExceeded) {
-        dispatch(toastNotifyError('documentUpload.exceedSizeLimit10mb'));
+        dispatch(
+          toastNotifyError(
+            'Document must not exceed size limit of more than 10MB'
+          )
+        );
       }
       state.newDocuments
         ? setState((prevState) => ({
@@ -354,7 +358,6 @@ export const ReplacementGroupLogs = ({
     }
   };
   const handleApprove = () => {
-    console.log('I am in approved');
     const groupApprovalStatus = !groupStatus;
     setGroupStatus(!groupStatus);
     dispatch(
@@ -363,7 +366,7 @@ export const ReplacementGroupLogs = ({
         +currentEditGroup.id,
         groupApprovalStatus,
         () => {
-          setGroupStatusTitle('Disapprove');
+          setGroupStatusTitle(groupApprovalStatus ? 'Disapprove' : 'Approve');
         }
       )
     );
@@ -451,11 +454,15 @@ export const ReplacementGroupLogs = ({
                           key={data.additives_plant_replacement_id}
                         >
                           <div className="prdctImg">
-                            {/* <S3PlantImage
-                              image={data.plantImage}
-                              src={Images.DefaultProduct}
-                              alt=""
-                            /> */}
+                            {data.data.plantImage.value != '' &&
+                            data.data.plantImage.label != '' && data.data.plantImage.label != null ? (
+                              <img
+                                src={`${process.env.IMAGE_PATH}${data.data.plantName.value}/${data.data.plantImage.label}`}
+                                alt={data.data.plantName.label}
+                              />
+                            ) : (
+                              <ImageLoader name="image-not-available.jpg" />
+                            )}
                           </div>
                           <div className="prdcttext">
                             <h6>{data.plantName}</h6>
@@ -605,40 +612,40 @@ export const ReplacementGroupLogs = ({
                   </div>
                 </>
               ) : (
-                <>
-                  <div className="addTables addLogs">
-                    <div className="commentSec">
-                      Comments
-                      <span
-                        className="EditICOn cursor-pointer"
+                <div className="addTables addLogs">
+                  <div className="commentSec">
+                    Comments
+                    <span
+                      className="EditICOn cursor-pointer"
+                      onClick={() => {
+                        setState((prevState) => ({
+                          ...prevState,
+                          editForm: !state.editForm,
+                        }));
+                      }}
+                      aria-hidden="true"
+                    >
+                      Edit
+                      <Link
+                        to=""
                         onClick={() => {
                           setState((prevState) => ({
                             ...prevState,
                             editForm: !state.editForm,
                           }));
                         }}
-                        aria-hidden="true"
                       >
-                        Edit
-                        <Link
-                          to=""
-                          onClick={() => {
-                            setState((prevState) => ({
-                              ...prevState,
-                              editForm: !state.editForm,
-                            }));
-                          }}
-                        >
-                          <ImageLoader
-                            name="editGreen.svg"
-                            alt="editGreen.svg"
-                            className="edit-comment"
-                          />
-                        </Link>
-                      </span>
-                    </div>
+                        <ImageLoader
+                          name="editGreen.svg"
+                          alt="editGreen.svg"
+                          className="edit-comment"
+                        />
+                      </Link>
+                    </span>
+                  </div>
 
-                    <ReadOnlyEditor value={state.comment} />
+                  <ReadOnlyEditor value={state.comment} />
+                  <div className="docSection-div">
                     <label htmlFor="documents">Documents/Images</label>
                     {state.existingDocuments &&
                     state.existingDocuments.length ? (
@@ -663,7 +670,7 @@ export const ReplacementGroupLogs = ({
                       <div className={'mt-2'}>No Tags Available.</div>
                     )}
                   </div>
-                </>
+                </div>
               )}
             </div>
           </div>
