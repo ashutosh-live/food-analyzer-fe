@@ -10,6 +10,8 @@ import ConfirmModal from '../ConfirmModal';
 import {
   deleteAdditivePlantReplacementGroup,
   getReplacementGroupGridData,
+  getReplacementGroupLogData,
+  getReplacementTagsData,
 } from '../../slices/additiveDetail';
 import ReplacementGroupLogs from './ReplacementGroupLogs';
 
@@ -48,6 +50,8 @@ const ReplacementGroups = ({
   const handleRowPlus = (rowItem: GridRow) => {
     setCurrentEditGroup(rowItem);
     setIsShowAddLog(true);
+    dispatch(getReplacementGroupLogData(additiveId, +rowItem.id));
+    dispatch(getReplacementTagsData());
   };
 
   const handleRowEdit = (rowItem: GridRow) => {

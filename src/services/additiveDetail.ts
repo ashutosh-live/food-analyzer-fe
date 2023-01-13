@@ -439,7 +439,7 @@ export const addReplacementGroupLog = async (
   formData: FormData
 ) =>
   fetcher(
-    `additives/${additiveId}/replacement-group-log-add/${replacementGroupId}`,
+    `/additives/create-replacement-group-logs/${additiveId}/${replacementGroupId}`,
     {
       method: 'POST',
       headers: {},
@@ -464,9 +464,9 @@ export const updateReplacementGroupLog = async (
   formData: FormData
 ) =>
   fetcher(
-    `additives/${additiveId}/${replacementGroupId}/replacement-group-log-edit/${replacementGroupLogId}`,
+    `/additives/update-replacement-group-logs/${additiveId}/${replacementGroupId}/${replacementGroupLogId}`,
     {
-      method: 'PUT',
+      method: 'POST',
       headers: {},
       body: formData,
     }
@@ -544,13 +544,48 @@ export const getFoodCategoriesLookUp = () =>
       };
     });
 
-export const getReplacementGroupLog = (additiveId: number, groupId: number) => {
-  console.log(additiveId, groupId);
-  const data = require('../mock-data/replacementGroupLog.json');
-  return { status: true, ...data };
-};
+// export const getReplacementGroupLog = (additiveId: number, groupId: number) => {
+//   console.log(additiveId, groupId);
+//   const data = require('../mock-data/replacementGroupLog.json');
+//   return { status: true, ...data };
+// };
+export const getReplacementGroupLog = (additiveId: number, groupId: number) =>
+  fetcher(
+    `/additives/additive-replacement-group-log-details/${additiveId}/${groupId}`,
+    {
+      method: 'GET',
+    }
+  )
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
 
-export const getReplacementTags = () => {
-  const data = require('../mock-data/replacementTags.json');
-  return { status: true, ...data };
-};
+// export const getReplacementTags = () => {
+//   const data = require('../mock-data/replacementTags.json');
+//   return { status: true, ...data };
+// };
+export const getReplacementTags = () =>
+  fetcher(`/additives/replacement-group-log-tags`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });

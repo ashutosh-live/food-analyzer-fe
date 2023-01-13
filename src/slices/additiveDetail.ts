@@ -627,7 +627,6 @@ export const getAdditiveActivityLogs =
     const response = await AdditiveDetailService.getAdditiveActivityLogs(
       additiveId
     );
-    //console.log(response);
     if (!response.status) {
       dispatch(getAdditiveActivityLogsFailed(response.message));
     } else {
@@ -675,7 +674,6 @@ export const searchPlantsReplacementSuggestion =
     if (payload) {
       for (const key in payload) {
         if (payload.hasOwnProperty(key)) {
-          console.log(key + ' -> ' + payload[key]);
           if (payload[key] == '') {
             delete payload[key];
           }
@@ -814,7 +812,7 @@ export const getReplacementGroupLogData =
     if (!response.status) {
       dispatch(getReplacementGroupLogFailed(response.message));
     } else {
-      dispatch(getReplacementGroupLogSucceeded(response));
+      dispatch(getReplacementGroupLogSucceeded(response.data));
     }
   };
 
@@ -836,7 +834,6 @@ export const addReplacementGroupLog =
     callback: ({}) => void
   ) =>
   async (dispatch: AppDispatch) => {
-    console.log(formData);
     dispatch(inProgress());
     const response: any = await AdditiveDetailService.addReplacementGroupLog(
       additiveId,

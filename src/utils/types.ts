@@ -286,22 +286,22 @@ export type GroupData = {
   extractionId: number;
 };
 export type ReplacementGroupLog = {
-  id: number;
+  id: number | string;
   editForm: boolean;
   loading: boolean;
   commentError: string;
   commentState: string;
-  additiveId: number;
-  replacementGroupId: number;
-  replacementGroupLogId: number;
+  additiveId: number | string;
+  additiveReplacementGroupId: number | string;
+  replacementGroupLogId: number | string;
   comment: string;
   tags: string[];
   newDocuments: File[];
   existingDocuments: ReplacementGroupLogsFiles[];
   existingDocumentDeletedIds: number[];
   documentsError: string;
-  replacementGroupLogsFiles: ReplacementGroupLogsFiles[];
-  replacementGroupLogsTags: ReplacementGroupLogsTags[];
+  additiveReplacementGroupLogsFiles: ReplacementGroupLogsFiles[];
+  additiveReplacementGroupLogsTags: ReplacementGroupLogsTags[];
 };
 
 export type ReplacementGroupLogsFiles = {

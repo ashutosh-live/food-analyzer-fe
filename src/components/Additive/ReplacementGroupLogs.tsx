@@ -4,8 +4,6 @@ import { useAppDispatch, useAppSelector } from '../../hooks';
 import {
   addReplacementGroupLog,
   getReplacementGroupLog,
-  getReplacementGroupLogData,
-  getReplacementTagsData,
   updateReplacementGroupLog,
 } from '../../slices/additiveDetail';
 import TinyMCEEditor, { ReadOnlyEditor } from '../Editor';
@@ -20,6 +18,7 @@ import { FileUploader } from 'react-drag-drop-files';
 import { toastNotifyError } from '../../slices/toast';
 import ImageLoader from '../ImageLoader';
 import _ from 'underscore';
+import { Link } from 'react-router-dom';
 
 interface ReplacementGroupLogsProp {
   isShowAddLog: boolean;
@@ -33,24 +32,50 @@ export const setDefaultState = (
 ) => {
   return {
     loading: false,
-    comment: replacementGroupLogData.comment,
+    comment: replacementGroupLogData ? replacementGroupLogData.comment : '',
     commentError: '',
-    commentState: replacementGroupLogData.id ? 'existing' : 'new',
-    tags: replacementGroupLogData.tags || [],
+    commentState:
+      replacementGroupLogData && replacementGroupLogData.id
+        ? 'existing'
+        : 'new',
+    tags:
+      replacementGroupLogData &&
+      replacementGroupLogData.additiveReplacementGroupLogsTags
+        ? replacementGroupLogData.additiveReplacementGroupLogsTags.map(
+            (tag) => tag.tag
+          )
+        : [],
+    //tags: [],
     newDocuments: [],
-    existingDocuments: replacementGroupLogData.replacementGroupLogsFiles
-      ? replacementGroupLogData.replacementGroupLogsFiles
-      : [],
+    existingDocuments:
+      replacementGroupLogData &&
+      replacementGroupLogData.additiveReplacementGroupLogsFiles
+        ? replacementGroupLogData.additiveReplacementGroupLogsFiles
+        : [],
     existingDocumentDeletedIds: [],
     documentsError: '',
-    editForm: replacementGroupLogData.id ? false : true,
-    additiveId: 0,
-    replacementGroupId: 0,
-    id: replacementGroupLogData.id,
-    replacementGroupLogId: replacementGroupLogData.id,
+    editForm:
+      replacementGroupLogData && replacementGroupLogData.id ? false : true,
+    additiveId:
+      replacementGroupLogData && replacementGroupLogData.additiveId
+        ? replacementGroupLogData.additiveId
+        : '',
+    additiveReplacementGroupId:
+      replacementGroupLogData &&
+      replacementGroupLogData.additiveReplacementGroupId
+        ? replacementGroupLogData.additiveReplacementGroupId
+        : '',
+    id:
+      replacementGroupLogData && replacementGroupLogData.id
+        ? replacementGroupLogData.id
+        : '',
+    replacementGroupLogId:
+      replacementGroupLogData && replacementGroupLogData.id
+        ? replacementGroupLogData.id
+        : '',
     replacementGroupData: replacementGroupLogData,
-    replacementGroupLogsFiles: [],
-    replacementGroupLogsTags: [],
+    additiveReplacementGroupLogsFiles: [],
+    additiveReplacementGroupLogsTags: [],
   };
 };
 
@@ -75,19 +100,24 @@ export const ReplacementGroupLogs = ({
     setDefaultState(replacementGroupLogData)
   );
   useEffect(() => {
-    async function GetData() {
-      await dispatch(
-        getReplacementGroupLogData(additiveId, +currentEditGroup.id)
-      );
-      await dispatch(getReplacementTagsData());
-      setState((prevProps) => ({ ...prevProps, additiveId: additiveId }));
-      setState((prevProps) => ({
-        ...prevProps,
-        replacementGroupId: +currentEditGroup.id,
-      }));
-    }
-    GetData();
+    // async function GetData() {
+    //   await dispatch(
+    //     getReplacementGroupLogData(additiveId, +currentEditGroup.id)
+    //   );
+    //   await dispatch(getReplacementTagsData());
+    // }
+    // GetData();
   }, []);
+
+  useEffect(() => {
+    setState(setDefaultState(replacementGroupLogData));
+    setState((prevProps) => ({
+      ...prevProps,
+      additiveId: additiveId,
+      additiveReplacementGroupId: +currentEditGroup.id,
+    }));
+  }, [replacementGroupLogData]);
+
   const handleCommentChange = (comment: string) => {
     setState((prevState) => ({ ...prevState, comment: comment }));
   };
@@ -270,11 +300,7 @@ export const ReplacementGroupLogs = ({
   const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
     if (!checkValidationError()) {
-      const {
-        replacementGroupId,
-        replacementGroupLogId,
-        existingDocumentDeletedIds,
-      } = state;
+      const { replacementGroupLogId, existingDocumentDeletedIds } = state;
       const formData = new FormData();
       formData.append(`tags`, state.tags.join(','));
       state.newDocuments &&
@@ -288,38 +314,44 @@ export const ReplacementGroupLogs = ({
       ) {
         formData.append('fileIds', existingDocumentDeletedIds.join(','));
       }
+
       if (replacementGroupLogId) {
-        await dispatch(
-          updateReplacementGroupLog(
-            additiveId,
-            replacementGroupId,
-            replacementGroupLogId,
-            formData,
-            async () => {
-              await dispatch(
-                getReplacementGroupLog(additiveId, replacementGroupId)
-              );
-              setState((prevState) => ({ ...prevState, editForm: false }));
-              scrollTo(0, 0);
-            }
-          )
-        );
+        additiveId > 0 &&
+          +currentEditGroup.id > 0 &&
+          +replacementGroupLogId > 0 &&
+          (await dispatch(
+            updateReplacementGroupLog(
+              additiveId,
+              +currentEditGroup.id,
+              +replacementGroupLogId,
+              formData,
+              async () => {
+                await dispatch(
+                  getReplacementGroupLog(additiveId, +currentEditGroup.id)
+                );
+                setState((prevState) => ({ ...prevState, editForm: false }));
+                scrollTo(0, 0);
+              }
+            )
+          ));
       } else {
-        await dispatch(
-          addReplacementGroupLog(
-            additiveId,
-            replacementGroupId,
-            formData,
-            async ({ id }: any) => {
-              scrollTo(0, 0);
-              setState((prevState) => ({
-                ...prevState,
-                editForm: false,
-                replacementGroupLogId: id,
-              }));
-            }
-          )
-        );
+        additiveId > 0 &&
+          +currentEditGroup.id > 0 &&
+          (await dispatch(
+            addReplacementGroupLog(
+              additiveId,
+              +currentEditGroup.id,
+              formData,
+              async ({ id }: any) => {
+                scrollTo(0, 0);
+                setState((prevState) => ({
+                  ...prevState,
+                  editForm: false,
+                  replacementGroupLogId: id,
+                }));
+              }
+            )
+          ));
       }
       await setState((prevState) => ({ ...prevState, loading: false }));
     }
@@ -430,27 +462,6 @@ export const ReplacementGroupLogs = ({
                     })}
                 </div>
               </div>
-              {/* <div className="smallBOx">
-                <div className="prdctImg">
-                  <img
-                    alt=""
-                    src="/a5528cf520920606eef6.jpeg"
-                    component="plants"
-                  />
-                </div>
-                <div className="prdcttext">
-                  <h6>avocado</h6>
-                  <span>
-                    <strong>Part of Plant: </strong>Generic Part
-                  </span>
-                  <span>
-                    <strong>Form: </strong>Generic Form
-                  </span>
-                  <span>
-                    <strong>Functionalities: </strong>N/A
-                  </span>
-                </div>
-              </div> */}
             </div>
             <div className="additivesList">
               <h4>
@@ -458,13 +469,13 @@ export const ReplacementGroupLogs = ({
                   ? 'Edit Logs'
                   : 'Add Logs'}
               </h4>
-              {!replacementGroupLogData.id ? (
+              {state.editForm ? (
                 <>
                   <div className="addTables">
                     <div className="edit-block-div">
                       <label htmlFor="comments">Comments</label>
                       <TinyMCEEditor
-                        value={replacementGroupLogData.comment}
+                        value={state.comment}
                         init={{
                           height: 250,
                           menubar: false,
@@ -590,11 +601,21 @@ export const ReplacementGroupLogs = ({
                         aria-hidden="true"
                       >
                         Edit
-                        <ImageLoader
-                          name="editGreen.svg"
-                          alt="editGreen.svg"
-                          className="edit-comment"
-                        />
+                        <Link
+                          to=""
+                          onClick={() => {
+                            setState((prevState) => ({
+                              ...prevState,
+                              editForm: !state.editForm,
+                            }));
+                          }}
+                        >
+                          <ImageLoader
+                            name="editGreen.svg"
+                            alt="editGreen.svg"
+                            className="edit-comment"
+                          />
+                        </Link>
                       </span>
                     </div>
 
