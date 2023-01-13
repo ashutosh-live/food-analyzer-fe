@@ -14,6 +14,7 @@ import {
   getReplacementTagsData,
 } from '../../slices/additiveDetail';
 import ReplacementGroupLogs from './ReplacementGroupLogs';
+import { showOverlay } from '../../slices/Overlay';
 
 interface ReplacementGroupsProp {
   additiveId: number;
@@ -30,7 +31,7 @@ const ReplacementGroups = ({
   const [isShowAddLog, setIsShowAddLog] = useState(false);
   const [currentEditGroup, setCurrentEditGroup] = useState<GridRow>();
   const [groupId, setGroupId] = useState<number>(0);
-  const { replacementGroupGridData } = useAppSelector(
+  const { replacementGroupGridData, replacementGroupLogData } = useAppSelector(
     (state) => state.additiveDetail
   );
 
@@ -134,6 +135,7 @@ const ReplacementGroups = ({
           functionality={functionality}
           currentEditGroup={currentEditGroup}
           handleCancel={handleCancelModal}
+          replacementGroupLogData={replacementGroupLogData}
         />
       )}
     </div>

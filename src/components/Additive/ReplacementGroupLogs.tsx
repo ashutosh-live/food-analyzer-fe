@@ -5,6 +5,7 @@ import {
   addReplacementGroupLog,
   getReplacementGroupLog,
   updateReplacementGroupLog,
+  updateReplacementGroupStatus,
 } from '../../slices/additiveDetail';
 import TinyMCEEditor, { ReadOnlyEditor } from '../Editor';
 import {
@@ -19,6 +20,7 @@ import { toastNotifyError } from '../../slices/toast';
 import ImageLoader from '../ImageLoader';
 import _ from 'underscore';
 import { Link } from 'react-router-dom';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
 
 interface ReplacementGroupLogsProp {
   isShowAddLog: boolean;
@@ -26,6 +28,7 @@ interface ReplacementGroupLogsProp {
   functionality: number;
   currentEditGroup: GridRow;
   handleCancel: VoidFunction;
+  replacementGroupLogData: ReplacementGroupLog;
 }
 export const setDefaultState = (
   replacementGroupLogData: ReplacementGroupLog
@@ -84,11 +87,11 @@ export const ReplacementGroupLogs = ({
   additiveId,
   currentEditGroup,
   handleCancel,
+  replacementGroupLogData,
 }: ReplacementGroupLogsProp) => {
   const dispatch = useAppDispatch();
 
   const {
-    replacementGroupLogData,
     replacementGridData,
     replacementGroupGridData,
     replacementTags,
@@ -96,26 +99,22 @@ export const ReplacementGroupLogs = ({
   } = useAppSelector((state) => state.additiveDetail);
   const replacementData: GridRow[] = replacementGridData.rowList;
   const replacementGroupData: GridRow[] = replacementGroupGridData.rowList;
+  const [groupStatus, setGroupStatus] = useState(false);
+  const [groupStatusTitle, setGroupStatusTitle] = useState('Approve');
   const [state, setState] = useState<ReplacementGroupLog>(
     setDefaultState(replacementGroupLogData)
   );
   useEffect(() => {
-    // async function GetData() {
-    //   await dispatch(
-    //     getReplacementGroupLogData(additiveId, +currentEditGroup.id)
-    //   );
-    //   await dispatch(getReplacementTagsData());
-    // }
-    // GetData();
-  }, []);
-
-  useEffect(() => {
-    setState(setDefaultState(replacementGroupLogData));
-    setState((prevProps) => ({
-      ...prevProps,
-      additiveId: additiveId,
-      additiveReplacementGroupId: +currentEditGroup.id,
-    }));
+    dispatch(showOverlay());
+    (async () => {
+      setState(setDefaultState(replacementGroupLogData));
+      await setState((prevProps) => ({
+        ...prevProps,
+        additiveId: additiveId,
+        additiveReplacementGroupId: +currentEditGroup.id,
+      }));
+      await dispatch(hideOverlay());
+    })();
   }, [replacementGroupLogData]);
 
   const handleCommentChange = (comment: string) => {
@@ -162,7 +161,11 @@ export const ReplacementGroupLogs = ({
       const fileData = _.map(files, (file) => file);
       const fixSizeExceeded = fileData.find((data) => data.size > 10 * 1024000);
       if (fixSizeExceeded) {
-        dispatch(toastNotifyError('documentUpload.exceedSizeLimit10mb'));
+        dispatch(
+          toastNotifyError(
+            'Document must not exceed size limit of more than 10MB'
+          )
+        );
       }
       state.newDocuments
         ? setState((prevState) => ({
@@ -330,7 +333,6 @@ export const ReplacementGroupLogs = ({
                   getReplacementGroupLog(additiveId, +currentEditGroup.id)
                 );
                 setState((prevState) => ({ ...prevState, editForm: false }));
-                scrollTo(0, 0);
               }
             )
           ));
@@ -343,7 +345,6 @@ export const ReplacementGroupLogs = ({
               +currentEditGroup.id,
               formData,
               async ({ id }: any) => {
-                scrollTo(0, 0);
                 setState((prevState) => ({
                   ...prevState,
                   editForm: false,
@@ -355,6 +356,20 @@ export const ReplacementGroupLogs = ({
       }
       await setState((prevState) => ({ ...prevState, loading: false }));
     }
+  };
+  const handleApprove = () => {
+    const groupApprovalStatus = !groupStatus;
+    setGroupStatus(!groupStatus);
+    dispatch(
+      updateReplacementGroupStatus(
+        additiveId,
+        +currentEditGroup.id,
+        groupApprovalStatus,
+        () => {
+          setGroupStatusTitle(groupApprovalStatus ? 'Disapprove' : 'Approve');
+        }
+      )
+    );
   };
   return (
     <>
@@ -385,7 +400,14 @@ export const ReplacementGroupLogs = ({
                 <>
                   <h4>
                     {additiveProps.additiveDetail.additiveName ?? 'N/A'}
-                    <button className="btn btnSmall btnApp">Approved</button>
+                    {replacementGroupLogData && replacementGroupLogData.id && (
+                      <button
+                        className="btn btnSmall btnApp"
+                        onClick={handleApprove}
+                      >
+                        {groupStatusTitle}
+                      </button>
+                    )}
                   </h4>
                 </>
               )}
@@ -432,11 +454,15 @@ export const ReplacementGroupLogs = ({
                           key={data.additives_plant_replacement_id}
                         >
                           <div className="prdctImg">
-                            {/* <S3PlantImage
-                              image={data.plantImage}
-                              src={Images.DefaultProduct}
-                              alt=""
-                            /> */}
+                            {data.data.plantImage.value != '' &&
+                            data.data.plantImage.label != '' && data.data.plantImage.label != null ? (
+                              <img
+                                src={`${process.env.IMAGE_PATH}${data.data.plantName.value}/${data.data.plantImage.label}`}
+                                alt={data.data.plantName.label}
+                              />
+                            ) : (
+                              <ImageLoader name="image-not-available.jpg" />
+                            )}
                           </div>
                           <div className="prdcttext">
                             <h6>{data.plantName}</h6>
@@ -586,83 +612,83 @@ export const ReplacementGroupLogs = ({
                   </div>
                 </>
               ) : (
-                <>
-                  <div className="addTables addLogs">
-                    <div className="commentSec">
-                      Comments
-                      <span
-                        className="EditICOn cursor-pointer"
+                <div className="addTables addLogs">
+                  <div className="commentSec">
+                    Comments
+                    <span
+                      className="EditICOn cursor-pointer"
+                      onClick={() => {
+                        setState((prevState) => ({
+                          ...prevState,
+                          editForm: !state.editForm,
+                        }));
+                      }}
+                      aria-hidden="true"
+                    >
+                      Edit
+                      <Link
+                        to=""
                         onClick={() => {
                           setState((prevState) => ({
                             ...prevState,
                             editForm: !state.editForm,
                           }));
                         }}
-                        aria-hidden="true"
                       >
-                        Edit
-                        <Link
-                          to=""
-                          onClick={() => {
-                            setState((prevState) => ({
-                              ...prevState,
-                              editForm: !state.editForm,
-                            }));
-                          }}
-                        >
-                          <ImageLoader
-                            name="editGreen.svg"
-                            alt="editGreen.svg"
-                            className="edit-comment"
-                          />
-                        </Link>
-                      </span>
-                    </div>
-
-                    <ReadOnlyEditor value={state.comment} />
-                    <div className="docSection-div">
-                      <label htmlFor="documents">Documents/Images</label>
-                      {state.existingDocuments &&
-                      state.existingDocuments.length ? (
-                        <UploadedDocumentView
-                          existingDocuments={state.existingDocuments}
-                          disabled={true}
-                          removeDocument={RemoveDocument} 
+                        <ImageLoader
+                          name="editGreen.svg"
+                          alt="editGreen.svg"
+                          className="edit-comment"
                         />
-                      ) : (
-                        <div className={'mt-2 mb-4'}>No Document Available.</div>
-                      )}
-
-                      <label htmlFor="tags">Tags</label>
-
-                      {state.tags && state.tags.length ? (
-                        <ul className="ulTags">
-                          {state.tags.map((ingredient: string, key: number) => (
-                            <li key={key}>{ingredient}</li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <div className={'mt-2'}>No Tags Available.</div>
-                      )}
-                    </div>  
+                      </Link>
+                    </span>
                   </div>
-                </>
+
+                  <ReadOnlyEditor value={state.comment} />
+                  <div className="docSection-div">
+                    <label htmlFor="documents">Documents/Images</label>
+                    {state.existingDocuments &&
+                    state.existingDocuments.length ? (
+                      <UploadedDocumentView
+                        existingDocuments={state.existingDocuments}
+                        disabled={true}
+                        removeDocument={RemoveDocument}
+                      />
+                    ) : (
+                      <div className={'mt-2 mb-4'}>No Document Available.</div>
+                    )}
+
+                    <label htmlFor="tags">Tags</label>
+
+                    {state.tags && state.tags.length ? (
+                      <ul className="ulTags">
+                        {state.tags.map((ingredient: string, key: number) => (
+                          <li key={key}>{ingredient}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <div className={'mt-2'}>No Tags Available.</div>
+                    )}
+                  </div>
+                </div>
               )}
             </div>
           </div>
         </Modal.Body>
-        <Modal.Footer>
-          <Button bsPrefix="btn btnSmall" variant="" onClick={handleCancel}>
-            Cancel
-          </Button>
-          <Button
-            bsPrefix="btn btnSmall active mt"
-            variant=""
-            onClick={handleSubmit}
-          >
-            Submit
-          </Button>
-        </Modal.Footer>
+        {state.editForm && (
+          <Modal.Footer>
+            <Button bsPrefix="btn btnSmall" variant="" onClick={handleCancel}>
+              Cancel
+            </Button>
+            <Button
+              bsPrefix="btn btnSmall active"
+              variant=""
+              onClick={handleSubmit}
+            >
+              Submit
+            </Button>
+          </Modal.Footer>
+        )}
       </Modal>
     </>
   );
