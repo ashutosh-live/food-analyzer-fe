@@ -754,9 +754,10 @@ export const createReplacementGroup =
   async (dispatch: AppDispatch) => {
     let totalPercentage = 0;
     Object.entries(replacementData.groupData).forEach(([key, value]: any) => {
-      console.log(value);
+      console.log('-----', value);
       totalPercentage = totalPercentage + value.percent;
     });
+    console.log(totalPercentage);
     if (totalPercentage <= 0 || totalPercentage > 100) {
       dispatch(
         toastNotifyError('Total percentage should be less than or equal to 100')
