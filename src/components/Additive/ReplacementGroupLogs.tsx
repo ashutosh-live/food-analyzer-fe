@@ -620,29 +620,31 @@ export const ReplacementGroupLogs = ({
                     </div>
 
                     <ReadOnlyEditor value={state.comment} />
-                    <label htmlFor="documents">Documents/Images</label>
-                    {state.existingDocuments &&
-                    state.existingDocuments.length ? (
-                      <UploadedDocumentView
-                        existingDocuments={state.existingDocuments}
-                        disabled={true}
-                        removeDocument={RemoveDocument}
-                      />
-                    ) : (
-                      <div className={'mt-2 mb-4'}>No Document Available.</div>
-                    )}
+                    <div className="docSection-div">
+                      <label htmlFor="documents">Documents/Images</label>
+                      {state.existingDocuments &&
+                      state.existingDocuments.length ? (
+                        <UploadedDocumentView
+                          existingDocuments={state.existingDocuments}
+                          disabled={true}
+                          removeDocument={RemoveDocument}
+                        />
+                      ) : (
+                        <div className={'mt-2 mb-4'}>No Document Available.</div>
+                      )}
 
-                    <label htmlFor="tags">Tags</label>
+                      <label htmlFor="tags">Tags</label>
 
-                    {state.tags && state.tags.length ? (
-                      <ul className="ulTags">
-                        {state.tags.map((ingredient: string, key: number) => (
-                          <li key={key}>{ingredient}</li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <div className={'mt-2'}>No Tags Available.</div>
-                    )}
+                      {state.tags && state.tags.length ? (
+                        <ul className="ulTags">
+                          {state.tags.map((ingredient: string, key: number) => (
+                            <li key={key}>{ingredient}</li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <div className={'mt-2'}>No Tags Available.</div>
+                      )}
+                    </div>  
                   </div>
                 </>
               )}

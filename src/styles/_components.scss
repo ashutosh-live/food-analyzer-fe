@@ -348,7 +348,30 @@
                                         width: 100%;
                                         margin-bottom: 7px;
                                     }
-                                }                                
+                                }   
+                                .commentSec {
+                                    display: flex;
+                                    align-items: center;
+                                    margin-bottom: 20px;
+                                    font-weight: 700;
+                                    font-size: 16px;
+                                    line-height: 22px;
+                                    color: #4f4f4f;
+                                }     
+                                .EditICOn {
+                                    margin-left: 30px;
+                                    font-weight: 700;
+                                    font-size: 16px;
+                                    line-height: 22px;
+                                    color: #528019;
+                                    display: flex;
+                                    align-items: center;
+                                    .edit-comment {
+                                        margin-left: 10px;
+                                        padding-bottom: 0px;
+                                        margin-top: -4px;
+                                    }
+                                }                        
                             }
                             .formInput-div{
                                 float:left;
@@ -362,6 +385,14 @@
                                     display: inline-block;
                                     width: 100%;
                                     margin-bottom: 7px;
+                                }
+                                .css-1s2u09g-control{
+                                    height:auto!important;
+                                    min-height:40px!important;
+                                }
+                                .css-g1d714-ValueContainer{
+                                    padding-top:0px;
+                                    padding-bottom:0px;
                                 }
                                 input[type="text"]{                                    
                                     height:40px;   
@@ -437,7 +468,7 @@
                                     position: relative;
                                     align-items: center;
                                     justify-content: center;
-                                }
+                                }                                
                                 .removeBox {
                                     position: absolute;
                                     right: 0px;
@@ -445,7 +476,7 @@
                                     border: none;
                                     background: transparent;
                                     img {
-                                        width: 12px;
+                                        width: 12px; 
                                         
                                     }
                                 }
@@ -453,6 +484,22 @@
                                     /* border-radius: 8px !important; */
                                     width: 90%;
                                     max-height: 115px;
+                                }
+                                .ulTags {
+                                    display: flex;
+                                    flex-wrap: wrap;
+                                    margin: 0 -2px;
+                                    li{
+                                        font-weight: 400;
+                                        font-size: 12px;
+                                        line-height: 16px;                                        
+                                        color: hsl(0, 0%, 20%);
+                                        background-color: hsl(0, 0%, 90%);
+                                        border-radius: 2px;
+                                        padding: 3px 12px;
+                                        display: inline-flex;
+                                        margin: 0 2px 4px;
+                                    }
                                 }
                             }
                         }
