@@ -754,7 +754,6 @@ export const createReplacementGroup =
   async (dispatch: AppDispatch) => {
     let totalPercentage = 0;
     Object.entries(replacementData.groupData).forEach(([key, value]: any) => {
-      console.log('-----', value);
       totalPercentage = totalPercentage + value.percent;
     });
     console.log(totalPercentage);
@@ -947,8 +946,34 @@ export const getAdditiveReplacementTags =
     if (!response.status) {
       dispatch(getReplacementTagFailed(response.message));
     } else {
+      console.log(response.data);
+      dispatch(getReplacementTagSucceeded(response.data));
+      callback && callback(response.data);
+    }
+  };
+
+export const updateReplacementTags =
+  (
+    additiveId: number,
+    additiveReplacementId: number,
+    selectedFoodCategory: LookUp[],
+    selectedProductCategory: LookUp[],
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const response = await AdditiveDetailService.updateReplacementTagsData(
+      additiveId,
+      additiveReplacementId,
+      selectedFoodCategory,
+      selectedProductCategory
+    );
+    if (!response.status) {
+      dispatch(getReplacementTagFailed(response.message));
+    } else {
       dispatch(getReplacementTagSucceeded(response));
-      callback && callback(response);
+      dispatch(toastNotifySucess(response.message));
+      callback();
     }
   };
 export default additiveDetailSlice.reducer;

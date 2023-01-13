@@ -589,7 +589,7 @@ export const getReplacementGroupLogTags = () =>
         message: error,
       };
     });
-
+//update additive replacement group status
 export const updateReplacementGroupStatus = (
   additiveId: number,
   replacementGroupId: number,
@@ -614,11 +614,62 @@ export const updateReplacementGroupStatus = (
         message: error,
       };
     });
+//get additive replacement tags
+// export const getAdditiveReplacementTagData = (
+//   additiveId: number,
+//   additiveReplacementId: number
+// ) => {
+//   console.log(additiveId, additiveReplacementId);
+//   const data = require('../mock-data/replacementGroupTagData.json');
+//   return { status: true, ...data };
+// };
+
 export const getAdditiveReplacementTagData = (
   additiveId: number,
   additiveReplacementId: number
-) => {
-  console.log(additiveId, additiveReplacementId);
-  const data = require('../mock-data/replacementGroupTagData.json');
-  return { status: true, ...data };
-};
+) =>
+  fetcher(
+    `/additives/get-additive-replacement-tags/${additiveId}/${additiveReplacementId}`,
+    {
+      method: 'GET',
+    }
+  )
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+//update additive replacement tags
+export const updateReplacementTagsData = (
+  additiveId: number,
+  additiveReplacementId: number,
+  selectedFoodCategory: LookUp[],
+  selectedProductCategory: LookUp[]
+) =>
+  fetcher(
+    `/additives/update-replacement-tags/${additiveId}/${additiveReplacementId}`,
+    {
+      method: 'PUT',
+      body: JSON.stringify({
+        foodCategory: selectedFoodCategory,
+        productCategory: selectedProductCategory,
+      }),
+    }
+  )
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });

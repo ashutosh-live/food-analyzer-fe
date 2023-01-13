@@ -24,8 +24,9 @@ const ReplacementTagging = ({
   selectedProductCategory,
   selectedFoodCategory,
 }: ReplacementTaggingProp) => {
-  const { productCategoryLookUp, foodCategoryLookUp, replacementTagData } =
-    useAppSelector((state) => state.additiveDetail);
+  const { productCategoryLookUp, foodCategoryLookUp } = useAppSelector(
+    (state) => state.additiveDetail
+  );
 
   const handleSelectChange = (
     selectID: string,
@@ -37,8 +38,6 @@ const ReplacementTagging = ({
       setSelectedProductCategory(selectedOption);
     }
   };
-
-  console.log(replacementTagData);
   return (
     <>
       <Modal

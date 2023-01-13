@@ -5,6 +5,7 @@ import {
   deleteAdditivePlantReplacement,
   getAdditiveReplacementTags,
   getReplacementGridData,
+  updateReplacementTags,
 } from '../../slices/additiveDetail';
 import { useEffect, useState } from 'react';
 import ConfirmModal from '../ConfirmModal';
@@ -52,11 +53,14 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
     setShowReplacementTagging(false);
   };
 
-  const handleRowPlus = () => {
+  const handleRowPlus = (rowItem: { id: number | string }) => {
+    setSelectedProductCategory([]);
+    setSelectedFoodCategory([]);
+    setAdditiveReplacementId(+rowItem.id);
     dispatch(
       getAdditiveReplacementTags(
         additiveId,
-        additiveReplacementId,
+        +rowItem.id,
         (replacementTagDt: any) => {
           setShowReplacementTagging(true);
           replacementTagDt.productCategory &&
@@ -78,24 +82,17 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
     );
   };
   const handleDoneModal = () => {
-    setShowReplacementTagging(false);
-    // dispatch(
-    //   addReplacement(
-    //     additiveId,
-    //     plantFunctionalityId,
-    //     extractionID,
-    //     selectedFoodCategory,
-    //     selectedProductCategory,
-    //     () => {
-    //       dispatch(getReplacementGridData(additiveId));
-    //       dispatch(searchPlantsReplacementSuggestion(additiveId, {}));
-    //       setPlantId(0);
-    //       setSelectedValue('');
-    //       setExtractionID(0);
-    //       setPlantFunctionalityId(0);
-    //     }
-    //   )
-    // );
+    dispatch(
+      updateReplacementTags(
+        additiveId,
+        additiveReplacementId,
+        selectedFoodCategory,
+        selectedProductCategory,
+        () => {
+          setShowReplacementTagging(false);
+        }
+      )
+    );
   };
 
   return (
