@@ -19,6 +19,8 @@ import { toastNotifyError } from '../../slices/toast';
 import ImageLoader from '../ImageLoader';
 import _ from 'underscore';
 import { Link } from 'react-router-dom';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
+import ConfirmModal from '../ConfirmModal';
 
 interface ReplacementGroupLogsProp {
   isShowAddLog: boolean;
@@ -26,6 +28,7 @@ interface ReplacementGroupLogsProp {
   functionality: number;
   currentEditGroup: GridRow;
   handleCancel: VoidFunction;
+  replacementGroupLogData: ReplacementGroupLog;
 }
 export const setDefaultState = (
   replacementGroupLogData: ReplacementGroupLog
@@ -84,11 +87,11 @@ export const ReplacementGroupLogs = ({
   additiveId,
   currentEditGroup,
   handleCancel,
+  replacementGroupLogData,
 }: ReplacementGroupLogsProp) => {
   const dispatch = useAppDispatch();
 
   const {
-    replacementGroupLogData,
     replacementGridData,
     replacementGroupGridData,
     replacementTags,
@@ -96,26 +99,21 @@ export const ReplacementGroupLogs = ({
   } = useAppSelector((state) => state.additiveDetail);
   const replacementData: GridRow[] = replacementGridData.rowList;
   const replacementGroupData: GridRow[] = replacementGroupGridData.rowList;
+  const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [state, setState] = useState<ReplacementGroupLog>(
     setDefaultState(replacementGroupLogData)
   );
   useEffect(() => {
-    // async function GetData() {
-    //   await dispatch(
-    //     getReplacementGroupLogData(additiveId, +currentEditGroup.id)
-    //   );
-    //   await dispatch(getReplacementTagsData());
-    // }
-    // GetData();
-  }, []);
-
-  useEffect(() => {
-    setState(setDefaultState(replacementGroupLogData));
-    setState((prevProps) => ({
-      ...prevProps,
-      additiveId: additiveId,
-      additiveReplacementGroupId: +currentEditGroup.id,
-    }));
+    dispatch(showOverlay());
+    (async () => {
+      setState(setDefaultState(replacementGroupLogData));
+      await setState((prevProps) => ({
+        ...prevProps,
+        additiveId: additiveId,
+        additiveReplacementGroupId: +currentEditGroup.id,
+      }));
+      await dispatch(hideOverlay());
+    })();
   }, [replacementGroupLogData]);
 
   const handleCommentChange = (comment: string) => {
@@ -330,7 +328,6 @@ export const ReplacementGroupLogs = ({
                   getReplacementGroupLog(additiveId, +currentEditGroup.id)
                 );
                 setState((prevState) => ({ ...prevState, editForm: false }));
-                scrollTo(0, 0);
               }
             )
           ));
@@ -343,7 +340,6 @@ export const ReplacementGroupLogs = ({
               +currentEditGroup.id,
               formData,
               async ({ id }: any) => {
-                scrollTo(0, 0);
                 setState((prevState) => ({
                   ...prevState,
                   editForm: false,
@@ -355,6 +351,22 @@ export const ReplacementGroupLogs = ({
       }
       await setState((prevState) => ({ ...prevState, loading: false }));
     }
+  };
+  const handleApprove = () => {
+    console.log('I am in approved');
+    setShowConfirmModel(true);
+  };
+  const handleCancelModal = () => {
+    setShowConfirmModel(false);
+  };
+  const handleConfirmModal = () => {
+    setShowConfirmModel(false);
+    // dispatch(
+    //   deleteAdditivePlantReplacementGroup(additiveId, groupId, () => {
+    //     dispatch(getReplacementGroupGridData(additiveId));
+    //     setGroupId(0);
+    //   })
+    // );
   };
   return (
     <>
@@ -385,7 +397,14 @@ export const ReplacementGroupLogs = ({
                 <>
                   <h4>
                     {additiveProps.additiveDetail.additiveName ?? 'N/A'}
-                    <button className="btn btnSmall btnApp">Approved</button>
+                    {replacementGroupLogData && replacementGroupLogData.id && (
+                      <button
+                        className="btn btnSmall btnApp"
+                        onClick={handleApprove}
+                      >
+                        Approve
+                      </button>
+                    )}
                   </h4>
                 </>
               )}
@@ -649,19 +668,29 @@ export const ReplacementGroupLogs = ({
             </div>
           </div>
         </Modal.Body>
-        <Modal.Footer>
-          <Button bsPrefix="btn btnSmall" variant="" onClick={handleCancel}>
-            Cancel
-          </Button>
-          <Button
-            bsPrefix="btn btnSmall active"
-            variant=""
-            onClick={handleSubmit}
-          >
-            Submit
-          </Button>
-        </Modal.Footer>
+        {state.editForm && (
+          <Modal.Footer>
+            <Button bsPrefix="btn btnSmall" variant="" onClick={handleCancel}>
+              Cancel
+            </Button>
+            <Button
+              bsPrefix="btn btnSmall active"
+              variant=""
+              onClick={handleSubmit}
+            >
+              Submit
+            </Button>
+          </Modal.Footer>
+        )}
       </Modal>
+      {isShowConfirmModel && (
+        <ConfirmModal
+          isShowModal={isShowConfirmModel}
+          handleCancel={handleCancelModal}
+          handleConfirm={handleConfirmModal}
+          message={'Are you sure do you want to Approve ?'}
+        />
+      )}
     </>
   );
 };
