@@ -627,7 +627,7 @@ export const ReplacementGroupLogs = ({
                         <UploadedDocumentView
                           existingDocuments={state.existingDocuments}
                           disabled={true}
-                          removeDocument={RemoveDocument}
+                          removeDocument={RemoveDocument} 
                         />
                       ) : (
                         <div className={'mt-2 mb-4'}>No Document Available.</div>
@@ -656,7 +656,7 @@ export const ReplacementGroupLogs = ({
             Cancel
           </Button>
           <Button
-            bsPrefix="btn btnSmall active"
+            bsPrefix="btn btnSmall active mt"
             variant=""
             onClick={handleSubmit}
           >
