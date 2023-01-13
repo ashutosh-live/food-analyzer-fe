@@ -887,4 +887,27 @@ export const getReplacementGroupLog =
       dispatch(getReplacementGroupLogSucceeded(response.data));
     }
   };
+
+export const updateReplacementGroupStatus =
+  (
+    additiveId: number,
+    replacementGroupId: number,
+    isApproved: boolean,
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const response: any =
+      await AdditiveDetailService.updateReplacementGroupStatus(
+        additiveId,
+        replacementGroupId,
+        isApproved
+      );
+    if (!response.status) {
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(toastNotifySucess(response.message));
+      callback();
+    }
+  };
 export default additiveDetailSlice.reducer;

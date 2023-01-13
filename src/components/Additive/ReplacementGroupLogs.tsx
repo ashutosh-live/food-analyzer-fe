@@ -5,6 +5,7 @@ import {
   addReplacementGroupLog,
   getReplacementGroupLog,
   updateReplacementGroupLog,
+  updateReplacementGroupStatus,
 } from '../../slices/additiveDetail';
 import TinyMCEEditor, { ReadOnlyEditor } from '../Editor';
 import {
@@ -20,7 +21,6 @@ import ImageLoader from '../ImageLoader';
 import _ from 'underscore';
 import { Link } from 'react-router-dom';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
-import ConfirmModal from '../ConfirmModal';
 
 interface ReplacementGroupLogsProp {
   isShowAddLog: boolean;
@@ -99,7 +99,8 @@ export const ReplacementGroupLogs = ({
   } = useAppSelector((state) => state.additiveDetail);
   const replacementData: GridRow[] = replacementGridData.rowList;
   const replacementGroupData: GridRow[] = replacementGroupGridData.rowList;
-  const [isShowConfirmModel, setShowConfirmModel] = useState(false);
+  const [groupStatus, setGroupStatus] = useState(false);
+  const [groupStatusTitle, setGroupStatusTitle] = useState('Approve');
   const [state, setState] = useState<ReplacementGroupLog>(
     setDefaultState(replacementGroupLogData)
   );
@@ -354,19 +355,18 @@ export const ReplacementGroupLogs = ({
   };
   const handleApprove = () => {
     console.log('I am in approved');
-    setShowConfirmModel(true);
-  };
-  const handleCancelModal = () => {
-    setShowConfirmModel(false);
-  };
-  const handleConfirmModal = () => {
-    setShowConfirmModel(false);
-    // dispatch(
-    //   deleteAdditivePlantReplacementGroup(additiveId, groupId, () => {
-    //     dispatch(getReplacementGroupGridData(additiveId));
-    //     setGroupId(0);
-    //   })
-    // );
+    const groupApprovalStatus = !groupStatus;
+    setGroupStatus(!groupStatus);
+    dispatch(
+      updateReplacementGroupStatus(
+        additiveId,
+        +currentEditGroup.id,
+        groupApprovalStatus,
+        () => {
+          setGroupStatusTitle('Disapprove');
+        }
+      )
+    );
   };
   return (
     <>
@@ -402,7 +402,7 @@ export const ReplacementGroupLogs = ({
                         className="btn btnSmall btnApp"
                         onClick={handleApprove}
                       >
-                        Approve
+                        {groupStatusTitle}
                       </button>
                     )}
                   </h4>
@@ -639,31 +639,29 @@ export const ReplacementGroupLogs = ({
                     </div>
 
                     <ReadOnlyEditor value={state.comment} />
-                    <div className="docSection-div">
-                      <label htmlFor="documents">Documents/Images</label>
-                      {state.existingDocuments &&
-                      state.existingDocuments.length ? (
-                        <UploadedDocumentView
-                          existingDocuments={state.existingDocuments}
-                          disabled={true}
-                          removeDocument={RemoveDocument}
-                        />
-                      ) : (
-                        <div className={'mt-2 mb-4'}>No Document Available.</div>
-                      )}
+                    <label htmlFor="documents">Documents/Images</label>
+                    {state.existingDocuments &&
+                    state.existingDocuments.length ? (
+                      <UploadedDocumentView
+                        existingDocuments={state.existingDocuments}
+                        disabled={true}
+                        removeDocument={RemoveDocument}
+                      />
+                    ) : (
+                      <div className={'mt-2 mb-4'}>No Document Available.</div>
+                    )}
 
-                      <label htmlFor="tags">Tags</label>
+                    <label htmlFor="tags">Tags</label>
 
-                      {state.tags && state.tags.length ? (
-                        <ul className="ulTags">
-                          {state.tags.map((ingredient: string, key: number) => (
-                            <li key={key}>{ingredient}</li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <div className={'mt-2'}>No Tags Available.</div>
-                      )}
-                    </div>  
+                    {state.tags && state.tags.length ? (
+                      <ul className="ulTags">
+                        {state.tags.map((ingredient: string, key: number) => (
+                          <li key={key}>{ingredient}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <div className={'mt-2'}>No Tags Available.</div>
+                    )}
                   </div>
                 </>
               )}
@@ -685,14 +683,6 @@ export const ReplacementGroupLogs = ({
           </Modal.Footer>
         )}
       </Modal>
-      {isShowConfirmModel && (
-        <ConfirmModal
-          isShowModal={isShowConfirmModel}
-          handleCancel={handleCancelModal}
-          handleConfirm={handleConfirmModal}
-          message={'Are you sure do you want to Approve ?'}
-        />
-      )}
     </>
   );
 };

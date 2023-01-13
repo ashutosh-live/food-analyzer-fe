@@ -589,3 +589,28 @@ export const getReplacementTags = () =>
         message: error,
       };
     });
+
+export const updateReplacementGroupStatus = (
+  additiveId: number,
+  replacementGroupId: number,
+  isApproved: boolean
+) =>
+  fetcher(
+    `/additives/update-replacement-group-log-status/${additiveId}/${replacementGroupId}`,
+    {
+      method: 'PUT',
+      body: JSON.stringify({
+        isApproved: isApproved,
+      }),
+    }
+  )
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
