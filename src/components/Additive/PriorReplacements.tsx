@@ -7,16 +7,20 @@ import {
   getReplacementGridData,
   updateReplacementTags,
 } from '../../slices/additiveDetail';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import ConfirmModal from '../ConfirmModal';
 import ReplacementTagging from './ReplacementTagging';
-import { LookUp, ReplacementTagData } from '../../utils/types';
+import { LookUp } from '../../utils/types';
 
 interface PriorReplacementsProps {
   additiveId: number;
+  additivePlantReplacementTagging: number;
 }
 
-const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
+const PriorReplacements = ({
+  additiveId,
+  additivePlantReplacementTagging,
+}: PriorReplacementsProps) => {
   const dispatch = useAppDispatch();
   const { replacementGridData, productCategoryLookUp, foodCategoryLookUp } =
     useAppSelector((state) => state.additiveDetail);
@@ -100,20 +104,37 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
       <div className="subHeading">
         <h2>Prior Replacements</h2>
       </div>
-      <DataGrid
-        dataGridSettings={{
-          ...ADDITIVE_REPLACEMENT_GRID_SETTINGS,
-          limit: replacementGridData.totalResultCount,
-          showResult: false,
-        }}
-        gridData={{
-          ...replacementGridData,
-          totalResultCount: replacementGridData.totalResultCount,
-        }}
-        onIconDelete={handleRowDelete}
-        onIconPlus={handleRowPlus}
-        onIconEdit={handleRowClick}
-      />
+      {additivePlantReplacementTagging ? (
+        <DataGrid
+          dataGridSettings={{
+            ...ADDITIVE_REPLACEMENT_GRID_SETTINGS,
+            limit: replacementGridData.totalResultCount,
+            showResult: false,
+          }}
+          gridData={{
+            ...replacementGridData,
+            totalResultCount: replacementGridData.totalResultCount,
+          }}
+          onIconDelete={handleRowDelete}
+          onIconPlus={handleRowPlus}
+          onIconEdit={handleRowClick}
+        />
+      ) : (
+        <DataGrid
+          dataGridSettings={{
+            ...ADDITIVE_REPLACEMENT_GRID_SETTINGS,
+            limit: replacementGridData.totalResultCount,
+            showResult: false,
+          }}
+          gridData={{
+            ...replacementGridData,
+            totalResultCount: replacementGridData.totalResultCount,
+          }}
+          onIconDelete={handleRowDelete}
+          onIconEdit={handleRowClick}
+        />
+      )}
+
       {isShowConfirmModel && (
         <ConfirmModal
           isShowModal={true}

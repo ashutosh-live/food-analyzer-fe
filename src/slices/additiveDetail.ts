@@ -43,6 +43,7 @@ interface AdditiveDetail {
   replacementGroupLogData: ReplacementGroupLog;
   replacementGroupLogTags: string[];
   replacementTagData: ReplacementTagData;
+  projectSettings: object[];
 }
 
 // Define the initial state using that type
@@ -72,6 +73,7 @@ const initialState: AdditiveDetail = {
   replacementGroupLogData: <ReplacementGroupLog>{},
   replacementGroupLogTags: [],
   replacementTagData: <ReplacementTagData>{},
+  projectSettings: [],
 };
 
 export const additiveDetailSlice = createSlice({
@@ -342,6 +344,16 @@ export const additiveDetailSlice = createSlice({
       state.replacementTagData = <ReplacementTagData>{};
       state.status = SERVICE_STATUS.FAILED;
     },
+    //
+    getProjectSettingsSucceeded: (state, action) => {
+      state.projectSettings = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getProjectSettingsFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.projectSettings = [];
+      state.status = SERVICE_STATUS.FAILED;
+    },
   },
 });
 export const {
@@ -398,6 +410,8 @@ export const {
   getReplacementTagInProgress,
   getReplacementTagSucceeded,
   getReplacementTagFailed,
+  getProjectSettingsFailed,
+  getProjectSettingsSucceeded,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -976,4 +990,15 @@ export const updateReplacementTags =
       callback();
     }
   };
+export const getFoodAnayserSettings = () => async (dispatch: AppDispatch) => {
+  dispatch(inProgress());
+  const response = await AdditiveDetailService.getProjectSettingData();
+  console.log(response);
+  if (!response.status) {
+    dispatch(getProjectSettingsFailed(response.message));
+  } else {
+    dispatch(getProjectSettingsSucceeded(response.data));
+    console.log(response.data);
+  }
+};
 export default additiveDetailSlice.reducer;

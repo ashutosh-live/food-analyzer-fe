@@ -673,3 +673,21 @@ export const updateReplacementTagsData = (
         message: error,
       };
     });
+
+export const getProjectSettingData = () =>
+  fetcher(`/project/get-project-settings`, {
+    method: 'POST',
+    body: JSON.stringify({
+      appName: 'food-analyser',
+    }),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });

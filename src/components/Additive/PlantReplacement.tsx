@@ -16,11 +16,13 @@ import { searchPlantsReplacementSuggestion } from '../../slices/additiveDetail';
 interface PlantReplacementProps {
   additiveId: number;
   functionality: number;
+  additivePlantReplacementTagging: number;
 }
 
 const PlantReplacement = ({
   additiveId,
   functionality,
+  additivePlantReplacementTagging,
 }: PlantReplacementProps) => {
   const dispatch = useAppDispatch();
   const [plantId, setPlantId] = useState(0);
@@ -249,6 +251,7 @@ const PlantReplacement = ({
             setExtractionID={setExtractionID}
             plantFunctionalityId={plantFunctionalityId}
             setPlantFunctionalityId={setPlantFunctionalityId}
+            additivePlantReplacementTagging={additivePlantReplacementTagging}
           />
         )}
       </div>
