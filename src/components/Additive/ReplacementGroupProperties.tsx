@@ -147,6 +147,7 @@ const ReplacementGroupProperties = ({
                           )}
                       </label>
                       {(obj.Type === 'number' ||
+                        obj.Type === 'decimal' ||
                         obj.Type === 'decimalNegativePositive' ||
                         obj.Type === 'range') && (
                         <span>
@@ -164,7 +165,7 @@ const ReplacementGroupProperties = ({
                               {obj.Label}
                               {obj.Type === 'number'
                                 ? PROP_MSG.NUMBER
-                                : obj.Type === 'decimalNegativePositive'
+                                : obj.Type === 'decimalNegativePositive' || obj.Type === 'decimal'
                                 ? PROP_MSG.DECIMAL
                                 : obj.Type === 'range'
                                 ? PROP_MSG.RANGE

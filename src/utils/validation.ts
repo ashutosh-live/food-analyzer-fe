@@ -129,14 +129,17 @@ export const validateProperty = (value: string, type: string) => {
   const negativePositiveRegex = /^-?\d*(\.(\d{1,2})?)?$/;
   const rangeRegex = /^\d*(\.(\d{1,2})?)?-?\d*(\.(\d{1,2})?)?$/;
   const numberRegex = /^\d+$/;
+  const decimalRegex = /[0-9]{2}.[0-9]{2}/;
   value = value && value.trim();
   if (type === 'number') {
     return numberRegex.test(value);
   } else if (type === 'decimalNegativePositive') {
     return negativePositiveRegex.test(value);
   } else if (type === 'range') {
-    console.log(rangeRegex.test(value));
     return rangeRegex.test(value);
+  } else if (type === 'decimal') {
+    console.log(decimalRegex.test(value));
+    return decimalRegex.test(value);
   }
   return true;
 };
