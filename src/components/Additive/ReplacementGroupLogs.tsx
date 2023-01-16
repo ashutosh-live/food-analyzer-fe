@@ -100,9 +100,13 @@ export const ReplacementGroupLogs = ({
   const replacementData: GridRow[] = replacementGridData.rowList;
   const replacementGroupData: GridRow[] = replacementGroupGridData.rowList;
   const [groupStatus, setGroupStatus] = useState<number>(
-    replacementGroupLogData.isApproved
+    replacementGroupLogData ? replacementGroupLogData.isApproved : 0
   );
-  const [groupStatusTitle, setGroupStatusTitle] = useState('Approve');
+  const [groupStatusTitle, setGroupStatusTitle] = useState(
+    replacementGroupLogData && replacementGroupLogData.isApproved == 1
+      ? 'Disapprove'
+      : 'Approve'
+  );
   const [state, setState] = useState<ReplacementGroupLog>(
     setDefaultState(replacementGroupLogData)
   );

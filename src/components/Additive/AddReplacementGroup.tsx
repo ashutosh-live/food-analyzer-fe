@@ -191,7 +191,8 @@ const AddReplacementGroup = (props: Props) => {
       ) {
         setErrorMessage('Group Name is required');
       } else if (
-        !replacementGroupData ||!replacementGroupData.groupData ||
+        !replacementGroupData ||
+        !replacementGroupData.groupData ||
         (replacementGroupData &&
           replacementGroupData.groupData &&
           Object.keys(replacementGroupData.groupData).length === 0) ||

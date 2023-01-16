@@ -302,7 +302,7 @@ export type ReplacementGroupLog = {
   documentsError: string;
   additiveReplacementGroupLogsFiles: ReplacementGroupLogsFiles[];
   additiveReplacementGroupLogsTags: ReplacementGroupLogsTags[];
-  isApproved: boolean;
+  isApproved: number;
 };
 
 export type ReplacementGroupLogsFiles = {
