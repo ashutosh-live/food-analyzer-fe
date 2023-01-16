@@ -234,6 +234,7 @@ const SearchPlantReplacement = ({
         <ReplacementTagging
           showReplacementTagging={showReplacementTagging}
           additiveId={additiveId}
+          additiveReplacementId={0}
           productCategoryLookUp={productCategoryLookUp}
           foodCategoryLookUp={foodCategoryLookUp}
           handleDoneModal={handleDoneModal}

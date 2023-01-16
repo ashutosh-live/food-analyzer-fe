@@ -64,8 +64,9 @@ const PriorReplacements = ({
     dispatch(
       getAdditiveReplacementTags(
         additiveId,
-        +rowItem.id,
+        additiveReplacementId,
         (replacementTagDt: any) => {
+          console.log(replacementTagDt);
           setShowReplacementTagging(true);
           replacementTagDt.productCategory &&
             replacementTagDt.productCategory.length > 0 &&
@@ -98,7 +99,7 @@ const PriorReplacements = ({
       )
     );
   };
-
+  console.log(selectedFoodCategory);
   return (
     <>
       <div className="subHeading">
@@ -147,6 +148,7 @@ const PriorReplacements = ({
         <ReplacementTagging
           showReplacementTagging={showReplacementTagging}
           additiveId={additiveId}
+          additiveReplacementId={additiveReplacementId}
           productCategoryLookUp={productCategoryLookUp}
           foodCategoryLookUp={foodCategoryLookUp}
           handleDoneModal={handleDoneModal}

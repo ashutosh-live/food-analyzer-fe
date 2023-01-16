@@ -1,10 +1,13 @@
 import Select from 'react-select';
 import { Button, Modal } from 'react-bootstrap';
 import { LookUp } from '../../utils/types';
-import { useAppSelector } from '../../hooks';
+import { useAppDispatch, useAppSelector } from '../../hooks';
+import { useEffect } from 'react';
+import { getAdditiveReplacementTags } from '../../slices/additiveDetail';
 interface ReplacementTaggingProp {
   showReplacementTagging: boolean;
   additiveId: number;
+  additiveReplacementId: number;
   productCategoryLookUp: LookUp[];
   foodCategoryLookUp: LookUp[];
   handleCancel?: VoidFunction;
@@ -16,6 +19,8 @@ interface ReplacementTaggingProp {
 }
 
 const ReplacementTagging = ({
+  additiveId,
+  additiveReplacementId,
   showReplacementTagging,
   handleCancel,
   handleDoneModal,
@@ -24,9 +29,39 @@ const ReplacementTagging = ({
   selectedProductCategory,
   selectedFoodCategory,
 }: ReplacementTaggingProp) => {
-  const { productCategoryLookUp, foodCategoryLookUp } = useAppSelector(
+  const { productCategoryLookUp, foodCategoryLookUp, replacementTagData } = useAppSelector(
     (state) => state.additiveDetail
   );
+  const dispatch = useAppDispatch();
+  useEffect(() => {
+    console.log('I am in useeffect', additiveId, additiveReplacementId);
+    if (additiveId > 0 && additiveReplacementId > 0) {
+      console.log(additiveReplacementId);
+      dispatch(
+        getAdditiveReplacementTags(
+          additiveId,
+          additiveReplacementId,
+          (replacementTagDt: any) => {
+            replacementTagDt.productCategory &&
+              replacementTagDt.productCategory.length > 0 &&
+              setSelectedProductCategory(
+                productCategoryLookUp.filter((obj) =>
+                  replacementTagDt.productCategory.includes(obj.value)
+                )
+              );
+            replacementTagDt.foodCategory &&
+              replacementTagDt.foodCategory.length > 0 &&
+              setSelectedFoodCategory(
+                foodCategoryLookUp.filter((obj) =>
+                  replacementTagDt.foodCategory.includes(obj.value)
+                )
+              );
+          }
+        )
+      );
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [additiveReplacementId]);
 
   const handleSelectChange = (
     selectID: string,
@@ -38,6 +73,7 @@ const ReplacementTagging = ({
       setSelectedProductCategory(selectedOption);
     }
   };
+  console.log(selectedProductCategory);
   return (
     <>
       <Modal
