@@ -43,7 +43,7 @@ const ReplacementGroupProperties = ({
   });
   useEffect(() => {
     if (groupId > 0) {
-      dispatch(getReplacementGroupPropsValues(groupId));
+      dispatch(getReplacementGroupPropsValues(groupId, functionality));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [groupId]);
@@ -85,10 +85,11 @@ const ReplacementGroupProperties = ({
       dispatch(
         updateReplacementGroupPropsValues(
           groupId,
+          functionality,
           DbName,
           propsValues[ID],
           () => {
-            dispatch(getReplacementGroupPropsValues(groupId));
+            dispatch(getReplacementGroupPropsValues(groupId, functionality));
           }
         )
       );

@@ -169,8 +169,8 @@ const AddReplacementGroup = (props: Props) => {
       replacementGroupData.groupName != '' &&
       replacementGroupData.groupName != null &&
       replacementGroupData.groupData &&
-      Object.keys(replacementGroupData.groupData).length > 0)
-     {
+      Object.keys(replacementGroupData.groupData).length > 0
+    ) {
       const updatedData = {
         ...replacementGroupData,
         ['additiveId']: additiveId,

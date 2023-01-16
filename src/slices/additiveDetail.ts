@@ -1053,9 +1053,11 @@ export const getFoodAnayserSettings = () => async (dispatch: AppDispatch) => {
 };
 //Get Replacement Group Properties
 export const getReplacementGroupPropsValues =
-  (replacementGroupId: number) => async (dispatch: AppDispatch) => {
+  (replacementGroupId: number, functionality: number) =>
+  async (dispatch: AppDispatch) => {
     const response = await AdditiveDetailService.getReplacementGroupProperties(
-      replacementGroupId
+      replacementGroupId,
+      functionality
     );
     if (!response.status) {
       dispatch(getReplacementGroupPropsValueFailed(response.message));
@@ -1066,6 +1068,7 @@ export const getReplacementGroupPropsValues =
 export const updateReplacementGroupPropsValues =
   (
     replacementGroupId: number,
+    functionality: number,
     propertyName: string,
     propertyValue: string | number,
     callback: VoidFunction
@@ -1076,6 +1079,7 @@ export const updateReplacementGroupPropsValues =
     const response =
       await AdditiveDetailService.updateReplacementGroupProperties(
         replacementGroupId,
+        functionality,
         propertyName,
         propertyValue
       );

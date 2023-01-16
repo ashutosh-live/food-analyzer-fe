@@ -693,10 +693,11 @@ export const getProjectSettingData = () =>
     });
 
 export const getReplacementGroupProperties = (
-  additiveReplacementGroupId: number
+  additiveReplacementGroupId: number,
+  functionality: number
 ) =>
   fetcher(
-    `/additives/replacement-group-properties/${additiveReplacementGroupId}`,
+    `/additives/replacement-group-properties/${additiveReplacementGroupId}/${functionality}`,
     {
       method: 'GET',
     }
@@ -716,11 +717,12 @@ export const getReplacementGroupProperties = (
 
 export const updateReplacementGroupProperties = (
   additiveReplacementGroupId: number,
+  functionality: number,
   propertyName: string,
   propertyValue: string | number
 ) =>
   fetcher(
-    `/additives/update-replacement-group-properties/${additiveReplacementGroupId}`,
+    `/additives/update-replacement-group-properties/${additiveReplacementGroupId}/${functionality}`,
     {
       method: 'PUT',
       body: JSON.stringify({
