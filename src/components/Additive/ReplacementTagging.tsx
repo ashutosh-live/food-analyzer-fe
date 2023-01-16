@@ -83,7 +83,7 @@ const ReplacementTagging = ({
         animation={false}
       >
         <Modal.Header closeButton>
-          <h3>Replacement Tagging Form</h3>
+          <h3>Replacement Tagging</h3>
         </Modal.Header>
         <Modal.Body>
           <div className="replacementTagging-container">

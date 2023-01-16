@@ -5,6 +5,7 @@ import _ from 'underscore';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { createReplacementGroup } from '../../slices/additiveDetail';
 import { GridRow } from '../../utils/types';
+import ImageLoader from '../ImageLoader';
 type Props = {
   title: string;
   additiveId: number;
@@ -177,8 +178,14 @@ const AddReplacementGroup = (props: Props) => {
       >
         <Modal.Header closeButton>
           <h4 className="commanHeading">
-            {/* <img src={Images.PlusCircleSvg} className="me-3 " alt="" />  */}
-            {title}
+            <ImageLoader
+              name="plusCircle.svg"
+              className="me-3 "
+              alt="plusCircle.svg"
+            />
+            {currentEditGroup && currentEditGroup.id
+              ? 'Edit Replacement Group'
+              : 'Create Replacement Group'}
           </h4>
         </Modal.Header>
         <Modal.Body>
