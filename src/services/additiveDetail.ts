@@ -115,8 +115,8 @@ export const addReplacements = (
   additiveId: number,
   plantFunctionalityId: number,
   plantExtractionId: number,
-  productCategory: LookUp[],
-  foodCategory: LookUp[]
+  foodCategory: LookUp[],
+  productCategory: LookUp[]
 ) =>
   fetcher(`/additives/add-replacements`, {
     method: 'POST',
@@ -124,8 +124,8 @@ export const addReplacements = (
       additiveId: additiveId,
       plantFunctionalityId: plantFunctionalityId,
       plantExtractionId: plantExtractionId,
-      productCategory: productCategory,
       foodCategory: foodCategory,
+      productCategory: productCategory,
     }),
   })
     .then((response) => response.json())

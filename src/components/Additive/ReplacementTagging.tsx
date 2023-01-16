@@ -29,19 +29,18 @@ const ReplacementTagging = ({
   selectedProductCategory,
   selectedFoodCategory,
 }: ReplacementTaggingProp) => {
-  const { productCategoryLookUp, foodCategoryLookUp, replacementTagData } = useAppSelector(
+  const { productCategoryLookUp, foodCategoryLookUp } = useAppSelector(
     (state) => state.additiveDetail
   );
   const dispatch = useAppDispatch();
   useEffect(() => {
-    console.log('I am in useeffect', additiveId, additiveReplacementId);
     if (additiveId > 0 && additiveReplacementId > 0) {
-      console.log(additiveReplacementId);
       dispatch(
         getAdditiveReplacementTags(
           additiveId,
           additiveReplacementId,
           (replacementTagDt: any) => {
+            console.log(replacementTagDt);
             replacementTagDt.productCategory &&
               replacementTagDt.productCategory.length > 0 &&
               setSelectedProductCategory(
@@ -74,6 +73,7 @@ const ReplacementTagging = ({
     }
   };
   console.log(selectedProductCategory);
+  console.log(selectedFoodCategory);
   return (
     <>
       <Modal

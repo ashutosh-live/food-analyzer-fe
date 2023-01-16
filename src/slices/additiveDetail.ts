@@ -541,18 +541,20 @@ export const addReplacement =
     additiveId: number,
     plantFunctionalityId: number,
     plantExtractionId: number,
-    productCategory: LookUp[],
     foodCategory: LookUp[],
+    productCategory: LookUp[],
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
     dispatch(addReplacementsInProgress());
+    console.log(foodCategory);
+    console.log(productCategory);
     const response = await AdditiveDetailService.addReplacements(
       additiveId,
       plantFunctionalityId,
       plantExtractionId,
-      productCategory,
-      foodCategory
+      foodCategory,
+      productCategory
     );
 
     if (!response.status) {
