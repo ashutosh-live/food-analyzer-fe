@@ -5,7 +5,7 @@ export const REPLACEMENT_FUNCTIONALITY_PROPERTIES = [
     FunctionalityName: ['Emulsifier'],
     DbName: 'emulsion_ability',
     Label: 'Emulsion Ability',
-    Type: 'decidecimalNegativePositivemal',
+    Type: 'decimalNegativePositive',
     Unit: '%',
     ReadOnly: false,
     Required: false,
