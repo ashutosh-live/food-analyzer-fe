@@ -980,7 +980,7 @@ export const updateReplacementGroupStatus =
   (
     additiveId: number,
     replacementGroupId: number,
-    isApproved: boolean,
+    isApproved: number,
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {

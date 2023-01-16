@@ -48,7 +48,6 @@ export const setDefaultState = (
             (tag) => tag.tag
           )
         : [],
-    //tags: [],
     newDocuments: [],
     existingDocuments:
       replacementGroupLogData &&
@@ -79,6 +78,7 @@ export const setDefaultState = (
     replacementGroupData: replacementGroupLogData,
     additiveReplacementGroupLogsFiles: [],
     additiveReplacementGroupLogsTags: [],
+    isApproved: 0,
   };
 };
 
@@ -99,7 +99,9 @@ export const ReplacementGroupLogs = ({
   } = useAppSelector((state) => state.additiveDetail);
   const replacementData: GridRow[] = replacementGridData.rowList;
   const replacementGroupData: GridRow[] = replacementGroupGridData.rowList;
-  const [groupStatus, setGroupStatus] = useState(false);
+  const [groupStatus, setGroupStatus] = useState<number>(
+    replacementGroupLogData.isApproved
+  );
   const [groupStatusTitle, setGroupStatusTitle] = useState('Approve');
   const [state, setState] = useState<ReplacementGroupLog>(
     setDefaultState(replacementGroupLogData)
@@ -113,6 +115,14 @@ export const ReplacementGroupLogs = ({
         additiveId: additiveId,
         additiveReplacementGroupId: +currentEditGroup.id,
       }));
+      console.log(replacementGroupLogData.isApproved);
+      if (replacementGroupLogData.isApproved == 1) {
+        setGroupStatus(replacementGroupLogData.isApproved);
+        setGroupStatusTitle('Disapprove');
+      } else {
+        setGroupStatus(replacementGroupLogData.isApproved);
+        setGroupStatusTitle('Approve');
+      }
       await dispatch(hideOverlay());
     })();
   }, [replacementGroupLogData]);
@@ -365,8 +375,8 @@ export const ReplacementGroupLogs = ({
     }
   };
   const handleApprove = () => {
-    const groupApprovalStatus = !groupStatus;
-    setGroupStatus(!groupStatus);
+    const groupApprovalStatus = groupStatus == 1 ? 0 : 1;
+    setGroupStatus(groupApprovalStatus);
     dispatch(
       updateReplacementGroupStatus(
         additiveId,
@@ -378,7 +388,6 @@ export const ReplacementGroupLogs = ({
       )
     );
   };
-  console.log(state.existingDocuments);
   return (
     <>
       <Modal

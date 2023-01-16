@@ -593,7 +593,7 @@ export const getReplacementGroupLogTags = () =>
 export const updateReplacementGroupStatus = (
   additiveId: number,
   replacementGroupId: number,
-  isApproved: boolean
+  isApproved: number
 ) =>
   fetcher(
     `/additives/update-replacement-group-log-status/${additiveId}/${replacementGroupId}`,
