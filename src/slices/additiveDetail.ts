@@ -863,7 +863,6 @@ export const updateReplacementGroup =
       if (!response.status) {
         dispatch(toastNotifyError(response.message));
       } else {
-       
         dispatch(getReplacementGroupGridData(additiveId));
         dispatch(toastNotifySucess(response.message));
         callback();
