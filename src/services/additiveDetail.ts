@@ -724,6 +724,7 @@ export const updateReplacementGroupProperties = (
     {
       method: 'PUT',
       body: JSON.stringify({
+        replacementGroupId: additiveReplacementGroupId,
         propertyName: propertyName,
         propertyValue: propertyValue,
       }),

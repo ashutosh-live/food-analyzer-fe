@@ -226,6 +226,7 @@ export const ReplacementGroupLogs = ({
           {existingDocuments &&
             existingDocuments.length > 0 &&
             existingDocuments.map((file: any, key: number) => {
+              console.log(file);
               if (deletedIds && deletedIds.includes(file.id)) {
                 return null;
               }
@@ -260,6 +261,7 @@ export const ReplacementGroupLogs = ({
   };
   const UploadedDocFile = (props: any) => {
     let { onDelete, fileName, fileType, disabled, image, type } = props;
+    console.log(onDelete, fileName, fileType, disabled, image, type);
     fileName = fileName;
     disabled = disabled;
     onDelete = onDelete;
