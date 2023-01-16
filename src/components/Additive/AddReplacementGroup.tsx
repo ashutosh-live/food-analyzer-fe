@@ -157,13 +157,20 @@ const AddReplacementGroup = (props: Props) => {
   };
 
   const handleSubmit = () => {
+    console.log(
+      replacementGroupData.groupName &&
+        replacementGroupData.groupName != '' &&
+        replacementGroupData.groupName != null &&
+        replacementGroupData.groupData &&
+        replacementGroupData.groupData.length > 0
+    );
     if (
       replacementGroupData.groupName &&
       replacementGroupData.groupName != '' &&
       replacementGroupData.groupName != null &&
       replacementGroupData.groupData &&
-      replacementGroupData.groupData.length > 0
-    ) {
+      Object.keys(replacementGroupData.groupData).length > 0)
+     {
       const updatedData = {
         ...replacementGroupData,
         ['additiveId']: additiveId,
@@ -183,7 +190,6 @@ const AddReplacementGroup = (props: Props) => {
             createReplacementGroup(additiveId, updatedData, handleCancel)
           );
     } else {
-      console.log(replacementGroupData);
       if (
         !replacementGroupData.groupName ||
         replacementGroupData.groupName == '' ||
