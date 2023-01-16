@@ -61,30 +61,31 @@ const PriorReplacements = ({
     setSelectedProductCategory([]);
     setSelectedFoodCategory([]);
     setAdditiveReplacementId(+rowItem.id);
-    dispatch(
-      getAdditiveReplacementTags(
-        additiveId,
-        additiveReplacementId,
-        (replacementTagDt: any) => {
-          console.log(replacementTagDt);
-          setShowReplacementTagging(true);
-          replacementTagDt.productCategory &&
-            replacementTagDt.productCategory.length > 0 &&
-            setSelectedProductCategory(
-              productCategoryLookUp.filter((obj) =>
-                replacementTagDt.productCategory.includes(obj.value)
-              )
-            );
-          replacementTagDt.foodCategory &&
-            replacementTagDt.foodCategory.length > 0 &&
-            setSelectedFoodCategory(
-              foodCategoryLookUp.filter((obj) =>
-                replacementTagDt.foodCategory.includes(obj.value)
-              )
-            );
-        }
-      )
-    );
+    setShowReplacementTagging(true);
+    // dispatch(
+    //   getAdditiveReplacementTags(
+    //     additiveId,
+    //     additiveReplacementId,
+    //     (replacementTagDt: any) => {
+    //       console.log(replacementTagDt);
+    //       setShowReplacementTagging(true);
+    //       replacementTagDt.productCategory &&
+    //         replacementTagDt.productCategory.length > 0 &&
+    //         setSelectedProductCategory(
+    //           productCategoryLookUp.filter((obj) =>
+    //             replacementTagDt.productCategory.includes(obj.value)
+    //           )
+    //         );
+    //       replacementTagDt.foodCategory &&
+    //         replacementTagDt.foodCategory.length > 0 &&
+    //         setSelectedFoodCategory(
+    //           foodCategoryLookUp.filter((obj) =>
+    //             replacementTagDt.foodCategory.includes(obj.value)
+    //           )
+    //         );
+    //     }
+    //   )
+    // );
   };
   const handleDoneModal = () => {
     dispatch(
