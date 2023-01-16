@@ -855,6 +855,7 @@ export const updateReplacementGroup =
         toastNotifyError('Total percentage should be less than or equal to 100')
       );
     } else {
+      console.log(replacementData);
       const response = await AdditiveDetailService.updateReplacementGroup(
         additiveId,
         groupId,
