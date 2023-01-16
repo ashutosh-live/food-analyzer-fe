@@ -1,4 +1,3 @@
-/* eslint-disable jsx-a11y/label-has-associated-control */
 import React, { useState } from 'react';
 import { Button, Modal } from 'react-bootstrap';
 import _ from 'underscore';
@@ -7,6 +6,7 @@ import {
   createReplacementGroup,
   updateReplacementGroup,
 } from '../../slices/additiveDetail';
+import { toastNotifyError } from '../../slices/toast';
 import { GridRow } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
 type Props = {
@@ -95,6 +95,7 @@ const AddReplacementGroup = (props: Props) => {
       ...replacementGroupData,
       [event.currentTarget.name]: event.currentTarget.value,
     });
+    setErrorMessage('');
   };
 
   const onChangeCheckBox = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -159,7 +160,9 @@ const AddReplacementGroup = (props: Props) => {
     if (
       replacementGroupData.groupName &&
       replacementGroupData.groupName != '' &&
-      replacementGroupData.groupName != null
+      replacementGroupData.groupName != null &&
+      replacementGroupData.groupData &&
+      replacementGroupData.groupData.length > 0
     ) {
       const updatedData = {
         ...replacementGroupData,
@@ -180,7 +183,23 @@ const AddReplacementGroup = (props: Props) => {
             createReplacementGroup(additiveId, updatedData, handleCancel)
           );
     } else {
-      setErrorMessage('Group Name is required');
+      console.log(replacementGroupData);
+      if (
+        !replacementGroupData.groupName ||
+        replacementGroupData.groupName == '' ||
+        replacementGroupData.groupName == null
+      ) {
+        setErrorMessage('Group Name is required');
+      } else if (
+        !replacementGroupData ||!replacementGroupData.groupData ||
+        (replacementGroupData &&
+          replacementGroupData.groupData &&
+          Object.keys(replacementGroupData.groupData).length === 0) ||
+        (replacementGroupData.groupData &&
+          replacementGroupData.groupData.length == 0)
+      ) {
+        dispatch(toastNotifyError('Please select the plant to create group'));
+      }
     }
   };
   return (
