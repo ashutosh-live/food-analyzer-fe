@@ -279,9 +279,11 @@ export const ReplacementGroupLogs = ({
             <>
               {type === 'existing' ? (
                 // <ImageLoader name="imageFile.svg" alt={image} />
-                <img src={`${process.env.IMAGE_PATH}${state.replacementGroupLogId
-                }/${fileName}`} className="document-image"
-                alt={image} />
+                <img
+                  src={`${process.env.REPLACEMENT_LOG_IMAGE_PATH}${state.replacementGroupLogId}/${fileName}`}
+                  className="document-image"
+                  alt={image}
+                />
               ) : (
                 <img
                   src={image ? URL.createObjectURL(image) : ''}

@@ -37,6 +37,7 @@ export const setGroupDataFunc = (currentEditGroupData: GridRow) => {
         [grp.additivesPlantReplacementId]: {
           checked: true,
           percent: grp.percentage,
+          extractionId: grp.extractionId,
         },
       });
     });
