@@ -28,6 +28,7 @@ interface SearchPlantReplacementProps {
   setSelectedValue: (inputText: string) => void;
   setExtractionID: (extractionID: number) => void;
   setPlantFunctionalityId: (plantFunctionalityId: number) => void;
+  additivePlantReplacementTagging: number;
 }
 const SearchPlantReplacement = ({
   additiveId,
@@ -40,6 +41,7 @@ const SearchPlantReplacement = ({
   setSelectedValue,
   setExtractionID,
   setPlantFunctionalityId,
+  additivePlantReplacementTagging,
 }: SearchPlantReplacementProps) => {
   const dispatch = useAppDispatch();
   const [activeRowId, setActiveRowId] = useState('');
@@ -50,8 +52,6 @@ const SearchPlantReplacement = ({
   const [selectedProductCategory, setSelectedProductCategory] = useState<
     LookUp[]
   >([]);
-
-  const additivePlantReplacementTagging = true;
 
   useEffect(() => {
     dispatch(getPlantFunctionalitiesByFunctionality(plantId, functionality));
@@ -92,7 +92,7 @@ const SearchPlantReplacement = ({
     saveAdditivePlantReplacement();
   };
   const handleAddReplacement = () => {
-    if (additivePlantReplacementTagging) {
+    if (additivePlantReplacementTagging > 0) {
       setShowReplacementTagging(!showReplacementTagging);
     } else {
       saveAdditivePlantReplacement();
@@ -234,6 +234,7 @@ const SearchPlantReplacement = ({
         <ReplacementTagging
           showReplacementTagging={showReplacementTagging}
           additiveId={additiveId}
+          additiveReplacementId={0}
           productCategoryLookUp={productCategoryLookUp}
           foodCategoryLookUp={foodCategoryLookUp}
           handleDoneModal={handleDoneModal}

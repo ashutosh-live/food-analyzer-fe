@@ -10,6 +10,9 @@ import {
   getLanguagesLookUp,
   searchPlantsReplacementSuggestion,
   getReplacementGroupGridData,
+  getProductCategoriesLookUp,
+  getFoodCategoriesLookUp,
+  getFoodAnayserSettings,
 } from '../../slices/additiveDetail';
 import PlantReplacement from './PlantReplacement';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
@@ -32,14 +35,20 @@ const AdditiveWrapper = () => {
       await dispatch(getReplacementGroupGridData(additiveId));
       dispatch(hideOverlay());
       dispatch(getLanguagesLookUp());
+      dispatch(getProductCategoriesLookUp());
+      dispatch(getFoodCategoriesLookUp());
+      dispatch(getFoodAnayserSettings());
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);
-  const { additiveFunctionality } = useAppSelector(
+  const { additiveFunctionality, projectSettings } = useAppSelector(
     (state) => state.additiveDetail
   );
   const authRoles = useAppSelector((state) => state.auth.authRolesLabel);
-
+  const additivePlantReplacementTagging = projectSettings.filter(
+    (obj: any) =>
+      obj.flag_name == 'additivePlantReplacementGrouping' && obj.flag_value == 1
+  ).length;
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
@@ -48,9 +57,23 @@ const AdditiveWrapper = () => {
         <PlantReplacement
           additiveId={additiveId}
           functionality={additiveFunctionality}
+          additivePlantReplacementTagging={additivePlantReplacementTagging}
         />
-        <PriorReplacements additiveId={additiveId} />
-        <ReplacementGroups additiveId={additiveId} functionality={additiveFunctionality}/>
+        <PriorReplacements
+          additiveId={additiveId}
+          additivePlantReplacementTagging={additivePlantReplacementTagging}
+        />
+        {projectSettings.filter(
+          (obj: any) =>
+            obj.flag_name == 'additivePlantReplacementGrouping' &&
+            obj.flag_value == 1
+        ).length > 0 && (
+          <ReplacementGroups
+            additiveId={additiveId}
+            functionality={additiveFunctionality}
+          />
+        )}
+
         {ADDITIVE_LOG_PERMISSION.some((v) => authRoles?.includes(v)) && (
           <AdditiveLog additiveId={additiveId} />
         )}

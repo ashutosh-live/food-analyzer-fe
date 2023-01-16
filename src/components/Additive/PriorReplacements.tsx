@@ -3,22 +3,36 @@ import { ADDITIVE_REPLACEMENT_GRID_SETTINGS } from '../../utils/constants';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import {
   deleteAdditivePlantReplacement,
+  getAdditiveReplacementTags,
   getReplacementGridData,
+  updateReplacementTags,
 } from '../../slices/additiveDetail';
 import { useState } from 'react';
 import ConfirmModal from '../ConfirmModal';
+import ReplacementTagging from './ReplacementTagging';
+import { LookUp } from '../../utils/types';
 
 interface PriorReplacementsProps {
   additiveId: number;
+  additivePlantReplacementTagging: number;
 }
 
-const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
+const PriorReplacements = ({
+  additiveId,
+  additivePlantReplacementTagging,
+}: PriorReplacementsProps) => {
   const dispatch = useAppDispatch();
-  const { replacementGridData } = useAppSelector(
-    (state) => state.additiveDetail
-  );
+  const { replacementGridData, productCategoryLookUp, foodCategoryLookUp } =
+    useAppSelector((state) => state.additiveDetail);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [additiveReplacementId, setAdditiveReplacementId] = useState(0);
+  const [showReplacementTagging, setShowReplacementTagging] = useState(false);
+  const [selectedFoodCategory, setSelectedFoodCategory] = useState<LookUp[]>(
+    []
+  );
+  const [selectedProductCategory, setSelectedProductCategory] = useState<
+    LookUp[]
+  >([]);
   const handleRowClick = (rowItem: {
     id: number | string;
     data: { plantName: { value: number; label: string } };
@@ -40,32 +54,109 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
   };
   const handleCancelModal = () => {
     setShowConfirmModel(false);
+    setShowReplacementTagging(false);
   };
+
+  const handleRowPlus = (rowItem: { id: number | string }) => {
+    setSelectedProductCategory([]);
+    setSelectedFoodCategory([]);
+    setAdditiveReplacementId(+rowItem.id);
+    dispatch(
+      getAdditiveReplacementTags(
+        additiveId,
+        additiveReplacementId,
+        (replacementTagDt: any) => {
+          console.log(replacementTagDt);
+          setShowReplacementTagging(true);
+          replacementTagDt.productCategory &&
+            replacementTagDt.productCategory.length > 0 &&
+            setSelectedProductCategory(
+              productCategoryLookUp.filter((obj) =>
+                replacementTagDt.productCategory.includes(obj.value)
+              )
+            );
+          replacementTagDt.foodCategory &&
+            replacementTagDt.foodCategory.length > 0 &&
+            setSelectedFoodCategory(
+              foodCategoryLookUp.filter((obj) =>
+                replacementTagDt.foodCategory.includes(obj.value)
+              )
+            );
+        }
+      )
+    );
+  };
+  const handleDoneModal = () => {
+    dispatch(
+      updateReplacementTags(
+        additiveId,
+        additiveReplacementId,
+        selectedFoodCategory,
+        selectedProductCategory,
+        () => {
+          setShowReplacementTagging(false);
+        }
+      )
+    );
+  };
+  console.log(selectedFoodCategory);
   return (
     <>
       <div className="subHeading">
         <h2>Prior Replacements</h2>
       </div>
-      <DataGrid
-        dataGridSettings={{
-          ...ADDITIVE_REPLACEMENT_GRID_SETTINGS,
-          limit: replacementGridData.totalResultCount,
-          showResult: false,
-        }}
-        gridData={{
-          ...replacementGridData,
-          totalResultCount: replacementGridData.totalResultCount,
-        }}
-        onIconDelete={handleRowDelete}
-        onIconView={handleRowClick}
-        onIconEdit={handleRowClick}
-      />
+      {additivePlantReplacementTagging ? (
+        <DataGrid
+          dataGridSettings={{
+            ...ADDITIVE_REPLACEMENT_GRID_SETTINGS,
+            limit: replacementGridData.totalResultCount,
+            showResult: false,
+          }}
+          gridData={{
+            ...replacementGridData,
+            totalResultCount: replacementGridData.totalResultCount,
+          }}
+          onIconDelete={handleRowDelete}
+          onIconPlus={handleRowPlus}
+          onIconEdit={handleRowClick}
+        />
+      ) : (
+        <DataGrid
+          dataGridSettings={{
+            ...ADDITIVE_REPLACEMENT_GRID_SETTINGS,
+            limit: replacementGridData.totalResultCount,
+            showResult: false,
+          }}
+          gridData={{
+            ...replacementGridData,
+            totalResultCount: replacementGridData.totalResultCount,
+          }}
+          onIconDelete={handleRowDelete}
+          onIconEdit={handleRowClick}
+        />
+      )}
+
       {isShowConfirmModel && (
         <ConfirmModal
           isShowModal={true}
           handleCancel={handleCancelModal}
           handleConfirm={handleConfirmModal}
           message={'Are you sure do you want to delete ?'}
+        />
+      )}
+      {showReplacementTagging && (
+        <ReplacementTagging
+          showReplacementTagging={showReplacementTagging}
+          additiveId={additiveId}
+          additiveReplacementId={additiveReplacementId}
+          productCategoryLookUp={productCategoryLookUp}
+          foodCategoryLookUp={foodCategoryLookUp}
+          handleDoneModal={handleDoneModal}
+          handleCancel={handleCancelModal}
+          setSelectedFoodCategory={setSelectedFoodCategory}
+          setSelectedProductCategory={setSelectedProductCategory}
+          selectedProductCategory={selectedProductCategory}
+          selectedFoodCategory={selectedFoodCategory}
         />
       )}
     </>

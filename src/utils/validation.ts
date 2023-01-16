@@ -135,6 +135,7 @@ export const validateProperty = (value: string, type: string) => {
   } else if (type === 'decimalNegativePositive') {
     return negativePositiveRegex.test(value);
   } else if (type === 'range') {
+    console.log(rangeRegex.test(value));
     return rangeRegex.test(value);
   }
   return true;

@@ -215,7 +215,7 @@ const AdditiveSynonyms = ({ additiveId }: AdditiveSynonymsProp) => {
               ...synonymsGridData,
               totalResultCount: synonymsGridData.totalResultCount,
             }}
-            onRowEdit={handleEditClick}
+            onIconEdit={handleEditClick}
           />
         </div>
       </div>

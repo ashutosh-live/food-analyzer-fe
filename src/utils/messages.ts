@@ -60,4 +60,5 @@ export const ADDITIVE_MSG = {
 export const PROP_MSG = {
   NUMBER: ' can only be numeric value',
   DECIMAL: ' can only be decimal value upto 2 places',
+  RANGE: ' can be in range with the format min - max',
 };

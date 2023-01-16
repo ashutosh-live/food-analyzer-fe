@@ -1,41 +1,67 @@
-import React, { useEffect } from 'react';
 import Select from 'react-select';
 import { Button, Modal } from 'react-bootstrap';
 import { LookUp } from '../../utils/types';
-import {
-  getFoodCategoriesLookUp,
-  getProductCategoriesLookUp,
-} from '../../slices/additiveDetail';
 import { useAppDispatch, useAppSelector } from '../../hooks';
+import { useEffect } from 'react';
+import { getAdditiveReplacementTags } from '../../slices/additiveDetail';
 interface ReplacementTaggingProp {
   showReplacementTagging: boolean;
   additiveId: number;
+  additiveReplacementId: number;
   productCategoryLookUp: LookUp[];
   foodCategoryLookUp: LookUp[];
   handleCancel?: VoidFunction;
   handleDoneModal?: VoidFunction;
   setSelectedFoodCategory: (inputText: LookUp[]) => void;
   setSelectedProductCategory: (inputText: LookUp[]) => void;
+  selectedProductCategory?: LookUp[];
+  selectedFoodCategory?: LookUp[];
 }
 
 const ReplacementTagging = ({
   additiveId,
+  additiveReplacementId,
   showReplacementTagging,
   handleCancel,
   handleDoneModal,
   setSelectedFoodCategory,
   setSelectedProductCategory,
+  selectedProductCategory,
+  selectedFoodCategory,
 }: ReplacementTaggingProp) => {
-  const dispatch = useAppDispatch();
-  const { productCategoryLookUp, foodCategoryLookUp } = useAppSelector(
+  const { productCategoryLookUp, foodCategoryLookUp, replacementTagData } = useAppSelector(
     (state) => state.additiveDetail
   );
-
+  const dispatch = useAppDispatch();
   useEffect(() => {
-    dispatch(getProductCategoriesLookUp());
-    dispatch(getFoodCategoriesLookUp());
+    console.log('I am in useeffect', additiveId, additiveReplacementId);
+    if (additiveId > 0 && additiveReplacementId > 0) {
+      console.log(additiveReplacementId);
+      dispatch(
+        getAdditiveReplacementTags(
+          additiveId,
+          additiveReplacementId,
+          (replacementTagDt: any) => {
+            replacementTagDt.productCategory &&
+              replacementTagDt.productCategory.length > 0 &&
+              setSelectedProductCategory(
+                productCategoryLookUp.filter((obj) =>
+                  replacementTagDt.productCategory.includes(obj.value)
+                )
+              );
+            replacementTagDt.foodCategory &&
+              replacementTagDt.foodCategory.length > 0 &&
+              setSelectedFoodCategory(
+                foodCategoryLookUp.filter((obj) =>
+                  replacementTagDt.foodCategory.includes(obj.value)
+                )
+              );
+          }
+        )
+      );
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [additiveId]);
+  }, [additiveReplacementId]);
 
   const handleSelectChange = (
     selectID: string,
@@ -47,7 +73,7 @@ const ReplacementTagging = ({
       setSelectedProductCategory(selectedOption);
     }
   };
-
+  console.log(selectedProductCategory);
   return (
     <>
       <Modal
@@ -71,10 +97,7 @@ const ReplacementTagging = ({
                   onChange={(selectedOption) =>
                     handleSelectChange('productCategory', selectedOption)
                   }
-                  //value={selectedProductCategory}
-                  // value={productCategoryLookUp.filter(
-                  //   (obj) => obj.value === selectedFoodCategory.productCategory
-                  // )}
+                  value={selectedProductCategory}
                 />
               </li>
               <li>
@@ -86,7 +109,7 @@ const ReplacementTagging = ({
                   onChange={(selectedOption) =>
                     handleSelectChange('foodCategory', selectedOption)
                   }
-                  //value={selectedFoodCategory}
+                  value={selectedFoodCategory}
                 />
               </li>
             </ul>

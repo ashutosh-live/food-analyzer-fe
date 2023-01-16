@@ -328,3 +328,11 @@ export type UploadedDocumentViewPropInterface = {
   disabled: boolean;
   deletedIds?: number[];
 };
+
+export type ReplacementTagData = {
+  additiveId: number;
+  plantFunctionalityId: number;
+  plantExtractionId: number;
+  productCategory: number[];
+  foodCategory: number[];
+};

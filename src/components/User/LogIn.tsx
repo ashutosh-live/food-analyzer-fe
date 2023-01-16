@@ -2,7 +2,12 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 
 import { useAppSelector, useAppDispatch } from '../../hooks';
-import { clearError, login, logout } from '../../slices/auth';
+import {
+  clearError,
+  login,
+  logout,
+  getProjectSettings,
+} from '../../slices/auth';
 import { USER_MSG } from '../../utils/messages';
 import { SERVICE_STATUS } from '../../utils/types';
 import { validateEmail } from '../../utils/validation';

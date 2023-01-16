@@ -10,6 +10,7 @@ import {
   LookUp,
   ReplacementData,
   ReplacementGroupLog,
+  ReplacementTagData,
   SERVICE_STATUS,
 } from '../utils/types';
 import { toastNotifyError, toastNotifySucess } from './toast';
@@ -20,8 +21,10 @@ interface AdditiveDetail {
   errorMsg: string;
   successMsg: string;
   updatePropertyStatus: SERVICE_STATUS;
+  updateReplacementGroupPropertyStatus: SERVICE_STATUS;
   additiveName: string;
   additiveFunctionality: number;
+  additiveFunctionalityName: string;
   additiveStatus: number;
   additiveProps: {
     additiveDetail: AdditiveData;
@@ -29,6 +32,7 @@ interface AdditiveDetail {
     organoleptic: object;
     //[key: string]: object;
   };
+  replacementGroupProps: object;
   productCategoryLookUp: LookUp[];
   foodCategoryLookUp: LookUp[];
   replacementGridData: GridData;
@@ -40,7 +44,9 @@ interface AdditiveDetail {
   replacementSuggestions: GridData;
   replacementGroupGridData: GridData;
   replacementGroupLogData: ReplacementGroupLog;
-  replacementTags: string[];
+  replacementGroupLogTags: string[];
+  replacementTagData: ReplacementTagData;
+  projectSettings: object[];
 }
 
 // Define the initial state using that type
@@ -50,12 +56,14 @@ const initialState: AdditiveDetail = {
   successMsg: '',
   additiveName: '',
   additiveFunctionality: 0,
+  additiveFunctionalityName: '',
   additiveStatus: 0,
   additiveProps: {
     additiveDetail: <AdditiveData>{},
     physicoChemical: {},
     organoleptic: {},
   },
+  replacementGroupProps: {},
   productCategoryLookUp: [],
   foodCategoryLookUp: [],
   replacementGridData: {},
@@ -65,10 +73,13 @@ const initialState: AdditiveDetail = {
   languagesLookUp: [],
   additiveLog: {},
   updatePropertyStatus: SERVICE_STATUS.IDLE,
+  updateReplacementGroupPropertyStatus: SERVICE_STATUS.IDLE,
   replacementSuggestions: {},
   replacementGroupGridData: {},
   replacementGroupLogData: <ReplacementGroupLog>{},
-  replacementTags: [],
+  replacementGroupLogTags: [],
+  replacementTagData: <ReplacementTagData>{},
+  projectSettings: [],
 };
 
 export const additiveDetailSlice = createSlice({
@@ -117,6 +128,8 @@ export const additiveDetailSlice = createSlice({
     getPropsValueSucceeded: (state, action) => {
       state.additiveName = action.payload.data.additiveName;
       state.additiveFunctionality = action.payload.data.additiveFunctionality;
+      state.additiveFunctionalityName =
+        action.payload.data.additiveFunctionalityName;
       state.additiveProps = action.payload.data;
       state.additiveStatus = action.payload.data.additiveStatus;
       state.status = SERVICE_STATUS.SUCCESS;
@@ -313,14 +326,74 @@ export const additiveDetailSlice = createSlice({
       state.replacementGroupLogData = <ReplacementGroupLog>{};
       state.status = SERVICE_STATUS.FAILED;
     },
+    getReplacementGroupLogTagSucceeded: (state, action) => {
+      state.replacementGroupLogTags = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getReplacementGroupLogTagFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.replacementGroupLogTags = [];
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    //replacement tag data
+    //replacement log
+    getReplacementTagInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.replacementTagData = <ReplacementTagData>{};
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
     getReplacementTagSucceeded: (state, action) => {
-      state.replacementTags = action.payload;
+      state.replacementTagData = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     getReplacementTagFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
-      state.replacementTags = [];
+      state.replacementTagData = <ReplacementTagData>{};
       state.status = SERVICE_STATUS.FAILED;
+    },
+    //
+    getProjectSettingsSucceeded: (state, action) => {
+      state.projectSettings = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getProjectSettingsFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.projectSettings = [];
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    // Get Replacement Group Properties
+    updateReplacementGroupPropertySucceeded: (state) => {
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+      state.updateReplacementGroupPropertyStatus = SERVICE_STATUS.SUCCESS;
+    },
+    updateReplacementGroupPropertyFailed: (
+      state,
+      action: PayloadAction<string>
+    ) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+      state.updateReplacementGroupPropertyStatus = SERVICE_STATUS.FAILED;
+    },
+    updateReplacementGroupPropertyInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.status = SERVICE_STATUS.INPROGRESS;
+      state.updateReplacementGroupPropertyStatus = SERVICE_STATUS.INPROGRESS;
+    },
+    getReplacementGroupPropsValueFailed: (
+      state,
+      action: PayloadAction<string>
+    ) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    getReplacementGroupPropsValueSucceeded: (state, action) => {
+      state.errorMsg = '';
+      state.replacementGroupProps = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+      state.updateReplacementGroupPropertyStatus = SERVICE_STATUS.IDLE;
     },
   },
 });
@@ -373,8 +446,18 @@ export const {
   getReplacementGroupLogInProgress,
   getReplacementGroupLogSucceeded,
   getReplacementGroupLogFailed,
+  getReplacementGroupLogTagSucceeded,
+  getReplacementGroupLogTagFailed,
+  getReplacementTagInProgress,
   getReplacementTagSucceeded,
   getReplacementTagFailed,
+  getProjectSettingsFailed,
+  getProjectSettingsSucceeded,
+  updateReplacementGroupPropertySucceeded,
+  updateReplacementGroupPropertyFailed,
+  getReplacementGroupPropsValueFailed,
+  getReplacementGroupPropsValueSucceeded,
+  updateReplacementGroupPropertyInProgress,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -731,9 +814,9 @@ export const createReplacementGroup =
   async (dispatch: AppDispatch) => {
     let totalPercentage = 0;
     Object.entries(replacementData.groupData).forEach(([key, value]: any) => {
-      console.log(value);
       totalPercentage = totalPercentage + value.percent;
     });
+    console.log(totalPercentage);
     if (totalPercentage <= 0 || totalPercentage > 100) {
       dispatch(
         toastNotifyError('Total percentage should be less than or equal to 100')
@@ -816,15 +899,16 @@ export const getReplacementGroupLogData =
     }
   };
 
-export const getReplacementTagsData = () => async (dispatch: AppDispatch) => {
-  dispatch(inProgress());
-  const response = await AdditiveDetailService.getReplacementTags();
-  if (!response.status) {
-    dispatch(getReplacementTagFailed(response.message));
-  } else {
-    dispatch(getReplacementTagSucceeded(response.data));
-  }
-};
+export const getReplacementGroupLogTagsData =
+  () => async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const response = await AdditiveDetailService.getReplacementGroupLogTags();
+    if (!response.status) {
+      dispatch(getReplacementGroupLogTagFailed(response.message));
+    } else {
+      dispatch(getReplacementGroupLogTagSucceeded(response.data));
+    }
+  };
 
 export const addReplacementGroupLog =
   (
@@ -910,4 +994,94 @@ export const updateReplacementGroupStatus =
       callback();
     }
   };
+
+export const getAdditiveReplacementTags =
+  (additiveId: number, additiveReplacementId: number, callback: ({}) => void) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(getReplacementTagInProgress());
+    const response = await AdditiveDetailService.getAdditiveReplacementTagData(
+      additiveId,
+      additiveReplacementId
+    );
+    if (!response.status) {
+      dispatch(getReplacementTagFailed(response.message));
+    } else {
+      console.log(response.data);
+      dispatch(getReplacementTagSucceeded(response.data));
+      callback && callback(response.data);
+    }
+  };
+
+export const updateReplacementTags =
+  (
+    additiveId: number,
+    additiveReplacementId: number,
+    selectedFoodCategory: LookUp[],
+    selectedProductCategory: LookUp[],
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const response = await AdditiveDetailService.updateReplacementTagsData(
+      additiveId,
+      additiveReplacementId,
+      selectedFoodCategory,
+      selectedProductCategory
+    );
+    if (!response.status) {
+      dispatch(getReplacementTagFailed(response.message));
+    } else {
+      dispatch(getReplacementTagSucceeded(response));
+      dispatch(toastNotifySucess(response.message));
+      callback();
+    }
+  };
+export const getFoodAnayserSettings = () => async (dispatch: AppDispatch) => {
+  dispatch(inProgress());
+  const response = await AdditiveDetailService.getProjectSettingData();
+  console.log(response);
+  if (!response.status) {
+    dispatch(getProjectSettingsFailed(response.message));
+  } else {
+    dispatch(getProjectSettingsSucceeded(response.data));
+    console.log(response.data);
+  }
+};
+//Get Replacement Group Properties
+export const getReplacementGroupPropsValues =
+  (replacementGroupId: number) => async (dispatch: AppDispatch) => {
+    const response = await AdditiveDetailService.getReplacementGroupProperties(
+      replacementGroupId
+    );
+    if (!response.status) {
+      dispatch(getReplacementGroupPropsValueFailed(response.message));
+    } else {
+      dispatch(getReplacementGroupPropsValueSucceeded(response.data));
+    }
+  };
+export const updateReplacementGroupPropsValues =
+  (
+    replacementGroupId: number,
+    propertyName: string,
+    propertyValue: string | number,
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(updateReplacementGroupPropertyInProgress());
+
+    const response =
+      await AdditiveDetailService.updateReplacementGroupProperties(
+        replacementGroupId,
+        propertyName,
+        propertyValue
+      );
+    if (!response.status) {
+      dispatch(updateReplacementGroupPropertyFailed(response.message));
+      dispatch(toastNotifyError(response.message, response.data));
+    } else {
+      dispatch(updateReplacementGroupPropertySucceeded());
+      callback();
+    }
+  };
+
 export default additiveDetailSlice.reducer;
