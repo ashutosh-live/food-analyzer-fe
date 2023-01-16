@@ -95,7 +95,6 @@ const ReplacementGroupProperties = ({
       );
     }
   };
-  console.log(additiveFunctionalityName, additiveFunctionality);
   return (
     <>
       <Modal
@@ -113,7 +112,7 @@ const ReplacementGroupProperties = ({
         <Modal.Body>
           <div className="tabsDetail-container">
             <ul className="tabsListing">
-              {REPLACEMENT_FUNCTIONALITY_PROPERTIES.map((obj, key) => {
+              {Object.keys(propsValues).length > 0 ? ( REPLACEMENT_FUNCTIONALITY_PROPERTIES.map((obj, key) => {
                 if (obj.Functionality.includes(functionality)) {
                   return (
                     <li key={key}>
@@ -189,7 +188,9 @@ const ReplacementGroupProperties = ({
                     </li>
                   );
                 }
-              })}
+              }) )
+            : (<li>Properties Not Found</li>)
+            }
             </ul>
           </div>
         </Modal.Body>
