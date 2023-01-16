@@ -567,19 +567,25 @@
                                 }                                           
                                 input[type="text"], 
                                 input[type="email"],  
-                                input[type="password"]{                            
+                                input[type="password"]{                                                                
                                     background-color: #fff;
+                                    height: 42px;                                    
+                                    color: #73788E;
                                     &:focus{                            
                                         color:#73788E; 
+                                        border-color:#E9E9E9;
                                     }
                                     &:focus::placeholder{                            
                                         color:#73788E; 
+                                        border-color:#E9E9E9;
                                     }
                                     &:focus:-ms-input-placeholder{                            
                                         color:#73788E; 
+                                        border-color:#E9E9E9;
                                     }
                                     &:focus::-ms-input-placeholder{                            
                                         color:#73788E; 
+                                        border-color:#E9E9E9;
                                     } 
                                 } 
                                 textarea{                            
