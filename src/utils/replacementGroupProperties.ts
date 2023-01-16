@@ -53,7 +53,7 @@ export const REPLACEMENT_FUNCTIONALITY_PROPERTIES = [
     Required: false,
   },
   {
-    ID: 'HLB',
+    ID: 'hlb',
     Functionality: [211],
     FunctionalityName: ['Emulsifier'],
     DbName: 'hlb',
@@ -138,7 +138,7 @@ export const REPLACEMENT_FUNCTIONALITY_PROPERTIES = [
   //   Required: false,
   // },
   {
-    ID: 'ohc',
+    ID: 'oilHoldingCapacity',
     Functionality: [217],
     FunctionalityName: ['Thickener'],
     DbName: 'oil_holding_capacity',
@@ -150,7 +150,7 @@ export const REPLACEMENT_FUNCTIONALITY_PROPERTIES = [
   },
   {
     ID: 'relativeSweetness',
-    Functionality: [222, 1, 2],
+    Functionality: [213],
     FunctionalityName: ['Sweetener'],
     DbName: 'relative_sweetness',
     Label: 'Relative Sweetness',
@@ -171,12 +171,13 @@ export const REPLACEMENT_FUNCTIONALITY_PROPERTIES = [
     Required: false,
   },
   {
-    ID: 'moistureContent',
+    ID: 'moisture',
     Functionality: [228, 236, 218],
     FunctionalityName: ['Humectant', 'Color', 'Flavour enhancer'],
     DbName: 'moisture',
     Label: 'Moisture Content',
     Type: 'textarea',
+    Unit: '',
     ReadOnly: false,
     Required: false,
   },
