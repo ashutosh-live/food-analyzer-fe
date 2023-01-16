@@ -725,7 +725,7 @@ export const updateReplacementGroupProperties = (
       method: 'PUT',
       body: JSON.stringify({
         propertyName: propertyName,
-        productCategory: propertyValue,
+        propertyValue: propertyValue,
       }),
     }
   )
