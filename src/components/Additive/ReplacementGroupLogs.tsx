@@ -278,7 +278,10 @@ export const ReplacementGroupLogs = ({
           {['png', 'jpg', 'jpeg', 'webp'].includes(fileType) ? (
             <>
               {type === 'existing' ? (
-                <ImageLoader name="imageFile.svg" alt={image} />
+                // <ImageLoader name="imageFile.svg" alt={image} />
+                <img src={`${process.env.IMAGE_PATH}${state.replacementGroupLogId
+                }/${fileName}`} className="document-image"
+                alt={image} />
               ) : (
                 <img
                   src={image ? URL.createObjectURL(image) : ''}
@@ -371,6 +374,7 @@ export const ReplacementGroupLogs = ({
       )
     );
   };
+  console.log(state.existingDocuments);
   return (
     <>
       <Modal
