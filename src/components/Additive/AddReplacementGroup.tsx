@@ -3,7 +3,10 @@ import React, { useState } from 'react';
 import { Button, Modal } from 'react-bootstrap';
 import _ from 'underscore';
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import { createReplacementGroup } from '../../slices/additiveDetail';
+import {
+  createReplacementGroup,
+  updateReplacementGroup,
+} from '../../slices/additiveDetail';
 import { GridRow } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
 type Props = {
@@ -163,7 +166,18 @@ const AddReplacementGroup = (props: Props) => {
         ['functionalityId']: functionality,
       };
       setReplacementGroupData(updatedData);
-      dispatch(createReplacementGroup(additiveId, updatedData, handleCancel));
+      currentEditGroup && currentEditGroup.id
+        ? dispatch(
+            updateReplacementGroup(
+              additiveId,
+              +currentEditGroup.id,
+              updatedData,
+              handleCancel
+            )
+          )
+        : dispatch(
+            createReplacementGroup(additiveId, updatedData, handleCancel)
+          );
     } else {
       setErrorMessage('Group Name is required');
     }
