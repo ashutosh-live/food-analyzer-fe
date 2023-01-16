@@ -14,6 +14,7 @@ import {
   getReplacementGroupLogTagsData,
 } from '../../slices/additiveDetail';
 import ReplacementGroupLogsComp from './ReplacementGroupLogs';
+import ReplacementGroupProperties from './ReplacementGroupProperties';
 
 interface ReplacementGroupsProp {
   additiveId: number;
@@ -27,6 +28,7 @@ const ReplacementGroups = ({
   const dispatch = useAppDispatch();
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [isShowAddReplacement, setIsShowAddReplacement] = useState(false);
+  const [isShowAddProperties, setIsShowAddProperties] = useState(false);
   const [isShowAddLog, setIsShowAddLog] = useState(false);
   const [currentEditGroup, setCurrentEditGroup] = useState<GridRow>();
   const [groupId, setGroupId] = useState<number>(0);
@@ -37,6 +39,7 @@ const ReplacementGroups = ({
   const handleToggle = () => {
     setShowConfirmModel(false);
     setIsShowAddLog(false);
+    setIsShowAddProperties(false);
     setIsShowAddReplacement(!isShowAddReplacement);
     setCurrentEditGroup({});
   };
@@ -45,6 +48,7 @@ const ReplacementGroups = ({
     setIsShowAddReplacement(false);
     setShowConfirmModel(false);
     setIsShowAddLog(false);
+    setIsShowAddProperties(false);
   };
 
   const handleRowPlus = (rowItem: GridRow) => {
@@ -73,7 +77,12 @@ const ReplacementGroups = ({
       })
     );
   };
-
+  const handleRowProperties = (rowItem: GridRow) => {
+    console.log('I');
+    setIsShowAddProperties(true);
+    setGroupId(+rowItem.id);
+  };
+  console.log(isShowAddProperties);
   return (
     <div className="row">
       <div className="plantsParts-container">
@@ -103,6 +112,7 @@ const ReplacementGroups = ({
               totalResultCount: replacementGroupGridData.totalResultCount,
             }}
             onIconPlus={handleRowPlus}
+            onIconView={handleRowProperties}
             onIconEdit={handleRowEdit}
             onIconDelete={handleRowDelete}
           />
@@ -113,7 +123,6 @@ const ReplacementGroups = ({
           isShowAddReplacement={isShowAddReplacement}
           title={'Create Replacement Group'}
           additiveId={additiveId}
-          productAdditivePicklist={[]}
           currentEditGroup={currentEditGroup}
           handleCancel={handleCancelModal}
           functionality={functionality}
@@ -135,6 +144,15 @@ const ReplacementGroups = ({
           currentEditGroup={currentEditGroup}
           handleCancel={handleCancelModal}
           replacementGroupLogData={replacementGroupLogData}
+        />
+      )}
+      {isShowAddProperties && (
+        <ReplacementGroupProperties
+          isShowAddProperties={isShowAddProperties}
+          title={'Replacement Group Properties'}
+          groupId={groupId}
+          handleCancel={handleCancelModal}
+          functionality={functionality}
         />
       )}
     </div>

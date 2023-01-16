@@ -160,7 +160,13 @@ const PlantPropertiesForm = ({
                   {activeTabPropId === ID && !isFieldValidate && (
                     <p className="number-error-msz">
                       {Label}
-                      {Type === 'number' ? PROP_MSG.NUMBER : PROP_MSG.DECIMAL}
+                      {Type === 'number'
+                        ? PROP_MSG.NUMBER
+                        : Type === 'decimalNegativePositive'
+                        ? PROP_MSG.DECIMAL
+                        : Type === 'range'
+                        ? PROP_MSG.RANGE
+                        : 'Field is required'}
                     </p>
                   )}
                 </span>

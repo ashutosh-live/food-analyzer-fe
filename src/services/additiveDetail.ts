@@ -691,3 +691,51 @@ export const getProjectSettingData = () =>
         message: error,
       };
     });
+
+export const getReplacementGroupProperties = (
+  additiveReplacementGroupId: number
+) =>
+  fetcher(
+    `/additives/replacement-group-properties/${additiveReplacementGroupId}`,
+    {
+      method: 'GET',
+    }
+  )
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+
+export const updateReplacementGroupProperties = (
+  additiveReplacementGroupId: number,
+  propertyName: string,
+  propertyValue: string | number
+) =>
+  fetcher(
+    `/additives/update-replacement-group-properties/${additiveReplacementGroupId}`,
+    {
+      method: 'PUT',
+      body: JSON.stringify({
+        propertyName: propertyName,
+        productCategory: propertyValue,
+      }),
+    }
+  )
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
