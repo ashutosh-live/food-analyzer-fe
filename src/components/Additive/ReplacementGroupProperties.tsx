@@ -7,6 +7,7 @@ import {
   updateReplacementGroupPropsValues,
 } from '../../slices/additiveDetail';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
+import { RECORD_NOT_FOUND } from '../../utils/constants';
 import { PROP_MSG } from '../../utils/messages';
 import { REPLACEMENT_FUNCTIONALITY_PROPERTIES } from '../../utils/replacementGroupProperties';
 import { SERVICE_STATUS } from '../../utils/types';
@@ -30,7 +31,7 @@ const ReplacementGroupProperties = ({
 }: Props) => {
   const dispatch = useAppDispatch();
 
-  const { replacementGroupProps, updateReplacementGroupPropertyStatus } =
+  const { replacementGroupProps, updateReplacementGroupPropertyStatus, errorMsg } =
     useAppSelector((state) => state.additiveDetail);
 
   const [activeTabPropId, setActiveTabPropId] = useState('');
@@ -115,7 +116,7 @@ const ReplacementGroupProperties = ({
         <Modal.Body>
           <div className="tabsDetail-container">
             <ul className="tabsListing">
-              {Object.keys(propsValues).length > 0 ? (
+              {errorMsg !== 'Record Not Found' ? (
                 REPLACEMENT_FUNCTIONALITY_PROPERTIES.map((obj, key) => {
                   if (obj.Functionality.includes(functionality)) {
                     return (

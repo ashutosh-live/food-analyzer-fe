@@ -128,7 +128,6 @@ const ImportedData = () => {
       );
       dispatch(hideOverlay());
     } catch (err) {
-      console.log(err);
       dispatch(hideOverlay());
     }
   };

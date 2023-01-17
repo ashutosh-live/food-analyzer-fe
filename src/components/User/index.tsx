@@ -119,7 +119,6 @@ const UsersList = () => {
       })
     );
   };
-  //console.log(usersGridData);
   return (
     <>
       <section className="middle-wrapper">

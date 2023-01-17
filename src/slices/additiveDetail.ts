@@ -547,8 +547,6 @@ export const addReplacement =
   ) =>
   async (dispatch: AppDispatch) => {
     dispatch(addReplacementsInProgress());
-    console.log(foodCategory);
-    console.log(productCategory);
     const response = await AdditiveDetailService.addReplacements(
       additiveId,
       plantFunctionalityId,
@@ -818,7 +816,6 @@ export const createReplacementGroup =
     Object.entries(replacementData.groupData).forEach(([key, value]: any) => {
       totalPercentage = totalPercentage + value.percent;
     });
-    console.log(totalPercentage);
     if (totalPercentage <= 0 || totalPercentage > 100) {
       dispatch(
         toastNotifyError('Total percentage should be less than or equal to 100')
@@ -855,7 +852,6 @@ export const updateReplacementGroup =
         toastNotifyError('Total percentage should be less than or equal to 100')
       );
     } else {
-      console.log(replacementData);
       const response = await AdditiveDetailService.updateReplacementGroup(
         additiveId,
         groupId,
@@ -1010,7 +1006,6 @@ export const getAdditiveReplacementTags =
     if (!response.status) {
       dispatch(getReplacementTagFailed(response.message));
     } else {
-      console.log(response.data);
       dispatch(getReplacementTagSucceeded(response.data));
       callback && callback(response.data);
     }
@@ -1043,12 +1038,10 @@ export const updateReplacementTags =
 export const getFoodAnayserSettings = () => async (dispatch: AppDispatch) => {
   dispatch(inProgress());
   const response = await AdditiveDetailService.getProjectSettingData();
-  console.log(response);
   if (!response.status) {
     dispatch(getProjectSettingsFailed(response.message));
   } else {
     dispatch(getProjectSettingsSucceeded(response.data));
-    console.log(response.data);
   }
 };
 //Get Replacement Group Properties
@@ -1061,6 +1054,8 @@ export const getReplacementGroupPropsValues =
     );
     if (!response.status) {
       dispatch(getReplacementGroupPropsValueFailed(response.message));
+    } else if (response.status && response.code == 'GEN0009') {
+      dispatch(getReplacementGroupPropsValueSucceeded({}));
     } else {
       dispatch(getReplacementGroupPropsValueSucceeded(response.data));
     }

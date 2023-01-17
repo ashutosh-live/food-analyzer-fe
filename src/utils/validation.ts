@@ -138,7 +138,6 @@ export const validateProperty = (value: string, type: string) => {
   } else if (type === 'range') {
     return rangeRegex.test(value);
   } else if (type === 'decimal') {
-    console.log(decimalRegex.test(value));
     return decimalRegex.test(value);
   }
   return true;

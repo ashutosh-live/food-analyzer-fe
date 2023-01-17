@@ -72,8 +72,6 @@ const ReplacementGroups = ({
   };
 
   const handleConfirmModal = () => {
-
-
     (async () => {
       dispatch(showOverlay());
       await setShowConfirmModel(false);
@@ -85,8 +83,6 @@ const ReplacementGroups = ({
       );
       await dispatch(hideOverlay());
     })();
-
-    
   };
   const handleRowProperties = (rowItem: GridRow) => {
     setIsShowAddProperties(true);
