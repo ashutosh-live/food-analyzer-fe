@@ -190,13 +190,31 @@
                                 height: 300px;
                             }
                             .table{
+                                table-layout: fixed;
                                 tr{
+                                    th{
+                                        &:nth-child(6){
+                                            width:300px;
+                                        } 
+                                    }
                                     td{
                                         &:first-child{
                                             text-align:left;
                                         }
                                         &:last-child{
                                             width:150px;
+                                        }
+                                        &:nth-child(6){
+                                            width:300px;
+                                        }
+                                        div {
+                                            white-space: nowrap;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;
+                                            padding-right: 15px;
+                                            @media screen and (max-width:1366px) {
+                                                padding-right: 10px;
+                                            }
                                         }
                                         input[type="text"]{
                                             height:40px;   
@@ -285,18 +303,20 @@
                                 font-family: 'PT Sans';
                                 margin-bottom: 10px;
                             }
-                            .smallBOx{
-                                display: flex;
+                            .smallBOx{                                
                                 margin-bottom:10px;
+                                display: flex;
+                                flex-flow: wrap;
                                 width: 100%;
                                 .custom-3Col{
-                                    display: flex;                                    
+                                    display: flex;
                                     flex-flow: wrap;
+                                    width: 33.33%;
+                                    padding-right: 15px;
+                                    margin-bottom:25px;   
                                     .smallBOx-inner{
                                         display: flex;
-                                        width: 33.33%;
-                                        padding-right: 15px;
-                                        margin-bottom: 25px;  
+                                        width:100%;                                        
                                         .prdctImg {
                                             width: 33%;
                                             height: 100px;
@@ -554,6 +574,12 @@
                                             animation-delay: 1s;
                                             animation-fill-mode: forwards;
                                             color: #6EB724;
+                                            .error{
+                                                color:red;   
+                                            }
+                                            &.error{
+                                                color:red;   
+                                            }
                                         }
                                         @keyframes fadeIn {
                                             from {
@@ -588,7 +614,8 @@
                                         border-color:#E9E9E9;
                                     } 
                                 } 
-                                textarea{                            
+                                textarea{                       
+                                    color: #73788E;     
                                     background: #fff;
                                 }                           
                                 &.disabledselect{

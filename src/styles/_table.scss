@@ -3089,4 +3089,25 @@
             }
         }
     }    
-}                    
+} 
+#additive-replacement-data-grid{  
+    .table-wrapper {
+        .table-formating { 
+            table-layout: fixed;               
+            thead th, tbody td{         
+                &:nth-child(6){
+                    width:300px;
+                }
+                div {
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    padding-right: 15px;
+                    @media screen and (max-width:1366px) {
+                        padding-right: 10px;
+                    }
+                } 
+            }
+        }
+    }
+}                       

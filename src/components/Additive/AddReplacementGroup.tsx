@@ -312,7 +312,7 @@ const AddReplacementGroup = (props: Props) => {
                               <td>{replacement.plantPart.label}</td>
                               <td>{replacement.plantForm.label}</td>
                               <td>{replacement.functionality.label}</td>
-                              <td>{replacement.preparation.label}</td>
+                              <td><div>{replacement.preparation.label}</div></td>
                               <td>
                                 <input
                                   type="text"
