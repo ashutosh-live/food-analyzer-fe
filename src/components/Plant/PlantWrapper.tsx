@@ -74,7 +74,6 @@ const PlantWrapper = () => {
   }, [plantId]);
 
   useEffect(() => {
-    console.log(isOriginal);
     setCurrentIsOriginal(isOriginal);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantsData]);

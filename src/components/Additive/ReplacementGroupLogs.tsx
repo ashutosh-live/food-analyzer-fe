@@ -240,7 +240,6 @@ export const ReplacementGroupLogs = ({
           {existingDocuments &&
             existingDocuments.length > 0 &&
             existingDocuments.map((file: any, key: number) => {
-              console.log(file);
               if (deletedIds && deletedIds.includes(file.id)) {
                 return null;
               }
@@ -275,7 +274,6 @@ export const ReplacementGroupLogs = ({
   };
   const UploadedDocFile = (props: any) => {
     let { onDelete, fileName, fileType, disabled, image, type } = props;
-    console.log(onDelete, fileName, fileType, disabled, image, type);
     fileName = fileName;
     disabled = disabled;
     onDelete = onDelete;
@@ -372,6 +370,8 @@ export const ReplacementGroupLogs = ({
                   editForm: false,
                   replacementGroupLogId: id,
                 }));
+                setGroupStatus(0);
+                setGroupStatusTitle('Approve');
               }
             )
           ));
@@ -419,21 +419,21 @@ export const ReplacementGroupLogs = ({
         <Modal.Body>
           <div className="main-section-new">
             <div className="productDetail">
-              {replacementGroupData && (
-                <>
-                  <h4>
-                    {additiveProps.additiveDetail.additiveName ?? 'N/A'}
-                    {replacementGroupLogData && replacementGroupLogData.id && (
-                      <button
-                        className="btn btnSmall btnApp"
-                        onClick={handleApprove}
-                      >
-                        {groupStatusTitle}
-                      </button>
-                    )}
-                  </h4>
-                </>
-              )}
+              <>
+                <h4>
+                  {additiveProps.additiveDetail.additiveName ?? 'N/A'}
+                  {replacementGroupLogData && replacementGroupLogData.id}
+                  {state.replacementGroupLogId && (
+                    <button
+                      className="btn btnSmall btnApp"
+                      onClick={handleApprove}
+                    >
+                      {groupStatusTitle}
+                    </button>
+                  )}
+                </h4>
+              </>
+
               <span>
                 <strong>Functionality: </strong>
                 {additiveProps.additiveDetail.functionalityName ?? 'N/A'}

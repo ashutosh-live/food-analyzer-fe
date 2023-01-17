@@ -447,8 +447,6 @@ const SamplesLabValidation = ({ plantId, labSamples }: SamplesLabValidationProp)
       setValueChange(true);
       setPlantFormError(false);
     } else if (selectID === "supplierId") {
-      console.log(selectedOption.value);
-
       setLabSampleFormData({
         ...labSampleFormData,
         [selectID]: selectedOption.value,

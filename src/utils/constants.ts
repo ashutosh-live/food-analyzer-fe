@@ -47,6 +47,7 @@ export const ROLES = {
   foodScientist: 'food scientist',
   user: 'user',
 };
+export const RECORD_NOT_FOUND = 'Record not found';
 export const TASK_STATUS = {
   Unassigned: 1,
   Research_Pending: 2,
