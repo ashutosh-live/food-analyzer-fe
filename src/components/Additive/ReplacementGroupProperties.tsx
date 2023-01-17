@@ -112,85 +112,89 @@ const ReplacementGroupProperties = ({
         <Modal.Body>
           <div className="tabsDetail-container">
             <ul className="tabsListing">
-              {Object.keys(propsValues).length > 0 ? ( REPLACEMENT_FUNCTIONALITY_PROPERTIES.map((obj, key) => {
-                if (obj.Functionality.includes(functionality)) {
-                  return (
-                    <li key={key}>
-                      <label>
-                        {obj.Label}
-                        {obj.Unit != '' ? ' (' + obj.Unit + ')' : ''}
-                        {updateReplacementGroupPropertyStatus ===
-                          SERVICE_STATUS.INPROGRESS &&
-                          activeTabPropId === obj.ID && (
-                            <strong id={obj.DbName}>
-                              <ImageLoader
-                                className="imgFirst"
-                                name="spin.svg"
-                                alt=""
-                                title=""
-                              />
-                            </strong>
-                          )}
-                        {updateReplacementGroupPropertyStatus ===
-                          SERVICE_STATUS.SUCCESS &&
-                          activeTabPropId === obj.ID && (
-                            <strong id={obj.DbName}>
-                              <span className="autoHide">Saved</span>
-                            </strong>
-                          )}
-                        {updateReplacementGroupPropertyStatus ===
-                          SERVICE_STATUS.FAILED &&
-                          activeTabPropId === obj.ID && (
-                            <strong id={obj.DbName}>
-                              <span className="autoHide">Error</span>
-                            </strong>
-                          )}
-                      </label>
-                      {(obj.Type === 'number' ||
-                        obj.Type === 'decimal' ||
-                        obj.Type === 'decimalNegativePositive' ||
-                        obj.Type === 'range') && (
-                        <span>
-                          <input
-                            type="text"
+              {Object.keys(propsValues).length > 0 ? (
+                REPLACEMENT_FUNCTIONALITY_PROPERTIES.map((obj, key) => {
+                  if (obj.Functionality.includes(functionality)) {
+                    return (
+                      <li key={key}>
+                        <label>
+                          {obj.Label}
+                          {obj.Unit != '' ? ' (' + obj.Unit + ')' : ''}
+                          {updateReplacementGroupPropertyStatus ===
+                            SERVICE_STATUS.INPROGRESS &&
+                            activeTabPropId === obj.ID && (
+                              <strong id={obj.DbName}>
+                                <ImageLoader
+                                  className="imgFirst"
+                                  name="spin.svg"
+                                  alt=""
+                                  title=""
+                                />
+                              </strong>
+                            )}
+                          {updateReplacementGroupPropertyStatus ===
+                            SERVICE_STATUS.SUCCESS &&
+                            activeTabPropId === obj.ID && (
+                              <strong id={obj.DbName}>
+                                <span className="autoHide saved">Saved</span>
+                              </strong>
+                            )}
+                          {updateReplacementGroupPropertyStatus ===
+                            SERVICE_STATUS.FAILED &&
+                            activeTabPropId === obj.ID && (
+                              <strong id={obj.DbName}>
+                                <span className="autoHide error">Error</span>
+                              </strong>
+                            )}
+                        </label>
+                        {(obj.Type === 'number' ||
+                          obj.Type === 'decimal' ||
+                          obj.Type === 'decimalNegativePositive' ||
+                          obj.Type === 'range') && (
+                          <span>
+                            <input
+                              type="text"
+                              key={obj.ID}
+                              name={obj.DbName}
+                              value={propsValues[obj.ID] || ''}
+                              onChange={(e) =>
+                                handleChange(e, obj.ID, obj.Type)
+                              }
+                              onBlur={() => handleBlur(obj.ID, obj.DbName)}
+                              readOnly={obj.ReadOnly}
+                            ></input>
+                            {activeTabPropId === obj.ID && !isFieldValidate && (
+                              <p className="number-error-msz">
+                                {obj.Label}
+                                {obj.Type === 'number'
+                                  ? PROP_MSG.NUMBER
+                                  : obj.Type === 'decimalNegativePositive' ||
+                                    obj.Type === 'decimal'
+                                  ? PROP_MSG.DECIMAL
+                                  : obj.Type === 'range'
+                                  ? PROP_MSG.RANGE
+                                  : 'Field is required'}
+                              </p>
+                            )}
+                          </span>
+                        )}
+                        {obj.Type === 'textarea' && (
+                          <textarea
                             key={obj.ID}
                             name={obj.DbName}
                             value={propsValues[obj.ID] || ''}
                             onChange={(e) => handleChange(e, obj.ID, obj.Type)}
                             onBlur={() => handleBlur(obj.ID, obj.DbName)}
                             readOnly={obj.ReadOnly}
-                          ></input>
-                          {activeTabPropId === obj.ID && !isFieldValidate && (
-                            <p className="number-error-msz">
-                              {obj.Label}
-                              {obj.Type === 'number'
-                                ? PROP_MSG.NUMBER
-                                : obj.Type === 'decimalNegativePositive' ||
-                                  obj.Type === 'decimal'
-                                ? PROP_MSG.DECIMAL
-                                : obj.Type === 'range'
-                                ? PROP_MSG.RANGE
-                                : 'Field is required'}
-                            </p>
-                          )}
-                        </span>
-                      )}
-                      {obj.Type === 'textarea' && (
-                        <textarea
-                          key={obj.ID}
-                          name={obj.DbName}
-                          value={propsValues[obj.ID] || ''}
-                          onChange={(e) => handleChange(e, obj.ID, obj.Type)}
-                          onBlur={() => handleBlur(obj.ID, obj.DbName)}
-                          readOnly={obj.ReadOnly}
-                        ></textarea>
-                      )}
-                    </li>
-                  );
-                }
-              }) )
-            : (<li>Properties Not Found</li>)
-            }
+                          ></textarea>
+                        )}
+                      </li>
+                    );
+                  }
+                })
+              ) : (
+                <li>Properties Not Found</li>
+              )}
             </ul>
           </div>
         </Modal.Body>
