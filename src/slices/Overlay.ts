@@ -20,6 +20,7 @@ export const { overlay } = overlaySlice.actions;
 
 export const showOverlay = () => async (dispatch: AppDispatch) => {
   dispatch(overlay(true));
+  console.log('I am here');
 };
 export const hideOverlay = () => async (dispatch: AppDispatch) => {
   dispatch(overlay(false));
