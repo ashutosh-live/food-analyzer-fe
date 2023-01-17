@@ -3,7 +3,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as PlantDetailService from '../services/plantDetail';
 
-import * as LabSampleValidationService from '../modules/labValidation/services/labSampleValidationService';
+import * as LabSampleValidationService from '../services/labSampleValidationService';
 
 import {
   SERVICE_STATUS,
@@ -14,13 +14,14 @@ import {
   GridData,
   LookUp,
   PlantPartLookUp,
-} from '../utils/types';
-import { toastNotifySucess, toastNotifyError } from './toast';
-import { PLANT_PART_EXCLUDE_IDS } from '../utils/constants';
-import {
   AddLabSampleType,
   UpdateLabSampleType,
-} from '../modules/labValidation/types/types';
+} from '../utils/types';
+import { toastNotifySucess, toastNotifyError } from './toast';
+import {
+  PLANT_FORM_EXCLUDE_IDS,
+  PLANT_PART_EXCLUDE_IDS,
+} from '../utils/constants';
 
 // Define a type for the slice state
 interface PlantDetail {
@@ -454,7 +455,10 @@ export const getPlantFormsLookUp = () => async (dispatch: AppDispatch) => {
   if (!response.status) {
     dispatch(getPlantFormsLookUpFailed(response.message));
   } else {
-    dispatch(getPlantFormsLookUpSucceeded(response.data));
+    const filterdData = response.data.filter(
+      (Obj) => !PLANT_FORM_EXCLUDE_IDS.includes(Obj.value)
+    );
+    dispatch(getPlantFormsLookUpSucceeded(filterdData));
   }
 };
 

@@ -21,17 +21,16 @@ import {
 import PlantPropertiesForm from '../components/Plant/PlantPropertiesForm';
 import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesForm';
 import PlantDetail from '../components/Plant/PlantDetail';
-
-import PhForm from "../modules/labValidation/components/PhForm";
-import BulkDensityForm from '../modules/labValidation/components/BulkDensityForm';
-import WhcForm from '../modules/labValidation/components/WhcForm';
-import OhcForm from '../modules/labValidation/components/OhcForm';
-import FcForm from '../modules/labValidation/components/FcForm';
-import FsForm from '../modules/labValidation/components/FsForm';
-import LgcForm from '../modules/labValidation/components/LgcForm';
-import MoistureForm from '../modules/labValidation/components/MoistureForm';
-import DsgForm from '../modules/labValidation/components/DsgForm';
-import GeneralInfo from '../modules/labValidation/components/GeneralInfo';
+import PhForm from '../components/LabValidation/PhForm';
+import BulkDensityForm from '../components/LabValidation/BulkDensityForm';
+import WhcForm from '../components/LabValidation/WhcForm';
+import OhcForm from '../components/LabValidation/OhcForm';
+import FcForm from '../components/LabValidation/FcForm';
+import FsForm from '../components/LabValidation/FsForm';
+import LgcForm from '../components/LabValidation/LgcForm';
+import MoistureForm from '../components/LabValidation/MoistureForm';
+import DsgForm from '../components/LabValidation/DsgForm';
+import GeneralInfo from '../components/LabValidation/GeneralInfo';
 
 // APP TEXT
 // PAGES TITLE
@@ -428,42 +427,57 @@ export const SAMPLES_GRID_SETTINGS: GridSettings = {
     },
     ph: {
       label: 'pH',
-      columnType: GRID_COLUMN_TYPE.TEXT
+      columnType: GRID_COLUMN_TYPE.TEXT,
     },
     ohc: {
       label: 'OHC',
-      columnType: GRID_COLUMN_TYPE.TEXT
+      columnType: GRID_COLUMN_TYPE.TEXT,
     },
     dsg: {
       label: 'DSG',
-      columnType: GRID_COLUMN_TYPE.TEXT
+      columnType: GRID_COLUMN_TYPE.TEXT,
     },
     fc: {
       label: 'FC',
-      columnType: GRID_COLUMN_TYPE.TEXT
+      columnType: GRID_COLUMN_TYPE.TEXT,
     },
     fs: {
       label: 'FS',
-      columnType: GRID_COLUMN_TYPE.TEXT
+      columnType: GRID_COLUMN_TYPE.TEXT,
     },
     bd: {
       label: 'BD',
-      columnType: GRID_COLUMN_TYPE.TEXT
+      columnType: GRID_COLUMN_TYPE.TEXT,
     },
     whc: {
       label: 'WHC',
-      columnType: GRID_COLUMN_TYPE.TEXT
+      columnType: GRID_COLUMN_TYPE.TEXT,
     },
     lgc: {
       label: 'LGC',
-      columnType: GRID_COLUMN_TYPE.TEXT
+      columnType: GRID_COLUMN_TYPE.TEXT,
     },
     moisture: {
       label: 'Moisture',
-      columnType: GRID_COLUMN_TYPE.TEXT
-    }
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
   },
-  headerKeyList: ['sampleNo', 'plantPart', 'plantSubPart', 'plantForm', 'preparation', 'ph', 'ohc', 'dsg', 'fc', 'fs', 'bd', 'whc', 'lgc', 'moisture']
+  headerKeyList: [
+    'sampleNo',
+    'plantPart',
+    'plantSubPart',
+    'plantForm',
+    'preparation',
+    'ph',
+    'ohc',
+    'dsg',
+    'fc',
+    'fs',
+    'bd',
+    'whc',
+    'lgc',
+    'moisture',
+  ],
 };
 export const LAB_VALIDATION_TABS: TabPaneSettings = [
   {
@@ -515,7 +529,7 @@ export const LAB_VALIDATION_TABS: TabPaneSettings = [
     ID: 'moisture',
     LABELS: ['Moisture %'],
     COMPONENT: MoistureForm,
-  }
+  },
 ];
 
 // Additive Settings
