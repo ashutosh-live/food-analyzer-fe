@@ -16,6 +16,7 @@ import {
 } from '../../slices/additiveDetail';
 import ReplacementGroupLogsComp from './ReplacementGroupLogs';
 import ReplacementGroupProperties from './ReplacementGroupProperties';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
 
 interface ReplacementGroupsProp {
   additiveId: number;
@@ -71,20 +72,26 @@ const ReplacementGroups = ({
   };
 
   const handleConfirmModal = () => {
-    setShowConfirmModel(false);
-    dispatch(
-      deleteAdditivePlantReplacementGroup(additiveId, groupId, () => {
-        dispatch(getReplacementGroupGridData(additiveId));
-        setGroupId(0);
-      })
-    );
+
+
+    (async () => {
+      dispatch(showOverlay());
+      await setShowConfirmModel(false);
+      await dispatch(
+        deleteAdditivePlantReplacementGroup(additiveId, groupId, () => {
+          dispatch(getReplacementGroupGridData(additiveId));
+          setGroupId(0);
+        })
+      );
+      await dispatch(hideOverlay());
+    })();
+
+    
   };
   const handleRowProperties = (rowItem: GridRow) => {
-    console.log('I');
     setIsShowAddProperties(true);
     setGroupId(+rowItem.id);
   };
-  console.log(isShowAddProperties);
   return (
     <div className="row">
       <div className="plantsParts-container">

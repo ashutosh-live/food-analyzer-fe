@@ -4,6 +4,8 @@ import { LookUp } from '../../utils/types';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { useEffect } from 'react';
 import { getAdditiveReplacementTags } from '../../slices/additiveDetail';
+import Overlay from '../Overlay';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
 interface ReplacementTaggingProp {
   showReplacementTagging: boolean;
   additiveId: number;
@@ -34,31 +36,34 @@ const ReplacementTagging = ({
   );
   const dispatch = useAppDispatch();
   useEffect(() => {
-    if (additiveId > 0 && additiveReplacementId > 0) {
-      dispatch(
-        getAdditiveReplacementTags(
-          additiveId,
-          additiveReplacementId,
-          (replacementTagDt: any) => {
-            console.log(replacementTagDt);
-            replacementTagDt.productCategory &&
-              replacementTagDt.productCategory.length > 0 &&
-              setSelectedProductCategory(
-                productCategoryLookUp.filter((obj) =>
-                  replacementTagDt.productCategory.includes(obj.value)
-                )
-              );
-            replacementTagDt.foodCategory &&
-              replacementTagDt.foodCategory.length > 0 &&
-              setSelectedFoodCategory(
-                foodCategoryLookUp.filter((obj) =>
-                  replacementTagDt.foodCategory.includes(obj.value)
-                )
-              );
-          }
-        )
-      );
-    }
+    (async () => {
+      dispatch(showOverlay());
+      if (additiveId > 0 && additiveReplacementId > 0) {
+        await dispatch(
+          getAdditiveReplacementTags(
+            additiveId,
+            additiveReplacementId,
+            (replacementTagDt: any) => {
+              replacementTagDt.productCategory &&
+                replacementTagDt.productCategory.length > 0 &&
+                setSelectedProductCategory(
+                  productCategoryLookUp.filter((obj) =>
+                    replacementTagDt.productCategory.includes(obj.value)
+                  )
+                );
+              replacementTagDt.foodCategory &&
+                replacementTagDt.foodCategory.length > 0 &&
+                setSelectedFoodCategory(
+                  foodCategoryLookUp.filter((obj) =>
+                    replacementTagDt.foodCategory.includes(obj.value)
+                  )
+                );
+            }
+          )
+        );
+      }
+      await dispatch(hideOverlay());
+    })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveReplacementId]);
 
@@ -72,8 +77,6 @@ const ReplacementTagging = ({
       setSelectedProductCategory(selectedOption);
     }
   };
-  console.log(selectedProductCategory);
-  console.log(selectedFoodCategory);
   return (
     <>
       <Modal
@@ -127,6 +130,7 @@ const ReplacementTagging = ({
             Done
           </Button>
         </Modal.Footer>
+        <Overlay />
       </Modal>
     </>
   );

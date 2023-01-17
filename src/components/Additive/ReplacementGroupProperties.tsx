@@ -6,11 +6,13 @@ import {
   getReplacementGroupPropsValues,
   updateReplacementGroupPropsValues,
 } from '../../slices/additiveDetail';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import { PROP_MSG } from '../../utils/messages';
 import { REPLACEMENT_FUNCTIONALITY_PROPERTIES } from '../../utils/replacementGroupProperties';
 import { SERVICE_STATUS } from '../../utils/types';
 import { validateProperty } from '../../utils/validation';
 import ImageLoader from '../ImageLoader';
+import Overlay from '../Overlay';
 type Props = {
   title: string;
   groupId: number;
@@ -39,8 +41,13 @@ const ReplacementGroupProperties = ({
   });
   useEffect(() => {
     if (groupId > 0) {
-      dispatch(getReplacementGroupPropsValues(groupId, functionality));
+      (async () => {
+        dispatch(showOverlay());
+        await dispatch(getReplacementGroupPropsValues(groupId, functionality));
+        await dispatch(hideOverlay());
+      })();
     }
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [groupId]);
 
@@ -204,6 +211,7 @@ const ReplacementGroupProperties = ({
             </ul>
           </div>
         </Modal.Body>
+        <Overlay />
       </Modal>
     </>
   );

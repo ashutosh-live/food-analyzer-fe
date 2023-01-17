@@ -21,6 +21,7 @@ import ImageLoader from '../ImageLoader';
 import _ from 'underscore';
 import { Link } from 'react-router-dom';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
+import Overlay from '../Overlay';
 
 interface ReplacementGroupLogsProp {
   isShowAddLog: boolean;
@@ -111,15 +112,14 @@ export const ReplacementGroupLogs = ({
     setDefaultState(replacementGroupLogData)
   );
   useEffect(() => {
-    dispatch(showOverlay());
     (async () => {
-      setState(setDefaultState(replacementGroupLogData));
+      dispatch(showOverlay());
+      await setState(setDefaultState(replacementGroupLogData));
       await setState((prevProps) => ({
         ...prevProps,
         additiveId: additiveId,
         additiveReplacementGroupId: +currentEditGroup.id,
       }));
-      console.log(replacementGroupLogData.isApproved);
       if (replacementGroupLogData.isApproved == 1) {
         setGroupStatus(replacementGroupLogData.isApproved);
         setGroupStatusTitle('Disapprove');
@@ -324,6 +324,7 @@ export const ReplacementGroupLogs = ({
   const handleSubmit = async (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
     if (!checkValidationError()) {
+      dispatch(showOverlay());
       const { replacementGroupLogId, existingDocumentDeletedIds } = state;
       const formData = new FormData();
       formData.append(`tags`, state.tags.join(','));
@@ -376,6 +377,7 @@ export const ReplacementGroupLogs = ({
           ));
       }
       await setState((prevState) => ({ ...prevState, loading: false }));
+      await dispatch(hideOverlay());
     }
   };
   const handleApprove = () => {
@@ -711,6 +713,7 @@ export const ReplacementGroupLogs = ({
             </Button>
           </Modal.Footer>
         )}
+        <Overlay />
       </Modal>
     </>
   );

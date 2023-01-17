@@ -11,6 +11,7 @@ import { useState } from 'react';
 import ConfirmModal from '../ConfirmModal';
 import ReplacementTagging from './ReplacementTagging';
 import { LookUp } from '../../utils/types';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
 
 interface PriorReplacementsProps {
   additiveId: number;
@@ -45,12 +46,16 @@ const PriorReplacements = ({
     setAdditiveReplacementId(+rowItem.id);
   };
   const handleConfirmModal = () => {
-    setShowConfirmModel(false);
-    dispatch(
-      deleteAdditivePlantReplacement(additiveReplacementId, () => {
-        dispatch(getReplacementGridData(additiveId));
-      })
-    );
+    (async () => {
+      dispatch(showOverlay());
+      await setShowConfirmModel(false);
+      await dispatch(
+        deleteAdditivePlantReplacement(additiveReplacementId, () => {
+          dispatch(getReplacementGridData(additiveId));
+        })
+      );
+      await dispatch(hideOverlay());
+    })();
   };
   const handleCancelModal = () => {
     setShowConfirmModel(false);
@@ -62,30 +67,6 @@ const PriorReplacements = ({
     setSelectedFoodCategory([]);
     setAdditiveReplacementId(+rowItem.id);
     setShowReplacementTagging(true);
-    // dispatch(
-    //   getAdditiveReplacementTags(
-    //     additiveId,
-    //     additiveReplacementId,
-    //     (replacementTagDt: any) => {
-    //       console.log(replacementTagDt);
-    //       setShowReplacementTagging(true);
-    //       replacementTagDt.productCategory &&
-    //         replacementTagDt.productCategory.length > 0 &&
-    //         setSelectedProductCategory(
-    //           productCategoryLookUp.filter((obj) =>
-    //             replacementTagDt.productCategory.includes(obj.value)
-    //           )
-    //         );
-    //       replacementTagDt.foodCategory &&
-    //         replacementTagDt.foodCategory.length > 0 &&
-    //         setSelectedFoodCategory(
-    //           foodCategoryLookUp.filter((obj) =>
-    //             replacementTagDt.foodCategory.includes(obj.value)
-    //           )
-    //         );
-    //     }
-    //   )
-    // );
   };
   const handleDoneModal = () => {
     dispatch(
@@ -100,7 +81,6 @@ const PriorReplacements = ({
       )
     );
   };
-  console.log(selectedFoodCategory);
   return (
     <>
       <div className="subHeading">
