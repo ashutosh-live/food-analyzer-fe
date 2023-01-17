@@ -6,9 +6,11 @@ import {
   createReplacementGroup,
   updateReplacementGroup,
 } from '../../slices/additiveDetail';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import { toastNotifyError } from '../../slices/toast';
 import { GridRow } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
+import Overlay from '../Overlay';
 type Props = {
   title: string;
   additiveId: number;
@@ -69,7 +71,6 @@ const AddReplacementGroup = (props: Props) => {
   const dispatch = useAppDispatch();
   const {
     isShowAddReplacement,
-    title,
     additiveId,
     currentEditGroup,
     handleCancel,
@@ -157,57 +158,55 @@ const AddReplacementGroup = (props: Props) => {
   };
 
   const handleSubmit = () => {
-    console.log(
-      replacementGroupData.groupName &&
+    (async () => {
+      dispatch(showOverlay());
+      if (
+        replacementGroupData.groupName &&
         replacementGroupData.groupName != '' &&
         replacementGroupData.groupName != null &&
         replacementGroupData.groupData &&
-        replacementGroupData.groupData.length > 0
-    );
-    if (
-      replacementGroupData.groupName &&
-      replacementGroupData.groupName != '' &&
-      replacementGroupData.groupName != null &&
-      replacementGroupData.groupData &&
-      Object.keys(replacementGroupData.groupData).length > 0
-    ) {
-      const updatedData = {
-        ...replacementGroupData,
-        ['additiveId']: additiveId,
-        ['functionalityId']: functionality,
-      };
-      setReplacementGroupData(updatedData);
-      currentEditGroup && currentEditGroup.id
-        ? dispatch(
-            updateReplacementGroup(
-              additiveId,
-              +currentEditGroup.id,
-              updatedData,
-              handleCancel
+        Object.keys(replacementGroupData.groupData).length > 0
+      ) {
+        const updatedData = {
+          ...replacementGroupData,
+          ['additiveId']: additiveId,
+          ['functionalityId']: functionality,
+        };
+        setReplacementGroupData(updatedData);
+        currentEditGroup && currentEditGroup.id
+          ? await dispatch(
+              updateReplacementGroup(
+                additiveId,
+                +currentEditGroup.id,
+                updatedData,
+                handleCancel
+              )
             )
-          )
-        : dispatch(
-            createReplacementGroup(additiveId, updatedData, handleCancel)
-          );
-    } else {
-      if (
-        !replacementGroupData.groupName ||
-        replacementGroupData.groupName == '' ||
-        replacementGroupData.groupName == null
-      ) {
-        setErrorMessage('Group Name is required');
-      } else if (
-        !replacementGroupData ||
-        !replacementGroupData.groupData ||
-        (replacementGroupData &&
-          replacementGroupData.groupData &&
-          Object.keys(replacementGroupData.groupData).length === 0) ||
-        (replacementGroupData.groupData &&
-          replacementGroupData.groupData.length == 0)
-      ) {
-        dispatch(toastNotifyError('Please select the plant to create group'));
+          : await dispatch(
+              createReplacementGroup(additiveId, updatedData, handleCancel)
+            );
+        await dispatch(hideOverlay());
+      } else {
+        if (
+          !replacementGroupData.groupName ||
+          replacementGroupData.groupName == '' ||
+          replacementGroupData.groupName == null
+        ) {
+          setErrorMessage('Group Name is required');
+        } else if (
+          !replacementGroupData ||
+          !replacementGroupData.groupData ||
+          (replacementGroupData &&
+            replacementGroupData.groupData &&
+            Object.keys(replacementGroupData.groupData).length === 0) ||
+          (replacementGroupData.groupData &&
+            replacementGroupData.groupData.length == 0)
+        ) {
+          dispatch(toastNotifyError('Please select the plant to create group'));
+        }
+        await dispatch(hideOverlay());
       }
-    }
+    })();
   };
   return (
     <>
@@ -375,6 +374,7 @@ const AddReplacementGroup = (props: Props) => {
             Submit
           </Button>
         </Modal.Footer>
+        <Overlay />
       </Modal>
     </>
   );
