@@ -25,7 +25,7 @@ const ConfirmModal = ({
         <Modal.Header closeButton></Modal.Header>
         <Modal.Body>
           <div className="modal-messages">
-            <label>
+            <label htmlFor="alert-icon">
               <ImageLoader name="alert-icon.png" />
             </label>
             <span>{message}</span>

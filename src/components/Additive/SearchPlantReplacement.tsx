@@ -3,7 +3,7 @@ import PlantProperties from '../Plant/PlantProperties';
 import { Link } from 'react-router-dom';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import { GridRow } from '../../utils/types';
+import { GridRow, LookUp } from '../../utils/types';
 import DataGrid from '../DataGrid';
 import { PLANT_FUNCTIONALITY_GRID_SETTINGS } from '../../utils/constants';
 import {
@@ -11,7 +11,11 @@ import {
   getReplacementGridData,
   getPlantExtractionsByPlantPart,
   getPlantFunctionalitiesByFunctionality,
+  getFoodCategoriesLookUp,
+  getProductCategoriesLookUp,
+  searchPlantsReplacementSuggestion,
 } from '../../slices/additiveDetail';
+import ReplacementTagging from './ReplacementTagging';
 
 interface SearchPlantReplacementProps {
   additiveId: number;
@@ -24,6 +28,7 @@ interface SearchPlantReplacementProps {
   setSelectedValue: (inputText: string) => void;
   setExtractionID: (extractionID: number) => void;
   setPlantFunctionalityId: (plantFunctionalityId: number) => void;
+  additivePlantReplacementTagging: number;
 }
 const SearchPlantReplacement = ({
   additiveId,
@@ -36,18 +41,31 @@ const SearchPlantReplacement = ({
   setSelectedValue,
   setExtractionID,
   setPlantFunctionalityId,
+  additivePlantReplacementTagging,
 }: SearchPlantReplacementProps) => {
   const dispatch = useAppDispatch();
   const [activeRowId, setActiveRowId] = useState('');
+  const [showReplacementTagging, setShowReplacementTagging] = useState(false);
+  const [selectedFoodCategory, setSelectedFoodCategory] = useState<LookUp[]>(
+    []
+  );
+  const [selectedProductCategory, setSelectedProductCategory] = useState<
+    LookUp[]
+  >([]);
 
   useEffect(() => {
     dispatch(getPlantFunctionalitiesByFunctionality(plantId, functionality));
+    dispatch(getProductCategoriesLookUp());
+    dispatch(getFoodCategoriesLookUp());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
 
-  const { plantFunctionalities, plantExtractions } = useAppSelector(
-    (state) => state.additiveDetail
-  );
+  const {
+    plantFunctionalities,
+    plantExtractions,
+    productCategoryLookUp,
+    foodCategoryLookUp,
+  } = useAppSelector((state) => state.additiveDetail);
 
   const handleSelectedRows = (rowItem: GridRow) => {
     const plantPart: any = rowItem.data?.plantPart?.value;
@@ -63,17 +81,41 @@ const SearchPlantReplacement = ({
   //   setPlantFunctionalityId(+rowItem.id);
   //   dispatch(getPlantExtractionsByPlantPart(plantId, +plantPart));
   // };
-
+  const handleCancelModal = () => {
+    setShowReplacementTagging(false);
+    setSelectedProductCategory([]);
+    setSelectedFoodCategory([]);
+    saveAdditivePlantReplacement();
+  };
+  const handleDoneModal = () => {
+    setShowReplacementTagging(false);
+    saveAdditivePlantReplacement();
+  };
   const handleAddReplacement = () => {
+    if (additivePlantReplacementTagging > 0) {
+      setShowReplacementTagging(!showReplacementTagging);
+    } else {
+      saveAdditivePlantReplacement();
+    }
+  };
+  const saveAdditivePlantReplacement = () => {
     if (additiveId && plantFunctionalityId && extractionID) {
       dispatch(
-        addReplacement(additiveId, plantFunctionalityId, extractionID, () => {
-          dispatch(getReplacementGridData(additiveId));
-          setPlantId(0);
-          setSelectedValue('');
-          setExtractionID(0);
-          setPlantFunctionalityId(0);
-        })
+        addReplacement(
+          additiveId,
+          plantFunctionalityId,
+          extractionID,
+          selectedFoodCategory,
+          selectedProductCategory,
+          () => {
+            dispatch(getReplacementGridData(additiveId));
+            dispatch(searchPlantsReplacementSuggestion(additiveId, {}));
+            setPlantId(0);
+            setSelectedValue('');
+            setExtractionID(0);
+            setPlantFunctionalityId(0);
+          }
+        )
       );
     }
   };
@@ -187,6 +229,19 @@ const SearchPlantReplacement = ({
             </ul>
           </div>
         </div>
+      )}
+      {showReplacementTagging && (
+        <ReplacementTagging
+          showReplacementTagging={showReplacementTagging}
+          additiveId={additiveId}
+          additiveReplacementId={0}
+          productCategoryLookUp={productCategoryLookUp}
+          foodCategoryLookUp={foodCategoryLookUp}
+          handleDoneModal={handleDoneModal}
+          handleCancel={handleCancelModal}
+          setSelectedFoodCategory={setSelectedFoodCategory}
+          setSelectedProductCategory={setSelectedProductCategory}
+        />
       )}
     </div>
   );
