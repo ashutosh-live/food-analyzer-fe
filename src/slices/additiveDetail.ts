@@ -1091,5 +1091,11 @@ export const updateReplacementGroupPropsValues =
       callback();
     }
   };
+export const setDefaultStateForProperties =
+  () => async (dispatch: AppDispatch) => {
+    dispatch(getReplacementGroupPropsValueSucceeded({}));
+    dispatch(getReplacementTagSucceeded({}));
+    dispatch(getReplacementGroupLogSucceeded({}));
+  };
 
 export default additiveDetailSlice.reducer;

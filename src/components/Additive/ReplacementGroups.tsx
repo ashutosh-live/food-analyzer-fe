@@ -12,6 +12,7 @@ import {
   getReplacementGroupGridData,
   getReplacementGroupLogData,
   getReplacementGroupLogTagsData,
+  setDefaultStateForProperties,
 } from '../../slices/additiveDetail';
 import ReplacementGroupLogsComp from './ReplacementGroupLogs';
 import ReplacementGroupProperties from './ReplacementGroupProperties';
@@ -49,6 +50,7 @@ const ReplacementGroups = ({
     setShowConfirmModel(false);
     setIsShowAddLog(false);
     setIsShowAddProperties(false);
+    dispatch(setDefaultStateForProperties());
   };
 
   const handleRowPlus = (rowItem: GridRow) => {

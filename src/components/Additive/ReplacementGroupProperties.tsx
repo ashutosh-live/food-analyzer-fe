@@ -28,12 +28,8 @@ const ReplacementGroupProperties = ({
 }: Props) => {
   const dispatch = useAppDispatch();
 
-  const {
-    replacementGroupProps,
-    updateReplacementGroupPropertyStatus,
-    additiveFunctionalityName,
-    additiveFunctionality,
-  } = useAppSelector((state) => state.additiveDetail);
+  const { replacementGroupProps, updateReplacementGroupPropertyStatus } =
+    useAppSelector((state) => state.additiveDetail);
 
   const [activeTabPropId, setActiveTabPropId] = useState('');
   const [changeValue, setChangeValue] = useState(false);
@@ -179,6 +175,16 @@ const ReplacementGroupProperties = ({
                           </span>
                         )}
                         {obj.Type === 'textarea' && (
+                          <textarea
+                            key={obj.ID}
+                            name={obj.DbName}
+                            value={propsValues[obj.ID] || ''}
+                            onChange={(e) => handleChange(e, obj.ID, obj.Type)}
+                            onBlur={() => handleBlur(obj.ID, obj.DbName)}
+                            readOnly={obj.ReadOnly}
+                          ></textarea>
+                        )}
+                        {obj.Type === 'text' && (
                           <textarea
                             key={obj.ID}
                             name={obj.DbName}
