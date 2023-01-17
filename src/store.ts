@@ -27,6 +27,7 @@ import supplierReducer from './slices/suppliers';
 const persistConfig = {
   key: 'root',
   storage,
+  whitelist: ['auth'],
 };
 
 const appReducer = combineReducers({
@@ -40,7 +41,7 @@ const appReducer = combineReducers({
   additiveDetail: additiveDetail,
   overlay: overlayReducer,
   user: userReducer,
-  suppliers:supplierReducer
+  suppliers: supplierReducer,
 });
 
 const rootReducer = (state: any, action: AnyAction) => {

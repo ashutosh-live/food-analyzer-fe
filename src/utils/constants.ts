@@ -591,6 +591,11 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       type: GRID_FILTER_TYPE.SEARCH,
     },
     {
+      id: 'enumber',
+      label: 'Enumber',
+      type: GRID_FILTER_TYPE.SEARCH,
+    },
+    {
       id: 'productCategory',
       label: 'Product Category',
       type: GRID_FILTER_TYPE.SELECT,
@@ -649,6 +654,10 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       label: 'Additive Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    enumber: {
+      label: 'enumber',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
     productCategory: {
       label: 'Product Category',
       columnType: GRID_COLUMN_TYPE.TEXT,
@@ -695,6 +704,7 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
   },
   headerKeyList: [
     'additiveName',
+    'enumber',
     'productCategory',
     'foodCategory',
     'function',
@@ -1214,3 +1224,18 @@ export const ADDITIVE_SUGGESION_FILTERS = [
     label: 'Melting Freezing Point (degree C)',
   },
 ];
+export const ADDITIVE_REPLACEMENT_GROUPS_SETTING: GridSettings = {
+  dataGridID: 'additive-replacement-groups-grid',
+  dataGridClass: 'additive-replacement-groups-grid',
+  gridHeaderMap: {
+    group: {
+      label: 'Group Name',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    replacement: {
+      label: 'Replacements',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+  },
+  headerKeyList: ['group', 'replacement'],
+};

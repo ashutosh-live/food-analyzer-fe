@@ -9,6 +9,10 @@ import {
   getTabPropsValues,
   getLanguagesLookUp,
   searchPlantsReplacementSuggestion,
+  getReplacementGroupGridData,
+  getProductCategoriesLookUp,
+  getFoodCategoriesLookUp,
+  getFoodAnayserSettings,
 } from '../../slices/additiveDetail';
 import PlantReplacement from './PlantReplacement';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
@@ -16,6 +20,7 @@ import AdditiveSynonyms from './AdditiveSynonyms';
 import AdditiveLog from './AdditiveLog';
 import { ADDITIVE_LOG_PERMISSION } from '../../utils/constants';
 import PriorReplacements from './PriorReplacements';
+import ReplacementGroups from './ReplacementGroups';
 
 const AdditiveWrapper = () => {
   const dispatch = useAppDispatch();
@@ -26,17 +31,24 @@ const AdditiveWrapper = () => {
       dispatch(getTabPropsValues('additiveDetail', additiveId));
       await dispatch(getSynonyms(additiveId));
       await dispatch(getReplacementGridData(additiveId));
-      await dispatch(searchPlantsReplacementSuggestion(additiveId));
+      await dispatch(searchPlantsReplacementSuggestion(additiveId, {}));
+      await dispatch(getReplacementGroupGridData(additiveId));
       dispatch(hideOverlay());
       dispatch(getLanguagesLookUp());
+      dispatch(getProductCategoriesLookUp());
+      dispatch(getFoodCategoriesLookUp());
+      dispatch(getFoodAnayserSettings());
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);
-  const { additiveFunctionality } = useAppSelector(
+  const { additiveFunctionality, projectSettings } = useAppSelector(
     (state) => state.additiveDetail
   );
   const authRoles = useAppSelector((state) => state.auth.authRolesLabel);
-
+  const additivePlantReplacementTagging = projectSettings.filter(
+    (obj: any) =>
+      obj.flag_name == 'additivePlantReplacementGrouping' && obj.flag_value == 1
+  ).length;
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
@@ -45,8 +57,23 @@ const AdditiveWrapper = () => {
         <PlantReplacement
           additiveId={additiveId}
           functionality={additiveFunctionality}
+          additivePlantReplacementTagging={additivePlantReplacementTagging}
         />
-        <PriorReplacements />
+        <PriorReplacements
+          additiveId={additiveId}
+          additivePlantReplacementTagging={additivePlantReplacementTagging}
+        />
+        {projectSettings.filter(
+          (obj: any) =>
+            obj.flag_name == 'additivePlantReplacementGrouping' &&
+            obj.flag_value == 1
+        ).length > 0 && (
+          <ReplacementGroups
+            additiveId={additiveId}
+            functionality={additiveFunctionality}
+          />
+        )}
+
         {ADDITIVE_LOG_PERMISSION.some((v) => authRoles?.includes(v)) && (
           <AdditiveLog additiveId={additiveId} />
         )}

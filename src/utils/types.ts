@@ -221,16 +221,21 @@ export type CreatePlantTask = {
 };
 
 export type AdditiveData = {
+  additiveId: number;
   additiveName: string;
-  productCategory: string;
-  foodCategory: string;
-  functionality: string;
+  productCategoryId: number;
+  productCategoryName: string;
+  foodCategoryId: number;
+  foodCategoryName: string;
+  functionalityId: number;
+  functionalityName: string;
   eNumber?: number;
   synonyms?: string;
   maxLevel?: string;
   comments?: string;
   remarks?: string;
 };
+
 export type CreateAdditiveTask = {
   dueDate?: Date | number;
   assignedTo?: number | string;
@@ -488,4 +493,68 @@ export type LabSampleValidationApiResponseType = {
     preparation: any;
     supplier: any;
   };
+};
+export type ReplacementData = {
+  groupName: string;
+  groupData: GroupData[];
+  replacement: string;
+  additiveId: string;
+  functionalityId: number;
+};
+export type GroupData = {
+  checked: boolean;
+  percent: number;
+  extractionId: number;
+};
+export type ReplacementGroupLog = {
+  id: number | string;
+  editForm: boolean;
+  loading: boolean;
+  commentError: string;
+  commentState: string;
+  additiveId: number | string;
+  additiveReplacementGroupId: number | string;
+  replacementGroupLogId: number | string;
+  comment: string;
+  tags: string[];
+  newDocuments: File[];
+  existingDocuments: ReplacementGroupLogsFiles[];
+  existingDocumentDeletedIds: number[];
+  documentsError: string;
+  additiveReplacementGroupLogsFiles: ReplacementGroupLogsFiles[];
+  additiveReplacementGroupLogsTags: ReplacementGroupLogsTags[];
+  isApproved: number;
+};
+
+export type ReplacementGroupLogsFiles = {
+  id: number;
+  replacementGroupLogId: number;
+  file: string;
+};
+
+export type ReplacementGroupLogsTags = {
+  id: number;
+  replacementGroupLogId: number;
+  tag: string;
+};
+export interface ReactMultiSelectInterface {
+  target: {
+    name: string | null;
+    value: string[];
+  };
+}
+export type UploadedDocumentViewPropInterface = {
+  existingDocuments: ReplacementGroupLogsFiles[] | null;
+  newDocuments?: File[];
+  removeDocument: (key: number, newDocument?: boolean) => void;
+  disabled: boolean;
+  deletedIds?: number[];
+};
+
+export type ReplacementTagData = {
+  additiveId: number;
+  plantFunctionalityId: number;
+  plantExtractionId: number;
+  productCategory: number[];
+  foodCategory: number[];
 };
