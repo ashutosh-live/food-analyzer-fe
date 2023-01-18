@@ -212,14 +212,15 @@ const ReplacementGroupProperties = ({
                           ></textarea>
                         )}
                         {obj.Type === 'text' && (
-                          <textarea
+                          <input
+                            type="text"
                             key={obj.ID}
                             name={obj.DbName}
                             value={propsValues[obj.ID] || ''}
                             onChange={(e) => handleChange(e, obj.ID, obj.Type)}
                             onBlur={() => handleBlur(obj.ID, obj.DbName)}
                             readOnly={obj.ReadOnly}
-                          ></textarea>
+                          />
                         )}
                       </li>
                     );
