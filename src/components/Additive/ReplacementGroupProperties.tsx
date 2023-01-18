@@ -7,7 +7,6 @@ import {
   updateReplacementGroupPropsValues,
 } from '../../slices/additiveDetail';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
-import { RECORD_NOT_FOUND } from '../../utils/constants';
 import { PROP_MSG } from '../../utils/messages';
 import { REPLACEMENT_FUNCTIONALITY_PROPERTIES } from '../../utils/replacementGroupProperties';
 import { SERVICE_STATUS } from '../../utils/types';
@@ -31,8 +30,12 @@ const ReplacementGroupProperties = ({
 }: Props) => {
   const dispatch = useAppDispatch();
 
-  const { replacementGroupProps, updateReplacementGroupPropertyStatus, errorMsg } =
-    useAppSelector((state) => state.additiveDetail);
+  const {
+    replacementGroupProps,
+    updateReplacementGroupPropertyStatus,
+    errorMsg,
+    additiveFunctionalityName,
+  } = useAppSelector((state) => state.additiveDetail);
 
   const [activeTabPropId, setActiveTabPropId] = useState('');
   const [changeValue, setChangeValue] = useState(false);
@@ -41,10 +44,16 @@ const ReplacementGroupProperties = ({
     ...(replacementGroupProps || {}),
   });
   useEffect(() => {
-    if (groupId > 0) {
+    if (groupId > 0 && additiveFunctionalityName != '' && functionality > 0) {
       (async () => {
         dispatch(showOverlay());
-        await dispatch(getReplacementGroupPropsValues(groupId, functionality));
+        await dispatch(
+          getReplacementGroupPropsValues(
+            groupId,
+            functionality,
+            additiveFunctionalityName.trim().toLowerCase()
+          )
+        );
         await dispatch(hideOverlay());
       })();
     }
@@ -93,7 +102,13 @@ const ReplacementGroupProperties = ({
           DbName,
           propsValues[ID],
           () => {
-            dispatch(getReplacementGroupPropsValues(groupId, functionality));
+            dispatch(
+              getReplacementGroupPropsValues(
+                groupId,
+                functionality,
+                additiveFunctionalityName.trim().toLowerCase()
+              )
+            );
           }
         )
       );
@@ -118,7 +133,11 @@ const ReplacementGroupProperties = ({
             <ul className="tabsListing">
               {errorMsg !== 'Record Not Found' ? (
                 REPLACEMENT_FUNCTIONALITY_PROPERTIES.map((obj, key) => {
-                  if (obj.Functionality.includes(functionality)) {
+                  if (
+                    obj.FunctionalityName.includes(
+                      additiveFunctionalityName.trim().toLowerCase()
+                    )
+                  ) {
                     return (
                       <li key={key}>
                         <label>
