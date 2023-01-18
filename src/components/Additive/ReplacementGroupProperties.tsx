@@ -102,7 +102,13 @@ const ReplacementGroupProperties = ({
           DbName,
           propsValues[ID],
           () => {
-            dispatch(getReplacementGroupPropsValues(groupId, functionality));
+            dispatch(
+              getReplacementGroupPropsValues(
+                groupId,
+                functionality,
+                additiveFunctionalityName.trim().toLowerCase()
+              )
+            );
           }
         )
       );
