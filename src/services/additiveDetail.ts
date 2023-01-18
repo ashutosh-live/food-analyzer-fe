@@ -694,12 +694,16 @@ export const getProjectSettingData = () =>
 
 export const getReplacementGroupProperties = (
   additiveReplacementGroupId: number,
-  functionality: number
+  functionality: number,
+  functionalityName: string
 ) =>
   fetcher(
     `/additives/replacement-group-properties/${additiveReplacementGroupId}/${functionality}`,
     {
-      method: 'GET',
+      method: 'POST',
+      body: JSON.stringify({
+        functionalityName: functionalityName,
+      }),
     }
   )
     .then((response) => response.json())
