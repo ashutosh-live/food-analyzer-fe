@@ -28,7 +28,7 @@ export const REPLACEMENT_FUNCTIONALITY_PROPERTIES = [
     DbName: 'water_holding_capacity',
     Label: 'Water Holding Capacity',
     Type: 'decimalNegativePositive',
-    Unit: '',
+    Unit: '%',
     ReadOnly: false,
     Required: false,
   },
