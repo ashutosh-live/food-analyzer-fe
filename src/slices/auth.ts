@@ -147,7 +147,6 @@ export const getUpdatedAuthProfile =
       dispatch(getUpdatedAuthProfileSucceded(response.data));
     }
   };
-
 // Other code such as selectors can use the imported `RootState` type
 export const selectAuthStatus = (state: RootState) => state.auth.status;
 

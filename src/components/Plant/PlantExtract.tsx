@@ -210,7 +210,6 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
     valueChange && setShowConfirmModel(true);
     !valueChange && handleToggle();
   };
-  //console.log(plantFormsLookUp);
   return (
     <>
       <div className="row" ref={extractRef}>

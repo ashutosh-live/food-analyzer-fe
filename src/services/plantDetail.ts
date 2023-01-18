@@ -42,8 +42,6 @@ export const getPlantExtractions = (plantId: number) =>
   })
     .then((response) => response.json())
     .then((data) => {
-      console.log(`/plants/get-plant-extraction/${plantId}`, data);
-
       return data;
     })
     .catch((error) => {

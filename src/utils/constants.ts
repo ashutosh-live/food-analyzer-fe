@@ -22,7 +22,7 @@ import PlantPropertiesForm from '../components/Plant/PlantPropertiesForm';
 import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesForm';
 import PlantDetail from '../components/Plant/PlantDetail';
 
-import PhForm from "../modules/labValidation/components/PhForm";
+import PhForm from '../modules/labValidation/components/PhForm';
 import BulkDensityForm from '../modules/labValidation/components/BulkDensityForm';
 import WhcForm from '../modules/labValidation/components/WhcForm';
 import OhcForm from '../modules/labValidation/components/OhcForm';
@@ -47,6 +47,7 @@ export const ROLES = {
   foodScientist: 'food scientist',
   user: 'user',
 };
+export const RECORD_NOT_FOUND = 'Record not found';
 export const TASK_STATUS = {
   Unassigned: 1,
   Research_Pending: 2,
@@ -428,42 +429,57 @@ export const SAMPLES_GRID_SETTINGS: GridSettings = {
     },
     ph: {
       label: 'pH',
-      columnType: GRID_COLUMN_TYPE.TEXT
+      columnType: GRID_COLUMN_TYPE.TEXT,
     },
     ohc: {
       label: 'OHC',
-      columnType: GRID_COLUMN_TYPE.TEXT
+      columnType: GRID_COLUMN_TYPE.TEXT,
     },
     dsg: {
       label: 'DSG',
-      columnType: GRID_COLUMN_TYPE.TEXT
+      columnType: GRID_COLUMN_TYPE.TEXT,
     },
     fc: {
       label: 'FC',
-      columnType: GRID_COLUMN_TYPE.TEXT
+      columnType: GRID_COLUMN_TYPE.TEXT,
     },
     fs: {
       label: 'FS',
-      columnType: GRID_COLUMN_TYPE.TEXT
+      columnType: GRID_COLUMN_TYPE.TEXT,
     },
     bd: {
       label: 'BD',
-      columnType: GRID_COLUMN_TYPE.TEXT
+      columnType: GRID_COLUMN_TYPE.TEXT,
     },
     whc: {
       label: 'WHC',
-      columnType: GRID_COLUMN_TYPE.TEXT
+      columnType: GRID_COLUMN_TYPE.TEXT,
     },
     lgc: {
       label: 'LGC',
-      columnType: GRID_COLUMN_TYPE.TEXT
+      columnType: GRID_COLUMN_TYPE.TEXT,
     },
     moisture: {
       label: 'Moisture',
-      columnType: GRID_COLUMN_TYPE.TEXT
-    }
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
   },
-  headerKeyList: ['sampleNo', 'plantPart', 'plantSubPart', 'plantForm', 'preparation', 'ph', 'ohc', 'dsg', 'fc', 'fs', 'bd', 'whc', 'lgc', 'moisture']
+  headerKeyList: [
+    'sampleNo',
+    'plantPart',
+    'plantSubPart',
+    'plantForm',
+    'preparation',
+    'ph',
+    'ohc',
+    'dsg',
+    'fc',
+    'fs',
+    'bd',
+    'whc',
+    'lgc',
+    'moisture',
+  ],
 };
 export const LAB_VALIDATION_TABS: TabPaneSettings = [
   {
@@ -515,7 +531,7 @@ export const LAB_VALIDATION_TABS: TabPaneSettings = [
     ID: 'moisture',
     LABELS: ['Moisture %'],
     COMPONENT: MoistureForm,
-  }
+  },
 ];
 
 // Additive Settings
@@ -577,6 +593,11 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       type: GRID_FILTER_TYPE.SEARCH,
     },
     {
+      id: 'enumber',
+      label: 'Enumber',
+      type: GRID_FILTER_TYPE.SEARCH,
+    },
+    {
       id: 'productCategory',
       label: 'Product Category',
       type: GRID_FILTER_TYPE.SELECT,
@@ -635,6 +656,10 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       label: 'Additive Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    enumber: {
+      label: 'enumber',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
     productCategory: {
       label: 'Product Category',
       columnType: GRID_COLUMN_TYPE.TEXT,
@@ -681,6 +706,7 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
   },
   headerKeyList: [
     'additiveName',
+    'enumber',
     'productCategory',
     'foodCategory',
     'function',
@@ -1200,3 +1226,18 @@ export const ADDITIVE_SUGGESION_FILTERS = [
     label: 'Melting Freezing Point (degree C)',
   },
 ];
+export const ADDITIVE_REPLACEMENT_GROUPS_SETTING: GridSettings = {
+  dataGridID: 'additive-replacement-groups-grid',
+  dataGridClass: 'additive-replacement-groups-grid',
+  gridHeaderMap: {
+    group: {
+      label: 'Group Name',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    replacement: {
+      label: 'Replacements',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+  },
+  headerKeyList: ['group', 'replacement'],
+};
