@@ -81,9 +81,10 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
 
   //Function to upload plant images
   const uploadImage = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const selectedFilesCount = event.currentTarget.files?event.currentTarget.files.length : 0;
-    const existingFilesCount = plantsImages?plantsImages.length : 0;
+    const selectedFilesCount = event.currentTarget.files?.length || 0;
+    const existingFilesCount = plantsImages?.length || 0;
     const requiredFilesCount = PLANT_REQUIRED_IMAGES - existingFilesCount;
+    console.log("imageCount="+existingFilesCount)
     if (selectedFilesCount > requiredFilesCount) {
       dispatch(
         toastNotifyError(`Please select maximum ${requiredFilesCount} images`)
