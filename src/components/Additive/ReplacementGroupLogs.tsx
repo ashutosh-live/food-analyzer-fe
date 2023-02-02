@@ -141,23 +141,26 @@ export const ReplacementGroupLogs = ({
 
   const checkValidationError = () => {
     let comment = state.comment;
-    comment = comment.replace(/\n/g, '');
-    comment = comment.split('<br>').join('');
-    comment = comment.split('&nbsp;').join('');
-    comment = comment.replace(/ style="[^"]*"/g, '');
-    comment = comment.split('<p></p>').join('');
-    comment = comment.split('<div></div>').join('');
-    comment = comment.split('<pre></pre>').join('');
-    comment = comment.split('<div></div>').join('');
-    comment = comment.split('<h1></h1>').join('');
-    comment = comment.split('<h2></h2>').join('');
-    comment = comment.split('<h3></h3>').join('');
-    comment = comment.split('<h4></h4>').join('');
-    comment = comment.split('<h5></h5>').join('');
-    comment = comment.split('<h6></h6>').join('');
-
     let error = false;
-    if (comment.trim().length === 0) {
+    if (comment != '' && comment != undefined) {
+      comment = comment.replace(/\n/g, '');
+      comment = comment.split('<br>').join('');
+      comment = comment.split('&nbsp;').join('');
+      comment = comment.replace(/ style="[^"]*"/g, '');
+      comment = comment.split('<p></p>').join('');
+      comment = comment.split('<div></div>').join('');
+      comment = comment.split('<pre></pre>').join('');
+      comment = comment.split('<div></div>').join('');
+      comment = comment.split('<h1></h1>').join('');
+      comment = comment.split('<h2></h2>').join('');
+      comment = comment.split('<h3></h3>').join('');
+      comment = comment.split('<h4></h4>').join('');
+      comment = comment.split('<h5></h5>').join('');
+      comment = comment.split('<h6></h6>').join('');
+      comment = comment.trim();
+    }
+
+    if (comment == undefined || comment == '') {
       setState((prevState) => ({
         ...prevState,
         commentError: 'comment.required',
