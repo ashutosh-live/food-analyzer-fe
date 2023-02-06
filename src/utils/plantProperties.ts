@@ -156,6 +156,12 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'textarea',
   },
   {
+    ID: 'zetaPotential',
+    DbName: 'zeta_potential',
+    Label: 'Zeta Potential',
+    Type: 'decimalNegativePositive',
+  },
+  {
     ID: 'others',
     DbName: 'others',
     Label: 'Others',
