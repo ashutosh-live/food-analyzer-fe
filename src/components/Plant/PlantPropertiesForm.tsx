@@ -72,6 +72,7 @@ const PlantPropertiesForm = ({
   };
 
   const handleBlur = (ID: string, DbName: string) => {
+    console.log(changeValue, '---', isFieldValidate);
     if (changeValue && isFieldValidate) {
       setChangeValue(false);
       setIsFieldValidate(true);
@@ -146,7 +147,8 @@ const PlantPropertiesForm = ({
               )}
               {(Type === 'number' ||
                 Type === 'decimalNegativePositive' ||
-                Type === 'range') && (
+                Type === 'range' ||
+                Type === 'decimal') && (
                 <span>
                   <input
                     type="text"
@@ -162,11 +164,12 @@ const PlantPropertiesForm = ({
                       {Label}
                       {Type === 'number'
                         ? PROP_MSG.NUMBER
-                        : Type === 'decimalNegativePositive'
+                        : Type === 'decimalNegativePositive' ||
+                          Type === 'decimal'
                         ? PROP_MSG.DECIMAL
                         : Type === 'range'
                         ? PROP_MSG.RANGE
-                        : 'Field is required'}
+                        : ' Field is required'}
                     </p>
                   )}
                 </span>
