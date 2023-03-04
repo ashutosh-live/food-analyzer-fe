@@ -654,7 +654,7 @@ export const updateReplacementTagsData = (
   selectedProductCategory: LookUp[]
 ) =>
   fetcher(
-    `/additives/update-replacement-tags/${additiveId}/${additiveReplacementId}`,
+    `/additiveReplacements/update-replacement-tags/${additiveId}/${additiveReplacementId}`,
     {
       method: 'PUT',
       body: JSON.stringify({
