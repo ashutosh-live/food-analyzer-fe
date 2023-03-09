@@ -380,7 +380,7 @@ export const createReplacementGroup = (
   additiveId: number,
   replacementData: ReplacementData
 ) =>
-  fetcher(`/additives/create-replacement-group/${additiveId}`, {
+  fetcher(`/additiveReplacements/create-replacement-group/${additiveId}`, {
     method: 'POST',
     body: JSON.stringify(replacementData),
   })
@@ -400,7 +400,7 @@ export const updateReplacementGroup = (
   groupId: number,
   replacementData: ReplacementData
 ) =>
-  fetcher(`/additives/update-replacement-group/${additiveId}/${groupId}`, {
+  fetcher(`/additiveReplacements/update-replacement-group/${additiveId}/${groupId}`, {
     method: 'PUT',
     body: JSON.stringify(replacementData),
   })
@@ -419,7 +419,7 @@ export const deleteAdditiveReplacementGroup = (
   additiveId: number | string,
   groupId: number
 ) =>
-  fetcher(`/additives/delete-replacement-group/${additiveId}/${groupId}`, {
+  fetcher(`/additiveReplacements/delete-replacement-group/${additiveId}/${groupId}`, {
     method: 'DELETE',
   })
     .then((response) => response.json())
@@ -439,7 +439,7 @@ export const addReplacementGroupLog = async (
   formData: FormData
 ) =>
   fetcher(
-    `/additives/create-replacement-group-logs/${additiveId}/${replacementGroupId}`,
+    `/additiveReplacements/create-replacement-group-logs/${additiveId}/${replacementGroupId}`,
     {
       method: 'POST',
       headers: {},
@@ -464,7 +464,7 @@ export const updateReplacementGroupLog = async (
   formData: FormData
 ) =>
   fetcher(
-    `/additives/update-replacement-group-logs/${additiveId}/${replacementGroupId}/${replacementGroupLogId}`,
+    `/additiveReplacements/update-replacement-group-logs/${additiveId}/${replacementGroupId}/${replacementGroupLogId}`,
     {
       method: 'POST',
       headers: {},
@@ -487,7 +487,7 @@ export const updateReplacementGroupLog = async (
 //   return { status: true, ...data };
 // };
 export const getReplacementGroups = (additiveId: number) =>
-  fetcher(`/additives/get-additive-replacement-groups/${additiveId}`, {
+  fetcher(`/additiveReplacements/get-additive-replacement-groups/${additiveId}`, {
     method: 'GET',
   })
     .then((response) => response.json())
@@ -551,7 +551,7 @@ export const getFoodCategoriesLookUp = () =>
 // };
 export const getReplacementGroupLog = (additiveId: number, groupId: number) =>
   fetcher(
-    `/additives/additive-replacement-group-log-details/${additiveId}/${groupId}`,
+    `/additiveReplacements/additive-replacement-group-log-details/${additiveId}/${groupId}`,
     {
       method: 'GET',
     }
@@ -574,7 +574,7 @@ export const getReplacementGroupLog = (additiveId: number, groupId: number) =>
 //   return { status: true, ...data };
 // };
 export const getReplacementGroupLogTags = () =>
-  fetcher(`/additives/replacement-group-log-tags`, {
+  fetcher(`/additiveReplacements/replacement-group-log-tags`, {
     method: 'GET',
   })
     .then((response) => response.json())
@@ -596,7 +596,7 @@ export const updateReplacementGroupStatus = (
   isApproved: number
 ) =>
   fetcher(
-    `/additives/update-replacement-group-log-status/${additiveId}/${replacementGroupId}`,
+    `/additiveReplacements/update-replacement-group-log-status/${additiveId}/${replacementGroupId}`,
     {
       method: 'PUT',
       body: JSON.stringify({
@@ -629,7 +629,7 @@ export const getAdditiveReplacementTagData = (
   additiveReplacementId: number
 ) =>
   fetcher(
-    `/additives/get-additive-replacement-tags/${additiveId}/${additiveReplacementId}`,
+    `/additiveReplacements/get-additive-replacement-tags/${additiveId}/${additiveReplacementId}`,
     {
       method: 'GET',
     }
@@ -654,7 +654,7 @@ export const updateReplacementTagsData = (
   selectedProductCategory: LookUp[]
 ) =>
   fetcher(
-    `/additives/update-replacement-tags/${additiveId}/${additiveReplacementId}`,
+    `/additiveReplacements/update-replacement-tags/${additiveId}/${additiveReplacementId}`,
     {
       method: 'PUT',
       body: JSON.stringify({
@@ -694,12 +694,16 @@ export const getProjectSettingData = () =>
 
 export const getReplacementGroupProperties = (
   additiveReplacementGroupId: number,
-  functionality: number
+  functionality: number,
+  functionalityName: string
 ) =>
   fetcher(
-    `/additives/replacement-group-properties/${additiveReplacementGroupId}/${functionality}`,
+    `/additiveReplacements/replacement-group-properties/${additiveReplacementGroupId}/${functionality}`,
     {
-      method: 'GET',
+      method: 'POST',
+      body: JSON.stringify({
+        functionalityName: functionalityName,
+      }),
     }
   )
     .then((response) => response.json())
@@ -722,7 +726,7 @@ export const updateReplacementGroupProperties = (
   propertyValue: string | number
 ) =>
   fetcher(
-    `/additives/update-replacement-group-properties/${additiveReplacementGroupId}/${functionality}`,
+    `/additiveReplacements/update-replacement-group-properties/${additiveReplacementGroupId}/${functionality}`,
     {
       method: 'PUT',
       body: JSON.stringify({

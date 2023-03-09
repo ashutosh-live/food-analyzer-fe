@@ -12,7 +12,7 @@ import {
   getSourceLookUp,
   getPlantExtractions,
   updatePlantStatus,
-  getPlantName,
+  getPlantData,
   updateReworkPending,
   getLabSamplesByPlantId,
   updateIsOriginal,
@@ -57,7 +57,7 @@ const PlantWrapper = () => {
     (async () => {
       dispatch(showOverlay());
       await dispatch(
-        getPlantName(plantId, () => {
+        getPlantData(plantId, () => {
           dispatch(getPlantFunctionalities(plantId));
           dispatch(getPlantExtractions(plantId));
           dispatch(hideOverlay());

@@ -144,7 +144,7 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
   };
 
   if (!plantsData || !plantsData.commonName) return <div />;
-
+  console.log(plantsImages);
   return (
     <>
       <div className="row">
