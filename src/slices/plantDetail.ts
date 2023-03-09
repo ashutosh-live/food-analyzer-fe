@@ -459,7 +459,8 @@ export const getPlantFormsLookUp = () => async (dispatch: AppDispatch) => {
 };
 
 export const getPlantData =
-  (plantId: number) => async (dispatch: AppDispatch) => {
+  (plantId: number, callback: VoidFunction) =>
+  async (dispatch: AppDispatch) => {
     dispatch(getPlantDataInProgress());
     const response = await PlantDetailService.getPlantDetail(plantId);
     if (!response.status) {
@@ -467,16 +468,18 @@ export const getPlantData =
         getPlantDataFailed({ errorMsg: response.code, data: response.message })
       );
     } else {
-      // TODO: After node change, this should be removed
-      const updatedImages = response.data.plantsImages?.map((plantImage) => ({
-        ...plantImage,
-        imageId: plantImage.plantImageId,
-      }));
+      const updatedImages = response.data.plantsImages?.map(
+        (plantImage: any) => ({
+          ...plantImage,
+          imageId: plantImage.plantImageId,
+        })
+      );
       response.data.plantsImages = updatedImages;
       //updating plant Images seprately, so plant state remains same no data lost
       dispatch(getPlantImagesSucceeded(response.data.plantsImages));
       dispatch(getPlantDataSucceeded(response.data));
-      //callback();
+      dispatch(getPlantNameSucceeded(response.data));
+      callback();
     }
   };
 export const getPlantName =
@@ -543,7 +546,7 @@ export const savePlantImages =
       dispatch(uploadPlantImagesFailed(response.message));
     } else {
       // TODO: After node change, this should be removed
-      const updatedImages = response.data?.map((plantImage) => ({
+      const updatedImages = response.data?.map((plantImage: any) => ({
         ...plantImage,
         imageId: plantImage.plantImageId,
       }));
