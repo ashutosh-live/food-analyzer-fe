@@ -1,14 +1,12 @@
-import { fetcher } from '../../../services';
-import { TaskFormData } from '../../../utils/types';
-import { AddLabSampleType, UpdateLabSampleType } from '../types/types';
-
+import { fetcher } from '.';
+import { AddLabSampleType, UpdateLabSampleType } from '../utils/types';
 export const getLabSamplesByPlantId = (plantId: number) =>
   fetcher(`/plants/get-lab-sample/${plantId}`, {
     method: 'POST',
   })
     .then((response) => response.json())
     .then((data) => {
-      return data
+      return data;
     })
     .catch((error) => {
       console.error('Error:', error);
@@ -26,7 +24,7 @@ export const addLabSample = (labSampleData: AddLabSampleType) =>
   })
     .then((response) => response.json())
     .then((data) => {
-      return data
+      return data;
     })
     .catch((error) => {
       console.error('Error:', error);
@@ -44,7 +42,7 @@ export const updateLabSample = (labSampleData: UpdateLabSampleType) =>
   })
     .then((response) => response.json())
     .then((data) => {
-      return data
+      return data;
     })
     .catch((error) => {
       console.error('Error:', error);
