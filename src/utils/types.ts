@@ -400,6 +400,16 @@ export type MoistureType = {
   Oven: string;
 };
 
+export type ESType = {
+  totalVolume: number;
+  waterLayerVolume: number;
+  oilLayerVolume: number;
+  emulsionVolume: number;
+  ES: number;
+  balance: string;
+  mixer: string;
+};
+
 export type ValidationInfoModalDataType = {
   labValidationId: number;
   labSample: LabSampleType;
@@ -413,6 +423,7 @@ export type ValidationInfoModalDataType = {
     bd: BulkDensityType;
     moisture: MoistureType;
     whc: WhcType;
+    es: ESType;
   };
 };
 
@@ -427,6 +438,7 @@ export type LabValidationResponseType = {
   fs: number;
   lgc: number;
   moisture: number;
+  es: number;
   analysis_status: number;
   disposal_status: number;
   created_at: string | undefined;
@@ -443,6 +455,7 @@ export type LabValidationResponseType = {
     bd: BulkDensityType;
     moisture: MoistureType;
     whc: WhcType;
+    es: ESType;
   };
 };
 
@@ -469,6 +482,7 @@ export type LabValidationUpdateType = {
     bd: BulkDensityType;
     moisture: MoistureType;
     whc: WhcType;
+    es: ESType;
   };
 };
 
@@ -486,6 +500,7 @@ export type LabSampleValidationApiResponseType = {
     bd: any;
     moisture: any;
     whc: any;
+    es: any;
     sampleNo: any;
     plantPart: any;
     plantForm: any;

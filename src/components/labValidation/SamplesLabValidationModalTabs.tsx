@@ -24,7 +24,9 @@ import {
   LgcType,
   BulkDensityType,
   DsgType,
+  ESType,
 } from '../../utils/types';
+import EsForm from './EsForm';
 
 interface SamplePropertiesProps {
   validationInfo: ValidationInfoModalDataType;
@@ -45,6 +47,7 @@ const SamplesLabValidationModalTabs = ({
   const [fsEntry, setFsEntry] = useState<FsType>();
   const [whcEntry, setWhcEntry] = useState<WhcType>();
   const [moistureEntry, setMoistureEntry] = useState<MoistureType>();
+  const [esEntry, setESEntry] = useState<ESType>();
   const [lgcEntry, setLgcEntry] = useState<LgcType>();
   const [densityEntry, setDensityEntry] = useState<BulkDensityType>();
 
@@ -59,7 +62,7 @@ const SamplesLabValidationModalTabs = ({
     setWhcEntry(validationInfo?.observationInputs?.whc);
     setLgcEntry(validationInfo?.observationInputs?.lgc);
     setMoistureEntry(validationInfo?.observationInputs?.moisture);
-
+    setESEntry(validationInfo?.observationInputs?.es);
     setValidationInfoFinal(validationInfo);
   }, [validationInfo]);
 
@@ -125,6 +128,12 @@ const SamplesLabValidationModalTabs = ({
     callback(validationInfoFinal);
   };
 
+  const updateESInfo = (esInfo: ESType) => {
+    validationInfoFinal.observationInputs.es = { ...esInfo };
+    setValidationInfoFinal(validationInfoFinal);
+    callback(validationInfoFinal);
+  };
+  console.log(esEntry);
   return (
     <div className="plantsTabs-container" style={{ margin: 0, padding: 0 }}>
       <div className="plantsTabs">
@@ -173,6 +182,9 @@ const SamplesLabValidationModalTabs = ({
                 updateFunc={updateMoistureInfo}
               />
             )}
+          </Tab>
+          <Tab eventKey="es" title="ES">
+            {esEntry && <EsForm ES={esEntry} updateFunc={updateESInfo} />}
           </Tab>
         </Tabs>
       </div>

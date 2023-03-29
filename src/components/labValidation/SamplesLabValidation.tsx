@@ -92,6 +92,7 @@ const SamplesLabValidation = ({
           fs: -1,
           lgc: -1,
           moisture: -1,
+          es: -1,
           analysis_status: -1,
           disposal_status: -1,
           created_at: undefined,
@@ -184,6 +185,15 @@ const SamplesLabValidation = ({
               balance: '',
               centrifuge: '',
             },
+            es: {
+              totalVolume: -1,
+              waterLayerVolume: -1,
+              oilLayerVolume: -1,
+              emulsionVolume: -1,
+              ES: 0,
+              balance: '',
+              mixer: '',
+            },
           },
         },
         ph: undefined,
@@ -194,6 +204,7 @@ const SamplesLabValidation = ({
         dsg: undefined,
         bd: undefined,
         moisture: undefined,
+        es: undefined,
         whc: undefined,
         sampleNo: undefined,
         plantPart: undefined,
@@ -316,6 +327,15 @@ const SamplesLabValidation = ({
         whc: -1,
         balance: '',
         centrifuge: '',
+      },
+      es: {
+        totalVolume: -1,
+        waterLayerVolume: -1,
+        oilLayerVolume: -1,
+        emulsionVolume: -1,
+        ES: 0,
+        balance: '',
+        mixer: '',
       },
     },
   };
@@ -577,6 +597,7 @@ const SamplesLabValidation = ({
         lgc: validationInfoModalDataFinal?.observationInputs?.lgc?.lgc,
         moisture:
           validationInfoModalDataFinal?.observationInputs?.moisture?.moisture,
+        es: validationInfoModalDataFinal?.observationInputs?.es?.ES,
         analysis_status: 1,
         disposal_status: 1,
         observation_inputs: {
@@ -591,6 +612,7 @@ const SamplesLabValidation = ({
             ...validationInfoModalDataFinal?.observationInputs?.moisture,
           },
           whc: { ...validationInfoModalDataFinal?.observationInputs?.whc },
+          es: { ...validationInfoModalDataFinal?.observationInputs?.es },
         },
       },
     };
