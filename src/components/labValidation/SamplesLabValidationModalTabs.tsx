@@ -136,11 +136,11 @@ const SamplesLabValidationModalTabs = ({
   console.log(esEntry);
   return (
     <div className="plantsTabs-container" style={{ margin: 0, padding: 0 }}>
-      <div className="plantsTabs">
+      <div className="plantsTabs plantsModal-New">
         <Tabs defaultActiveKey="general">
           <Tab eventKey="general" title="General Info">
             {labSampleEntry && (
-              <GeneralInfo
+              <GeneralInfo 
                 labSampleItem={labSampleEntry}
                 updateFunc={updateGeneralInfo}
               />
