@@ -337,6 +337,15 @@ const SamplesLabValidation = ({
         balance: '',
         mixer: '',
       },
+      ec: {
+        totalVolume: -1,
+        waterLayerVolume: -1,
+        oilLayerVolume: -1,
+        emulsionVolume: -1,
+        EC: 0,
+        balance: '',
+        mixer: '',
+      },
     },
   };
   const [validationInfoModalData, setValidationInfoModalData] =
@@ -389,6 +398,10 @@ const SamplesLabValidation = ({
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.es,
     };
 
+    validationInfoModalData.observationInputs.ec = {
+      ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.ec,
+    };
+
     setValidationInfoModalData(validationInfoModalData);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedLabSampleData]);
@@ -437,6 +450,9 @@ const SamplesLabValidation = ({
     };
     validationInfoModalData.observationInputs.es = {
       ...labSampleData?.data?.labValidation?.observation_inputs?.es,
+    };
+    validationInfoModalData.observationInputs.ec = {
+      ...labSampleData?.data?.labValidation?.observation_inputs?.ec,
     };
 
     setValidationInfoModalData(validationInfoModalData);
@@ -491,36 +507,6 @@ const SamplesLabValidation = ({
 
     setShowSampleModel(true);
   };
-
-  // const handleEditClick = (rowItem: GridRow) => {
-  //   setShowSampleModel(false);
-
-  //   setSelectedLabSampleId(Number(rowItem.id));
-  //   setShowAddLabSample(true);
-  //   setLabSampleFormData(getEditLabSampleFormData(rowItem.data));
-  //   //Need to optimise the code
-
-  //   const indexForPlantPart = plantPartsLookUp.find(
-  //     (object) => object.value === rowItem.data.plantPart.value
-  //   );
-  //   const plantPartForms =
-  //     typeof indexForPlantPart != 'undefined' ? indexForPlantPart.forms : [];
-
-  //   setPlantFormLookUp(plantPartForms);
-
-  //   const plantSubParts =
-  //     typeof indexForPlantPart != 'undefined' ? indexForPlantPart.subParts : [];
-
-  //   setPlantSubPartsLookUp(plantSubParts);
-
-  //   //
-  //   setPlantFormError(false);
-  //   setPlantPartError(false);
-  //   setPreparationError(false);\
-  //   setValueChange(false);
-  //   extractRef.current !== null &&
-  //     extractRef.current.scrollIntoView({ behavior: 'smooth' });
-  // };
 
   const handleSelectChange = (
     selectID: string,
@@ -598,6 +584,7 @@ const SamplesLabValidation = ({
         moisture:
           validationInfoModalDataFinal?.observationInputs?.moisture?.moisture,
         es: validationInfoModalDataFinal?.observationInputs?.es?.ES,
+        ec: validationInfoModalDataFinal?.observationInputs?.ec?.EC,
         analysis_status: 1,
         disposal_status: 1,
         observation_inputs: {
@@ -613,6 +600,7 @@ const SamplesLabValidation = ({
           },
           whc: { ...validationInfoModalDataFinal?.observationInputs?.whc },
           es: { ...validationInfoModalDataFinal?.observationInputs?.es },
+          ec: { ...validationInfoModalDataFinal?.observationInputs?.ec },
         },
       },
     };
