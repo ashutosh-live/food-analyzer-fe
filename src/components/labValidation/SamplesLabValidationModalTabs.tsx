@@ -133,14 +133,14 @@ const SamplesLabValidationModalTabs = ({
     setValidationInfoFinal(validationInfoFinal);
     callback(validationInfoFinal);
   };
-  console.log(esEntry);
+
   return (
     <div className="plantsTabs-container" style={{ margin: 0, padding: 0 }}>
       <div className="plantsTabs plantsModal-New">
         <Tabs defaultActiveKey="general">
           <Tab eventKey="general" title="General Info">
             {labSampleEntry && (
-              <GeneralInfo 
+              <GeneralInfo
                 labSampleItem={labSampleEntry}
                 updateFunc={updateGeneralInfo}
               />
@@ -184,6 +184,9 @@ const SamplesLabValidationModalTabs = ({
             )}
           </Tab>
           <Tab eventKey="es" title="ES">
+            {esEntry && <EsForm ES={esEntry} updateFunc={updateESInfo} />}
+          </Tab>
+          <Tab eventKey="ec" title="EC">
             {esEntry && <EsForm ES={esEntry} updateFunc={updateESInfo} />}
           </Tab>
         </Tabs>

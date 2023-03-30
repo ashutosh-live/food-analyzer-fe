@@ -385,6 +385,9 @@ const SamplesLabValidation = ({
     validationInfoModalData.observationInputs.whc = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.whc,
     };
+    validationInfoModalData.observationInputs.es = {
+      ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.es,
+    };
 
     setValidationInfoModalData(validationInfoModalData);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -399,12 +402,6 @@ const SamplesLabValidation = ({
   const updateValidationInfoModalData = (
     labSampleData: LabSampleValidationApiResponseType
   ) => {
-    console.log(
-      'updateValidationInfoModalData',
-      labSampleData,
-      validationInfoModalData
-    );
-
     validationInfoModalData.labSample = {
       ...labSampleData?.data?.labSampleInfo,
       labSampleId: labSampleData?.id,
@@ -437,6 +434,9 @@ const SamplesLabValidation = ({
     };
     validationInfoModalData.observationInputs.whc = {
       ...labSampleData?.data?.labValidation?.observation_inputs?.whc,
+    };
+    validationInfoModalData.observationInputs.es = {
+      ...labSampleData?.data?.labValidation?.observation_inputs?.es,
     };
 
     setValidationInfoModalData(validationInfoModalData);
@@ -654,7 +654,6 @@ const SamplesLabValidation = ({
     setPlantFormError(updatedPlantFormStatus);
     setPlantPartError(updatedPlantPartStatus);
     setPreparationError(updatedPreparationStatus);
-    console.log(labSampleFormData);
     setSampleNoError(
       !(labSampleFormData?.sampleNo && labSampleFormData?.sampleNo !== '')
     );

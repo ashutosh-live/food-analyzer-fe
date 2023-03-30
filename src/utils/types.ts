@@ -470,6 +470,7 @@ export type LabValidationUpdateType = {
   fs: number;
   lgc: number;
   moisture: number;
+  es: number;
   analysis_status: number;
   disposal_status: number;
   observation_inputs: {

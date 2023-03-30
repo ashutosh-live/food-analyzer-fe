@@ -7,17 +7,7 @@ type ESInfoProps = {
 };
 
 const EsForm = (props: ESInfoProps) => {
-  const emptyObj: ESType = {
-    totalVolume: -1,
-    waterLayerVolume: -1,
-    oilLayerVolume: -1,
-    emulsionVolume: -1,
-    ES: 0,
-    balance: '',
-    mixer: '',
-  };
-
-  const [ESObj, setESObj] = useState(emptyObj);
+  const [ESObj, setESObj] = useState(props.ES);
 
   useEffect(() => {
     calculateES();

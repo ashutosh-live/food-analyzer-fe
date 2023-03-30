@@ -462,6 +462,14 @@ export const SAMPLES_GRID_SETTINGS: GridSettings = {
       label: 'Moisture',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    es: {
+      label: 'ES(%)',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    ec: {
+      label: 'EC(%)',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
   },
   headerKeyList: [
     'sampleNo',
@@ -478,6 +486,8 @@ export const SAMPLES_GRID_SETTINGS: GridSettings = {
     'whc',
     'lgc',
     'moisture',
+    'es',
+    'ec',
   ],
 };
 // export const LAB_VALIDATION_TABS: TabPaneSettings = [

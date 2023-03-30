@@ -17,7 +17,7 @@ const TabPaneGrid = ({
   dataID,
   plantExtractionId,
   readOnly,
-  data
+  data,
 }: TabPaneGridProps) => {
   const [activeTabID, setActiveTabID] = useState(activeTab);
 
