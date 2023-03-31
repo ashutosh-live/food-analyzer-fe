@@ -64,7 +64,17 @@ const EcForm = (props: ECInfoProps) => {
           ECObj.totalVolume - (ECObj.waterLayerVolume + ECObj.oilLayerVolume);
         ECObj.EC = (100 * ECObj.emulsionVolume) / ECObj.totalVolume;
         setECObj(ECObj);
-        console.log(ECObj);
+      } else if (
+        ECObj.totalVolume &&
+        ECObj.totalVolume >= 0 &&
+        ECObj.waterLayerVolume &&
+        ECObj.waterLayerVolume == -1 &&
+        ECObj.oilLayerVolume &&
+        ECObj.oilLayerVolume == -1
+      ) {
+        ECObj.emulsionVolume = ECObj.totalVolume;
+        ECObj.EC = (100 * ECObj.emulsionVolume) / ECObj.totalVolume;
+        setECObj(ECObj);
       }
     } catch (error) {}
   };
