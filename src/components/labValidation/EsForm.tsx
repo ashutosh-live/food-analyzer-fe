@@ -23,12 +23,7 @@ const EsForm = (props: ESInfoProps) => {
   useEffect(() => {
     calculateES();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    ESObj.totalVolume,
-    ESObj.waterLayerVolume,
-    ESObj.oilLayerVolume,
-    ESObj.emulsionVolume,
-  ]);
+  }, [ESObj.totalVolume, ESObj.waterLayerVolume, ESObj.oilLayerVolume]);
 
   useEffect(() => {
     props.updateFunc(ESObj);
@@ -69,6 +64,22 @@ const EsForm = (props: ESInfoProps) => {
         ESObj.emulsionVolume = ESObj.totalVolume;
         ESObj.ES = (100 * ESObj.emulsionVolume) / ESObj.totalVolume;
         setESObj(ESObj);
+      } else if (
+        ESObj.totalVolume >= 0 &&
+        ESObj.waterLayerVolume >= 0 &&
+        ESObj.oilLayerVolume == -1
+      ) {
+        ESObj.emulsionVolume = ESObj.totalVolume - ESObj.waterLayerVolume;
+        ESObj.ES = (100 * ESObj.emulsionVolume) / ESObj.totalVolume;
+        setESObj(ESObj);
+      } else if (
+        ESObj.totalVolume >= 0 &&
+        ESObj.waterLayerVolume == -1 &&
+        ESObj.oilLayerVolume >= 0
+      ) {
+        ESObj.emulsionVolume = ESObj.totalVolume - ESObj.oilLayerVolume;
+        ESObj.ES = (100 * ESObj.emulsionVolume) / ESObj.totalVolume;
+        setESObj(ESObj);
       }
     } catch (error) {}
   };
@@ -104,7 +115,6 @@ const EsForm = (props: ESInfoProps) => {
                   ESObj.waterLayerVolume > -1 ? ESObj.waterLayerVolume : ''
                 }
                 onChange={handleFormChange}
-                onBlur={() => () => {}}
                 readOnly={false}
               ></input>
             </span>
@@ -117,7 +127,6 @@ const EsForm = (props: ESInfoProps) => {
                 type="number"
                 value={ESObj.oilLayerVolume > -1 ? ESObj.oilLayerVolume : ''}
                 onChange={handleFormChange}
-                onBlur={() => () => {}}
                 readOnly={false}
               ></input>
             </span>
@@ -158,8 +167,6 @@ const EsForm = (props: ESInfoProps) => {
                 name="balance"
                 type="text"
                 value={ESObj.balance || 'TLGC-IN-EQ-001'}
-                onChange={handleFormChange}
-                onBlur={() => () => {}}
                 readOnly={true}
               ></input>
             </span>
@@ -171,8 +178,6 @@ const EsForm = (props: ESInfoProps) => {
                 name="mixer"
                 type="text"
                 value={ESObj.mixer || 'Mixer'}
-                onChange={handleFormChange}
-                onBlur={() => () => {}}
                 readOnly={true}
               ></input>
             </span>
