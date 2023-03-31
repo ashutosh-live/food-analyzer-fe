@@ -25,8 +25,10 @@ import {
   BulkDensityType,
   DsgType,
   ESType,
+  ECType,
 } from '../../utils/types';
 import EsForm from './EsForm';
+import EcForm from './EcForm';
 
 interface SamplePropertiesProps {
   validationInfo: ValidationInfoModalDataType;
@@ -48,6 +50,7 @@ const SamplesLabValidationModalTabs = ({
   const [whcEntry, setWhcEntry] = useState<WhcType>();
   const [moistureEntry, setMoistureEntry] = useState<MoistureType>();
   const [esEntry, setESEntry] = useState<ESType>();
+  const [ecEntry, setECEntry] = useState<ECType>();
   const [lgcEntry, setLgcEntry] = useState<LgcType>();
   const [densityEntry, setDensityEntry] = useState<BulkDensityType>();
 
@@ -63,6 +66,7 @@ const SamplesLabValidationModalTabs = ({
     setLgcEntry(validationInfo?.observationInputs?.lgc);
     setMoistureEntry(validationInfo?.observationInputs?.moisture);
     setESEntry(validationInfo?.observationInputs?.es);
+    setECEntry(validationInfo?.observationInputs?.ec);
     setValidationInfoFinal(validationInfo);
   }, [validationInfo]);
 
@@ -133,10 +137,16 @@ const SamplesLabValidationModalTabs = ({
     setValidationInfoFinal(validationInfoFinal);
     callback(validationInfoFinal);
   };
-  console.log(esEntry);
+
+  const updateECInfo = (ecInfo: ECType) => {
+    validationInfoFinal.observationInputs.ec = { ...ecInfo };
+    setValidationInfoFinal(validationInfoFinal);
+    callback(validationInfoFinal);
+  };
+
   return (
     <div className="plantsTabs-container" style={{ margin: 0, padding: 0 }}>
-      <div className="plantsTabs">
+      <div className="plantsTabs plantsModal-New">
         <Tabs defaultActiveKey="general">
           <Tab eventKey="general" title="General Info">
             {labSampleEntry && (
@@ -185,6 +195,9 @@ const SamplesLabValidationModalTabs = ({
           </Tab>
           <Tab eventKey="es" title="ES">
             {esEntry && <EsForm ES={esEntry} updateFunc={updateESInfo} />}
+          </Tab>
+          <Tab eventKey="ec" title="EC">
+            {ecEntry && <EcForm EC={ecEntry} updateFunc={updateECInfo} />}
           </Tab>
         </Tabs>
       </div>
