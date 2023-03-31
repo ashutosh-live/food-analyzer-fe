@@ -75,6 +75,28 @@ const EcForm = (props: ECInfoProps) => {
         ECObj.emulsionVolume = ECObj.totalVolume;
         ECObj.EC = (100 * ECObj.emulsionVolume) / ECObj.totalVolume;
         setECObj(ECObj);
+      } else if (
+        ECObj.totalVolume &&
+        ECObj.totalVolume >= 0 &&
+        ECObj.waterLayerVolume &&
+        ECObj.waterLayerVolume >= 0 &&
+        ECObj.oilLayerVolume &&
+        ECObj.oilLayerVolume == -1
+      ) {
+        ECObj.emulsionVolume = ECObj.totalVolume - ECObj.waterLayerVolume;
+        ECObj.EC = (100 * ECObj.emulsionVolume) / ECObj.totalVolume;
+        setECObj(ECObj);
+      } else if (
+        ECObj.totalVolume &&
+        ECObj.totalVolume >= 0 &&
+        ECObj.waterLayerVolume &&
+        ECObj.waterLayerVolume == -1 &&
+        ECObj.oilLayerVolume &&
+        ECObj.oilLayerVolume >= 0
+      ) {
+        ECObj.emulsionVolume = ECObj.totalVolume - ECObj.oilLayerVolume;
+        ECObj.EC = (100 * ECObj.emulsionVolume) / ECObj.totalVolume;
+        setECObj(ECObj);
       }
     } catch (error) {}
   };
