@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import _ from 'underscore';
 import { ESType } from '../../utils/types';
 
 type ESInfoProps = {
@@ -7,7 +8,17 @@ type ESInfoProps = {
 };
 
 const EsForm = (props: ESInfoProps) => {
-  const [ESObj, setESObj] = useState(props.ES);
+  const emptyObj: ESType = {
+    totalVolume: -1,
+    oilLayerVolume: -1,
+    waterLayerVolume: -1,
+    emulsionVolume: -1,
+    ES: -1,
+    balance: '',
+    mixer: '',
+  };
+
+  const [ESObj, setESObj] = useState(_.isEmpty(props.ES) ? emptyObj : props.ES);
 
   useEffect(() => {
     calculateES();
@@ -48,6 +59,14 @@ const EsForm = (props: ESInfoProps) => {
       ) {
         ESObj.emulsionVolume =
           ESObj.totalVolume - (ESObj.waterLayerVolume + ESObj.oilLayerVolume);
+        ESObj.ES = (100 * ESObj.emulsionVolume) / ESObj.totalVolume;
+        setESObj(ESObj);
+      } else if (
+        ESObj.totalVolume >= 0 &&
+        ESObj.waterLayerVolume == -1 &&
+        ESObj.oilLayerVolume == -1
+      ) {
+        ESObj.emulsionVolume = ESObj.totalVolume;
         ESObj.ES = (100 * ESObj.emulsionVolume) / ESObj.totalVolume;
         setESObj(ESObj);
       }
