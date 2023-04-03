@@ -44,6 +44,19 @@ const GeneralInfo = (props: GeneralInfoProps) => {
 
   useEffect(() => {
     props.updateFunc(labSampleObj);
+
+    const indexForPlantPart = plantPartsLookUp.find(
+      (object) => object.value === labSampleObj.plantPart
+    );
+    const plantPartForms =
+      typeof indexForPlantPart != 'undefined' ? indexForPlantPart.forms : [];
+
+    setPlantFormLookUp(plantPartForms);
+
+    const plantSubParts =
+      typeof indexForPlantPart != 'undefined' ? indexForPlantPart.subParts : [];
+
+    setPlantSubPartsLookUp(plantSubParts);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [labSampleObj]);
 

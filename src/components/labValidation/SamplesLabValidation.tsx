@@ -403,6 +403,7 @@ const SamplesLabValidation = ({
     };
 
     setValidationInfoModalData(validationInfoModalData);
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedLabSampleData]);
 
@@ -487,6 +488,7 @@ const SamplesLabValidation = ({
     const indexForPlantPart = plantPartsLookUp.find(
       (object) => object.value === rowItem.data.plantPart.value
     );
+
     const plantPartForms =
       typeof indexForPlantPart != 'undefined' ? indexForPlantPart.forms : [];
 
@@ -506,6 +508,7 @@ const SamplesLabValidation = ({
       extractRef.current.scrollIntoView({ behavior: 'smooth' });
 
     setShowSampleModel(true);
+
   };
 
   const handleSelectChange = (
@@ -664,6 +667,7 @@ const SamplesLabValidation = ({
     valueChange && setShowConfirmModel(true);
     !valueChange && handleToggle();
   };
+ 
   return (
     <>
       <div className="row" ref={extractRef}>

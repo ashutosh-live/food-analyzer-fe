@@ -39,7 +39,6 @@ const PhForm = (props: PhInfoProps) => {
       [event.currentTarget.name]: event.currentTarget.value,
     });
   };
-  //console.log('phObject', phObject);
 
   return (
     <div>
