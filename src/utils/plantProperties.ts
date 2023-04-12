@@ -156,6 +156,12 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'textarea',
   },
   {
+    ID: 'zeta_potential',
+    DbName: 'zeta_potential',
+    Label: 'Zeta Potential',
+    Type: 'decimal',
+  },
+  {
     ID: 'others',
     DbName: 'others',
     Label: 'Others',
@@ -195,8 +201,8 @@ export const ORGANOLETIC_SENSORY_PROPERTIES = [
   },
   {
     ID: 'greasiness',
-    DbName: 'greasiness (0-5)',
-    Label: 'Greasiness',
+    DbName: 'greasiness',
+    Label: 'Greasiness (0-5)',
     Type: 'number',
   },
   {

@@ -84,7 +84,6 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
     const selectedFilesCount = event.currentTarget.files?.length || 0;
     const existingFilesCount = plantsImages?.length || 0;
     const requiredFilesCount = PLANT_REQUIRED_IMAGES - existingFilesCount;
-    console.log("imageCount="+existingFilesCount)
     if (selectedFilesCount > requiredFilesCount) {
       dispatch(
         toastNotifyError(`Please select maximum ${requiredFilesCount} images`)
@@ -145,7 +144,6 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
   };
 
   if (!plantsData || !plantsData.commonName) return <div />;
-
   return (
     <>
       <div className="row">

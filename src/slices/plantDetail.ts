@@ -3,7 +3,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as PlantDetailService from '../services/plantDetail';
 
-import * as LabSampleValidationService from '../modules/labValidation/services/labSampleValidationService';
+import * as LabSampleValidationService from '../services/labSampleValidationService';
 
 import {
   SERVICE_STATUS,
@@ -14,13 +14,14 @@ import {
   GridData,
   LookUp,
   PlantPartLookUp,
-} from '../utils/types';
-import { toastNotifySucess, toastNotifyError } from './toast';
-import { PLANT_PART_EXCLUDE_IDS } from '../utils/constants';
-import {
   AddLabSampleType,
   UpdateLabSampleType,
-} from '../modules/labValidation/types/types';
+} from '../utils/types';
+import { toastNotifySucess, toastNotifyError } from './toast';
+import {
+  PLANT_FORM_EXCLUDE_IDS,
+  PLANT_PART_EXCLUDE_IDS,
+} from '../utils/constants';
 
 // Define a type for the slice state
 interface PlantDetail {
@@ -454,12 +455,16 @@ export const getPlantFormsLookUp = () => async (dispatch: AppDispatch) => {
   if (!response.status) {
     dispatch(getPlantFormsLookUpFailed(response.message));
   } else {
-    dispatch(getPlantFormsLookUpSucceeded(response.data));
+    const filterdData = response.data.filter(
+      (Obj) => !PLANT_FORM_EXCLUDE_IDS.includes(Obj.value)
+    );
+    dispatch(getPlantFormsLookUpSucceeded(filterdData));
   }
 };
 
 export const getPlantData =
-  (plantId: number) => async (dispatch: AppDispatch) => {
+  (plantId: number, callback: VoidFunction) =>
+  async (dispatch: AppDispatch) => {
     dispatch(getPlantDataInProgress());
     const response = await PlantDetailService.getPlantDetail(plantId);
     if (!response.status) {
@@ -467,16 +472,18 @@ export const getPlantData =
         getPlantDataFailed({ errorMsg: response.code, data: response.message })
       );
     } else {
-      // TODO: After node change, this should be removed
-      const updatedImages = response.data.plantsImages?.map((plantImage) => ({
-        ...plantImage,
-        imageId: plantImage.plantImageId,
-      }));
+      const updatedImages = response.data.plantsImages?.map(
+        (plantImage: any) => ({
+          ...plantImage,
+          imageId: plantImage.plantImageId,
+        })
+      );
       response.data.plantsImages = updatedImages;
       //updating plant Images seprately, so plant state remains same no data lost
       dispatch(getPlantImagesSucceeded(response.data.plantsImages));
       dispatch(getPlantDataSucceeded(response.data));
-      //callback();
+      dispatch(getPlantNameSucceeded(response.data));
+      callback();
     }
   };
 export const getPlantName =
@@ -543,7 +550,7 @@ export const savePlantImages =
       dispatch(uploadPlantImagesFailed(response.message));
     } else {
       // TODO: After node change, this should be removed
-      const updatedImages = response.data?.map((plantImage) => ({
+      const updatedImages = response.data?.map((plantImage: any) => ({
         ...plantImage,
         imageId: plantImage.plantImageId,
       }));

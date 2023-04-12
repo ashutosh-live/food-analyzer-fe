@@ -12,7 +12,7 @@ import {
   getSourceLookUp,
   getPlantExtractions,
   updatePlantStatus,
-  getPlantName,
+  getPlantData,
   updateReworkPending,
   getLabSamplesByPlantId,
   updateIsOriginal,
@@ -34,7 +34,7 @@ import ImageLoader from '../ImageLoader';
 import { SERVICE_STATUS } from '../../utils/types';
 import ConfirmModal from '../ConfirmModal';
 import { PLANT_MSG } from '../../utils/messages';
-import SamplesLabValidation from '../../modules/labValidation/components/SamplesLabValidation';
+import SamplesLabValidation from '../labValidation/SamplesLabValidation';
 
 const PlantWrapper = () => {
   const dispatch = useAppDispatch();
@@ -57,7 +57,7 @@ const PlantWrapper = () => {
     (async () => {
       dispatch(showOverlay());
       await dispatch(
-        getPlantName(plantId, () => {
+        getPlantData(plantId, () => {
           dispatch(getPlantFunctionalities(plantId));
           dispatch(getPlantExtractions(plantId));
           dispatch(hideOverlay());

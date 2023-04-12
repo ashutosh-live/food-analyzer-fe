@@ -779,7 +779,7 @@
 .plantsTabs {
     float: left;
     width: 94%;
-    margin: 40px 3% 0px;
+    margin: 40px 3% 0px;    
     .nav {
         display: -webkit-box;
         display: -moz-box;
@@ -1054,6 +1054,14 @@
                         }
                     }
                 }
+            }
+        }
+    }
+    &.plantsModal-New{
+        margin-bottom:50px;
+        .nav{
+            .nav-link{
+                padding: 20px 30px;
             }
         }
     }

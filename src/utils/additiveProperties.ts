@@ -209,6 +209,20 @@ export const ADDITIVE_PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'number',
     ReadOnly: false,
   },
+  // {
+  //   ID: 'zetaPotential',
+  //   DbName: 'zeta_potential',
+  //   Label: 'Zeta Potential',
+  //   Type: 'decimalNegativePositive',
+  // },
+  // {
+  //   ID: 'titrableAcidity',
+  //   DbName: 'titrable_acidity',
+  //   Label: 'Titrable acidity',
+  //   Type: 'text',
+  //   ReadOnly: false,
+  //   Required: false,
+  // },
   {
     ID: 'others',
     DbName: 'others',
