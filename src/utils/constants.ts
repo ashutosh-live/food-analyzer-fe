@@ -21,17 +21,16 @@ import {
 import PlantPropertiesForm from '../components/Plant/PlantPropertiesForm';
 import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesForm';
 import PlantDetail from '../components/Plant/PlantDetail';
-
-import PhForm from '../modules/labValidation/components/PhForm';
-import BulkDensityForm from '../modules/labValidation/components/BulkDensityForm';
-import WhcForm from '../modules/labValidation/components/WhcForm';
-import OhcForm from '../modules/labValidation/components/OhcForm';
-import FcForm from '../modules/labValidation/components/FcForm';
-import FsForm from '../modules/labValidation/components/FsForm';
-import LgcForm from '../modules/labValidation/components/LgcForm';
-import MoistureForm from '../modules/labValidation/components/MoistureForm';
-import DsgForm from '../modules/labValidation/components/DsgForm';
-import GeneralInfo from '../modules/labValidation/components/GeneralInfo';
+import PhForm from '../components/LabValidation/PhForm';
+import BulkDensityForm from '../components/LabValidation/BulkDensityForm';
+import WhcForm from '../components/LabValidation/WhcForm';
+import OhcForm from '../components/LabValidation/OhcForm';
+import FcForm from '../components/LabValidation/FcForm';
+import FsForm from '../components/LabValidation/FsForm';
+import LgcForm from '../components/LabValidation/LgcForm';
+import MoistureForm from '../components/LabValidation/MoistureForm';
+import DsgForm from '../components/LabValidation/DsgForm';
+import GeneralInfo from '../components/LabValidation/GeneralInfo';
 
 // APP TEXT
 // PAGES TITLE
@@ -463,6 +462,14 @@ export const SAMPLES_GRID_SETTINGS: GridSettings = {
       label: 'Moisture',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    es: {
+      label: 'ES(%)',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    ec: {
+      label: 'EC(%)',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
   },
   headerKeyList: [
     'sampleNo',
@@ -479,60 +486,72 @@ export const SAMPLES_GRID_SETTINGS: GridSettings = {
     'whc',
     'lgc',
     'moisture',
+    'es',
+    'ec',
   ],
 };
-export const LAB_VALIDATION_TABS: TabPaneSettings = [
-  {
-    ID: 'general',
-    LABELS: ['General'],
-    COMPONENT: GeneralInfo,
-  },
-  {
-    ID: 'ph',
-    LABELS: ['pH'],
-    COMPONENT: PhForm,
-  },
-  {
-    ID: 'dsg',
-    LABELS: ['Density specific gravity %'],
-    COMPONENT: DsgForm,
-  },
-  {
-    ID: 'density',
-    LABELS: ['Density g/L'],
-    COMPONENT: BulkDensityForm,
-  },
-  {
-    ID: 'whc',
-    LABELS: ['WHC %'],
-    COMPONENT: WhcForm,
-  },
-  {
-    ID: 'ohc',
-    LABELS: ['OHC %'],
-    COMPONENT: OhcForm,
-  },
-  {
-    ID: 'fc',
-    LABELS: ['FC %'],
-    COMPONENT: FcForm,
-  },
-  {
-    ID: 'fs',
-    LABELS: ['FS %'],
-    COMPONENT: FsForm,
-  },
-  {
-    ID: 'lgc',
-    LABELS: ['LGC %'],
-    COMPONENT: LgcForm,
-  },
-  {
-    ID: 'moisture',
-    LABELS: ['Moisture %'],
-    COMPONENT: MoistureForm,
-  },
-];
+// export const LAB_VALIDATION_TABS: TabPaneSettings = [
+//   {
+//     ID: 'general',
+//     LABELS: ['General'],
+//     COMPONENT: GeneralInfo,
+//   },
+//   {
+//     ID: 'ph',
+//     LABELS: ['pH'],
+//     COMPONENT: PhForm,
+//   },
+//   {
+//     ID: 'dsg',
+//     LABELS: ['Density specific gravity %'],
+//     COMPONENT: DsgForm,
+//   },
+//   {
+//     ID: 'density',
+//     LABELS: ['Density g/L'],
+//     COMPONENT: BulkDensityForm,
+//   },
+//   {
+//     ID: 'whc',
+//     LABELS: ['WHC %'],
+//     COMPONENT: WhcForm,
+//   },
+//   {
+//     ID: 'ohc',
+//     LABELS: ['OHC %'],
+//     COMPONENT: OhcForm,
+//   },
+//   {
+//     ID: 'fc',
+//     LABELS: ['FC %'],
+//     COMPONENT: FcForm,
+//   },
+//   {
+//     ID: 'fs',
+//     LABELS: ['FS %'],
+//     COMPONENT: FsForm,
+//   },
+//   {
+//     ID: 'lgc',
+//     LABELS: ['LGC %'],
+//     COMPONENT: LgcForm,
+//   },
+//   {
+//     ID: 'moisture',
+//     LABELS: ['Moisture %'],
+//     COMPONENT: MoistureForm,
+//   },
+//   {
+//     ID: 'es',
+//     LABELS: ['ES %'],
+//     COMPONENT: MoistureForm,
+//   },
+//   {
+//     ID: 'ec',
+//     LABELS: ['EC %'],
+//     COMPONENT: MoistureForm,
+//   },
+// ];
 
 // Additive Settings
 export const ADDITIVE_GRID_SETTINGS: GridSettings = {

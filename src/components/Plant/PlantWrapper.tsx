@@ -34,7 +34,7 @@ import ImageLoader from '../ImageLoader';
 import { SERVICE_STATUS } from '../../utils/types';
 import ConfirmModal from '../ConfirmModal';
 import { PLANT_MSG } from '../../utils/messages';
-import SamplesLabValidation from '../../modules/labValidation/components/SamplesLabValidation';
+import SamplesLabValidation from '../labValidation/SamplesLabValidation';
 
 const PlantWrapper = () => {
   const dispatch = useAppDispatch();
