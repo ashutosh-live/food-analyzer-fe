@@ -508,7 +508,6 @@ const SamplesLabValidation = ({
       extractRef.current.scrollIntoView({ behavior: 'smooth' });
 
     setShowSampleModel(true);
-
   };
 
   const handleSelectChange = (
@@ -667,7 +666,7 @@ const SamplesLabValidation = ({
     valueChange && setShowConfirmModel(true);
     !valueChange && handleToggle();
   };
- 
+
   return (
     <>
       <div className="row" ref={extractRef}>

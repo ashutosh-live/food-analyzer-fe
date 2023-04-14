@@ -42,6 +42,7 @@ const PlantWrapper = () => {
   const [isSaveBtnClick, setSaveBtnClick] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [currentModal, setCurrentModal] = useState('');
+  const [activeLeftMenu, setActiveLeftMenu] = useState('nav-plant-details');
   const {
     plantsData,
     plantFunctionalities,
@@ -113,7 +114,6 @@ const PlantWrapper = () => {
         window.open(`/plants/${plant.id}`, `${index}`);
       });
   };
-
   if (errorMsg && errorMsg === 'GEN0012') return <NotFound homeUrl="/plants" />;
   return (
     <section className="middle-wrapper">
@@ -196,16 +196,165 @@ const PlantWrapper = () => {
         <div className="row">
           <nav>
             <div className="nav nav-tabs" id="nav-tab" role="tablist">
-              <button className="nav-link active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home" aria-selected="true">Home</button>
-              <button className="nav-link" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile" aria-selected="false">Profile</button>
-              <button className="nav-link" id="nav-contact-tab" data-bs-toggle="tab" data-bs-target="#nav-contact" type="button" role="tab" aria-controls="nav-contact" aria-selected="false">Contact</button>
+              <button
+                className={`nav-link ${
+                  activeLeftMenu === 'nav-plant-details' ? 'active' : ''
+                }`}
+                id="nav-plant-details-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#nav-plant-details"
+                type="button"
+                role="tab"
+                aria-controls="nav-details"
+                aria-selected="true"
+                onClick={() => setActiveLeftMenu('nav-plant-details')}
+              >
+                Plant Details
+              </button>
+              <button
+                className={`nav-link ${
+                  activeLeftMenu === 'nav-plant-funcationalities'
+                    ? 'active'
+                    : ''
+                }`}
+                id="nav-plant-funcationalities-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#nav-plant-funcationalities"
+                type="button"
+                role="tab"
+                aria-controls="nav-funcationalities"
+                aria-selected="false"
+                onClick={() => setActiveLeftMenu('nav-plant-funcationalities')}
+              >
+                Functionalties
+              </button>
+              <button
+                className={`nav-link ${
+                  activeLeftMenu === 'nav-plant-preparations' ? 'active' : ''
+                }`}
+                id="nav-plant-preparations-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#nav-plant-preparations"
+                type="button"
+                role="tab"
+                aria-controls="nav-preparations"
+                aria-selected="false"
+                onClick={() => setActiveLeftMenu('nav-plant-preparations')}
+              >
+                Preparations
+              </button>
+              <button
+                className={`nav-link ${
+                  activeLeftMenu === 'nav-lab-validation' ? 'active' : ''
+                }`}
+                id="nav-lab-validation-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#nav-lab-validation"
+                type="button"
+                role="tab"
+                aria-controls="nav-lab-validation"
+                aria-selected="false"
+                onClick={() => setActiveLeftMenu('nav-lab-validation')}
+              >
+                Lab Validation
+              </button>
+              <button
+                className={`nav-link ${
+                  activeLeftMenu === 'nav-activity-log' ? 'active' : ''
+                }`}
+                id="nav-activity-log-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#nav-activity-log"
+                type="button"
+                role="tab"
+                aria-controls="nav-activity-log"
+                aria-selected="false"
+                onClick={() => setActiveLeftMenu('nav-activity-log')}
+              >
+                Activity Log
+              </button>
             </div>
           </nav>
           <div className="tab-content" id="nav-tabContent">
-            <div className="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">1</div>
-            <div className="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab">2</div>
-            <div className="tab-pane fade" id="nav-contact" role="tabpanel" aria-labelledby="nav-contact-tab">3</div>
-          </div>                   
+            <div
+              className={`tab-pane fade ${
+                activeLeftMenu === 'nav-plant-details'
+                  ? 'show active'
+                  : 'tab-pane fade'
+              }`}
+              id="nav-plant-details-tab"
+              role="tabpanel"
+              aria-labelledby="nav-plant-details-tab"
+            >
+              <TabPaneGrid
+                tabList={PLANT_DETAIL_TABS}
+                activeTab="plantDetail"
+                dataID={plantId}
+                plantExtractionId={0}
+              />
+            </div>
+            <div
+              className={`tab-pane fade ${
+                activeLeftMenu === 'nav-plant-funcationalities'
+                  ? 'show active'
+                  : 'tab-pane fade'
+              }`}
+              id="nav-plant-funcationalities-tab"
+              role="tabpanel"
+              aria-labelledby="nav-plant-funcationalities-tab"
+            >
+              <PlantFunctionalities
+                plantId={plantId}
+                plantFunctionalities={plantFunctionalities}
+              />
+            </div>
+            <div
+              className={`tab-pane fade ${
+                activeLeftMenu === 'nav-plant-preparations'
+                  ? 'show active'
+                  : 'tab-pane fade'
+              }`}
+              id="nav-plant-preparations-tab"
+              role="tabpanel"
+              aria-labelledby="nav-plant-preparations-tab"
+            >
+              <PlantExtract
+                plantId={plantId}
+                plantExtractions={plantExtractions}
+              />
+              <PlantProperties
+                plantId={plantId}
+                plantExtractions={plantExtractions}
+                readOnly={false}
+              />
+            </div>
+            <div
+              className={`tab-pane fade ${
+                activeLeftMenu === 'nav-lab-validation'
+                  ? 'show active'
+                  : 'tab-pane fade'
+              }`}
+              id="nav-lab-validation-tab"
+              role="tabpanel"
+              aria-labelledby="nav-lab-validation-tab"
+            >
+              <SamplesLabValidation plantId={plantId} labSamples={labSamples} />
+            </div>
+            <div
+              className={`tab-pane fade ${
+                activeLeftMenu === 'nav-activity-log'
+                  ? 'show active'
+                  : 'tab-pane fade'
+              }`}
+              id="nav-activity-log-tab"
+              role="tabpanel"
+              aria-labelledby="nav-activity-log-tab"
+            >
+              {PLANT_LOG_PERMISSION.some((v) => authRoles?.includes(v)) && (
+                <PlantLog plantId={plantId} />
+              )}
+            </div>
+          </div>
           <div className="additiveDetails-tabs">
             <div className="radioBtn-Type">
               <div className="radio">
@@ -233,29 +382,8 @@ const PlantWrapper = () => {
                 </p>
               </div>
             </div>
-            <TabPaneGrid
-              tabList={PLANT_DETAIL_TABS}
-              activeTab="plantDetail"
-              dataID={plantId}
-              plantExtractionId={0}
-            />
           </div>
         </div>
-        <PlantFunctionalities
-          plantId={plantId}
-          plantFunctionalities={plantFunctionalities}
-        />
-        <PlantExtract plantId={plantId} plantExtractions={plantExtractions} />
-        <PlantProperties
-          plantId={plantId}
-          plantExtractions={plantExtractions}
-          readOnly={false}
-        />
-        <SamplesLabValidation plantId={plantId} labSamples={labSamples} />
-
-        {PLANT_LOG_PERMISSION.some((v) => authRoles?.includes(v)) && (
-          <PlantLog plantId={plantId} />
-        )}
       </div>
       {isShowConfirmModel && (
         <ConfirmModal
