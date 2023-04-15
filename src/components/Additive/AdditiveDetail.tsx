@@ -56,23 +56,20 @@ const AdditiveDetail = ({ additiveId }: AdditiveDetailProps) => {
     <>
       <div className="row">
         <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
-          <ul className="breadcrumb-div">
-            <li>
-              <Link to="/additives">
-                <ImageLoader
-                  className="imgFirst img-fluid"
-                  name="home.svg"
-                  alt=""
-                  title=""
-                />
-              </Link>
-            </li>
-            <li>{additiveName}</li>
-          </ul>
-        </div>
-        <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
-          <div className="main-title">
-            <h1>{additiveName}</h1>
+          <div className="top-breadcrumb-header">
+            <ul className="breadcrumb-div">
+              <li>
+                <Link to="/additives">
+                  <ImageLoader
+                    className="imgFirst img-fluid"
+                    name="home.svg"
+                    alt=""
+                    title=""
+                  />
+                </Link>
+              </li>
+              <li>{additiveName}</li>
+            </ul>
             <div className="rightPanel">
               <ul className="action-btn">
                 <li>
@@ -95,7 +92,7 @@ const AdditiveDetail = ({ additiveId }: AdditiveDetailProps) => {
                 </li>
                 <li>
                   {MARK_COMPLETE_ALLOWED.includes(additiveStatus) && (
-                    <button
+                    <button 
                       className="btn btnNormal active"
                       onClick={() => handleCurrentModel('markComplete')}
                       disabled={
@@ -109,17 +106,34 @@ const AdditiveDetail = ({ additiveId }: AdditiveDetailProps) => {
                 </li>
               </ul>
             </div>
-          </div>
-        </div>
+          </div>  
+        </div>        
       </div>
       <div className="row">
-        <div className="additiveDetails-tabs">
-          <TabPaneGrid
-            tabList={ADDITIVE_DETAIL_TABS}
-            activeTab="additiveDetail"
-            dataID={additiveId}
-          />
-        </div>
+        <div className="full-left-panel-tabs">
+          <div className="fixed-left-panel">
+            <nav>
+              <div className="nav nav-tabs" id="nav-tab" role="tablist">
+                <button className="nav-link active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home" aria-selected="true">Home</button>
+                <button className="nav-link" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile" aria-selected="false">Profile</button>
+                <button className="nav-link" id="nav-contact-tab" data-bs-toggle="tab" data-bs-target="#nav-contact" type="button" role="tab" aria-controls="nav-contact" aria-selected="false">Contact</button>
+              </div>
+            </nav>
+          </div>
+          <div className="fixed-right-panel">
+            <div className="additiveDetails-tabs">
+              <div className="tab-content" id="nav-tabContent">
+                <div className="tab-pane plantsTabs-inner fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">                
+                  <TabPaneGrid
+                    tabList={ADDITIVE_DETAIL_TABS}
+                    activeTab="additiveDetail"
+                    dataID={additiveId}
+                  />
+                </div>  
+              </div>  
+            </div>
+          </div>  
+        </div>  
       </div>
       {isShowConfirmModel && (
         <ConfirmModal

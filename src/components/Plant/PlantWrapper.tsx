@@ -120,23 +120,20 @@ const PlantWrapper = () => {
       <div className="container-fluid">
         <div className="row">
           <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
-            <ul className="breadcrumb-div">
-              <li>
-                <Link to="/plants">
-                  <ImageLoader
-                    className="imgFirst img-fluid"
-                    name="home.svg"
-                    alt=""
-                    title=""
-                  />
-                </Link>
-              </li>
-              <li>{plantName}</li>
-            </ul>
-          </div>
-          <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
-            <div className="main-title">
-              <h1>{plantName}</h1>
+            <div className="top-breadcrumb-header">
+              <ul className="breadcrumb-div">
+                <li>
+                  <Link to="/plants">
+                    <ImageLoader
+                      className="imgFirst img-fluid"
+                      name="home.svg"
+                      alt=""
+                      title=""
+                    />
+                  </Link>
+                </li>
+                <li>{plantName}</li>
+              </ul>
               <div className="rightPanel">
                 <ul className="action-btn">
                   <li>
@@ -190,171 +187,10 @@ const PlantWrapper = () => {
                   )}
                 </ul>
               </div>
-            </div>
-          </div>
+            </div>  
+          </div>          
         </div>
-        <div className="row">
-          <nav>
-            <div className="nav nav-tabs" id="nav-tab" role="tablist">
-              <button
-                className={`nav-link ${
-                  activeLeftMenu === 'nav-plant-details' ? 'active' : ''
-                }`}
-                id="nav-plant-details-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#nav-plant-details"
-                type="button"
-                role="tab"
-                aria-controls="nav-details"
-                aria-selected="true"
-                onClick={() => setActiveLeftMenu('nav-plant-details')}
-              >
-                Plant Details
-              </button>
-              <button
-                className={`nav-link ${
-                  activeLeftMenu === 'nav-plant-funcationalities'
-                    ? 'active'
-                    : ''
-                }`}
-                id="nav-plant-funcationalities-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#nav-plant-funcationalities"
-                type="button"
-                role="tab"
-                aria-controls="nav-funcationalities"
-                aria-selected="false"
-                onClick={() => setActiveLeftMenu('nav-plant-funcationalities')}
-              >
-                Functionalties
-              </button>
-              <button
-                className={`nav-link ${
-                  activeLeftMenu === 'nav-plant-preparations' ? 'active' : ''
-                }`}
-                id="nav-plant-preparations-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#nav-plant-preparations"
-                type="button"
-                role="tab"
-                aria-controls="nav-preparations"
-                aria-selected="false"
-                onClick={() => setActiveLeftMenu('nav-plant-preparations')}
-              >
-                Preparations
-              </button>
-              <button
-                className={`nav-link ${
-                  activeLeftMenu === 'nav-lab-validation' ? 'active' : ''
-                }`}
-                id="nav-lab-validation-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#nav-lab-validation"
-                type="button"
-                role="tab"
-                aria-controls="nav-lab-validation"
-                aria-selected="false"
-                onClick={() => setActiveLeftMenu('nav-lab-validation')}
-              >
-                Lab Validation
-              </button>
-              <button
-                className={`nav-link ${
-                  activeLeftMenu === 'nav-activity-log' ? 'active' : ''
-                }`}
-                id="nav-activity-log-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#nav-activity-log"
-                type="button"
-                role="tab"
-                aria-controls="nav-activity-log"
-                aria-selected="false"
-                onClick={() => setActiveLeftMenu('nav-activity-log')}
-              >
-                Activity Log
-              </button>
-            </div>
-          </nav>
-          <div className="tab-content" id="nav-tabContent">
-            <div
-              className={`tab-pane fade ${
-                activeLeftMenu === 'nav-plant-details'
-                  ? 'show active'
-                  : 'tab-pane fade'
-              }`}
-              id="nav-plant-details-tab"
-              role="tabpanel"
-              aria-labelledby="nav-plant-details-tab"
-            >
-              <TabPaneGrid
-                tabList={PLANT_DETAIL_TABS}
-                activeTab="plantDetail"
-                dataID={plantId}
-                plantExtractionId={0}
-              />
-            </div>
-            <div
-              className={`tab-pane fade ${
-                activeLeftMenu === 'nav-plant-funcationalities'
-                  ? 'show active'
-                  : 'tab-pane fade'
-              }`}
-              id="nav-plant-funcationalities-tab"
-              role="tabpanel"
-              aria-labelledby="nav-plant-funcationalities-tab"
-            >
-              <PlantFunctionalities
-                plantId={plantId}
-                plantFunctionalities={plantFunctionalities}
-              />
-            </div>
-            <div
-              className={`tab-pane fade ${
-                activeLeftMenu === 'nav-plant-preparations'
-                  ? 'show active'
-                  : 'tab-pane fade'
-              }`}
-              id="nav-plant-preparations-tab"
-              role="tabpanel"
-              aria-labelledby="nav-plant-preparations-tab"
-            >
-              <PlantExtract
-                plantId={plantId}
-                plantExtractions={plantExtractions}
-              />
-              <PlantProperties
-                plantId={plantId}
-                plantExtractions={plantExtractions}
-                readOnly={false}
-              />
-            </div>
-            <div
-              className={`tab-pane fade ${
-                activeLeftMenu === 'nav-lab-validation'
-                  ? 'show active'
-                  : 'tab-pane fade'
-              }`}
-              id="nav-lab-validation-tab"
-              role="tabpanel"
-              aria-labelledby="nav-lab-validation-tab"
-            >
-              <SamplesLabValidation plantId={plantId} labSamples={labSamples} />
-            </div>
-            <div
-              className={`tab-pane fade ${
-                activeLeftMenu === 'nav-activity-log'
-                  ? 'show active'
-                  : 'tab-pane fade'
-              }`}
-              id="nav-activity-log-tab"
-              role="tabpanel"
-              aria-labelledby="nav-activity-log-tab"
-            >
-              {PLANT_LOG_PERMISSION.some((v) => authRoles?.includes(v)) && (
-                <PlantLog plantId={plantId} />
-              )}
-            </div>
-          </div>
+        <div className="row">          
           <div className="additiveDetails-tabs">
             <div className="radioBtn-Type">
               <div className="radio">
@@ -383,6 +219,173 @@ const PlantWrapper = () => {
               </div>
             </div>
           </div>
+          <div className="full-left-panel-tabs">
+            <div className="fixed-left-panel">
+              <nav>
+                <div className="nav nav-tabs" id="nav-tab" role="tablist">
+                  <button
+                    className={`nav-link ${
+                      activeLeftMenu === 'nav-plant-details' ? 'active' : ''
+                    }`}
+                    id="nav-plant-details-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#nav-plant-details"
+                    type="button"
+                    role="tab"
+                    aria-controls="nav-details"
+                    aria-selected="true"
+                    onClick={() => setActiveLeftMenu('nav-plant-details')}
+                  >
+                    Plant Details 
+                  </button>
+                  <button
+                    className={`nav-link ${
+                      activeLeftMenu === 'nav-plant-funcationalities'
+                        ? 'active'
+                        : ''
+                    }`}
+                    id="nav-plant-funcationalities-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#nav-plant-funcationalities"
+                    type="button"
+                    role="tab"
+                    aria-controls="nav-funcationalities"
+                    aria-selected="false"
+                    onClick={() => setActiveLeftMenu('nav-plant-funcationalities')}
+                  >
+                    Functionalties
+                  </button>
+                  <button
+                    className={`nav-link ${
+                      activeLeftMenu === 'nav-plant-preparations' ? 'active' : ''
+                    }`}
+                    id="nav-plant-preparations-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#nav-plant-preparations"
+                    type="button"
+                    role="tab"
+                    aria-controls="nav-preparations"
+                    aria-selected="false"
+                    onClick={() => setActiveLeftMenu('nav-plant-preparations')}
+                  >
+                    Preparations
+                  </button>
+                  <button
+                    className={`nav-link ${
+                      activeLeftMenu === 'nav-lab-validation' ? 'active' : ''
+                    }`}
+                    id="nav-lab-validation-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#nav-lab-validation"
+                    type="button"
+                    role="tab"
+                    aria-controls="nav-lab-validation"
+                    aria-selected="false"
+                    onClick={() => setActiveLeftMenu('nav-lab-validation')}
+                  >
+                    Lab Validation
+                  </button>
+                  <button
+                    className={`nav-link ${
+                      activeLeftMenu === 'nav-activity-log' ? 'active' : ''
+                    }`}
+                    id="nav-activity-log-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#nav-activity-log"
+                    type="button"
+                    role="tab"
+                    aria-controls="nav-activity-log"
+                    aria-selected="false"
+                    onClick={() => setActiveLeftMenu('nav-activity-log')}
+                  >
+                    Activity Log
+                  </button>
+                </div>
+              </nav>
+            </div>
+            <div className="fixed-right-panel">
+              <div className="tab-content" id="nav-tabContent">
+                <div
+                  className={`tab-pane plantsTabs-inner fade ${
+                    activeLeftMenu === 'nav-plant-details'
+                      ? 'show active'
+                      : 'tab-pane fade'
+                  }`}
+                  id="nav-plant-details-tab"
+                  role="tabpanel"
+                  aria-labelledby="nav-plant-details-tab"
+                >
+                  <TabPaneGrid
+                    tabList={PLANT_DETAIL_TABS}
+                    activeTab="plantDetail"
+                    dataID={plantId}
+                    plantExtractionId={0}
+                  />
+                </div>
+                <div
+                  className={`tab-pane fade ${
+                    activeLeftMenu === 'nav-plant-funcationalities'
+                      ? 'show active'
+                      : 'tab-pane fade'
+                  }`}
+                  id="nav-plant-funcationalities-tab"
+                  role="tabpanel"
+                  aria-labelledby="nav-plant-funcationalities-tab"
+                >
+                  <PlantFunctionalities
+                    plantId={plantId}
+                    plantFunctionalities={plantFunctionalities}
+                  />
+                </div>
+                <div
+                  className={`tab-pane fade ${
+                    activeLeftMenu === 'nav-plant-preparations'
+                      ? 'show active'
+                      : 'tab-pane fade'
+                  }`}
+                  id="nav-plant-preparations-tab"
+                  role="tabpanel"
+                  aria-labelledby="nav-plant-preparations-tab"
+                >
+                  <PlantExtract
+                    plantId={plantId}
+                    plantExtractions={plantExtractions}
+                  />
+                  <PlantProperties
+                    plantId={plantId}
+                    plantExtractions={plantExtractions}
+                    readOnly={false}
+                  />
+                </div>
+                <div
+                  className={`tab-pane fade ${
+                    activeLeftMenu === 'nav-lab-validation'
+                      ? 'show active'
+                      : 'tab-pane fade'
+                  }`}
+                  id="nav-lab-validation-tab"
+                  role="tabpanel"
+                  aria-labelledby="nav-lab-validation-tab"
+                >
+                  <SamplesLabValidation plantId={plantId} labSamples={labSamples} />
+                </div>
+                <div
+                  className={`tab-pane fade ${
+                    activeLeftMenu === 'nav-activity-log'
+                      ? 'show active'
+                      : 'tab-pane fade'
+                  }`}
+                  id="nav-activity-log-tab"
+                  role="tabpanel"
+                  aria-labelledby="nav-activity-log-tab"
+                >
+                  {PLANT_LOG_PERMISSION.some((v) => authRoles?.includes(v)) && (
+                    <PlantLog plantId={plantId} />
+                  )}
+                </div>
+              </div>
+            </div>  
+          </div>            
         </div>
       </div>
       {isShowConfirmModel && (
