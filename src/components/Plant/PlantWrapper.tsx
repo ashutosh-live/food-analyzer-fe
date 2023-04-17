@@ -117,24 +117,56 @@ const PlantWrapper = () => {
 
   const handleLeftMenuClick = (leftMenuId: string) => {
     setActiveLeftMenu(leftMenuId);
-    dispatch(showOverlay());
-    if (leftMenuId === 'nav-plant-funcationalities') {
+    if (leftMenuId === 'nav-plant-details') {
+    } else if (leftMenuId === 'nav-plant-funcationalities') {
       dispatch(getPlantFunctionalities(plantId));
       setShowFunctionalityForm(false);
-      dispatch(hideOverlay());
     } else if (leftMenuId === 'nav-plant-preparations') {
       dispatch(getPlantExtractions(plantId));
       setShowFunctionalityForm(false);
-      dispatch(hideOverlay());
     } else if (leftMenuId === 'nav-lab-validation') {
       dispatch(getLabSamplesByPlantId(plantId));
       setShowFunctionalityForm(false);
-      dispatch(hideOverlay());
     } else if (leftMenuId === 'nav-activity-log') {
       dispatch(getPlantActivityLogs(plantId));
-      dispatch(hideOverlay());
-    } else if (leftMenuId === 'nav-plant-details') {
-      dispatch(hideOverlay());
+    }
+  };
+  const renderTab = () => {
+    if (activeLeftMenu === 'nav-plant-details') {
+      return (
+        <TabPaneGrid
+          tabList={PLANT_DETAIL_TABS}
+          activeTab="plantDetail"
+          dataID={plantId}
+          plantExtractionId={0}
+        />
+      );
+    } else if (activeLeftMenu === 'nav-plant-funcationalities') {
+      return (
+        <PlantFunctionalities
+          plantId={plantId}
+          plantFunctionalities={plantFunctionalities}
+          showFunctionalityForm={showFunctionalityForm}
+        />
+      );
+    } else if (activeLeftMenu === 'nav-plant-preparations') {
+      return (
+        <>
+          <PlantExtract plantId={plantId} plantExtractions={plantExtractions} />
+          <PlantProperties
+            plantId={plantId}
+            plantExtractions={plantExtractions}
+            readOnly={false}
+          />
+        </>
+      );
+    } else if (activeLeftMenu === 'nav-lab-validation') {
+      return <SamplesLabValidation plantId={plantId} labSamples={labSamples} />;
+    } else if (
+      PLANT_LOG_PERMISSION.some((v) => authRoles?.includes(v)) &&
+      activeLeftMenu === 'nav-activity-log'
+    ) {
+      return <PlantLog plantId={plantId} />;
     }
   };
 
@@ -335,87 +367,8 @@ const PlantWrapper = () => {
             </div>
             <div className="fixed-right-panel">
               <div className="tab-content" id="nav-tabContent">
-                <div
-                  className={`tab-pane plantsTabs-inner fade ${
-                    activeLeftMenu === 'nav-plant-details'
-                      ? 'show active'
-                      : 'tab-pane fade'
-                  }`}
-                  id="nav-plant-details-tab"
-                  role="tabpanel"
-                  aria-labelledby="nav-plant-details-tab"
-                >
-                  <TabPaneGrid
-                    tabList={PLANT_DETAIL_TABS}
-                    activeTab="plantDetail"
-                    dataID={plantId}
-                    plantExtractionId={0}
-                  />
-                </div>
-                <div
-                  className={`tab-pane fade ${
-                    activeLeftMenu === 'nav-plant-funcationalities'
-                      ? 'show active'
-                      : 'tab-pane fade'
-                  }`}
-                  id="nav-plant-funcationalities-tab"
-                  role="tabpanel"
-                  aria-labelledby="nav-plant-funcationalities-tab"
-                >
-                  <PlantFunctionalities
-                    plantId={plantId}
-                    plantFunctionalities={plantFunctionalities}
-                    showFunctionalityForm={showFunctionalityForm}
-                  />
-                </div>
-                <div
-                  className={`tab-pane fade ${
-                    activeLeftMenu === 'nav-plant-preparations'
-                      ? 'show active'
-                      : 'tab-pane fade'
-                  }`}
-                  id="nav-plant-preparations-tab"
-                  role="tabpanel"
-                  aria-labelledby="nav-plant-preparations-tab"
-                >
-                  <PlantExtract
-                    plantId={plantId}
-                    plantExtractions={plantExtractions}
-                  />
-                  <PlantProperties
-                    plantId={plantId}
-                    plantExtractions={plantExtractions}
-                    readOnly={false}
-                  />
-                </div>
-                <div
-                  className={`tab-pane fade ${
-                    activeLeftMenu === 'nav-lab-validation'
-                      ? 'show active'
-                      : 'tab-pane fade'
-                  }`}
-                  id="nav-lab-validation-tab"
-                  role="tabpanel"
-                  aria-labelledby="nav-lab-validation-tab"
-                >
-                  <SamplesLabValidation
-                    plantId={plantId}
-                    labSamples={labSamples}
-                  />
-                </div>
-                <div
-                  className={`tab-pane fade ${
-                    activeLeftMenu === 'nav-activity-log'
-                      ? 'show active'
-                      : 'tab-pane fade'
-                  }`}
-                  id="nav-activity-log-tab"
-                  role="tabpanel"
-                  aria-labelledby="nav-activity-log-tab"
-                >
-                  {PLANT_LOG_PERMISSION.some((v) => authRoles?.includes(v)) && (
-                    <PlantLog plantId={plantId} />
-                  )}
+                <div className={`tab-pane fade active show`} role="tabpanel">
+                  {renderTab()}
                 </div>
               </div>
             </div>
