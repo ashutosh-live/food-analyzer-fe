@@ -22,6 +22,7 @@ import { PLANT_MSG } from '../../utils/messages';
 interface FunctionlitiesProp {
   plantId: number;
   plantFunctionalities: GridData;
+  showFunctionalityForm: boolean;
 }
 
 const getEditFuncFormData = (
@@ -39,6 +40,7 @@ const getEditFuncFormData = (
 const PlantFunctionalities = ({
   plantId,
   plantFunctionalities,
+  showFunctionalityForm,
 }: FunctionlitiesProp) => {
   const dispatch = useAppDispatch();
   const progressStatus = useAppSelector((state) => state.plantDetail.status);
@@ -46,7 +48,9 @@ const PlantFunctionalities = ({
 
   const { plantFunctionalitiesLookup, plantPartsLookUp, sourceLookup } =
     useAppSelector((state) => state.plantDetail);
-  const [showAddFunctionality, setShowAddFunctionality] = useState(false);
+  const [showAddFunctionality, setShowAddFunctionality] = useState(
+    showFunctionalityForm
+  );
   const [functionalityFormData, setFunctionalityFormData] = useState(
     getEditFuncFormData()
   );
@@ -159,7 +163,7 @@ const PlantFunctionalities = ({
       })
     );
   };
-
+  console.log(showAddFunctionality, '-----');
   return (
     <>
       <div ref={functionalityRef} className="row">

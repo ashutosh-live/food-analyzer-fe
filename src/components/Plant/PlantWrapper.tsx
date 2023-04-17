@@ -17,6 +17,7 @@ import {
   getLabSamplesByPlantId,
   updateIsOriginal,
   getPlantFormsLookUp,
+  getPlantActivityLogs,
 } from '../../slices/plantDetail';
 
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
@@ -43,6 +44,8 @@ const PlantWrapper = () => {
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [currentModal, setCurrentModal] = useState('');
   const [activeLeftMenu, setActiveLeftMenu] = useState('nav-plant-details');
+  const [showFunctionalityForm, setShowFunctionalityForm] = useState(false);
+
   const {
     plantsData,
     plantFunctionalities,
@@ -59,14 +62,11 @@ const PlantWrapper = () => {
       dispatch(showOverlay());
       await dispatch(
         getPlantData(plantId, () => {
-          dispatch(getPlantFunctionalities(plantId));
-          dispatch(getPlantExtractions(plantId));
           dispatch(hideOverlay());
           dispatch(getLookUp());
           dispatch(getPlantPartsLookUp());
           dispatch(getSourceLookUp());
           dispatch(getPlantFormsLookUp());
-          dispatch(getLabSamplesByPlantId(plantId));
         })
       );
       dispatch(hideOverlay());
@@ -114,6 +114,30 @@ const PlantWrapper = () => {
         window.open(`/plants/${plant.id}`, `${index}`);
       });
   };
+
+  const handleLeftMenuClick = (leftMenuId: string) => {
+    setActiveLeftMenu(leftMenuId);
+    dispatch(showOverlay());
+    if (leftMenuId === 'nav-plant-funcationalities') {
+      dispatch(getPlantFunctionalities(plantId));
+      setShowFunctionalityForm(false);
+      dispatch(hideOverlay());
+    } else if (leftMenuId === 'nav-plant-preparations') {
+      dispatch(getPlantExtractions(plantId));
+      setShowFunctionalityForm(false);
+      dispatch(hideOverlay());
+    } else if (leftMenuId === 'nav-lab-validation') {
+      dispatch(getLabSamplesByPlantId(plantId));
+      setShowFunctionalityForm(false);
+      dispatch(hideOverlay());
+    } else if (leftMenuId === 'nav-activity-log') {
+      dispatch(getPlantActivityLogs(plantId));
+      dispatch(hideOverlay());
+    } else if (leftMenuId === 'nav-plant-details') {
+      dispatch(hideOverlay());
+    }
+  };
+
   if (errorMsg && errorMsg === 'GEN0012') return <NotFound homeUrl="/plants" />;
   return (
     <section className="middle-wrapper">
@@ -187,10 +211,10 @@ const PlantWrapper = () => {
                   )}
                 </ul>
               </div>
-            </div>  
-          </div>          
+            </div>
+          </div>
         </div>
-        <div className="row">          
+        <div className="row">
           <div className="additiveDetails-tabs">
             <div className="radioBtn-Type">
               <div className="radio">
@@ -234,9 +258,9 @@ const PlantWrapper = () => {
                     role="tab"
                     aria-controls="nav-details"
                     aria-selected="true"
-                    onClick={() => setActiveLeftMenu('nav-plant-details')}
+                    onClick={() => handleLeftMenuClick('nav-plant-details')}
                   >
-                    Plant Details 
+                    Plant Details
                   </button>
                   <button
                     className={`nav-link ${
@@ -251,13 +275,17 @@ const PlantWrapper = () => {
                     role="tab"
                     aria-controls="nav-funcationalities"
                     aria-selected="false"
-                    onClick={() => setActiveLeftMenu('nav-plant-funcationalities')}
+                    onClick={() =>
+                      handleLeftMenuClick('nav-plant-funcationalities')
+                    }
                   >
                     Functionalties
                   </button>
                   <button
                     className={`nav-link ${
-                      activeLeftMenu === 'nav-plant-preparations' ? 'active' : ''
+                      activeLeftMenu === 'nav-plant-preparations'
+                        ? 'active'
+                        : ''
                     }`}
                     id="nav-plant-preparations-tab"
                     data-bs-toggle="tab"
@@ -266,7 +294,9 @@ const PlantWrapper = () => {
                     role="tab"
                     aria-controls="nav-preparations"
                     aria-selected="false"
-                    onClick={() => setActiveLeftMenu('nav-plant-preparations')}
+                    onClick={() =>
+                      handleLeftMenuClick('nav-plant-preparations')
+                    }
                   >
                     Preparations
                   </button>
@@ -281,7 +311,7 @@ const PlantWrapper = () => {
                     role="tab"
                     aria-controls="nav-lab-validation"
                     aria-selected="false"
-                    onClick={() => setActiveLeftMenu('nav-lab-validation')}
+                    onClick={() => handleLeftMenuClick('nav-lab-validation')}
                   >
                     Lab Validation
                   </button>
@@ -296,7 +326,7 @@ const PlantWrapper = () => {
                     role="tab"
                     aria-controls="nav-activity-log"
                     aria-selected="false"
-                    onClick={() => setActiveLeftMenu('nav-activity-log')}
+                    onClick={() => handleLeftMenuClick('nav-activity-log')}
                   >
                     Activity Log
                   </button>
@@ -335,6 +365,7 @@ const PlantWrapper = () => {
                   <PlantFunctionalities
                     plantId={plantId}
                     plantFunctionalities={plantFunctionalities}
+                    showFunctionalityForm={showFunctionalityForm}
                   />
                 </div>
                 <div
@@ -367,7 +398,10 @@ const PlantWrapper = () => {
                   role="tabpanel"
                   aria-labelledby="nav-lab-validation-tab"
                 >
-                  <SamplesLabValidation plantId={plantId} labSamples={labSamples} />
+                  <SamplesLabValidation
+                    plantId={plantId}
+                    labSamples={labSamples}
+                  />
                 </div>
                 <div
                   className={`tab-pane fade ${
@@ -384,8 +418,8 @@ const PlantWrapper = () => {
                   )}
                 </div>
               </div>
-            </div>  
-          </div>            
+            </div>
+          </div>
         </div>
       </div>
       {isShowConfirmModel && (
