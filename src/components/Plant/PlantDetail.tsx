@@ -147,7 +147,10 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
   return (
     <>
       <div className="row">
-        <div className="dashboard-form-container">
+        <div className="small-title-new">
+          <h2>Plant Detail</h2>            
+        </div>
+        <div className="dashboard-form-container">          
           <div className="sliderCustom">
             <label htmlFor="plus">Plant photo</label>
             <span>
