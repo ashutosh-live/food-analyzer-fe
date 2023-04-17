@@ -36,7 +36,7 @@ import { SERVICE_STATUS } from '../../utils/types';
 import ConfirmModal from '../ConfirmModal';
 import { PLANT_MSG } from '../../utils/messages';
 import SamplesLabValidation from '../labValidation/SamplesLabValidation';
-import PlantDetail from './PlantDetail';
+import PlantPropertiesForm from './PlantPropertiesForm';
 
 const PlantWrapper = () => {
   const dispatch = useAppDispatch();
@@ -134,15 +134,30 @@ const PlantWrapper = () => {
   };
   const renderTab = () => {
     if (activeLeftMenu === 'nav-plant-details') {
-      return <PlantDetail dataID={plantId} />;
-    } else if (activeLeftMenu === 'nav-plant-funcationalities') {
       return (
-        <PlantFunctionalities
-          plantId={plantId}
-          plantFunctionalities={plantFunctionalities}
-          showFunctionalityForm={showFunctionalityForm}
+        <TabPaneGrid
+          tabList={PLANT_DETAIL_TABS}
+          activeTab="plantDetail"
+          dataID={plantId}
+          plantExtractionId={0}
         />
       );
+      // } else if (activeLeftMenu === 'nav-plant-sustainability') {
+      // } else if (activeLeftMenu === 'nav-plant-ayurveda') {
+      //   <TabPaneGrid
+      //     tabList={PLANT_DETAIL_TABS}
+      //     activeTab="ayurveda"
+      //     dataID={plantId}
+      //     plantExtractionId={0}
+      //   />;
+      // } else if (activeLeftMenu === 'nav-plant-funcationalities') {
+      //   return (
+      //     <PlantFunctionalities
+      //       plantId={plantId}
+      //       plantFunctionalities={plantFunctionalities}
+      //       showFunctionalityForm={showFunctionalityForm}
+      //     />
+      //   );
     } else if (activeLeftMenu === 'nav-plant-preparations') {
       return (
         <>
@@ -290,6 +305,40 @@ const PlantWrapper = () => {
                   </button>
                   <button
                     className={`nav-link ${
+                      activeLeftMenu === 'nav-plant-sustainability'
+                        ? 'active'
+                        : ''
+                    }`}
+                    id="nav-plant-sustainability-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#nav-plant-sustainability"
+                    type="button"
+                    role="tab"
+                    aria-controls="nav-plant-sustainability"
+                    aria-selected="true"
+                    onClick={() =>
+                      handleLeftMenuClick('nav-plant-sustainability')
+                    }
+                  >
+                    Sustainability
+                  </button>
+                  <button
+                    className={`nav-link ${
+                      activeLeftMenu === 'nav-plant-ayurveda' ? 'active' : ''
+                    }`}
+                    id="nav-plant-ayurveda-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#nav-plant-ayurveda"
+                    type="button"
+                    role="tab"
+                    aria-controls="nav-plant-ayurveda"
+                    aria-selected="true"
+                    onClick={() => handleLeftMenuClick('nav-plant-ayurveda')}
+                  >
+                    Ayurveda
+                  </button>
+                  <button
+                    className={`nav-link ${
                       activeLeftMenu === 'nav-plant-funcationalities'
                         ? 'active'
                         : ''
@@ -305,7 +354,7 @@ const PlantWrapper = () => {
                       handleLeftMenuClick('nav-plant-funcationalities')
                     }
                   >
-                    Functionalities
+                    Functionalties
                   </button>
                   <button
                     className={`nav-link ${
