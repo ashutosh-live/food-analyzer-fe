@@ -147,6 +147,7 @@ const PlantWrapper = () => {
       return <PlantDetail dataID={plantId} />;
     } else if (activeLeftMenu === 'nav-plant-sustainability') {
       return (
+        <div>
         <PlantPropertiesForm
           tabID={'sustainability'}
           tabProps={SUSTAINABILITIES_PROPERTIES}
@@ -154,6 +155,7 @@ const PlantWrapper = () => {
           plantExtractionId={0}
           readOnly={false}
         />
+        </div>
       );
     } else if (activeLeftMenu === 'nav-plant-ayurveda') {
       return (
