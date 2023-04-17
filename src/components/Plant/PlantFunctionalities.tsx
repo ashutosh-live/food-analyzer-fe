@@ -333,7 +333,7 @@ const PlantFunctionalities = ({
                 ...plantFunctionalities,
                 totalResultCount: plantFunctionalities.totalResultCount,
               }}
-              onRowEdit={handleEditClick}
+              onRowClick={handleEditClick}
             />
           </div>
         </div>

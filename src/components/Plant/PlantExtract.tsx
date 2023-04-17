@@ -345,7 +345,8 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
                 ...plantExtractions,
                 totalResultCount: plantExtractions.totalResultCount,
               }}
-              onRowEdit={handleEditClick}
+              //onRowEdit={handleEditClick}
+              onRowClick={handleEditClick}
             />
           </div>
         </div>
