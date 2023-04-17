@@ -324,7 +324,7 @@
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    margin-bottom:15px;
+    margin-bottom:20px;
     float:left;
     width:100%;             
     .breadcrumb-div {
@@ -411,6 +411,9 @@
     }
     .rightPanel {
         padding: 0px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
 
         label {
             color: #6C7789;
@@ -436,7 +439,89 @@
             border-radius: 8px;
             background-color: #FFF7F5;
         }
-
+        .radioBtn-Type{
+            margin-top: 0;
+            float: right;              
+            .radio{  
+                display: inline-block;              
+                p{
+                    display:inline-block; 
+                    margin-right:20px;  
+                    margin-bottom:0px;        
+                    @media screen and (max-width:1440px){
+                        margin-right:15px;  
+                    }             
+                    &:last-child{
+                        margin-right:0px; 
+                    }
+                }    
+                label{
+                    display: inline-block; 
+                    position: relative;                               
+                    font-size: 16px;                      
+                    font-weight:600;
+                    color: #69778B; 
+                    line-height: 25px; 
+                    margin: 0;    
+                    cursor:pointer;  
+                    @media screen and (max-width:1440px){
+                        font-size:14px;   
+                        line-height: 20px;   
+                    }          
+                    &:before{
+                        content: "";
+                        display: inline-block;                   
+                        width:24px;
+                        height:24px;                                  
+                        border:2px solid #73788e;
+                        background-color: #fff;    
+                        border-radius:100%;
+                        -webkit-border-radius:100%;              
+                        -moz-border-radius:100%;              
+                        float: left;
+                        margin-right:7px;
+                        cursor: pointer;
+                        @media screen and (max-width:1440px){
+                            width:20px;    
+                            margin-right: 5px;
+                            height:20px;  
+                        } 
+                    }
+                    &:after{               
+                        display: inline-block;                  
+                        width:24px;
+                        line-height: 23px; 
+                        cursor: pointer;
+                        height:24px; 
+                        float: left;                  
+                        border:2px solid #73788e;
+                        margin-right:7px;
+                        border-radius:100%;
+                        -webkit-border-radius:100%;              
+                        -moz-border-radius:100%;  
+                        @media screen and (max-width:1440px){
+                            width:20px;    
+                            margin-right: 5px;
+                            height:20px;  
+                        }                       
+                    }  
+                }      
+                input[type="radio"]{
+                    opacity: 0;
+                    display: none;                
+                }
+                input[type="radio"]:checked + label::after{
+                    background:#6EB724 url(assets/images/tick-white.svg) no-repeat;
+                    content:"";                   
+                    border-color:#6EB724;  
+                    background-position: center;
+                    background-size: 16px;
+                }
+                input[type="radio"]:checked + label::before {
+                  display:none;    
+                }
+            }    
+        } 
         .action-btn {
             padding: 0px;
 
