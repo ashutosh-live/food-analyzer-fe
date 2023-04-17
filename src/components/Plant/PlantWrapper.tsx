@@ -147,25 +147,29 @@ const PlantWrapper = () => {
       return <PlantDetail dataID={plantId} />;
     } else if (activeLeftMenu === 'nav-plant-sustainability') {
       return (
-        <div>
-        <PlantPropertiesForm
-          tabID={'sustainability'}
-          tabProps={SUSTAINABILITIES_PROPERTIES}
-          dataID={plantId}
-          plantExtractionId={0}
-          readOnly={false}
-        />
+        <div className="sustainability-yurveda-form">
+          <div class="small-title-new"><h2>Sustainability</h2></div>
+          <PlantPropertiesForm
+            tabID={'sustainability'}
+            tabProps={SUSTAINABILITIES_PROPERTIES}
+            dataID={plantId}
+            plantExtractionId={0}
+            readOnly={false}
+          />
         </div>
       );
     } else if (activeLeftMenu === 'nav-plant-ayurveda') {
       return (
-        <PlantPropertiesForm
-          tabID={'ayurveda'}
-          tabProps={AYURVEDAS_PROPERTIES}
-          dataID={plantId}
-          plantExtractionId={0}
-          readOnly={false}
-        />
+        <div className="sustainability-yurveda-form">
+          <div class="small-title-new"><h2>Ayurveda</h2></div>
+          <PlantPropertiesForm
+            tabID={'ayurveda'}
+            tabProps={AYURVEDAS_PROPERTIES}
+            dataID={plantId}
+            plantExtractionId={0}
+            readOnly={false}
+          />
+        </div>  
       );
     } else if (activeLeftMenu === 'nav-plant-funcationalities') {
       return (
