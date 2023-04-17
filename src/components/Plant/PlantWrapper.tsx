@@ -36,6 +36,7 @@ import { SERVICE_STATUS } from '../../utils/types';
 import ConfirmModal from '../ConfirmModal';
 import { PLANT_MSG } from '../../utils/messages';
 import SamplesLabValidation from '../labValidation/SamplesLabValidation';
+import PlantDetail from './PlantDetail';
 
 const PlantWrapper = () => {
   const dispatch = useAppDispatch();
@@ -133,14 +134,7 @@ const PlantWrapper = () => {
   };
   const renderTab = () => {
     if (activeLeftMenu === 'nav-plant-details') {
-      return (
-        <TabPaneGrid
-          tabList={PLANT_DETAIL_TABS}
-          activeTab="plantDetail"
-          dataID={plantId}
-          plantExtractionId={0}
-        />
-      );
+      return <PlantDetail dataID={plantId} />;
     } else if (activeLeftMenu === 'nav-plant-funcationalities') {
       return (
         <PlantFunctionalities
@@ -311,7 +305,7 @@ const PlantWrapper = () => {
                       handleLeftMenuClick('nav-plant-funcationalities')
                     }
                   >
-                    Functionalties
+                    Functionalities
                   </button>
                   <button
                     className={`nav-link ${
