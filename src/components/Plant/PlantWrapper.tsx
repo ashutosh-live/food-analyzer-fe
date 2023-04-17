@@ -37,6 +37,11 @@ import ConfirmModal from '../ConfirmModal';
 import { PLANT_MSG } from '../../utils/messages';
 import SamplesLabValidation from '../labValidation/SamplesLabValidation';
 import PlantPropertiesForm from './PlantPropertiesForm';
+import PlantDetail from './PlantDetail';
+import {
+  AYURVEDAS_PROPERTIES,
+  SUSTAINABILITIES_PROPERTIES,
+} from '../../utils/plantProperties';
 
 const PlantWrapper = () => {
   const dispatch = useAppDispatch();
@@ -118,9 +123,14 @@ const PlantWrapper = () => {
 
   const handleLeftMenuClick = (leftMenuId: string) => {
     setActiveLeftMenu(leftMenuId);
-    if (leftMenuId === 'nav-plant-details') {
-    } else if (leftMenuId === 'nav-plant-funcationalities') {
+    if (leftMenuId === 'nav-plant-funcationalities') {
       dispatch(getPlantFunctionalities(plantId));
+      setShowFunctionalityForm(false);
+    } else if (
+      leftMenuId === 'nav-plant-sustainability' ||
+      leftMenuId === 'nav-plant-ayurveda' ||
+      leftMenuId === 'nav-plant-details'
+    ) {
       setShowFunctionalityForm(false);
     } else if (leftMenuId === 'nav-plant-preparations') {
       dispatch(getPlantExtractions(plantId));
@@ -134,30 +144,35 @@ const PlantWrapper = () => {
   };
   const renderTab = () => {
     if (activeLeftMenu === 'nav-plant-details') {
+      return <PlantDetail dataID={plantId} />;
+    } else if (activeLeftMenu === 'nav-plant-sustainability') {
       return (
-        <TabPaneGrid
-          tabList={PLANT_DETAIL_TABS}
-          activeTab="plantDetail"
+        <PlantPropertiesForm
+          tabID={'sustainability'}
+          tabProps={SUSTAINABILITIES_PROPERTIES}
           dataID={plantId}
           plantExtractionId={0}
+          readOnly={false}
         />
       );
-      // } else if (activeLeftMenu === 'nav-plant-sustainability') {
-      // } else if (activeLeftMenu === 'nav-plant-ayurveda') {
-      //   <TabPaneGrid
-      //     tabList={PLANT_DETAIL_TABS}
-      //     activeTab="ayurveda"
-      //     dataID={plantId}
-      //     plantExtractionId={0}
-      //   />;
-      // } else if (activeLeftMenu === 'nav-plant-funcationalities') {
-      //   return (
-      //     <PlantFunctionalities
-      //       plantId={plantId}
-      //       plantFunctionalities={plantFunctionalities}
-      //       showFunctionalityForm={showFunctionalityForm}
-      //     />
-      //   );
+    } else if (activeLeftMenu === 'nav-plant-ayurveda') {
+      return (
+        <PlantPropertiesForm
+          tabID={'ayurveda'}
+          tabProps={AYURVEDAS_PROPERTIES}
+          dataID={plantId}
+          plantExtractionId={0}
+          readOnly={false}
+        />
+      );
+    } else if (activeLeftMenu === 'nav-plant-funcationalities') {
+      return (
+        <PlantFunctionalities
+          plantId={plantId}
+          plantFunctionalities={plantFunctionalities}
+          showFunctionalityForm={showFunctionalityForm}
+        />
+      );
     } else if (activeLeftMenu === 'nav-plant-preparations') {
       return (
         <>
@@ -281,7 +296,7 @@ const PlantWrapper = () => {
             </div>
           </div>
         </div>
-        <div className="row">          
+        <div className="row">
           <div className="full-left-panel-tabs">
             <div className="fixed-left-panel">
               <nav>
