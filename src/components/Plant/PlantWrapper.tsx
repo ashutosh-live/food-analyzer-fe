@@ -144,32 +144,13 @@ const PlantWrapper = () => {
   };
   const renderTab = () => {
     if (activeLeftMenu === 'nav-plant-details') {
-      return <PlantDetail dataID={plantId} />;
-    } else if (activeLeftMenu === 'nav-plant-sustainability') {
       return (
-        <div className="sustainability-yurveda-form">
-          <div className="small-title-new"><h2>Sustainability</h2></div>
-          <PlantPropertiesForm
-            tabID={'sustainability'}
-            tabProps={SUSTAINABILITIES_PROPERTIES}
-            dataID={plantId}
-            plantExtractionId={0}
-            readOnly={false}
-          />
-        </div>
-      );
-    } else if (activeLeftMenu === 'nav-plant-ayurveda') {
-      return (
-        <div className="sustainability-yurveda-form">
-          <div className="small-title-new"><h2>Ayurveda</h2></div>
-          <PlantPropertiesForm
-            tabID={'ayurveda'}
-            tabProps={AYURVEDAS_PROPERTIES}
-            dataID={plantId}
-            plantExtractionId={0}
-            readOnly={false}
-          />
-        </div>  
+        <TabPaneGrid
+          tabList={PLANT_DETAIL_TABS}
+          activeTab="plantDetail"
+          dataID={plantId}
+          plantExtractionId={0}
+        />
       );
     } else if (activeLeftMenu === 'nav-plant-funcationalities') {
       return (
@@ -321,40 +302,6 @@ const PlantWrapper = () => {
                     onClick={() => handleLeftMenuClick('nav-plant-details')}
                   >
                     Plant Details
-                  </button>
-                  <button
-                    className={`nav-link ${
-                      activeLeftMenu === 'nav-plant-sustainability'
-                        ? 'active'
-                        : ''
-                    }`}
-                    id="nav-plant-sustainability-tab"
-                    data-bs-toggle="tab"
-                    data-bs-target="#nav-plant-sustainability"
-                    type="button"
-                    role="tab"
-                    aria-controls="nav-plant-sustainability"
-                    aria-selected="true"
-                    onClick={() =>
-                      handleLeftMenuClick('nav-plant-sustainability')
-                    }
-                  >
-                    Sustainability
-                  </button>
-                  <button
-                    className={`nav-link ${
-                      activeLeftMenu === 'nav-plant-ayurveda' ? 'active' : ''
-                    }`}
-                    id="nav-plant-ayurveda-tab"
-                    data-bs-toggle="tab"
-                    data-bs-target="#nav-plant-ayurveda"
-                    type="button"
-                    role="tab"
-                    aria-controls="nav-plant-ayurveda"
-                    aria-selected="true"
-                    onClick={() => handleLeftMenuClick('nav-plant-ayurveda')}
-                  >
-                    Ayurveda
                   </button>
                   <button
                     className={`nav-link ${
