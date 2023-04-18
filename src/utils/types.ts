@@ -590,3 +590,7 @@ export type ReplacementTagData = {
   productCategory: number[];
   foodCategory: number[];
 };
+export type LeftPaneSettings = {
+  ID: string;
+  LABEL: string;
+}[];

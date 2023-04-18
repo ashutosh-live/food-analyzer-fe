@@ -28,6 +28,7 @@ import {
   PLANT_LOG_PERMISSION,
   TASK_REWORK_PERMISSION,
   MARK_COMPLETE_ALLOWED,
+  PLANT_LEFT_MENU,
 } from '../../utils/constants';
 import NotFound from '../NotFound';
 import TabPaneGrid from '../TabPaneGrid';
@@ -36,12 +37,6 @@ import { SERVICE_STATUS } from '../../utils/types';
 import ConfirmModal from '../ConfirmModal';
 import { PLANT_MSG } from '../../utils/messages';
 import SamplesLabValidation from '../labValidation/SamplesLabValidation';
-import PlantPropertiesForm from './PlantPropertiesForm';
-import PlantDetail from './PlantDetail';
-import {
-  AYURVEDAS_PROPERTIES,
-  SUSTAINABILITIES_PROPERTIES,
-} from '../../utils/plantProperties';
 
 const PlantWrapper = () => {
   const dispatch = useAppDispatch();
@@ -49,7 +44,7 @@ const PlantWrapper = () => {
   const [isSaveBtnClick, setSaveBtnClick] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [currentModal, setCurrentModal] = useState('');
-  const [activeLeftMenu, setActiveLeftMenu] = useState('nav-plant-details');
+  const [activeLeftMenu, setActiveLeftMenu] = useState('plant-details');
   const [showFunctionalityForm, setShowFunctionalityForm] = useState(false);
 
   const {
@@ -123,27 +118,27 @@ const PlantWrapper = () => {
 
   const handleLeftMenuClick = (leftMenuId: string) => {
     setActiveLeftMenu(leftMenuId);
-    if (leftMenuId === 'nav-plant-funcationalities') {
+    if (leftMenuId === 'plant-funcationalities') {
       dispatch(getPlantFunctionalities(plantId));
       setShowFunctionalityForm(false);
     } else if (
-      leftMenuId === 'nav-plant-sustainability' ||
-      leftMenuId === 'nav-plant-ayurveda' ||
-      leftMenuId === 'nav-plant-details'
+      leftMenuId === 'plant-sustainability' ||
+      leftMenuId === 'plant-ayurveda' ||
+      leftMenuId === 'plant-details'
     ) {
       setShowFunctionalityForm(false);
-    } else if (leftMenuId === 'nav-plant-preparations') {
+    } else if (leftMenuId === 'plant-preparations') {
       dispatch(getPlantExtractions(plantId));
       setShowFunctionalityForm(false);
-    } else if (leftMenuId === 'nav-lab-validation') {
+    } else if (leftMenuId === 'lab-validation') {
       dispatch(getLabSamplesByPlantId(plantId));
       setShowFunctionalityForm(false);
-    } else if (leftMenuId === 'nav-activity-log') {
+    } else if (leftMenuId === 'activity-log') {
       dispatch(getPlantActivityLogs(plantId));
     }
   };
   const renderTab = () => {
-    if (activeLeftMenu === 'nav-plant-details') {
+    if (activeLeftMenu === 'plant-details') {
       return (
         <TabPaneGrid
           tabList={PLANT_DETAIL_TABS}
@@ -152,7 +147,7 @@ const PlantWrapper = () => {
           plantExtractionId={0}
         />
       );
-    } else if (activeLeftMenu === 'nav-plant-funcationalities') {
+    } else if (activeLeftMenu === 'plant-funcationalities') {
       return (
         <PlantFunctionalities
           plantId={plantId}
@@ -160,7 +155,7 @@ const PlantWrapper = () => {
           showFunctionalityForm={showFunctionalityForm}
         />
       );
-    } else if (activeLeftMenu === 'nav-plant-preparations') {
+    } else if (activeLeftMenu === 'plant-preparations') {
       return (
         <>
           <PlantExtract plantId={plantId} plantExtractions={plantExtractions} />
@@ -171,11 +166,11 @@ const PlantWrapper = () => {
           />
         </>
       );
-    } else if (activeLeftMenu === 'nav-lab-validation') {
+    } else if (activeLeftMenu === 'lab-validation') {
       return <SamplesLabValidation plantId={plantId} labSamples={labSamples} />;
     } else if (
       PLANT_LOG_PERMISSION.some((v) => authRoles?.includes(v)) &&
-      activeLeftMenu === 'nav-activity-log'
+      activeLeftMenu === 'activity-log'
     ) {
       return <PlantLog plantId={plantId} />;
     }
@@ -288,89 +283,26 @@ const PlantWrapper = () => {
             <div className="fixed-left-panel">
               <nav>
                 <div className="nav nav-tabs" id="nav-tab" role="tablist">
-                  <button
-                    className={`nav-link ${
-                      activeLeftMenu === 'nav-plant-details' ? 'active' : ''
-                    }`}
-                    id="nav-plant-details-tab"
-                    data-bs-toggle="tab"
-                    data-bs-target="#nav-plant-details"
-                    type="button"
-                    role="tab"
-                    aria-controls="nav-details"
-                    aria-selected="true"
-                    onClick={() => handleLeftMenuClick('nav-plant-details')}
-                  >
-                    Plant Details
-                  </button>
-                  <button
-                    className={`nav-link ${
-                      activeLeftMenu === 'nav-plant-funcationalities'
-                        ? 'active'
-                        : ''
-                    }`}
-                    id="nav-plant-funcationalities-tab"
-                    data-bs-toggle="tab"
-                    data-bs-target="#nav-plant-funcationalities"
-                    type="button"
-                    role="tab"
-                    aria-controls="nav-funcationalities"
-                    aria-selected="false"
-                    onClick={() =>
-                      handleLeftMenuClick('nav-plant-funcationalities')
-                    }
-                  >
-                    Functionalities
-                  </button>
-                  <button
-                    className={`nav-link ${
-                      activeLeftMenu === 'nav-plant-preparations'
-                        ? 'active'
-                        : ''
-                    }`}
-                    id="nav-plant-preparations-tab"
-                    data-bs-toggle="tab"
-                    data-bs-target="#nav-plant-preparations"
-                    type="button"
-                    role="tab"
-                    aria-controls="nav-preparations"
-                    aria-selected="false"
-                    onClick={() =>
-                      handleLeftMenuClick('nav-plant-preparations')
-                    }
-                  >
-                    Preparations
-                  </button>
-                  <button
-                    className={`nav-link ${
-                      activeLeftMenu === 'nav-lab-validation' ? 'active' : ''
-                    }`}
-                    id="nav-lab-validation-tab"
-                    data-bs-toggle="tab"
-                    data-bs-target="#nav-lab-validation"
-                    type="button"
-                    role="tab"
-                    aria-controls="nav-lab-validation"
-                    aria-selected="false"
-                    onClick={() => handleLeftMenuClick('nav-lab-validation')}
-                  >
-                    Lab Validation
-                  </button>
-                  <button
-                    className={`nav-link ${
-                      activeLeftMenu === 'nav-activity-log' ? 'active' : ''
-                    }`}
-                    id="nav-activity-log-tab"
-                    data-bs-toggle="tab"
-                    data-bs-target="#nav-activity-log"
-                    type="button"
-                    role="tab"
-                    aria-controls="nav-activity-log"
-                    aria-selected="false"
-                    onClick={() => handleLeftMenuClick('nav-activity-log')}
-                  >
-                    Activity Log
-                  </button>
+                  {PLANT_LEFT_MENU.map(({ ID, LABEL }) => {
+                    return (
+                      <button
+                        key={ID}
+                        className={`nav-link ${
+                          activeLeftMenu === ID ? 'active' : ''
+                        }`}
+                        id={`nav-${ID}-tab`}
+                        data-bs-toggle="tab"
+                        data-bs-target={`#nav-${ID}`}
+                        type="button"
+                        role="tab"
+                        aria-controls="nav-home"
+                        aria-selected="true"
+                        onClick={() => handleLeftMenuClick(ID)}
+                      >
+                        {LABEL}
+                      </button>
+                    );
+                  })}
                 </div>
               </nav>
             </div>
@@ -378,7 +310,7 @@ const PlantWrapper = () => {
               <div className="tab-content" id="nav-tabContent">
                 <div
                   className={
-                    activeLeftMenu === 'nav-plant-details'
+                    activeLeftMenu === 'plant-details'
                       ? `tab-pane plantsTabs-inner fade active show`
                       : `tab-pane fade active show`
                   }

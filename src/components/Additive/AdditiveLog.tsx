@@ -15,7 +15,7 @@ const AdditiveLog = ({ additiveId }: AdditiveLogProp) => {
     (state) => state.additiveDetail.additiveLog
   );
 
-  const [showLogs, setShowLogs] = useState(false);
+  const [showLogs, setShowLogs] = useState(true);
   const handleToggleLog = () => {
     setShowLogs(!showLogs);
     if (!showLogs) {
@@ -27,7 +27,7 @@ const AdditiveLog = ({ additiveId }: AdditiveLogProp) => {
       <div className="showHideSection">
         <div className="small-title">
           <h2>Activity Log</h2>
-          <Link
+          {/* <Link
             to="#"
             className={showLogs ? 'addBtn active' : 'addBtn'}
             onClick={handleToggleLog}
@@ -39,7 +39,7 @@ const AdditiveLog = ({ additiveId }: AdditiveLogProp) => {
                 name="minus-green.svg"
               />
             </span>
-          </Link>
+          </Link> */}
         </div>
       </div>
       {showLogs && (
