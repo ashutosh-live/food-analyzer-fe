@@ -376,7 +376,14 @@ const PlantWrapper = () => {
             </div>
             <div className="fixed-right-panel">
               <div className="tab-content" id="nav-tabContent">
-                <div className={`tab-pane fade active show`} role="tabpanel">
+                <div
+                  className={
+                    activeLeftMenu === 'nav-plant-details'
+                      ? `tab-pane plantsTabs-inner fade active show`
+                      : `tab-pane fade active show`
+                  }
+                  role="tabpanel"
+                >
                   {renderTab()}
                 </div>
               </div>
