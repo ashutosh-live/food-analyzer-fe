@@ -45,18 +45,9 @@ const PlantWrapper = () => {
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [currentModal, setCurrentModal] = useState('');
   const [activeLeftMenu, setActiveLeftMenu] = useState('plant-details');
-  const [showFunctionalityForm, setShowFunctionalityForm] = useState(false);
 
-  const {
-    plantsData,
-    plantFunctionalities,
-    plantExtractions,
-    errorMsg,
-    plantName,
-    plantCurrentStatus,
-    labSamples,
-    isOriginal,
-  } = useAppSelector((state) => state.plantDetail);
+  const { plantsData, errorMsg, plantName, plantCurrentStatus, isOriginal } =
+    useAppSelector((state) => state.plantDetail);
   const [currentIsOriginal, setCurrentIsOriginal] = useState<string>('');
   useEffect(() => {
     (async () => {
@@ -127,25 +118,11 @@ const PlantWrapper = () => {
         />
       );
     } else if (activeLeftMenu === 'plant-funcationalities') {
-      return (
-        <PlantFunctionalities
-          plantId={plantId}
-          plantFunctionalities={plantFunctionalities}
-        />
-      );
+      return <PlantFunctionalities plantId={plantId} />;
     } else if (activeLeftMenu === 'plant-preparations') {
-      return (
-        <>
-          <PlantExtract plantId={plantId} plantExtractions={plantExtractions} />
-          <PlantProperties
-            plantId={plantId}
-            plantExtractions={plantExtractions}
-            readOnly={false}
-          />
-        </>
-      );
+      return <PlantExtract plantId={plantId} />;
     } else if (activeLeftMenu === 'lab-validation') {
-      return <SamplesLabValidation plantId={plantId} labSamples={labSamples} />;
+      return <SamplesLabValidation plantId={plantId} />;
     } else if (
       PLANT_LOG_PERMISSION.some((v) => authRoles?.includes(v)) &&
       activeLeftMenu === 'activity-log'

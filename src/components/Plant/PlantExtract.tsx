@@ -24,10 +24,10 @@ import {
 } from '../../utils/constants';
 import ConfirmModal from '../ConfirmModal';
 import { PLANT_MSG } from '../../utils/messages';
+import PlantProperties from './PlantProperties';
 
 interface PlantExtractProp {
   plantId: number;
-  plantExtractions: GridData;
 }
 const getEditExtractionFormData = (
   plantFuncRow: Record<string, GridCell> | undefined = {}
@@ -41,7 +41,7 @@ const getEditExtractionFormData = (
     {}
   );
 
-const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
+const PlantExtract = ({ plantId }: PlantExtractProp) => {
   const dispatch = useAppDispatch();
   const progressStatus = useAppSelector((state) => state.plantDetail.status);
   const extractRef = useRef<HTMLDivElement>(null);
@@ -62,7 +62,7 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
   const [isExtractButton, setExtractButton] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [valueChange, setValueChange] = useState(false);
-
+  const { plantExtractions } = useAppSelector((state) => state.plantDetail);
   useEffect(() => {
     dispatch(getPlantExtractions(plantId));
     setShowAddExtraction(false);
@@ -365,6 +365,11 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
           message={PLANT_MSG.LEAVE_UNSAVED}
         />
       )}
+      <PlantProperties
+        plantId={plantId}
+        plantExtractions={plantExtractions}
+        readOnly={false}
+      />
     </>
   );
 };

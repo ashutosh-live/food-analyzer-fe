@@ -34,7 +34,6 @@ import SamplesLabValidationModalTabs from './SamplesLabValidationModalTabs';
 
 interface SamplesLabValidationProp {
   plantId: number;
-  labSamples: GridData;
 }
 const getEditLabSampleFormData = (
   plantFuncRow: Record<string, GridCell> | undefined = {}
@@ -51,14 +50,11 @@ const getEditLabSampleFormData = (
 const getLabSampleItem = (list: Array<any>, id: number) =>
   list.filter((item) => item.id == id)[0];
 
-const SamplesLabValidation = ({
-  plantId,
-  labSamples,
-}: SamplesLabValidationProp) => {
+const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
   const dispatch = useAppDispatch();
   const progressStatus = useAppSelector((state) => state.plantDetail.status);
   const extractRef = useRef<HTMLDivElement>(null);
-
+  const { labSamples } = useAppSelector((state) => state.plantDetail);
   const { plantPartsLookUp } = useAppSelector((state) => state.plantDetail);
   const [plantFormLookUp, setPlantFormLookUp] = useState([]);
   const [plantSubPartsLookUp, setPlantSubPartsLookUp] = useState(Array<LookUp>);
@@ -357,7 +353,7 @@ const SamplesLabValidation = ({
 
   useEffect(() => {
     dispatch(getSuppliers());
-     dispatch(getLabSamplesByPlantId(plantId));
+    dispatch(getLabSamplesByPlantId(plantId));
   }, [plantId]);
 
   useEffect(() => {

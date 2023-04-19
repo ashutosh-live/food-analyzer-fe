@@ -21,7 +21,6 @@ import { PLANT_MSG } from '../../utils/messages';
 
 interface FunctionlitiesProp {
   plantId: number;
-  plantFunctionalities: GridData;
 }
 
 const getEditFuncFormData = (
@@ -36,14 +35,11 @@ const getEditFuncFormData = (
     {}
   );
 
-const PlantFunctionalities = ({
-  plantId,
-  plantFunctionalities,
-}: FunctionlitiesProp) => {
+const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
   const dispatch = useAppDispatch();
   const progressStatus = useAppSelector((state) => state.plantDetail.status);
   const functionalityRef = useRef<HTMLDivElement>(null);
-
+  const { plantFunctionalities } = useAppSelector((state) => state.plantDetail);
   const { plantFunctionalitiesLookup, plantPartsLookUp, sourceLookup } =
     useAppSelector((state) => state.plantDetail);
   const [showAddFunctionality, setShowAddFunctionality] = useState(false);
