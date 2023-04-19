@@ -662,7 +662,7 @@ select {
                 margin-bottom:2px;     
                 @media screen and (max-width:1440px){
                     font-size:14px;   
-                    padding: 13px 15px;
+                    padding:13px 28px 13px 15px;
                 }
                 &.active{
                     background:#7FB541;
@@ -704,6 +704,9 @@ select {
                         -moz-transition: all ease 0.5s;
                         -ms-transition: all ease 0.5s;
                         -o-transition: all ease 0.5s;
+                        @media screen and (max-width:1366px) {
+                            right:-2px;        
+                        }
                     }
                 }
             }

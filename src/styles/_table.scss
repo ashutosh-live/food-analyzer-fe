@@ -2621,21 +2621,21 @@
                     }
                 }                    
                 &:nth-child(2) {
-                    width:1410px;   
+                    width:1200px;   
                     @media screen and (max-width:1680px){                                                            
-                        width:1200px;
-                    }
-                    @media screen and (max-width:1600px){                                                            
-                        width:1120px;
-                    }
-                    @media screen and (max-width:1440px){                                                            
                         width:1000px;
                     }
+                    @media screen and (max-width:1600px){                                                            
+                        width:920px;
+                    }
+                    @media screen and (max-width:1440px){                                                            
+                        width:800px;
+                    }
                     @media screen and (max-width:1366px){                                                            
-                        width:960px;
+                        width:760px;
                     } 
                     @media screen and (max-width:1280px){                                                            
-                        width:900px;
+                        width:700px;
                     }                                     
                 }
                 &:last-child {
@@ -3085,13 +3085,89 @@
             thead th, tbody td{                
                 &:nth-child(1) {                        
                     text-align: left;
+                    width:150px;
+                    @media screen and (max-width:1680px){
+                        width:120px;
+                    }
+                }
+                &:nth-child(2) {                        
+                    width:280px;
+                    @media screen and (max-width:1680px){
+                        width:220px;
+                    }
+                    @media screen and (max-width:1600px){
+                        width:180px;
+                    }
+                    @media screen and (max-width:1280px){
+                        width:150px;
+                    }
+                }
+                &:nth-child(3) {                        
+                    width:280px;
+                    @media screen and (max-width:1680px){
+                        width:220px;
+                    }
+                    @media screen and (max-width:1600px){
+                        width:180px;
+                    }
+                    @media screen and (max-width:1366px){
+                        width:150px;
+                    }
+                    @media screen and (max-width:1280px){
+                        width:130px;
+                    }
+                }
+                &:nth-child(4) {                        
+                    width:200px;
+                    @media screen and (max-width:1680px){
+                        width:150px;
+                    }
+                    @media screen and (max-width:1600px){
+                        width:120px;
+                    }
+                    @media screen and (max-width:1280px){
+                        width:100px;
+                    }
+                }
+                &:nth-child(5) {                        
+                    width:200px;
+                    @media screen and (max-width:1680px){
+                        width:150px;
+                    }
+                    @media screen and (max-width:1600px){
+                        width:120px;
+                    }
+                    @media screen and (max-width:1280px){
+                        width:100px;
+                    }
+                }
+                &:nth-child(6) {                        
+                    width:400px;
+                    @media screen and (max-width:1680px){
+                        width:300px;
+                    }
+                    @media screen and (max-width:1366px){
+                        width:250px;
+                    }
+                    @media screen and (max-width:1280px){
+                        width:220px;
+                    }
+                }
+                &:nth-child(7) {                        
+                    width:200px;
+                    @media screen and (max-width:1680px){
+                        width:150px;
+                    }
+                    @media screen and (max-width:1600px){
+                        width:120px;
+                    }
                 }
             }
         }
     }    
 } 
 #additive-replacement-data-grid{  
-    .table-wrapper {
+    .table-wrapper { 
         .table-formating { 
             table-layout: fixed;               
             thead th, tbody td{         
