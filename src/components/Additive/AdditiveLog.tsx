@@ -1,11 +1,9 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { getAdditiveActivityLogs } from '../../slices/additiveDetail';
 import { ADDITIVE_LOG_GRID_SETTINGS } from '../../utils/constants';
 import DataGrid from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
-import ImageLoader from '../ImageLoader';
 interface AdditiveLogProp {
   additiveId: number;
 }
@@ -14,14 +12,11 @@ const AdditiveLog = ({ additiveId }: AdditiveLogProp) => {
   const additiveLogdetail = useAppSelector(
     (state) => state.additiveDetail.additiveLog
   );
+  useEffect(() => {
+    dispatch(getAdditiveActivityLogs(additiveId));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [additiveId]);
 
-  const [showLogs, setShowLogs] = useState(true);
-  const handleToggleLog = () => {
-    setShowLogs(!showLogs);
-    if (!showLogs) {
-      dispatch(getAdditiveActivityLogs(additiveId));
-    }
-  };
   return (
     <>
       <div className="showHideSection">
@@ -42,24 +37,23 @@ const AdditiveLog = ({ additiveId }: AdditiveLogProp) => {
           </Link> */}
         </div>
       </div>
-      {showLogs && (
-        <DataGrid
-          dataGridSettings={{
-            ...ADDITIVE_LOG_GRID_SETTINGS,
-            limit: additiveLogdetail.totalResultCount,
-            showResult: false,
-          }}
-          gridData={{
-            ...additiveLogdetail,
-            totalResultCount: additiveLogdetail.totalResultCount,
-          }}
-          customColumns={{
-            taskAssigner: UserDateCell,
-            taskAssignedTo: UserDateCell,
-            createdBy: UserDateCell,
-          }}
-        />
-      )}
+
+      <DataGrid
+        dataGridSettings={{
+          ...ADDITIVE_LOG_GRID_SETTINGS,
+          limit: additiveLogdetail.totalResultCount,
+          showResult: false,
+        }}
+        gridData={{
+          ...additiveLogdetail,
+          totalResultCount: additiveLogdetail.totalResultCount,
+        }}
+        customColumns={{
+          taskAssigner: UserDateCell,
+          taskAssignedTo: UserDateCell,
+          createdBy: UserDateCell,
+        }}
+      />
     </>
   );
 };

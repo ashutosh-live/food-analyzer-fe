@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import Select from 'react-select';
@@ -47,7 +47,10 @@ const AdditiveSynonyms = ({ additiveId }: AdditiveSynonymsProp) => {
   const [selectedLanguages, setSelectedLanguages] = useState([]);
   const [synonymsError, setSynonymsError] = useState('');
   const [langaugeError, setLangaugeError] = useState(false);
-
+  useEffect(() => {
+    dispatch(getSynonyms(additiveId));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [additiveId]);
   const handleToggle = () => {
     setShowAddSynonyms(!showAddSynonyms);
     setSynonymFormData({

@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import AsyncSelect from 'react-select/async';
 import { debounce } from 'underscore';
 import { useAppDispatch, useAppSelector } from '../../hooks';
@@ -37,7 +37,10 @@ const PlantReplacement = ({
   const [additiveSuggestionFilters, setAdditiveSuggestionFilters] = useState(
     []
   );
-
+  useEffect(() => {
+    dispatch(searchPlantsReplacementSuggestion(additiveId, {}));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [additiveId]);
   const handleFilterToggle = () => {
     setShowFilters(!showFilters);
   };

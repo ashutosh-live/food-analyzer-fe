@@ -135,6 +135,8 @@ const PlantWrapper = () => {
       setShowFunctionalityForm(false);
     } else if (leftMenuId === 'activity-log') {
       dispatch(getPlantActivityLogs(plantId));
+    } else if (leftMenuId === 'plant-details') {
+      getPlantData(plantId, () => {});
     }
   };
   const renderTab = () => {

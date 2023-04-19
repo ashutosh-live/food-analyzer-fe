@@ -85,16 +85,6 @@ const AdditiveWrapper = () => {
   };
   const handleLeftMenuClick = (leftMenuId: string) => {
     setActiveLeftMenu(leftMenuId);
-    if (leftMenuId === 'additive-synonyms') {
-      console.log(leftMenuId);
-      dispatch(getSynonyms(additiveId));
-    } else if (leftMenuId === 'replacements-suggestions') {
-      dispatch(searchPlantsReplacementSuggestion(additiveId, {}));
-    } else if (leftMenuId === 'prior-replacements') {
-      dispatch(getReplacementGridData(additiveId));
-    } else if (leftMenuId === 'replacement-groups') {
-      dispatch(getReplacementGroupGridData(additiveId));
-    }
   };
   const renderTab = () => {
     if (activeLeftMenu === 'additive-details') {
@@ -245,24 +235,6 @@ const AdditiveWrapper = () => {
                 </div>
               </div>
             </div>
-            {/* <div className="fixed-right-panel">
-            <div className="additiveDetails-tabs">
-              <div className="tab-content" id="nav-tabContent">
-                <div
-                  className="tab-pane plantsTabs-inner fade show active"
-                  id="home"
-                  role="tabpanel"
-                  aria-labelledby="home-tab"
-                >
-                  <TabPaneGrid
-                    tabList={ADDITIVE_DETAIL_TABS}
-                    activeTab="additiveDetail"
-                    dataID={additiveId}
-                  />
-                </div>
-              </div>
-            </div>
-          </div> */}
           </div>
         </div>
         {isShowConfirmModel && (

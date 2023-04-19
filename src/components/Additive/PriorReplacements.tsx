@@ -7,7 +7,7 @@ import {
   getReplacementGridData,
   updateReplacementTags,
 } from '../../slices/additiveDetail';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ConfirmModal from '../ConfirmModal';
 import ReplacementTagging from './ReplacementTagging';
 import { LookUp } from '../../utils/types';
@@ -34,6 +34,10 @@ const PriorReplacements = ({
   const [selectedProductCategory, setSelectedProductCategory] = useState<
     LookUp[]
   >([]);
+  useEffect(() => {
+    dispatch(getReplacementGridData(additiveId));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [additiveId]);
   const handleRowClick = (rowItem: {
     id: number | string;
     data: { plantName: { value: number; label: string } };
