@@ -83,9 +83,7 @@ const AdditiveWrapper = () => {
   const handleReworkPending = () => {
     dispatch(updateReworkAdditiveStatus(additiveId));
   };
-  const handleLeftMenuClick = (leftMenuId: string) => {
-    setActiveLeftMenu(leftMenuId);
-  };
+
   const renderTab = () => {
     if (activeLeftMenu === 'additive-details') {
       return (
@@ -212,7 +210,7 @@ const AdditiveWrapper = () => {
                         role="tab"
                         aria-controls="nav-home"
                         aria-selected="true"
-                        onClick={() => handleLeftMenuClick(ID)}
+                        onClick={() => setActiveLeftMenu(ID)}
                       >
                         {LABEL}
                       </button>

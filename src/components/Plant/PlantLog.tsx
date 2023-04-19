@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { getPlantActivityLogs } from '../../slices/plantDetail';
@@ -13,13 +13,10 @@ const PlantLog = ({ plantId }: PlantLogProp) => {
   const dispatch = useAppDispatch();
   const plantLogdetail = useAppSelector((state) => state.plantDetail.plantLog);
 
-  const [showLogs, setShowLogs] = useState(true);
-  const handleToggleLog = () => {
-    setShowLogs(!showLogs);
-    if (!showLogs) {
-      dispatch(getPlantActivityLogs(plantId));
-    }
-  };
+  useEffect(() => {
+    dispatch(getPlantActivityLogs(plantId))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [plantId]);
 
   return (
     <>

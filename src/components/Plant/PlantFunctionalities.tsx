@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import Select from 'react-select';
@@ -22,7 +22,6 @@ import { PLANT_MSG } from '../../utils/messages';
 interface FunctionlitiesProp {
   plantId: number;
   plantFunctionalities: GridData;
-  showFunctionalityForm: boolean;
 }
 
 const getEditFuncFormData = (
@@ -40,7 +39,6 @@ const getEditFuncFormData = (
 const PlantFunctionalities = ({
   plantId,
   plantFunctionalities,
-  showFunctionalityForm,
 }: FunctionlitiesProp) => {
   const dispatch = useAppDispatch();
   const progressStatus = useAppSelector((state) => state.plantDetail.status);
@@ -48,9 +46,7 @@ const PlantFunctionalities = ({
 
   const { plantFunctionalitiesLookup, plantPartsLookUp, sourceLookup } =
     useAppSelector((state) => state.plantDetail);
-  const [showAddFunctionality, setShowAddFunctionality] = useState(
-    showFunctionalityForm
-  );
+  const [showAddFunctionality, setShowAddFunctionality] = useState(false);
   const [functionalityFormData, setFunctionalityFormData] = useState(
     getEditFuncFormData()
   );
@@ -61,6 +57,12 @@ const PlantFunctionalities = ({
   const [plantPartError, setPlantPartError] = useState(false);
   const [isFunctionalityButton, setFunctionalityButton] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
+
+  useEffect(() => {
+    dispatch(getPlantFunctionalities(plantId));
+    setShowAddFunctionality(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [plantId]);
 
   const handleToggle = () => {
     setShowAddFunctionality(!showAddFunctionality);

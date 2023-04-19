@@ -357,7 +357,8 @@ const SamplesLabValidation = ({
 
   useEffect(() => {
     dispatch(getSuppliers());
-  }, []);
+     dispatch(getLabSamplesByPlantId(plantId));
+  }, [plantId]);
 
   useEffect(() => {
     validationInfoModalData.labSample = {

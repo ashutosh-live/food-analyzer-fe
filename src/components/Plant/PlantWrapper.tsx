@@ -116,29 +116,6 @@ const PlantWrapper = () => {
       });
   };
 
-  const handleLeftMenuClick = (leftMenuId: string) => {
-    setActiveLeftMenu(leftMenuId);
-    if (leftMenuId === 'plant-funcationalities') {
-      dispatch(getPlantFunctionalities(plantId));
-      setShowFunctionalityForm(false);
-    } else if (
-      leftMenuId === 'plant-sustainability' ||
-      leftMenuId === 'plant-ayurveda' ||
-      leftMenuId === 'plant-details'
-    ) {
-      setShowFunctionalityForm(false);
-    } else if (leftMenuId === 'plant-preparations') {
-      dispatch(getPlantExtractions(plantId));
-      setShowFunctionalityForm(false);
-    } else if (leftMenuId === 'lab-validation') {
-      dispatch(getLabSamplesByPlantId(plantId));
-      setShowFunctionalityForm(false);
-    } else if (leftMenuId === 'activity-log') {
-      dispatch(getPlantActivityLogs(plantId));
-    } else if (leftMenuId === 'plant-details') {
-      getPlantData(plantId, () => {});
-    }
-  };
   const renderTab = () => {
     if (activeLeftMenu === 'plant-details') {
       return (
@@ -154,7 +131,6 @@ const PlantWrapper = () => {
         <PlantFunctionalities
           plantId={plantId}
           plantFunctionalities={plantFunctionalities}
-          showFunctionalityForm={showFunctionalityForm}
         />
       );
     } else if (activeLeftMenu === 'plant-preparations') {
@@ -299,7 +275,7 @@ const PlantWrapper = () => {
                         role="tab"
                         aria-controls="nav-home"
                         aria-selected="true"
-                        onClick={() => handleLeftMenuClick(ID)}
+                        onClick={() => setActiveLeftMenu(ID)}
                       >
                         {LABEL}
                       </button>

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import Select from 'react-select';
@@ -62,6 +62,12 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
   const [isExtractButton, setExtractButton] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [valueChange, setValueChange] = useState(false);
+
+  useEffect(() => {
+    dispatch(getPlantExtractions(plantId));
+    setShowAddExtraction(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [plantId]);
 
   const handleConfirmModal = () => {
     handleToggle();
