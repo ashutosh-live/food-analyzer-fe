@@ -4,6 +4,7 @@ import {
   GridSettings,
   TabPaneSettings,
   LookUp,
+  LeftPaneSettings,
 } from './types';
 import {
   PHYSICO_CHEMICAL_PROPERTIES,
@@ -21,16 +22,6 @@ import {
 import PlantPropertiesForm from '../components/Plant/PlantPropertiesForm';
 import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesForm';
 import PlantDetail from '../components/Plant/PlantDetail';
-import PhForm from '../components/LabValidation/PhForm';
-import BulkDensityForm from '../components/LabValidation/BulkDensityForm';
-import WhcForm from '../components/LabValidation/WhcForm';
-import OhcForm from '../components/LabValidation/OhcForm';
-import FcForm from '../components/LabValidation/FcForm';
-import FsForm from '../components/LabValidation/FsForm';
-import LgcForm from '../components/LabValidation/LgcForm';
-import MoistureForm from '../components/LabValidation/MoistureForm';
-import DsgForm from '../components/LabValidation/DsgForm';
-import GeneralInfo from '../components/LabValidation/GeneralInfo';
 
 // APP TEXT
 // PAGES TITLE
@@ -1260,3 +1251,51 @@ export const ADDITIVE_REPLACEMENT_GROUPS_SETTING: GridSettings = {
   },
   headerKeyList: ['group', 'replacement'],
 };
+export const PLANT_LEFT_MENU: LeftPaneSettings = [
+  {
+    ID: 'plant-details',
+    LABEL: 'Plant Details',
+  },
+  {
+    ID: 'plant-funcationalities',
+    LABEL: 'Functionalities',
+  },
+  {
+    ID: 'plant-preparations',
+    LABEL: 'Preparations',
+  },
+  {
+    ID: 'lab-validation',
+    LABEL: 'Lab Validations',
+  },
+  {
+    ID: 'activity-log',
+    LABEL: 'Activity Logs',
+  },
+];
+export const ADDITIVE_LEFT_MENU: LeftPaneSettings = [
+  {
+    ID: 'additive-details',
+    LABEL: 'Additive Details',
+  },
+  {
+    ID: 'additive-synonyms',
+    LABEL: 'Synonyms',
+  },
+  {
+    ID: 'replacements-suggestions',
+    LABEL: 'Replacements Suggestions',
+  },
+  {
+    ID: 'prior-replacements',
+    LABEL: 'Prior Replacements',
+  },
+  {
+    ID: 'replacement-groups',
+    LABEL: 'Replacement Groups',
+  },
+  {
+    ID: 'activity-log',
+    LABEL: 'Activity Logs',
+  },
+];

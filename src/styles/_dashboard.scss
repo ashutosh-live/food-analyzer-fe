@@ -2,8 +2,8 @@
     float: left;
     width: 100%;
     margin-top: 15px;
-    padding: 0 30px;
-    @media screen and (max-width:1440px){
+    padding: 0 15px;
+    @media screen and (max-width:1440px){ 
         margin-top: 10px;
     }
     @media screen and (max-width:480px){
@@ -73,96 +73,7 @@
             }
         }
 
-        .rightPanel {
-            padding: 0px;
-
-            label {
-                color: #6C7789;
-                font-size: 1.25rem;
-                font-weight: bold;
-                letter-spacing: 0;
-                margin-right: 7px;
-                margin-bottom: 0px;
-                line-height: 26px;
-            }
-
-            .btnError {
-                height: 40px;
-                width: 104px;
-                color: #FF6D3A;
-                font-family: 'PT Sans';
-                font-size: 1rem;
-                font-weight: bold;
-                letter-spacing: 0;
-                line-height: 20px;
-                text-align: center;
-                border: none;
-                border-radius: 8px;
-                background-color: #FFF7F5;
-            }
-
-            .action-btn {
-                padding: 0px;
-
-                li {
-                    float: left;
-                    margin-right: 5px;
-
-                    &:last-child {
-                        margin-right: 0px;
-                    }
-
-                    a {
-                        color: #7FB541;
-                        font-size: 1rem;
-                        letter-spacing: 0;
-                        line-height: 29px;
-                        text-align: center;
-                        display: inline-block;
-                        padding: 5px 20px;
-                        height: 40px;
-                        @media screen and (max-width:1440px){
-                            font-size: 0.9rem;
-                        }
-                        @media screen and (max-width:1366px){
-                            font-size: 0.8rem;
-                        }
-                        &:hover,
-                        &.active {
-                            border-radius: 4px;
-                            background-color: #7FB541;
-                            color: #fff;
-                        }
-                    }
-                    .btnNormal{
-                        color: #7FB541;
-                        font-size: 1rem;
-                        letter-spacing: 0;
-                        line-height: 29px;
-                        text-align: center;
-                        display: inline-block;
-                        padding: 5px 20px;
-                        height: 40px;
-                        border: none;
-                        background: transparent;
-                        @media screen and (max-width:1440px){
-                            font-size: 0.9rem;
-                            line-height: 26px;
-                            height: 36px;
-                        }
-                        @media screen and (max-width:1366px){
-                            font-size: 0.8rem;
-                        }
-                        &:hover,
-                        &.active {
-                            border-radius: 4px;
-                            background-color: #7FB541;
-                            color: #fff;
-                        }
-                    }
-                }
-            }
-        }
+        
         .rightAction-btn{
             display: -webkit-box;
             display: -moz-box;
@@ -1139,6 +1050,9 @@
             span {
                 img {
                     width:42px;   
+                    @media screen and (max-width:1440px) {
+                        width:32px;   
+                    }
                     &.imgFirst {
                         display: inline-block;
                         opacity: 1;

@@ -17,6 +17,7 @@ import {
   getLabSamplesByPlantId,
   updateIsOriginal,
   getPlantFormsLookUp,
+  getPlantActivityLogs,
 } from '../../slices/plantDetail';
 
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
@@ -27,6 +28,7 @@ import {
   PLANT_LOG_PERMISSION,
   TASK_REWORK_PERMISSION,
   MARK_COMPLETE_ALLOWED,
+  PLANT_LEFT_MENU,
 } from '../../utils/constants';
 import NotFound from '../NotFound';
 import TabPaneGrid from '../TabPaneGrid';
@@ -42,30 +44,21 @@ const PlantWrapper = () => {
   const [isSaveBtnClick, setSaveBtnClick] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [currentModal, setCurrentModal] = useState('');
-  const {
-    plantsData,
-    plantFunctionalities,
-    plantExtractions,
-    errorMsg,
-    plantName,
-    plantCurrentStatus,
-    labSamples,
-    isOriginal,
-  } = useAppSelector((state) => state.plantDetail);
+  const [activeLeftMenu, setActiveLeftMenu] = useState('plant-details');
+
+  const { plantsData, errorMsg, plantName, plantCurrentStatus, isOriginal } =
+    useAppSelector((state) => state.plantDetail);
   const [currentIsOriginal, setCurrentIsOriginal] = useState<string>('');
   useEffect(() => {
     (async () => {
       dispatch(showOverlay());
       await dispatch(
         getPlantData(plantId, () => {
-          dispatch(getPlantFunctionalities(plantId));
-          dispatch(getPlantExtractions(plantId));
           dispatch(hideOverlay());
           dispatch(getLookUp());
           dispatch(getPlantPartsLookUp());
           dispatch(getSourceLookUp());
           dispatch(getPlantFormsLookUp());
-          dispatch(getLabSamplesByPlantId(plantId));
         })
       );
       dispatch(hideOverlay());
@@ -114,30 +107,77 @@ const PlantWrapper = () => {
       });
   };
 
+  const renderTab = () => {
+    if (activeLeftMenu === 'plant-details') {
+      return (
+        <TabPaneGrid
+          tabList={PLANT_DETAIL_TABS}
+          activeTab="plantDetail"
+          dataID={plantId}
+          plantExtractionId={0}
+        />
+      );
+    } else if (activeLeftMenu === 'plant-funcationalities') {
+      return <PlantFunctionalities plantId={plantId} />;
+    } else if (activeLeftMenu === 'plant-preparations') {
+      return <PlantExtract plantId={plantId} />;
+    } else if (activeLeftMenu === 'lab-validation') {
+      return <SamplesLabValidation plantId={plantId} />;
+    } else if (
+      PLANT_LOG_PERMISSION.some((v) => authRoles?.includes(v)) &&
+      activeLeftMenu === 'activity-log'
+    ) {
+      return <PlantLog plantId={plantId} />;
+    }
+  };
+
   if (errorMsg && errorMsg === 'GEN0012') return <NotFound homeUrl="/plants" />;
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
         <div className="row">
           <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
-            <ul className="breadcrumb-div">
-              <li>
-                <Link to="/plants">
-                  <ImageLoader
-                    className="imgFirst img-fluid"
-                    name="home.svg"
-                    alt=""
-                    title=""
-                  />
-                </Link>
-              </li>
-              <li>{plantName}</li>
-            </ul>
-          </div>
-          <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
-            <div className="main-title">
-              <h1>{plantName}</h1>
+            <div className="top-breadcrumb-header">
+              <ul className="breadcrumb-div">
+                <li>
+                  <Link to="/plants">
+                    <ImageLoader
+                      className="imgFirst img-fluid"
+                      name="home.svg"
+                      alt=""
+                      title=""
+                    />
+                  </Link>
+                </li>
+                <li>{plantName}</li>
+              </ul>
               <div className="rightPanel">
+                <div className="radioBtn-Type">
+                  <div className="radio">
+                    <p>
+                      <input
+                        type="radio"
+                        name="isOriginal"
+                        id="isOriginal-1"
+                        value="1"
+                        onChange={() => handleIsOriginal('1')}
+                        checked={currentIsOriginal == '1'}
+                      />
+                      <label htmlFor="isOriginal-1">Original</label>
+                    </p>
+                    <p>
+                      <input
+                        type="radio"
+                        name="isOriginal"
+                        id="isOriginal-2"
+                        value="0"
+                        onChange={() => handleIsOriginal('0')}
+                        checked={currentIsOriginal == '0'}
+                      />
+                      <label htmlFor="isOriginal-2">Duplicate</label>
+                    </p>
+                  </div>
+                </div>
                 <ul className="action-btn">
                   <li>
                     {plantCurrentStatus != TASK_STATUS.Rework_Pending &&
@@ -194,56 +234,49 @@ const PlantWrapper = () => {
           </div>
         </div>
         <div className="row">
-          <div className="additiveDetails-tabs">
-            <div className="radioBtn-Type">
-              <div className="radio">
-                <p>
-                  <input
-                    type="radio"
-                    name="isOriginal"
-                    id="isOriginal-1"
-                    value="1"
-                    onChange={() => handleIsOriginal('1')}
-                    checked={currentIsOriginal == '1'}
-                  />
-                  <label htmlFor="isOriginal-1">Original</label>
-                </p>
-                <p>
-                  <input
-                    type="radio"
-                    name="isOriginal"
-                    id="isOriginal-2"
-                    value="0"
-                    onChange={() => handleIsOriginal('0')}
-                    checked={currentIsOriginal == '0'}
-                  />
-                  <label htmlFor="isOriginal-2">Duplicate</label>
-                </p>
+          <div className="full-left-panel-tabs">
+            <div className="fixed-left-panel">
+              <nav>
+                <div className="nav nav-tabs" id="nav-tab" role="tablist">
+                  {PLANT_LEFT_MENU.map(({ ID, LABEL }) => {
+                    return (
+                      <button
+                        key={ID}
+                        className={`nav-link ${
+                          activeLeftMenu === ID ? 'active' : ''
+                        }`}
+                        id={`nav-${ID}-tab`}
+                        data-bs-toggle="tab"
+                        data-bs-target={`#nav-${ID}`}
+                        type="button"
+                        role="tab"
+                        aria-controls="nav-home"
+                        aria-selected="true"
+                        onClick={() => setActiveLeftMenu(ID)}
+                      >
+                        {LABEL}
+                      </button>
+                    );
+                  })}
+                </div>
+              </nav>
+            </div>
+            <div className="fixed-right-panel">
+              <div className="tab-content" id="nav-tabContent">
+                <div
+                  className={
+                    activeLeftMenu === 'plant-details'
+                      ? `tab-pane plantsTabs-inner fade active show`
+                      : `tab-pane fade active show`
+                  }
+                  role="tabpanel"
+                >
+                  {renderTab()}
+                </div>
               </div>
             </div>
-            <TabPaneGrid
-              tabList={PLANT_DETAIL_TABS}
-              activeTab="plantDetail"
-              dataID={plantId}
-              plantExtractionId={0}
-            />
           </div>
         </div>
-        <PlantFunctionalities
-          plantId={plantId}
-          plantFunctionalities={plantFunctionalities}
-        />
-        <PlantExtract plantId={plantId} plantExtractions={plantExtractions} />
-        <PlantProperties
-          plantId={plantId}
-          plantExtractions={plantExtractions}
-          readOnly={false}
-        />
-        <SamplesLabValidation plantId={plantId} labSamples={labSamples} />
-
-        {PLANT_LOG_PERMISSION.some((v) => authRoles?.includes(v)) && (
-          <PlantLog plantId={plantId} />
-        )}
       </div>
       {isShowConfirmModel && (
         <ConfirmModal

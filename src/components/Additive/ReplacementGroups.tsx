@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import ImageLoader from '../ImageLoader';
@@ -37,7 +37,10 @@ const ReplacementGroups = ({
   const { replacementGroupGridData, replacementGroupLogData } = useAppSelector(
     (state) => state.additiveDetail
   );
-
+  useEffect(() => {
+    dispatch(getReplacementGroupGridData(additiveId));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [additiveId]);
   const handleToggle = () => {
     setShowConfirmModel(false);
     setIsShowAddLog(false);
