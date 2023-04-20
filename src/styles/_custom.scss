@@ -615,7 +615,7 @@ select {
     display: -moz-flex;
     display: -webkit-flex;
     display: flex;
-    align-items: center;
+    align-items: center; 
     justify-content: space-between;
 }
 .css-scientificName-option{
@@ -626,3 +626,713 @@ select {
     border-radius: 6px;
     font-weight: 800;
 }
+.full-left-panel-tabs{
+    float: left;
+    width: 100%;
+    display: flex;
+    flex-flow: row;
+    gap:25px;
+    @media screen and (max-width:1440px){
+        gap:22px;
+    }
+    @media screen and (max-width:1366px){
+        gap:20px;
+    }
+    .fixed-left-panel{
+        flex: 0 0 170px;
+        @media screen and (max-width:1440px) {
+            flex: 0 0 150px;
+        }
+        .nav-tabs {
+            border:none;
+            display: block;
+            width: 100%;
+            .nav-link{
+                width: 100%;
+                margin:0px;
+                font-size: 16px;
+                font-weight: 600;
+                color: #6C7789;
+                letter-spacing: 0.2px;
+                padding:15px 28px 15px 15px;
+                text-align: left;
+                border: none;
+                border-radius:8px;
+                position: relative;
+                margin-bottom:2px;     
+                @media screen and (max-width:1440px){
+                    font-size:14px;   
+                    padding:13px 28px 13px 15px;
+                }
+                &.active{
+                    background:#7FB541;
+                    color:#fff;
+                    border-radius:8px;
+                }
+                &:hover{
+                    background:#7FB541;
+                    color:#fff;
+                    border-radius:8px;
+                }
+                &:after{
+                    opacity:0;
+                    visibility:hidden;   
+                    position: absolute;
+                    right:30px;
+                    width:20px;
+                    height:20px;
+                    top: 50%;
+                    content: "";
+                    background:url(assets/images/arrow-right.png) no-repeat;  
+                    background-size: 100%;
+                    transform: translate(-50%, -50%);           
+                    -webkit-transform: translate(-50%, -50%);           
+                    -moz-transform: translate(-50%, -50%); 
+                    transition: all ease 0.5s;
+                    -webkit-transition: all ease 0.5s; 
+                    -moz-transition: all ease 0.5s;
+                    -ms-transition: all ease 0.5s;
+                    -o-transition: all ease 0.5s;      
+                }
+                &.active, &:hover{
+                    &:after{
+                        opacity:1;                        
+                        visibility: visible; 
+                        right:5px;        
+                        transition: all ease 0.5s;
+                        -webkit-transition: all ease 0.5s; 
+                        -moz-transition: all ease 0.5s;
+                        -ms-transition: all ease 0.5s;
+                        -o-transition: all ease 0.5s;
+                        @media screen and (max-width:1366px) {
+                            right:-2px;        
+                        }
+                    }
+                }
+            }
+        }
+    }
+    .fixed-right-panel{
+        width:100%;   
+        .tab-content{
+            float:left;
+            width:100%;   
+            box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+            padding:25px;
+            border-radius: 5px; 
+            .tab-pane{
+                padding:0px; 
+                &.plantsTabs-inner{
+                    float: left;
+                    width: 100%;
+                    margin: 0;
+                    .nav{
+                        justify-content: left;
+                        .nav-link{
+                            font-size:20px;   
+                            @media screen and (max-width:1680px) {
+                                font-size:18px;   
+                            }                
+                            @media screen and (max-width:1440px) {
+                                font-size:17px;   
+                            }
+                            @media screen and (max-width:1366px) {
+                                font-size:16px;   
+                            }
+                            @media screen and (max-width:991px) {
+                                font-size:18px; 
+                                white-space: nowrap;  
+                                min-width:auto;   
+                            }                
+                            &.active{
+                                background:#F5F7FB;
+                                font-size:20px; 
+                                @media screen and (max-width:1680px) {
+                                    font-size:18px;   
+                                }                    
+                                @media screen and (max-width:1440px) {
+                                    font-size:17px;   
+                                }
+                                @media screen and (max-width:1366px) {
+                                    font-size:16px;   
+                                } 
+                                @media screen and (max-width:991px) {
+                                    font-size:18px;   
+                                }   
+                            }
+                        }
+                    }        
+                    .tab-content{
+                        background: #F5F7FB;
+                        border-radius: 0 16px 16px 16px;
+                        padding: 40px 54px 60px;
+                        box-shadow: none;
+                        @media screen and (max-width:991px) {
+                            padding: 40px 25px 60px;
+                            border-radius: 0px 0px 16px 16px;
+                        }
+                        .tabsDetail-container{
+                            .tabsListing{
+                                display: -webkit-box;
+                                display: -moz-box;
+                                display: -ms-flexbox;
+                                display: -moz-flex;
+                                display: -webkit-flex;
+                                display: flex;
+                                flex-wrap: wrap;
+                                justify-content: space-between;
+                                width: 100%;    
+                                li{                                                          
+                                    label{
+                                        margin-bottom: 10px;             
+                                    }                                           
+                                    input[type="text"], 
+                                    input[type="email"],  
+                                    input[type="password"]{                            
+                                        background-color: #fff;
+                                        &:focus{                            
+                                            color:#73788E; 
+                                        }
+                                        &:focus::placeholder{                            
+                                            color:#73788E; 
+                                        }
+                                        &:focus:-ms-input-placeholder{                            
+                                            color:#73788E; 
+                                        }
+                                        &:focus::-ms-input-placeholder{                            
+                                            color:#73788E; 
+                                        } 
+                                    } 
+                                    textarea{                            
+                                        background: #fff;
+                                    }                           
+                                    &.disabledselect{
+                                        .css-b62m3t-container{
+                                            pointer-events: none;
+                                            cursor: not-allowed;
+                                            opacity: 0.7;
+                                            border: 1px solid #efefef;
+                                            border-radius: 5px;
+                                        }
+                                    }                                                                   
+                                }
+                            }    
+                        }
+                    }        
+                }
+                .sustainability-yurveda-form{
+                    padding:0px;
+                    float:left;
+                    width:100%;
+                    .tabsDetail-container {
+                        float: left;
+                        width: 100%;
+                        display: -webkit-box;
+                        display: -moz-box;
+                        display: -ms-flexbox;
+                        display: -moz-flex;
+                        display: -webkit-flex;
+                        display: flex;
+                        .tabsListing {
+                            display: -webkit-box;
+                            display: -moz-box;
+                            display: -ms-flexbox;
+                            display: -moz-flex;
+                            display: -webkit-flex;
+                            display: flex;
+                            flex-wrap: wrap;
+                            justify-content: space-between;
+                            width: 100%;
+                            li {
+                                position: relative;
+                                margin-bottom: 28px;
+                                flex: 0 48%;
+                                @media screen and (max-width: 991px) {
+                                    flex: 0 100%;
+                                }
+                                &:last-child {
+                                    margin-bottom: 0px;
+                                }
+                                label {
+                                    color: #73788E;
+                                    font-family: 'PT Sans';
+                                    font-size: 12px;
+                                    letter-spacing: 0;
+                                    line-height: 20px;
+                                    text-align: left;
+                                    width: 100%;
+                                    margin-bottom: 10px;
+                                    strong {
+                                        width: 30px;
+                                        height: 30px;
+                                        margin-left: 6px;
+                                        line-height: 18px;
+                                        cursor: pointer;
+                                        position: absolute;
+                                        right: 0;
+                                        top: 0;
+                                        img {
+                                            width: 100%;
+                                        }
+                                        .autoHide {
+                                            opacity: 1;
+                                            animation: fadeIn 2s;
+                                            animation-delay: 1s;
+                                            animation-fill-mode: forwards;
+                                            color: #6EB724;
+                                        }
+                                        @keyframes fadeIn {
+                                            from {
+                                                opacity: 1;
+                                            }
+                                            to {
+                                                opacity: 0;
+                                            }
+                                        }
+                                    }
+                                }
+                                input[type="text"],
+                                input[type="email"],
+                                input[type="password"] {
+                                    width: 100%;
+                                    height: 38px;
+                                    box-shadow: none;
+                                    -webkit-box-shadow: none;
+                                    -moz-box-shadow: none;
+                                    font-size: 12px;
+                                    font-weight: bold;
+                                    letter-spacing: 0;
+                                    color: #73788E;
+                                    line-height: 20px;
+                                    border-radius: 4px;
+                                    -webkit-border-radius: 4px;
+                                    -moz-border-radius: 4px;
+                                    border: none;
+                                    display: block;
+                                    padding: 5px 15px;
+                                    box-sizing: border-box;
+                                    background-color: #F5F5FA;
+                                    outline: none;
+                                    &:focus {
+                                        color: #73788E;
+                                    }
+                                    &:focus::placeholder {
+                                        color: #73788E;
+                                    }
+                                    &:focus:-ms-input-placeholder {
+                                        color: #73788E;
+                                    }
+                                    &:focus::-ms-input-placeholder {
+                                        color: #73788E;
+                                    }
+                                    &.disabledField {
+                                        background: #efefef!important;
+                                        border: 1px solid #ccc!important;
+                                    }
+                                }
+                                textarea {
+                                    box-shadow: none;
+                                    -webkit-box-shadow: none;
+                                    -moz-box-shadow: none;
+                                    color: #73788E;
+                                    font-size: 0.75rem;
+                                    font-family: 'PT Sans';
+                                    font-weight: 700;
+                                    border-radius: 4px;
+                                    -webkit-border-radius: 4px;
+                                    -moz-border-radius: 4px;
+                                    border: none;
+                                    display: block;
+                                    width: 100%;
+                                    height: 93px;
+                                    padding: 10px 15px;
+                                    background: #F5F5FA;
+                                    box-sizing: border-box;
+                                    outline: none;
+                                    resize: none;
+                                    /*&.longInput {
+                                        height: 253px;
+                                    }*/
+                                }
+                                select {
+                                    box-shadow: none;
+                                    -webkit-box-shadow: none;
+                                    -moz-box-shadow: none;
+                                    color: #73788E;
+                                    font-size: 14px;
+                                    font-family: 'PT Sans';
+                                    font-weight: 700;
+                                    border-radius: 4px;
+                                    -webkit-border-radius: 4px;
+                                    -moz-border-radius: 4px;
+                                    border: none;
+                                    display: block;
+                                    width: 100%;
+                                    height: 38px;
+                                    padding: 5px 35px 5px 15px;
+                                    background: #F5F5FA url(assets/images/down-arrow.png) no-repeat 95% 16px;
+                                    background-size: 10px;
+                                    box-sizing: border-box;
+                                    outline: none;
+                                    appearance: none;
+                                    -webkit-appearance: none;
+                                    -moz-appearance: none;
+                                    &:focus {
+                                        color: #73788E;
+                                    }
+                                    &:focus::placeholder {
+                                        color: #73788E;
+                                    }
+                                    &:focus:-ms-input-placeholder {
+                                        color: #73788E;
+                                    }
+                                    &:focus::-ms-input-placeholder {
+                                        color: #73788E;
+                                    }
+                                }
+                                &.topAlign {
+                                    align-items: start;
+                                }
+                                .pagination {
+                                    padding: 0px;
+                                    li {
+                                        margin-right: 8px;
+                                        height: 40px;
+                                        flex: 0 40px;
+                                        border-radius: 4px;
+                                        margin-bottom: 0px;
+                                        background-color: #F4F7F6;
+                                        display: -webkit-box;
+                                        display: -moz-box;
+                                        display: -ms-flexbox;
+                                        display: -moz-flex;
+                                        display: -webkit-flex;
+                                        display: flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        a {
+                                            color: #6A7587;
+                                            font-size: 0.75rem;
+                                            letter-spacing: 0;
+                                            line-height: 40px;
+                                            text-align: center;
+                                            display: block;
+                                            width: 100%;
+                                            height: 100%;
+                                            min-width: 100px;
+                                        }
+                                        &.active {
+                                            background: #6A7587;
+                                            span {
+                                                color: #fff;
+                                                font-size: 0.75rem;
+                                            }
+                                        }
+                                        &:hover {
+                                            background: #6A7587;
+                                            a {
+                                                color: #fff;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            .plantsTabs {
+                float: left;
+                width: 100%;
+                margin: 0px;    
+                .nav {
+                    display: -webkit-box;
+                    display: -moz-box;
+                    display: -ms-flexbox;
+                    display: -moz-flex;
+                    display: -webkit-flex;
+                    display: flex;
+                    flex-wrap: wrap;
+                    padding-left: 0;
+                    margin-bottom: 0;
+                    list-style: none;
+                    justify-content: center;
+                    border: none;
+                    @media screen and (max-width: 991px) {
+                        flex-wrap: inherit;
+                        justify-content: normal;
+                        overflow-x: auto;
+                        -ms-overflow-style: none;
+                        /* IE and Edge */
+                        scrollbar-width: none;
+                        /* Firefox */
+                        &::-webkit-scrollbar {
+                            display: none;
+                        }
+                    }
+                    .nav-link {
+                        color: #69778B;
+                        font-size: 16px;
+                        letter-spacing: 0;
+                        line-height: 20px;
+                        text-align: center;
+                        padding: 25px 50px;
+                        border-radius: 16px 16px 0 0;
+                        border: none;
+                        @media screen and (max-width: 1440px) {
+                            font-size: 14px;
+                            line-height: 18px;
+                            padding: 22px 45px;
+                        }
+                        @media screen and (max-width:1366px) {
+                            padding: 22px 35px;
+                        }
+                        @media screen and (max-width:991px) {
+                            min-width: 200px;
+                            white-space: nowrap;
+                        }
+                        &.active {
+                            font-weight: bold;
+                        }
+                    }
+                }
+                .tab-content {
+                    background: #fff;
+                    border-radius: 16px;
+                    -webkit-border-radius: 16px;
+                    -moz-border-radius: 16px;
+                    float: left;
+                    width: 100%;
+                    padding: 56px 48px;
+                    box-shadow:none;  
+                    @media screen and (max-width: 991px) {
+                        border-radius: 0 0 16px 16px;
+                    }
+                    .tabsDetail-container {
+                        float: left;
+                        width: 100%;
+                        display: -webkit-box;
+                        display: -moz-box;
+                        display: -ms-flexbox;
+                        display: -moz-flex;
+                        display: -webkit-flex;
+                        display: flex;
+                        .tabsListing {
+                            display: -webkit-box;
+                            display: -moz-box;
+                            display: -ms-flexbox;
+                            display: -moz-flex;
+                            display: -webkit-flex;
+                            display: flex;
+                            flex-wrap: wrap;
+                            justify-content: space-between;
+                            width: 100%;
+                            li {
+                                position: relative;
+                                margin-bottom: 28px;
+                                flex: 0 48%;
+                                @media screen and (max-width: 991px) {
+                                    flex: 0 100%;
+                                }
+                                &:last-child {
+                                    margin-bottom: 0px;
+                                }
+                                label {
+                                    color: #73788E;
+                                    font-family: 'PT Sans';
+                                    font-size: 12px;
+                                    letter-spacing: 0;
+                                    line-height: 20px;
+                                    text-align: left;
+                                    width: 100%;
+                                    margin-bottom: 10px;
+                                    strong {
+                                        width: 30px;
+                                        height: 30px;
+                                        margin-left: 6px;
+                                        line-height: 18px;
+                                        cursor: pointer;
+                                        position: absolute;
+                                        right: 0;
+                                        top: 0;
+                                        img {
+                                            width: 100%;
+                                        }
+                                        .autoHide {
+                                            opacity: 1;
+                                            animation: fadeIn 2s;
+                                            animation-delay: 1s;
+                                            animation-fill-mode: forwards;
+                                            color: #6EB724;
+                                        }
+                                        @keyframes fadeIn {
+                                            from {
+                                                opacity: 1;
+                                            }
+                                            to {
+                                                opacity: 0;
+                                            }
+                                        }
+                                    }
+                                }
+                                input[type="text"],
+                                input[type="email"],
+                                input[type="password"] {
+                                    width: 100%;
+                                    height: 38px;
+                                    box-shadow: none;
+                                    -webkit-box-shadow: none;
+                                    -moz-box-shadow: none;
+                                    font-size: 12px;
+                                    font-weight: bold;
+                                    letter-spacing: 0;
+                                    color: #73788E;
+                                    line-height: 20px;
+                                    border-radius: 4px;
+                                    -webkit-border-radius: 4px;
+                                    -moz-border-radius: 4px;
+                                    border: none;
+                                    display: block;
+                                    padding: 5px 15px;
+                                    box-sizing: border-box;
+                                    background-color: #F5F5FA;
+                                    outline: none;
+                                    &:focus {
+                                        color: #73788E;
+                                    }
+                                    &:focus::placeholder {
+                                        color: #73788E;
+                                    }
+                                    &:focus:-ms-input-placeholder {
+                                        color: #73788E;
+                                    }
+                                    &:focus::-ms-input-placeholder {
+                                        color: #73788E;
+                                    }
+                                    &.disabledField {
+                                        background: #efefef!important;
+                                        border: 1px solid #ccc!important;
+                                    }
+                                }
+                                textarea {
+                                    box-shadow: none;
+                                    -webkit-box-shadow: none;
+                                    -moz-box-shadow: none;
+                                    color: #73788E;
+                                    font-size: 0.75rem;
+                                    font-family: 'PT Sans';
+                                    font-weight: 700;
+                                    border-radius: 4px;
+                                    -webkit-border-radius: 4px;
+                                    -moz-border-radius: 4px;
+                                    border: none;
+                                    display: block;
+                                    width: 100%;
+                                    height: 93px;
+                                    padding: 10px 15px;
+                                    background: #F5F5FA;
+                                    box-sizing: border-box;
+                                    outline: none;
+                                    resize: none;
+                                    /*&.longInput {
+                                        height: 253px;
+                                    }*/
+                                }
+                                select {
+                                    box-shadow: none;
+                                    -webkit-box-shadow: none;
+                                    -moz-box-shadow: none;
+                                    color: #73788E;
+                                    font-size: 14px;
+                                    font-family: 'PT Sans';
+                                    font-weight: 700;
+                                    border-radius: 4px;
+                                    -webkit-border-radius: 4px;
+                                    -moz-border-radius: 4px;
+                                    border: none;
+                                    display: block;
+                                    width: 100%;
+                                    height: 38px;
+                                    padding: 5px 35px 5px 15px;
+                                    background: #F5F5FA url(assets/images/down-arrow.png) no-repeat 95% 16px;
+                                    background-size: 10px;
+                                    box-sizing: border-box;
+                                    outline: none;
+                                    appearance: none;
+                                    -webkit-appearance: none;
+                                    -moz-appearance: none;
+                                    &:focus {
+                                        color: #73788E;
+                                    }
+                                    &:focus::placeholder {
+                                        color: #73788E;
+                                    }
+                                    &:focus:-ms-input-placeholder {
+                                        color: #73788E;
+                                    }
+                                    &:focus::-ms-input-placeholder {
+                                        color: #73788E;
+                                    }
+                                }
+                                &.topAlign {
+                                    align-items: start;
+                                }
+                                .pagination {
+                                    padding: 0px;
+                                    li {
+                                        margin-right: 8px;
+                                        height: 40px;
+                                        flex: 0 40px;
+                                        border-radius: 4px;
+                                        margin-bottom: 0px;
+                                        background-color: #F4F7F6;
+                                        display: -webkit-box;
+                                        display: -moz-box;
+                                        display: -ms-flexbox;
+                                        display: -moz-flex;
+                                        display: -webkit-flex;
+                                        display: flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        a {
+                                            color: #6A7587;
+                                            font-size: 0.75rem;
+                                            letter-spacing: 0;
+                                            line-height: 40px;
+                                            text-align: center;
+                                            display: block;
+                                            width: 100%;
+                                            height: 100%;
+                                            min-width: 100px;
+                                        }
+                                        &.active {
+                                            background: #6A7587;
+                                            span {
+                                                color: #fff;
+                                                font-size: 0.75rem;
+                                            }
+                                        }
+                                        &:hover {
+                                            background: #6A7587;
+                                            a {
+                                                color: #fff;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                &.plantsModal-New{
+                    margin-bottom:50px;
+                    .nav{
+                        .nav-link{
+                            padding: 20px 30px;
+                        }
+                    }
+                }
+            } 
+        }                     
+    }
+}        

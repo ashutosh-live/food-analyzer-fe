@@ -51,6 +51,7 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
 
   useEffect(() => {
     setPlantsFormData(getPlantFormData(plantsData));
+    console.log(plantsData);
   }, [plantsData]);
 
   const handleFormChange = (
@@ -142,11 +143,13 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
       }
     }
   };
-
   if (!plantsData || !plantsData.commonName) return <div />;
   return (
     <>
       <div className="row">
+        <div className="small-title-new">
+          <h2>Plant Detail</h2>
+        </div>
         <div className="dashboard-form-container">
           <div className="sliderCustom">
             <label htmlFor="plus">Plant photo</label>

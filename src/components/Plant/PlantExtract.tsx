@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import Select from 'react-select';
@@ -24,10 +24,10 @@ import {
 } from '../../utils/constants';
 import ConfirmModal from '../ConfirmModal';
 import { PLANT_MSG } from '../../utils/messages';
+import PlantProperties from './PlantProperties';
 
 interface PlantExtractProp {
   plantId: number;
-  plantExtractions: GridData;
 }
 const getEditExtractionFormData = (
   plantFuncRow: Record<string, GridCell> | undefined = {}
@@ -41,7 +41,7 @@ const getEditExtractionFormData = (
     {}
   );
 
-const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
+const PlantExtract = ({ plantId }: PlantExtractProp) => {
   const dispatch = useAppDispatch();
   const progressStatus = useAppSelector((state) => state.plantDetail.status);
   const extractRef = useRef<HTMLDivElement>(null);
@@ -62,6 +62,12 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
   const [isExtractButton, setExtractButton] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [valueChange, setValueChange] = useState(false);
+  const { plantExtractions } = useAppSelector((state) => state.plantDetail);
+  useEffect(() => {
+    dispatch(getPlantExtractions(plantId));
+    setShowAddExtraction(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [plantId]);
 
   const handleConfirmModal = () => {
     handleToggle();
@@ -345,7 +351,8 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
                 ...plantExtractions,
                 totalResultCount: plantExtractions.totalResultCount,
               }}
-              onRowEdit={handleEditClick}
+              //onRowEdit={handleEditClick}
+              onRowClick={handleEditClick}
             />
           </div>
         </div>
@@ -358,6 +365,11 @@ const PlantExtract = ({ plantId, plantExtractions }: PlantExtractProp) => {
           message={PLANT_MSG.LEAVE_UNSAVED}
         />
       )}
+      <PlantProperties
+        plantId={plantId}
+        plantExtractions={plantExtractions}
+        readOnly={false}
+      />
     </>
   );
 };

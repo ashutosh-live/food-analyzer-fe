@@ -145,6 +145,13 @@ export const plantDetailSlice = createSlice({
     updatePlantDataSucceeded: (state, action) => {
       state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
+      state.plantsData.commonName = action.payload.plantData.commonName;
+      state.plantsData.comment = action.payload.plantData.comment;
+      state.plantsData.edibleParts = action.payload.plantData.edibleParts;
+      state.plantsData.edibleUse = action.payload.plantData.edibleUse;
+      state.plantsData.family = action.payload.plantData.family;
+      state.plantsData.scientificName = action.payload.plantData.scientificName;
+      state.plantsData.remarks = action.payload.plantData.remarks;
       if (state.plantName != action.payload.plantName) {
         state.plantName = action.payload.plantName;
       }
@@ -534,7 +541,12 @@ export const savePlantData =
       dispatch(updatePlantDataFailed(response.message));
       dispatch(toastNotifyError(response.message));
     } else {
-      dispatch(updatePlantDataSucceeded({ plantName: plantData.commonName }));
+      dispatch(
+        updatePlantDataSucceeded({
+          plantName: plantData.commonName,
+          plantData: plantData,
+        })
+      );
       //callback();
     }
   };

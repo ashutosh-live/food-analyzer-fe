@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import Select from 'react-select';
@@ -21,7 +21,6 @@ import { PLANT_MSG } from '../../utils/messages';
 
 interface FunctionlitiesProp {
   plantId: number;
-  plantFunctionalities: GridData;
 }
 
 const getEditFuncFormData = (
@@ -36,14 +35,11 @@ const getEditFuncFormData = (
     {}
   );
 
-const PlantFunctionalities = ({
-  plantId,
-  plantFunctionalities,
-}: FunctionlitiesProp) => {
+const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
   const dispatch = useAppDispatch();
   const progressStatus = useAppSelector((state) => state.plantDetail.status);
   const functionalityRef = useRef<HTMLDivElement>(null);
-
+  const { plantFunctionalities } = useAppSelector((state) => state.plantDetail);
   const { plantFunctionalitiesLookup, plantPartsLookUp, sourceLookup } =
     useAppSelector((state) => state.plantDetail);
   const [showAddFunctionality, setShowAddFunctionality] = useState(false);
@@ -57,6 +53,12 @@ const PlantFunctionalities = ({
   const [plantPartError, setPlantPartError] = useState(false);
   const [isFunctionalityButton, setFunctionalityButton] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
+
+  useEffect(() => {
+    dispatch(getPlantFunctionalities(plantId));
+    setShowAddFunctionality(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [plantId]);
 
   const handleToggle = () => {
     setShowAddFunctionality(!showAddFunctionality);
@@ -159,7 +161,7 @@ const PlantFunctionalities = ({
       })
     );
   };
-
+  console.log(showAddFunctionality, '-----');
   return (
     <>
       <div ref={functionalityRef} className="row">
@@ -329,7 +331,7 @@ const PlantFunctionalities = ({
                 ...plantFunctionalities,
                 totalResultCount: plantFunctionalities.totalResultCount,
               }}
-              onRowEdit={handleEditClick}
+              onRowClick={handleEditClick}
             />
           </div>
         </div>
