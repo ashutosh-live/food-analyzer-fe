@@ -70,7 +70,6 @@ const PlantWrapper = () => {
 
   useEffect(() => {
     setCurrentIsOriginal(isOriginal);
-    dispatch(setLeftMenu('plant-details'));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantsData]);
 
@@ -143,7 +142,10 @@ const PlantWrapper = () => {
             <div className="top-breadcrumb-header">
               <ul className="breadcrumb-div">
                 <li>
-                  <Link to="/plants">
+                  <Link
+                    to="/plants"
+                    onClick={() => dispatch(setLeftMenu('plant-details'))}
+                  >
                     <ImageLoader
                       className="imgFirst img-fluid"
                       name="home.svg"

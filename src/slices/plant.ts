@@ -15,6 +15,7 @@ import {
 } from '../utils/types';
 import { toastNotifyError, toastNotifySucess } from './toast';
 import { getTime } from 'date-fns';
+import { setLeftMenu } from './plantDetail';
 
 // Define a type for the slice state
 interface PlantDashboardDetail {
@@ -171,6 +172,7 @@ export const getPlantsGridData = (filters) => async (dispatch: AppDispatch) => {
     dispatch(plantsGridDataFailed(response.message));
   } else {
     dispatch(plantsGridDataSucceeded(response.data));
+    dispatch(setLeftMenu('plant-details'));
   }
 };
 

@@ -70,7 +70,7 @@ const initialState: PlantDetail = {
   updatePropertyStatus: SERVICE_STATUS.IDLE,
   bulkUploadData: [],
   isOriginal: '',
-  activeLeftMenu: '',
+  activeLeftMenu: 'plant-details',
 };
 
 export const plantDetailSlice = createSlice({
@@ -381,7 +381,6 @@ export const plantDetailSlice = createSlice({
     },
     setPlantLeftMenu: (state, action) => {
       state.activeLeftMenu = action.payload;
-      console.log('slice --> ', state.activeLeftMenu);
     },
   },
 });
