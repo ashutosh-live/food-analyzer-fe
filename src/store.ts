@@ -27,7 +27,6 @@ import supplierReducer from './slices/suppliers';
 const persistConfig = {
   key: 'root',
   storage,
-  whitelist: ['auth'],
 };
 
 const appReducer = combineReducers({
