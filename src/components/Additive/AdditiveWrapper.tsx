@@ -14,6 +14,7 @@ import {
   getFoodAnayserSettings,
   updateReworkAdditiveStatus,
   updateAdditiveStatus,
+  setLeftMenu,
 } from '../../slices/additiveDetail';
 import PlantReplacement from './PlantReplacement';
 import AdditiveSynonyms from './AdditiveSynonyms';
@@ -39,13 +40,12 @@ const AdditiveWrapper = () => {
   const additiveId = +(useParams().additiveId || 0);
   const progressStatus = useAppSelector((state) => state.additiveDetail.status);
   const authRoles = useAppSelector((state) => state.auth.authRolesLabel);
-  const { additiveStatus, additiveName } = useAppSelector(
+  const { additiveStatus, additiveName, activeLeftMenu } = useAppSelector(
     (state) => state.additiveDetail
   );
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [isSaveBtnClick, setSaveBtnClick] = useState(false);
   const [currentModal, setCurrentModal] = useState('');
-  const [activeLeftMenu, setActiveLeftMenu] = useState('additive-details');
   useEffect(() => {
     (async () => {
       dispatch(getTabPropsValues('additiveDetail', additiveId));
@@ -139,7 +139,10 @@ const AdditiveWrapper = () => {
             <div className="top-breadcrumb-header">
               <ul className="breadcrumb-div">
                 <li>
-                  <Link to="/additives">
+                  <Link
+                    to="/additives"
+                    onClick={() => dispatch(setLeftMenu('additive-details'))}
+                  >
                     <ImageLoader
                       className="imgFirst img-fluid"
                       name="home.svg"
@@ -210,7 +213,7 @@ const AdditiveWrapper = () => {
                         role="tab"
                         aria-controls="nav-home"
                         aria-selected="true"
-                        onClick={() => setActiveLeftMenu(ID)}
+                        onClick={() => dispatch(setLeftMenu(ID))}
                       >
                         {LABEL}
                       </button>

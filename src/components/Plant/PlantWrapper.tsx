@@ -1,23 +1,19 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import PlantFunctionalities from './PlantFunctionalities';
-import PlantProperties from './PlantProperties';
 import PlantExtract from './PlantExtract';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 
 import {
-  getPlantFunctionalities,
   getLookUp,
   getPlantPartsLookUp,
   getSourceLookUp,
-  getPlantExtractions,
   updatePlantStatus,
   getPlantData,
   updateReworkPending,
-  getLabSamplesByPlantId,
   updateIsOriginal,
   getPlantFormsLookUp,
-  getPlantActivityLogs,
+  setLeftMenu,
 } from '../../slices/plantDetail';
 
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
@@ -44,10 +40,16 @@ const PlantWrapper = () => {
   const [isSaveBtnClick, setSaveBtnClick] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [currentModal, setCurrentModal] = useState('');
-  const [activeLeftMenu, setActiveLeftMenu] = useState('plant-details');
 
-  const { plantsData, errorMsg, plantName, plantCurrentStatus, isOriginal } =
-    useAppSelector((state) => state.plantDetail);
+  const {
+    plantsData,
+    errorMsg,
+    plantName,
+    plantCurrentStatus,
+    isOriginal,
+    activeLeftMenu,
+  } = useAppSelector((state) => state.plantDetail);
+
   const [currentIsOriginal, setCurrentIsOriginal] = useState<string>('');
   useEffect(() => {
     (async () => {
@@ -140,7 +142,10 @@ const PlantWrapper = () => {
             <div className="top-breadcrumb-header">
               <ul className="breadcrumb-div">
                 <li>
-                  <Link to="/plants">
+                  <Link
+                    to="/plants"
+                    onClick={() => dispatch(setLeftMenu('plant-details'))}
+                  >
                     <ImageLoader
                       className="imgFirst img-fluid"
                       name="home.svg"
@@ -252,7 +257,7 @@ const PlantWrapper = () => {
                         role="tab"
                         aria-controls="nav-home"
                         aria-selected="true"
-                        onClick={() => setActiveLeftMenu(ID)}
+                        onClick={() => dispatch(setLeftMenu(ID))}
                       >
                         {LABEL}
                       </button>
