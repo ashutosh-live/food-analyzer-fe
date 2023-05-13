@@ -8,7 +8,6 @@ import ImageLoader from '../ImageLoader';
 import {
   GridCell,
   GridRow,
-  GridData,
   SERVICE_STATUS,
   LookUp,
   LabSampleValidationApiResponseType,
@@ -18,6 +17,7 @@ import {
 import {
   createLabSample,
   getLabSamplesByPlantId,
+  getLatestSampleId,
   updateLabSample,
 } from '../../slices/plantDetail';
 import {
@@ -54,8 +54,9 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
   const dispatch = useAppDispatch();
   const progressStatus = useAppSelector((state) => state.plantDetail.status);
   const extractRef = useRef<HTMLDivElement>(null);
-  const { labSamples } = useAppSelector((state) => state.plantDetail);
-  const { plantPartsLookUp } = useAppSelector((state) => state.plantDetail);
+  const { labSamples, latestSampleId, plantPartsLookUp } = useAppSelector(
+    (state) => state.plantDetail
+  );
   const [plantFormLookUp, setPlantFormLookUp] = useState([]);
   const [plantSubPartsLookUp, setPlantSubPartsLookUp] = useState(Array<LookUp>);
 
@@ -89,6 +90,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
           lgc: -1,
           moisture: -1,
           es: -1,
+          ec: -1,
           analysis_status: -1,
           disposal_status: -1,
           created_at: undefined,
@@ -190,6 +192,15 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
               balance: '',
               mixer: '',
             },
+            ec: {
+              totalVolume: -1,
+              waterLayerVolume: -1,
+              oilLayerVolume: -1,
+              emulsionVolume: -1,
+              EC: 0,
+              balance: '',
+              mixer: '',
+            },
           },
         },
         ph: undefined,
@@ -201,6 +212,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
         bd: undefined,
         moisture: undefined,
         es: undefined,
+        ec: undefined,
         whc: undefined,
         sampleNo: undefined,
         plantPart: undefined,
@@ -217,7 +229,6 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
   const [plantFormError, setPlantFormError] = useState(false);
   const [plantPartError, setPlantPartError] = useState(false);
   const [preparationError, setPreparationError] = useState(false);
-  const [sampleNoError, setSampleNoError] = useState(false);
   const [supplierError, setSupplierError] = useState(false);
 
   const [isExtractButton, setExtractButton] = useState(false);
@@ -463,15 +474,21 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
     setShowConfirmModel(false);
   };
   const handleToggle = () => {
-    setShowAddLabSample(!showAddLabSample);
-    setLabSampleFormData({});
-    setSelectedLabSampleId(0);
-    setPlantFormError(false);
-    setPlantPartError(false);
-    setPreparationError(false);
-    setShowConfirmModel(false);
-    setValueChange(false);
-    setPlantFormLookUp([]);
+    dispatch(
+      getLatestSampleId(() => {
+        console.log(latestSampleId);
+        setLabSampleFormData({});
+        setShowAddLabSample(!showAddLabSample);
+        setLabSampleFormData({});
+        setSelectedLabSampleId(0);
+        setPlantFormError(false);
+        setPlantPartError(false);
+        setPreparationError(false);
+        setShowConfirmModel(false);
+        setValueChange(false);
+        setPlantFormLookUp([]);
+      })
+    );
   };
 
   const handleOpenSampleModel = (rowItem: GridRow) => {
@@ -612,6 +629,10 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
   };
 
   const saveLabSample = () => {
+    setLabSampleFormData({
+      ...labSampleFormData,
+      ['sampleNo']: latestSampleId,
+    });
     dispatch(
       createLabSample(labSampleFormData, plantId, () => {
         dispatch(getLabSamplesByPlantId(plantId));
@@ -641,9 +662,6 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
     setPlantFormError(updatedPlantFormStatus);
     setPlantPartError(updatedPlantPartStatus);
     setPreparationError(updatedPreparationStatus);
-    setSampleNoError(
-      !(labSampleFormData?.sampleNo && labSampleFormData?.sampleNo !== '')
-    );
     setSupplierError(
       !(labSampleFormData?.supplierId && labSampleFormData?.supplierId > 0)
     );
@@ -663,7 +681,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
     valueChange && setShowConfirmModel(true);
     !valueChange && handleToggle();
   };
-
+  console.log(labSampleFormData);
   return (
     <>
       <div className="row" ref={extractRef}>
@@ -691,17 +709,14 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
                 <div className="formSection-New">
                   <ul className="formListing">
                     <li>
-                      <label htmlFor="sampleNo">Sample No *</label>
+                      <label htmlFor="sampleNo">Sample No</label>
                       <strong>
                         <input
                           type="text"
                           name="sampleNo"
-                          onChange={handleFormChange}
-                          value={labSampleFormData?.sampleNo || ''}
+                          value={latestSampleId}
+                          readOnly={true}
                         />
-                        {sampleNoError && (
-                          <p className="error-msz">Enter Sample No</p>
-                        )}
                       </strong>
                     </li>
                     <li>

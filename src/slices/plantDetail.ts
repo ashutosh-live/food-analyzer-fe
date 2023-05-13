@@ -47,6 +47,7 @@ interface PlantDetail {
   bulkUploadData: [];
   isOriginal: string;
   activeLeftMenu: string;
+  latestSampleId: string;
 }
 
 // Define the initial state using that type
@@ -71,6 +72,7 @@ const initialState: PlantDetail = {
   bulkUploadData: [],
   isOriginal: '',
   activeLeftMenu: 'plant-details',
+  latestSampleId: '',
 };
 
 export const plantDetailSlice = createSlice({
@@ -382,6 +384,19 @@ export const plantDetailSlice = createSlice({
     setPlantLeftMenu: (state, action) => {
       state.activeLeftMenu = action.payload;
     },
+    getLatestSampleIdFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+      state.latestSampleId = '';
+    },
+    getLatestSampleIdSucceeded: (
+      state,
+      action: PayloadAction<{ id: number; sampleNo: string }>
+    ) => {
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+      state.latestSampleId = action.payload.sampleNo;
+    },
   },
 });
 export const {
@@ -439,6 +454,8 @@ export const {
   getlabSamplesFailed,
   getLabSamplesSucceeded,
   setPlantLeftMenu,
+  getLatestSampleIdFailed,
+  getLatestSampleIdSucceeded,
 } = plantDetailSlice.actions;
 
 export const savePlantExtraction =
@@ -946,5 +963,18 @@ export const updateIsOriginal =
 export const setLeftMenu =
   (leftMenu: string) => async (dispatch: AppDispatch) => {
     dispatch(setPlantLeftMenu(leftMenu));
+  };
+
+export const getLatestSampleId =
+  (callback: VoidFunction) => async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const response = await PlantDetailService.getLatestSuppliersId();
+    if (!response.status) {
+      dispatch(failed(response.message));
+      dispatch(getLatestSampleIdFailed(response.message));
+    } else {
+      dispatch(getLatestSampleIdSucceeded(response.data));
+      callback();
+    }
   };
 export default plantDetailSlice.reducer;
