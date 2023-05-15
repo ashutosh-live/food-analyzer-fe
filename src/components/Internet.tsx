@@ -1,10 +1,19 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { INTERNET_MENU } from '../utils/constants';
 import { Link } from 'react-router-dom';
-
+import { hotjar } from 'react-hotjar';
+import { useAppSelector } from '../hooks';
 const Internet = () => {
   const [userURL, setUserURL] = useState('');
+  const { userDetails } = useAppSelector((state) => state.auth);
 
+  useEffect(() => {
+    hotjar.initialize(3492545, 6);
+    if (hotjar.initialized()) {
+      hotjar.identify('USER_ID', { userProperty: userDetails?.firstName });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     <div className="internet-container">
       <div className="internet-block">
