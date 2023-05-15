@@ -8,6 +8,7 @@ const Internet = () => {
   const { userDetails } = useAppSelector((state) => state.auth);
 
   useEffect(() => {
+    hotjar.initialize(3492545, 6);
     if (hotjar.initialized()) {
       hotjar.identify('USER_ID', { userProperty: userDetails?.firstName });
     }
