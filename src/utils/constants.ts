@@ -1299,6 +1299,10 @@ export const ADDITIVE_LEFT_MENU: LeftPaneSettings = [
     LABEL: 'Replacement Groups',
   },
   {
+    ID: 'internet',
+    LABEL: 'Internet',
+  },
+  {
     ID: 'activity-log',
     LABEL: 'Activity Logs',
   },

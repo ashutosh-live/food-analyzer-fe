@@ -34,6 +34,7 @@ import TabPaneGrid from '../TabPaneGrid';
 import { SERVICE_STATUS } from '../../utils/types';
 import ConfirmModal from '../ConfirmModal';
 import { ADDITIVE_MSG } from '../../utils/messages';
+import Internet from '../Internet';
 
 const AdditiveWrapper = () => {
   const dispatch = useAppDispatch();
@@ -124,6 +125,8 @@ const AdditiveWrapper = () => {
           additivePlantReplacementTagging={additivePlantReplacementTagging}
         />
       );
+    } else if (activeLeftMenu === 'internet') {
+      return <Internet />;
     } else if (
       ADDITIVE_LOG_PERMISSION.some((v) => authRoles?.includes(v)) &&
       activeLeftMenu === 'activity-log'
