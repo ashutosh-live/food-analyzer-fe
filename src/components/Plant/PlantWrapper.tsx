@@ -55,6 +55,7 @@ const PlantWrapper = () => {
   const [currentIsOriginal, setCurrentIsOriginal] = useState<string>('');
   useEffect(() => {
     hotjar.initialize(3492545, 6);
+    console.log(hotjar);
     (async () => {
       dispatch(showOverlay());
       await dispatch(
