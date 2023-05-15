@@ -481,7 +481,7 @@ export const SAMPLES_GRID_SETTINGS: GridSettings = {
     'ec',
   ],
 };
-// export const LAB_VALIDATION_TABS: TabPaneSettings = [
+
 //   {
 //     ID: 'general',
 //     LABELS: ['General'],
@@ -1267,6 +1267,10 @@ export const PLANT_LEFT_MENU: LeftPaneSettings = [
   {
     ID: 'lab-validation',
     LABEL: 'Lab Validations',
+  },
+  {
+    ID: 'internet',
+    LABEL: 'Internet',
   },
   {
     ID: 'activity-log',

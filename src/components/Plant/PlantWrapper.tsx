@@ -33,6 +33,7 @@ import { SERVICE_STATUS } from '../../utils/types';
 import ConfirmModal from '../ConfirmModal';
 import { PLANT_MSG } from '../../utils/messages';
 import SamplesLabValidation from '../labValidation/SamplesLabValidation';
+import Internet from '../Internet';
 
 const PlantWrapper = () => {
   const dispatch = useAppDispatch();
@@ -125,6 +126,8 @@ const PlantWrapper = () => {
       return <PlantExtract plantId={plantId} />;
     } else if (activeLeftMenu === 'lab-validation') {
       return <SamplesLabValidation plantId={plantId} />;
+    } else if (activeLeftMenu === 'internet') {
+      return <Internet />;
     } else if (
       PLANT_LOG_PERMISSION.some((v) => authRoles?.includes(v)) &&
       activeLeftMenu === 'activity-log'
