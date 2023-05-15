@@ -34,6 +34,7 @@ import ConfirmModal from '../ConfirmModal';
 import { PLANT_MSG } from '../../utils/messages';
 import SamplesLabValidation from '../labValidation/SamplesLabValidation';
 import Internet from '../Internet';
+import { hotjar } from 'react-hotjar';
 
 const PlantWrapper = () => {
   const dispatch = useAppDispatch();
@@ -53,6 +54,7 @@ const PlantWrapper = () => {
 
   const [currentIsOriginal, setCurrentIsOriginal] = useState<string>('');
   useEffect(() => {
+    hotjar.initialize(3492545, 6);
     (async () => {
       dispatch(showOverlay());
       await dispatch(
