@@ -1303,3 +1303,26 @@ export const ADDITIVE_LEFT_MENU: LeftPaneSettings = [
     LABEL: 'Activity Logs',
   },
 ];
+
+export const INTERNET_MENU: LeftPaneSettings = [
+  {
+    ID: 'https://www.researchgate.net/',
+    LABEL: 'Research Gate',
+  },
+  {
+    ID: 'https://scholar.google.com/',
+    LABEL: 'Scholar',
+  },
+  {
+    ID: 'http://gbpihedenvis.nic.in/PDFs/Glossary_Medicinal_Plants_Springer.pdf',
+    LABEL: 'Springer',
+  },
+  {
+    ID: 'https://plants.usda.gov/',
+    LABEL: 'USDA',
+  },
+  {
+    ID: 'https://pfaf.org/user/Default.aspx',
+    LABEL: 'PFAF',
+  },
+];

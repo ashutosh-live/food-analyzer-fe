@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { INTERNET_MENU } from '../utils/constants';
+import { Link } from 'react-router-dom';
 
 const Internet = () => {
   const [userURL, setUserURL] = useState('');
@@ -7,19 +9,27 @@ const Internet = () => {
     <div className="internet-container">
       <div className="internet-block">
         <ul className="internet-list">
-          <li><a className="active" href="#">test 123</a></li>
-          <li><a href="#">test 456</a></li>
-          <li><a href="#">test 789110</a></li>
+          {INTERNET_MENU.map((obj) => {
+            return (
+              <li key={obj.ID}>
+                <Link className="" to="#" onClick={() => window.open(obj.ID)}>
+                  {obj.LABEL}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </div>
       <div className="internet-input">
         <input
           type="text"
-          name="commonName"
+          name="userURL"
           value={userURL}
           onChange={(e) => setUserURL(e.currentTarget.value)}
         />
-        <button class="btn-custom" onClick={() => window.open(userURL)}>Try Me</button>
+        <button className="btn-custom" onClick={() => window.open(userURL)}>
+          GO
+        </button>
         {/* {iframeURL && (
           <iframe
             src={iframeURL}
@@ -30,7 +40,7 @@ const Internet = () => {
             referrerPolicy="same-origin"
           />
         )} */}
-      </div>  
+      </div>
     </div>
   );
 };
