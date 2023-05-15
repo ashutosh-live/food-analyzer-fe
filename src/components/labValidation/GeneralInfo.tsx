@@ -130,6 +130,7 @@ const GeneralInfo = (props: GeneralInfoProps) => {
                 name="sampleNo"
                 onChange={handleFormChange}
                 value={labSampleObj?.sampleNo || ''}
+                readOnly={true}
               />
               {sampleNoError && <p className="error-msz">Enter Sample No</p>}
             </strong>

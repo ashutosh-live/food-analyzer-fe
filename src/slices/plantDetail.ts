@@ -947,4 +947,16 @@ export const setLeftMenu =
   (leftMenu: string) => async (dispatch: AppDispatch) => {
     dispatch(setPlantLeftMenu(leftMenu));
   };
+
+export const getLatestSampleId = () => async (dispatch: AppDispatch) => {
+  dispatch(inProgress());
+  const response = await PlantDetailService.getLatestSuppliersId();
+  if (!response.status) {
+    dispatch(failed(response.message));
+    dispatch(updatePlantIsOriginalFailed(response.message));
+  } else {
+    dispatch(updatePlantIsOriginalSucceeded(response.message));
+    dispatch(toastNotifySucess(response.message));
+  }
+};
 export default plantDetailSlice.reducer;

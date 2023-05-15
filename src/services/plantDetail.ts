@@ -505,3 +505,19 @@ export const markPlantAsOriginal = (
         message: error,
       };
     });
+export const getLatestSuppliersId = () =>
+  fetcher(`/plants/get-latest-lab-sample-id`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });

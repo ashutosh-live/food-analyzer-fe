@@ -481,7 +481,7 @@ export const SAMPLES_GRID_SETTINGS: GridSettings = {
     'ec',
   ],
 };
-// export const LAB_VALIDATION_TABS: TabPaneSettings = [
+
 //   {
 //     ID: 'general',
 //     LABELS: ['General'],
@@ -607,16 +607,16 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       label: 'Enumber',
       type: GRID_FILTER_TYPE.SEARCH,
     },
-    {
-      id: 'productCategory',
-      label: 'Product Category',
-      type: GRID_FILTER_TYPE.SELECT,
-    },
-    {
-      id: 'foodCategory',
-      label: 'Food Category',
-      type: GRID_FILTER_TYPE.SELECT,
-    },
+    // {
+    //   id: 'productCategory',
+    //   label: 'Product Category',
+    //   type: GRID_FILTER_TYPE.SELECT,
+    // },
+    // {
+    //   id: 'foodCategory',
+    //   label: 'Food Category',
+    //   type: GRID_FILTER_TYPE.SELECT,
+    // },
     {
       id: 'function',
       label: 'Functionality',
@@ -670,14 +670,14 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       label: 'enumber',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    productCategory: {
-      label: 'Product Category',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
-    foodCategory: {
-      label: 'Food Category',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
+    // productCategory: {
+    //   label: 'Product Category',
+    //   columnType: GRID_COLUMN_TYPE.TEXT,
+    // },
+    // foodCategory: {
+    //   label: 'Food Category',
+    //   columnType: GRID_COLUMN_TYPE.TEXT,
+    // },
     currentStatus: {
       label: 'Current Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
@@ -717,8 +717,8 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
   headerKeyList: [
     'additiveName',
     'enumber',
-    'productCategory',
-    'foodCategory',
+    // 'productCategory',
+    // 'foodCategory',
     'function',
     'currentStatus',
     'assignedTo',
@@ -1269,6 +1269,10 @@ export const PLANT_LEFT_MENU: LeftPaneSettings = [
     LABEL: 'Lab Validations',
   },
   {
+    ID: 'internet',
+    LABEL: 'Internet',
+  },
+  {
     ID: 'activity-log',
     LABEL: 'Activity Logs',
   },
@@ -1295,7 +1299,34 @@ export const ADDITIVE_LEFT_MENU: LeftPaneSettings = [
     LABEL: 'Replacement Groups',
   },
   {
+    ID: 'internet',
+    LABEL: 'Internet',
+  },
+  {
     ID: 'activity-log',
     LABEL: 'Activity Logs',
+  },
+];
+
+export const INTERNET_MENU: LeftPaneSettings = [
+  {
+    ID: 'https://www.researchgate.net/',
+    LABEL: 'Research Gate',
+  },
+  {
+    ID: 'https://scholar.google.com/',
+    LABEL: 'Scholar',
+  },
+  {
+    ID: 'http://gbpihedenvis.nic.in/PDFs/Glossary_Medicinal_Plants_Springer.pdf',
+    LABEL: 'Springer',
+  },
+  {
+    ID: 'https://plants.usda.gov/',
+    LABEL: 'USDA',
+  },
+  {
+    ID: 'https://pfaf.org/user/Default.aspx',
+    LABEL: 'PFAF',
   },
 ];
