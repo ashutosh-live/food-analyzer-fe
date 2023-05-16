@@ -11,12 +11,16 @@ import App from './App';
 import reportWebVitals from './reportWebVitals';
 import ToastNotification from './components/ToastNotification';
 import Overlay from './components/Overlay';
+import { hotjar } from 'react-hotjar';
 
 const container = document.getElementById('root');
 // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
 const root = createRoot(container!);
 const persistor = persistStore(store);
-
+hotjar.initialize(
+  Number(process.env.HOTJAR_hjid),
+  Number(process.env.HOTJAR_hjsv)
+);
 root.render(
   <React.StrictMode>
     <Provider store={store}>
