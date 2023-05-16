@@ -303,7 +303,7 @@ const Profile = () => {
             <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
               <ul className="breadcrumb-div">
                 <li>
-                  <Link to="/">
+                  <Link to="/users">
                     <ImageLoader className="imgFirst" name="home.svg" />
                   </Link>
                 </li>
