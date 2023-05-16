@@ -13,6 +13,8 @@ const Internet = () => {
       Number(process.env.HOTJAR_hjsv)
     );
     if (hotjar.initialized()) {
+      console.log(process.env.HOTJAR_hjid);
+      console.log(process.env.HOTJAR_hjsv);
       console.log(hotjar);
       hotjar.identify('USER_ID', { userProperty: userDetails?.firstName });
     }
