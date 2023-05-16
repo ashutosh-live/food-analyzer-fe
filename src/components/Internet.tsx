@@ -8,7 +8,12 @@ const Internet = () => {
   const { userDetails } = useAppSelector((state) => state.auth);
 
   useEffect(() => {
+    hotjar.initialize(
+      Number(process.env.HOTJAR_hjid),
+      Number(process.env.HOTJAR_hjsv)
+    );
     if (hotjar.initialized()) {
+      console.log(hotjar);
       hotjar.identify('USER_ID', { userProperty: userDetails?.firstName });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
