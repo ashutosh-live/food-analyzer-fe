@@ -46,6 +46,7 @@ interface PlantDetail {
   updatePropertyStatus: SERVICE_STATUS;
   bulkUploadData: [];
   isOriginal: string;
+  activeLeftMenu: string;
 }
 
 // Define the initial state using that type
@@ -69,6 +70,7 @@ const initialState: PlantDetail = {
   updatePropertyStatus: SERVICE_STATUS.IDLE,
   bulkUploadData: [],
   isOriginal: '',
+  activeLeftMenu: 'plant-details',
 };
 
 export const plantDetailSlice = createSlice({
@@ -377,6 +379,9 @@ export const plantDetailSlice = createSlice({
       state.status = SERVICE_STATUS.SUCCESS;
       state.isOriginal = action.payload.isOriginal;
     },
+    setPlantLeftMenu: (state, action) => {
+      state.activeLeftMenu = action.payload;
+    },
   },
 });
 export const {
@@ -433,6 +438,7 @@ export const {
   bulkUploadPlantSucceeded,
   getlabSamplesFailed,
   getLabSamplesSucceeded,
+  setPlantLeftMenu,
 } = plantDetailSlice.actions;
 
 export const savePlantExtraction =
@@ -936,4 +942,21 @@ export const updateIsOriginal =
       dispatch(toastNotifySucess(response.message));
     }
   };
+
+export const setLeftMenu =
+  (leftMenu: string) => async (dispatch: AppDispatch) => {
+    dispatch(setPlantLeftMenu(leftMenu));
+  };
+
+export const getLatestSampleId = () => async (dispatch: AppDispatch) => {
+  dispatch(inProgress());
+  const response = await PlantDetailService.getLatestSuppliersId();
+  if (!response.status) {
+    dispatch(failed(response.message));
+    dispatch(updatePlantIsOriginalFailed(response.message));
+  } else {
+    dispatch(updatePlantIsOriginalSucceeded(response.message));
+    dispatch(toastNotifySucess(response.message));
+  }
+};
 export default plantDetailSlice.reducer;

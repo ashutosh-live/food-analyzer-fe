@@ -47,6 +47,7 @@ interface AdditiveDetail {
   replacementGroupLogTags: string[];
   replacementTagData: ReplacementTagData;
   projectSettings: object[];
+  activeLeftMenu: string;
 }
 
 // Define the initial state using that type
@@ -80,6 +81,7 @@ const initialState: AdditiveDetail = {
   replacementGroupLogTags: [],
   replacementTagData: <ReplacementTagData>{},
   projectSettings: [],
+  activeLeftMenu: 'additive-details',
 };
 
 export const additiveDetailSlice = createSlice({
@@ -395,6 +397,9 @@ export const additiveDetailSlice = createSlice({
       state.status = SERVICE_STATUS.SUCCESS;
       state.updateReplacementGroupPropertyStatus = SERVICE_STATUS.IDLE;
     },
+    setAdditiveLeftMenu: (state, action) => {
+      state.activeLeftMenu = action.payload;
+    },
   },
 });
 export const {
@@ -458,6 +463,7 @@ export const {
   getReplacementGroupPropsValueFailed,
   getReplacementGroupPropsValueSucceeded,
   updateReplacementGroupPropertyInProgress,
+  setAdditiveLeftMenu,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -1097,5 +1103,8 @@ export const setDefaultStateForProperties =
     dispatch(getReplacementTagSucceeded({}));
     dispatch(getReplacementGroupLogSucceeded({}));
   };
-
+export const setLeftMenu =
+  (leftMenu: string) => async (dispatch: AppDispatch) => {
+    dispatch(setAdditiveLeftMenu(leftMenu));
+  };
 export default additiveDetailSlice.reducer;

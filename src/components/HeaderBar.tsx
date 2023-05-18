@@ -7,15 +7,15 @@ import { logout } from '../slices/auth';
 import { SERVICE_STATUS, IMAGE_CATEGORY } from '../utils/types';
 import { checkPermission } from '../utils/common';
 import { ADMIN_ROUTE_PERMISSION } from '../utils/constants';
+import { hotjar } from 'react-hotjar';
+import { useEffect } from 'react';
 
 const HeaderBar = () => {
   const location = useLocation();
-
   const authStatus = useAppSelector((state) => state.auth.status);
   const userDetails = useAppSelector((state) => state.auth.userDetails);
   const authRoles = useAppSelector((state) => state.auth?.authRolesLabel);
   const dispatch = useAppDispatch();
-
   const handleClick = () => {
     dispatch(logout());
   };

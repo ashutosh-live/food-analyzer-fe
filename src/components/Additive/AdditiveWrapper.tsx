@@ -14,6 +14,7 @@ import {
   getFoodAnayserSettings,
   updateReworkAdditiveStatus,
   updateAdditiveStatus,
+  setLeftMenu,
 } from '../../slices/additiveDetail';
 import PlantReplacement from './PlantReplacement';
 import AdditiveSynonyms from './AdditiveSynonyms';
@@ -33,19 +34,19 @@ import TabPaneGrid from '../TabPaneGrid';
 import { SERVICE_STATUS } from '../../utils/types';
 import ConfirmModal from '../ConfirmModal';
 import { ADDITIVE_MSG } from '../../utils/messages';
+import Internet from '../Internet';
 
 const AdditiveWrapper = () => {
   const dispatch = useAppDispatch();
   const additiveId = +(useParams().additiveId || 0);
   const progressStatus = useAppSelector((state) => state.additiveDetail.status);
   const authRoles = useAppSelector((state) => state.auth.authRolesLabel);
-  const { additiveStatus, additiveName } = useAppSelector(
+  const { additiveStatus, additiveName, activeLeftMenu } = useAppSelector(
     (state) => state.additiveDetail
   );
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [isSaveBtnClick, setSaveBtnClick] = useState(false);
   const [currentModal, setCurrentModal] = useState('');
-  const [activeLeftMenu, setActiveLeftMenu] = useState('additive-details');
   useEffect(() => {
     (async () => {
       dispatch(getTabPropsValues('additiveDetail', additiveId));
@@ -124,6 +125,8 @@ const AdditiveWrapper = () => {
           additivePlantReplacementTagging={additivePlantReplacementTagging}
         />
       );
+    } else if (activeLeftMenu === 'internet') {
+      return <Internet />;
     } else if (
       ADDITIVE_LOG_PERMISSION.some((v) => authRoles?.includes(v)) &&
       activeLeftMenu === 'activity-log'
@@ -139,7 +142,10 @@ const AdditiveWrapper = () => {
             <div className="top-breadcrumb-header">
               <ul className="breadcrumb-div">
                 <li>
-                  <Link to="/additives">
+                  <Link
+                    to="/additives"
+                    onClick={() => dispatch(setLeftMenu('additive-details'))}
+                  >
                     <ImageLoader
                       className="imgFirst img-fluid"
                       name="home.svg"
@@ -210,7 +216,7 @@ const AdditiveWrapper = () => {
                         role="tab"
                         aria-controls="nav-home"
                         aria-selected="true"
-                        onClick={() => setActiveLeftMenu(ID)}
+                        onClick={() => dispatch(setLeftMenu(ID))}
                       >
                         {LABEL}
                       </button>

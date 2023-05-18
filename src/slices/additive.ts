@@ -15,6 +15,7 @@ import {
 } from '../utils/types';
 import { toastNotifyError, toastNotifySucess } from './toast';
 import { getTime } from 'date-fns';
+import { setLeftMenu } from './additiveDetail';
 
 // Define a type for the slice state
 interface AdditiveDashboardDetail {
@@ -173,6 +174,7 @@ export const getAdditivesGridData =
       dispatch(additivesGridDataFailed(response.message));
     } else {
       dispatch(additivesGridDataSucceeded(response.data));
+      dispatch(setLeftMenu('additive-details'));
     }
   };
 
