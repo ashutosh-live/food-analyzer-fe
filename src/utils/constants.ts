@@ -1270,7 +1270,7 @@ export const PLANT_LEFT_MENU: LeftPaneSettings = [
   },
   {
     ID: 'internet',
-    LABEL: 'Internet',
+    LABEL: 'Secondary Research',
   },
   {
     ID: 'activity-log',
@@ -1300,7 +1300,7 @@ export const ADDITIVE_LEFT_MENU: LeftPaneSettings = [
   },
   {
     ID: 'internet',
-    LABEL: 'Internet',
+    LABEL: 'Secondary Research',
   },
   {
     ID: 'activity-log',
