@@ -64,7 +64,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
     getEditLabSampleFormData()
   );
   const [showAddLabSample, setShowAddLabSample] = useState(false);
-  const [selectedLabSampleId, setSelectedLabSampleId] = useState(0);
+
   const emptyLabSampleValidationApiResponseObj: LabSampleValidationApiResponseType =
     {
       id: -1,
@@ -476,11 +476,8 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
   const handleToggle = () => {
     dispatch(
       getLatestSampleId(() => {
-        console.log(latestSampleId);
-        setLabSampleFormData({});
         setShowAddLabSample(!showAddLabSample);
         setLabSampleFormData({});
-        setSelectedLabSampleId(0);
         setPlantFormError(false);
         setPlantPartError(false);
         setPreparationError(false);
@@ -753,7 +750,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
                         />
                       </strong>
                     </li>
-                    <li className="topAlign">
+                    <li>
                       <label htmlFor="plantForm">Plant Form *</label>
                       <strong>
                         <Select
@@ -774,7 +771,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
                         )}
                       </strong>
                     </li>
-                    <li className="topAlign">
+                    <li>
                       <label htmlFor="supplier">Supplier *</label>
                       <strong>
                         <Select
@@ -792,7 +789,8 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
                         )}
                       </strong>
                     </li>
-                    <li className="topAlign">
+                    <li></li>
+                    <li className="fullCol topAlign">
                       <label htmlFor="preparation">Preparation *</label>
                       <strong>
                         <textarea
