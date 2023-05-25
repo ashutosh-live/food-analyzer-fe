@@ -47,6 +47,7 @@ interface PlantDetail {
   bulkUploadData: [];
   isOriginal: string;
   activeLeftMenu: string;
+  latestSampleId: string;
 }
 
 // Define the initial state using that type
@@ -71,6 +72,7 @@ const initialState: PlantDetail = {
   bulkUploadData: [],
   isOriginal: '',
   activeLeftMenu: 'plant-details',
+  latestSampleId: '',
 };
 
 export const plantDetailSlice = createSlice({
@@ -382,6 +384,17 @@ export const plantDetailSlice = createSlice({
     setPlantLeftMenu: (state, action) => {
       state.activeLeftMenu = action.payload;
     },
+    // Get Lab Sample ID
+    getLabSampleIdFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.latestSampleId = '';
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    getLabSampleIdSucceeded: (state, action) => {
+      state.errorMsg = '';
+      state.latestSampleId = action.payload.sampleNo;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 export const {
@@ -439,6 +452,8 @@ export const {
   getlabSamplesFailed,
   getLabSamplesSucceeded,
   setPlantLeftMenu,
+  getLabSampleIdFailed,
+  getLabSampleIdSucceeded,
 } = plantDetailSlice.actions;
 
 export const savePlantExtraction =
@@ -948,15 +963,16 @@ export const setLeftMenu =
     dispatch(setPlantLeftMenu(leftMenu));
   };
 
-export const getLatestSampleId = () => async (dispatch: AppDispatch) => {
-  dispatch(inProgress());
-  const response = await PlantDetailService.getLatestSuppliersId();
-  if (!response.status) {
-    dispatch(failed(response.message));
-    dispatch(updatePlantIsOriginalFailed(response.message));
-  } else {
-    dispatch(updatePlantIsOriginalSucceeded(response.message));
-    dispatch(toastNotifySucess(response.message));
-  }
-};
+export const getLatestSampleId =
+  (callback?: VoidFunction) => async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const response = await PlantDetailService.getLatestSuppliersId();
+    if (!response.status) {
+      dispatch(failed(response.message));
+      dispatch(getLabSampleIdFailed(response.message));
+    } else {
+      dispatch(getLabSampleIdSucceeded(response.data));
+      callback && callback();
+    }
+  };
 export default plantDetailSlice.reducer;
