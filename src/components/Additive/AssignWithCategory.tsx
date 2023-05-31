@@ -185,7 +185,8 @@ const AssignWithCategory = ({
                         id={`stage-radio-${index}`}
                         value={productCategory.value}
                         checked={
-                          formData.foodCategory.value === productCategory.value
+                          formData.productCategory.value ===
+                          productCategory.value
                         }
                         onChange={(e) =>
                           onChange(e.currentTarget.name, productCategory)
