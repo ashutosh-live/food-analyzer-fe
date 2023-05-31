@@ -241,21 +241,16 @@ const AssignWithCategory = ({
           </>
         )}
       </ul>
-      {showSaveButton && (
-        <div
-          className="btnSection-Fixed"
-          onClick={() => handleRecordSave(formData)}
-          aria-hidden="true"
-        >
-          <Link to="#">Save Records</Link>
-        </div>
-      )}
-      <div
-        className="btnSection-Fixed"
-        onClick={handleRecordCancel}
-        aria-hidden="true"
-      >
-        <Link to="#">Cancel</Link>
+
+      <div className="btnSection-Fixed" aria-hidden="true">
+        {showSaveButton && (
+          <Link to="#" onClick={() => handleRecordSave(formData)}>
+            Save Records
+          </Link>
+        )}
+        <Link to="#" onClick={handleRecordCancel}>
+          Cancel
+        </Link>
       </div>
     </div>
   );
