@@ -28,6 +28,7 @@ import {
 } from '../../utils/types';
 import AdditiveDashboardScore from './AdditiveDashboardScore';
 import { checkPermission } from '../../utils/common';
+import AssignWithCategory from './AssignWithCategory';
 
 const getGridFilterSelection = ({
   page = 1,
@@ -244,13 +245,32 @@ const AdditivesDashboard = () => {
         </div>
       </section>
       {selectedRowList.length > 0 && (
-        <SelectedRowActionBar
-          selectedRowList={selectedRowList}
-          stagesLookUp={stagesLookUp}
-          assignedToLookUp={assignedToLookUp}
-          handleRecordSave={(formData: TaskFormData) => createTask(formData)}
-          authRoles={authRoles}
-        />
+        <div className="fixedBottom-bar">
+          {selectedRowList.length && (
+            <h3>{selectedRowList.length} records selected</h3>
+          )}
+
+          <div
+            className="btnSectionCenter"
+            //onClick={() => handleAssignmentWithCategories}
+            aria-hidden="true"
+          >
+            <Link className="btn-center" to="#">
+              Assignment With Product & Food Category
+            </Link>
+            <Link className="btn-center" to="#">
+              Default Assignment
+            </Link>
+          </div>
+        </div>
+        //   <AssignWithCategory
+        //     selectedRowList={selectedRowList}
+        //     stagesLookUp={stagesLookUp}
+        //     assignedToLookUp={assignedToLookUp}
+        //     handleRecordSave={(formData: TaskFormData) => createTask(formData)}
+        //     authRoles={authRoles}
+        //   />
+        // )
       )}
     </>
   );
