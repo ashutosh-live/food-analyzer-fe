@@ -157,6 +157,17 @@ const AdditivesDashboard = () => {
       })
     );
   };
+  const createTaskWithCategory = (formData: TaskFormData) => {
+    setSelectedRowList([]);
+    dispatch(
+      createAdditiveTasks(formData, selectedRowList, () => {
+        dispatch(getAdditiveScoreList());
+        dispatch(
+          getAdditivesGridData(getGridFilterSelection(dataGridSelections))
+        );
+      })
+    );
+  };
   const handleSelectedRows = (rowList: []) => {
     setSelectedRowList(rowList);
   };
@@ -286,6 +297,7 @@ const AdditivesDashboard = () => {
           stagesLookUp={stagesLookUp}
           assignedToLookUp={assignedToLookUp}
           handleRecordSave={(formData: TaskFormData) => createTask(formData)}
+          handleRecordCancel={() => setShowSelectedRow(false)}
           authRoles={authRoles}
         />
       )}
@@ -293,7 +305,9 @@ const AdditivesDashboard = () => {
         <AssignWithCategory
           selectedRowList={selectedRowList}
           assignedToLookUp={assignedToLookUp}
-          handleRecordSave={(formData: TaskFormData) => createTask(formData)}
+          handleRecordSave={(formData: TaskFormData) =>
+            createTaskWithCategory(formData)
+          }
           handleRecordCancel={() => setShowAssignWithCategory(false)}
           authRoles={authRoles}
         />

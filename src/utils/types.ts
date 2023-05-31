@@ -251,6 +251,15 @@ export type CreateAdditiveTask = {
   comment?: '';
   additiveId: number | string;
 };
+
+export type AssignAdditiveTask = {
+  assignedTo: number | string;
+  productCategory?: number | string;
+  foodCategory?: number | string;
+  comment?: '';
+  additiveId: number | string;
+};
+
 export type ErrorOject = {
   location: string;
   msg: string;

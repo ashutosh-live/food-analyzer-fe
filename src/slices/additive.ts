@@ -12,6 +12,8 @@ import {
   TaskFormData,
   GridRow,
   CreateAdditiveTask,
+  AdditiveTaskFormData,
+  AssignAdditiveTask,
 } from '../utils/types';
 import { toastNotifyError, toastNotifySucess } from './toast';
 import { getTime } from 'date-fns';
@@ -225,6 +227,50 @@ export const createAdditiveTasks =
     });
 
     const response = await AdditiveService.createAdditiveTasks(taskDataArr);
+    if (!response.status) {
+      dispatch(createTaskFailed(response.message));
+      dispatch(toastNotifyError(response.message, response.data));
+    } else {
+      dispatch(createTaskSucceeded(response.message));
+      dispatch(toastNotifySucess(response.message));
+      callback();
+    }
+  };
+
+export const assignAdditiveTasks =
+  (
+    taskFormData: AdditiveTaskFormData,
+    selectedRowList: [],
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    taskFormData.selectedRows = selectedRowList;
+
+    const taskData: AssignAdditiveTask = {
+      additiveId: 0,
+      assignedTo: 0,
+    };
+    if (taskFormData['assignedTo'].value) {
+      taskData.assignedTo = taskFormData['assignedTo'].value;
+    }
+
+    if (taskFormData['productCategory'].value) {
+      taskData.productCategory = taskFormData['productCategory'].value;
+    }
+    if (taskFormData['foodCategory'].value) {
+      taskData.foodCategory = taskFormData['foodCategory'].value;
+    }
+
+    if (taskFormData.comment) {
+      taskData.comment = taskFormData.comment;
+    }
+
+    const taskDataArr: AssignAdditiveTask[] = [];
+    taskFormData.selectedRows.map((rowData: GridRow) => {
+      taskDataArr.push({ ...taskData, additiveId: rowData.id });
+    });
+
+    const response = await AdditiveService.assignAdditiveTasks(taskDataArr);
     if (!response.status) {
       dispatch(createTaskFailed(response.message));
       dispatch(toastNotifyError(response.message, response.data));

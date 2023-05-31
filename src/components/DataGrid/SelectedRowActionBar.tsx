@@ -35,6 +35,7 @@ interface SelectedRowActionBarProp {
   stagesLookUp: LookUp[];
   assignedToLookUp: LookUp[];
   handleRecordSave: VoidFunction;
+  handleRecordCancel: VoidFunction;
   authRoles: string[];
 }
 
@@ -43,6 +44,7 @@ const SelectedRowActionBar = ({
   stagesLookUp,
   assignedToLookUp,
   handleRecordSave,
+  handleRecordCancel,
   authRoles,
 }: SelectedRowActionBarProp) => {
   const [formData, setFormData] = useState<TaskFormData>({
@@ -243,6 +245,13 @@ const SelectedRowActionBar = ({
           <Link to="#">Save Records</Link>
         </div>
       )}
+      <div
+        className="btnSection-Fixed"
+        onClick={handleRecordCancel}
+        aria-hidden="true"
+      >
+        <Link to="#">Cancel</Link>
+      </div>
     </div>
   );
 };
