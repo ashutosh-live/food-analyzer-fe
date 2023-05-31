@@ -241,7 +241,7 @@ export const assignAdditiveTasks =
   (
     taskFormData: AdditiveTaskFormData,
     selectedRowList: [],
-    callback: VoidFunction
+    callback?: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
     taskFormData.selectedRows = selectedRowList;
@@ -277,7 +277,7 @@ export const assignAdditiveTasks =
     } else {
       dispatch(createTaskSucceeded(response.message));
       dispatch(toastNotifySucess(response.message));
-      callback();
+      callback && callback();
     }
   };
 

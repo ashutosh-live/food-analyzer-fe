@@ -243,7 +243,7 @@ const SelectedRowActionBar = ({
             Save Records
           </Link>
         )}
-        <Link to="#" onClick={() => handleRecordCancel}>
+        <Link to="#" onClick={handleRecordCancel}>
           Cancel
         </Link>
       </div>

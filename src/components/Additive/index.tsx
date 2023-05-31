@@ -9,6 +9,7 @@ import {
   getAdditiveStages,
   getAssignedToLookUp,
   createAdditiveTasks,
+  assignAdditiveTasks,
 } from '../../slices/additive';
 import { setGridSelections } from '../../slices/dataGrid';
 import {
@@ -159,14 +160,7 @@ const AdditivesDashboard = () => {
   };
   const createTaskWithCategory = (formData: TaskFormData) => {
     setSelectedRowList([]);
-    dispatch(
-      createAdditiveTasks(formData, selectedRowList, () => {
-        dispatch(getAdditiveScoreList());
-        dispatch(
-          getAdditivesGridData(getGridFilterSelection(dataGridSelections))
-        );
-      })
-    );
+    dispatch(assignAdditiveTasks(formData, selectedRowList));
   };
   const handleSelectedRows = (rowList: []) => {
     setSelectedRowList(rowList);

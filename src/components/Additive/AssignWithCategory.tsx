@@ -46,11 +46,14 @@ const AssignWithCategory = ({
 
   const [showSaveButton, setShowSaveButton] = useState(false);
 
-  const onChange = (name: string, value: string | LookUp | Date | null) => {
+  const onChange = (name: string, value: LookUp) => {
+    console.log(formData);
+    console.log(name);
     const updatedFormData = {
       ...formData,
       [name]: value,
     };
+    console.log(updatedFormData);
     setFormData(updatedFormData);
     setShowSaveButton(validateFormData(updatedFormData));
   };
@@ -63,7 +66,6 @@ const AssignWithCategory = ({
     setFormData(updatedFormData);
     setShowSaveButton(validateFormData(updatedFormData));
   };
-  console.log(foodCategoryLookUp);
   return (
     <div className="fixedBottom-bar">
       {selectedRowList.length && (
@@ -100,10 +102,8 @@ const AssignWithCategory = ({
                       id={`assignedTo-radio-${index}`}
                       value={assignedTo.value}
                       checked={formData.assignedTo.value === assignedTo.value}
-                      onChange={(e) =>
-                        onChange(e.currentTarget.name, assignedTo)
-                      }
-                      onClick={(e) => onClick(e.currentTarget.name, '')}
+                      onChange={() => onChange('assignedTo', assignedTo)}
+                      onClick={() => onClick('assignedTo', '')}
                     />
                     <label htmlFor={`assignedTo-radio-${index}`}>
                       {assignedTo.label}
@@ -143,10 +143,8 @@ const AssignWithCategory = ({
                       checked={
                         formData.foodCategory.value === foodCategory.value
                       }
-                      onChange={(e) =>
-                        onChange(e.currentTarget.name, foodCategory)
-                      }
-                      onClick={(e) => onClick(e.currentTarget.name, '')}
+                      onChange={() => onChange('foodCategory', foodCategory)}
+                      onClick={() => onClick('foodCategory', '')}
                     />
                     <label htmlFor={`stage-radio-${index}`}>
                       {foodCategory.label}
@@ -175,35 +173,31 @@ const AssignWithCategory = ({
               </span>
             </span>
             <div className="dropDown-Menu">
-              {productCategoryLookUp.map(
-                (productCategory: LookUp, index: number) => (
-                  <div className="optionType" key={index}>
-                    <div className="radio-panel">
-                      <input
-                        type="radio"
-                        name="productCategory"
-                        id={`stage-radio-${index}`}
-                        value={productCategory.value}
-                        checked={
-                          formData.productCategory.value ===
-                          productCategory.value
-                        }
-                        onChange={(e) =>
-                          onChange(e.currentTarget.name, productCategory)
-                        }
-                        onClick={(e) => onClick(e.currentTarget.name, '')}
-                      />
-                      <label htmlFor={`stage-radio-${index}`}>
-                        {productCategory.label}
-                      </label>
-                    </div>
+              {productCategoryLookUp.map((productCategory, index) => (
+                <div className="optionType" key={index}>
+                  <div className="radio-panel">
+                    <input
+                      type="radio"
+                      name="productCategory"
+                      id={`productCategory-radio-${index}`}
+                      value={productCategory.value}
+                      checked={
+                        formData.productCategory.value === productCategory.value
+                      }
+                      onChange={() =>
+                        onChange('productCategory', productCategory)
+                      }
+                      onClick={() => onClick('productCategory', '')}
+                    />
+                    <label htmlFor={`productCategory-radio-${index}`}>
+                      {productCategory.label}
+                    </label>
                   </div>
-                )
-              )}
+                </div>
+              ))}
             </div>
           </li>
         )}
-
         {TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v)) && (
           <>
             <li className={formData.comment != '' ? 'active' : ''}>
@@ -230,7 +224,7 @@ const AssignWithCategory = ({
                       name="comment"
                       value={formData.comment}
                       onChange={(e) =>
-                        onChange(e.currentTarget.name, e.currentTarget.value)
+                        onChange('comment', e.currentTarget.value)
                       }
                       placeholder="Write your comment here"
                     />
