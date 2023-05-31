@@ -246,7 +246,7 @@ const SelectedRowActionBar = ({
         </div>
       )}
       <div
-        className="btnSection-Fixed"
+        className="btnSection-Fixed fixedCancel"
         onClick={handleRecordCancel}
         aria-hidden="true"
       >
