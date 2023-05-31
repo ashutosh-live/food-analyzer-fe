@@ -212,6 +212,14 @@ export type TaskFormData = {
   selectedRows: [];
 };
 
+export type AdditiveTaskFormData = {
+  assignedTo: LookUp;
+  foodCategory: LookUp;
+  productCategory: LookUp;
+  comment: '';
+  selectedRows: [];
+};
+
 export type CreatePlantTask = {
   dueDate: Date | number;
   assignedTo: number;
