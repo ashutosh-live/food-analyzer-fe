@@ -21,7 +21,7 @@ const AdditiveAssignments = ({ additiveId }: AdditiveAssignmentsProp) => {
     <>
       <div className="showHideSection">
         <div className="small-title">
-          <h2>Activity Log</h2>
+          <h2>Additive Assignments</h2>
         </div>
       </div>
 
