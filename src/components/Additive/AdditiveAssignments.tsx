@@ -1,7 +1,10 @@
 import { useEffect } from 'react';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { getAdditiveAssignmentData } from '../../slices/additiveDetail';
-import { ADDITIVE_ASSIGNMENTS, ADDITIVE_LOG_GRID_SETTINGS } from '../../utils/constants';
+import {
+  ADDITIVE_ASSIGNMENTS,
+  ADDITIVE_LOG_GRID_SETTINGS,
+} from '../../utils/constants';
 import DataGrid from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
 interface AdditiveAssignmentsProp {
@@ -32,7 +35,6 @@ const AdditiveAssignments = ({ additiveId }: AdditiveAssignmentsProp) => {
         }}
         gridData={{
           ...additiveAssignments,
-          totalResultCount: additiveAssignments.totalResultCount,
         }}
         customColumns={{
           assignedTo: UserDateCell,
