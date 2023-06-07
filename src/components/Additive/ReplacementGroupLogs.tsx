@@ -397,7 +397,7 @@ export const ReplacementGroupLogs = ({
       )
     );
   };
-  //console.log(additivesPlantReplacementId);
+  console.log(replacementData);
   return (
     <>
       <Modal
@@ -475,12 +475,9 @@ export const ReplacementGroupLogs = ({
                         );
                         return rgData ? [...acc, { ...rData, ...rgData }] : acc;
                       }, [])
-                      .map((data: any) => {
+                      .map((data: any, index: number) => {
                         return (
-                          <div
-                            className="smallBOx-inner"
-                            key={data.additives_plant_replacement_id}
-                          >
+                          <div className="smallBOx-inner" key={index}>
                             <div className="prdctImg">
                               {data.data.plantImage.value != '' &&
                               data.data.plantImage.label != '' &&
