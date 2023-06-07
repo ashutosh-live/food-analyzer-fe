@@ -160,52 +160,13 @@ const PlantReplacement = ({
                   <ImageLoader className="imgFirst" name="Filter.svg" />
                   <ImageLoader className="imghover" name="Filter-green.svg" />
                 </span>
-                <label>Filters</label>
+                <label htmlFor="fileters">Filters</label>
               </button>
             </div>
             {/* <div className="totalResults">
               <span>136112 Results</span>
             </div> */}
           </div>
-          {/* <div className="additive-Pagination-right-side">
-            <ul className="rightOption">
-              <li>
-                <a href="javascript:void(0);">
-                  <span>
-                    <img
-                      className="imgFirst"
-                      src="img/left-arrow-deactive.svg"
-                      alt=""
-                      title=""
-                    />
-                    <img
-                      className="imghover"
-                      src="img/left-arrow-active.svg"
-                      alt=""
-                      title=""
-                    />
-                  </span>
-                </a>
-                <span>1-50 results</span>
-                <a href="javascript:void(0);">
-                  <span>
-                    <img
-                      className="imgFirst"
-                      src="img/right-arrow-deactive.svg"
-                      alt=""
-                      title=""
-                    />
-                    <img
-                      className="imghover"
-                      src="img/right-arrow-active.svg"
-                      alt=""
-                      title=""
-                    />
-                  </span>
-                </a>
-              </li>
-            </ul>
-          </div> */}
         </div>
         {showFilters && (
           <div className="additive-filter-listing">

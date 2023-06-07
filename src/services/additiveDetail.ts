@@ -400,10 +400,13 @@ export const updateReplacementGroup = (
   groupId: number,
   replacementData: ReplacementData
 ) =>
-  fetcher(`/additiveReplacements/update-replacement-group/${additiveId}/${groupId}`, {
-    method: 'PUT',
-    body: JSON.stringify(replacementData),
-  })
+  fetcher(
+    `/additiveReplacements/update-replacement-group/${additiveId}/${groupId}`,
+    {
+      method: 'PUT',
+      body: JSON.stringify(replacementData),
+    }
+  )
     .then((response) => response.json())
     .then((data) => data)
     .catch((error) => {
@@ -419,9 +422,12 @@ export const deleteAdditiveReplacementGroup = (
   additiveId: number | string,
   groupId: number
 ) =>
-  fetcher(`/additiveReplacements/delete-replacement-group/${additiveId}/${groupId}`, {
-    method: 'DELETE',
-  })
+  fetcher(
+    `/additiveReplacements/delete-replacement-group/${additiveId}/${groupId}`,
+    {
+      method: 'DELETE',
+    }
+  )
     .then((response) => response.json())
     .then((data) => data)
     .catch((error) => {
@@ -487,9 +493,12 @@ export const updateReplacementGroupLog = async (
 //   return { status: true, ...data };
 // };
 export const getReplacementGroups = (additiveId: number) =>
-  fetcher(`/additiveReplacements/get-additive-replacement-groups/${additiveId}`, {
-    method: 'GET',
-  })
+  fetcher(
+    `/additiveReplacements/get-additive-replacement-groups/${additiveId}`,
+    {
+      method: 'GET',
+    }
+  )
     .then((response) => response.json())
     .then((data) => {
       console.log(data);
@@ -738,6 +747,23 @@ export const updateReplacementGroupProperties = (
   )
     .then((response) => response.json())
     .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+
+export const getAdditiveAssignments = (additiveId: number) =>
+  fetcher(`/additives/assign-with-categories-list/${additiveId}`, {
+    method: 'POST',
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
     .catch((error) => {
       console.error('Error:', error);
       return {
