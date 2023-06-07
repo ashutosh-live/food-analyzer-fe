@@ -353,6 +353,60 @@
                                             }
                                         }
                                     }
+                                }
+                                .replacement-custom-2Col{
+                                    display: flex;
+                                    flex-flow: wrap;
+                                    width:100%;                                    
+                                    margin-bottom:25px;   
+                                    .smallBOx-inner{
+                                        display: flex;
+                                        width:50%;    
+                                        padding-right:25px;
+                                        margin-bottom: 35px;
+                                        @media screen and (max-width:991px){
+                                            width:100%;    
+                                            padding-right:0px;
+                                        }
+                                        &:nth-child(2n){
+                                            padding-right:0px;
+                                        }                                    
+                                        .prdctImg {
+                                            width: 33%;
+                                            height: 120px;
+                                            margin-right:5%;
+                                            border-radius: 8px;
+                                            img {
+                                                width: 100%;
+                                                height: 100%;
+                                                border-radius: 8px;
+                                            }
+                                        }
+                                        .prdcttext {
+                                            width:62%;
+                                            h6{
+                                                margin-bottom: 4px;
+                                                font-weight: 400;
+                                                font-size: 20px;
+                                                line-height: 26px;
+                                                color: #000000;
+                                            }
+                                            span{
+                                                font-weight: 400;
+                                                font-size: 14px;
+                                                line-height:20px;
+                                                color: #666666;
+                                                display: inline-block;
+                                                width: 100%;
+                                            }
+                                            strong {
+                                                font-weight: 400;
+                                                font-size: 14px;
+                                                line-height: 18px;
+                                                color: #000000;
+                                            }
+                                        }
+                                    }
                                 }                                
                             }
                             .addTables{
