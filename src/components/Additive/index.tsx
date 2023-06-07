@@ -9,6 +9,7 @@ import {
   getAdditiveStages,
   getAssignedToLookUp,
   createAdditiveTasks,
+  assignAdditiveTasks,
 } from '../../slices/additive';
 import { setGridSelections } from '../../slices/dataGrid';
 import {
@@ -28,6 +29,11 @@ import {
 } from '../../utils/types';
 import AdditiveDashboardScore from './AdditiveDashboardScore';
 import { checkPermission } from '../../utils/common';
+import AssignWithCategory from './AssignWithCategory';
+import {
+  getFoodCategoriesLookUp,
+  getProductCategoriesLookUp,
+} from '../../slices/additiveDetail';
 
 const getGridFilterSelection = ({
   page = 1,
@@ -88,6 +94,8 @@ const AdditivesDashboard = () => {
 
   const [isActive, setActive] = useState(true);
   const [selectedRowList, setSelectedRowList] = useState([]);
+  const [showSelectedRow, setShowSelectedRow] = useState(false);
+  const [showAssignWithCategory, setShowAssignWithCategory] = useState(false);
 
   useEffect(() => {
     // Update the document title using the browser API
@@ -96,6 +104,8 @@ const AdditivesDashboard = () => {
     dispatch(getAdditivesGridData(getGridFilterSelection(dataGridSelections)));
     dispatch(getAdditiveStages());
     dispatch(getAssignedToLookUp());
+    dispatch(getProductCategoriesLookUp());
+    dispatch(getFoodCategoriesLookUp());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -148,8 +158,20 @@ const AdditivesDashboard = () => {
       })
     );
   };
+  const createTaskWithCategory = (formData: TaskFormData) => {
+    setSelectedRowList([]);
+    dispatch(assignAdditiveTasks(formData, selectedRowList));
+  };
   const handleSelectedRows = (rowList: []) => {
     setSelectedRowList(rowList);
+  };
+  const handleAssignmentWithCategory = () => {
+    setShowAssignWithCategory(true);
+    setShowSelectedRow(false);
+  };
+  const handleAssignment = () => {
+    setShowAssignWithCategory(false);
+    setShowSelectedRow(true);
   };
   return (
     <>
@@ -244,11 +266,43 @@ const AdditivesDashboard = () => {
         </div>
       </section>
       {selectedRowList.length > 0 && (
+        <div className="fixedBottom-bar">
+          {selectedRowList.length && (
+            <h3>{selectedRowList.length} records selected</h3>
+          )}
+
+          <div className="btnSectionCenter" aria-hidden="true">
+            <Link
+              className="btn-center"
+              to="#"
+              onClick={handleAssignmentWithCategory}
+            >
+              Assignment With Product & Food Category
+            </Link>
+            <Link className="btn-center" to="#" onClick={handleAssignment}>
+              Default Assignment
+            </Link>
+          </div>
+        </div>
+      )}
+      {showSelectedRow && selectedRowList.length > 0 && (
         <SelectedRowActionBar
           selectedRowList={selectedRowList}
           stagesLookUp={stagesLookUp}
           assignedToLookUp={assignedToLookUp}
           handleRecordSave={(formData: TaskFormData) => createTask(formData)}
+          handleRecordCancel={() => setShowSelectedRow(false)}
+          authRoles={authRoles}
+        />
+      )}
+      {showAssignWithCategory && selectedRowList.length > 0 && (
+        <AssignWithCategory
+          selectedRowList={selectedRowList}
+          assignedToLookUp={assignedToLookUp}
+          handleRecordSave={(formData: TaskFormData) =>
+            createTaskWithCategory(formData)
+          }
+          handleRecordCancel={() => setShowAssignWithCategory(false)}
           authRoles={authRoles}
         />
       )}

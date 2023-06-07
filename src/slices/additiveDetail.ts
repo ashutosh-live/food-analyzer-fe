@@ -48,6 +48,7 @@ interface AdditiveDetail {
   replacementTagData: ReplacementTagData;
   projectSettings: object[];
   activeLeftMenu: string;
+  additiveAssignments: GridData;
 }
 
 // Define the initial state using that type
@@ -82,6 +83,7 @@ const initialState: AdditiveDetail = {
   replacementTagData: <ReplacementTagData>{},
   projectSettings: [],
   activeLeftMenu: 'additive-details',
+  additiveAssignments: {},
 };
 
 export const additiveDetailSlice = createSlice({
@@ -400,6 +402,21 @@ export const additiveDetailSlice = createSlice({
     setAdditiveLeftMenu: (state, action) => {
       state.activeLeftMenu = action.payload;
     },
+    //get additive assignments 
+    getAdditiveAssignmentsInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
+    getAdditiveAssignmentsSucceeded: (state, action) => {
+      state.additiveAssignments = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getAdditiveAssignmentsFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.additiveAssignments = {};
+      state.status = SERVICE_STATUS.FAILED;
+    },
   },
 });
 export const {
@@ -464,6 +481,9 @@ export const {
   getReplacementGroupPropsValueSucceeded,
   updateReplacementGroupPropertyInProgress,
   setAdditiveLeftMenu,
+  getAdditiveAssignmentsInProgress,
+  getAdditiveAssignmentsSucceeded,
+  getAdditiveAssignmentsFailed,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -1106,5 +1126,17 @@ export const setDefaultStateForProperties =
 export const setLeftMenu =
   (leftMenu: string) => async (dispatch: AppDispatch) => {
     dispatch(setAdditiveLeftMenu(leftMenu));
+  };
+export const getAdditiveAssignmentData =
+  (additiveId: number) => async (dispatch: AppDispatch) => {
+    dispatch(getAdditiveAssignmentsInProgress());
+    const response = await AdditiveDetailService.getAdditiveAssignments(
+      additiveId
+    );
+    if (!response.status) {
+      dispatch(getAdditiveAssignmentsFailed(response.message));
+    } else {
+      dispatch(getAdditiveAssignmentsSucceeded(response.data));
+    }
   };
 export default additiveDetailSlice.reducer;

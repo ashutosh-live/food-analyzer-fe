@@ -1194,6 +1194,40 @@ export const BULK_EXT_ALLOWED = [
   'text/csv',
 ];
 
+export const ADDITIVE_ASSIGNMENTS: GridSettings = {
+  dataGridID: 'additive-replacement-suggestion-grid',
+  dataGridClass: 'additive-replacement-suggestion-grid',
+  gridHeaderMap: {
+    productCategory: {
+      label: 'Product Category',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    foodCategory: {
+      label: 'Food Category',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    currentComment: {
+      label: 'Current Comment',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
+    assignedTo: {
+      label: 'Assigned To',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
+    lastUpdatedBy: {
+      label: 'Assigned By',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
+  },
+  headerKeyList: [
+    'productCategory',
+    'foodCategory',
+    'assignedTo',
+    'currentComment',
+    'lastUpdatedBy',
+  ],
+};
+
 export const ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID_SETTINGS: GridSettings = {
   dataGridID: 'additive-replacement-suggestion-grid',
   dataGridClass: 'additive-replacement-suggestion-grid',
@@ -1301,6 +1335,10 @@ export const ADDITIVE_LEFT_MENU: LeftPaneSettings = [
   {
     ID: 'internet',
     LABEL: 'Secondary Research',
+  },
+  {
+    ID: 'additive-assignments',
+    LABEL: 'Additive Assignments',
   },
   {
     ID: 'activity-log',

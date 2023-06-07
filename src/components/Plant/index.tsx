@@ -229,6 +229,7 @@ const PlantsDashboard = () => {
           stagesLookUp={stagesLookUp}
           assignedToLookUp={assignedToLookUp}
           handleRecordSave={(formData: TaskFormData) => createTask(formData)}
+          handleRecordCancel={() => setSelectedRowList([])}
           authRoles={authRoles}
         />
       )}
