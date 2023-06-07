@@ -397,7 +397,7 @@ export const ReplacementGroupLogs = ({
       )
     );
   };
-  console.log(replacementData);
+  console.log(replacementGridData);
   return (
     <>
       <Modal
