@@ -397,6 +397,9 @@ export const ReplacementGroupLogs = ({
       )
     );
   };
+  console.log(replacementData);
+  console.log(currentEditGroup.data.groupData);
+  //console.log(additivesPlantReplacementId);
   return (
     <>
       <Modal
@@ -508,6 +511,14 @@ export const ReplacementGroupLogs = ({
                             <span>
                               <strong>Percentage: </strong>
                               {`${data.percentage}%`}
+                            </span>
+                            <span>
+                              <strong>Food Category: </strong>
+                              {`${data.additivePlantReplacementFoodCategory}`}
+                            </span>
+                            <span>
+                              <strong>Product Category: </strong>
+                              {`${data.additivePlantReplacementProductCategory}`}
                             </span>
                           </div>
                         </div>
