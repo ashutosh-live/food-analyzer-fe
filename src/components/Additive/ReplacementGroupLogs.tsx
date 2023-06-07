@@ -9,6 +9,7 @@ import {
 } from '../../slices/additiveDetail';
 import TinyMCEEditor, { ReadOnlyEditor } from '../Editor';
 import {
+  GridData,
   GridRow,
   ReactMultiSelectInterface,
   ReplacementGroupLog,
@@ -27,9 +28,10 @@ interface ReplacementGroupLogsProp {
   isShowAddLog: boolean;
   additiveId: number;
   functionality: number;
-  currentEditGroup: GridRow;
+  currentEditGroup?: GridRow;
   handleCancel: VoidFunction;
   replacementGroupLogData: ReplacementGroupLog;
+  replacementGroupGridData: GridData;
 }
 export const setDefaultState = (
   replacementGroupLogData: ReplacementGroupLog
@@ -89,15 +91,12 @@ export const ReplacementGroupLogs = ({
   currentEditGroup,
   handleCancel,
   replacementGroupLogData,
+  replacementGroupGridData,
 }: ReplacementGroupLogsProp) => {
   const dispatch = useAppDispatch();
 
-  const {
-    replacementGridData,
-    replacementGroupGridData,
-    replacementGroupLogTags,
-    additiveProps,
-  } = useAppSelector((state) => state.additiveDetail);
+  const { replacementGridData, replacementGroupLogTags, additiveProps } =
+    useAppSelector((state) => state.additiveDetail);
   const replacementData: GridRow[] = replacementGridData.rowList;
   const replacementGroupData: GridRow[] = replacementGroupGridData.rowList;
   const [groupStatus, setGroupStatus] = useState<number>(
@@ -403,10 +402,6 @@ export const ReplacementGroupLogs = ({
       <Modal
         show={isShowAddLog}
         dialogClassName="confirmation-modal replacementTagging-modal modalHeightFix"
-        // onHide={() => {
-        //   setState(setDefaultState({}));
-        //   handleCancel();
-        // }}
         onHide={handleCancel}
         animation={false}
       >
