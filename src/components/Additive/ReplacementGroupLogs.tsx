@@ -455,7 +455,7 @@ export const ReplacementGroupLogs = ({
                   : ''}
               </h4>
               <div className="smallBOx">
-                <div className="prdcttext custom-3Col">
+                <div className="prdcttext replacement-custom-2Col">
                   {replacementData &&
                     replacementData
                       .reduce((acc, rData) => {
