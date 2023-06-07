@@ -14,7 +14,7 @@ import {
   getReplacementGroupLogTagsData,
   setDefaultStateForProperties,
 } from '../../slices/additiveDetail';
-import ReplacementGroupLogsModal from './ReplacementGroupLogs';
+import ReplacementGroupLogsComp from './ReplacementGroupLogs';
 import ReplacementGroupProperties from './ReplacementGroupProperties';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 
@@ -145,14 +145,13 @@ const ReplacementGroups = ({
         />
       )}
       {isShowAddLog && (
-        <ReplacementGroupLogsModal
+        <ReplacementGroupLogsComp
           isShowAddLog={isShowAddLog}
           additiveId={additiveId}
           functionality={functionality}
           currentEditGroup={currentEditGroup}
           handleCancel={handleCancelModal}
           replacementGroupLogData={replacementGroupLogData}
-          replacementGroupGridData={replacementGroupGridData}
         />
       )}
       {isShowAddProperties && (

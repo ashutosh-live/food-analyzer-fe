@@ -9,7 +9,6 @@ import {
 } from '../../slices/additiveDetail';
 import TinyMCEEditor, { ReadOnlyEditor } from '../Editor';
 import {
-  GridData,
   GridRow,
   ReactMultiSelectInterface,
   ReplacementGroupLog,
@@ -28,10 +27,9 @@ interface ReplacementGroupLogsProp {
   isShowAddLog: boolean;
   additiveId: number;
   functionality: number;
-  currentEditGroup?: GridRow;
+  currentEditGroup: GridRow;
   handleCancel: VoidFunction;
   replacementGroupLogData: ReplacementGroupLog;
-  replacementGroupGridData: GridData;
 }
 export const setDefaultState = (
   replacementGroupLogData: ReplacementGroupLog
@@ -91,14 +89,13 @@ export const ReplacementGroupLogs = ({
   currentEditGroup,
   handleCancel,
   replacementGroupLogData,
-  replacementGroupGridData,
 }: ReplacementGroupLogsProp) => {
   const dispatch = useAppDispatch();
 
   const { replacementGridData, replacementGroupLogTags, additiveProps } =
     useAppSelector((state) => state.additiveDetail);
   const replacementData: GridRow[] = replacementGridData.rowList;
-  const replacementGroupData: GridRow[] = replacementGroupGridData.rowList;
+  //const replacementGroupData: GridRow[] = replacementGroupGridData.rowList;
   const [groupStatus, setGroupStatus] = useState<number>(
     replacementGroupLogData ? replacementGroupLogData.isApproved : 0
   );
@@ -128,6 +125,7 @@ export const ReplacementGroupLogs = ({
       }
       await dispatch(hideOverlay());
     })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [replacementGroupLogData]);
 
   const handleCommentChange = (comment: string) => {
@@ -396,7 +394,6 @@ export const ReplacementGroupLogs = ({
       )
     );
   };
-  console.log(replacementGridData);
   return (
     <>
       <Modal
