@@ -12,14 +12,19 @@ const getDefaultLookUpObject = () => ({
   label: '',
 });
 
-const validateFormData = ({ assignedTo }: AdditiveTaskFormData) => {
-  if (assignedTo.value) return true;
+const validateFormData = ({
+  assignedTo,
+  foodCategory,
+  workStatus,
+}: AdditiveTaskFormData) => {
+  if (assignedTo.value && foodCategory.value && workStatus.value) return true;
 
   return false;
 };
 
 interface AssignWithCategoryProp {
   selectedRowList: [];
+  stagesLookUp: LookUp[];
   assignedToLookUp: LookUp[];
   handleRecordSave: VoidFunction;
   authRoles: string[];
@@ -28,17 +33,18 @@ interface AssignWithCategoryProp {
 
 const AssignWithCategory = ({
   selectedRowList,
+  stagesLookUp,
   assignedToLookUp,
   handleRecordSave,
   handleRecordCancel,
   authRoles,
 }: AssignWithCategoryProp) => {
-  const { foodCategoryLookUp, productCategoryLookUp } = useAppSelector(
+  const { foodCategoryLookUp } = useAppSelector(
     (state) => state.additiveDetail
   );
   const [formData, setFormData] = useState<AdditiveTaskFormData>({
     foodCategory: getDefaultLookUpObject(),
-    productCategory: getDefaultLookUpObject(),
+    workStatus: getDefaultLookUpObject(),
     assignedTo: getDefaultLookUpObject(),
     selectedRows: [],
     comment: '',
@@ -47,13 +53,10 @@ const AssignWithCategory = ({
   const [showSaveButton, setShowSaveButton] = useState(false);
 
   const onChange = (name: string, value: LookUp) => {
-    console.log(formData);
-    console.log(name);
     const updatedFormData = {
       ...formData,
       [name]: value,
     };
-    console.log(updatedFormData);
     setFormData(updatedFormData);
     setShowSaveButton(validateFormData(updatedFormData));
   };
@@ -72,6 +75,45 @@ const AssignWithCategory = ({
         <h3>{selectedRowList.length} records selected</h3>
       )}
       <ul className="links-bottom">
+        {stagesLookUp.length > 0 && (
+          <li className={formData.workStatus.value ? 'active' : ''}>
+            <strong>
+              <ImageLoader className="imgFirst img-fluid " name="status.svg" />
+              <ImageLoader
+                className="imghover img-fluid"
+                name="status-green.svg"
+              />
+            </strong>
+            <span>
+              <span className="statusHeading">Status</span>
+              <span className="statusValue">
+                {formData.workStatus.label
+                  ? formData.workStatus.label
+                  : 'Select'}
+              </span>
+            </span>
+            <div className="dropDown-Menu">
+              {stagesLookUp.map((workStatus, index) => (
+                <div className="optionType" key={index}>
+                  <div className="radio-panel">
+                    <input
+                      type="radio"
+                      name="stage"
+                      id={`stage-radio-${index}`}
+                      value={workStatus.value}
+                      checked={formData.workStatus.value === workStatus.value}
+                      onChange={() => onChange('workStatus', workStatus)}
+                      onClick={() => onClick('workStatus', '')}
+                    />
+                    <label htmlFor={`stage-radio-${index}`}>
+                      {workStatus.label}
+                    </label>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </li>
+        )}
         {assignedToLookUp.length > 0 && (
           <li className={formData.assignedTo.value ? 'active' : ''}>
             <strong>
@@ -138,7 +180,7 @@ const AssignWithCategory = ({
                     <input
                       type="radio"
                       name="foodCategory"
-                      id={`stage-radio-${index}`}
+                      id={`foodCategory-radio-${index}`}
                       value={foodCategory.value}
                       checked={
                         formData.foodCategory.value === foodCategory.value
@@ -146,51 +188,8 @@ const AssignWithCategory = ({
                       onChange={() => onChange('foodCategory', foodCategory)}
                       onClick={() => onClick('foodCategory', '')}
                     />
-                    <label htmlFor={`stage-radio-${index}`}>
+                    <label htmlFor={`foodCategory-radio-${index}`}>
                       {foodCategory.label}
-                    </label>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </li>
-        )}
-        {productCategoryLookUp.length > 0 && (
-          <li className={formData.productCategory.value ? 'active' : ''}>
-            <strong>
-              <ImageLoader className="imgFirst img-fluid " name="status.svg" />
-              <ImageLoader
-                className="imghover img-fluid"
-                name="status-green.svg"
-              />
-            </strong>
-            <span>
-              <span className="statusHeading">Product Category</span>
-              <span className="statusValue">
-                {formData.productCategory.label
-                  ? formData.productCategory.label
-                  : 'Select'}
-              </span>
-            </span>
-            <div className="dropDown-Menu">
-              {productCategoryLookUp.map((productCategory, index) => (
-                <div className="optionType" key={index}>
-                  <div className="radio-panel">
-                    <input
-                      type="radio"
-                      name="productCategory"
-                      id={`productCategory-radio-${index}`}
-                      value={productCategory.value}
-                      checked={
-                        formData.productCategory.value === productCategory.value
-                      }
-                      onChange={() =>
-                        onChange('productCategory', productCategory)
-                      }
-                      onClick={() => onClick('productCategory', '')}
-                    />
-                    <label htmlFor={`productCategory-radio-${index}`}>
-                      {productCategory.label}
                     </label>
                   </div>
                 </div>
