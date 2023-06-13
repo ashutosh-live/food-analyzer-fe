@@ -14,6 +14,7 @@ import {
   updateIsOriginal,
   getPlantFormsLookUp,
   setLeftMenu,
+  getPlantSubPartsLookUp,
 } from '../../slices/plantDetail';
 
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
@@ -61,6 +62,7 @@ const PlantWrapper = () => {
           dispatch(hideOverlay());
           dispatch(getLookUp());
           dispatch(getPlantPartsLookUp());
+          dispatch(getPlantSubPartsLookUp());
           dispatch(getSourceLookUp());
           dispatch(getPlantFormsLookUp());
         })

@@ -9,7 +9,6 @@ import {
   GridCell,
   GridRow,
   SERVICE_STATUS,
-  LookUp,
   LabSampleValidationApiResponseType,
   UpdateLabSampleType,
   ValidationInfoModalDataType,
@@ -54,11 +53,15 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
   const dispatch = useAppDispatch();
   const progressStatus = useAppSelector((state) => state.plantDetail.status);
   const extractRef = useRef<HTMLDivElement>(null);
-  const { labSamples, latestSampleId, plantPartsLookUp } = useAppSelector(
-    (state) => state.plantDetail
-  );
-  const [plantFormLookUp, setPlantFormLookUp] = useState([]);
-  const [plantSubPartsLookUp, setPlantSubPartsLookUp] = useState(Array<LookUp>);
+  const {
+    labSamples,
+    latestSampleId,
+    plantPartsLookUp,
+    plantFormsLookUp,
+    plantSubPartsLookUp,
+  } = useAppSelector((state) => state.plantDetail);
+  //const [plantFormLookUp, setPlantFormLookUp] = useState([]);
+  //const [plantSubPartsLookUp, setPlantSubPartsLookUp] = useState(Array<LookUp>);
 
   const [labSampleFormData, setLabSampleFormData] = useState(
     getEditLabSampleFormData()
@@ -483,7 +486,6 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
         setPreparationError(false);
         setShowConfirmModel(false);
         setValueChange(false);
-        setPlantFormLookUp([]);
       })
     );
   };
@@ -495,22 +497,6 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
     );
     setSelectedLabSampleData(selectedData);
     updateValidationInfoModalData(selectedData);
-
-    const indexForPlantPart = plantPartsLookUp.find(
-      (object) => object.value === rowItem.data.plantPart.value
-    );
-
-    const plantPartForms =
-      typeof indexForPlantPart != 'undefined' ? indexForPlantPart.forms : [];
-
-    setPlantFormLookUp(plantPartForms);
-
-    const plantSubParts =
-      typeof indexForPlantPart != 'undefined' ? indexForPlantPart.subParts : [];
-
-    setPlantSubPartsLookUp(plantSubParts);
-
-    //
     setPlantFormError(false);
     setPlantPartError(false);
     setPreparationError(false);
@@ -527,8 +513,6 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
   ) => {
     if (selectID === 'plantPart') {
       setPlantPartError(false);
-      setPlantFormLookUp(selectedOption.forms);
-      setPlantSubPartsLookUp(selectedOption.subParts);
       setLabSampleFormData({
         ...labSampleFormData,
         [selectID]: selectedOption.value,
@@ -678,7 +662,6 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
     valueChange && setShowConfirmModel(true);
     !valueChange && handleToggle();
   };
-  console.log(labSampleFormData);
   return (
     <>
       <div className="row" ref={extractRef}>
@@ -755,13 +738,13 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
                       <strong>
                         <Select
                           name="plantForm"
-                          options={plantFormLookUp}
+                          options={plantFormsLookUp}
                           onChange={(selectedOption) =>
                             handleSelectChange('plantForm', selectedOption)
                           }
                           value={
-                            plantFormLookUp &&
-                            plantFormLookUp.filter(
+                            plantFormsLookUp &&
+                            plantFormsLookUp.filter(
                               (obj) => obj.value === labSampleFormData.plantForm
                             )
                           }
