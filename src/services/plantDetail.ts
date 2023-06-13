@@ -141,10 +141,20 @@ export const getPlantPartsLookUp = () =>
       };
     });
 
-// export const getPlantPartsLookUp = () => {
-//   const data = require('../mock-data/plantFormLookUp.json');
-//   return { status: true, ...data };
-// };
+export const getPlantSubPartsLookUp = () =>
+  fetcher(`/plants/get-plants-sub-parts-list`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
 
 export const getSourceLookUp = () =>
   fetcher(`/plants/source-list`, {
