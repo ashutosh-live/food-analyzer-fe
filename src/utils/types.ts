@@ -215,7 +215,7 @@ export type TaskFormData = {
 export type AdditiveTaskFormData = {
   assignedTo: LookUp;
   foodCategory: LookUp;
-  productCategory: LookUp;
+  workStatus: LookUp;
   comment: '';
   selectedRows: [];
 };
@@ -254,7 +254,7 @@ export type CreateAdditiveTask = {
 
 export type AssignAdditiveTask = {
   assignedTo: number | string;
-  productCategory?: number | string;
+  workStatus?: number | string;
   foodCategory?: number | string;
   comment?: '';
   additiveId: number | string;

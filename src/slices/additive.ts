@@ -254,8 +254,8 @@ export const assignAdditiveTasks =
       taskData.assignedTo = taskFormData['assignedTo'].value;
     }
 
-    if (taskFormData['productCategory'].value) {
-      taskData.productCategory = taskFormData['productCategory'].value;
+    if (taskFormData['workStatus'].value) {
+      taskData.workStatus = taskFormData['workStatus'].value;
     }
     if (taskFormData['foodCategory'].value) {
       taskData.foodCategory = taskFormData['foodCategory'].value;

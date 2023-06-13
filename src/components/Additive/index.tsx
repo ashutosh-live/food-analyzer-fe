@@ -22,6 +22,7 @@ import SelectedRowActionBar from '../DataGrid/SelectedRowActionBar';
 import ImageLoader from '../ImageLoader';
 
 import {
+  AdditiveTaskFormData,
   GRID_FILTER_TYPE,
   SORT_ORDER,
   TaskFormData,
@@ -158,7 +159,7 @@ const AdditivesDashboard = () => {
       })
     );
   };
-  const createTaskWithCategory = (formData: TaskFormData) => {
+  const createTaskWithCategory = (formData: AdditiveTaskFormData) => {
     setSelectedRowList([]);
     dispatch(assignAdditiveTasks(formData, selectedRowList));
   };
@@ -298,6 +299,7 @@ const AdditivesDashboard = () => {
       {showAssignWithCategory && selectedRowList.length > 0 && (
         <AssignWithCategory
           selectedRowList={selectedRowList}
+          stagesLookUp={stagesLookUp}
           assignedToLookUp={assignedToLookUp}
           handleRecordSave={(formData: TaskFormData) =>
             createTaskWithCategory(formData)

@@ -1195,13 +1195,22 @@ export const BULK_EXT_ALLOWED = [
 ];
 
 export const ADDITIVE_ASSIGNMENTS: GridSettings = {
-  dataGridID: 'additive-replacement-suggestion-grid',
-  dataGridClass: 'additive-replacement-suggestion-grid',
+  dataGridID: 'additive-assignment-data-grid',
+  dataGridClass: 'plant-dashboard-data-grid',
+  stylesMap: {
+    userStatus_active: 'btn-complete',
+    userStatus_inactive: 'btn-pending',
+    workStatus_completed: 'btn-complete',
+    workStatus_researchpending: 'research-pending',
+    workStatus_unassigned: 'btn-unassigned',
+    workStatus_researchcompleted: 'btn-complete',
+    workStatus_qualityreviewpending: 'btn-pending',
+    workStatus_qualityreviewcompleted: 'btn-complete',
+    workStatus_supervisorreviewpending: 'btn-pending',
+    workStatus_supervisorreviewcompleted: 'btn-complete',
+    currentStatus_reworkpending: 'btn-rework-pending',
+  },
   gridHeaderMap: {
-    productCategory: {
-      label: 'Product Category',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
     foodCategory: {
       label: 'Food Category',
       columnType: GRID_COLUMN_TYPE.TEXT,
@@ -1214,15 +1223,24 @@ export const ADDITIVE_ASSIGNMENTS: GridSettings = {
       label: 'Assigned To',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
     },
+    userStatus: {
+      label: 'Status',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    workStatus: {
+      label: 'Work Status',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
     lastUpdatedBy: {
       label: 'Assigned By',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
     },
   },
   headerKeyList: [
-    'productCategory',
     'foodCategory',
     'assignedTo',
+    'userStatus',
+    'workStatus',
     'currentComment',
     'lastUpdatedBy',
   ],
