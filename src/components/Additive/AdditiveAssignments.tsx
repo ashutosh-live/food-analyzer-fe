@@ -1,10 +1,7 @@
 import { useEffect } from 'react';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { getAdditiveAssignmentData } from '../../slices/additiveDetail';
-import {
-  ADDITIVE_ASSIGNMENTS,
-  ADDITIVE_LOG_GRID_SETTINGS,
-} from '../../utils/constants';
+import { ADDITIVE_ASSIGNMENTS } from '../../utils/constants';
 import DataGrid from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
 interface AdditiveAssignmentsProp {
@@ -19,7 +16,6 @@ const AdditiveAssignments = ({ additiveId }: AdditiveAssignmentsProp) => {
     dispatch(getAdditiveAssignmentData(additiveId));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);
-  console.log(additiveAssignments);
   return (
     <>
       <div className="showHideSection">

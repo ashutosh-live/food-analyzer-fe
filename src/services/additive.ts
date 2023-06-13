@@ -1,5 +1,5 @@
 import { fetcher } from '.';
-import { AdditiveTaskFormData, AssignAdditiveTask, TaskFormData } from '../utils/types';
+import { AssignAdditiveTask, TaskFormData } from '../utils/types';
 
 export const additiveDashboardCount = () =>
   fetcher(`/additives/get-additive-count`, {

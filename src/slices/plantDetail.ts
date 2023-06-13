@@ -37,6 +37,7 @@ interface PlantDetail {
   plantExtractions: GridData;
   labSamples: GridData;
   plantPartsLookUp: PlantPartLookUp[];
+  plantSubPartsLookUp: LookUp[];
   plantFormsLookUp: LookUp[];
   sourceLookup: LookUp[];
   plantProps: {
@@ -64,6 +65,7 @@ const initialState: PlantDetail = {
   labSamples: {},
   plantFunctionalitiesLookup: [],
   plantPartsLookUp: [],
+  plantSubPartsLookUp: [],
   plantFormsLookUp: [],
   sourceLookup: [],
   plantProps: {},
@@ -206,6 +208,7 @@ export const plantDetailSlice = createSlice({
     getPlantPartsLookUpFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
+      state.plantPartsLookUp = [];
     },
     getPlantPartsLookUpSucceeded: (state, action: PayloadAction<[]>) => {
       const lookUpValues: PlantPartLookUp[] = action.payload;
@@ -218,6 +221,23 @@ export const plantDetailSlice = createSlice({
         });
       state.errorMsg = '';
       state.plantPartsLookUp = lookUpValues;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    //LookUp for Plant Sub Parts
+    getPlantSubPartsLookUpFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+      state.plantSubPartsLookUp = [];
+    },
+    getPlantSubPartsLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      const lookUpValues: LookUp[] = action.payload;
+      lookUpValues.length > 0 &&
+        lookUpValues.unshift({
+          value: 0,
+          label: 'Select...',
+        });
+      state.errorMsg = '';
+      state.plantSubPartsLookUp = lookUpValues;
       state.status = SERVICE_STATUS.SUCCESS;
     },
     // LookUp for source
@@ -429,6 +449,8 @@ export const {
   updatePlantPropertyFailed,
   getPlantPartsLookUpFailed,
   getPlantPartsLookUpSucceeded,
+  getPlantSubPartsLookUpSucceeded,
+  getPlantSubPartsLookUpFailed,
   getSourceLookUpFailed,
   getSourceLookUpSucceeded,
   setDefaultImageFailed,
@@ -608,11 +630,24 @@ export const getPlantPartsLookUp = () => async (dispatch: AppDispatch) => {
     dispatch(getPlantPartsLookUpFailed(response.message));
   } else {
     const filterdData = response.data.filter(
-      (Obj) => !PLANT_PART_EXCLUDE_IDS.includes(Obj.value)
+      (Obj: LookUp) => !PLANT_PART_EXCLUDE_IDS.includes(+Obj.value)
     );
     dispatch(getPlantPartsLookUpSucceeded(filterdData));
   }
 };
+
+export const getPlantSubPartsLookUp = () => async (dispatch: AppDispatch) => {
+  const response = await PlantDetailService.getPlantSubPartsLookUp();
+  if (!response.status) {
+    dispatch(getPlantSubPartsLookUpFailed(response.message));
+  } else {
+    // const filterdData = response.data.filter(
+    //   (Obj: LookUp) => !PLANT_PART_EXCLUDE_IDS.includes(+Obj.value)
+    // );
+    dispatch(getPlantSubPartsLookUpSucceeded(response.data));
+  }
+};
+
 export const getSourceLookUp = () => async (dispatch: AppDispatch) => {
   const response = await PlantDetailService.getSourceLookUp();
   if (!response.status) {
