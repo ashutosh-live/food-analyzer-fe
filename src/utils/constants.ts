@@ -612,11 +612,6 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     //   label: 'Product Category',
     //   type: GRID_FILTER_TYPE.SELECT,
     // },
-    // {
-    //   id: 'foodCategory',
-    //   label: 'Food Category',
-    //   type: GRID_FILTER_TYPE.SELECT,
-    // },
     {
       id: 'function',
       label: 'Functionality',
@@ -660,6 +655,17 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       label: 'Due Date',
       type: GRID_FILTER_TYPE.DATE,
     },
+    {
+      id: 'foodCategory',
+      label: 'Food Category',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'foodCategoryAssignedTo',
+      label: 'Food Category Assigned To',
+      type: GRID_FILTER_TYPE.SELECT,
+      role: [ROLES.admin, ROLES.supervisor],
+    },
   ],
   gridHeaderMap: {
     additiveName: {
@@ -670,14 +676,6 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       label: 'enumber',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    // productCategory: {
-    //   label: 'Product Category',
-    //   columnType: GRID_COLUMN_TYPE.TEXT,
-    // },
-    // foodCategory: {
-    //   label: 'Food Category',
-    //   columnType: GRID_COLUMN_TYPE.TEXT,
-    // },
     currentStatus: {
       label: 'Current Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
