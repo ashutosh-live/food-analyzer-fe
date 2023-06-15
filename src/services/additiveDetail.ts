@@ -1,5 +1,6 @@
 import { fetcher } from '.';
-import { LookUp, ReplacementData } from '../utils/types';
+import { ASSIGNMENT_LIMIT } from '../utils/constants';
+import { LookUp, ReplacementData, WorkStatusData } from '../utils/types';
 
 export const getAdditiveDetail = (additiveId: number) =>
   fetcher(`/additive/detail/${additiveId}`, {
@@ -759,11 +760,33 @@ export const updateReplacementGroupProperties = (
 export const getAdditiveAssignments = (additiveId: number) =>
   fetcher(`/additives/assign-with-categories-list/${additiveId}`, {
     method: 'POST',
+    body: JSON.stringify({
+      limit: ASSIGNMENT_LIMIT,
+    }),
   })
     .then((response) => response.json())
     .then((data) => {
       return data;
     })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+//update additive replacement tags
+export const updateWorkStatus = (
+  additiveAssignmentId: number,
+  workStatusData: WorkStatusData
+) =>
+  fetcher(`/additives/update-work-status/${additiveAssignmentId}`, {
+    method: 'PUT',
+    body: JSON.stringify(workStatusData),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
     .catch((error) => {
       console.error('Error:', error);
       return {
