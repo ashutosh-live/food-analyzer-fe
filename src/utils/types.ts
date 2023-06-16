@@ -611,3 +611,9 @@ export type LeftPaneSettings = {
   ID: string;
   LABEL: string;
 }[];
+
+export type WorkStatusData = {
+  workStatus: number;
+  comment: string;
+  additiveId: number;
+};

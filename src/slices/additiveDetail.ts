@@ -12,6 +12,7 @@ import {
   ReplacementGroupLog,
   ReplacementTagData,
   SERVICE_STATUS,
+  WorkStatusData,
 } from '../utils/types';
 import { toastNotifyError, toastNotifySucess } from './toast';
 
@@ -402,7 +403,7 @@ export const additiveDetailSlice = createSlice({
     setAdditiveLeftMenu: (state, action) => {
       state.activeLeftMenu = action.payload;
     },
-    //get additive assignments 
+    //get additive assignments
     getAdditiveAssignmentsInProgress: (state) => {
       state.errorMsg = '';
       state.successMsg = '';
@@ -1137,6 +1138,27 @@ export const getAdditiveAssignmentData =
       dispatch(getAdditiveAssignmentsFailed(response.message));
     } else {
       dispatch(getAdditiveAssignmentsSucceeded(response.data));
+    }
+  };
+
+export const updateWorkStatusForAssignment =
+  (
+    additiveAssignmentId: number,
+    workStatusData: WorkStatusData,
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const response = await AdditiveDetailService.updateWorkStatus(
+      additiveAssignmentId,
+      workStatusData
+    );
+    if (!response.status) {
+      dispatch(failed(response.message));
+    } else {
+      dispatch(succeeded(response));
+      dispatch(toastNotifySucess(response.message));
+      callback();
     }
   };
 export default additiveDetailSlice.reducer;

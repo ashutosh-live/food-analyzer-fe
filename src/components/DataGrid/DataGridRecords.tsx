@@ -65,6 +65,13 @@ interface DataGridRecordsProps {
   onIconEdit?: (rowID: any) => void;
   dateFormat: string;
   customColumns: Record<string, UserDateCellProps>;
+  page?: number;
+  pageNums?: number;
+  totalResultCount?: number;
+  limit?: number;
+  sortOrder?: string;
+  sortKey?: string;
+  handlePageChange?: (pageNum: number) => void;
 }
 const DataGridRecords = ({
   headerMap,

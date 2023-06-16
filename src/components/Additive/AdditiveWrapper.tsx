@@ -4,11 +4,8 @@ import { useEffect, useState } from 'react';
 
 import {
   getReplacementGridData,
-  getSynonyms,
   getTabPropsValues,
   getLanguagesLookUp,
-  searchPlantsReplacementSuggestion,
-  getReplacementGroupGridData,
   getProductCategoriesLookUp,
   getFoodCategoriesLookUp,
   getFoodAnayserSettings,
