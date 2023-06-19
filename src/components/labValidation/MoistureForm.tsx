@@ -7,16 +7,16 @@ type MoistureInfoProps = {
 };
 
 const MoistureForm = (props: MoistureInfoProps) => {
-  const emptyObj: MoistureType = {
-    e0: -1,
-    e1: -1,
-    e2: -1,
-    moisture: -1,
-    balance: '',
-    Oven: '',
-  };
+  // const emptyObj: MoistureType = {
+  //   e0: -1,
+  //   e1: -1,
+  //   e2: -1,
+  //   moisture: -1,
+  //   balance: '',
+  //   Oven: '',
+  // };
 
-  const [moistureObj, setMoistureObj] = useState(emptyObj);
+  const [moistureObj, setMoistureObj] = useState(props.moisture);
 
   useEffect(() => {
     calculateMoisture();
