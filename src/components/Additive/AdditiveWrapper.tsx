@@ -4,11 +4,8 @@ import { useEffect, useState } from 'react';
 
 import {
   getReplacementGridData,
-  getSynonyms,
   getTabPropsValues,
   getLanguagesLookUp,
-  searchPlantsReplacementSuggestion,
-  getReplacementGroupGridData,
   getProductCategoriesLookUp,
   getFoodCategoriesLookUp,
   getFoodAnayserSettings,
@@ -35,6 +32,7 @@ import { SERVICE_STATUS } from '../../utils/types';
 import ConfirmModal from '../ConfirmModal';
 import { ADDITIVE_MSG } from '../../utils/messages';
 import Internet from '../Internet';
+import AdditiveAssignments from './AdditiveAssignments';
 
 const AdditiveWrapper = () => {
   const dispatch = useAppDispatch();
@@ -54,6 +52,7 @@ const AdditiveWrapper = () => {
       dispatch(getProductCategoriesLookUp());
       dispatch(getFoodCategoriesLookUp());
       dispatch(getFoodAnayserSettings());
+      dispatch(getReplacementGridData(additiveId));
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);
@@ -132,6 +131,8 @@ const AdditiveWrapper = () => {
       activeLeftMenu === 'activity-log'
     ) {
       return <AdditiveLog additiveId={additiveId} />;
+    } else if (activeLeftMenu == 'additive-assignments') {
+      return <AdditiveAssignments additiveId={additiveId} />;
     }
   };
   return (

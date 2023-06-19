@@ -1,5 +1,6 @@
 import { fetcher } from '.';
-import { LookUp, ReplacementData } from '../utils/types';
+import { ASSIGNMENT_LIMIT } from '../utils/constants';
+import { LookUp, ReplacementData, WorkStatusData } from '../utils/types';
 
 export const getAdditiveDetail = (additiveId: number) =>
   fetcher(`/additive/detail/${additiveId}`, {
@@ -400,10 +401,13 @@ export const updateReplacementGroup = (
   groupId: number,
   replacementData: ReplacementData
 ) =>
-  fetcher(`/additiveReplacements/update-replacement-group/${additiveId}/${groupId}`, {
-    method: 'PUT',
-    body: JSON.stringify(replacementData),
-  })
+  fetcher(
+    `/additiveReplacements/update-replacement-group/${additiveId}/${groupId}`,
+    {
+      method: 'PUT',
+      body: JSON.stringify(replacementData),
+    }
+  )
     .then((response) => response.json())
     .then((data) => data)
     .catch((error) => {
@@ -419,9 +423,12 @@ export const deleteAdditiveReplacementGroup = (
   additiveId: number | string,
   groupId: number
 ) =>
-  fetcher(`/additiveReplacements/delete-replacement-group/${additiveId}/${groupId}`, {
-    method: 'DELETE',
-  })
+  fetcher(
+    `/additiveReplacements/delete-replacement-group/${additiveId}/${groupId}`,
+    {
+      method: 'DELETE',
+    }
+  )
     .then((response) => response.json())
     .then((data) => data)
     .catch((error) => {
@@ -487,9 +494,12 @@ export const updateReplacementGroupLog = async (
 //   return { status: true, ...data };
 // };
 export const getReplacementGroups = (additiveId: number) =>
-  fetcher(`/additiveReplacements/get-additive-replacement-groups/${additiveId}`, {
-    method: 'GET',
-  })
+  fetcher(
+    `/additiveReplacements/get-additive-replacement-groups/${additiveId}`,
+    {
+      method: 'GET',
+    }
+  )
     .then((response) => response.json())
     .then((data) => {
       console.log(data);
@@ -736,6 +746,45 @@ export const updateReplacementGroupProperties = (
       }),
     }
   )
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+
+export const getAdditiveAssignments = (additiveId: number) =>
+  fetcher(`/additives/assign-with-categories-list/${additiveId}`, {
+    method: 'POST',
+    body: JSON.stringify({
+      limit: ASSIGNMENT_LIMIT,
+    }),
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+//update additive replacement tags
+export const updateWorkStatus = (
+  additiveAssignmentId: number,
+  workStatusData: WorkStatusData
+) =>
+  fetcher(`/additives/update-work-status/${additiveAssignmentId}`, {
+    method: 'PUT',
+    body: JSON.stringify(workStatusData),
+  })
     .then((response) => response.json())
     .then((data) => data)
     .catch((error) => {

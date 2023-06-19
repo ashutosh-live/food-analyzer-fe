@@ -10,9 +10,8 @@ type GeneralInfoProps = {
   updateFunc: (labSample: LabSampleType) => void;
 };
 const GeneralInfo = (props: GeneralInfoProps) => {
-  const { plantPartsLookUp } = useAppSelector((state) => state.plantDetail);
-  const [plantFormLookUp, setPlantFormLookUp] = useState([]);
-  const [plantSubPartsLookUp, setPlantSubPartsLookUp] = useState(Array<LookUp>);
+  const { plantPartsLookUp, plantFormsLookUp, plantSubPartsLookUp } =
+    useAppSelector((state) => state.plantDetail);
   const [plantFormError, setPlantFormError] = useState(false);
   const [plantPartError, setPlantPartError] = useState(false);
   const [preparationError, setPreparationError] = useState(false);
@@ -44,19 +43,6 @@ const GeneralInfo = (props: GeneralInfoProps) => {
 
   useEffect(() => {
     props.updateFunc(labSampleObj);
-
-    const indexForPlantPart = plantPartsLookUp.find(
-      (object) => object.value === labSampleObj.plantPart
-    );
-    const plantPartForms =
-      typeof indexForPlantPart != 'undefined' ? indexForPlantPart.forms : [];
-
-    setPlantFormLookUp(plantPartForms);
-
-    const plantSubParts =
-      typeof indexForPlantPart != 'undefined' ? indexForPlantPart.subParts : [];
-
-    setPlantSubPartsLookUp(plantSubParts);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [labSampleObj]);
 
@@ -66,8 +52,6 @@ const GeneralInfo = (props: GeneralInfoProps) => {
   ) => {
     if (selectID === 'plantPart') {
       setPlantPartError(false);
-      setPlantFormLookUp(selectedOption.forms);
-      setPlantSubPartsLookUp(selectedOption.subParts);
       setLabSampleObj({
         ...labSampleObj,
         [selectID]: selectedOption.value,
@@ -175,13 +159,13 @@ const GeneralInfo = (props: GeneralInfoProps) => {
             <strong>
               <Select
                 name="plantForm"
-                options={plantFormLookUp}
+                options={plantFormsLookUp}
                 onChange={(selectedOption) =>
                   handleSelectChange('plantForm', selectedOption)
                 }
                 value={
-                  plantFormLookUp &&
-                  plantFormLookUp.filter(
+                  plantFormsLookUp &&
+                  plantFormsLookUp.filter(
                     (obj) => obj?.value === labSampleObj?.plantForm
                   )
                 }

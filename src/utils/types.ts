@@ -212,6 +212,14 @@ export type TaskFormData = {
   selectedRows: [];
 };
 
+export type AdditiveTaskFormData = {
+  assignedTo: LookUp;
+  foodCategory: LookUp;
+  workStatus: LookUp;
+  comment: '';
+  selectedRows: [];
+};
+
 export type CreatePlantTask = {
   dueDate: Date | number;
   assignedTo: number;
@@ -243,6 +251,15 @@ export type CreateAdditiveTask = {
   comment?: '';
   additiveId: number | string;
 };
+
+export type AssignAdditiveTask = {
+  assignedTo: number | string;
+  workStatus?: number | string;
+  foodCategory?: number | string;
+  comment?: '';
+  additiveId: number | string;
+};
+
 export type ErrorOject = {
   location: string;
   msg: string;
@@ -594,3 +611,9 @@ export type LeftPaneSettings = {
   ID: string;
   LABEL: string;
 }[];
+
+export type WorkStatusData = {
+  workStatus: number;
+  comment: string;
+  additiveId: number;
+};

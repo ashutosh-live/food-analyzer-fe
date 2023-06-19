@@ -92,14 +92,10 @@ export const ReplacementGroupLogs = ({
 }: ReplacementGroupLogsProp) => {
   const dispatch = useAppDispatch();
 
-  const {
-    replacementGridData,
-    replacementGroupGridData,
-    replacementGroupLogTags,
-    additiveProps,
-  } = useAppSelector((state) => state.additiveDetail);
+  const { replacementGridData, replacementGroupLogTags, additiveProps } =
+    useAppSelector((state) => state.additiveDetail);
   const replacementData: GridRow[] = replacementGridData.rowList;
-  const replacementGroupData: GridRow[] = replacementGroupGridData.rowList;
+  //const replacementGroupData: GridRow[] = replacementGroupGridData.rowList;
   const [groupStatus, setGroupStatus] = useState<number>(
     replacementGroupLogData ? replacementGroupLogData.isApproved : 0
   );
@@ -129,6 +125,7 @@ export const ReplacementGroupLogs = ({
       }
       await dispatch(hideOverlay());
     })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [replacementGroupLogData]);
 
   const handleCommentChange = (comment: string) => {
@@ -402,10 +399,6 @@ export const ReplacementGroupLogs = ({
       <Modal
         show={isShowAddLog}
         dialogClassName="confirmation-modal replacementTagging-modal modalHeightFix"
-        // onHide={() => {
-        //   setState(setDefaultState({}));
-        //   handleCancel();
-        // }}
         onHide={handleCancel}
         animation={false}
       >
@@ -462,57 +455,63 @@ export const ReplacementGroupLogs = ({
                   : ''}
               </h4>
               <div className="smallBOx">
-                <div className="prdcttext custom-3Col">
-                  {replacementData
-                    .reduce((acc, rData) => {
-                      const rgData = (
-                        currentEditGroup.data.groupData || []
-                      ).find(
-                        ({ additivesPlantReplacementId }) =>
-                          additivesPlantReplacementId === rData.id
-                      );
-                      return rgData ? [...acc, { ...rData, ...rgData }] : acc;
-                    }, [])
-                    .map((data: any) => {
-                      return (
-                        <div
-                          className="smallBOx-inner"
-                          key={data.additives_plant_replacement_id}
-                        >
-                          <div className="prdctImg">
-                            {data.data.plantImage.value != '' &&
-                            data.data.plantImage.label != '' &&
-                            data.data.plantImage.label != null ? (
-                              <img
-                                src={`${process.env.IMAGE_PATH}${data.data.plantName.value}/${data.data.plantImage.label}`}
-                                alt={data.data.plantName.label}
-                              />
-                            ) : (
-                              <ImageLoader name="image-not-available.jpg" />
-                            )}
+                <div className="prdcttext replacement-custom-2Col">
+                  {replacementData &&
+                    replacementData
+                      .reduce((acc, rData) => {
+                        const rgData = (
+                          currentEditGroup.data.groupData || []
+                        ).find(
+                          ({ additivesPlantReplacementId }) =>
+                            additivesPlantReplacementId === rData.id
+                        );
+                        return rgData ? [...acc, { ...rData, ...rgData }] : acc;
+                      }, [])
+                      .map((data: any, index: number) => {
+                        return (
+                          <div className="smallBOx-inner" key={index}>
+                            <div className="prdctImg">
+                              {data.data.plantImage.value != '' &&
+                              data.data.plantImage.label != '' &&
+                              data.data.plantImage.label != null ? (
+                                <img
+                                  src={`${process.env.IMAGE_PATH}${data.data.plantName.value}/${data.data.plantImage.label}`}
+                                  alt={data.data.plantName.label}
+                                />
+                              ) : (
+                                <ImageLoader name="image-not-available.jpg" />
+                              )}
+                            </div>
+                            <div className="prdcttext">
+                              <h6>{data.plantName}</h6>
+                              <span>
+                                <strong>Part of Plant: </strong>
+                                {data.data.plantPart.label ?? 'N/A'}
+                              </span>
+                              <span>
+                                <strong>Form: </strong>
+                                {data.data.plantForm.label ?? 'N/A'}
+                              </span>
+                              <span>
+                                <strong>Functionalities: </strong>
+                                {data.data.functionality.label ?? 'N/A'}
+                              </span>
+                              <span>
+                                <strong>Percentage: </strong>
+                                {`${data.percentage}%`}
+                              </span>
+                              <span>
+                                <strong>Food Category: </strong>
+                                {`${data.additivePlantReplacementFoodCategory}`}
+                              </span>
+                              <span>
+                                <strong>Product Category: </strong>
+                                {`${data.additivePlantReplacementProductCategory}`}
+                              </span>
+                            </div>
                           </div>
-                          <div className="prdcttext">
-                            <h6>{data.plantName}</h6>
-                            <span>
-                              <strong>Part of Plant: </strong>
-                              {data.data.plantPart.label ?? 'N/A'}
-                            </span>
-                            <span>
-                              <strong>Form: </strong>
-                              {data.data.plantForm.label ?? 'N/A'}
-                            </span>
-                            <span>
-                              <strong>Functionalities: </strong>
-                              {data.data.functionality.label ?? 'N/A'}
-                            </span>
-                            <span>
-                              <strong>Percentage: </strong>
-                              {`${data.percentage}%`}
-                            </span>
-                          </div>
-                        </div>
-                      );
-                    })}
+                        );
+                      })}
                 </div>
               </div>
             </div>

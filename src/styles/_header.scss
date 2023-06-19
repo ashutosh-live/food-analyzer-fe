@@ -637,7 +637,36 @@
             text-align: left;
         }
     }
-
+    .btnSectionCenter{
+        margin:0px;
+        display: flex;
+        justify-content:space-between;
+        align-items: center;
+        a{
+            margin:0 5px;
+            &.btn-center{
+                font-size: 16px;
+                text-align: center;
+                padding: 8px 20px;
+                border-radius: 4px;
+                background-color: #7FB541;
+                color: #fff;
+                min-width: 250px;
+                max-width: 250px;
+                line-height: 19px;
+                height: 60px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                @media screen and (max-width:1440px) {
+                    font-size:15px;
+                }
+                @media screen and (max-width:1366px) {
+                    font-size:14px;
+                }
+            }   
+        }
+    }
     .links-bottom {
         margin: 0px;
 
@@ -756,20 +785,22 @@
                 border-radius: 8px 8px 0 0;
                 -webkit-border-radius: 8px 8px 0 0;
                 -moz-border-radius: 8px 8px 0 0;
-                padding: 25px 30px;
+                padding: 25px 20px;
                 left: 50%;
                 bottom: 100px;
                 transform: translate(-50%, 0px);
                 -webkit-transform: translate(-50%, 0px);
                 -moz-transform: translate(-50%, 0px);
                 border-bottom: none;
-
+                max-height:400px;
+                overflow: auto;
                 @media screen and (max-width:991px) {
                     width: 100%;
                 }
 
                 &.flexWidth {
                     width: auto;
+                    overflow: visible;
                 }
 
                 &:after,
@@ -830,7 +861,7 @@
                 &.dropdownBig {
                     width: 393px;
                     padding: 15px;
-
+                    overflow: visible;
                     .optionType {
                         .textBlock {
                             background: #fff;
@@ -984,6 +1015,7 @@
             border-radius: 4px;
             width: 150px;
             background: #7FB541;
+            margin-left:10px;
         }
     }
 }

@@ -1,5 +1,5 @@
 import { fetcher } from '.';
-import { TaskFormData } from '../utils/types';
+import { AssignAdditiveTask, TaskFormData } from '../utils/types';
 
 export const additiveDashboardCount = () =>
   fetcher(`/additives/get-additive-count`, {
@@ -94,6 +94,22 @@ export const assignedToLookUp = () =>
 export const createAdditiveTasks = (taskFormData: TaskFormData[]) =>
   fetcher(`/additives/update-task`, {
     method: 'PUT',
+    body: JSON.stringify(taskFormData),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+
+export const assignAdditiveTasks = (taskFormData: AssignAdditiveTask[]) =>
+  fetcher(`/additives/assign-with-categories`, {
+    method: 'POST',
     body: JSON.stringify(taskFormData),
   })
     .then((response) => response.json())

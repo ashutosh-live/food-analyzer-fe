@@ -46,11 +46,10 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
   const progressStatus = useAppSelector((state) => state.plantDetail.status);
   const extractRef = useRef<HTMLDivElement>(null);
 
-  const { plantPartsLookUp, plantFormsLookUp } = useAppSelector(
-    (state) => state.plantDetail
-  );
+  const { plantPartsLookUp, plantFormsLookUp, plantSubPartsLookUp } =
+    useAppSelector((state) => state.plantDetail);
   //const [plantFormLookUp, setPlantFormLookUp] = useState([]);
-  const [plantSubPartsLookUp, setPlantSubPartsLookUp] = useState([]);
+  //const [plantSubPartsLookUp, setPlantSubPartsLookUp] = useState([]);
   const [extractionFormData, setExtractionFormData] = useState(
     getEditExtractionFormData()
   );
@@ -92,21 +91,6 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
     setShowAddExtraction(true);
     setExtractionFormData(getEditExtractionFormData(rowItem.data));
     //Need to optimise the code
-
-    const indexForPlantPart = plantPartsLookUp.find(
-      (object) => object.value === rowItem.data.plantPart.value
-    );
-    // const plantPartForms =
-    //   typeof indexForPlantPart != 'undefined' ? indexForPlantPart.forms : [];
-
-    //setPlantFormLookUp(plantPartForms);
-
-    const plantSubParts =
-      typeof indexForPlantPart != 'undefined' ? indexForPlantPart.subParts : [];
-
-    setPlantSubPartsLookUp(plantSubParts);
-
-    //
     setPlantFormError(false);
     setPlantPartError(false);
     setPreparationError(false);
@@ -122,7 +106,7 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
     if (selectID === 'plantPart') {
       setPlantPartError(false);
       //setPlantFormLookUp(selectedOption.forms);
-      setPlantSubPartsLookUp(selectedOption.subParts);
+      //setPlantSubPartsLookUp(selectedOption.subParts);
       setExtractionFormData({
         ...extractionFormData,
         [selectID]: selectedOption.value,

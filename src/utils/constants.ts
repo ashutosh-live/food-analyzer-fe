@@ -29,6 +29,7 @@ import PlantDetail from '../components/Plant/PlantDetail';
 // UI CONSTANTS
 export const DEFAULT_DATE_FORMAT = 'dd-MM-yyyy';
 export const LIMIT = 50;
+export const ASSIGNMENT_LIMIT = 150;
 export const PLANT_REQUIRED_IMAGES = 10;
 export const ROLES = {
   admin: 'admin',
@@ -612,11 +613,6 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     //   label: 'Product Category',
     //   type: GRID_FILTER_TYPE.SELECT,
     // },
-    // {
-    //   id: 'foodCategory',
-    //   label: 'Food Category',
-    //   type: GRID_FILTER_TYPE.SELECT,
-    // },
     {
       id: 'function',
       label: 'Functionality',
@@ -660,6 +656,17 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       label: 'Due Date',
       type: GRID_FILTER_TYPE.DATE,
     },
+    {
+      id: 'foodCategory',
+      label: 'Food Category',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'foodCategoryAssignedTo',
+      label: 'Food Category Assigned To',
+      type: GRID_FILTER_TYPE.SELECT,
+      role: [ROLES.admin, ROLES.supervisor],
+    },
   ],
   gridHeaderMap: {
     additiveName: {
@@ -670,14 +677,6 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       label: 'enumber',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    // productCategory: {
-    //   label: 'Product Category',
-    //   columnType: GRID_COLUMN_TYPE.TEXT,
-    // },
-    // foodCategory: {
-    //   label: 'Food Category',
-    //   columnType: GRID_COLUMN_TYPE.TEXT,
-    // },
     currentStatus: {
       label: 'Current Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
@@ -1194,6 +1193,58 @@ export const BULK_EXT_ALLOWED = [
   'text/csv',
 ];
 
+export const ADDITIVE_ASSIGNMENTS: GridSettings = {
+  dataGridID: 'additive-assignment-data-grid',
+  dataGridClass: 'plant-dashboard-data-grid',
+  stylesMap: {
+    userStatus_active: 'btn-complete',
+    userStatus_inactive: 'btn-pending',
+    workStatus_completed: 'btn-complete',
+    workStatus_researchpending: 'research-pending',
+    workStatus_unassigned: 'btn-unassigned',
+    workStatus_researchcompleted: 'btn-complete',
+    workStatus_qualityreviewpending: 'btn-pending',
+    workStatus_qualityreviewcompleted: 'btn-complete',
+    workStatus_supervisorreviewpending: 'btn-pending',
+    workStatus_supervisorreviewcompleted: 'btn-complete',
+    currentStatus_reworkpending: 'btn-rework-pending',
+  },
+  gridHeaderMap: {
+    foodCategory: {
+      label: 'Food Category',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    currentComment: {
+      label: 'Current Comment',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
+    assignedTo: {
+      label: 'Assigned To',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
+    userStatus: {
+      label: 'Status',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    workStatus: {
+      label: 'Work Status',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    lastUpdatedBy: {
+      label: 'Assigned By',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
+  },
+  headerKeyList: [
+    'foodCategory',
+    'assignedTo',
+    'userStatus',
+    'workStatus',
+    'currentComment',
+    'lastUpdatedBy',
+  ],
+};
+
 export const ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID_SETTINGS: GridSettings = {
   dataGridID: 'additive-replacement-suggestion-grid',
   dataGridClass: 'additive-replacement-suggestion-grid',
@@ -1301,6 +1352,10 @@ export const ADDITIVE_LEFT_MENU: LeftPaneSettings = [
   {
     ID: 'internet',
     LABEL: 'Secondary Research',
+  },
+  {
+    ID: 'additive-assignments',
+    LABEL: 'Additive Assignments',
   },
   {
     ID: 'activity-log',
