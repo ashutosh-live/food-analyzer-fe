@@ -774,7 +774,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
                     </li>
                     <li></li>
                     <li className="fullCol topAlign">
-                      <label htmlFor="preparation">Preparation *</label>
+                      <label htmlFor="preparation">Sample Name *</label>
                       <strong>
                         <textarea
                           name="preparation"
@@ -849,13 +849,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
       >
         <Modal.Header closeButton>
           <Modal.Title>
-            {selectedLabSampleData?.data?.plantPart?.label +
-              ' ' +
-              selectedLabSampleData?.data?.plantSubPart?.label +
-              '-' +
-              selectedLabSampleData?.data?.plantForm?.label +
-              ' from ' +
-              selectedLabSampleData?.data?.supplier?.label}
+            {selectedLabSampleData?.data?.preparation?.label }
           </Modal.Title>
         </Modal.Header>
         <Modal.Body style={{ margin: 0, padding: 0 }}>

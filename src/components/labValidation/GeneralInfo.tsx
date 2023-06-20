@@ -192,9 +192,10 @@ const GeneralInfo = (props: GeneralInfoProps) => {
               {supplierError && <p className="error-msz">Select a supplier</p>}
             </strong>
           </li>
-          <li className="fullCol topAlign">
-            <label htmlFor="preparation">Preparation *</label>
+          <li className="topAlign">
+            <label htmlFor="preparation">Sample Name *</label>
             <strong>
+              
               <textarea
                 name="preparation"
                 onChange={handleFormChange}
