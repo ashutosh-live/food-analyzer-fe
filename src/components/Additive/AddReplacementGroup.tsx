@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Button, Modal } from 'react-bootstrap';
 import _ from 'underscore';
 import { useAppDispatch, useAppSelector } from '../../hooks';
+import Select from 'react-select';
 import {
   createReplacementGroup,
   updateReplacementGroup,
@@ -11,7 +12,7 @@ import { toastNotifyError } from '../../slices/toast';
 import { GridRow, LookUp } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
 import Overlay from '../Overlay';
-import Select from '../Select';
+
 type Props = {
   title: string;
   additiveId: number;
@@ -179,6 +180,8 @@ const AddReplacementGroup = (props: Props) => {
           ...replacementGroupData,
           ['additiveId']: additiveId,
           ['functionalityId']: functionality,
+          ['foodCategory']: selectedFoodCategory,
+          ['productCategory']: selectedProductCategory,
         };
         setReplacementGroupData(updatedData);
         currentEditGroup && currentEditGroup.id
@@ -220,8 +223,6 @@ const AddReplacementGroup = (props: Props) => {
     selectID: string,
     selectedOption: { value: number; label: string }
   ) => {
-    console.log(selectID);
-    console.log(selectedOption);
     selectID == 'foodCategory' && setSelectedFoodCategory(selectedOption);
 
     selectID == 'productCategory' && setSelectedProductCategory(selectedOption);
@@ -282,7 +283,7 @@ const AddReplacementGroup = (props: Props) => {
                     handleSelectChange('productCategory', selectedOption)
                   }
                   isMulti={true}
-                  //value={selectedProductCategory}
+                  value={selectedProductCategory}
                 />
                 {errorMessage && errorMessage != '' && (
                   <p className="create-groupName error-msz">{errorMessage}</p>
@@ -301,7 +302,7 @@ const AddReplacementGroup = (props: Props) => {
                   onChange={(selectedOption) =>
                     handleSelectChange('foodCategory', selectedOption)
                   }
-                  //value={selectedFoodCategory}
+                  value={selectedFoodCategory}
                 />
                 {errorMessage && errorMessage != '' && (
                   <p className="create-groupName error-msz">{errorMessage}</p>
