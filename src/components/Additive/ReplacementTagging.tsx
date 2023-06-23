@@ -18,6 +18,8 @@ interface ReplacementTaggingProp {
   setSelectedProductCategory: (inputText: LookUp[]) => void;
   selectedProductCategory?: LookUp[];
   selectedFoodCategory?: LookUp[];
+  setComment: (inputText: string) => void;
+  comment: string;
 }
 
 const ReplacementTagging = ({
@@ -30,6 +32,8 @@ const ReplacementTagging = ({
   setSelectedProductCategory,
   selectedProductCategory,
   selectedFoodCategory,
+  setComment,
+  comment,
 }: ReplacementTaggingProp) => {
   const { productCategoryLookUp, foodCategoryLookUp } = useAppSelector(
     (state) => state.additiveDetail
@@ -58,6 +62,7 @@ const ReplacementTagging = ({
                     replacementTagDt.foodCategory.includes(obj.value)
                   )
                 );
+              setComment(replacementTagDt.comment);
             }
           )
         );
@@ -76,6 +81,9 @@ const ReplacementTagging = ({
     } else if (selectID === 'productCategory') {
       setSelectedProductCategory(selectedOption);
     }
+  };
+  const onChange = (comment: string) => {
+    setComment(comment);
   };
   return (
     <>
@@ -113,6 +121,15 @@ const ReplacementTagging = ({
                     handleSelectChange('foodCategory', selectedOption)
                   }
                   value={selectedFoodCategory}
+                />
+              </li>
+              <li>
+                <label htmlFor="comment">Comments</label>
+                <textarea
+                  name="comment"
+                  value={comment}
+                  onChange={(e) => onChange(e.currentTarget.value)}
+                  placeholder="Write your comments here"
                 />
               </li>
             </ul>

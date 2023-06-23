@@ -1044,6 +1044,7 @@ export const updateReplacementTags =
     additiveReplacementId: number,
     selectedFoodCategory: LookUp[],
     selectedProductCategory: LookUp[],
+    comment: string,
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
@@ -1052,11 +1053,13 @@ export const updateReplacementTags =
       additiveId,
       additiveReplacementId,
       selectedFoodCategory,
-      selectedProductCategory
+      selectedProductCategory,
+      comment
     );
     if (!response.status) {
       dispatch(getReplacementTagFailed(response.message));
     } else {
+      dispatch(getReplacementGridData(additiveId));
       dispatch(getReplacementTagSucceeded(response));
       dispatch(toastNotifySucess(response.message));
       callback();

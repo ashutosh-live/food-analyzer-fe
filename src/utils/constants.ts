@@ -415,7 +415,7 @@ export const SAMPLES_GRID_SETTINGS: GridSettings = {
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     preparation: {
-      label: 'Preparation',
+      label: 'Sample',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     ph: {
@@ -802,6 +802,10 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
       label: 'Preparation',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    comment: {
+      label: 'Comment',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
   },
   headerKeyList: [
     'replacementId',
@@ -810,6 +814,7 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
     'plantPart',
     'plantForm',
     'preparation',
+    'comment',
   ],
 };
 

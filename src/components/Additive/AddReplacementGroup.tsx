@@ -8,9 +8,10 @@ import {
 } from '../../slices/additiveDetail';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import { toastNotifyError } from '../../slices/toast';
-import { GridRow } from '../../utils/types';
+import { GridRow, LookUp } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
 import Overlay from '../Overlay';
+import Select from '../Select';
 type Props = {
   title: string;
   additiveId: number;
@@ -32,7 +33,7 @@ export const setGroupDataFunc = (currentEditGroupData: GridRow) => {
     currentEditGroup.groupData &&
     currentEditGroup.group &&
     currentEditGroup.group.value &&
-    currentEditGroup.group.value > 0
+    +currentEditGroup.group.value > 0
   ) {
     currentEditGroup.groupData.map((grp: any) => {
       Object.assign(groupData, {
@@ -58,10 +59,12 @@ export const setReplacementGroupDataFunc = (currentEditGroupData: GridRow) => {
     currentEditGroup.groupData &&
     currentEditGroup.group &&
     currentEditGroup.group.value &&
-    currentEditGroup.group.value > 0
+    +currentEditGroup.group.value > 0
   ) {
     replacementGroupData.groupId = currentEditGroup.group.value;
     replacementGroupData.groupName = currentEditGroup.group.label;
+    replacementGroupData.foodCategory = currentEditGroup.foodCategory;
+    replacementGroupData.productCategory = currentEditGroup.productCategory;
     replacementGroupData.groupData = setGroupDataFunc(currentEditGroupData);
   }
   return replacementGroupData;
@@ -76,9 +79,8 @@ const AddReplacementGroup = (props: Props) => {
     handleCancel,
     functionality,
   } = props;
-  const { replacementGridData } = useAppSelector(
-    (state) => state.additiveDetail
-  );
+  const { replacementGridData, productCategoryLookUp, foodCategoryLookUp } =
+    useAppSelector((state) => state.additiveDetail);
   const [groupData, setGroupData] = useState<any>(
     setGroupDataFunc(currentEditGroup)
   );
@@ -88,6 +90,12 @@ const AddReplacementGroup = (props: Props) => {
 
   const [errorMessage, setErrorMessage] = useState<string>('');
   const [activeTabPropId, setActiveTabPropId] = useState([]);
+  const [selectedFoodCategory, setSelectedFoodCategory] = useState<LookUp[]>(
+    []
+  );
+  const [selectedProductCategory, setSelectedProductCategory] = useState<
+    LookUp[]
+  >([]);
 
   const handleGroup = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -208,6 +216,16 @@ const AddReplacementGroup = (props: Props) => {
       }
     })();
   };
+  const handleSelectChange = (
+    selectID: string,
+    selectedOption: { value: number; label: string }
+  ) => {
+    console.log(selectID);
+    console.log(selectedOption);
+    selectID == 'foodCategory' && setSelectedFoodCategory(selectedOption);
+
+    selectID == 'productCategory' && setSelectedProductCategory(selectedOption);
+  };
   return (
     <>
       <Modal
@@ -246,6 +264,44 @@ const AddReplacementGroup = (props: Props) => {
                   }
                   value={replacementGroupData.groupName}
                   onChange={(e) => handleGroup(e)}
+                />
+                {errorMessage && errorMessage != '' && (
+                  <p className="create-groupName error-msz">{errorMessage}</p>
+                )}
+              </div>
+            </div>
+            <div className="create_Replacement-header">
+              <label className="fmtBold" htmlFor="form2Example1">
+                Product Category
+              </label>
+              <div className="create-groupName">
+                <Select
+                  name="productCategory"
+                  options={productCategoryLookUp}
+                  onChange={(selectedOption) =>
+                    handleSelectChange('productCategory', selectedOption)
+                  }
+                  isMulti={true}
+                  //value={selectedProductCategory}
+                />
+                {errorMessage && errorMessage != '' && (
+                  <p className="create-groupName error-msz">{errorMessage}</p>
+                )}
+              </div>
+            </div>
+            <div className="create_Replacement-header">
+              <label className="fmtBold" htmlFor="form2Example1">
+                Food Category
+              </label>
+              <div className="create-groupName">
+                <Select
+                  name="foodCategory"
+                  isMulti
+                  options={foodCategoryLookUp}
+                  onChange={(selectedOption) =>
+                    handleSelectChange('foodCategory', selectedOption)
+                  }
+                  //value={selectedFoodCategory}
                 />
                 {errorMessage && errorMessage != '' && (
                   <p className="create-groupName error-msz">{errorMessage}</p>
@@ -311,7 +367,9 @@ const AddReplacementGroup = (props: Props) => {
                               <td>{replacement.plantPart.label}</td>
                               <td>{replacement.plantForm.label}</td>
                               <td>{replacement.functionality.label}</td>
-                              <td><div>{replacement.preparation.label}</div></td>
+                              <td>
+                                <div>{replacement.preparation.label}</div>
+                              </td>
                               <td>
                                 <input
                                   type="text"
