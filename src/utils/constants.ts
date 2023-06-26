@@ -810,7 +810,6 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
   headerKeyList: [
     'replacementId',
     'plantName',
-    'functionality',
     'plantPart',
     'plantForm',
     'preparation',
@@ -1304,8 +1303,21 @@ export const ADDITIVE_REPLACEMENT_GROUPS_SETTING: GridSettings = {
       label: 'Replacements',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    replacementGroupFoodCategoryStr: {
+      label: 'Food Category',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    replacementGroupProductCategoryStr: {
+      label: 'Product Category',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
   },
-  headerKeyList: ['group', 'replacement'],
+  headerKeyList: [
+    'group',
+    'replacement',
+    'replacementGroupFoodCategoryStr',
+    'replacementGroupProductCategoryStr',
+  ],
 };
 export const PLANT_LEFT_MENU: LeftPaneSettings = [
   {

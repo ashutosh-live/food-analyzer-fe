@@ -64,8 +64,10 @@ export const setReplacementGroupDataFunc = (currentEditGroupData: GridRow) => {
   ) {
     replacementGroupData.groupId = currentEditGroup.group.value;
     replacementGroupData.groupName = currentEditGroup.group.label;
-    replacementGroupData.foodCategory = currentEditGroup.foodCategory;
-    replacementGroupData.productCategory = currentEditGroup.productCategory;
+    replacementGroupData.foodCategory =
+      currentEditGroup.replacementGroupFoodCategory;
+    replacementGroupData.productCategory =
+      currentEditGroup.replacementGroupProductCategory;
     replacementGroupData.groupData = setGroupDataFunc(currentEditGroupData);
   }
   return replacementGroupData;
@@ -92,11 +94,11 @@ const AddReplacementGroup = (props: Props) => {
   const [errorMessage, setErrorMessage] = useState<string>('');
   const [activeTabPropId, setActiveTabPropId] = useState([]);
   const [selectedFoodCategory, setSelectedFoodCategory] = useState<LookUp[]>(
-    []
+    replacementGroupData.foodCategory
   );
   const [selectedProductCategory, setSelectedProductCategory] = useState<
     LookUp[]
-  >([]);
+  >(replacementGroupData.productCategory);
 
   const handleGroup = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -277,11 +279,11 @@ const AddReplacementGroup = (props: Props) => {
                   bsPrefix="btn btnSmall active"
                   variant=""
                   onClick={handleSubmit}
-                  >
+                >
                   Submit
                 </Button>
-              </div>  
-            </div>            
+              </div>
+            </div>
             <div className="create_Replacement-form">
               <ul>
                 <li>
@@ -299,15 +301,17 @@ const AddReplacementGroup = (props: Props) => {
                       value={selectedProductCategory}
                     />
                     {errorMessage && errorMessage != '' && (
-                      <p className="create-groupName error-msz">{errorMessage}</p>
+                      <p className="create-groupName error-msz">
+                        {errorMessage}
+                      </p>
                     )}
                   </div>
                 </li>
                 <li>
-                    <label className="fmtBold" htmlFor="form2Example1">
-                      Food Category
-                    </label>
-                    <div className="create-groupName">
+                  <label className="fmtBold" htmlFor="form2Example1">
+                    Food Category
+                  </label>
+                  <div className="create-groupName">
                     <Select
                       name="foodCategory"
                       isMulti
@@ -318,13 +322,13 @@ const AddReplacementGroup = (props: Props) => {
                       value={selectedFoodCategory}
                     />
                     {errorMessage && errorMessage != '' && (
-                      <p className="create-groupName error-msz">{errorMessage}</p>
+                      <p className="create-groupName error-msz">
+                        {errorMessage}
+                      </p>
                     )}
-                  </div>    
+                  </div>
                 </li>
               </ul>
-              
-              
             </div>
             <div className="table-wrapper table-responsive create_Replacement_Table">
               <table className="table table-formating">
@@ -437,7 +441,7 @@ const AddReplacementGroup = (props: Props) => {
               </table>
             </div>
           </div>
-        </Modal.Body>        
+        </Modal.Body>
         <Overlay />
       </Modal>
     </>
