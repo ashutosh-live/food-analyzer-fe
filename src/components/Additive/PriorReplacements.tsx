@@ -3,14 +3,13 @@ import { ADDITIVE_REPLACEMENT_GRID_SETTINGS } from '../../utils/constants';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import {
   deleteAdditivePlantReplacement,
-  getAdditiveReplacementTags,
   getReplacementGridData,
   updateReplacementTags,
 } from '../../slices/additiveDetail';
 import { useEffect, useState } from 'react';
 import ConfirmModal from '../ConfirmModal';
 import ReplacementTagging from './ReplacementTagging';
-import { LookUp } from '../../utils/types';
+import { GridRow, LookUp } from '../../utils/types';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 
 interface PriorReplacementsProps {
@@ -28,6 +27,7 @@ const PriorReplacements = ({
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [additiveReplacementId, setAdditiveReplacementId] = useState(0);
   const [showReplacementTagging, setShowReplacementTagging] = useState(false);
+  const [comment, setComment] = useState<string>('');
   const [selectedFoodCategory, setSelectedFoodCategory] = useState<LookUp[]>(
     []
   );
@@ -66,11 +66,12 @@ const PriorReplacements = ({
     setShowReplacementTagging(false);
   };
 
-  const handleRowPlus = (rowItem: { id: number | string }) => {
+  const handleRowPlus = (rowItem: GridRow) => {
     setSelectedProductCategory([]);
     setSelectedFoodCategory([]);
     setAdditiveReplacementId(+rowItem.id);
     setShowReplacementTagging(true);
+    setComment(rowItem.data.comment.label ? rowItem.data.comment.label : '');
   };
   const handleDoneModal = () => {
     dispatch(
@@ -79,6 +80,7 @@ const PriorReplacements = ({
         additiveReplacementId,
         selectedFoodCategory,
         selectedProductCategory,
+        comment,
         () => {
           setShowReplacementTagging(false);
         }
@@ -142,6 +144,8 @@ const PriorReplacements = ({
           setSelectedProductCategory={setSelectedProductCategory}
           selectedProductCategory={selectedProductCategory}
           selectedFoodCategory={selectedFoodCategory}
+          setComment={setComment}
+          comment={comment}
         />
       )}
     </>

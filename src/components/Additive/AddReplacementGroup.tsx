@@ -2,15 +2,17 @@ import React, { useState } from 'react';
 import { Button, Modal } from 'react-bootstrap';
 import _ from 'underscore';
 import { useAppDispatch, useAppSelector } from '../../hooks';
+import Select from 'react-select';
 import {
   createReplacementGroup,
   updateReplacementGroup,
 } from '../../slices/additiveDetail';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import { toastNotifyError } from '../../slices/toast';
-import { GridRow } from '../../utils/types';
+import { GridRow, LookUp } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
 import Overlay from '../Overlay';
+
 type Props = {
   title: string;
   additiveId: number;
@@ -32,7 +34,7 @@ export const setGroupDataFunc = (currentEditGroupData: GridRow) => {
     currentEditGroup.groupData &&
     currentEditGroup.group &&
     currentEditGroup.group.value &&
-    currentEditGroup.group.value > 0
+    +currentEditGroup.group.value > 0
   ) {
     currentEditGroup.groupData.map((grp: any) => {
       Object.assign(groupData, {
@@ -58,10 +60,14 @@ export const setReplacementGroupDataFunc = (currentEditGroupData: GridRow) => {
     currentEditGroup.groupData &&
     currentEditGroup.group &&
     currentEditGroup.group.value &&
-    currentEditGroup.group.value > 0
+    +currentEditGroup.group.value > 0
   ) {
     replacementGroupData.groupId = currentEditGroup.group.value;
     replacementGroupData.groupName = currentEditGroup.group.label;
+    replacementGroupData.foodCategory =
+      currentEditGroup.replacementGroupFoodCategory;
+    replacementGroupData.productCategory =
+      currentEditGroup.replacementGroupProductCategory;
     replacementGroupData.groupData = setGroupDataFunc(currentEditGroupData);
   }
   return replacementGroupData;
@@ -76,9 +82,8 @@ const AddReplacementGroup = (props: Props) => {
     handleCancel,
     functionality,
   } = props;
-  const { replacementGridData } = useAppSelector(
-    (state) => state.additiveDetail
-  );
+  const { replacementGridData, productCategoryLookUp, foodCategoryLookUp } =
+    useAppSelector((state) => state.additiveDetail);
   const [groupData, setGroupData] = useState<any>(
     setGroupDataFunc(currentEditGroup)
   );
@@ -88,6 +93,12 @@ const AddReplacementGroup = (props: Props) => {
 
   const [errorMessage, setErrorMessage] = useState<string>('');
   const [activeTabPropId, setActiveTabPropId] = useState([]);
+  const [selectedFoodCategory, setSelectedFoodCategory] = useState<LookUp[]>(
+    replacementGroupData.foodCategory
+  );
+  const [selectedProductCategory, setSelectedProductCategory] = useState<
+    LookUp[]
+  >(replacementGroupData.productCategory);
 
   const handleGroup = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -171,6 +182,8 @@ const AddReplacementGroup = (props: Props) => {
           ...replacementGroupData,
           ['additiveId']: additiveId,
           ['functionalityId']: functionality,
+          ['foodCategory']: selectedFoodCategory,
+          ['productCategory']: selectedProductCategory,
         };
         setReplacementGroupData(updatedData);
         currentEditGroup && currentEditGroup.id
@@ -208,6 +221,14 @@ const AddReplacementGroup = (props: Props) => {
       }
     })();
   };
+  const handleSelectChange = (
+    selectID: string,
+    selectedOption: { value: number; label: string }
+  ) => {
+    selectID == 'foodCategory' && setSelectedFoodCategory(selectedOption);
+
+    selectID == 'productCategory' && setSelectedProductCategory(selectedOption);
+  };
   return (
     <>
       <Modal
@@ -231,26 +252,83 @@ const AddReplacementGroup = (props: Props) => {
         <Modal.Body>
           <div className="create_Replacement_Group">
             <div className="create_Replacement-header">
-              <label className="fmtBold" htmlFor="form2Example1">
-                Group Name
-              </label>
-              <div className="create-groupName">
-                <input
-                  type="text"
-                  id="groupName"
-                  name="groupName"
-                  className={
-                    errorMessage
-                      ? ' groupField-Input error'
-                      : 'groupField-Input'
-                  }
-                  value={replacementGroupData.groupName}
-                  onChange={(e) => handleGroup(e)}
-                />
-                {errorMessage && errorMessage != '' && (
-                  <p className="create-groupName error-msz">{errorMessage}</p>
-                )}
+              <div className="col-Top-left">
+                <label className="fmtBold" htmlFor="form2Example1">
+                  Group Name
+                </label>
+                <div className="create-groupName">
+                  <input
+                    type="text"
+                    id="groupName"
+                    name="groupName"
+                    className={
+                      errorMessage
+                        ? ' groupField-Input error'
+                        : 'groupField-Input'
+                    }
+                    value={replacementGroupData.groupName}
+                    onChange={(e) => handleGroup(e)}
+                  />
+                  {errorMessage && errorMessage != '' && (
+                    <p className="create-groupName error-msz">{errorMessage}</p>
+                  )}
+                </div>
               </div>
+              <div className="col-Top-right">
+                <Button
+                  bsPrefix="btn btnSmall active"
+                  variant=""
+                  onClick={handleSubmit}
+                >
+                  Submit
+                </Button>
+              </div>
+            </div>
+            <div className="create_Replacement-form">
+              <ul>
+                <li>
+                  <label className="fmtBold" htmlFor="form2Example1">
+                    Product Category
+                  </label>
+                  <div className="create-groupName">
+                    <Select
+                      name="productCategory"
+                      options={productCategoryLookUp}
+                      onChange={(selectedOption) =>
+                        handleSelectChange('productCategory', selectedOption)
+                      }
+                      isMulti={true}
+                      value={selectedProductCategory}
+                    />
+                    {errorMessage && errorMessage != '' && (
+                      <p className="create-groupName error-msz">
+                        {errorMessage}
+                      </p>
+                    )}
+                  </div>
+                </li>
+                <li>
+                  <label className="fmtBold" htmlFor="form2Example1">
+                    Food Category
+                  </label>
+                  <div className="create-groupName">
+                    <Select
+                      name="foodCategory"
+                      isMulti
+                      options={foodCategoryLookUp}
+                      onChange={(selectedOption) =>
+                        handleSelectChange('foodCategory', selectedOption)
+                      }
+                      value={selectedFoodCategory}
+                    />
+                    {errorMessage && errorMessage != '' && (
+                      <p className="create-groupName error-msz">
+                        {errorMessage}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              </ul>
             </div>
             <div className="table-wrapper table-responsive create_Replacement_Table">
               <table className="table table-formating">
@@ -311,7 +389,9 @@ const AddReplacementGroup = (props: Props) => {
                               <td>{replacement.plantPart.label}</td>
                               <td>{replacement.plantForm.label}</td>
                               <td>{replacement.functionality.label}</td>
-                              <td><div>{replacement.preparation.label}</div></td>
+                              <td>
+                                <div>{replacement.preparation.label}</div>
+                              </td>
                               <td>
                                 <input
                                   type="text"
@@ -362,18 +442,6 @@ const AddReplacementGroup = (props: Props) => {
             </div>
           </div>
         </Modal.Body>
-        <Modal.Footer>
-          <Button bsPrefix="btn btnSmall" variant="" onClick={handleCancel}>
-            Cancel
-          </Button>
-          <Button
-            bsPrefix="btn btnSmall active"
-            variant=""
-            onClick={handleSubmit}
-          >
-            Submit
-          </Button>
-        </Modal.Footer>
         <Overlay />
       </Modal>
     </>

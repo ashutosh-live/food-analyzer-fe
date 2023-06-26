@@ -415,7 +415,7 @@ export const SAMPLES_GRID_SETTINGS: GridSettings = {
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     preparation: {
-      label: 'Preparation',
+      label: 'Sample',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     ph: {
@@ -802,14 +802,18 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
       label: 'Preparation',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    comment: {
+      label: 'Comment',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
   },
   headerKeyList: [
     'replacementId',
     'plantName',
-    'functionality',
     'plantPart',
     'plantForm',
     'preparation',
+    'comment',
   ],
 };
 
@@ -1299,8 +1303,21 @@ export const ADDITIVE_REPLACEMENT_GROUPS_SETTING: GridSettings = {
       label: 'Replacements',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    replacementGroupFoodCategoryStr: {
+      label: 'Food Category',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    replacementGroupProductCategoryStr: {
+      label: 'Product Category',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
   },
-  headerKeyList: ['group', 'replacement'],
+  headerKeyList: [
+    'group',
+    'replacement',
+    'replacementGroupFoodCategoryStr',
+    'replacementGroupProductCategoryStr',
+  ],
 };
 export const PLANT_LEFT_MENU: LeftPaneSettings = [
   {
