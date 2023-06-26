@@ -389,6 +389,26 @@
                                 font-family: 'PT Sans';
                                 margin-bottom: 10px;
                             }
+                            .itemList-col{   
+                                display: flex;
+                                flex-direction: column;
+                                gap: 4px;
+                                margin-bottom: 20px;
+                                span{
+                                    font-weight: 400;
+                                    font-size: 14px;
+                                    line-height: 20px;
+                                    color: #666666;
+                                    display: inline-block;
+                                    width: 100%;
+                                    strong{
+                                        font-weight: 400;
+                                        font-size: 14px;
+                                        line-height: 18px;
+                                        color: #000000;
+                                    }
+                                }
+                            }
                             .smallBOx{                                
                                 margin-bottom:10px;
                                 display: flex;
