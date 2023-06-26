@@ -22,8 +22,12 @@ const PriorReplacements = ({
   additivePlantReplacementTagging,
 }: PriorReplacementsProps) => {
   const dispatch = useAppDispatch();
-  const { replacementGridData, productCategoryLookUp, foodCategoryLookUp } =
-    useAppSelector((state) => state.additiveDetail);
+  const {
+    replacementGridData,
+    productCategoryLookUp,
+    foodCategoryLookUp,
+    additiveFunctionalityName,
+  } = useAppSelector((state) => state.additiveDetail);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [additiveReplacementId, setAdditiveReplacementId] = useState(0);
   const [showReplacementTagging, setShowReplacementTagging] = useState(false);
@@ -90,7 +94,10 @@ const PriorReplacements = ({
   return (
     <>
       <div className="subHeading">
-        <h2>Prior Replacements</h2>
+        <h2>
+          Prior Replacements
+          <span>( Functionality - {additiveFunctionalityName} )</span>{' '}
+        </h2>
       </div>
       {additivePlantReplacementTagging ? (
         <DataGrid
