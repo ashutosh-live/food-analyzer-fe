@@ -1201,8 +1201,6 @@ export const ADDITIVE_ASSIGNMENTS: GridSettings = {
   dataGridID: 'additive-assignment-data-grid',
   dataGridClass: 'plant-dashboard-data-grid',
   stylesMap: {
-    userStatus_active: 'btn-complete',
-    userStatus_inactive: 'btn-pending',
     workStatus_completed: 'btn-complete',
     workStatus_researchpending: 'research-pending',
     workStatus_unassigned: 'btn-unassigned',
@@ -1211,7 +1209,6 @@ export const ADDITIVE_ASSIGNMENTS: GridSettings = {
     workStatus_qualityreviewcompleted: 'btn-complete',
     workStatus_supervisorreviewpending: 'btn-pending',
     workStatus_supervisorreviewcompleted: 'btn-complete',
-    currentStatus_reworkpending: 'btn-rework-pending',
   },
   gridHeaderMap: {
     foodCategory: {
@@ -1226,12 +1223,8 @@ export const ADDITIVE_ASSIGNMENTS: GridSettings = {
       label: 'Assigned To',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
     },
-    userStatus: {
-      label: 'Status',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
     workStatus: {
-      label: 'Work Status',
+      label: 'Current Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     lastUpdatedBy: {
@@ -1242,7 +1235,6 @@ export const ADDITIVE_ASSIGNMENTS: GridSettings = {
   headerKeyList: [
     'foodCategory',
     'assignedTo',
-    'userStatus',
     'workStatus',
     'currentComment',
     'lastUpdatedBy',
