@@ -98,7 +98,7 @@
                     }    
                 }
                 .modal-body{
-                    padding: 0 25px;
+                    padding:0 25px 25px;
                     .replacementTagging-container{
                         float:left;
                         width:100%;
@@ -129,6 +129,11 @@
                                 .css-1s2u09g-control, .css-1pahdxg-control{
                                     height:auto!important;
                                 }
+                                .css-ackcql{
+                                    input{
+                                        height:auto;
+                                    }
+                                }
                                 .css-6j8wv5-Input{
                                     input{
                                         height:auto;
@@ -140,45 +145,126 @@
                     .create_Replacement_Group{
                         float:left;
                         width:100%;
-                        margin-top: 15px;
+                        margin-top: 10px;
                         .create_Replacement-header{
                             float:left;
                             width:100%;
-                            .fmtBold{
-                                float: left;
-                                width: 100%;
-                                font-weight: 500;
-                                color: #73788E;
-                                font-family: "PT Sans";
-                                font-size: 14px;
-                                letter-spacing: 0;
-                                line-height: 20px;
-                                text-align: left;
-                                width: 100%;
-                                margin-bottom: 4px; 
-                            }
-                            .create-groupName{
-                                float:left;
-                                width:100%;  
-                                input[type="text"]{
-                                    max-width:350px;
-                                    height:40px;   
-                                    padding: 5px 10px; 
-                                    color:#707070;
-                                    font-weight:500;
-                                    &:focus{
-                                        border-color:#E9E9E9;
+                            display: flex;
+                            justify-content: space-between;
+                            .col-Top-left{
+                                padding:0px;                          
+                                .fmtBold{
+                                    float: left;
+                                    width: 100%;
+                                    font-weight: 500;
+                                    color: #73788E;
+                                    font-family: "PT Sans";
+                                    font-size: 14px;
+                                    letter-spacing: 0;
+                                    line-height: 20px;
+                                    text-align: left;
+                                    width: 100%;
+                                    margin-bottom: 4px; 
+                                }
+                                .create-groupName{
+                                    float:left;
+                                    width:100%;  
+                                    input[type="text"]{
+                                        max-width:350px;
+                                        height:40px;   
+                                        padding: 5px 10px; 
                                         color:#707070;
                                         font-weight:500;
+                                        &:focus{
+                                            border-color:#E9E9E9;
+                                            color:#707070;
+                                            font-weight:500;
+                                        }    
                                     }    
-                                }    
-                                .error-msz{
-                                    margin: 5px 0 0 0;
-                                    color: red;
-                                    font-weight: 500;
-                                    position: static; 
-                                }                                                          
-                            }    
+                                    .error-msz{
+                                        margin: 5px 0 0 0;
+                                        color: red;
+                                        font-weight: 500;
+                                        position: static; 
+                                    }                                                          
+                                } 
+                            } 
+                            .col-Top-right{
+                                padding:0px; 
+                                .btnSmall {
+                                    color: #7FB541;
+                                    font-size: 1.3rem;
+                                    letter-spacing: 0;
+                                    line-height: 25px;
+                                    text-align: center;
+                                    display: inline-block;
+                                    padding: 5px 20px;
+                                    height: 58px;
+                                    background: #fff;
+                                    border: 2px solid #7FB541;
+                                    border-radius: 35px;
+                                    min-width: 150px;
+                                    &:hover,
+                                    &.active {
+                                        background: #7FB541;
+                                        color: #fff;
+                                    }
+                                    &.active {
+                                        &:focus {
+                                            box-shadow: none;
+                                            -webkit-box-shadow: none;
+                                            -moz-box-shadow: none;
+                                        }
+                                    }
+                                }
+                            }          
+                        } 
+                        .create_Replacement-form{
+                            float:left;
+                            width:100%;
+                            margin:20px 0px 0;
+                            ul{
+                                li{
+                                    margin-bottom:15px;
+                                    float:left;
+                                    width:100%;
+                                    .fmtBold{
+                                        float: left;
+                                        width: 100%;
+                                        font-weight: 500;
+                                        color: #73788E;
+                                        font-family: "PT Sans";
+                                        font-size: 14px;
+                                        letter-spacing: 0;
+                                        line-height: 20px;
+                                        text-align: left;
+                                        width: 100%;
+                                        margin-bottom: 4px; 
+                                    }
+                                    .create-groupName{
+                                        float:left;
+                                        width:100%;  
+                                        input[type="text"]{
+                                            max-width:350px;
+                                            height:40px;   
+                                            padding: 5px 10px; 
+                                            color:#707070;
+                                            font-weight:500;
+                                            &:focus{
+                                                border-color:#E9E9E9;
+                                                color:#707070;
+                                                font-weight:500;
+                                            }    
+                                        }    
+                                        .error-msz{
+                                            margin: 5px 0 0 0;
+                                            color: red;
+                                            font-weight: 500;
+                                            position: static; 
+                                        }                                                          
+                                    }
+                                }
+                            }                                
                         } 
                         .create_Replacement_Table{
                             float:left;

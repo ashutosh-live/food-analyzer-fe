@@ -250,64 +250,81 @@ const AddReplacementGroup = (props: Props) => {
         <Modal.Body>
           <div className="create_Replacement_Group">
             <div className="create_Replacement-header">
-              <label className="fmtBold" htmlFor="form2Example1">
-                Group Name
-              </label>
-              <div className="create-groupName">
-                <input
-                  type="text"
-                  id="groupName"
-                  name="groupName"
-                  className={
-                    errorMessage
-                      ? ' groupField-Input error'
-                      : 'groupField-Input'
-                  }
-                  value={replacementGroupData.groupName}
-                  onChange={(e) => handleGroup(e)}
-                />
-                {errorMessage && errorMessage != '' && (
-                  <p className="create-groupName error-msz">{errorMessage}</p>
-                )}
+              <div className="col-Top-left">
+                <label className="fmtBold" htmlFor="form2Example1">
+                  Group Name
+                </label>
+                <div className="create-groupName">
+                  <input
+                    type="text"
+                    id="groupName"
+                    name="groupName"
+                    className={
+                      errorMessage
+                        ? ' groupField-Input error'
+                        : 'groupField-Input'
+                    }
+                    value={replacementGroupData.groupName}
+                    onChange={(e) => handleGroup(e)}
+                  />
+                  {errorMessage && errorMessage != '' && (
+                    <p className="create-groupName error-msz">{errorMessage}</p>
+                  )}
+                </div>
               </div>
-            </div>
-            <div className="create_Replacement-header">
-              <label className="fmtBold" htmlFor="form2Example1">
-                Product Category
-              </label>
-              <div className="create-groupName">
-                <Select
-                  name="productCategory"
-                  options={productCategoryLookUp}
-                  onChange={(selectedOption) =>
-                    handleSelectChange('productCategory', selectedOption)
-                  }
-                  isMulti={true}
-                  value={selectedProductCategory}
-                />
-                {errorMessage && errorMessage != '' && (
-                  <p className="create-groupName error-msz">{errorMessage}</p>
-                )}
-              </div>
-            </div>
-            <div className="create_Replacement-header">
-              <label className="fmtBold" htmlFor="form2Example1">
-                Food Category
-              </label>
-              <div className="create-groupName">
-                <Select
-                  name="foodCategory"
-                  isMulti
-                  options={foodCategoryLookUp}
-                  onChange={(selectedOption) =>
-                    handleSelectChange('foodCategory', selectedOption)
-                  }
-                  value={selectedFoodCategory}
-                />
-                {errorMessage && errorMessage != '' && (
-                  <p className="create-groupName error-msz">{errorMessage}</p>
-                )}
-              </div>
+              <div className="col-Top-right">
+                <Button
+                  bsPrefix="btn btnSmall active"
+                  variant=""
+                  onClick={handleSubmit}
+                  >
+                  Submit
+                </Button>
+              </div>  
+            </div>            
+            <div className="create_Replacement-form">
+              <ul>
+                <li>
+                  <label className="fmtBold" htmlFor="form2Example1">
+                    Product Category
+                  </label>
+                  <div className="create-groupName">
+                    <Select
+                      name="productCategory"
+                      options={productCategoryLookUp}
+                      onChange={(selectedOption) =>
+                        handleSelectChange('productCategory', selectedOption)
+                      }
+                      isMulti={true}
+                      value={selectedProductCategory}
+                    />
+                    {errorMessage && errorMessage != '' && (
+                      <p className="create-groupName error-msz">{errorMessage}</p>
+                    )}
+                  </div>
+                </li>
+                <li>
+                    <label className="fmtBold" htmlFor="form2Example1">
+                      Food Category
+                    </label>
+                    <div className="create-groupName">
+                    <Select
+                      name="foodCategory"
+                      isMulti
+                      options={foodCategoryLookUp}
+                      onChange={(selectedOption) =>
+                        handleSelectChange('foodCategory', selectedOption)
+                      }
+                      value={selectedFoodCategory}
+                    />
+                    {errorMessage && errorMessage != '' && (
+                      <p className="create-groupName error-msz">{errorMessage}</p>
+                    )}
+                  </div>    
+                </li>
+              </ul>
+              
+              
             </div>
             <div className="table-wrapper table-responsive create_Replacement_Table">
               <table className="table table-formating">
@@ -420,19 +437,7 @@ const AddReplacementGroup = (props: Props) => {
               </table>
             </div>
           </div>
-        </Modal.Body>
-        <Modal.Footer>
-          <Button bsPrefix="btn btnSmall" variant="" onClick={handleCancel}>
-            Cancel
-          </Button>
-          <Button
-            bsPrefix="btn btnSmall active"
-            variant=""
-            onClick={handleSubmit}
-          >
-            Submit
-          </Button>
-        </Modal.Footer>
+        </Modal.Body>        
         <Overlay />
       </Modal>
     </>
