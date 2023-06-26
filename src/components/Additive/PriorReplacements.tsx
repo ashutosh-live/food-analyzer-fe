@@ -104,8 +104,8 @@ const PriorReplacements = ({
             totalResultCount: replacementGridData.totalResultCount,
           }}
           onIconDelete={handleRowDelete}
-          onIconPlus={handleRowPlus}
-          onIconEdit={handleRowClick}
+          onIconView={handleRowClick}
+          onIconEdit={handleRowPlus}
         />
       ) : (
         <DataGrid

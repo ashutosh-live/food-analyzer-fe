@@ -454,6 +454,7 @@ export const ReplacementGroupLogs = ({
                   ? ' - ' + currentEditGroup.data.group.label
                   : ''}
               </h4>
+
               <span>
                 <strong>Food Category: </strong>
                 {currentEditGroup.data.replacementGroupFoodCategoryStr.label
