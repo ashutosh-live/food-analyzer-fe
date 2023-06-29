@@ -454,6 +454,25 @@ export const ReplacementGroupLogs = ({
                   ? ' - ' + currentEditGroup.data.group.label
                   : ''}
               </h4>
+              <div className="itemList-col">
+                <span>
+                  <strong>Food Category: </strong>
+                  {currentEditGroup.data.replacementGroupFoodCategoryStr.label
+                    ? ' - ' +
+                      currentEditGroup.data.replacementGroupFoodCategoryStr
+                        .label
+                    : 'N/A'}
+                </span>
+                <span>
+                  <strong>Product Category: </strong>
+                  {currentEditGroup.data.replacementGroupProductCategoryStr
+                    .label
+                    ? ' - ' +
+                      currentEditGroup.data.replacementGroupProductCategoryStr
+                        .label
+                    : 'N/A'}
+                </span>
+              </div>
               <div className="smallBOx">
                 <div className="prdcttext replacement-custom-2Col">
                   {replacementData &&

@@ -415,7 +415,7 @@ export const SAMPLES_GRID_SETTINGS: GridSettings = {
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     preparation: {
-      label: 'Preparation',
+      label: 'Sample',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     ph: {
@@ -802,14 +802,18 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
       label: 'Preparation',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    comment: {
+      label: 'Comment',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
   },
   headerKeyList: [
     'replacementId',
     'plantName',
-    'functionality',
     'plantPart',
     'plantForm',
     'preparation',
+    'comment',
   ],
 };
 
@@ -1197,8 +1201,6 @@ export const ADDITIVE_ASSIGNMENTS: GridSettings = {
   dataGridID: 'additive-assignment-data-grid',
   dataGridClass: 'plant-dashboard-data-grid',
   stylesMap: {
-    userStatus_active: 'btn-complete',
-    userStatus_inactive: 'btn-pending',
     workStatus_completed: 'btn-complete',
     workStatus_researchpending: 'research-pending',
     workStatus_unassigned: 'btn-unassigned',
@@ -1207,7 +1209,6 @@ export const ADDITIVE_ASSIGNMENTS: GridSettings = {
     workStatus_qualityreviewcompleted: 'btn-complete',
     workStatus_supervisorreviewpending: 'btn-pending',
     workStatus_supervisorreviewcompleted: 'btn-complete',
-    currentStatus_reworkpending: 'btn-rework-pending',
   },
   gridHeaderMap: {
     foodCategory: {
@@ -1222,12 +1223,8 @@ export const ADDITIVE_ASSIGNMENTS: GridSettings = {
       label: 'Assigned To',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
     },
-    userStatus: {
-      label: 'Status',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
     workStatus: {
-      label: 'Work Status',
+      label: 'Current Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     lastUpdatedBy: {
@@ -1238,7 +1235,6 @@ export const ADDITIVE_ASSIGNMENTS: GridSettings = {
   headerKeyList: [
     'foodCategory',
     'assignedTo',
-    'userStatus',
     'workStatus',
     'currentComment',
     'lastUpdatedBy',
@@ -1299,8 +1295,21 @@ export const ADDITIVE_REPLACEMENT_GROUPS_SETTING: GridSettings = {
       label: 'Replacements',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    replacementGroupFoodCategoryStr: {
+      label: 'Food Category',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    replacementGroupProductCategoryStr: {
+      label: 'Product Category',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
   },
-  headerKeyList: ['group', 'replacement'],
+  headerKeyList: [
+    'group',
+    'replacement',
+    'replacementGroupFoodCategoryStr',
+    'replacementGroupProductCategoryStr',
+  ],
 };
 export const PLANT_LEFT_MENU: LeftPaneSettings = [
   {

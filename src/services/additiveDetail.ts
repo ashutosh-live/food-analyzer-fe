@@ -661,7 +661,8 @@ export const updateReplacementTagsData = (
   additiveId: number,
   additiveReplacementId: number,
   selectedFoodCategory: LookUp[],
-  selectedProductCategory: LookUp[]
+  selectedProductCategory: LookUp[],
+  comment: string
 ) =>
   fetcher(
     `/additiveReplacements/update-replacement-tags/${additiveId}/${additiveReplacementId}`,
@@ -670,6 +671,7 @@ export const updateReplacementTagsData = (
       body: JSON.stringify({
         foodCategory: selectedFoodCategory,
         productCategory: selectedProductCategory,
+        comment: comment,
       }),
     }
   )

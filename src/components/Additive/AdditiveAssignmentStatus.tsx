@@ -78,12 +78,14 @@ const AdditiveAssignmentStatus = ({
               </li>
               <li>
                 <label htmlFor="comment">Comments</label>
-                <textarea
-                  name="comment"
-                  value={workStatusData.comment}
-                  onChange={(e) => onChange(e.currentTarget.value)}
-                  placeholder="Write your comment here"
-                />
+                <strong>
+                  <textarea
+                    name="comment"
+                    value={workStatusData.comment}
+                    onChange={(e) => onChange(e.currentTarget.value)}
+                    placeholder="Write your comment here"
+                  />
+                </strong>
               </li>
             </ul>
           </div>
