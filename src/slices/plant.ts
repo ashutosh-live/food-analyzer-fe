@@ -161,16 +161,7 @@ export const getPlantFilters = () => async (dispatch: AppDispatch) => {
   if (!response.status || !response.data) {
     dispatch(plantsFilterOptionsFailed(response.message));
   } else {
-    dispatch(
-      plantsFilterOptionsSucceeded({
-        ...response.data.filterOptionsMap,
-        assignedTo: {
-          options: response.data.filterOptionsMap.assignedTo.options.map(
-            (item) => (item.value === 7 ? { ...item, default: true } : item)
-          ),
-        },
-      })
-    );
+    dispatch(plantsFilterOptionsSucceeded(response.data.filterOptionsMap));
   }
 };
 

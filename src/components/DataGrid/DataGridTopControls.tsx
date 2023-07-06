@@ -191,7 +191,8 @@ const DataGridTopControls = ({
                     {gridFilter.label}
                     {gridFilter.setDefaultOption && (
                       // eslint-disable-next-line jsx-a11y/click-events-have-key-events
-                      <span className="myAssign-right"
+                      <span
+                        className="myAssign-right"
                         aria-hidden
                         onClick={() => {
                           handleSelectChange(
@@ -213,20 +214,6 @@ const DataGridTopControls = ({
                     isClearable
                     isSearchable={true}
                   />
-                  {gridFilter.setDefaultOption && (
-                    // eslint-disable-next-line jsx-a11y/click-events-have-key-events
-                    <span className="myAssign"
-                      aria-hidden
-                      onClick={() => {
-                        handleSelectChange(
-                          gridFilter.options?.find((item) => item.default),
-                          gridFilter
-                        );
-                      }}
-                    >
-                      (My Assignments)
-                    </span>
-                  )}
                 </li>
               ) : (
                 <li
