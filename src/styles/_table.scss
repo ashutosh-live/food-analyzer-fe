@@ -663,6 +663,9 @@
                 &:hover{
                     color: #7FB541;
                 }
+                &.active{
+                    color: #7FB541;                    
+                }
             }
             .myAssign-right{
                 position: absolute;
@@ -673,6 +676,9 @@
                 font-weight: 600;                
                 cursor: pointer;
                 &:hover{
+                    color: #7FB541;                    
+                }
+                &.active{
                     color: #7FB541;                    
                 }
             }
