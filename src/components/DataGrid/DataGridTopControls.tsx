@@ -187,20 +187,23 @@ const DataGridTopControls = ({
                   className={stylesMap[`f_${gridFilter.id}`]}
                   key={gridFilter.id}
                 >
-                  <label>{gridFilter.label}</label>
-                  {gridFilter.setDefaultOption && (
-                    // eslint-disable-next-line jsx-a11y/click-events-have-key-events
-                    <button
-                      onClick={() => {
-                        handleSelectChange(
-                          gridFilter.options?.find((item) => item.default),
-                          gridFilter
-                        );
-                      }}
-                    >
-                      ME
-                    </button>
-                  )}
+                  <label>
+                    {gridFilter.label}
+                    {gridFilter.setDefaultOption && (
+                      // eslint-disable-next-line jsx-a11y/click-events-have-key-events
+                      <span
+                        aria-hidden
+                        onClick={() => {
+                          handleSelectChange(
+                            gridFilter.options?.find((item) => item.default),
+                            gridFilter
+                          );
+                        }}
+                      >
+                        (My Assignments)
+                      </span>
+                    )}
+                  </label>
                   <Select
                     options={gridFilter.options}
                     onChange={(selectedOption) =>
@@ -210,6 +213,20 @@ const DataGridTopControls = ({
                     isClearable
                     isSearchable={true}
                   />
+                  {gridFilter.setDefaultOption && (
+                    // eslint-disable-next-line jsx-a11y/click-events-have-key-events
+                    <span
+                      aria-hidden
+                      onClick={() => {
+                        handleSelectChange(
+                          gridFilter.options?.find((item) => item.default),
+                          gridFilter
+                        );
+                      }}
+                    >
+                      (My Assignments)
+                    </span>
+                  )}
                 </li>
               ) : (
                 <li
