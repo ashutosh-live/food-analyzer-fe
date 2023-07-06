@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { getAdditiveReplacementTags } from '../../slices/additiveDetail';
 import Overlay from '../Overlay';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
+import { PRIOR_REPLACEMENT_STATUS_LIST, PRIOR_REPLACEMENT_TYPE_LIST } from '../../utils/constants';
 interface ReplacementTaggingProp {
   showReplacementTagging: boolean;
   additiveId: number;
@@ -99,26 +100,24 @@ const ReplacementTagging = ({
         <Modal.Body>
           <div className="replacementTagging-container">
             <ul className="replacementTagging-list">
-            <li>
-                <label htmlFor="productCategory">Replacement Status</label>
+              <li>
+                <label htmlFor="replacementStatus">Replacement Status</label>
                 <Select
-                  name="productCategory"
-                  isMulti
-                  options={productCategoryLookUp}
+                  name="replacementStatus"
+                  options={PRIOR_REPLACEMENT_STATUS_LIST}
                   onChange={(selectedOption) =>
-                    handleSelectChange('productCategory', selectedOption)
+                    handleSelectChange('replacementStatus', selectedOption)
                   }
                   value={selectedProductCategory}
                 />
               </li>
               <li>
-                <label htmlFor="productCategory">Replacement Type</label>
+                <label htmlFor="replacementType">Replacement Type</label>
                 <Select
-                  name="productCategory"
-                  isMulti
-                  options={productCategoryLookUp}
+                  name="replacementType"
+                  options={PRIOR_REPLACEMENT_TYPE_LIST}
                   onChange={(selectedOption) =>
-                    handleSelectChange('productCategory', selectedOption)
+                    handleSelectChange('replacementType', selectedOption)
                   }
                   value={selectedProductCategory}
                 />

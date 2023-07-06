@@ -1395,3 +1395,23 @@ export const INTERNET_MENU: LeftPaneSettings = [
     LABEL: 'PFAF',
   },
 ];
+export const PRIOR_REPLACEMENT_STATUS_LIST: LookUp[] = [
+  {
+    value: TASK_STATUS.Completed,
+    label: 'Completed',
+  },
+  {
+    value: TASK_STATUS.Rework_Pending,
+    label: 'Rework',
+  },
+];
+export const PRIOR_REPLACEMENT_TYPE_LIST: LookUp[] = [
+  {
+    value: 1,
+    label: 'Primary',
+  },
+  {
+    value: 2,
+    label: 'Secondary',
+  },
+];
