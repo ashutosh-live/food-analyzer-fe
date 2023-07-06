@@ -191,7 +191,7 @@ const DataGridTopControls = ({
                     {gridFilter.label}
                     {gridFilter.setDefaultOption && (
                       // eslint-disable-next-line jsx-a11y/click-events-have-key-events
-                      <span
+                      <span className="myAssign-right"
                         aria-hidden
                         onClick={() => {
                           handleSelectChange(
@@ -215,7 +215,7 @@ const DataGridTopControls = ({
                   />
                   {gridFilter.setDefaultOption && (
                     // eslint-disable-next-line jsx-a11y/click-events-have-key-events
-                    <span
+                    <span className="myAssign"
                       aria-hidden
                       onClick={() => {
                         handleSelectChange(

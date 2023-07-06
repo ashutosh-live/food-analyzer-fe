@@ -652,9 +652,33 @@
                     line-height: 27px;
                 }
             }
-
+            .myAssign{
+                position: absolute;
+                z-index:999;
+                left:0px;
+                bottom: -22px;                
+                color: #6C7789;
+                font-weight: 600;                
+                cursor: pointer;
+                &:hover{
+                    color: #7FB541;
+                }
+            }
+            .myAssign-right{
+                position: absolute;
+                z-index:999;
+                right:0px;
+                top:0px;                
+                color: #6C7789;
+                font-weight: 600;                
+                cursor: pointer;
+                &:hover{
+                    color: #7FB541;                    
+                }
+            }
             .css-b62m3t-container {
                 width: 100%;
+                float: left;
             }
 
             .css-1s2u09g-control,
