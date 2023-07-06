@@ -99,6 +99,30 @@ const ReplacementTagging = ({
         <Modal.Body>
           <div className="replacementTagging-container">
             <ul className="replacementTagging-list">
+            <li>
+                <label htmlFor="productCategory">Replacement Status</label>
+                <Select
+                  name="productCategory"
+                  isMulti
+                  options={productCategoryLookUp}
+                  onChange={(selectedOption) =>
+                    handleSelectChange('productCategory', selectedOption)
+                  }
+                  value={selectedProductCategory}
+                />
+              </li>
+              <li>
+                <label htmlFor="productCategory">Replacement Type</label>
+                <Select
+                  name="productCategory"
+                  isMulti
+                  options={productCategoryLookUp}
+                  onChange={(selectedOption) =>
+                    handleSelectChange('productCategory', selectedOption)
+                  }
+                  value={selectedProductCategory}
+                />
+              </li>
               <li>
                 <label htmlFor="productCategory">Product Category</label>
                 <Select
