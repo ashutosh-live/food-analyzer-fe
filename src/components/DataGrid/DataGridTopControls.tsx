@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
 /* eslint-disable eslint-comments/disable-enable-pair */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable jsx-a11y/label-has-associated-control */
@@ -187,6 +188,19 @@ const DataGridTopControls = ({
                   key={gridFilter.id}
                 >
                   <label>{gridFilter.label}</label>
+                  {gridFilter.setDefaultOption && (
+                    // eslint-disable-next-line jsx-a11y/click-events-have-key-events
+                    <button
+                      onClick={() => {
+                        handleSelectChange(
+                          gridFilter.options?.find((item) => item.default),
+                          gridFilter
+                        );
+                      }}
+                    >
+                      ME
+                    </button>
+                  )}
                   <Select
                     options={gridFilter.options}
                     onChange={(selectedOption) =>

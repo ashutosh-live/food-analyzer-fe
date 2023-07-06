@@ -44,6 +44,7 @@ export type UserDateCellProps = FC<{ cellData: GridCell; dateFormat: string }>;
 export type GridFilterOptions = {
   id: string | number;
   label: string;
+  default?: boolean;
 }[];
 
 // FE MAPPING
@@ -54,6 +55,7 @@ export type GridFilter = {
   iconMap?: Record<string, string>;
   options?: GridFilterOptions; //BE MAPPING
   role?: string[];
+  setDefaultOption?: boolean;
 };
 
 // BE MAPPING

@@ -206,6 +206,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
       id: 'assignedTo',
       label: 'Assigned To',
       type: GRID_FILTER_TYPE.SELECT,
+      setDefaultOption: true,
     },
     {
       id: 'assignedPeriod',

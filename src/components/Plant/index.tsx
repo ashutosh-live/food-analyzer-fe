@@ -50,6 +50,7 @@ const getGridFilterSelection = ({
         }
       : {}),
     ...Object.keys(selectedFilters).reduce((acc, filterKey) => {
+      console.log('====>', acc, filterKey);
       const { type: filterType, value: filterVal } = selectedFilters[filterKey];
       if (filterType === GRID_FILTER_TYPE.SELECT) {
         return filterVal ? { ...acc, [filterKey]: filterVal.value } : acc;
@@ -62,6 +63,7 @@ const getGridFilterSelection = ({
         : acc;
     }, {}),
   };
+  console.log(filters);
   return filters;
 };
 
