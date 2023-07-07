@@ -206,6 +206,7 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
       id: 'assignedTo',
       label: 'Assigned To',
       type: GRID_FILTER_TYPE.SELECT,
+      setDefaultOption: true,
     },
     {
       id: 'assignedPeriod',
@@ -483,68 +484,6 @@ export const SAMPLES_GRID_SETTINGS: GridSettings = {
   ],
 };
 
-//   {
-//     ID: 'general',
-//     LABELS: ['General'],
-//     COMPONENT: GeneralInfo,
-//   },
-//   {
-//     ID: 'ph',
-//     LABELS: ['pH'],
-//     COMPONENT: PhForm,
-//   },
-//   {
-//     ID: 'dsg',
-//     LABELS: ['Density specific gravity %'],
-//     COMPONENT: DsgForm,
-//   },
-//   {
-//     ID: 'density',
-//     LABELS: ['Density g/L'],
-//     COMPONENT: BulkDensityForm,
-//   },
-//   {
-//     ID: 'whc',
-//     LABELS: ['WHC %'],
-//     COMPONENT: WhcForm,
-//   },
-//   {
-//     ID: 'ohc',
-//     LABELS: ['OHC %'],
-//     COMPONENT: OhcForm,
-//   },
-//   {
-//     ID: 'fc',
-//     LABELS: ['FC %'],
-//     COMPONENT: FcForm,
-//   },
-//   {
-//     ID: 'fs',
-//     LABELS: ['FS %'],
-//     COMPONENT: FsForm,
-//   },
-//   {
-//     ID: 'lgc',
-//     LABELS: ['LGC %'],
-//     COMPONENT: LgcForm,
-//   },
-//   {
-//     ID: 'moisture',
-//     LABELS: ['Moisture %'],
-//     COMPONENT: MoistureForm,
-//   },
-//   {
-//     ID: 'es',
-//     LABELS: ['ES %'],
-//     COMPONENT: MoistureForm,
-//   },
-//   {
-//     ID: 'ec',
-//     LABELS: ['EC %'],
-//     COMPONENT: MoistureForm,
-//   },
-// ];
-
 // Additive Settings
 export const ADDITIVE_GRID_SETTINGS: GridSettings = {
   dataGridID: 'additive-dashboard-data-grid',
@@ -627,6 +566,7 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       id: 'assignedTo',
       label: 'Assigned To',
       type: GRID_FILTER_TYPE.SELECT,
+      setDefaultOption: true,
     },
     {
       id: 'assignedPeriod',
@@ -782,6 +722,10 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
       label: 'Replacement ID',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    replacementType: {
+      label: 'Replacement Type',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
     plantName: {
       label: 'Plant Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
@@ -806,14 +750,20 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
       label: 'Comment',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    status: {
+      label: 'Status',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
   },
   headerKeyList: [
     'replacementId',
+    'replacementType',
     'plantName',
     'plantPart',
     'plantForm',
     'preparation',
     'comment',
+    'status',
   ],
 };
 
@@ -1392,5 +1342,25 @@ export const INTERNET_MENU: LeftPaneSettings = [
   {
     ID: 'https://pfaf.org/user/Default.aspx',
     LABEL: 'PFAF',
+  },
+];
+export const PRIOR_REPLACEMENT_STATUS_LIST: LookUp[] = [
+  {
+    value: TASK_STATUS.Completed,
+    label: 'Completed',
+  },
+  {
+    value: TASK_STATUS.Rework_Pending,
+    label: 'Rework',
+  },
+];
+export const PRIOR_REPLACEMENT_TYPE_LIST: LookUp[] = [
+  {
+    value: 1,
+    label: 'Primary',
+  },
+  {
+    value: 2,
+    label: 'Secondary',
   },
 ];

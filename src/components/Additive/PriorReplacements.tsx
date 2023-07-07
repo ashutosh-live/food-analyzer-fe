@@ -17,10 +17,7 @@ interface PriorReplacementsProps {
   additivePlantReplacementTagging: number;
 }
 
-const PriorReplacements = ({
-  additiveId,
-  additivePlantReplacementTagging,
-}: PriorReplacementsProps) => {
+const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
   const dispatch = useAppDispatch();
   const {
     replacementGridData,
@@ -32,6 +29,8 @@ const PriorReplacements = ({
   const [additiveReplacementId, setAdditiveReplacementId] = useState(0);
   const [showReplacementTagging, setShowReplacementTagging] = useState(false);
   const [comment, setComment] = useState<string>('');
+  const [status, setStatus] = useState<string | number>('');
+  const [replacementType, setReplacementType] = useState<string | number>('');
   const [selectedFoodCategory, setSelectedFoodCategory] = useState<LookUp[]>(
     []
   );
@@ -42,7 +41,7 @@ const PriorReplacements = ({
     dispatch(getReplacementGridData(additiveId));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);
-  const handleRowClick = (rowItem: {
+  const handleReplacementView = (rowItem: {
     id: number | string;
     data: { plantName: { value: number; label: string } };
   }) => {
@@ -70,26 +69,39 @@ const PriorReplacements = ({
     setShowReplacementTagging(false);
   };
 
-  const handleRowPlus = (rowItem: GridRow) => {
+  const handleRowEdit = (rowItem: GridRow) => {
     setSelectedProductCategory([]);
     setSelectedFoodCategory([]);
     setAdditiveReplacementId(+rowItem.id);
     setShowReplacementTagging(true);
     setComment(rowItem.data.comment.label ? rowItem.data.comment.label : '');
+    setStatus(rowItem.data.status.value ? +rowItem.data.status.value : '');
+    setReplacementType(
+      rowItem.data.replacementType.value
+        ? +rowItem.data.replacementType.value
+        : ''
+    );
   };
   const handleDoneModal = () => {
-    dispatch(
-      updateReplacementTags(
-        additiveId,
-        additiveReplacementId,
-        selectedFoodCategory,
-        selectedProductCategory,
-        comment,
-        () => {
-          setShowReplacementTagging(false);
-        }
-      )
-    );
+    (async () => {
+      dispatch(showOverlay());
+      await dispatch(
+        updateReplacementTags(
+          additiveId,
+          additiveReplacementId,
+          selectedFoodCategory,
+          selectedProductCategory,
+          comment,
+          replacementType,
+          status,
+          () => {
+            setShowReplacementTagging(false);
+          }
+        )
+      );
+      await dispatch(getReplacementGridData(additiveId));
+      await dispatch(hideOverlay());
+    })();
   };
   return (
     <>
@@ -99,21 +111,8 @@ const PriorReplacements = ({
           <span>( Functionality - {additiveFunctionalityName} )</span>{' '}
         </h2>
       </div>
-      {additivePlantReplacementTagging ? (
-        <DataGrid
-          dataGridSettings={{
-            ...ADDITIVE_REPLACEMENT_GRID_SETTINGS,
-            limit: replacementGridData.totalResultCount,
-            showResult: false,
-          }}
-          gridData={{
-            ...replacementGridData,
-            totalResultCount: replacementGridData.totalResultCount,
-          }}
-          onIconDelete={handleRowDelete}
-          onIconView={handleRowClick}
-          onIconEdit={handleRowPlus}
-        />
+      {/* {additivePlantReplacementTagging ? (
+        
       ) : (
         <DataGrid
           dataGridSettings={{
@@ -126,9 +125,26 @@ const PriorReplacements = ({
             totalResultCount: replacementGridData.totalResultCount,
           }}
           onIconDelete={handleRowDelete}
-          onIconEdit={handleRowClick}
+          onIconEdit={handleRowEdit}
+          onIconView={handleReplacementView}
+          onRowClick={handleRowEdit}
         />
-      )}
+      )} */}
+      <DataGrid
+        dataGridSettings={{
+          ...ADDITIVE_REPLACEMENT_GRID_SETTINGS,
+          limit: replacementGridData.totalResultCount,
+          showResult: false,
+        }}
+        gridData={{
+          ...replacementGridData,
+          totalResultCount: replacementGridData.totalResultCount,
+        }}
+        onIconDelete={handleRowDelete}
+        //onIconEdit={handleRowEdit}
+        onRowClick={handleRowEdit}
+        onIconView={handleReplacementView}
+      />
 
       {isShowConfirmModel && (
         <ConfirmModal
@@ -153,6 +169,10 @@ const PriorReplacements = ({
           selectedFoodCategory={selectedFoodCategory}
           setComment={setComment}
           comment={comment}
+          setReplacementType={setReplacementType}
+          replacementType={replacementType}
+          setStatus={setStatus}
+          status={status}
         />
       )}
     </>

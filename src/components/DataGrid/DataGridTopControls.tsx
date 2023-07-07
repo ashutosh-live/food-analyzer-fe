@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
 /* eslint-disable eslint-comments/disable-enable-pair */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable jsx-a11y/label-has-associated-control */
@@ -186,7 +187,24 @@ const DataGridTopControls = ({
                   className={stylesMap[`f_${gridFilter.id}`]}
                   key={gridFilter.id}
                 >
-                  <label>{gridFilter.label}</label>
+                  <label>
+                    {gridFilter.label}
+                    {gridFilter.setDefaultOption && (
+                      // eslint-disable-next-line jsx-a11y/click-events-have-key-events
+                      <span
+                        className="myAssign-right"
+                        aria-hidden
+                        onClick={() => {
+                          handleSelectChange(
+                            gridFilter.options?.find((item) => item.default),
+                            gridFilter
+                          );
+                        }}
+                      >
+                        (My Assignments)
+                      </span>
+                    )}
+                  </label>
                   <Select
                     options={gridFilter.options}
                     onChange={(selectedOption) =>
