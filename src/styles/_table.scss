@@ -3211,6 +3211,22 @@
                     @media screen and (max-width:1366px){
                         width:160px;
                     }
+                    div {
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        padding-right: 15px;
+                        width:180px;
+                        @media screen and (max-width:1680px){
+                            width:180px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:170px;
+                        }
+                        @media screen and (max-width:1366px){
+                            width:160px;
+                        }                        
+                    }
                 }
                 &:nth-child(8) {                        
                     width:140px;
