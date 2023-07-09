@@ -6,6 +6,10 @@ import { useEffect } from 'react';
 import { getAdditiveReplacementTags } from '../../slices/additiveDetail';
 import Overlay from '../Overlay';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
+import {
+  PRIOR_REPLACEMENT_STATUS_LIST,
+  PRIOR_REPLACEMENT_TYPE_LIST,
+} from '../../utils/constants';
 interface ReplacementTaggingProp {
   showReplacementTagging: boolean;
   additiveId: number;
@@ -20,6 +24,10 @@ interface ReplacementTaggingProp {
   selectedFoodCategory?: LookUp[];
   setComment: (inputText: string) => void;
   comment: string;
+  setReplacementType: (inputText: string | number) => void;
+  setStatus: (inputText: string | number) => void;
+  replacementType: string | number;
+  status: string | number;
 }
 
 const ReplacementTagging = ({
@@ -34,6 +42,10 @@ const ReplacementTagging = ({
   selectedFoodCategory,
   setComment,
   comment,
+  setReplacementType,
+  setStatus,
+  replacementType,
+  status,
 }: ReplacementTaggingProp) => {
   const { productCategoryLookUp, foodCategoryLookUp } = useAppSelector(
     (state) => state.additiveDetail
@@ -62,7 +74,6 @@ const ReplacementTagging = ({
                     replacementTagDt.foodCategory.includes(obj.value)
                   )
                 );
-              setComment(replacementTagDt.comment);
             }
           )
         );
@@ -76,11 +87,11 @@ const ReplacementTagging = ({
     selectID: string,
     selectedOption: { value: number; label: string }
   ) => {
-    if (selectID === 'foodCategory') {
-      setSelectedFoodCategory(selectedOption);
-    } else if (selectID === 'productCategory') {
+    selectID === 'foodCategory' && setSelectedFoodCategory(selectedOption);
+    selectID === 'productCategory' &&
       setSelectedProductCategory(selectedOption);
-    }
+    selectID === 'status' && setStatus(selectedOption.value);
+    selectID === 'replacementType' && setReplacementType(selectedOption.value);
   };
   const onChange = (comment: string) => {
     setComment(comment);
@@ -94,11 +105,37 @@ const ReplacementTagging = ({
         animation={false}
       >
         <Modal.Header closeButton>
-          <h3>Replacement Tagging</h3>
+          <h3>Replacement Details</h3>
         </Modal.Header>
         <Modal.Body>
           <div className="replacementTagging-container">
             <ul className="replacementTagging-list">
+              <li>
+                <label htmlFor="status">Status</label>
+                <Select
+                  name="status"
+                  options={PRIOR_REPLACEMENT_STATUS_LIST}
+                  onChange={(selectedOption) =>
+                    handleSelectChange('status', selectedOption)
+                  }
+                  value={PRIOR_REPLACEMENT_STATUS_LIST.find(
+                    (obj) => obj.value == status
+                  )}
+                />
+              </li>
+              <li>
+                <label htmlFor="replacementType">Replacement Type</label>
+                <Select
+                  name="replacementType"
+                  options={PRIOR_REPLACEMENT_TYPE_LIST}
+                  onChange={(selectedOption) =>
+                    handleSelectChange('replacementType', selectedOption)
+                  }
+                  value={PRIOR_REPLACEMENT_TYPE_LIST.find(
+                    (obj) => obj.value == replacementType
+                  )}
+                />
+              </li>
               <li>
                 <label htmlFor="productCategory">Product Category</label>
                 <Select
