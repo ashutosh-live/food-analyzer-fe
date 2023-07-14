@@ -722,7 +722,7 @@ select {
     .fixed-right-panel{
         width:100%;   
         .tab-content{
-            float:left;
+            float:left; 
             width:100%;   
             box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
             padding:25px;
@@ -826,6 +826,11 @@ select {
                             }    
                         }
                     }        
+                }
+                #additive-replacement-data-grid{
+                    display: flex;
+                    flex-direction: column;
+                    width: 100%;
                 }
                 .sustainability-yurveda-form{
                     padding:0px;
