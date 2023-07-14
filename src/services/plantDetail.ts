@@ -184,6 +184,20 @@ export const getPlantFormsLookUp = () =>
         message: error,
       };
     });
+export const getLabVidationLookUp = () =>
+  fetcher(`/plants/get-lab-samples`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
 
 export const updatePlantFunctionality = (
   functionalityFormData: object,

@@ -359,8 +359,18 @@ export const PLANT_EXTRACTION_GRID_SETTINGS: GridSettings = {
       label: 'Preparation',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    plantExtractionLabSampleStr: {
+      label: 'Lab Samples',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    }
   },
-  headerKeyList: ['plantPart', 'plantSubPart', 'plantForm', 'preparation'],
+  headerKeyList: [
+    'plantPart',
+    'plantSubPart',
+    'plantForm',
+    'preparation',
+    'plantExtractionLabSampleStr',
+  ],
 };
 
 export const PLANT_TABS: TabPaneSettings = [

@@ -39,6 +39,7 @@ interface PlantDetail {
   plantPartsLookUp: PlantPartLookUp[];
   plantSubPartsLookUp: LookUp[];
   plantFormsLookUp: LookUp[];
+  labSamplesLookUp: LookUp[];
   sourceLookup: LookUp[];
   plantProps: {
     [key: string]: object;
@@ -67,6 +68,7 @@ const initialState: PlantDetail = {
   plantPartsLookUp: [],
   plantSubPartsLookUp: [],
   plantFormsLookUp: [],
+  labSamplesLookUp: [],
   sourceLookup: [],
   plantProps: {},
   plantLog: {},
@@ -415,6 +417,16 @@ export const plantDetailSlice = createSlice({
       state.latestSampleId = action.payload.sampleNo;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    // LookUp Plant Form
+    getLabSamplesLookUpFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    getLabSamplesLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      state.errorMsg = '';
+      state.labSamplesLookUp = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 export const {
@@ -476,6 +488,8 @@ export const {
   setPlantLeftMenu,
   getLabSampleIdFailed,
   getLabSampleIdSucceeded,
+  getLabSamplesLookUpFailed,
+  getLabSamplesLookUpSucceeded,
 } = plantDetailSlice.actions;
 
 export const savePlantExtraction =
@@ -1010,4 +1024,13 @@ export const getLatestSampleId =
       callback && callback();
     }
   };
+
+export const getLabVidationLookUp = () => async (dispatch: AppDispatch) => {
+  const response = await PlantDetailService.getLabVidationLookUp();
+  if (!response.status) {
+    dispatch(getLabSamplesLookUpFailed(response.message));
+  } else {
+    dispatch(getLabSamplesLookUpSucceeded(response.data));
+  }
+};
 export default plantDetailSlice.reducer;

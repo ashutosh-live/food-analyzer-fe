@@ -5,13 +5,7 @@ import Select from 'react-select';
 
 import DataGrid from '../DataGrid';
 import ImageLoader from '../ImageLoader';
-import {
-  GridCell,
-  GridRow,
-  GridData,
-  SERVICE_STATUS,
-  LookUp,
-} from '../../utils/types';
+import { GridCell, GridRow, SERVICE_STATUS } from '../../utils/types';
 import {
   getPlantExtractions,
   savePlantExtraction,
@@ -46,10 +40,12 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
   const progressStatus = useAppSelector((state) => state.plantDetail.status);
   const extractRef = useRef<HTMLDivElement>(null);
 
-  const { plantPartsLookUp, plantFormsLookUp, plantSubPartsLookUp } =
-    useAppSelector((state) => state.plantDetail);
-  //const [plantFormLookUp, setPlantFormLookUp] = useState([]);
-  //const [plantSubPartsLookUp, setPlantSubPartsLookUp] = useState([]);
+  const {
+    plantPartsLookUp,
+    plantFormsLookUp,
+    plantSubPartsLookUp,
+    labSamplesLookUp,
+  } = useAppSelector((state) => state.plantDetail);
   const [extractionFormData, setExtractionFormData] = useState(
     getEditExtractionFormData()
   );
@@ -61,10 +57,12 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
   const [isExtractButton, setExtractButton] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [valueChange, setValueChange] = useState(false);
+  const [selectedLabSamples, setSelectedLabSamples] = useState([]);
   const { plantExtractions } = useAppSelector((state) => state.plantDetail);
   useEffect(() => {
     dispatch(getPlantExtractions(plantId));
     setShowAddExtraction(false);
+    setSelectedLabSamples(extractionFormData.labSamples);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
 
@@ -83,13 +81,14 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
     setPreparationError(false);
     setShowConfirmModel(false);
     setValueChange(false);
-    // setPlantFormLookUp([]);
   };
 
   const handleEditClick = (rowItem: GridRow) => {
     setPlantExtractionId(Number(rowItem.id));
     setShowAddExtraction(true);
+    setSelectedLabSamples([]);
     setExtractionFormData(getEditExtractionFormData(rowItem.data));
+    setSelectedLabSamples(rowItem.data.labSample ? rowItem.data.labSample : []);
     //Need to optimise the code
     setPlantFormError(false);
     setPlantPartError(false);
@@ -105,12 +104,9 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
   ) => {
     if (selectID === 'plantPart') {
       setPlantPartError(false);
-      //setPlantFormLookUp(selectedOption.forms);
-      //setPlantSubPartsLookUp(selectedOption.subParts);
       setExtractionFormData({
         ...extractionFormData,
         [selectID]: selectedOption.value,
-        //['plantForm']: '',
         ['plantSubPart']: '',
       });
       setValueChange(true);
@@ -127,6 +123,13 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
       });
       setValueChange(true);
       setPlantFormError(false);
+    } else if (selectID === 'labSamples') {
+      setSelectedLabSamples(selectedOption);
+      setExtractionFormData({
+        ...extractionFormData,
+        [selectID]: selectedOption,
+      });
+      setValueChange(true);
     }
   };
   const handleFormChange = (
@@ -285,21 +288,16 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
                       </strong>
                     </li>
                     <li className="fullCol topAlign">
-                      <label htmlFor="plantForm">Lab Samples *</label>
+                      <label htmlFor="labSamples">Lab Samples</label>
                       <strong>
                         <Select
-                          name="plantForm"
-                          options={plantFormsLookUp}
+                          name="labSamples"
+                          options={labSamplesLookUp}
                           onChange={(selectedOption) =>
-                            handleSelectChange('plantForm', selectedOption)
+                            handleSelectChange('labSamples', selectedOption)
                           }
-                          value={
-                            plantFormsLookUp &&
-                            plantFormsLookUp.filter(
-                              (obj) =>
-                                obj.value === extractionFormData.plantForm
-                            )
-                          }
+                          isMulti={true}
+                          value={selectedLabSamples}
                         />
                         {plantFormError && (
                           <p className="error-msz">{PLANT_MSG.SELECT_FORM}</p>
