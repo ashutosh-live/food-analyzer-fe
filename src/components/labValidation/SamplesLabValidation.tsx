@@ -662,6 +662,15 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
     valueChange && setShowConfirmModel(true);
     !valueChange && handleToggle();
   };
+  //Function to upload sample sheet
+  const uploadImage = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const formdata = new FormData();
+    [...event.currentTarget.files].forEach((file) => {
+      //add default on first image upload
+      formdata.append('document', file, `${file.name}`);
+    });
+  };
+
   return (
     <>
       <div className="row" ref={extractRef}>
@@ -772,7 +781,22 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
                         )}
                       </strong>
                     </li>
-                    <li></li>
+                    <li>
+                      <label htmlFor="supplierId">Geographical Area *</label>
+                      <strong>
+                        <Select
+                          name="plantSubPart"
+                          options={plantSubPartsLookUp}
+                          onChange={(selectedOption) =>
+                            handleSelectChange('plantSubPart', selectedOption)
+                          }
+                          value={plantSubPartsLookUp.filter(
+                            (obj) =>
+                              obj.value === labSampleFormData.plantSubPart
+                          )}
+                        />
+                      </strong>
+                    </li>
                     <li className="fullCol topAlign">
                       <label htmlFor="preparation">Sample Name *</label>
                       <strong>
@@ -786,6 +810,18 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
                             {PLANT_MSG.ENTER_PREPARATION}
                           </p>
                         )}
+                      </strong>
+                    </li>
+                    <li>
+                      <label htmlFor="supplierId">Sample Sheet</label>
+                      <strong>
+                        <input
+                          type="file"
+                          id="formFile"
+                          style={{ display: 'block' }}
+                          onChange={uploadImage}
+                          accept="application/pdf"
+                        />
                       </strong>
                     </li>
                   </ul>
@@ -849,7 +885,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
       >
         <Modal.Header closeButton>
           <Modal.Title>
-            {selectedLabSampleData?.data?.preparation?.label }
+            {selectedLabSampleData?.data?.preparation?.label}
           </Modal.Title>
         </Modal.Header>
         <Modal.Body style={{ margin: 0, padding: 0 }}>

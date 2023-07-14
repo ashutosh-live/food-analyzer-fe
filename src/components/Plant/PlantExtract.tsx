@@ -285,6 +285,28 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
                       </strong>
                     </li>
                     <li className="fullCol topAlign">
+                      <label htmlFor="plantForm">Lab Samples *</label>
+                      <strong>
+                        <Select
+                          name="plantForm"
+                          options={plantFormsLookUp}
+                          onChange={(selectedOption) =>
+                            handleSelectChange('plantForm', selectedOption)
+                          }
+                          value={
+                            plantFormsLookUp &&
+                            plantFormsLookUp.filter(
+                              (obj) =>
+                                obj.value === extractionFormData.plantForm
+                            )
+                          }
+                        />
+                        {plantFormError && (
+                          <p className="error-msz">{PLANT_MSG.SELECT_FORM}</p>
+                        )}
+                      </strong>
+                    </li>
+                    <li className="fullCol topAlign">
                       <label htmlFor="preparation">Preparation *</label>
                       <strong>
                         <textarea

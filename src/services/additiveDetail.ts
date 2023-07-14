@@ -98,9 +98,12 @@ export const getPlantReplacementSuggestions = (
       };
     });
 
-export const getReplacements = (additiveId: number) =>
+export const getReplacements = (additiveId: number, filters: object) =>
   fetcher(`/additives/get-replacements-list/${additiveId}`, {
     method: 'POST',
+    body: JSON.stringify({
+      filters: filters,
+    }),
   })
     .then((response) => response.json())
     .then((data) => data)
@@ -790,6 +793,20 @@ export const updateWorkStatus = (
   fetcher(`/additives/update-work-status/${additiveAssignmentId}`, {
     method: 'PUT',
     body: JSON.stringify(workStatusData),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const replacementFilterOptions = () =>
+  fetcher(`/additives/replacement-filters-list`, {
+    method: 'GET',
   })
     .then((response) => response.json())
     .then((data) => data)

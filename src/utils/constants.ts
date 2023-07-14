@@ -712,11 +712,34 @@ export const ADDITIVE_DETAIL_TABS: TabPaneSettings = [
 export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
   dataGridID: 'additive-replacement-data-grid',
   dataGridClass: 'additive-replacement-data-grid',
+  limit: 1,
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_Pending: 'btn-pending',
     currentStatus_Unassigned: 'btn-unassigned',
   },
+  filterList: [
+    {
+      id: 'productCategory',
+      label: 'Product Category',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'foodCategory',
+      label: 'Food Category',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'currentStatus',
+      label: 'Status',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'replacementType',
+      label: 'Replacement Type',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+  ],
   gridHeaderMap: {
     replacementId: {
       label: 'Replacement ID',

@@ -98,6 +98,15 @@ const GeneralInfo = (props: GeneralInfoProps) => {
     });
   };
 
+  //Function to upload sample sheet
+  const uploadImage = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const formdata = new FormData();
+    [...event.currentTarget.files].forEach((file) => {
+      //add default on first image upload
+      formdata.append('document', file, `${file.name}`);
+    });
+  };
+
   return (
     <div>
       <div className="tabsDetail-container">
@@ -137,7 +146,6 @@ const GeneralInfo = (props: GeneralInfoProps) => {
               )}
             </strong>
           </li>
-
           <li>
             <label htmlFor="plantSubPart">Plant Sub Part</label>
             <strong>
@@ -153,7 +161,6 @@ const GeneralInfo = (props: GeneralInfoProps) => {
               />
             </strong>
           </li>
-
           <li>
             <label htmlFor="plantForm">Plant Form *</label>
             <strong>
@@ -175,7 +182,6 @@ const GeneralInfo = (props: GeneralInfoProps) => {
               )}
             </strong>
           </li>
-
           <li>
             <label htmlFor="supplierId">Supplier *</label>
             <strong>
@@ -192,10 +198,25 @@ const GeneralInfo = (props: GeneralInfoProps) => {
               {supplierError && <p className="error-msz">Select a supplier</p>}
             </strong>
           </li>
-          <li className="topAlign">
+          <li>
+            <label htmlFor="supplierId">Geographical Area *</label>
+            <strong>
+              <Select
+                name="supplierId"
+                options={suppliers}
+                onChange={(selectedOption) =>
+                  handleSelectChange('supplierId', selectedOption)
+                }
+                value={suppliers.filter(
+                  (obj) => obj.value === labSampleObj?.supplierId
+                )}
+              />
+              {supplierError && <p className="error-msz">Select a supplier</p>}
+            </strong>
+          </li>
+          <li className="fullCol topAlign">
             <label htmlFor="preparation">Sample Name *</label>
             <strong>
-              
               <textarea
                 name="preparation"
                 onChange={handleFormChange}
@@ -207,6 +228,18 @@ const GeneralInfo = (props: GeneralInfoProps) => {
             </strong>
           </li>
           <li></li>
+          <li>
+            <label htmlFor="supplierId">Sample Sheet</label>
+            <strong>
+              <input
+                type="file"
+                id="formFile"
+                style={{ display: 'block' }}
+                onChange={uploadImage}
+                accept="application/pdf"
+              />
+            </strong>
+          </li>
         </ul>
       </div>
     </div>

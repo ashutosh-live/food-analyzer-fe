@@ -1,22 +1,64 @@
-import DataGrid from '../DataGrid';
+import DataGrid, { computeFilters } from '../DataGrid';
 import { ADDITIVE_REPLACEMENT_GRID_SETTINGS } from '../../utils/constants';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import {
   deleteAdditivePlantReplacement,
   getReplacementGridData,
+  getReplacementsFilters,
   updateReplacementTags,
 } from '../../slices/additiveDetail';
 import { useEffect, useState } from 'react';
 import ConfirmModal from '../ConfirmModal';
 import ReplacementTagging from './ReplacementTagging';
-import { GridRow, LookUp } from '../../utils/types';
+import {
+  GRID_FILTER_TYPE,
+  GridRow,
+  LookUp,
+  SORT_ORDER,
+} from '../../utils/types';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 
 interface PriorReplacementsProps {
   additiveId: number;
   additivePlantReplacementTagging: number;
 }
-
+const getGridFilterSelection = ({
+  page = 1,
+  sortKey = null,
+  sortOrder = SORT_ORDER.NONE,
+  searchString = '',
+  selectedFilters = {},
+  searchColumnList = computeFilters(
+    ADDITIVE_REPLACEMENT_GRID_SETTINGS.filterList
+  ).searchColumnList,
+}) => {
+  const filters = {
+    page,
+    ...(ADDITIVE_REPLACEMENT_GRID_SETTINGS.limit
+      ? { limit: ADDITIVE_REPLACEMENT_GRID_SETTINGS.limit }
+      : {}),
+    ...(sortKey ? { sortKey, sortOrder } : {}),
+    ...(searchString !== ''
+      ? {
+          searchColumnList: searchColumnList.map(({ id }) => id),
+          searchString,
+        }
+      : {}),
+    ...Object.keys(selectedFilters).reduce((acc, filterKey) => {
+      const { type: filterType, value: filterVal } = selectedFilters[filterKey];
+      if (filterType === GRID_FILTER_TYPE.SELECT) {
+        return filterVal ? { ...acc, [filterKey]: filterVal.value } : acc;
+      }
+      return filterVal.start && filterVal.end
+        ? {
+            ...acc,
+            [filterKey]: `${filterVal.start}-${filterVal.end}`,
+          }
+        : acc;
+    }, {}),
+  };
+  return filters;
+};
 const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
   const dispatch = useAppDispatch();
   const {
@@ -24,6 +66,7 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
     productCategoryLookUp,
     foodCategoryLookUp,
     additiveFunctionalityName,
+    replacementFilterOptions,
   } = useAppSelector((state) => state.additiveDetail);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [additiveReplacementId, setAdditiveReplacementId] = useState(0);
@@ -37,8 +80,19 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
   const [selectedProductCategory, setSelectedProductCategory] = useState<
     LookUp[]
   >([]);
+  const dataGridSelections =
+    useAppSelector(
+      (state) => state.dataGrid[ADDITIVE_REPLACEMENT_GRID_SETTINGS.dataGridID]
+    ) || {};
+
   useEffect(() => {
-    dispatch(getReplacementGridData(additiveId));
+    dispatch(
+      getReplacementGridData(
+        additiveId,
+        getGridFilterSelection(dataGridSelections)
+      )
+    );
+    dispatch(getReplacementsFilters());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);
   const handleReplacementView = (rowItem: {
@@ -103,6 +157,9 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
       await dispatch(hideOverlay());
     })();
   };
+  const handleGridAttrChange = (val: any) => {
+    dispatch(getReplacementGridData(additiveId, getGridFilterSelection(val)));
+  };
   return (
     <>
       <div className="subHeading">
@@ -111,38 +168,17 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
           <span>( Functionality - {additiveFunctionalityName} )</span>{' '}
         </h2>
       </div>
-      {/* {additivePlantReplacementTagging ? (
-        
-      ) : (
-        <DataGrid
-          dataGridSettings={{
-            ...ADDITIVE_REPLACEMENT_GRID_SETTINGS,
-            limit: replacementGridData.totalResultCount,
-            showResult: false,
-          }}
-          gridData={{
-            ...replacementGridData,
-            totalResultCount: replacementGridData.totalResultCount,
-          }}
-          onIconDelete={handleRowDelete}
-          onIconEdit={handleRowEdit}
-          onIconView={handleReplacementView}
-          onRowClick={handleRowEdit}
-        />
-      )} */}
       <DataGrid
-        dataGridSettings={{
-          ...ADDITIVE_REPLACEMENT_GRID_SETTINGS,
-          limit: replacementGridData.totalResultCount,
-          showResult: false,
-        }}
+        dataGridSettings={ADDITIVE_REPLACEMENT_GRID_SETTINGS}
         gridData={{
           ...replacementGridData,
           totalResultCount: replacementGridData.totalResultCount,
+          page: replacementGridData.page - 1,
         }}
+        filterOptionsMap={replacementFilterOptions}
+        onAttrChange={handleGridAttrChange}
         onIconDelete={handleRowDelete}
-        //onIconEdit={handleRowEdit}
-        onRowClick={handleRowEdit}
+        onIconEdit={handleRowEdit}
         onIconView={handleReplacementView}
       />
 
