@@ -1,5 +1,5 @@
 const ReportsDashboard = () => {
-  return <></>;
+  return <div></div>;
 };
 
 export default ReportsDashboard;
