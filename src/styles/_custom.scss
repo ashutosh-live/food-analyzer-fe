@@ -831,6 +831,15 @@ select {
                     display: flex;
                     flex-direction: column;
                     width: 100%;
+                    .filterContainer{
+                        width:100%;
+                        .filterSection{
+                            width:100%;
+                            .subHeading{
+                                width:auto;
+                            }
+                        }   
+                    }
                 }
                 .sustainability-yurveda-form{
                     padding:0px;
