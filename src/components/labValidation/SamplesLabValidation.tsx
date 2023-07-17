@@ -59,9 +59,8 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
     plantPartsLookUp,
     plantFormsLookUp,
     plantSubPartsLookUp,
+    geoAreaLookUp,
   } = useAppSelector((state) => state.plantDetail);
-  //const [plantFormLookUp, setPlantFormLookUp] = useState([]);
-  //const [plantSubPartsLookUp, setPlantSubPartsLookUp] = useState(Array<LookUp>);
 
   const [labSampleFormData, setLabSampleFormData] = useState(
     getEditLabSampleFormData()
@@ -80,6 +79,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
           preparation: '',
           supplierId: -1,
           plantId: '',
+          geographicalArea: -1,
         },
         labValidation: {
           id: -1,
@@ -251,6 +251,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
       preparation: '',
       supplierId: -1,
       plantId: '',
+      geographicalArea: -1,
     },
     observationInputs: {
       ph: {
@@ -542,6 +543,12 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
       if (selectedOption.value < 1) setSupplierError(true);
 
       setValueChange(true);
+    } else if (selectID === 'geographicalArea') {
+      setLabSampleFormData({
+        ...labSampleFormData,
+        [selectID]: selectedOption.value,
+      });
+      setValueChange(true);
     }
   };
 
@@ -568,6 +575,8 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
       plantSubPart: validationInfoModalDataFinal?.labSample?.plantSubPart,
       preparation: validationInfoModalDataFinal?.labSample?.preparation,
       supplierId: validationInfoModalDataFinal?.labSample?.supplierId,
+      geographicalArea:
+        validationInfoModalDataFinal?.labSample?.geographicalArea,
       labValidation: {
         id: validationInfoModalDataFinal?.labValidationId,
         ph: validationInfoModalDataFinal?.observationInputs?.ph?.pH,
@@ -667,7 +676,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
     const formdata = new FormData();
     [...event.currentTarget.files].forEach((file) => {
       //add default on first image upload
-      formdata.append('document', file, `${file.name}`);
+      formdata.append('sampleSheet', file, `${file.name}`);
     });
   };
 
@@ -785,14 +794,17 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
                       <label htmlFor="supplierId">Geographical Area *</label>
                       <strong>
                         <Select
-                          name="plantSubPart"
-                          options={plantSubPartsLookUp}
+                          name="geographicalArea"
+                          options={geoAreaLookUp}
                           onChange={(selectedOption) =>
-                            handleSelectChange('plantSubPart', selectedOption)
+                            handleSelectChange(
+                              'geographicalArea',
+                              selectedOption
+                            )
                           }
-                          value={plantSubPartsLookUp.filter(
+                          value={geoAreaLookUp.filter(
                             (obj) =>
-                              obj.value === labSampleFormData.plantSubPart
+                              obj.value === labSampleFormData.geographicalArea
                           )}
                         />
                       </strong>

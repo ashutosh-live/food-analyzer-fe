@@ -101,9 +101,7 @@ export const getPlantReplacementSuggestions = (
 export const getReplacements = (additiveId: number, filters: object) =>
   fetcher(`/additives/get-replacements-list/${additiveId}`, {
     method: 'POST',
-    body: JSON.stringify({
-      filters: filters,
-    }),
+    body: JSON.stringify(filters),
   })
     .then((response) => response.json())
     .then((data) => data)

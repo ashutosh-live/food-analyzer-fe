@@ -302,6 +302,7 @@ export type LabSampleType = {
   preparation: string;
   supplierId: number;
   plantId: number | string;
+  geographicalArea: number;
 };
 
 export type AddLabSampleType = {
@@ -311,6 +312,7 @@ export type AddLabSampleType = {
   plantSubPart: number;
   preparation: string;
   supplierId: number;
+  geographicalArea: number;
   plantId: number | string;
 };
 
@@ -322,6 +324,7 @@ export type UpdateLabSampleType = {
   plantSubPart: number;
   preparation: string;
   supplierId: number;
+  geographicalArea: number;
   labValidation: LabValidationUpdateType;
 };
 

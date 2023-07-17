@@ -16,6 +16,7 @@ import {
   setLeftMenu,
   getPlantSubPartsLookUp,
   getLabVidationLookUp,
+  getGeoAreaLookUp,
 } from '../../slices/plantDetail';
 
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
@@ -67,6 +68,7 @@ const PlantWrapper = () => {
           dispatch(getSourceLookUp());
           dispatch(getPlantFormsLookUp());
           dispatch(getLabVidationLookUp());
+          dispatch(getGeoAreaLookUp());
         })
       );
       dispatch(hideOverlay());

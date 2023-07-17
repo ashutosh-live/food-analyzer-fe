@@ -50,6 +50,7 @@ interface PlantDetail {
   isOriginal: string;
   activeLeftMenu: string;
   latestSampleId: string;
+  geoAreaLookUp: LookUp[];
 }
 
 // Define the initial state using that type
@@ -77,6 +78,7 @@ const initialState: PlantDetail = {
   isOriginal: '',
   activeLeftMenu: 'plant-details',
   latestSampleId: '',
+  geoAreaLookUp: [],
 };
 
 export const plantDetailSlice = createSlice({
@@ -427,6 +429,14 @@ export const plantDetailSlice = createSlice({
       state.labSamplesLookUp = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    getGeoAreaLookUpFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getGeoAreaLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      state.geoAreaLookUp = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 export const {
@@ -490,6 +500,8 @@ export const {
   getLabSampleIdSucceeded,
   getLabSamplesLookUpFailed,
   getLabSamplesLookUpSucceeded,
+  getGeoAreaLookUpFailed,
+  getGeoAreaLookUpSucceeded,
 } = plantDetailSlice.actions;
 
 export const savePlantExtraction =
@@ -1031,6 +1043,14 @@ export const getLabVidationLookUp = () => async (dispatch: AppDispatch) => {
     dispatch(getLabSamplesLookUpFailed(response.message));
   } else {
     dispatch(getLabSamplesLookUpSucceeded(response.data));
+  }
+};
+export const getGeoAreaLookUp = () => async (dispatch: AppDispatch) => {
+  const response = await PlantDetailService.getGeoAreaLookUpValues();
+  if (!response.status) {
+    dispatch(getGeoAreaLookUpFailed(response.message));
+  } else {
+    dispatch(getGeoAreaLookUpSucceeded(response.data));
   }
 };
 export default plantDetailSlice.reducer;

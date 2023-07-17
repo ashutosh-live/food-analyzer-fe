@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { LookUp, LabSampleType } from '../../utils/types';
+import { LabSampleType } from '../../utils/types';
 import Select from 'react-select';
 import { PLANT_MSG } from '../../utils/messages';
 import _ from 'underscore';
@@ -10,8 +10,12 @@ type GeneralInfoProps = {
   updateFunc: (labSample: LabSampleType) => void;
 };
 const GeneralInfo = (props: GeneralInfoProps) => {
-  const { plantPartsLookUp, plantFormsLookUp, plantSubPartsLookUp } =
-    useAppSelector((state) => state.plantDetail);
+  const {
+    plantPartsLookUp,
+    plantFormsLookUp,
+    plantSubPartsLookUp,
+    geoAreaLookUp,
+  } = useAppSelector((state) => state.plantDetail);
   const [plantFormError, setPlantFormError] = useState(false);
   const [plantPartError, setPlantPartError] = useState(false);
   const [preparationError, setPreparationError] = useState(false);
@@ -27,6 +31,7 @@ const GeneralInfo = (props: GeneralInfoProps) => {
     preparation: '',
     supplierId: -1,
     plantId: '',
+    geographicalArea: -1,
   };
   const [labSampleObj, setLabSampleObj] = useState<LabSampleType>(emptyObj);
 
@@ -77,6 +82,11 @@ const GeneralInfo = (props: GeneralInfoProps) => {
 
       if (selectedOption.value < 1) setSupplierError(true);
       else setSupplierError(false);
+    } else if (selectID === 'geographicalArea') {
+      setLabSampleObj({
+        ...labSampleObj,
+        [selectID]: selectedOption.value,
+      });
     }
   };
 
@@ -202,14 +212,17 @@ const GeneralInfo = (props: GeneralInfoProps) => {
             <label htmlFor="supplierId">Geographical Area *</label>
             <strong>
               <Select
-                name="supplierId"
-                options={suppliers}
+                name="geographicalArea"
+                options={geoAreaLookUp}
                 onChange={(selectedOption) =>
-                  handleSelectChange('supplierId', selectedOption)
+                  handleSelectChange('geographicalArea', selectedOption)
                 }
-                value={suppliers.filter(
-                  (obj) => obj.value === labSampleObj?.supplierId
-                )}
+                value={
+                  geoAreaLookUp &&
+                  geoAreaLookUp.filter(
+                    (obj) => obj.value === labSampleObj?.geographicalArea
+                  )
+                }
               />
               {supplierError && <p className="error-msz">Select a supplier</p>}
             </strong>
