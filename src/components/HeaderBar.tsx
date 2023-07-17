@@ -51,6 +51,13 @@ const HeaderBar = () => {
                   >
                     <Link to="/additives">Additives</Link>
                   </li>
+                  <li
+                    className={`list-item ${
+                      location.pathname.includes('/reports') ? 'active' : ''
+                    }`}
+                  >
+                    <Link to="/reports">Reports</Link>
+                  </li>
                   {checkPermission(ADMIN_ROUTE_PERMISSION, authRoles) && (
                     <li
                       className={`list-item ${
