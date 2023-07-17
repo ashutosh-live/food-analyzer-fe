@@ -162,14 +162,18 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
   };
   return (
     <>
-      <div className="subHeading">
+      {/* <div className="subHeading">
         <h2>
           Prior Replacements
           <span>( Functionality - {additiveFunctionalityName} )</span>{' '}
         </h2>
-      </div>
+      </div> */}
       <DataGrid
-        dataGridSettings={ADDITIVE_REPLACEMENT_GRID_SETTINGS}
+        dataGridSettings={{
+          ...ADDITIVE_REPLACEMENT_GRID_SETTINGS,
+          showTitle: true,
+          title: `Prior Replacements (Functionality - ' ${additiveFunctionalityName} )`,
+        }}
         gridData={{
           ...replacementGridData,
           totalResultCount: replacementGridData.totalResultCount,

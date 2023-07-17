@@ -3,13 +3,16 @@ import { LabSampleType } from '../../utils/types';
 import Select from 'react-select';
 import { PLANT_MSG } from '../../utils/messages';
 import _ from 'underscore';
-import { useAppSelector } from '../../hooks';
+import { useAppDispatch, useAppSelector } from '../../hooks';
+import { addLabSample } from '../../services/labSampleValidationService';
+import { uploadSampleSheet } from '../../slices/plantDetail';
 
 type GeneralInfoProps = {
   labSampleItem: LabSampleType;
   updateFunc: (labSample: LabSampleType) => void;
 };
 const GeneralInfo = (props: GeneralInfoProps) => {
+  const dispatch = useAppDispatch();
   const {
     plantPartsLookUp,
     plantFormsLookUp,
@@ -60,8 +63,6 @@ const GeneralInfo = (props: GeneralInfoProps) => {
       setLabSampleObj({
         ...labSampleObj,
         [selectID]: selectedOption.value,
-        ['plantForm']: 0,
-        ['plantSubPart']: 0,
       });
     } else if (selectID === 'plantSubPart') {
       setLabSampleObj({
@@ -80,8 +81,9 @@ const GeneralInfo = (props: GeneralInfoProps) => {
         [selectID]: selectedOption.value,
       });
 
-      if (selectedOption.value < 1) setSupplierError(true);
-      else setSupplierError(false);
+      selectedOption.value < 1
+        ? setSupplierError(true)
+        : setSupplierError(false);
     } else if (selectID === 'geographicalArea') {
       setLabSampleObj({
         ...labSampleObj,
@@ -115,6 +117,7 @@ const GeneralInfo = (props: GeneralInfoProps) => {
       //add default on first image upload
       formdata.append('document', file, `${file.name}`);
     });
+    dispatch(uploadSampleSheet(+labSampleObj.labSampleId, formdata));
   };
 
   return (
@@ -240,7 +243,6 @@ const GeneralInfo = (props: GeneralInfoProps) => {
               )}
             </strong>
           </li>
-          <li></li>
           <li>
             <label htmlFor="supplierId">Sample Sheet</label>
             <strong>

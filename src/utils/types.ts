@@ -105,6 +105,8 @@ export type GridSettings = {
   showResult?: boolean;
   filterList?: GridFilter[];
   rowSelectSettingList?: GridFilter[];
+  showTitle?: boolean;
+  title?: string;
 };
 
 // BE MAPPING

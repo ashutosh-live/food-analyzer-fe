@@ -437,6 +437,15 @@ export const plantDetailSlice = createSlice({
       state.geoAreaLookUp = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    //upload plant images
+    uploadSampleSheetFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    uploadSampleSheetSucceeded: (state) => {
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 export const {
@@ -502,6 +511,8 @@ export const {
   getLabSamplesLookUpSucceeded,
   getGeoAreaLookUpFailed,
   getGeoAreaLookUpSucceeded,
+  uploadSampleSheetFailed,
+  uploadSampleSheetSucceeded,
 } = plantDetailSlice.actions;
 
 export const savePlantExtraction =
@@ -1053,4 +1064,18 @@ export const getGeoAreaLookUp = () => async (dispatch: AppDispatch) => {
     dispatch(getGeoAreaLookUpSucceeded(response.data));
   }
 };
+export const uploadSampleSheet =
+  (labSampleId: number, formData: FormData, callback: VoidFunction) =>
+  async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.saveSampleSheet(
+      formData,
+      labSampleId
+    );
+    if (!response.status) {
+      dispatch(uploadSampleSheetFailed(response.message));
+    } else {
+      dispatch(uploadSampleSheetSucceeded());
+    }
+    callback && callback();
+  };
 export default plantDetailSlice.reducer;

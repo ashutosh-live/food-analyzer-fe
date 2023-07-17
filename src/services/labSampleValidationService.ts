@@ -20,7 +20,6 @@ export const getLabSamplesByPlantId = (plantId: number) =>
 export const addLabSample = (labSampleData: AddLabSampleType) =>
   fetcher(`/plants/add-lab-sample`, {
     method: 'POST',
-    headers: {},
     body: JSON.stringify(labSampleData),
   })
     .then((response) => response.json())

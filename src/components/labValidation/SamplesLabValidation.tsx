@@ -18,6 +18,7 @@ import {
   getLabSamplesByPlantId,
   getLatestSampleId,
   updateLabSample,
+  uploadSampleSheet,
 } from '../../slices/plantDetail';
 import {
   PLANT_FORM_EXCLUDE_IDS,
@@ -239,7 +240,6 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
   const [valueChange, setValueChange] = useState(false);
 
   const [showSampleModel, setShowSampleModel] = useState(false);
-
   const emptyValidationObj: ValidationInfoModalDataType = {
     labValidationId: -1,
     labSample: {
@@ -517,8 +517,6 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
       setLabSampleFormData({
         ...labSampleFormData,
         [selectID]: selectedOption.value,
-        ['plantForm']: '',
-        ['plantSubPart']: '',
       });
       setValueChange(true);
     } else if (selectID === 'plantSubPart') {
@@ -539,8 +537,9 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
         ...labSampleFormData,
         [selectID]: selectedOption.value,
       });
-
-      if (selectedOption.value < 1) setSupplierError(true);
+      selectedOption.value < 1
+        ? setSupplierError(true)
+        : setSupplierError(false);
 
       setValueChange(true);
     } else if (selectID === 'geographicalArea') {
@@ -652,14 +651,17 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
     setPlantFormError(updatedPlantFormStatus);
     setPlantPartError(updatedPlantPartStatus);
     setPreparationError(updatedPreparationStatus);
-    setSupplierError(
-      !(labSampleFormData?.supplierId && labSampleFormData?.supplierId > 0)
+
+    const updatedSuppierStatus = !(
+      labSampleFormData?.supplierId && labSampleFormData?.supplierId > 0
     );
+    setSupplierError(updatedSuppierStatus);
 
     if (
       !updatedPlantFormStatus &&
       !updatedPlantPartStatus &&
-      !updatedPreparationStatus
+      !updatedPreparationStatus &&
+      !updatedSuppierStatus
     ) {
       setExtractButton(true);
       //selectedLabSampleId ? updateLabSample() :
@@ -670,14 +672,6 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
   const handleOnCancel = () => {
     valueChange && setShowConfirmModel(true);
     !valueChange && handleToggle();
-  };
-  //Function to upload sample sheet
-  const uploadImage = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const formdata = new FormData();
-    [...event.currentTarget.files].forEach((file) => {
-      //add default on first image upload
-      formdata.append('sampleSheet', file, `${file.name}`);
-    });
   };
 
   return (
@@ -822,18 +816,6 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
                             {PLANT_MSG.ENTER_PREPARATION}
                           </p>
                         )}
-                      </strong>
-                    </li>
-                    <li>
-                      <label htmlFor="supplierId">Sample Sheet</label>
-                      <strong>
-                        <input
-                          type="file"
-                          id="formFile"
-                          style={{ display: 'block' }}
-                          onChange={uploadImage}
-                          accept="application/pdf"
-                        />
                       </strong>
                     </li>
                   </ul>
