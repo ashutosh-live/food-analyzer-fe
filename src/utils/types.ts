@@ -624,3 +624,8 @@ export type WorkStatusData = {
   comment: string;
   additiveId: number;
 };
+export type ReportTypeFilter = {
+  reportType: string;
+  startDate: string | number;
+  endDate: string | number;
+};

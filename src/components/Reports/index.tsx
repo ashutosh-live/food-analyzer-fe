@@ -1,7 +1,50 @@
-import { Link } from "react-router-dom";
-import ImageLoader from "../ImageLoader";
+import { Link } from 'react-router-dom';
+import Select from 'react-select';
+import DatePicker from 'react-datepicker';
+import getTime from 'date-fns/getTime';
+import ImageLoader from '../ImageLoader';
+import { useAppDispatch, useAppSelector } from '../../hooks';
+import { useEffect, useState } from 'react';
+import { getReportTypeLookUp, runReport } from '../../slices/report';
+import { DEFAULT_DATE_FORMAT } from '../../utils/constants';
+import { LookUp, ReportTypeFilter } from '../../utils/types';
 
 const ReportsDashboard = () => {
+  const dispatch = useAppDispatch();
+  const [reportTypeFilters, setReportTypeFilters] = useState<ReportTypeFilter>({
+    reportType: '',
+    startDate: '',
+    endDate: '',
+  });
+  const reportTypeLookUp = useAppSelector(
+    (state) => state.report.reportTypeLookUp
+  );
+  useEffect(() => {
+    // Update the document title using the browser API
+    dispatch(getReportTypeLookUp());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleSelectChange = (selectedOption: LookUp) => {
+    setReportTypeFilters({
+      ...reportTypeFilters,
+      ['reportType']: selectedOption.value.toString(),
+    });
+  };
+  const handleDateChange = (dates: any) => {
+    if (dates) {
+      const [updatedStart, updatedEnd] = dates || [null, null];
+      setReportTypeFilters({
+        ...reportTypeFilters,
+        ['startDate']: updatedStart ? getTime(updatedStart) : updatedStart,
+        ['endDate']: updatedEnd ? getTime(updatedEnd) : updatedEnd,
+      });
+    }
+  };
+  const handleRunReport = () => {
+    console.log(reportTypeFilters);
+    dispatch(runReport(reportTypeFilters));
+  };
   return (
     <div className="middle-wrapper report-container">
       <div className="container-fluid">
@@ -14,19 +57,42 @@ const ReportsDashboard = () => {
           <div className="report-filter-list">
             <ul className="filterType">
               <li>
-                <label>Status</label>
-                <select>
-                  <option>Select</option>
-                </select>
+                <label htmlFor="reportType">Report Type</label>
+                <strong>
+                  <Select
+                    name="reportType"
+                    options={reportTypeLookUp}
+                    onChange={(selectedOption) =>
+                      handleSelectChange(selectedOption)
+                    }
+                    value={reportTypeLookUp.find(
+                      (obj) => obj.value === reportTypeFilters.reportType
+                    )}
+                  />
+                  {/* {langaugeError && (
+                    <p className="error-msz">{ADDITIVE_MSG.SELECT_LANGUAGE}</p>
+                  )} */}
+                </strong>
               </li>
               <li>
-                <label>Last updated by</label>
-                <select>
-                  <option>Select</option>
-                </select>
+                <label htmlFor="dateRange">Date Range</label>
+                <DatePicker
+                  maxDate={new Date()}
+                  startDate={reportTypeFilters.startDate}
+                  endDate={reportTypeFilters.endDate}
+                  onChange={(dates) => handleDateChange(dates)}
+                  onCalendarClose={() => handleDateChange(null)}
+                  onChangeRaw={(e) => e.preventDefault()}
+                  placeholderText="Select date range"
+                  selectsRange
+                  isClearable={true}
+                  dateFormat={DEFAULT_DATE_FORMAT}
+                />
               </li>
               <li>
-                <button className="btn-run">Run Report</button>
+                <button className="btn-run" onClick={handleRunReport}>
+                  Run Report
+                </button>
               </li>
             </ul>
             <div className="results-right-side">
