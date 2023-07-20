@@ -115,6 +115,7 @@ export type GridData =
       page: number;
       totalResultCount: number;
       rowList: GridRow[];
+      reportSlug?: string;
     }
   | Record<string, never>;
 
@@ -626,6 +627,6 @@ export type WorkStatusData = {
 };
 export type ReportTypeFilter = {
   reportType: string;
-  startDate: string | number;
-  endDate: string | number;
+  startDate: string | number | any;
+  endDate: string | number | any;
 };

@@ -8,17 +8,25 @@ import { useEffect, useState } from 'react';
 import { getReportTypeLookUp, runReport } from '../../slices/report';
 import { DEFAULT_DATE_FORMAT } from '../../utils/constants';
 import { LookUp, ReportTypeFilter } from '../../utils/types';
+import DataGrid from '../DataGrid';
+import {
+  DAILY_FORMULATION_GRID_SETTINGS,
+  DAILY_REPORT_GRID_SETTINGS,
+  WEEKLY_ENERGY_DRINK_GRID_SETTINGS,
+} from '../../utils/Report';
 
 const ReportsDashboard = () => {
   const dispatch = useAppDispatch();
   const [reportTypeFilters, setReportTypeFilters] = useState<ReportTypeFilter>({
     reportType: '',
-    startDate: '',
-    endDate: '',
+    startDate: null,
+    endDate: null,
   });
   const reportTypeLookUp = useAppSelector(
     (state) => state.report.reportTypeLookUp
   );
+  const reportGridData = useAppSelector((state) => state.report.reportGridData);
+
   useEffect(() => {
     // Update the document title using the browser API
     dispatch(getReportTypeLookUp());
@@ -29,6 +37,8 @@ const ReportsDashboard = () => {
     setReportTypeFilters({
       ...reportTypeFilters,
       ['reportType']: selectedOption.value.toString(),
+      ['startDate']: null,
+      ['endDate']: null,
     });
   };
   const handleDateChange = (dates: any) => {
@@ -42,9 +52,9 @@ const ReportsDashboard = () => {
     }
   };
   const handleRunReport = () => {
-    console.log(reportTypeFilters);
     dispatch(runReport(reportTypeFilters));
   };
+  console.log(reportGridData);
   return (
     <div className="middle-wrapper report-container">
       <div className="container-fluid">
@@ -112,7 +122,7 @@ const ReportsDashboard = () => {
                     Download Report
                   </Link>
                 </li>
-                <li>
+                {/* <li>
                   <Link to="#">
                     <span>
                       <ImageLoader
@@ -138,13 +148,56 @@ const ReportsDashboard = () => {
                       />
                     </span>
                   </Link>
-                </li>
+                </li> */}
               </ul>
             </div>
           </div>
         </div>
+
         <div className="row">
-          <div className="table-wrapper">
+          {reportGridData &&
+            reportGridData.reportSlug == 'dailyPlantLogReport' && (
+              <DataGrid
+                dataGridSettings={{
+                  ...DAILY_REPORT_GRID_SETTINGS,
+                  limit: reportGridData.totalResultCount,
+                  showResult: false,
+                }}
+                gridData={{
+                  ...reportGridData,
+                  totalResultCount: reportGridData.totalResultCount,
+                }}
+              />
+            )}
+          {reportGridData && reportGridData.reportSlug == 'weeklyEnergyDrink' && (
+            <DataGrid
+              dataGridSettings={{
+                ...WEEKLY_ENERGY_DRINK_GRID_SETTINGS,
+                limit: reportGridData.totalResultCount,
+                showResult: false,
+              }}
+              gridData={{
+                ...reportGridData,
+                totalResultCount: reportGridData.totalResultCount,
+              }}
+            />
+          )}
+          {reportGridData &&
+            reportGridData.reportSlug == 'dailyFormulationReport' && (
+              <DataGrid
+                dataGridSettings={{
+                  ...DAILY_FORMULATION_GRID_SETTINGS,
+                  limit: reportGridData.totalResultCount,
+                  showResult: false,
+                }}
+                gridData={{
+                  ...reportGridData,
+                  totalResultCount: reportGridData.totalResultCount,
+                }}
+              />
+            )}
+
+          {/* <div className="table-wrapper">
             <table className="table table-formating plant-dashboard-grid">
               <thead>
                 <tr>
@@ -257,7 +310,7 @@ const ReportsDashboard = () => {
                 <Link to="#">Show More</Link>
               </div>
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
     </div>

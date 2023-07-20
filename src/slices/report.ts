@@ -3,7 +3,12 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as ReportService from '../services/report';
 
-import { SERVICE_STATUS, LookUp, ReportTypeFilter } from '../utils/types';
+import {
+  SERVICE_STATUS,
+  LookUp,
+  ReportTypeFilter,
+  GridData,
+} from '../utils/types';
 
 // Define a type for the slice state
 interface Report {
@@ -11,6 +16,7 @@ interface Report {
   errorMsg: string;
   successMsg: string;
   reportTypeLookUp: LookUp[];
+  reportGridData: GridData;
 }
 
 // Define the initial state using that type
@@ -19,6 +25,7 @@ const initialState: Report = {
   errorMsg: '',
   successMsg: '',
   reportTypeLookUp: [],
+  reportGridData: {},
 };
 
 export const reportSlice = createSlice({
@@ -40,11 +47,31 @@ export const reportSlice = createSlice({
       state.reportTypeLookUp = reportTypeLookUp;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    reportGridDataSucceeded: (state, action) => {
+      state.reportGridData = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    reportGridDataInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
+    reportGridDataFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.reportGridData = {};
+      state.status = SERVICE_STATUS.FAILED;
+    },
   },
 });
 
-export const { clearError, reportTypeLookUpFailed, reportTypeLookUpSucceeded } =
-  reportSlice.actions;
+export const {
+  clearError,
+  reportTypeLookUpFailed,
+  reportTypeLookUpSucceeded,
+  reportGridDataInProgress,
+  reportGridDataSucceeded,
+  reportGridDataFailed,
+} = reportSlice.actions;
 
 export const getReportTypeLookUp = () => async (dispatch: AppDispatch) => {
   const response = await ReportService.getReportTypes();
@@ -57,14 +84,14 @@ export const getReportTypeLookUp = () => async (dispatch: AppDispatch) => {
 export const runReport =
   (reportReportTypeFilter: ReportTypeFilter) =>
   async (dispatch: AppDispatch) => {
+    dispatch(reportGridDataInProgress());
     const response = await ReportService.getReportGridData(
       reportReportTypeFilter
     );
     if (!response.status) {
-      dispatch(reportTypeLookUpFailed(response.message));
+      dispatch(reportGridDataFailed(response.message));
     } else {
-      console.log(response.data);
-      //dispatch(reportTypeLookUpSucceeded(response.data));
+      dispatch(reportGridDataSucceeded(response.data));
     }
   };
 export default reportSlice.reducer;
