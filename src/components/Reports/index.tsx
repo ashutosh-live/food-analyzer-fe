@@ -2,18 +2,32 @@ import { Link } from 'react-router-dom';
 import Select from 'react-select';
 import DatePicker from 'react-datepicker';
 import getTime from 'date-fns/getTime';
+import * as FileSaver from 'file-saver';
+import XLSX from 'sheetjs-style';
+import _ from 'lodash';
 import ImageLoader from '../ImageLoader';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { useEffect, useState } from 'react';
 import { getReportTypeLookUp, runReport } from '../../slices/report';
 import { DEFAULT_DATE_FORMAT } from '../../utils/constants';
-import { LookUp, ReportTypeFilter } from '../../utils/types';
+import { GridCell, LookUp, ReportTypeFilter } from '../../utils/types';
 import DataGrid from '../DataGrid';
+
 import {
   DAILY_FORMULATION_GRID_SETTINGS,
   DAILY_REPORT_GRID_SETTINGS,
   WEEKLY_ENERGY_DRINK_GRID_SETTINGS,
 } from '../../utils/Report';
+
+const getJson = (reportFuncRow: Record<string, GridCell> | undefined = {}) =>
+  Object.keys(reportFuncRow).reduce(
+    (acc, rowCellKey) => ({
+      ...acc,
+      [_.startCase(rowCellKey)]:
+        reportFuncRow[rowCellKey].label || reportFuncRow[rowCellKey].value,
+    }),
+    {}
+  );
 
 const ReportsDashboard = () => {
   const dispatch = useAppDispatch();
@@ -54,7 +68,22 @@ const ReportsDashboard = () => {
   const handleRunReport = () => {
     dispatch(runReport(reportTypeFilters));
   };
-  console.log(reportGridData);
+
+  const exportToExcel = async () => {
+    const fileType =
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
+    const fileExtension = '.xlsx';
+    const jsonArray: any[] = [];
+    reportGridData.rowList.map((rowObj) => {
+      jsonArray.push(getJson(rowObj.data));
+    });
+    const ws = XLSX.utils.json_to_sheet(jsonArray);
+    const wb = { Sheets: { data: ws }, SheetNames: ['data'] };
+    const excelBuffer = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+    const data = new Blob([excelBuffer], { type: fileType });
+    FileSaver.saveAs(data, reportGridData.reportSlug + fileExtension);
+  };
+
   return (
     <div className="middle-wrapper report-container">
       <div className="container-fluid">
@@ -108,7 +137,11 @@ const ReportsDashboard = () => {
             <div className="results-right-side">
               <ul className="rightOption">
                 <li>
-                  <Link className="downloadIcon" to="#">
+                  <Link
+                    className="downloadIcon"
+                    to="#"
+                    onClick={() => exportToExcel()}
+                  >
                     <span>
                       <ImageLoader
                         className="imgFirst img-fluid"
@@ -154,25 +187,42 @@ const ReportsDashboard = () => {
           </div>
         </div>
 
-        <div className="row">
-          {reportGridData &&
-            reportGridData.reportSlug == 'dailyPlantLogReport' && (
-              <DataGrid
-                dataGridSettings={{
-                  ...DAILY_REPORT_GRID_SETTINGS,
-                  limit: reportGridData.totalResultCount,
-                  showResult: false,
-                }}
-                gridData={{
-                  ...reportGridData,
-                  totalResultCount: reportGridData.totalResultCount,
-                }}
-              />
-            )}
-          {reportGridData && reportGridData.reportSlug == 'weeklyEnergyDrink' && (
+        {reportGridData && (
+          <div className="subHeading">
+            <h2>{_.startCase(reportGridData.reportSlug)}</h2>
+          </div>
+        )}
+        {reportGridData && reportGridData.reportSlug == 'dailyPlantLogReport' && (
+          <DataGrid
+            dataGridSettings={{
+              ...DAILY_REPORT_GRID_SETTINGS,
+              limit: reportGridData.totalResultCount,
+              showResult: false,
+            }}
+            gridData={{
+              ...reportGridData,
+              totalResultCount: reportGridData.totalResultCount,
+            }}
+          />
+        )}
+        {reportGridData && reportGridData.reportSlug == 'weeklyEnergyDrink' && (
+          <DataGrid
+            dataGridSettings={{
+              ...WEEKLY_ENERGY_DRINK_GRID_SETTINGS,
+              limit: reportGridData.totalResultCount,
+              showResult: false,
+            }}
+            gridData={{
+              ...reportGridData,
+              totalResultCount: reportGridData.totalResultCount,
+            }}
+          />
+        )}
+        {reportGridData &&
+          reportGridData.reportSlug == 'dailyFormulationReport' && (
             <DataGrid
               dataGridSettings={{
-                ...WEEKLY_ENERGY_DRINK_GRID_SETTINGS,
+                ...DAILY_FORMULATION_GRID_SETTINGS,
                 limit: reportGridData.totalResultCount,
                 showResult: false,
               }}
@@ -182,22 +232,7 @@ const ReportsDashboard = () => {
               }}
             />
           )}
-          {reportGridData &&
-            reportGridData.reportSlug == 'dailyFormulationReport' && (
-              <DataGrid
-                dataGridSettings={{
-                  ...DAILY_FORMULATION_GRID_SETTINGS,
-                  limit: reportGridData.totalResultCount,
-                  showResult: false,
-                }}
-                gridData={{
-                  ...reportGridData,
-                  totalResultCount: reportGridData.totalResultCount,
-                }}
-              />
-            )}
-
-          {/* <div className="table-wrapper">
+        {/* <div className="table-wrapper">
             <table className="table table-formating plant-dashboard-grid">
               <thead>
                 <tr>
@@ -311,7 +346,6 @@ const ReportsDashboard = () => {
               </div>
             </div>
           </div> */}
-        </div>
       </div>
     </div>
   );
