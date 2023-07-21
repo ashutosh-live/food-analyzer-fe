@@ -1,5 +1,7 @@
 import { GRID_COLUMN_TYPE, GridSettings } from './types';
-
+export const LOG_REPORT = 'logReport';
+export const ENERGY_DRINK_REPORT = 'energyDrink';
+export const FORMULATION_REPORT = 'formulationReport';
 export const DAILY_REPORT_GRID_SETTINGS: GridSettings = {
   dataGridID: 'daily-report-data-grid',
   dataGridClass: 'daily-report-data-grid',
@@ -65,24 +67,8 @@ export const WEEKLY_ENERGY_DRINK_GRID_SETTINGS: GridSettings = {
       label: 'Plant Form',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    source: {
-      label: 'Source',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
-    sourceLink: {
-      label: 'Source Link',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
-    explanation: {
-      label: 'Explanation',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
-    bioActiveCompounds: {
-      label: 'Bio Active Compounds',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
-    comment: {
-      label: 'Comments',
+    preparation: {
+      label: 'Preparation',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
   },
@@ -93,10 +79,7 @@ export const WEEKLY_ENERGY_DRINK_GRID_SETTINGS: GridSettings = {
     'plantPart',
     'plantForm',
     'functionality',
-    'sourceLink',
-    'explanation',
-    'bioActiveCompounds',
-    'comment',
+    'preparation',
   ],
 };
 
@@ -116,7 +99,7 @@ export const DAILY_FORMULATION_GRID_SETTINGS: GridSettings = {
       label: 'User Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    userEmail: {
+    email: {
       label: 'Email',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },

@@ -116,6 +116,8 @@ export type GridData =
       totalResultCount: number;
       rowList: GridRow[];
       reportSlug?: string;
+      startDate?: number;
+      endDate?: number;
     }
   | Record<string, never>;
 

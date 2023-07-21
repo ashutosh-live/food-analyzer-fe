@@ -20,6 +20,9 @@ import DataGrid from '../DataGrid';
 import {
   DAILY_FORMULATION_GRID_SETTINGS,
   DAILY_REPORT_GRID_SETTINGS,
+  ENERGY_DRINK_REPORT,
+  FORMULATION_REPORT,
+  LOG_REPORT,
   WEEKLY_ENERGY_DRINK_GRID_SETTINGS,
 } from '../../utils/Report';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
@@ -187,12 +190,16 @@ const ReportsDashboard = () => {
           <div className="subHeading">
             <h2>
               {_.startCase(reportGridData.reportSlug)} ({' '}
-              {format(+reportTypeFilters.startDate, DEFAULT_DATE_FORMAT)} -{' '}
-              {format(+reportTypeFilters.endDate, DEFAULT_DATE_FORMAT)})
+              {reportGridData.startDate &&
+                format(+reportGridData.startDate, DEFAULT_DATE_FORMAT)}{' '}
+              -{' '}
+              {reportGridData.endDate &&
+                format(+reportGridData.endDate, DEFAULT_DATE_FORMAT)}
+              )
             </h2>
           </div>
         )}
-        {reportGridData && reportGridData.reportSlug == 'dailyPlantLogReport' && (
+        {reportGridData && reportGridData.reportSlug == LOG_REPORT && (
           <DataGrid
             dataGridSettings={{
               ...DAILY_REPORT_GRID_SETTINGS,
@@ -205,7 +212,7 @@ const ReportsDashboard = () => {
             }}
           />
         )}
-        {reportGridData && reportGridData.reportSlug == 'weeklyEnergyDrink' && (
+        {reportGridData && reportGridData.reportSlug == ENERGY_DRINK_REPORT && (
           <DataGrid
             dataGridSettings={{
               ...WEEKLY_ENERGY_DRINK_GRID_SETTINGS,
@@ -218,20 +225,19 @@ const ReportsDashboard = () => {
             }}
           />
         )}
-        {reportGridData &&
-          reportGridData.reportSlug == 'dailyFormulationReport' && (
-            <DataGrid
-              dataGridSettings={{
-                ...DAILY_FORMULATION_GRID_SETTINGS,
-                limit: reportGridData.totalResultCount,
-                showResult: false,
-              }}
-              gridData={{
-                ...reportGridData,
-                totalResultCount: reportGridData.totalResultCount,
-              }}
-            />
-          )}
+        {reportGridData && reportGridData.reportSlug == FORMULATION_REPORT && (
+          <DataGrid
+            dataGridSettings={{
+              ...DAILY_FORMULATION_GRID_SETTINGS,
+              limit: reportGridData.totalResultCount,
+              showResult: false,
+            }}
+            gridData={{
+              ...reportGridData,
+              totalResultCount: reportGridData.totalResultCount,
+            }}
+          />
+        )}
         {/* <div className="table-wrapper">
             <table className="table table-formating plant-dashboard-grid">
               <thead>
