@@ -158,31 +158,33 @@ const ReportsDashboard = () => {
                 </button>
               </li>
             </ul>
-            {reportGridData && reportGridData.totalResultCount > 0 && (
-              <div className="results-right-side">
-                <ul className="rightOption">
-                  <li>
-                    <Link
-                      className="downloadIcon"
-                      to="#"
-                      onClick={() => exportToExcel()}
-                    >
-                      <span>
-                        <ImageLoader
-                          className="imgFirst img-fluid"
-                          name="download-icon.png"
-                        />
-                        <ImageLoader
-                          className="imghover img-fluid"
-                          name="download-icon-hover.png"
-                        />
-                      </span>
-                      Download Report
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-            )}
+            {reportGridData &&
+              reportGridData.rowList &&
+              reportGridData.rowList.length > 0 && (
+                <div className="results-right-side">
+                  <ul className="rightOption">
+                    <li>
+                      <Link
+                        className="downloadIcon"
+                        to="#"
+                        onClick={() => exportToExcel()}
+                      >
+                        <span>
+                          <ImageLoader
+                            className="imgFirst img-fluid"
+                            name="download-icon.png"
+                          />
+                          <ImageLoader
+                            className="imghover img-fluid"
+                            name="download-icon-hover.png"
+                          />
+                        </span>
+                        Download Report
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+              )}
           </div>
         </div>
 
