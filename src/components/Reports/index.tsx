@@ -1,0 +1,360 @@
+import { Link } from 'react-router-dom';
+import Select from 'react-select';
+import DatePicker from 'react-datepicker';
+import { subDays, format, getTime } from 'date-fns';
+import * as FileSaver from 'file-saver';
+import XLSX from 'sheetjs-style';
+import _ from 'lodash';
+import ImageLoader from '../ImageLoader';
+import { useAppDispatch, useAppSelector } from '../../hooks';
+import { useEffect, useState } from 'react';
+import {
+  getReportTypeLookUp,
+  runReport,
+  setReportGridData,
+} from '../../slices/report';
+import { DEFAULT_DATE_FORMAT } from '../../utils/constants';
+import { GridCell, LookUp, ReportTypeFilter } from '../../utils/types';
+import DataGrid from '../DataGrid';
+
+import {
+  DAILY_FORMULATION_GRID_SETTINGS,
+  DAILY_REPORT_GRID_SETTINGS,
+  ENERGY_DRINK_REPORT,
+  FORMULATION_REPORT,
+  LOG_REPORT,
+  WEEKLY_ENERGY_DRINK_GRID_SETTINGS,
+} from '../../utils/Report';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
+
+const getJson = (reportFuncRow: Record<string, GridCell> | undefined = {}) =>
+  Object.keys(reportFuncRow).reduce(
+    (acc, rowCellKey) => ({
+      ...acc,
+      [_.startCase(rowCellKey)]:
+        reportFuncRow[rowCellKey].label || reportFuncRow[rowCellKey].value,
+    }),
+    {}
+  );
+
+const ReportsDashboard = () => {
+  const dispatch = useAppDispatch();
+  const [reportTypeFilters, setReportTypeFilters] = useState<ReportTypeFilter>({
+    reportType: '',
+    startDate: null,
+    endDate: null,
+  });
+  const reportTypeLookUp = useAppSelector(
+    (state) => state.report.reportTypeLookUp
+  );
+  const reportGridData = useAppSelector((state) => state.report.reportGridData);
+
+  useEffect(() => {
+    // Update the document title using the browser API
+    dispatch(getReportTypeLookUp());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleSelectChange = (selectedOption: LookUp) => {
+    dispatch(setReportGridData());
+    console.log(selectedOption.value.toString);
+    setReportTypeFilters({
+      ...reportTypeFilters,
+      ['reportType']: selectedOption.value.toString(),
+      ['startDate']:
+        selectedOption.value.toString() != '0'
+          ? getTime(subDays(new Date(), 6))
+          : null,
+      ['endDate']:
+        selectedOption.value.toString() != '0' ? getTime(new Date()) : null,
+    });
+  };
+  const handleDateChange = (dates: any) => {
+    if (dates) {
+      const [updatedStart, updatedEnd] = dates || [null, null];
+      setReportTypeFilters({
+        ...reportTypeFilters,
+        ['startDate']: updatedStart ? getTime(updatedStart) : updatedStart,
+        ['endDate']: updatedEnd ? getTime(updatedEnd) : updatedEnd,
+      });
+    }
+  };
+  const handleRunReport = () => {
+    if (
+      reportTypeFilters.reportType &&
+      reportTypeFilters.startDate &&
+      reportTypeFilters.endDate
+    ) {
+      (async () => {
+        dispatch(showOverlay());
+        await dispatch(runReport(reportTypeFilters));
+        dispatch(hideOverlay());
+      })();
+    }
+  };
+
+  const exportToExcel = async () => {
+    const fileType =
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
+    const fileExtension = '.xlsx';
+    const jsonArray: any[] = [];
+    reportGridData.rowList.map((rowObj) => {
+      jsonArray.push(getJson(rowObj.data));
+    });
+    const ws = XLSX.utils.json_to_sheet(jsonArray);
+    const wb = { Sheets: { data: ws }, SheetNames: ['data'] };
+    const excelBuffer = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+    const data = new Blob([excelBuffer], { type: fileType });
+    FileSaver.saveAs(data, reportGridData.reportSlug + fileExtension);
+  };
+
+  return (
+    <div className="middle-wrapper report-container">
+      <div className="container-fluid">
+        <div className="row">
+          <div className="main-title">
+            <h1>Report Dashboard</h1>
+          </div>
+        </div>
+        <div className="row">
+          <div className="report-filter-list">
+            <ul className="filterType">
+              <li>
+                <label htmlFor="reportType">Report Type</label>
+                <strong>
+                  <Select
+                    name="reportType"
+                    options={reportTypeLookUp}
+                    onChange={(selectedOption) =>
+                      handleSelectChange(selectedOption)
+                    }
+                    value={reportTypeLookUp.find(
+                      (obj) => obj.value === reportTypeFilters.reportType
+                    )}
+                  />
+                  {/* {langaugeError && (
+                    <p className="error-msz">{ADDITIVE_MSG.SELECT_LANGUAGE}</p>
+                  )} */}
+                </strong>
+              </li>
+              <li>
+                <label htmlFor="dateRange">Date Range</label>
+                <DatePicker
+                  maxDate={new Date()}
+                  startDate={reportTypeFilters.startDate}
+                  endDate={reportTypeFilters.endDate}
+                  onChange={(dates) => handleDateChange(dates)}
+                  onCalendarClose={() => handleDateChange(null)}
+                  onChangeRaw={(e) => e.preventDefault()}
+                  placeholderText="Select date range"
+                  selectsRange
+                  isClearable={true}
+                  dateFormat={DEFAULT_DATE_FORMAT}
+                />
+              </li>
+              <li>
+                <button className="btn-run" onClick={handleRunReport}>
+                  Run Report
+                </button>
+              </li>
+            </ul>
+            {reportGridData && reportGridData.totalResultCount > 0 && (
+              <div className="results-right-side">
+                <ul className="rightOption">
+                  <li>
+                    <Link
+                      className="downloadIcon"
+                      to="#"
+                      onClick={() => exportToExcel()}
+                    >
+                      <span>
+                        <ImageLoader
+                          className="imgFirst img-fluid"
+                          name="download-icon.png"
+                        />
+                        <ImageLoader
+                          className="imghover img-fluid"
+                          name="download-icon-hover.png"
+                        />
+                      </span>
+                      Download Report
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {reportGridData.reportSlug && (
+          <div className="subHeading">
+            <h2>
+              {_.startCase(reportGridData.reportSlug)} ({' '}
+              {reportGridData.startDate &&
+                format(+reportGridData.startDate, DEFAULT_DATE_FORMAT)}{' '}
+              -{' '}
+              {reportGridData.endDate &&
+                format(+reportGridData.endDate, DEFAULT_DATE_FORMAT)}
+              )
+            </h2>
+          </div>
+        )}
+        {reportGridData && reportGridData.reportSlug == LOG_REPORT && (
+          <DataGrid
+            dataGridSettings={{
+              ...DAILY_REPORT_GRID_SETTINGS,
+              limit: reportGridData.totalResultCount,
+              showResult: false,
+            }}
+            gridData={{
+              ...reportGridData,
+              totalResultCount: reportGridData.totalResultCount,
+            }}
+          />
+        )}
+        {reportGridData && reportGridData.reportSlug == ENERGY_DRINK_REPORT && (
+          <DataGrid
+            dataGridSettings={{
+              ...WEEKLY_ENERGY_DRINK_GRID_SETTINGS,
+              limit: reportGridData.totalResultCount,
+              showResult: false,
+            }}
+            gridData={{
+              ...reportGridData,
+              totalResultCount: reportGridData.totalResultCount,
+            }}
+          />
+        )}
+        {reportGridData && reportGridData.reportSlug == FORMULATION_REPORT && (
+          <DataGrid
+            dataGridSettings={{
+              ...DAILY_FORMULATION_GRID_SETTINGS,
+              limit: reportGridData.totalResultCount,
+              showResult: false,
+            }}
+            gridData={{
+              ...reportGridData,
+              totalResultCount: reportGridData.totalResultCount,
+            }}
+          />
+        )}
+        {/* <div className="table-wrapper">
+            <table className="table table-formating plant-dashboard-grid">
+              <thead>
+                <tr>
+                  <th>
+                    <button className="btnSmall">Select All</button>
+                  </th>
+                  <th>Character Count Onlines is and this end</th>
+                  <th>Current status</th>
+                  <th>Assigned to</th>
+                  <th>Due date</th>
+                  <th>Assigned at</th>
+                  <th>Last updated by</th>
+                  <th>Updated at</th>
+                  <th>Character Count Onlines is and this end</th>
+                  <th>Source database</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div className="checkbox">
+                      <input type="checkbox" name="" id="one" value="" />
+                      <label htmlFor="one"></label>
+                    </div>
+                  </td>
+                  <td>Character Count Onlines is and this end</td>
+                  <td>
+                    <Link to="#" className="btn-complete">
+                      Completed
+                    </Link>
+                  </td>
+                  <td>
+                    <div className="userSec">
+                      <span>
+                        <img src="img/profile-big.jpg" alt="" title="" />
+                      </span>
+                      <label>Deepthi</label>
+                    </div>
+                  </td>
+                  <td>2022-01-25</td>
+                  <td>2022-04-25</td>
+                  <td>
+                    <div className="userSec">
+                      <span>
+                        <img src="img/profile-big.jpg" alt="" title="" />
+                      </span>
+                      <label>Deepthi</label>
+                    </div>
+                  </td>
+                  <td>2022-04-07</td>
+                  <td>Please start plants research</td>
+                  <td>Plants Usfda</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div className="checkbox">
+                      <input type="checkbox" name="" id="one1" value="" />
+                      <label htmlFor="one1"></label>
+                    </div>
+                  </td>
+                  <td>Hymenodium crinitus</td>
+                  <td>
+                    <Link to="#" className="btn-pending">
+                      Pending
+                    </Link>
+                  </td>
+                  <td>
+                    <div className="userSec">
+                      <span>
+                        <img src="img/profile-big.jpg" alt="" title="" />
+                      </span>
+                      <label>Deepthi</label>
+                    </div>
+                  </td>
+                  <td>2022-01-25</td>
+                  <td>2022-04-25</td>
+                  <td>
+                    <div className="userSec">
+                      <span>
+                        <img src="img/profile-big.jpg" alt="" title="" />
+                      </span>
+                      <label>Deepthi</label>
+                    </div>
+                  </td>
+                  <td>2022-04-07</td>
+                  <td>Please start plants research</td>
+                  <td>Plants Usfda</td>
+                </tr>
+              </tbody>
+            </table>
+            <div className="pagination-section">
+              <ul className="pagination">
+                <li className="active">
+                  <span>1</span>
+                </li>
+                <li>
+                  <Link to="#">2</Link>
+                </li>
+                <li>
+                  <Link to="#">3</Link>
+                </li>
+                <li>
+                  <Link to="#">4</Link>
+                </li>
+                <li>
+                  <Link to="#">5</Link>
+                </li>
+              </ul>
+              <div className="moreBtn">
+                <Link to="#">Show More</Link>
+              </div>
+            </div>
+          </div> */}
+      </div>
+    </div>
+  );
+};
+
+export default ReportsDashboard;

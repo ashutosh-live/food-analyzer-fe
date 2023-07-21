@@ -105,6 +105,8 @@ export type GridSettings = {
   showResult?: boolean;
   filterList?: GridFilter[];
   rowSelectSettingList?: GridFilter[];
+  showTitle?: boolean;
+  title?: string;
 };
 
 // BE MAPPING
@@ -113,6 +115,9 @@ export type GridData =
       page: number;
       totalResultCount: number;
       rowList: GridRow[];
+      reportSlug?: string;
+      startDate?: number;
+      endDate?: number;
     }
   | Record<string, never>;
 
@@ -302,6 +307,7 @@ export type LabSampleType = {
   preparation: string;
   supplierId: number;
   plantId: number | string;
+  geographicalArea: number;
 };
 
 export type AddLabSampleType = {
@@ -311,6 +317,7 @@ export type AddLabSampleType = {
   plantSubPart: number;
   preparation: string;
   supplierId: number;
+  geographicalArea: number;
   plantId: number | string;
 };
 
@@ -322,6 +329,7 @@ export type UpdateLabSampleType = {
   plantSubPart: number;
   preparation: string;
   supplierId: number;
+  geographicalArea: number;
   labValidation: LabValidationUpdateType;
 };
 
@@ -618,4 +626,9 @@ export type WorkStatusData = {
   workStatus: number;
   comment: string;
   additiveId: number;
+};
+export type ReportTypeFilter = {
+  reportType: string;
+  startDate: string | number | any;
+  endDate: string | number | any;
 };

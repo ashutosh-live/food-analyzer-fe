@@ -1,17 +1,24 @@
 import { useEffect, useState } from 'react';
-import { LookUp, LabSampleType } from '../../utils/types';
+import { LabSampleType } from '../../utils/types';
 import Select from 'react-select';
 import { PLANT_MSG } from '../../utils/messages';
 import _ from 'underscore';
-import { useAppSelector } from '../../hooks';
+import { useAppDispatch, useAppSelector } from '../../hooks';
+import { addLabSample } from '../../services/labSampleValidationService';
+import { uploadSampleSheet } from '../../slices/plantDetail';
 
 type GeneralInfoProps = {
   labSampleItem: LabSampleType;
   updateFunc: (labSample: LabSampleType) => void;
 };
 const GeneralInfo = (props: GeneralInfoProps) => {
-  const { plantPartsLookUp, plantFormsLookUp, plantSubPartsLookUp } =
-    useAppSelector((state) => state.plantDetail);
+  const dispatch = useAppDispatch();
+  const {
+    plantPartsLookUp,
+    plantFormsLookUp,
+    plantSubPartsLookUp,
+    geoAreaLookUp,
+  } = useAppSelector((state) => state.plantDetail);
   const [plantFormError, setPlantFormError] = useState(false);
   const [plantPartError, setPlantPartError] = useState(false);
   const [preparationError, setPreparationError] = useState(false);
@@ -27,6 +34,7 @@ const GeneralInfo = (props: GeneralInfoProps) => {
     preparation: '',
     supplierId: -1,
     plantId: '',
+    geographicalArea: -1,
   };
   const [labSampleObj, setLabSampleObj] = useState<LabSampleType>(emptyObj);
 
@@ -55,8 +63,6 @@ const GeneralInfo = (props: GeneralInfoProps) => {
       setLabSampleObj({
         ...labSampleObj,
         [selectID]: selectedOption.value,
-        ['plantForm']: 0,
-        ['plantSubPart']: 0,
       });
     } else if (selectID === 'plantSubPart') {
       setLabSampleObj({
@@ -75,8 +81,14 @@ const GeneralInfo = (props: GeneralInfoProps) => {
         [selectID]: selectedOption.value,
       });
 
-      if (selectedOption.value < 1) setSupplierError(true);
-      else setSupplierError(false);
+      selectedOption.value < 1
+        ? setSupplierError(true)
+        : setSupplierError(false);
+    } else if (selectID === 'geographicalArea') {
+      setLabSampleObj({
+        ...labSampleObj,
+        [selectID]: selectedOption.value,
+      });
     }
   };
 
@@ -96,6 +108,16 @@ const GeneralInfo = (props: GeneralInfoProps) => {
       ...labSampleObj,
       [event.currentTarget.name]: event.currentTarget.value,
     });
+  };
+
+  //Function to upload sample sheet
+  const uploadImage = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const formdata = new FormData();
+    [...event.currentTarget.files].forEach((file) => {
+      //add default on first image upload
+      formdata.append('document', file, `${file.name}`);
+    });
+    dispatch(uploadSampleSheet(+labSampleObj.labSampleId, formdata));
   };
 
   return (
@@ -137,7 +159,6 @@ const GeneralInfo = (props: GeneralInfoProps) => {
               )}
             </strong>
           </li>
-
           <li>
             <label htmlFor="plantSubPart">Plant Sub Part</label>
             <strong>
@@ -153,7 +174,6 @@ const GeneralInfo = (props: GeneralInfoProps) => {
               />
             </strong>
           </li>
-
           <li>
             <label htmlFor="plantForm">Plant Form *</label>
             <strong>
@@ -175,7 +195,6 @@ const GeneralInfo = (props: GeneralInfoProps) => {
               )}
             </strong>
           </li>
-
           <li>
             <label htmlFor="supplierId">Supplier *</label>
             <strong>
@@ -192,10 +211,28 @@ const GeneralInfo = (props: GeneralInfoProps) => {
               {supplierError && <p className="error-msz">Select a supplier</p>}
             </strong>
           </li>
-          <li className="topAlign">
+          <li>
+            <label htmlFor="supplierId">Geographical Area *</label>
+            <strong>
+              <Select
+                name="geographicalArea"
+                options={geoAreaLookUp}
+                onChange={(selectedOption) =>
+                  handleSelectChange('geographicalArea', selectedOption)
+                }
+                value={
+                  geoAreaLookUp &&
+                  geoAreaLookUp.filter(
+                    (obj) => obj.value === labSampleObj?.geographicalArea
+                  )
+                }
+              />
+              {supplierError && <p className="error-msz">Select a supplier</p>}
+            </strong>
+          </li>
+          <li className="fullCol topAlign">
             <label htmlFor="preparation">Sample Name *</label>
             <strong>
-              
               <textarea
                 name="preparation"
                 onChange={handleFormChange}
@@ -206,7 +243,18 @@ const GeneralInfo = (props: GeneralInfoProps) => {
               )}
             </strong>
           </li>
-          <li></li>
+          <li>
+            <label htmlFor="supplierId">Sample Sheet</label>
+            <strong>
+              <input
+                type="file"
+                id="formFile"
+                style={{ display: 'block' }}
+                onChange={uploadImage}
+                accept="application/pdf"
+              />
+            </strong>
+          </li>
         </ul>
       </div>
     </div>

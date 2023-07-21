@@ -18,6 +18,7 @@ import {
   getLabSamplesByPlantId,
   getLatestSampleId,
   updateLabSample,
+  uploadSampleSheet,
 } from '../../slices/plantDetail';
 import {
   PLANT_FORM_EXCLUDE_IDS,
@@ -59,9 +60,8 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
     plantPartsLookUp,
     plantFormsLookUp,
     plantSubPartsLookUp,
+    geoAreaLookUp,
   } = useAppSelector((state) => state.plantDetail);
-  //const [plantFormLookUp, setPlantFormLookUp] = useState([]);
-  //const [plantSubPartsLookUp, setPlantSubPartsLookUp] = useState(Array<LookUp>);
 
   const [labSampleFormData, setLabSampleFormData] = useState(
     getEditLabSampleFormData()
@@ -80,6 +80,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
           preparation: '',
           supplierId: -1,
           plantId: '',
+          geographicalArea: -1,
         },
         labValidation: {
           id: -1,
@@ -239,7 +240,6 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
   const [valueChange, setValueChange] = useState(false);
 
   const [showSampleModel, setShowSampleModel] = useState(false);
-
   const emptyValidationObj: ValidationInfoModalDataType = {
     labValidationId: -1,
     labSample: {
@@ -251,6 +251,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
       preparation: '',
       supplierId: -1,
       plantId: '',
+      geographicalArea: -1,
     },
     observationInputs: {
       ph: {
@@ -516,8 +517,6 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
       setLabSampleFormData({
         ...labSampleFormData,
         [selectID]: selectedOption.value,
-        ['plantForm']: '',
-        ['plantSubPart']: '',
       });
       setValueChange(true);
     } else if (selectID === 'plantSubPart') {
@@ -538,9 +537,16 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
         ...labSampleFormData,
         [selectID]: selectedOption.value,
       });
+      selectedOption.value < 1
+        ? setSupplierError(true)
+        : setSupplierError(false);
 
-      if (selectedOption.value < 1) setSupplierError(true);
-
+      setValueChange(true);
+    } else if (selectID === 'geographicalArea') {
+      setLabSampleFormData({
+        ...labSampleFormData,
+        [selectID]: selectedOption.value,
+      });
       setValueChange(true);
     }
   };
@@ -568,6 +574,8 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
       plantSubPart: validationInfoModalDataFinal?.labSample?.plantSubPart,
       preparation: validationInfoModalDataFinal?.labSample?.preparation,
       supplierId: validationInfoModalDataFinal?.labSample?.supplierId,
+      geographicalArea:
+        validationInfoModalDataFinal?.labSample?.geographicalArea,
       labValidation: {
         id: validationInfoModalDataFinal?.labValidationId,
         ph: validationInfoModalDataFinal?.observationInputs?.ph?.pH,
@@ -643,14 +651,17 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
     setPlantFormError(updatedPlantFormStatus);
     setPlantPartError(updatedPlantPartStatus);
     setPreparationError(updatedPreparationStatus);
-    setSupplierError(
-      !(labSampleFormData?.supplierId && labSampleFormData?.supplierId > 0)
+
+    const updatedSuppierStatus = !(
+      labSampleFormData?.supplierId && labSampleFormData?.supplierId > 0
     );
+    setSupplierError(updatedSuppierStatus);
 
     if (
       !updatedPlantFormStatus &&
       !updatedPlantPartStatus &&
-      !updatedPreparationStatus
+      !updatedPreparationStatus &&
+      !updatedSuppierStatus
     ) {
       setExtractButton(true);
       //selectedLabSampleId ? updateLabSample() :
@@ -662,6 +673,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
     valueChange && setShowConfirmModel(true);
     !valueChange && handleToggle();
   };
+
   return (
     <>
       <div className="row" ref={extractRef}>
@@ -772,7 +784,25 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
                         )}
                       </strong>
                     </li>
-                    <li></li>
+                    <li>
+                      <label htmlFor="supplierId">Geographical Area *</label>
+                      <strong>
+                        <Select
+                          name="geographicalArea"
+                          options={geoAreaLookUp}
+                          onChange={(selectedOption) =>
+                            handleSelectChange(
+                              'geographicalArea',
+                              selectedOption
+                            )
+                          }
+                          value={geoAreaLookUp.filter(
+                            (obj) =>
+                              obj.value === labSampleFormData.geographicalArea
+                          )}
+                        />
+                      </strong>
+                    </li>
                     <li className="fullCol topAlign">
                       <label htmlFor="preparation">Sample Name *</label>
                       <strong>
@@ -849,7 +879,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
       >
         <Modal.Header closeButton>
           <Modal.Title>
-            {selectedLabSampleData?.data?.preparation?.label }
+            {selectedLabSampleData?.data?.preparation?.label}
           </Modal.Title>
         </Modal.Header>
         <Modal.Body style={{ margin: 0, padding: 0 }}>

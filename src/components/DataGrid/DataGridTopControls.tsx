@@ -22,6 +22,8 @@ interface DataGridTopControlsProps {
   searchString: string;
   searchColumnList: GridFilter[];
   filterColumnList: GridFilter[];
+  showTitle: boolean;
+  title: string;
   // onExport?: (data: any) => void;
 }
 
@@ -53,6 +55,8 @@ const DataGridTopControls = ({
   handleSearch,
   handleAttrChange,
   handlePageChange,
+  showTitle,
+  title,
 }: DataGridTopControlsProps) => {
   const handleSelectChange = (option, filter: GridFilter) => {
     handleAttrChange(filter.type, filter.id, option);
@@ -72,6 +76,12 @@ const DataGridTopControls = ({
     <>
       <div className="filterContainer">
         <div className="filterSection">
+          {showTitle && title != '' && (
+            <div className="subHeading">
+              <h2>{title}</h2>{' '}
+            </div>
+          )}
+
           {searchColumnList.length > 0 && (
             <div className="main-search">
               <input
