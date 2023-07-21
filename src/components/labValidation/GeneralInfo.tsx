@@ -119,6 +119,7 @@ const GeneralInfo = (props: GeneralInfoProps) => {
     });
     dispatch(uploadSampleSheet(+labSampleObj.labSampleId, formdata));
   };
+  console.log(labSampleObj);
 
   return (
     <div>

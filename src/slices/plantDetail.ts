@@ -1065,7 +1065,7 @@ export const getGeoAreaLookUp = () => async (dispatch: AppDispatch) => {
   }
 };
 export const uploadSampleSheet =
-  (labSampleId: number, formData: FormData, callback: VoidFunction) =>
+  (labSampleId: number, formData: FormData, callback?: VoidFunction) =>
   async (dispatch: AppDispatch) => {
     const response = await PlantDetailService.saveSampleSheet(
       formData,
