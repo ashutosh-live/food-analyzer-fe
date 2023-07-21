@@ -185,7 +185,7 @@ export const getPlantFormsLookUp = () =>
       };
     });
 export const getLabVidationLookUp = () =>
-  fetcher(`/plants/getLabVidationLookUp`, {
+  fetcher(`/plants/get-lab-samples`, {
     method: 'GET',
   })
     .then((response) => response.json())

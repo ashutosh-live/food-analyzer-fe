@@ -81,6 +81,7 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
     setPreparationError(false);
     setShowConfirmModel(false);
     setValueChange(false);
+    setSelectedLabSamples([]);
   };
 
   const handleEditClick = (rowItem: GridRow) => {
@@ -88,6 +89,7 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
     setShowAddExtraction(true);
     setSelectedLabSamples([]);
     setExtractionFormData(getEditExtractionFormData(rowItem.data));
+    console.log(rowItem.data);
     setSelectedLabSamples(rowItem.data.labSample ? rowItem.data.labSample : []);
     //Need to optimise the code
     setPlantFormError(false);
