@@ -1,14 +1,18 @@
 import { Link } from 'react-router-dom';
 import Select from 'react-select';
 import DatePicker from 'react-datepicker';
-import getTime from 'date-fns/getTime';
+import { subDays, format, getTime } from 'date-fns';
 import * as FileSaver from 'file-saver';
 import XLSX from 'sheetjs-style';
 import _ from 'lodash';
 import ImageLoader from '../ImageLoader';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { useEffect, useState } from 'react';
-import { getReportTypeLookUp, runReport } from '../../slices/report';
+import {
+  getReportTypeLookUp,
+  runReport,
+  setReportGridData,
+} from '../../slices/report';
 import { DEFAULT_DATE_FORMAT } from '../../utils/constants';
 import { GridCell, LookUp, ReportTypeFilter } from '../../utils/types';
 import DataGrid from '../DataGrid';
@@ -18,6 +22,7 @@ import {
   DAILY_REPORT_GRID_SETTINGS,
   WEEKLY_ENERGY_DRINK_GRID_SETTINGS,
 } from '../../utils/Report';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
 
 const getJson = (reportFuncRow: Record<string, GridCell> | undefined = {}) =>
   Object.keys(reportFuncRow).reduce(
@@ -48,11 +53,17 @@ const ReportsDashboard = () => {
   }, []);
 
   const handleSelectChange = (selectedOption: LookUp) => {
+    dispatch(setReportGridData());
+    console.log(selectedOption.value.toString);
     setReportTypeFilters({
       ...reportTypeFilters,
       ['reportType']: selectedOption.value.toString(),
-      ['startDate']: null,
-      ['endDate']: null,
+      ['startDate']:
+        selectedOption.value.toString() != '0'
+          ? getTime(subDays(new Date(), 3))
+          : null,
+      ['endDate']:
+        selectedOption.value.toString() != '0' ? getTime(new Date()) : null,
     });
   };
   const handleDateChange = (dates: any) => {
@@ -66,7 +77,17 @@ const ReportsDashboard = () => {
     }
   };
   const handleRunReport = () => {
-    dispatch(runReport(reportTypeFilters));
+    if (
+      reportTypeFilters.reportType &&
+      reportTypeFilters.startDate &&
+      reportTypeFilters.endDate
+    ) {
+      (async () => {
+        dispatch(showOverlay());
+        await dispatch(runReport(reportTypeFilters));
+        dispatch(hideOverlay());
+      })();
+    }
   };
 
   const exportToExcel = async () => {
@@ -134,62 +155,41 @@ const ReportsDashboard = () => {
                 </button>
               </li>
             </ul>
-            <div className="results-right-side">
-              <ul className="rightOption">
-                <li>
-                  <Link
-                    className="downloadIcon"
-                    to="#"
-                    onClick={() => exportToExcel()}
-                  >
-                    <span>
-                      <ImageLoader
-                        className="imgFirst img-fluid"
-                        name="download-icon.png"
-                      />
-                      <ImageLoader
-                        className="imghover img-fluid"
-                        name="download-icon-hover.png"
-                      />
-                    </span>
-                    Download Report
-                  </Link>
-                </li>
-                {/* <li>
-                  <Link to="#">
-                    <span>
-                      <ImageLoader
-                        className="imgFirst img-fluid"
-                        name="left-arrow-deactive.svg"
-                      />
-                      <ImageLoader
-                        className="imghover img-fluid"
-                        name="left-arrow-active.svg"
-                      />
-                    </span>
-                  </Link>
-                  <span>1-50 results</span>
-                  <Link to="#">
-                    <span>
-                      <ImageLoader
-                        className="imgFirst img-fluid"
-                        name="right-arrow-deactive.svg"
-                      />
-                      <ImageLoader
-                        className="imghover img-fluid"
-                        name="right-arrow-active.svg"
-                      />
-                    </span>
-                  </Link>
-                </li> */}
-              </ul>
-            </div>
+            {reportGridData && reportGridData.totalResultCount > 0 && (
+              <div className="results-right-side">
+                <ul className="rightOption">
+                  <li>
+                    <Link
+                      className="downloadIcon"
+                      to="#"
+                      onClick={() => exportToExcel()}
+                    >
+                      <span>
+                        <ImageLoader
+                          className="imgFirst img-fluid"
+                          name="download-icon.png"
+                        />
+                        <ImageLoader
+                          className="imghover img-fluid"
+                          name="download-icon-hover.png"
+                        />
+                      </span>
+                      Download Report
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            )}
           </div>
         </div>
 
-        {reportGridData && (
+        {reportGridData.reportSlug && (
           <div className="subHeading">
-            <h2>{_.startCase(reportGridData.reportSlug)}</h2>
+            <h2>
+              {_.startCase(reportGridData.reportSlug)} ({' '}
+              {format(+reportTypeFilters.startDate, DEFAULT_DATE_FORMAT)} -{' '}
+              {format(+reportTypeFilters.endDate, DEFAULT_DATE_FORMAT)})
+            </h2>
           </div>
         )}
         {reportGridData && reportGridData.reportSlug == 'dailyPlantLogReport' && (

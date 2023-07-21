@@ -17,11 +17,11 @@ export const DAILY_REPORT_GRID_SETTINGS: GridSettings = {
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     reviewed: {
-      label: 'Reviewed Count',
+      label: 'Reviewed',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     reviewApproved: {
-      label: 'Reviewed Approved Count',
+      label: 'Reviewed Approved',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
   },
@@ -42,7 +42,7 @@ export const WEEKLY_ENERGY_DRINK_GRID_SETTINGS: GridSettings = {
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     replacementType: {
-      label: 'replacement Type',
+      label: 'Replacement Type',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     additiveName: {
@@ -133,7 +133,7 @@ export const DAILY_FORMULATION_GRID_SETTINGS: GridSettings = {
     'productName',
     'formulationName',
     'userName',
-    'userEmail',
+    'email',
     'phone',
     'replacementGroup',
   ],

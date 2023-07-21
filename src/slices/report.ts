@@ -16,6 +16,7 @@ interface Report {
   errorMsg: string;
   successMsg: string;
   reportTypeLookUp: LookUp[];
+  reportTypeFilters: ReportTypeFilter;
   reportGridData: GridData;
 }
 
@@ -25,6 +26,11 @@ const initialState: Report = {
   errorMsg: '',
   successMsg: '',
   reportTypeLookUp: [],
+  reportTypeFilters: {
+    reportType: '',
+    startDate: null,
+    endDate: null,
+  },
   reportGridData: {},
 };
 
@@ -38,10 +44,12 @@ export const reportSlice = createSlice({
     },
     reportTypeLookUpFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
+      state.reportGridData = {};
       state.status = SERVICE_STATUS.FAILED;
     },
     reportTypeLookUpSucceeded: (state, action: PayloadAction<LookUp[]>) => {
       const reportTypeLookUp = action.payload;
+      state.reportGridData = {};
       reportTypeLookUp.length > 0 &&
         reportTypeLookUp.unshift({ value: 0, label: 'Select...' });
       state.reportTypeLookUp = reportTypeLookUp;
@@ -54,12 +62,16 @@ export const reportSlice = createSlice({
     reportGridDataInProgress: (state) => {
       state.errorMsg = '';
       state.successMsg = '';
+      state.reportGridData = {};
       state.status = SERVICE_STATUS.INPROGRESS;
     },
     reportGridDataFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.reportGridData = {};
       state.status = SERVICE_STATUS.FAILED;
+    },
+    defaultReportGridData: (state) => {
+      state.reportGridData = {};
     },
   },
 });
@@ -71,6 +83,7 @@ export const {
   reportGridDataInProgress,
   reportGridDataSucceeded,
   reportGridDataFailed,
+  defaultReportGridData,
 } = reportSlice.actions;
 
 export const getReportTypeLookUp = () => async (dispatch: AppDispatch) => {
@@ -81,6 +94,11 @@ export const getReportTypeLookUp = () => async (dispatch: AppDispatch) => {
     dispatch(reportTypeLookUpSucceeded(response.data));
   }
 };
+
+export const setReportGridData = () => async (dispatch: AppDispatch) => {
+  dispatch(defaultReportGridData());
+};
+
 export const runReport =
   (reportReportTypeFilter: ReportTypeFilter) =>
   async (dispatch: AppDispatch) => {
