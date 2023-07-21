@@ -60,7 +60,7 @@ const ReportsDashboard = () => {
       ['reportType']: selectedOption.value.toString(),
       ['startDate']:
         selectedOption.value.toString() != '0'
-          ? getTime(subDays(new Date(), 3))
+          ? getTime(subDays(new Date(), 6))
           : null,
       ['endDate']:
         selectedOption.value.toString() != '0' ? getTime(new Date()) : null,
