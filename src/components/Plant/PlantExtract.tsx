@@ -301,9 +301,6 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
                           isMulti={true}
                           value={selectedLabSamples}
                         />
-                        {plantFormError && (
-                          <p className="error-msz">{PLANT_MSG.SELECT_FORM}</p>
-                        )}
                       </strong>
                     </li>
                     <li className="fullCol topAlign">
