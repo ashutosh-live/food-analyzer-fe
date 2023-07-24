@@ -4,10 +4,7 @@ import Select from 'react-select';
 import { PLANT_MSG } from '../../utils/messages';
 import _ from 'underscore';
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import {
-  getUploadSampleSheet,
-  uploadSampleSheet,
-} from '../../slices/plantDetail';
+import { setLabSampleSheet, uploadSampleSheet } from '../../slices/plantDetail';
 import { Link } from 'react-router-dom';
 import ImageLoader from '../ImageLoader';
 import FileSaver from 'file-saver';
@@ -24,7 +21,8 @@ const GeneralInfo = (props: GeneralInfoProps) => {
     plantFormsLookUp,
     plantSubPartsLookUp,
     geoAreaLookUp,
-    uploadSampleSheetFlag,
+    sampleSheet,
+    sampleSheetPath,
   } = useAppSelector((state) => state.plantDetail);
   const [plantFormError, setPlantFormError] = useState(false);
   const [plantPartError, setPlantPartError] = useState(false);
@@ -59,7 +57,9 @@ const GeneralInfo = (props: GeneralInfoProps) => {
 
   useEffect(() => {
     props.updateFunc(labSampleObj);
-    labSampleObj.sampleSheet && dispatch(getUploadSampleSheet(true));
+    dispatch(
+      setLabSampleSheet(labSampleObj.sampleSheet, labSampleObj.sampleSheetPath)
+    );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [labSampleObj]);
 
@@ -134,12 +134,9 @@ const GeneralInfo = (props: GeneralInfoProps) => {
   };
 
   const saveFile = () => {
-    FileSaver.saveAs(labSampleObj.sampleSheetPath, labSampleObj.sampleSheet);
+    FileSaver.saveAs(sampleSheetPath, sampleSheet);
   };
 
-  const handleUploadClick = () => {
-    dispatch(getUploadSampleSheet(!uploadSampleSheetFlag));
-  };
   return (
     <div>
       <div className="tabsDetail-container">
@@ -264,29 +261,22 @@ const GeneralInfo = (props: GeneralInfoProps) => {
             </strong>
           </li>
           <li>
-            <label htmlFor="supplierId">
-              Sample Sheet{' '}
-              {uploadSampleSheetFlag && (
-                <Link to="#" onClick={handleUploadClick}>
-                  {' '}
-                  - Click here to edit
-                </Link>
-              )}
+            <label htmlFor="sampleSheet" aria-hidden>
+              Sample Sheet - ( Click To upload )
             </label>
-            {!labSampleObj?.sampleSheetPath && !uploadSampleSheetFlag && (
-              <strong className="download-btn">
-                <input
-                  type="file"
-                  id="sampleSheet"
-                  style={{ display: 'block' }}
-                  onChange={uploadImage}
-                  accept="application/pdf"
-                />
-              </strong>
-            )}
-            {labSampleObj?.sampleSheetPath && uploadSampleSheetFlag && (
+            <strong className="download-btn">
+              <input
+                type="file"
+                id="sampleSheet"
+                style={{ display: 'none' }}
+                onChange={uploadImage}
+                accept="application/pdf"
+              />
+            </strong>
+
+            {sampleSheet && sampleSheetPath && (
               <Link className="upload-item" to="#" onClick={saveFile}>
-                {labSampleObj?.sampleSheet}
+                {sampleSheet}
                 <span>
                   <ImageLoader
                     className="imgFirst img-fluid"

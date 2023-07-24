@@ -51,7 +51,8 @@ interface PlantDetail {
   activeLeftMenu: string;
   latestSampleId: string;
   geoAreaLookUp: LookUp[];
-  uploadSampleSheetFlag: boolean;
+  sampleSheetPath: string;
+  sampleSheet: string;
 }
 
 // Define the initial state using that type
@@ -80,7 +81,8 @@ const initialState: PlantDetail = {
   activeLeftMenu: 'plant-details',
   latestSampleId: '',
   geoAreaLookUp: [],
-  uploadSampleSheetFlag: false,
+  sampleSheetPath: '',
+  sampleSheet: '',
 };
 
 export const plantDetailSlice = createSlice({
@@ -444,14 +446,16 @@ export const plantDetailSlice = createSlice({
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
-    uploadSampleSheetSucceeded: (state) => {
+    uploadSampleSheetSucceeded: (state, action) => {
       state.errorMsg = '';
+      state.sampleSheet = action.payload.sampleSheet;
+      state.sampleSheetPath = action.payload.sampleSheetPath;
       state.status = SERVICE_STATUS.SUCCESS;
     },
-    setUploadSampleSheetFlag: (state, action: PayloadAction<boolean>) => {
+    getLabSampleSheet: (state, action) => {
       state.errorMsg = '';
-      state.uploadSampleSheetFlag = action.payload;
-      state.status = SERVICE_STATUS.SUCCESS;
+      state.sampleSheet = action.payload.sampleSheet;
+      state.sampleSheetPath = action.payload.sampleSheetPath;
     },
   },
 });
@@ -520,7 +524,7 @@ export const {
   getGeoAreaLookUpSucceeded,
   uploadSampleSheetFailed,
   uploadSampleSheetSucceeded,
-  setUploadSampleSheetFlag,
+  getLabSampleSheet,
 } = plantDetailSlice.actions;
 
 export const savePlantExtraction =
@@ -1082,14 +1086,19 @@ export const uploadSampleSheet =
     if (!response.status) {
       dispatch(uploadSampleSheetFailed(response.message));
     } else {
-      dispatch(uploadSampleSheetSucceeded());
-      dispatch(setUploadSampleSheetFlag(true));
+      dispatch(uploadSampleSheetSucceeded(response.data));
       dispatch(toastNotifySucess(response.message));
     }
     callback && callback();
   };
-export const getUploadSampleSheet =
-  (uploadSampleSheet: boolean) => async (dispatch: AppDispatch) => {
-    dispatch(setUploadSampleSheetFlag(uploadSampleSheet));
+export const setLabSampleSheet =
+  (sampleSheet: string, sampleSheetPath: string) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(
+      getLabSampleSheet({
+        sampleSheet: sampleSheet,
+        sampleSheetPath: sampleSheetPath,
+      })
+    );
   };
 export default plantDetailSlice.reducer;

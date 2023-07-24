@@ -722,7 +722,7 @@ export const ADDITIVE_DETAIL_TABS: TabPaneSettings = [
 export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
   dataGridID: 'additive-replacement-data-grid',
   dataGridClass: 'additive-replacement-data-grid',
-  limit: 1,
+  limit: 50,
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_Pending: 'btn-pending',
