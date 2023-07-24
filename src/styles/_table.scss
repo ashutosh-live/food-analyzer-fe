@@ -1682,7 +1682,10 @@
             table-layout: fixed;                                                      
             tbody {
                 td {
-                    width:16.66%;                    
+                    width:16.66%;         
+                    &:first-child{
+                        text-align:left;  
+                    }           
                     div {
                         white-space: nowrap;
                         overflow: hidden;
