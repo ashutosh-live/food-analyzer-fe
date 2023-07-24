@@ -1075,6 +1075,7 @@ export const uploadSampleSheet =
       dispatch(uploadSampleSheetFailed(response.message));
     } else {
       dispatch(uploadSampleSheetSucceeded());
+      dispatch(toastNotifySucess(response.message));
     }
     callback && callback();
   };

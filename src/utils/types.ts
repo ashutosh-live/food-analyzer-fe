@@ -308,6 +308,8 @@ export type LabSampleType = {
   supplierId: number;
   plantId: number | string;
   geographicalArea: number;
+  sampleSheet: string;
+  sampleSheetPath: string;
 };
 
 export type AddLabSampleType = {

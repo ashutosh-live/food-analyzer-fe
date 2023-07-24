@@ -4,8 +4,9 @@ import Select from 'react-select';
 import { PLANT_MSG } from '../../utils/messages';
 import _ from 'underscore';
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import { addLabSample } from '../../services/labSampleValidationService';
 import { uploadSampleSheet } from '../../slices/plantDetail';
+import { Link } from 'react-router-dom';
+import ImageLoader from '../ImageLoader';
 
 type GeneralInfoProps = {
   labSampleItem: LabSampleType;
@@ -35,6 +36,8 @@ const GeneralInfo = (props: GeneralInfoProps) => {
     supplierId: -1,
     plantId: '',
     geographicalArea: -1,
+    sampleSheet: '',
+    sampleSheetPath: '',
   };
   const [labSampleObj, setLabSampleObj] = useState<LabSampleType>(emptyObj);
 
@@ -255,6 +258,25 @@ const GeneralInfo = (props: GeneralInfoProps) => {
                 accept="application/pdf"
               />
             </strong>
+            {labSampleObj?.sampleSheetPath && (
+              <Link
+                to={labSampleObj?.sampleSheetPath}
+                target="_blank"
+                download={labSampleObj?.sampleSheetPath}
+              >
+                <span>
+                  <ImageLoader
+                    className="imgFirst img-fluid"
+                    name="download-icon.png"
+                  />
+                  <ImageLoader
+                    className="imghover img-fluid"
+                    name="download-icon-hover.png"
+                  />
+                </span>
+                {labSampleObj?.sampleSheet}
+              </Link>
+            )}
           </li>
         </ul>
       </div>
