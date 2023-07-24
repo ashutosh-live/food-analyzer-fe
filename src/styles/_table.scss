@@ -2301,27 +2301,19 @@
                 //     }
                 // }
                 &:nth-child(4) {
-                    width:500px;
-
-                    @media screen and (max-width:1680px) {
-                        width:460px;
-                    }
+                    width:200px;                    
 
                     @media screen and (max-width:1600px) {
-                        width:400px;
+                        width:180px;
                     }
 
                     @media screen and (max-width:1440px) {
-                        width:350px;
+                        width:170px;
                     }
 
                     @media screen and (max-width:1366px) {
-                        width:320px;
-                    }
-
-                    @media screen and (max-width:1280px) {
-                        width:300px;
-                    }
+                        width:160px;
+                    }                    
                 }
 
                 &:last-child {
