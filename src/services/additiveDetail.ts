@@ -120,7 +120,7 @@ export const addReplacements = (
   foodCategory: LookUp[],
   productCategory: LookUp[],
   comment: string,
-  status: number,
+  status: string | number,
   replacementType: number
 ) =>
   fetcher(`/additives/add-replacements`, {

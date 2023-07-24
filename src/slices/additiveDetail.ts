@@ -588,7 +588,7 @@ export const addReplacement =
     foodCategory: LookUp[],
     productCategory: LookUp[],
     comment: string,
-    status: number,
+    status: number | string,
     replacementType: number,
     callback: VoidFunction
   ) =>

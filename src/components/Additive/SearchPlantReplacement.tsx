@@ -8,7 +8,6 @@ import DataGrid from '../DataGrid';
 import { PLANT_FUNCTIONALITY_GRID_SETTINGS } from '../../utils/constants';
 import {
   addReplacement,
-  getReplacementGridData,
   getPlantExtractionsByPlantPart,
   getPlantFunctionalitiesByFunctionality,
   getFoodCategoriesLookUp,
@@ -114,7 +113,6 @@ const SearchPlantReplacement = ({
           status,
           replacementType,
           () => {
-            dispatch(getReplacementGridData(additiveId));
             dispatch(searchPlantsReplacementSuggestion(additiveId, {}));
             setPlantId(0);
             setSelectedValue('');
