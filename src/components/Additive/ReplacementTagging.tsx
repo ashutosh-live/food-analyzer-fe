@@ -113,30 +113,32 @@ const ReplacementTagging = ({
           <div className="replacementTagging-container">
             <ul className="replacementTagging-list">
               <li>
-                <label htmlFor="status">Status</label>
-                <Select
-                  name="status"
-                  options={PRIOR_REPLACEMENT_STATUS_LIST}
-                  onChange={(selectedOption) =>
-                    handleSelectChange('status', selectedOption)
-                  }
-                  value={PRIOR_REPLACEMENT_STATUS_LIST.find(
-                    (obj) => obj.value == status
-                  )}
-                />
-              </li>
-              <li>
-                <label htmlFor="replacementType">Replacement Type</label>
-                <Select
-                  name="replacementType"
-                  options={PRIOR_REPLACEMENT_TYPE_LIST}
-                  onChange={(selectedOption) =>
-                    handleSelectChange('replacementType', selectedOption)
-                  }
-                  value={PRIOR_REPLACEMENT_TYPE_LIST.find(
-                    (obj) => obj.value == replacementType
-                  )}
-                />
+                  <div className="mergeCol">
+                    <label htmlFor="status">Status</label>
+                    <Select
+                      name="status"
+                      options={PRIOR_REPLACEMENT_STATUS_LIST}
+                      onChange={(selectedOption) =>
+                        handleSelectChange('status', selectedOption)
+                      }
+                      value={PRIOR_REPLACEMENT_STATUS_LIST.find(
+                        (obj) => obj.value == status
+                      )}
+                    />
+                  </div>  
+                  <div className="mergeCol">
+                    <label htmlFor="replacementType">Replacement Type</label>
+                    <Select
+                      name="replacementType"
+                      options={PRIOR_REPLACEMENT_TYPE_LIST}
+                      onChange={(selectedOption) =>
+                        handleSelectChange('replacementType', selectedOption)
+                      }
+                      value={PRIOR_REPLACEMENT_TYPE_LIST.find(
+                        (obj) => obj.value == replacementType
+                      )}
+                    />  
+                  </div>
               </li>
               <li>
                 <label htmlFor="productCategory">Product Category</label>

@@ -252,7 +252,7 @@ const GeneralInfo = (props: GeneralInfoProps) => {
           </li>
           <li>
             <label htmlFor="supplierId">Sample Sheet</label>
-            <strong>
+            <strong className="download-btn">
               <input
                 type="file"
                 id="formFile"
@@ -262,7 +262,7 @@ const GeneralInfo = (props: GeneralInfoProps) => {
               />
             </strong>
             {labSampleObj?.sampleSheetPath && (
-              <Link to="#" onClick={saveFile}>
+              <Link className="upload-item" to="#" onClick={saveFile}>
                 {labSampleObj?.sampleSheet}
                 <span>
                   <ImageLoader
