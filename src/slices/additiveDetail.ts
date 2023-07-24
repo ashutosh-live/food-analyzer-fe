@@ -567,7 +567,7 @@ export const updateAdditiveProperty =
   };
 
 export const getReplacementGridData =
-  (additiveId: number, filters: object) => async (dispatch: AppDispatch) => {
+  (additiveId: number, filters?: object) => async (dispatch: AppDispatch) => {
     dispatch(getReplacementsInProgress());
     const response = await AdditiveDetailService.getReplacements(
       additiveId,
@@ -587,6 +587,9 @@ export const addReplacement =
     plantExtractionId: number,
     foodCategory: LookUp[],
     productCategory: LookUp[],
+    comment: string,
+    status: number,
+    replacementType: number,
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
@@ -596,7 +599,10 @@ export const addReplacement =
       plantFunctionalityId,
       plantExtractionId,
       foodCategory,
-      productCategory
+      productCategory,
+      comment, 
+      status, 
+      replacementType
     );
 
     if (!response.status) {

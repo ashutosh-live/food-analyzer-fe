@@ -71,6 +71,7 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [additiveReplacementId, setAdditiveReplacementId] = useState(0);
   const [showReplacementTagging, setShowReplacementTagging] = useState(false);
+  const [editRow, setEditRow] = useState({});
   const [comment, setComment] = useState<string>('');
   const [status, setStatus] = useState<string | number>('');
   const [replacementType, setReplacementType] = useState<string | number>('');
@@ -128,6 +129,7 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
     setSelectedFoodCategory([]);
     setAdditiveReplacementId(+rowItem.id);
     setShowReplacementTagging(true);
+    setEditRow(rowItem.data);
     setComment(rowItem.data.comment.label ? rowItem.data.comment.label : '');
     setStatus(rowItem.data.status.value ? +rowItem.data.status.value : '');
     setReplacementType(

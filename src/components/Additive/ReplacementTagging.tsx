@@ -50,6 +50,7 @@ const ReplacementTagging = ({
   const { productCategoryLookUp, foodCategoryLookUp } = useAppSelector(
     (state) => state.additiveDetail
   );
+
   const dispatch = useAppDispatch();
   useEffect(() => {
     (async () => {
@@ -96,6 +97,7 @@ const ReplacementTagging = ({
   const onChange = (comment: string) => {
     setComment(comment);
   };
+
   return (
     <>
       <Modal

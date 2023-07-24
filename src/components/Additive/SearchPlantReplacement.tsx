@@ -52,6 +52,9 @@ const SearchPlantReplacement = ({
   const [selectedProductCategory, setSelectedProductCategory] = useState<
     LookUp[]
   >([]);
+  const [comment, setComment] = useState<string>('');
+  const [status, setStatus] = useState<string | number>('');
+  const [replacementType, setReplacementType] = useState<string | number>('');
 
   useEffect(() => {
     dispatch(getPlantFunctionalitiesByFunctionality(plantId, functionality));
@@ -107,6 +110,9 @@ const SearchPlantReplacement = ({
           extractionID,
           selectedFoodCategory,
           selectedProductCategory,
+          comment,
+          status,
+          replacementType,
           () => {
             dispatch(getReplacementGridData(additiveId));
             dispatch(searchPlantsReplacementSuggestion(additiveId, {}));
@@ -241,6 +247,12 @@ const SearchPlantReplacement = ({
           handleCancel={handleCancelModal}
           setSelectedFoodCategory={setSelectedFoodCategory}
           setSelectedProductCategory={setSelectedProductCategory}
+          setComment={setComment}
+          comment={comment}
+          setReplacementType={setReplacementType}
+          replacementType={replacementType}
+          setStatus={setStatus}
+          status={status}
         />
       )}
     </div>
