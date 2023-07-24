@@ -964,6 +964,20 @@
                                 }
                             }
                         }
+                        .download-btn{
+                            font-size: 13px;
+                            text-transform: capitalize;
+                            background-color: rgb(127, 181, 65);
+                            border-color: rgb(127, 181, 65);
+                            padding: 6px 12px;
+                            border-radius: 6px;
+                            width: auto;
+                            cursor: pointer;
+                            border: none;
+                            color: #fff;
+                            display: inline-block;
+                            margin-top: 7px;
+                        }    
                         input[type="text"],
                         input[type="email"],
                         input[type="password"],
