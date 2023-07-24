@@ -600,8 +600,8 @@ export const addReplacement =
       plantExtractionId,
       foodCategory,
       productCategory,
-      comment, 
-      status, 
+      comment,
+      status,
       replacementType
     );
 

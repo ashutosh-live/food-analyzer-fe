@@ -4,10 +4,14 @@ import Select from 'react-select';
 import { PLANT_MSG } from '../../utils/messages';
 import _ from 'underscore';
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import { uploadSampleSheet } from '../../slices/plantDetail';
+import {
+  getUploadSampleSheet,
+  uploadSampleSheet,
+} from '../../slices/plantDetail';
 import { Link } from 'react-router-dom';
 import ImageLoader from '../ImageLoader';
 import FileSaver from 'file-saver';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
 
 type GeneralInfoProps = {
   labSampleItem: LabSampleType;
@@ -20,13 +24,13 @@ const GeneralInfo = (props: GeneralInfoProps) => {
     plantFormsLookUp,
     plantSubPartsLookUp,
     geoAreaLookUp,
+    uploadSampleSheetFlag,
   } = useAppSelector((state) => state.plantDetail);
   const [plantFormError, setPlantFormError] = useState(false);
   const [plantPartError, setPlantPartError] = useState(false);
   const [preparationError, setPreparationError] = useState(false);
   const [supplierError, setSupplierError] = useState(false);
   const [sampleNoError, setSampleNoError] = useState(false);
-
   const emptyObj: LabSampleType = {
     labSampleId: '',
     sampleNo: '',
@@ -55,6 +59,7 @@ const GeneralInfo = (props: GeneralInfoProps) => {
 
   useEffect(() => {
     props.updateFunc(labSampleObj);
+    labSampleObj.sampleSheet && dispatch(getUploadSampleSheet(true));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [labSampleObj]);
 
@@ -121,11 +126,19 @@ const GeneralInfo = (props: GeneralInfoProps) => {
       //add default on first image upload
       formdata.append('document', file, `${file.name}`);
     });
-    dispatch(uploadSampleSheet(+labSampleObj.labSampleId, formdata));
+    (async () => {
+      dispatch(showOverlay());
+      await dispatch(uploadSampleSheet(+labSampleObj.labSampleId, formdata));
+      dispatch(hideOverlay());
+    })();
   };
-  console.log(labSampleObj);
+
   const saveFile = () => {
     FileSaver.saveAs(labSampleObj.sampleSheetPath, labSampleObj.sampleSheet);
+  };
+
+  const handleUploadClick = () => {
+    dispatch(getUploadSampleSheet(!uploadSampleSheetFlag));
   };
   return (
     <div>
@@ -251,17 +264,27 @@ const GeneralInfo = (props: GeneralInfoProps) => {
             </strong>
           </li>
           <li>
-            <label htmlFor="supplierId">Sample Sheet</label>
-            <strong className="download-btn">
-              <input
-                type="file"
-                id="formFile"
-                style={{ display: 'block' }}
-                onChange={uploadImage}
-                accept="application/pdf"
-              />
-            </strong>
-            {labSampleObj?.sampleSheetPath && (
+            <label htmlFor="supplierId">
+              Sample Sheet{' '}
+              {uploadSampleSheetFlag && (
+                <Link to="#" onClick={handleUploadClick}>
+                  {' '}
+                  - Click here to edit
+                </Link>
+              )}
+            </label>
+            {!labSampleObj?.sampleSheetPath && !uploadSampleSheetFlag && (
+              <strong className="download-btn">
+                <input
+                  type="file"
+                  id="sampleSheet"
+                  style={{ display: 'block' }}
+                  onChange={uploadImage}
+                  accept="application/pdf"
+                />
+              </strong>
+            )}
+            {labSampleObj?.sampleSheetPath && uploadSampleSheetFlag && (
               <Link className="upload-item" to="#" onClick={saveFile}>
                 {labSampleObj?.sampleSheet}
                 <span>
