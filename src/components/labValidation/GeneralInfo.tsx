@@ -7,6 +7,7 @@ import { useAppDispatch, useAppSelector } from '../../hooks';
 import { uploadSampleSheet } from '../../slices/plantDetail';
 import { Link } from 'react-router-dom';
 import ImageLoader from '../ImageLoader';
+import FileSaver from 'file-saver';
 
 type GeneralInfoProps = {
   labSampleItem: LabSampleType;
@@ -123,7 +124,9 @@ const GeneralInfo = (props: GeneralInfoProps) => {
     dispatch(uploadSampleSheet(+labSampleObj.labSampleId, formdata));
   };
   console.log(labSampleObj);
-
+  const saveFile = () => {
+    FileSaver.saveAs(labSampleObj.sampleSheetPath, labSampleObj.sampleSheet);
+  };
   return (
     <div>
       <div className="tabsDetail-container">
@@ -259,11 +262,8 @@ const GeneralInfo = (props: GeneralInfoProps) => {
               />
             </strong>
             {labSampleObj?.sampleSheetPath && (
-              <Link
-                to={labSampleObj?.sampleSheetPath}
-                target="_blank"
-                download={labSampleObj?.sampleSheetPath}
-              >
+              <Link to="#" onClick={saveFile}>
+                {labSampleObj?.sampleSheet}
                 <span>
                   <ImageLoader
                     className="imgFirst img-fluid"
@@ -274,7 +274,6 @@ const GeneralInfo = (props: GeneralInfoProps) => {
                     name="download-icon-hover.png"
                   />
                 </span>
-                {labSampleObj?.sampleSheet}
               </Link>
             )}
           </li>
