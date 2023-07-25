@@ -100,6 +100,8 @@ const DataGrid = ({
     filterList = [],
     paginationLimit = 5,
     showResult = true,
+    showTitle = false,
+    title = '',
   },
   gridData: {
     totalResultCount, // *
@@ -281,6 +283,8 @@ const DataGrid = ({
         page={page}
         limit={limit}
         showResult={showResult}
+        showTitle={showTitle}
+        title={title}
         showFilters={showFilters}
         searchString={searchString}
         searchColumnList={searchColumnList}

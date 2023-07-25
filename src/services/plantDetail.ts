@@ -184,6 +184,20 @@ export const getPlantFormsLookUp = () =>
         message: error,
       };
     });
+export const getLabVidationLookUp = () =>
+  fetcher(`/plants/get-lab-samples`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
 
 export const updatePlantFunctionality = (
   functionalityFormData: object,
@@ -488,11 +502,6 @@ export const bulkUploadPlantJson = (plantJsonData: any) =>
       };
     });
 
-// export const bulkUploadPlants = (file: FormData) => {
-//   const data = require('../mock-data/bulkUploadPlant.json');
-//   return { status: true, ...data };
-// };
-
 export const markPlantAsOriginal = (
   plantId: number,
   isOriginal: string,
@@ -518,6 +527,39 @@ export const markPlantAsOriginal = (
 export const getLatestSuppliersId = () =>
   fetcher(`/plants/get-latest-lab-sample-id`, {
     method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+
+export const getGeoAreaLookUpValues = () =>
+  fetcher(`/plants/get-geographical-area-list`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const saveSampleSheet = (sampleSheet: FormData, labSampleId: number) =>
+  fetcher(`/plants/save-sample-sheet/${labSampleId}`, {
+    method: 'POST',
+    headers: {},
+    body: sampleSheet,
   })
     .then((response) => response.json())
     .then((data) => {

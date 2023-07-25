@@ -52,7 +52,6 @@ const AdditiveWrapper = () => {
       dispatch(getProductCategoriesLookUp());
       dispatch(getFoodCategoriesLookUp());
       dispatch(getFoodAnayserSettings());
-      dispatch(getReplacementGridData(additiveId));
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);

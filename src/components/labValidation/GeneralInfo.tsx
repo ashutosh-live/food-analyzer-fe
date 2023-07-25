@@ -1,23 +1,34 @@
 import { useEffect, useState } from 'react';
-import { LookUp, LabSampleType } from '../../utils/types';
+import { LabSampleType } from '../../utils/types';
 import Select from 'react-select';
 import { PLANT_MSG } from '../../utils/messages';
 import _ from 'underscore';
-import { useAppSelector } from '../../hooks';
+import { useAppDispatch, useAppSelector } from '../../hooks';
+import { setLabSampleSheet, uploadSampleSheet } from '../../slices/plantDetail';
+import { Link } from 'react-router-dom';
+import ImageLoader from '../ImageLoader';
+import FileSaver from 'file-saver';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
 
 type GeneralInfoProps = {
   labSampleItem: LabSampleType;
   updateFunc: (labSample: LabSampleType) => void;
 };
 const GeneralInfo = (props: GeneralInfoProps) => {
-  const { plantPartsLookUp, plantFormsLookUp, plantSubPartsLookUp } =
-    useAppSelector((state) => state.plantDetail);
+  const dispatch = useAppDispatch();
+  const {
+    plantPartsLookUp,
+    plantFormsLookUp,
+    plantSubPartsLookUp,
+    geoAreaLookUp,
+    sampleSheet,
+    sampleSheetPath,
+  } = useAppSelector((state) => state.plantDetail);
   const [plantFormError, setPlantFormError] = useState(false);
   const [plantPartError, setPlantPartError] = useState(false);
   const [preparationError, setPreparationError] = useState(false);
   const [supplierError, setSupplierError] = useState(false);
   const [sampleNoError, setSampleNoError] = useState(false);
-
   const emptyObj: LabSampleType = {
     labSampleId: '',
     sampleNo: '',
@@ -27,6 +38,9 @@ const GeneralInfo = (props: GeneralInfoProps) => {
     preparation: '',
     supplierId: -1,
     plantId: '',
+    geographicalArea: -1,
+    sampleSheet: '',
+    sampleSheetPath: '',
   };
   const [labSampleObj, setLabSampleObj] = useState<LabSampleType>(emptyObj);
 
@@ -43,6 +57,9 @@ const GeneralInfo = (props: GeneralInfoProps) => {
 
   useEffect(() => {
     props.updateFunc(labSampleObj);
+    dispatch(
+      setLabSampleSheet(labSampleObj.sampleSheet, labSampleObj.sampleSheetPath)
+    );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [labSampleObj]);
 
@@ -55,8 +72,6 @@ const GeneralInfo = (props: GeneralInfoProps) => {
       setLabSampleObj({
         ...labSampleObj,
         [selectID]: selectedOption.value,
-        ['plantForm']: 0,
-        ['plantSubPart']: 0,
       });
     } else if (selectID === 'plantSubPart') {
       setLabSampleObj({
@@ -75,8 +90,14 @@ const GeneralInfo = (props: GeneralInfoProps) => {
         [selectID]: selectedOption.value,
       });
 
-      if (selectedOption.value < 1) setSupplierError(true);
-      else setSupplierError(false);
+      selectedOption.value < 1
+        ? setSupplierError(true)
+        : setSupplierError(false);
+    } else if (selectID === 'geographicalArea') {
+      setLabSampleObj({
+        ...labSampleObj,
+        [selectID]: selectedOption.value,
+      });
     }
   };
 
@@ -96,6 +117,24 @@ const GeneralInfo = (props: GeneralInfoProps) => {
       ...labSampleObj,
       [event.currentTarget.name]: event.currentTarget.value,
     });
+  };
+
+  //Function to upload sample sheet
+  const uploadImage = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const formdata = new FormData();
+    [...event.currentTarget.files].forEach((file) => {
+      //add default on first image upload
+      formdata.append('document', file, `${file.name}`);
+    });
+    (async () => {
+      dispatch(showOverlay());
+      await dispatch(uploadSampleSheet(+labSampleObj.labSampleId, formdata));
+      dispatch(hideOverlay());
+    })();
+  };
+
+  const saveFile = () => {
+    FileSaver.saveAs(sampleSheetPath, sampleSheet);
   };
 
   return (
@@ -137,7 +176,6 @@ const GeneralInfo = (props: GeneralInfoProps) => {
               )}
             </strong>
           </li>
-
           <li>
             <label htmlFor="plantSubPart">Plant Sub Part</label>
             <strong>
@@ -153,7 +191,6 @@ const GeneralInfo = (props: GeneralInfoProps) => {
               />
             </strong>
           </li>
-
           <li>
             <label htmlFor="plantForm">Plant Form *</label>
             <strong>
@@ -175,7 +212,6 @@ const GeneralInfo = (props: GeneralInfoProps) => {
               )}
             </strong>
           </li>
-
           <li>
             <label htmlFor="supplierId">Supplier *</label>
             <strong>
@@ -192,10 +228,28 @@ const GeneralInfo = (props: GeneralInfoProps) => {
               {supplierError && <p className="error-msz">Select a supplier</p>}
             </strong>
           </li>
-          <li className="topAlign">
+          <li>
+            <label htmlFor="supplierId">Geographical Area *</label>
+            <strong>
+              <Select
+                name="geographicalArea"
+                options={geoAreaLookUp}
+                onChange={(selectedOption) =>
+                  handleSelectChange('geographicalArea', selectedOption)
+                }
+                value={
+                  geoAreaLookUp &&
+                  geoAreaLookUp.filter(
+                    (obj) => obj.value === labSampleObj?.geographicalArea
+                  )
+                }
+              />
+              {supplierError && <p className="error-msz">Select a supplier</p>}
+            </strong>
+          </li>
+          <li className="fullCol topAlign">
             <label htmlFor="preparation">Sample Name *</label>
             <strong>
-              
               <textarea
                 name="preparation"
                 onChange={handleFormChange}
@@ -206,7 +260,36 @@ const GeneralInfo = (props: GeneralInfoProps) => {
               )}
             </strong>
           </li>
-          <li></li>
+          <li>
+            <label htmlFor="sampleSheet" aria-hidden>
+              Sample Sheet - ( Click To upload )
+            </label>
+            <strong className="download-btn">
+              <input
+                type="file"
+                id="sampleSheet"
+                style={{ display: 'none' }}
+                onChange={uploadImage}
+                accept="application/pdf"
+              />
+            </strong>
+
+            {sampleSheet && sampleSheetPath && (
+              <Link className="upload-item" to="#" onClick={saveFile}>
+                {sampleSheet}
+                <span>
+                  <ImageLoader
+                    className="imgFirst img-fluid"
+                    name="download-icon.png"
+                  />
+                  <ImageLoader
+                    className="imghover img-fluid"
+                    name="download-icon-hover.png"
+                  />
+                </span>
+              </Link>
+            )}
+          </li>
         </ul>
       </div>
     </div>

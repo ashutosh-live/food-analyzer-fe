@@ -7,6 +7,7 @@ import {
   AdditiveData,
   AddtiveSynonymData,
   GridData,
+  GridFilterOptionsMap,
   LookUp,
   ReplacementData,
   ReplacementGroupLog,
@@ -50,6 +51,7 @@ interface AdditiveDetail {
   projectSettings: object[];
   activeLeftMenu: string;
   additiveAssignments: GridData;
+  replacementFilterOptions: GridFilterOptionsMap;
 }
 
 // Define the initial state using that type
@@ -85,6 +87,7 @@ const initialState: AdditiveDetail = {
   projectSettings: [],
   activeLeftMenu: 'additive-details',
   additiveAssignments: {},
+  replacementFilterOptions: {},
 };
 
 export const additiveDetailSlice = createSlice({
@@ -418,6 +421,15 @@ export const additiveDetailSlice = createSlice({
       state.additiveAssignments = {};
       state.status = SERVICE_STATUS.FAILED;
     },
+    replacementFilterOptionsFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.replacementFilterOptions = {};
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    replacementFilterOptionsSucceeded: (state, action) => {
+      state.replacementFilterOptions = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 export const {
@@ -485,6 +497,8 @@ export const {
   getAdditiveAssignmentsInProgress,
   getAdditiveAssignmentsSucceeded,
   getAdditiveAssignmentsFailed,
+  replacementFilterOptionsFailed,
+  replacementFilterOptionsSucceeded,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -553,9 +567,12 @@ export const updateAdditiveProperty =
   };
 
 export const getReplacementGridData =
-  (additiveId: number) => async (dispatch: AppDispatch) => {
+  (additiveId: number, filters?: object) => async (dispatch: AppDispatch) => {
     dispatch(getReplacementsInProgress());
-    const response = await AdditiveDetailService.getReplacements(additiveId);
+    const response = await AdditiveDetailService.getReplacements(
+      additiveId,
+      filters
+    );
     if (!response.status) {
       dispatch(getReplacementsFailed(response.message));
     } else {
@@ -570,6 +587,9 @@ export const addReplacement =
     plantExtractionId: number,
     foodCategory: LookUp[],
     productCategory: LookUp[],
+    comment: string,
+    status: number | string,
+    replacementType: number,
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
@@ -579,14 +599,17 @@ export const addReplacement =
       plantFunctionalityId,
       plantExtractionId,
       foodCategory,
-      productCategory
+      productCategory,
+      comment,
+      status,
+      replacementType
     );
 
     if (!response.status) {
       dispatch(addReplacementsFailed(response.message));
       dispatch(toastNotifyError(response.message, response.data));
     } else {
-      dispatch(addReplacementsSucceeded(response.data));
+      dispatch(addReplacementsSucceeded());
       dispatch(toastNotifySucess(response.message));
       callback();
     }
@@ -1167,4 +1190,15 @@ export const updateWorkStatusForAssignment =
       callback();
     }
   };
+
+export const getReplacementsFilters = () => async (dispatch: AppDispatch) => {
+  dispatch(inProgress());
+  const response = await AdditiveDetailService.replacementFilterOptions();
+  if (!response.status || !response.data.filterOptionsMap) {
+    dispatch(replacementFilterOptionsFailed(response.message));
+  } else {
+    dispatch(replacementFilterOptionsSucceeded(response.data.filterOptionsMap));
+  }
+};
+
 export default additiveDetailSlice.reducer;

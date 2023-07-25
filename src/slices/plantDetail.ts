@@ -39,6 +39,7 @@ interface PlantDetail {
   plantPartsLookUp: PlantPartLookUp[];
   plantSubPartsLookUp: LookUp[];
   plantFormsLookUp: LookUp[];
+  labSamplesLookUp: LookUp[];
   sourceLookup: LookUp[];
   plantProps: {
     [key: string]: object;
@@ -49,6 +50,9 @@ interface PlantDetail {
   isOriginal: string;
   activeLeftMenu: string;
   latestSampleId: string;
+  geoAreaLookUp: LookUp[];
+  sampleSheetPath: string;
+  sampleSheet: string;
 }
 
 // Define the initial state using that type
@@ -67,6 +71,7 @@ const initialState: PlantDetail = {
   plantPartsLookUp: [],
   plantSubPartsLookUp: [],
   plantFormsLookUp: [],
+  labSamplesLookUp: [],
   sourceLookup: [],
   plantProps: {},
   plantLog: {},
@@ -75,6 +80,9 @@ const initialState: PlantDetail = {
   isOriginal: '',
   activeLeftMenu: 'plant-details',
   latestSampleId: '',
+  geoAreaLookUp: [],
+  sampleSheetPath: '',
+  sampleSheet: '',
 };
 
 export const plantDetailSlice = createSlice({
@@ -415,6 +423,40 @@ export const plantDetailSlice = createSlice({
       state.latestSampleId = action.payload.sampleNo;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    // LookUp Plant Form
+    getLabSamplesLookUpFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    getLabSamplesLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      state.errorMsg = '';
+      state.labSamplesLookUp = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getGeoAreaLookUpFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getGeoAreaLookUpSucceeded: (state, action: PayloadAction<[]>) => {
+      state.geoAreaLookUp = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    //upload plant images
+    uploadSampleSheetFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    uploadSampleSheetSucceeded: (state, action) => {
+      state.errorMsg = '';
+      state.sampleSheet = action.payload.sampleSheet;
+      state.sampleSheetPath = action.payload.sampleSheetPath;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getLabSampleSheet: (state, action) => {
+      state.errorMsg = '';
+      state.sampleSheet = action.payload.sampleSheet;
+      state.sampleSheetPath = action.payload.sampleSheetPath;
+    },
   },
 });
 export const {
@@ -476,6 +518,13 @@ export const {
   setPlantLeftMenu,
   getLabSampleIdFailed,
   getLabSampleIdSucceeded,
+  getLabSamplesLookUpFailed,
+  getLabSamplesLookUpSucceeded,
+  getGeoAreaLookUpFailed,
+  getGeoAreaLookUpSucceeded,
+  uploadSampleSheetFailed,
+  uploadSampleSheetSucceeded,
+  getLabSampleSheet,
 } = plantDetailSlice.actions;
 
 export const savePlantExtraction =
@@ -1009,5 +1058,47 @@ export const getLatestSampleId =
       dispatch(getLabSampleIdSucceeded(response.data));
       callback && callback();
     }
+  };
+
+export const getLabVidationLookUp = () => async (dispatch: AppDispatch) => {
+  const response = await PlantDetailService.getLabVidationLookUp();
+  if (!response.status) {
+    dispatch(getLabSamplesLookUpFailed(response.message));
+  } else {
+    dispatch(getLabSamplesLookUpSucceeded(response.data));
+  }
+};
+export const getGeoAreaLookUp = () => async (dispatch: AppDispatch) => {
+  const response = await PlantDetailService.getGeoAreaLookUpValues();
+  if (!response.status) {
+    dispatch(getGeoAreaLookUpFailed(response.message));
+  } else {
+    dispatch(getGeoAreaLookUpSucceeded(response.data));
+  }
+};
+export const uploadSampleSheet =
+  (labSampleId: number, formData: FormData, callback?: VoidFunction) =>
+  async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.saveSampleSheet(
+      formData,
+      labSampleId
+    );
+    if (!response.status) {
+      dispatch(uploadSampleSheetFailed(response.message));
+    } else {
+      dispatch(uploadSampleSheetSucceeded(response.data));
+      dispatch(toastNotifySucess(response.message));
+    }
+    callback && callback();
+  };
+export const setLabSampleSheet =
+  (sampleSheet: string, sampleSheetPath: string) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(
+      getLabSampleSheet({
+        sampleSheet: sampleSheet,
+        sampleSheetPath: sampleSheetPath,
+      })
+    );
   };
 export default plantDetailSlice.reducer;

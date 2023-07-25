@@ -110,6 +110,15 @@
                                 float:left;
                                 width:100%; 
                                 margin-bottom:20px; 
+                                margin-right:0;
+                                .mergeCol{
+                                    width:48%;
+                                    margin-right:4%;
+                                    float: left;
+                                    &:last-child{
+                                        margin-right:0%;
+                                    }         
+                                }                                    
                                 label{
                                     float: left;
                                     width: 100%;

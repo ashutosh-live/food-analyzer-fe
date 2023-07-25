@@ -688,7 +688,8 @@
             }
 
             .css-1s2u09g-control,
-            .css-1pahdxg-control {
+            .css-1pahdxg-control,
+            .css-13cymwt-control {
                 font-size: 1rem !important;
                 font-weight: 400 !important;
                 border: 2px solid #E9E9E9 !important;
@@ -754,7 +755,7 @@
                 padding: 1px;
             }
 
-            .css-tj5bde-Svg {
+            /*.css-tj5bde-Svg {
                 display: inline-block;
                 fill: currentColor;
                 line-height: 1;
@@ -766,7 +767,7 @@
                 left: 50%;
                 top: 50%;
                 transform: translate(-50%, -50%);
-            }
+            }*/
 
             .css-319lph-ValueContainer {
                 height: 42px !important;
@@ -1681,7 +1682,10 @@
             table-layout: fixed;                                                      
             tbody {
                 td {
-                    width:16.66%;                    
+                    width:16.66%;         
+                    &:first-child{
+                        text-align:left;  
+                    }           
                     div {
                         white-space: nowrap;
                         overflow: hidden;
@@ -2301,46 +2305,308 @@
                 //     }
                 // }
                 &:nth-child(4) {
-                    width: 1000px;
-
-                    @media screen and (max-width:1680px) {
-                        width:760px;
-                    }
+                    width:200px;                    
 
                     @media screen and (max-width:1600px) {
-                        width:700px;
+                        width:180px;
                     }
 
                     @media screen and (max-width:1440px) {
-                        width:650px;
+                        width:170px;
                     }
 
                     @media screen and (max-width:1366px) {
-                        width:600px;
-                    }
-
-                    @media screen and (max-width:1280px) {
-                        width:550px;
-                    }
+                        width:160px;
+                    }                    
                 }
 
                 &:last-child {
-                    width: 159px;
+                    width:400px;
 
                     @media screen and (max-width:1680px) {
-                        width: 149px;
+                        width:350px;
+                    }
+
+                    @media screen and (max-width:1600px) {
+                        width:330px;
                     }
 
                     @media screen and (max-width:1440px) {
-                        width: 129px;
+                        width:320px;
                     }
 
                     @media screen and (max-width:1366px) {
+                        width:300px;
+                    }
+
+                    @media screen and (max-width:1280px) {
+                        width:280px;
+                    }
+                }                
+            }
+
+            tbody {
+                td {
+                    div {
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        padding-right: 15px;
+                    }                    
+                }
+            }
+        }
+    }
+}
+.weekly-energy-drink-report-data-grid{
+    .table-wrapper {
+        .table-formating {
+            table-layout: fixed;
+            thead th, tbody td{                
+                &:nth-child(1) {
+                    width: 150px;
+                    text-align: left;
+
+                    @media screen and (max-width:1600px) {
+                        width: 140px;
+                    }
+
+                    @media screen and (max-width:1440px) {
                         width: 120px;
                     }
 
                     @media screen and (max-width:1280px) {
-                        width: 110px;
+                        width: 109px;
+                    }
+
+                }
+                &:nth-child(2) {
+                    width: 150px;
+                    text-align: left;
+
+                    @media screen and (max-width:1600px) {
+                        width: 140px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width: 120px;
+                    }
+
+                    @media screen and (max-width:1280px) {
+                        width: 109px;
+                    }
+
+                }
+                &:nth-child(3) {
+                    width: 150px;
+                    text-align: left;
+
+                    @media screen and (max-width:1600px) {
+                        width: 140px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width: 120px;
+                    }
+
+                    @media screen and (max-width:1280px) {
+                        width: 109px;
+                    }
+
+                }
+                
+                &:nth-child(4) {
+                    width:200px;                    
+
+                    @media screen and (max-width:1600px) {
+                        width:180px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width:170px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width:160px;
+                    }                    
+                }
+                &:nth-child(5) {
+                    width:200px;                    
+
+                    @media screen and (max-width:1600px) {
+                        width:180px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width:170px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width:160px;
+                    }                    
+                }
+                &:nth-child(6) {
+                    width:200px;                    
+
+                    @media screen and (max-width:1600px) {
+                        width:180px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width:170px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width:160px;
+                    }                    
+                }
+
+                &:last-child {
+                    width:400px;
+
+                    @media screen and (max-width:1680px) {
+                        width:350px;
+                    }
+
+                    @media screen and (max-width:1600px) {
+                        width:330px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width:320px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width:300px;
+                    }
+
+                    @media screen and (max-width:1280px) {
+                        width:280px;
+                    }
+                }                
+            }
+
+            tbody {
+                td {
+                    div {
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        padding-right: 15px;
+                    }                    
+                }
+            }
+        }
+    }
+}
+.daily-formulation-report-data-grid{
+    .table-wrapper {
+        .table-formating {
+            table-layout: fixed;
+            thead th, tbody td{                
+                &:nth-child(1) {
+                    width: 150px;
+                    text-align: left;
+
+                    @media screen and (max-width:1600px) {
+                        width: 140px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width: 120px;
+                    }
+
+                    @media screen and (max-width:1280px) {
+                        width: 109px;
+                    }
+
+                }
+                &:nth-child(2) {
+                    width: 150px;
+                    text-align: left;
+
+                    @media screen and (max-width:1600px) {
+                        width: 140px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width: 120px;
+                    }
+
+                    @media screen and (max-width:1280px) {
+                        width: 109px;
+                    }
+
+                }
+                &:nth-child(3) {
+                    width: 150px;
+                    text-align: left;
+
+                    @media screen and (max-width:1600px) {
+                        width: 140px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width: 120px;
+                    }
+
+                    @media screen and (max-width:1280px) {
+                        width: 109px;
+                    }
+
+                }
+                
+                &:nth-child(4) {
+                    width:200px;                    
+
+                    @media screen and (max-width:1600px) {
+                        width:180px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width:170px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width:160px;
+                    }                    
+                }
+                &:nth-child(5) {
+                    width:200px;                    
+
+                    @media screen and (max-width:1600px) {
+                        width:180px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width:170px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width:160px;
+                    }                    
+                }                
+                &:last-child {
+                    width:400px;
+
+                    @media screen and (max-width:1680px) {
+                        width:350px;
+                    }
+
+                    @media screen and (max-width:1600px) {
+                        width:330px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width:320px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width:300px;
+                    }
+
+                    @media screen and (max-width:1280px) {
+                        width:280px;
                     }
                 }                
             }

@@ -18,6 +18,7 @@ import Profile from './components/User/Profile';
 import ChangeProfilePassword from './components/User/ChangeProfilePassword';
 import ImportedData from './components/ImportedData';
 import Internet from './components/Internet';
+import ReportsDashboard from './components/Reports';
 
 const App = () => (
   <Routes>
@@ -31,6 +32,7 @@ const App = () => (
         <Route path="/plants" element={<PlantsDashboard />} />
         <Route path="/additives/:additiveId" element={<AdditiveWrapper />} />
         <Route path="/additives" element={<AdditivesDashboard />} />
+        <Route path="/reports" element={<ReportsDashboard />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/change-password" element={<ChangeProfilePassword />} />
         <Route path="/internet" element={<Internet />} />

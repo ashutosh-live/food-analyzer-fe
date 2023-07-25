@@ -29,6 +29,7 @@ import {
 } from '../../utils/types';
 import EsForm from './EsForm';
 import EcForm from './EcForm';
+import Overlay from '../Overlay';
 
 interface SamplePropertiesProps {
   validationInfo: ValidationInfoModalDataType;
@@ -201,6 +202,7 @@ const SamplesLabValidationModalTabs = ({
           </Tab>
         </Tabs>
       </div>
+      <Overlay />
     </div>
   );
 };
