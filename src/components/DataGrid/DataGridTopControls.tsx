@@ -216,6 +216,7 @@ const DataGridTopControls = ({
                     )}
                   </label>
                   <Select
+                    defaultMenuIsOpen
                     options={gridFilter.options}
                     onChange={(selectedOption) =>
                       handleSelectChange(selectedOption, gridFilter)
