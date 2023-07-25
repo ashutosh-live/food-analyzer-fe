@@ -322,7 +322,7 @@ input[type="password"] {
     color: #7FB541;
     font-size: 0.875rem;
     font-family: 'PT Sans';
-    font-weight: 700;
+    font-weight: 500;
     border-radius: 4px;
     -webkit-border-radius: 4px;
     -moz-border-radius: 4px;
@@ -689,6 +689,9 @@ select {
 }
 .react-datepicker__aria-live{
     display:none; 
+}
+.css-tr4s17-option{
+    background:#7FB541!important;
 }
 .full-left-panel-tabs{
     float: left;
