@@ -322,7 +322,7 @@ input[type="password"] {
     color: #7FB541;
     font-size: 0.875rem;
     font-family: 'PT Sans';
-    font-weight: 700;
+    font-weight: 500;
     border-radius: 4px;
     -webkit-border-radius: 4px;
     -moz-border-radius: 4px;
@@ -608,12 +608,6 @@ select {
         display: none;
    }    
 }
-.react-datepicker__month-container {
-    float: none;
-}
-.react-datepicker__aria-live{
-    display:none; 
-}
 .css-1nmdiq5-menu{
     margin-top:0px!important;
     border: 1px solid #E9E9E9!important;  
@@ -678,8 +672,26 @@ select {
     color: #fff;
     background: #7FB541;
     padding: 3px 10px;
-    border-radius: 6px;
+    border-radius: 6px;  
     font-weight: 800;
+}
+.react-datepicker-popper{
+    width:100%;
+    @media screen and (max-width:1440px){
+        min-width:250px;
+    }
+}
+.react-datepicker{
+    width:100%;   
+}
+.react-datepicker__month-container{
+    width:100%;
+}
+.react-datepicker__aria-live{
+    display:none; 
+}
+.css-tr4s17-option{
+    background:#7FB541!important;
 }
 .full-left-panel-tabs{
     float: left;
