@@ -294,6 +294,7 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
                       <strong>
                         <Select
                           name="labSamples"
+                          className="abc"
                           options={labSamplesLookUp}
                           onChange={(selectedOption) =>
                             handleSelectChange('labSamples', selectedOption)
