@@ -608,12 +608,6 @@ select {
         display: none;
    }    
 }
-.react-datepicker__month-container {
-    float: none;
-}
-.react-datepicker__aria-live{
-    display:none; 
-}
 .css-1nmdiq5-menu{
     margin-top:0px!important;
     border: 1px solid #E9E9E9!important;  
@@ -680,6 +674,21 @@ select {
     padding: 3px 10px;
     border-radius: 6px;
     font-weight: 800;
+}
+.react-datepicker-popper{
+    width:100%;
+    @media screen and (max-width:1440px){
+        min-width:250px;
+    }
+}
+.react-datepicker{
+    width:100%;   
+}
+.react-datepicker__month-container{
+    width:100%;
+}
+.react-datepicker__aria-live{
+    display:none; 
 }
 .full-left-panel-tabs{
     float: left;
