@@ -292,9 +292,24 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
                     <li className="fullCol topAlign">
                       <label htmlFor="labSamples">Lab Samples</label>
                       <strong>
+                        {/* <Select
+                          name="labSamples"
+                          className="abc"
+                          options={labSamplesLookUp}
+                          onChange={(selectedOption) =>
+                            handleSelectChange('labSamples', selectedOption)
+                          }
+                          isMulti={true}
+                          value={selectedLabSamples}
+                        /> */}
                         <Select
                           name="labSamples"
-                          options={labSamplesLookUp}
+                          defaultMenuIsOpen
+                          className="abc"
+                          options={[
+                            { value: 1, label: 'test 1' },
+                            { value: 2, label: 'test 2' },
+                          ]}
                           onChange={(selectedOption) =>
                             handleSelectChange('labSamples', selectedOption)
                           }
