@@ -51,21 +51,18 @@
                 width: 350px;
                 height: 48px;
                 color: #6C7789;
-                font-family: 'PT Sans';
-                font-size: 1rem;
+                font-family: 'PT Sans';                
                 letter-spacing: 0;
                 line-height: 27px;
                 font-weight: 400;
                 border-radius: 8px;
 
-                @media screen and (max-width:1440px) {
-                    font-size: 0.838rem;
+                @media screen and (max-width:1440px) {                    
                     width: 314px;
                     height: 44px;
                 }
 
-                @media screen and (max-width:1366px) {
-                    font-size: 0.75rem;
+                @media screen and (max-width:1366px) {                    
                     width: 300px;
                 }
                 @media screen and (max-width:480px){
@@ -682,7 +679,7 @@
                     color: #7FB541;                    
                 }
             }
-            .css-b62m3t-container {
+            /*.css-b62m3t-container {
                 width: 100%;
                 float: left;
             }
@@ -755,7 +752,7 @@
                 padding: 1px;
             }
 
-            /*.css-tj5bde-Svg {
+            .css-tj5bde-Svg {
                 display: inline-block;
                 fill: currentColor;
                 line-height: 1;
@@ -767,7 +764,7 @@
                 left: 50%;
                 top: 50%;
                 transform: translate(-50%, -50%);
-            }*/
+            }
 
             .css-319lph-ValueContainer {
                 height: 42px !important;
@@ -845,7 +842,7 @@
                 line-height: 20px !important;
                 display: block !important;
                 background-color: #fff !important;
-
+ 
                 @media screen and (max-width:1440px) {
                     font-size: 13px !important;
                     line-height: 16px !important;
@@ -863,34 +860,18 @@
             .css-9gakcf-option {
                 background: #7FB541 !important;
                 color: #fff !important;
-            }
+            }*/
 
-            input[type="text"] {
-                font-size: 1rem;
-                font-weight: 400;
-                height: 48px;
+            input[type="text"] {                                
+                height: 46px;
                 color: #707070;
-                border-radius: 8px;
-                -webkit-border-radius: 8px;
-                -moz-border-radius: 8px;
+                border-radius: 4px;
+                -webkit-border-radius: 4px;
+                -moz-border-radius: 4px;               
 
-                @media screen and (max-width:1600px) {
-                    font-size: 0.85rem !important;
-                }
-
-                @media screen and (max-width:1440px) {
-                    font-size: 0.85rem !important;
-                    height: 44px;
+                @media screen and (max-width:1440px) {                    
                     padding: 5px 10px;
-                }
-
-                @media screen and (max-width:1366px) {
-                    font-size: 0.8rem !important;
-                }
-
-                @media screen and (max-width:1280px) {
-                    font-size: 0.7.5rem !important;
-                }
+                }                            
 
                 &:last-child {
                     margin-right: 0px;
@@ -1756,13 +1737,13 @@
                             width:200px;
                         }                        
                         @media screen and (max-width:1440px) {
-                            width: 180px;
+                            width: 140px;
                         }
                         @media screen and (max-width:1366px) {
-                            width: 170px;
+                            width: 120px;
                         }
                         @media screen and (max-width:1280px) {
-                            width: 150px;
+                            width: 110px;
                         } 
                         @media screen and (max-width:1023px) {
                             width: 230px;
@@ -1852,18 +1833,15 @@
                         }                    
                     }
                     &.header-assignedTo{
-                        width:250px;
-                        @media screen and (max-width:1680px) {
-                            width:220px;
-                        }                        
+                        width:180px;                                            
                         @media screen and (max-width:1440px) {
-                            width:200px;
+                            width:170px;
                         }
                         @media screen and (max-width:1366px) {
-                            width: 190px;
+                            width: 160px;
                         }
                         @media screen and (max-width:1280px) {
-                            width: 170px;
+                            width: 150px;
                         }   
                         @media screen and (max-width:1023px) {
                             width: 250px;
