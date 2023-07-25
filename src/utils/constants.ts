@@ -64,6 +64,7 @@ export const PATH_TITLE_MAP: Record<string, string> = {
   '/plants': 'Plants Dashboard',
   '/additives': 'Additives Dashboard',
   '/users': 'Users Dashoard',
+  '/reports': 'Reports',
 };
 export const TASK_STATUS_LIST = [
   {
