@@ -67,7 +67,7 @@ const PlantWrapper = () => {
           dispatch(getPlantSubPartsLookUp());
           dispatch(getSourceLookUp());
           dispatch(getPlantFormsLookUp());
-          dispatch(getLabVidationLookUp());
+          dispatch(getLabVidationLookUp(plantId));
           dispatch(getGeoAreaLookUp());
         })
       );
