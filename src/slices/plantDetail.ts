@@ -1060,8 +1060,8 @@ export const getLatestSampleId =
     }
   };
 
-export const getLabVidationLookUp = () => async (dispatch: AppDispatch) => {
-  const response = await PlantDetailService.getLabVidationLookUp();
+export const getLabVidationLookUp = (plantId: number) => async (dispatch: AppDispatch) => {
+  const response = await PlantDetailService.getLabVidationLookUp(plantId);
   if (!response.status) {
     dispatch(getLabSamplesLookUpFailed(response.message));
   } else {

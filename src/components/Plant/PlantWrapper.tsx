@@ -67,7 +67,7 @@ const PlantWrapper = () => {
           dispatch(getPlantSubPartsLookUp());
           dispatch(getSourceLookUp());
           dispatch(getPlantFormsLookUp());
-          dispatch(getLabVidationLookUp());
+          dispatch(getLabVidationLookUp(plantId));
           dispatch(getGeoAreaLookUp());
         })
       );
@@ -167,32 +167,6 @@ const PlantWrapper = () => {
                 <li>{plantName}</li>
               </ul>
               <div className="rightPanel">
-                <div className="radioBtn-Type">
-                  <div className="radio">
-                    <p>
-                      <input
-                        type="radio"
-                        name="isOriginal"
-                        id="isOriginal-1"
-                        value="1"
-                        onChange={() => handleIsOriginal('1')}
-                        checked={currentIsOriginal == '1'}
-                      />
-                      <label htmlFor="isOriginal-1">Original</label>
-                    </p>
-                    <p>
-                      <input
-                        type="radio"
-                        name="isOriginal"
-                        id="isOriginal-2"
-                        value="0"
-                        onChange={() => handleIsOriginal('0')}
-                        checked={currentIsOriginal == '0'}
-                      />
-                      <label htmlFor="isOriginal-2">Duplicate</label>
-                    </p>
-                  </div>
-                </div>
                 <ul className="action-btn">
                   <li>
                     {plantCurrentStatus != TASK_STATUS.Rework_Pending &&
@@ -232,17 +206,6 @@ const PlantWrapper = () => {
                       </button>
                     )}
                   </li>
-                  {plantsData.otherPlants && plantsData.otherPlants.length > 0 && (
-                    <li>
-                      <button
-                        className="btn btnNormal active"
-                        onClick={handleShowMorePlants}
-                      >
-                        {' '}
-                        Show More Plants
-                      </button>
-                    </li>
-                  )}
                 </ul>
               </div>
             </div>

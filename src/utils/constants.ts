@@ -64,6 +64,7 @@ export const PATH_TITLE_MAP: Record<string, string> = {
   '/plants': 'Plants Dashboard',
   '/additives': 'Additives Dashboard',
   '/users': 'Users Dashoard',
+  '/reports': 'Reports',
 };
 export const TASK_STATUS_LIST = [
   {
@@ -751,10 +752,6 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
     },
   ],
   gridHeaderMap: {
-    replacementId: {
-      label: 'Replacement ID',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
     replacementType: {
       label: 'Replacement Type',
       columnType: GRID_COLUMN_TYPE.TEXT,
@@ -779,23 +776,17 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
       label: 'Preparation',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    comment: {
-      label: 'Comment',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
     status: {
       label: 'Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
   },
   headerKeyList: [
-    'replacementId',
     'replacementType',
     'plantName',
     'plantPart',
     'plantForm',
     'preparation',
-    'comment',
     'status',
   ],
 };
