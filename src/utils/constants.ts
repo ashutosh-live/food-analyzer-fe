@@ -618,6 +618,16 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       type: GRID_FILTER_TYPE.SELECT,
       role: [ROLES.admin, ROLES.supervisor],
     },
+    {
+      id: 'isAnimalBased',
+      label: 'Is Animal Based',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'isUltraprocessed',
+      label: 'Is Ultra Processed',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
   ],
   gridHeaderMap: {
     additiveName: {
