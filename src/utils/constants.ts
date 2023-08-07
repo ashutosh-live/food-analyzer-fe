@@ -37,6 +37,7 @@ export const ROLES = {
   qa: 'qa',
   foodScientist: 'food scientist',
   user: 'user',
+  reporting: 'reporting',
 };
 export const RECORD_NOT_FOUND = 'Record not found';
 export const TASK_STATUS = {
@@ -60,6 +61,7 @@ export const TASK_REWORK_PERMISSION = [ROLES.admin, ROLES.supervisor];
 export const PLANT_LOG_PERMISSION = [ROLES.admin, ROLES.supervisor];
 export const ADDITIVE_LOG_PERMISSION = [ROLES.admin, ROLES.supervisor];
 export const ADMIN_ROUTE_PERMISSION = [ROLES.admin];
+export const REPORT_ROUTE_PERMISSION = [ROLES.admin, ROLES.reporting];
 export const PATH_TITLE_MAP: Record<string, string> = {
   '/plants': 'Plants Dashboard',
   '/additives': 'Additives Dashboard',
