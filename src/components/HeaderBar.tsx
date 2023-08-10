@@ -6,9 +6,11 @@ import { useAppSelector, useAppDispatch } from '../hooks';
 import { logout } from '../slices/auth';
 import { SERVICE_STATUS, IMAGE_CATEGORY } from '../utils/types';
 import { checkPermission } from '../utils/common';
-import { ADMIN_ROUTE_PERMISSION } from '../utils/constants';
+import {
+  ADMIN_ROUTE_PERMISSION,
+  REPORT_ROUTE_PERMISSION,
+} from '../utils/constants';
 import { hotjar } from 'react-hotjar';
-import { useEffect } from 'react';
 
 const HeaderBar = () => {
   const location = useLocation();
@@ -51,13 +53,15 @@ const HeaderBar = () => {
                   >
                     <Link to="/additives">Additives</Link>
                   </li>
-                  <li
-                    className={`list-item ${
-                      location.pathname.includes('/reports') ? 'active' : ''
-                    }`}
-                  >
-                    <Link to="/reports">Reports</Link>
-                  </li>
+                  {checkPermission(REPORT_ROUTE_PERMISSION, authRoles) && (
+                    <li
+                      className={`list-item ${
+                        location.pathname.includes('/reports') ? 'active' : ''
+                      }`}
+                    >
+                      <Link to="/reports">Reports</Link>
+                    </li>
+                  )}
                   {checkPermission(ADMIN_ROUTE_PERMISSION, authRoles) && (
                     <li
                       className={`list-item ${
