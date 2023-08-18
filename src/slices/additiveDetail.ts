@@ -589,7 +589,7 @@ export const addReplacement =
     productCategory: LookUp[],
     comment: string,
     status: number | string,
-    replacementType: number,
+    replacementType: number | string,
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
