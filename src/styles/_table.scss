@@ -3356,7 +3356,13 @@
 #additive-replacement-data-grid{
     .table-wrapper {
         .table-formating {                
-            thead th, tbody td{                
+            thead th, tbody td{  
+                div {                                            
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    padding-right: 15px;                                                
+                }              
                 &:nth-child(1) {                        
                     text-align: left;
                     width:150px;
@@ -3413,6 +3419,26 @@
                     }
                     @media screen and (max-width:1280px){
                         width:100px;
+                    }
+                    div {
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        padding-right: 15px;
+                        width:190px;
+                        @media screen and (max-width:1680px){
+                            width:140px;
+                        }
+                        @media screen and (max-width:1600px){
+                            width:110px;
+                        }
+                        @media screen and (max-width:1366px){
+                            width:90px;
+                            padding-right: 10px;
+                        }
+                        @media screen and (max-width:1280px){
+                            width:90px;
+                        }
                     }
                 }
                 &:nth-child(6) {                        
@@ -3500,7 +3526,13 @@
 #additive-replacement-suggestion-grid{
     .table-wrapper {
         .table-formating {                
-            thead th, tbody td{                
+            thead th, tbody td{   
+                div {                                            
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    padding-right: 15px;                                                
+                }             
                 &:nth-child(1) {                        
                     text-align: left;
                     width:150px;
@@ -3587,7 +3619,13 @@
 #additive-replacement-groups-grid{
     .table-wrapper {
         .table-formating {                
-            thead th, tbody td{                
+            thead th, tbody td{   
+                div {                                            
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    padding-right: 15px;                                                
+                }             
                 &:nth-child(1) {                        
                     text-align: left;
                     width:150px;
