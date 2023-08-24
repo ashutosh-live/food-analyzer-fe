@@ -22,8 +22,8 @@ export const RESEARCH_PENDING_TO_QUALITY_REVIEW_PENDING_GRID_SETTINGS: GridSetti
         label: 'User',
         columnType: GRID_COLUMN_TYPE.TEXT,
       },
-      additiveName: {
-        label: 'Additive Name',
+      additive: {
+        label: 'Additive',
         columnType: GRID_COLUMN_TYPE.TEXT,
       },
       foodCategory: {
@@ -46,7 +46,7 @@ export const RESEARCH_PENDING_TO_QUALITY_REVIEW_PENDING_GRID_SETTINGS: GridSetti
     headerKeyList: [
       'reportingDate',
       'user',
-      'additiveName',
+      'additive',
       'foodCategory',
       'functionality',
       'primartReplacementCount',
@@ -66,8 +66,8 @@ export const QUALITY_REVIEW_TO_REWORK_PENDING_GRID_SETTINGS: GridSettings = {
       label: 'Reviewer',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    additiveName: {
-      label: 'Additive Name',
+    additive: {
+      label: 'Additive',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     foodCategory: {
@@ -86,7 +86,7 @@ export const QUALITY_REVIEW_TO_REWORK_PENDING_GRID_SETTINGS: GridSettings = {
   headerKeyList: [
     'reportingDate',
     'reviewer',
-    'additiveName',
+    'additive',
     'foodCategory',
     'functionality',
     'reviewStatus',
@@ -105,7 +105,7 @@ export const REWORK_PENDING_TO_QUALITY_REVIEW_GRID_SETTINGS: GridSettings = {
       label: 'Researcher',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    additiveName: {
+    additive: {
       label: 'Additive',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
@@ -125,7 +125,7 @@ export const REWORK_PENDING_TO_QUALITY_REVIEW_GRID_SETTINGS: GridSettings = {
   headerKeyList: [
     'reportingDate',
     'researcher',
-    'additiveName',
+    'additive',
     'foodCategory',
     'functionality',
     'reworkStatus',
