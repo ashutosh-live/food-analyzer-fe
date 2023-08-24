@@ -23,8 +23,6 @@ import {
   ENERGY_DRINK_REPORT,
   FORMULATION_REPORT,
   LOG_REPORT,
-  QUALITY_REVIEW_PENDING_TO_RESEARCH_PENDING,
-  QUALITY_REVIEW_PENDING_TO_RESEARCH_PENDING_GRID_SETTINGS,
   QUALITY_REVIEW_TO_REWORK_PENDING,
   QUALITY_REVIEW_TO_REWORK_PENDING_GRID_SETTINGS,
   RESEARCH_PENDING_TO_QUALITY_REVIEW_PENDING,
@@ -65,7 +63,6 @@ const ReportsDashboard = () => {
 
   const handleSelectChange = (selectedOption: LookUp) => {
     dispatch(setReportGridData());
-    console.log(selectedOption.value.toString);
     setReportTypeFilters({
       ...reportTypeFilters,
       ['reportType']: selectedOption.value.toString(),
