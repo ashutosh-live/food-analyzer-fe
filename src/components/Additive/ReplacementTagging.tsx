@@ -105,15 +105,19 @@ const ReplacementTagging = ({
     setComment(comment);
   };
   const handleLocalDoneModal = () => {
+    console.log(selectedFoodCategory);
+    console.log(selectedProductCategory);
     selectedFoodCategory &&
       selectedFoodCategory?.length > 0 &&
       selectedProductCategory &&
       selectedProductCategory?.length > 0 &&
       handleDoneModal;
 
-    !selectedFoodCategory &&
+    (!selectedFoodCategory ||
+      (selectedFoodCategory && selectedFoodCategory.length == 0)) &&
       setFoodCategoryError('Please select the food category');
-    !selectedProductCategory &&
+    (!selectedProductCategory ||
+      (selectedProductCategory && selectedProductCategory.length == 0)) &&
       setProductCategoryError('Please select the product category');
   };
 
