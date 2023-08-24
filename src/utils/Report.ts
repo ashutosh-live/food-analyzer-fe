@@ -2,6 +2,135 @@ import { GRID_COLUMN_TYPE, GridSettings } from './types';
 export const LOG_REPORT = 'logReport';
 export const ENERGY_DRINK_REPORT = 'energyDrink';
 export const FORMULATION_REPORT = 'formulationReport';
+export const QUALITY_REVIEW_TO_REWORK_PENDING =
+  'quality-review-to-rework-pending';
+export const REWORK_PENDING_TO_QUALITY_REVIEW =
+  'rework-pending-to-quality-review';
+export const RESEARCH_PENDING_TO_QUALITY_REVIEW_PENDING =
+  'research-pending-to-quality-review-pending';
+
+export const RESEARCH_PENDING_TO_QUALITY_REVIEW_PENDING_GRID_SETTINGS: GridSettings =
+  {
+    dataGridID: 'research-pending-to-quality-review-pending-data-grid',
+    dataGridClass: 'weekly-energy-drink-report-data-grid',
+    gridHeaderMap: {
+      reportingDate: {
+        label: 'Reporting Date',
+        columnType: GRID_COLUMN_TYPE.TEXT,
+      },
+      user: {
+        label: 'User',
+        columnType: GRID_COLUMN_TYPE.TEXT,
+      },
+      additive: {
+        label: 'Additive',
+        columnType: GRID_COLUMN_TYPE.TEXT,
+      },
+      foodCategory: {
+        label: 'Food Category',
+        columnType: GRID_COLUMN_TYPE.TEXT,
+      },
+      functionality: {
+        label: 'Functionality',
+        columnType: GRID_COLUMN_TYPE.TEXT,
+      },
+      primaryReplacementCount: {
+        label: 'Primary Replacement Count',
+        columnType: GRID_COLUMN_TYPE.TEXT,
+      },
+      secondaryReplacementCount: {
+        label: 'Secondary Replacement Count',
+        columnType: GRID_COLUMN_TYPE.TEXT,
+      },
+    },
+    headerKeyList: [
+      'reportingDate',
+      'user',
+      'additive',
+      'foodCategory',
+      'functionality',
+      'primaryReplacementCount',
+      'secondaryReplacementCount',
+    ],
+  };
+
+export const QUALITY_REVIEW_TO_REWORK_PENDING_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'quality-review-to-rework-pending-data-grid',
+  dataGridClass: 'weekly-energy-drink-report-data-grid',
+  gridHeaderMap: {
+    reportingDate: {
+      label: 'Reporting Date',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    reviewer: {
+      label: 'Reviewer',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    additive: {
+      label: 'Additive',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    foodCategory: {
+      label: 'Food Category',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    functionality: {
+      label: 'Functionality',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    reviewStatus: {
+      label: 'Review Status',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+  },
+  headerKeyList: [
+    'reportingDate',
+    'reviewer',
+    'additive',
+    'foodCategory',
+    'functionality',
+    'reviewStatus',
+  ],
+};
+
+export const REWORK_PENDING_TO_QUALITY_REVIEW_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'rework-pending-to-quality-review-data-grid',
+  dataGridClass: 'weekly-energy-drink-report-data-grid',
+  gridHeaderMap: {
+    reportingDate: {
+      label: 'Reporting Date',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    researcher: {
+      label: 'Researcher',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    additive: {
+      label: 'Additive',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    foodCategory: {
+      label: 'Food Category',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    functionality: {
+      label: 'Functionality',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    reworkStatus: {
+      label: 'Rework Status',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+  },
+  headerKeyList: [
+    'reportingDate',
+    'researcher',
+    'additive',
+    'foodCategory',
+    'functionality',
+    'reworkStatus',
+  ],
+};
 export const DAILY_REPORT_GRID_SETTINGS: GridSettings = {
   dataGridID: 'daily-report-data-grid',
   dataGridClass: 'daily-report-data-grid',

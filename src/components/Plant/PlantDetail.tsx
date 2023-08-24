@@ -164,22 +164,23 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
                   max={5}
                   accept="image/*"
                 />
-                {plantsImages && plantsImages.length < PLANT_REQUIRED_IMAGES && (
-                  <label className="addBtn" htmlFor="formFile">
-                    <ImageLoader
-                      className="imgFirst img-fluid"
-                      name="plus.svg"
-                      alt=""
-                      title=""
-                    />
-                    <ImageLoader
-                      className="imghover img-fluid"
-                      name="plus-green.svg"
-                      alt=""
-                      title=""
-                    />
-                  </label>
-                )}
+                {plantsImages &&
+                  plantsImages.length < PLANT_REQUIRED_IMAGES && (
+                    <label className="addBtn" htmlFor="formFile">
+                      <ImageLoader
+                        className="imgFirst img-fluid"
+                        name="plus.svg"
+                        alt=""
+                        title=""
+                      />
+                      <ImageLoader
+                        className="imghover img-fluid"
+                        name="plus-green.svg"
+                        alt=""
+                        title=""
+                      />
+                    </label>
+                  )}
                 <div className="plants-bigPhoto">
                   {plantsImages && plantsImages?.length > 0 ? (
                     <Carousel

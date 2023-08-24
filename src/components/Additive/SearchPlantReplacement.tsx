@@ -101,7 +101,13 @@ const SearchPlantReplacement = ({
     }
   };
   const saveAdditivePlantReplacement = () => {
-    if (additiveId && plantFunctionalityId && extractionID) {
+    if (
+      additiveId &&
+      plantFunctionalityId &&
+      extractionID &&
+      selectedFoodCategory.length > 0 &&
+      selectedProductCategory.length > 0
+    ) {
       dispatch(
         addReplacement(
           additiveId,

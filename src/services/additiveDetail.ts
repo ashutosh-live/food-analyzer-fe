@@ -121,7 +121,7 @@ export const addReplacements = (
   productCategory: LookUp[],
   comment: string,
   status: string | number,
-  replacementType: number
+  replacementType: number | string
 ) =>
   fetcher(`/additives/add-replacements`, {
     method: 'POST',
