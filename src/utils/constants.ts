@@ -737,9 +737,8 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
   dataGridClass: 'additive-replacement-data-grid',
   limit: 50,
   stylesMap: {
-    currentStatus_Completed: 'btn-complete',
-    currentStatus_Pending: 'btn-pending',
-    currentStatus_Unassigned: 'btn-unassigned',
+    replacementType_primary: 'btn-complete',
+    replacementType_secondary: 'btn-pending',
   },
   filterList: [
     {
@@ -792,6 +791,10 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
       label: 'Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    comment: {
+      label: 'Comment',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
   },
   headerKeyList: [
     'replacementType',
@@ -800,6 +803,7 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
     'plantForm',
     'preparation',
     'status',
+    'comment',
   ],
 };
 
