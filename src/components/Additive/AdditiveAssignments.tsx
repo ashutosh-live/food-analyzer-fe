@@ -2,27 +2,79 @@ import { useEffect, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import {
   getAdditiveAssignmentData,
+  getAdditivesAssignmentFilters,
   updateWorkStatusForAssignment,
 } from '../../slices/additiveDetail';
-import { ADDITIVE_ASSIGNMENTS } from '../../utils/constants';
-import DataGrid from '../DataGrid';
+import {
+  ADDITIVE_ASSIGNMENTS,
+} from '../../utils/constants';
+import DataGrid, { computeFilters } from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
-import { GridRow, WorkStatusData } from '../../utils/types';
+import {
+  GRID_FILTER_TYPE,
+  GridRow,
+  SORT_ORDER,
+  WorkStatusData,
+} from '../../utils/types';
 import AdditiveAssignmentStatus from './AdditiveAssignmentStatus';
 interface AdditiveAssignmentsProp {
   additiveId: number;
 }
+const getGridFilterSelection = ({
+  page = 1,
+  sortKey = null,
+  sortOrder = SORT_ORDER.NONE,
+  searchString = '',
+  selectedFilters = {},
+  searchColumnList = computeFilters(ADDITIVE_ASSIGNMENTS.filterList)
+    .searchColumnList,
+}) => {
+  const filters = {
+    page,
+    ...(ADDITIVE_ASSIGNMENTS.limit
+      ? { limit: ADDITIVE_ASSIGNMENTS.limit }
+      : {}),
+    ...(sortKey ? { sortKey, sortOrder } : {}),
+    ...(searchString !== ''
+      ? {
+          searchColumnList: searchColumnList.map(({ id }) => id),
+          searchString,
+        }
+      : {}),
+    ...Object.keys(selectedFilters).reduce((acc, filterKey) => {
+      const { type: filterType, value: filterVal } = selectedFilters[filterKey];
+      if (filterType === GRID_FILTER_TYPE.SELECT) {
+        return filterVal ? { ...acc, [filterKey]: filterVal.value } : acc;
+      }
+      return filterVal.start && filterVal.end
+        ? {
+            ...acc,
+            [filterKey]: `${filterVal.start}-${filterVal.end}`,
+          }
+        : acc;
+    }, {}),
+  };
+  return filters;
+};
 const AdditiveAssignments = ({ additiveId }: AdditiveAssignmentsProp) => {
   const dispatch = useAppDispatch();
-  const additiveAssignments = useAppSelector(
-    (state) => state.additiveDetail.additiveAssignments
-  );
+  const { additiveAssignments, additiveAssignmentFilterOptions } =
+    useAppSelector((state) => state.additiveDetail);
   const [showAdditiveStatus, setShowAdditiveStatus] = useState(false);
   const [additiveAssignmentId, setAdditiveAssignmentId] = useState<number>(0);
   const [workStatusData, setWorkStatusData] = useState<WorkStatusData>({});
-
+  const dataGridSelections =
+    useAppSelector(
+      (state) => state.dataGrid[ADDITIVE_ASSIGNMENTS.dataGridID]
+    ) || {};
   useEffect(() => {
-    dispatch(getAdditiveAssignmentData(additiveId));
+    dispatch(
+      getAdditiveAssignmentData(
+        additiveId,
+        getGridFilterSelection(dataGridSelections)
+      )
+    );
+    dispatch(getAdditivesAssignmentFilters());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);
 
@@ -52,10 +104,17 @@ const AdditiveAssignments = ({ additiveId }: AdditiveAssignmentsProp) => {
         additiveAssignmentId,
         workStatusData,
         () => {
-          dispatch(getAdditiveAssignmentData(additiveId));
+          dispatch(
+            getAdditiveAssignmentData(additiveId, getGridFilterSelection(val))
+          );
           setShowAdditiveStatus(false);
         }
       )
+    );
+  };
+  const handleGridAttrChange = (val) => {
+    dispatch(
+      getAdditiveAssignmentData(additiveId, getGridFilterSelection(val))
     );
   };
   return (
@@ -74,6 +133,8 @@ const AdditiveAssignments = ({ additiveId }: AdditiveAssignmentsProp) => {
         gridData={{
           ...additiveAssignments,
         }}
+        filterOptionsMap={additiveAssignmentFilterOptions}
+        onAttrChange={handleGridAttrChange}
         customColumns={{
           assignedTo: UserDateCell,
           lastUpdatedBy: UserDateCell,
