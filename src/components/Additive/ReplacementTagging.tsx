@@ -164,7 +164,9 @@ const ReplacementTagging = ({
                 </div>
               </li>
               <li>
-                <label htmlFor="productCategory">Product Category</label>
+                <label htmlFor="productCategory">
+                  Product Category<span>*</span>
+                </label>
                 <Select
                   name="productCategory"
                   isMulti
@@ -177,7 +179,9 @@ const ReplacementTagging = ({
                 <p className="error">{productCategoryError}</p>
               </li>
               <li>
-                <label htmlFor="foodCategory">Food Category</label>
+                <label htmlFor="foodCategory">
+                  Food Category<span>*</span>
+                </label>
                 <Select
                   name="foodCategory"
                   isMulti
