@@ -1207,6 +1207,11 @@ export const ADDITIVE_ASSIGNMENTS: GridSettings = {
       type: GRID_FILTER_TYPE.SELECT,
     },
     {
+      id: 'status',
+      label: 'Status',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
       id: 'workStatus',
       label: 'Current Status',
       type: GRID_FILTER_TYPE.SELECT,
