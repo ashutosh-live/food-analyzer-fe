@@ -174,7 +174,7 @@ const ReplacementTagging = ({
                   }
                   value={selectedProductCategory}
                 />
-                <p>{productCategoryError}</p>
+                <p className="error">{productCategoryError}</p>
               </li>
               <li>
                 <label htmlFor="foodCategory">Food Category</label>
@@ -187,7 +187,7 @@ const ReplacementTagging = ({
                   }
                   value={selectedFoodCategory}
                 />
-                <p>{foodCategoryError}</p>
+                <p className="error">{foodCategoryError}</p>
               </li>
               <li>
                 <label htmlFor="comment">Comments</label>
