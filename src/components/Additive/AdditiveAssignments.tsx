@@ -117,16 +117,18 @@ const AdditiveAssignments = ({ additiveId }: AdditiveAssignmentsProp) => {
   };
   return (
     <>
-      <div className="showHideSection">
+      {/* <div className="showHideSection">
         <div className="small-title">
           <h2>Additive Assignments</h2>
         </div>
-      </div>
+      </div> */}
 
       <DataGrid
         dataGridSettings={{
           ...ADDITIVE_ASSIGNMENTS,
-          showResult: false,
+          showResult: true,
+          showTitle: true,
+          title: `Additive Assignments`,
         }}
         gridData={{
           ...additiveAssignments,
