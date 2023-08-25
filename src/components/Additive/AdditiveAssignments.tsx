@@ -5,9 +5,7 @@ import {
   getAdditivesAssignmentFilters,
   updateWorkStatusForAssignment,
 } from '../../slices/additiveDetail';
-import {
-  ADDITIVE_ASSIGNMENTS,
-} from '../../utils/constants';
+import { ADDITIVE_ASSIGNMENTS } from '../../utils/constants';
 import DataGrid, { computeFilters } from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
 import {

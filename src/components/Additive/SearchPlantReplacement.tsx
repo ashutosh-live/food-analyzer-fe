@@ -87,7 +87,6 @@ const SearchPlantReplacement = ({
     setShowReplacementTagging(false);
     setSelectedProductCategory([]);
     setSelectedFoodCategory([]);
-    saveAdditivePlantReplacement();
   };
   const handleDoneModal = () => {
     setShowReplacementTagging(false);
