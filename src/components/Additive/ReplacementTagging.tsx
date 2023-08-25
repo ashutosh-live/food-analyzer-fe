@@ -86,18 +86,17 @@ const ReplacementTagging = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveReplacementId]);
 
-  const handleSelectChange = (
-    selectID: string,
-    selectedOption: { value: number; label: string }
-  ) => {
+  const handleSelectChange = (selectID: string, selectedOption: any) => {
     if (selectID === 'foodCategory') {
       setSelectedFoodCategory(selectedOption);
       setFoodCategoryError('');
     }
+
     if (selectID === 'productCategory') {
       setSelectedProductCategory(selectedOption);
       setProductCategoryError('');
     }
+
     selectID === 'status' && setStatus(selectedOption.value);
     selectID === 'replacementType' && setReplacementType(selectedOption.value);
   };
@@ -105,8 +104,8 @@ const ReplacementTagging = ({
     setComment(comment);
   };
   const handleLocalDoneModal = () => {
-    console.log(selectedFoodCategory);
-    console.log(selectedProductCategory);
+    console.log('selectedFoodCategory', selectedFoodCategory);
+    console.log('selectedProductCategory', selectedProductCategory);
     selectedFoodCategory &&
       selectedFoodCategory?.length > 0 &&
       selectedProductCategory &&
