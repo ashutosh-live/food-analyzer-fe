@@ -144,6 +144,7 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
   const handleDoneModal = () => {
     (async () => {
       dispatch(showOverlay());
+      console.log(selectedFoodCategory);
       await dispatch(
         updateReplacementTags(
           additiveId,
