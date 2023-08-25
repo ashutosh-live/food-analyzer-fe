@@ -111,7 +111,7 @@ const ReplacementTagging = ({
       selectedFoodCategory?.length > 0 &&
       selectedProductCategory &&
       selectedProductCategory?.length > 0 &&
-      handleDoneModal;
+      handleDoneModal();
 
     (!selectedFoodCategory ||
       (selectedFoodCategory && selectedFoodCategory.length == 0)) &&
