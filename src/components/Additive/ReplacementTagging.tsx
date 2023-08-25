@@ -17,7 +17,7 @@ interface ReplacementTaggingProp {
   productCategoryLookUp: LookUp[];
   foodCategoryLookUp: LookUp[];
   handleCancel?: VoidFunction;
-  handleDoneModal?: VoidFunction;
+  handleDoneModal?: () => void;
   setSelectedFoodCategory: (inputText: LookUp[]) => void;
   setSelectedProductCategory: (inputText: LookUp[]) => void;
   selectedProductCategory?: LookUp[];
@@ -104,20 +104,22 @@ const ReplacementTagging = ({
     setComment(comment);
   };
   const handleLocalDoneModal = () => {
-    console.log('selectedFoodCategory', selectedFoodCategory);
-    console.log('selectedProductCategory', selectedProductCategory);
-    selectedFoodCategory &&
+    if (
+      selectedFoodCategory &&
       selectedFoodCategory?.length > 0 &&
       selectedProductCategory &&
-      selectedProductCategory?.length > 0 &&
-      handleDoneModal;
-
-    (!selectedFoodCategory ||
-      (selectedFoodCategory && selectedFoodCategory.length == 0)) &&
-      setFoodCategoryError('Please select the food category');
-    (!selectedProductCategory ||
-      (selectedProductCategory && selectedProductCategory.length == 0)) &&
-      setProductCategoryError('Please select the product category');
+      selectedProductCategory?.length > 0
+    ) {
+      console.log('I am here');
+      handleDoneModal();
+    } else {
+      (!selectedFoodCategory ||
+        (selectedFoodCategory && selectedFoodCategory.length == 0)) &&
+        setFoodCategoryError('Please select the food category');
+      (!selectedProductCategory ||
+        (selectedProductCategory && selectedProductCategory.length == 0)) &&
+        setProductCategoryError('Please select the product category');
+    }
   };
 
   return (
