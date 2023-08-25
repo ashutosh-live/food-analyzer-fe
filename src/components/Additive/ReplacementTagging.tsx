@@ -17,7 +17,7 @@ interface ReplacementTaggingProp {
   productCategoryLookUp: LookUp[];
   foodCategoryLookUp: LookUp[];
   handleCancel?: VoidFunction;
-  handleDoneModal?: () => void;
+  handleDoneModal: () => void;
   setSelectedFoodCategory: (inputText: LookUp[]) => void;
   setSelectedProductCategory: (inputText: LookUp[]) => void;
   selectedProductCategory?: LookUp[];
@@ -110,7 +110,6 @@ const ReplacementTagging = ({
       selectedProductCategory &&
       selectedProductCategory?.length > 0
     ) {
-      console.log('I am here');
       handleDoneModal();
     } else {
       (!selectedFoodCategory ||
