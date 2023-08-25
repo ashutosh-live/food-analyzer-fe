@@ -1189,7 +1189,7 @@ export const BULK_EXT_ALLOWED = [
 
 export const ADDITIVE_ASSIGNMENTS: GridSettings = {
   dataGridID: 'additive-assignment-data-grid',
-  dataGridClass: 'plant-dashboard-data-grid',
+  dataGridClass: 'additive-assignment-data-grid',
   stylesMap: {
     workStatus_completed: 'btn-complete',
     workStatus_researchpending: 'research-pending',
