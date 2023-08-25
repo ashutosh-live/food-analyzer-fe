@@ -37,6 +37,7 @@ export const ROLES = {
   qa: 'qa',
   foodScientist: 'food scientist',
   user: 'user',
+  reporting: 'reporting',
 };
 export const RECORD_NOT_FOUND = 'Record not found';
 export const TASK_STATUS = {
@@ -60,6 +61,7 @@ export const TASK_REWORK_PERMISSION = [ROLES.admin, ROLES.supervisor];
 export const PLANT_LOG_PERMISSION = [ROLES.admin, ROLES.supervisor];
 export const ADDITIVE_LOG_PERMISSION = [ROLES.admin, ROLES.supervisor];
 export const ADMIN_ROUTE_PERMISSION = [ROLES.admin];
+export const REPORT_ROUTE_PERMISSION = [ROLES.admin, ROLES.reporting];
 export const PATH_TITLE_MAP: Record<string, string> = {
   '/plants': 'Plants Dashboard',
   '/additives': 'Additives Dashboard',
@@ -618,6 +620,16 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       type: GRID_FILTER_TYPE.SELECT,
       role: [ROLES.admin, ROLES.supervisor],
     },
+    {
+      id: 'isAnimalBased',
+      label: 'Is Animal Based',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'isUltraprocessed',
+      label: 'Is Ultra Processed',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
   ],
   gridHeaderMap: {
     additiveName: {
@@ -725,9 +737,8 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
   dataGridClass: 'additive-replacement-data-grid',
   limit: 50,
   stylesMap: {
-    currentStatus_Completed: 'btn-complete',
-    currentStatus_Pending: 'btn-pending',
-    currentStatus_Unassigned: 'btn-unassigned',
+    replacementType_primary: 'btn-complete',
+    replacementType_secondary: 'btn-pending',
   },
   filterList: [
     {
@@ -780,6 +791,10 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
       label: 'Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    comment: {
+      label: 'Comment',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
   },
   headerKeyList: [
     'replacementType',
@@ -788,6 +803,7 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
     'plantForm',
     'preparation',
     'status',
+    'comment',
   ],
 };
 

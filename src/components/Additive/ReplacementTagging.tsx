@@ -2,7 +2,7 @@ import Select from 'react-select';
 import { Button, Modal } from 'react-bootstrap';
 import { LookUp } from '../../utils/types';
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { getAdditiveReplacementTags } from '../../slices/additiveDetail';
 import Overlay from '../Overlay';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
@@ -50,6 +50,8 @@ const ReplacementTagging = ({
   const { productCategoryLookUp, foodCategoryLookUp } = useAppSelector(
     (state) => state.additiveDetail
   );
+  const [foodCategoryError, setFoodCategoryError] = useState('');
+  const [productCategoryError, setProductCategoryError] = useState('');
 
   const dispatch = useAppDispatch();
   useEffect(() => {
@@ -88,14 +90,35 @@ const ReplacementTagging = ({
     selectID: string,
     selectedOption: { value: number; label: string }
   ) => {
-    selectID === 'foodCategory' && setSelectedFoodCategory(selectedOption);
-    selectID === 'productCategory' &&
+    if (selectID === 'foodCategory') {
+      setSelectedFoodCategory(selectedOption);
+      setFoodCategoryError('');
+    }
+    if (selectID === 'productCategory') {
       setSelectedProductCategory(selectedOption);
+      setProductCategoryError('');
+    }
     selectID === 'status' && setStatus(selectedOption.value);
     selectID === 'replacementType' && setReplacementType(selectedOption.value);
   };
   const onChange = (comment: string) => {
     setComment(comment);
+  };
+  const handleLocalDoneModal = () => {
+    console.log(selectedFoodCategory);
+    console.log(selectedProductCategory);
+    selectedFoodCategory &&
+      selectedFoodCategory?.length > 0 &&
+      selectedProductCategory &&
+      selectedProductCategory?.length > 0 &&
+      handleDoneModal;
+
+    (!selectedFoodCategory ||
+      (selectedFoodCategory && selectedFoodCategory.length == 0)) &&
+      setFoodCategoryError('Please select the food category');
+    (!selectedProductCategory ||
+      (selectedProductCategory && selectedProductCategory.length == 0)) &&
+      setProductCategoryError('Please select the product category');
   };
 
   return (
@@ -113,32 +136,32 @@ const ReplacementTagging = ({
           <div className="replacementTagging-container">
             <ul className="replacementTagging-list">
               <li>
-                  <div className="mergeCol">
-                    <label htmlFor="status">Status</label>
-                    <Select
-                      name="status"
-                      options={PRIOR_REPLACEMENT_STATUS_LIST}
-                      onChange={(selectedOption) =>
-                        handleSelectChange('status', selectedOption)
-                      }
-                      value={PRIOR_REPLACEMENT_STATUS_LIST.find(
-                        (obj) => obj.value == status
-                      )}
-                    />
-                  </div>  
-                  <div className="mergeCol">
-                    <label htmlFor="replacementType">Replacement Type</label>
-                    <Select
-                      name="replacementType"
-                      options={PRIOR_REPLACEMENT_TYPE_LIST}
-                      onChange={(selectedOption) =>
-                        handleSelectChange('replacementType', selectedOption)
-                      }
-                      value={PRIOR_REPLACEMENT_TYPE_LIST.find(
-                        (obj) => obj.value == replacementType
-                      )}
-                    />  
-                  </div>
+                <div className="mergeCol">
+                  <label htmlFor="status">Status</label>
+                  <Select
+                    name="status"
+                    options={PRIOR_REPLACEMENT_STATUS_LIST}
+                    onChange={(selectedOption) =>
+                      handleSelectChange('status', selectedOption)
+                    }
+                    value={PRIOR_REPLACEMENT_STATUS_LIST.find(
+                      (obj) => obj.value == status
+                    )}
+                  />
+                </div>
+                <div className="mergeCol">
+                  <label htmlFor="replacementType">Replacement Type</label>
+                  <Select
+                    name="replacementType"
+                    options={PRIOR_REPLACEMENT_TYPE_LIST}
+                    onChange={(selectedOption) =>
+                      handleSelectChange('replacementType', selectedOption)
+                    }
+                    value={PRIOR_REPLACEMENT_TYPE_LIST.find(
+                      (obj) => obj.value == replacementType
+                    )}
+                  />
+                </div>
               </li>
               <li>
                 <label htmlFor="productCategory">Product Category</label>
@@ -151,6 +174,7 @@ const ReplacementTagging = ({
                   }
                   value={selectedProductCategory}
                 />
+                <p>{productCategoryError}</p>
               </li>
               <li>
                 <label htmlFor="foodCategory">Food Category</label>
@@ -163,6 +187,7 @@ const ReplacementTagging = ({
                   }
                   value={selectedFoodCategory}
                 />
+                <p>{foodCategoryError}</p>
               </li>
               <li>
                 <label htmlFor="comment">Comments</label>
@@ -183,7 +208,7 @@ const ReplacementTagging = ({
           <Button
             bsPrefix="btn btnSmall active"
             variant=""
-            onClick={handleDoneModal}
+            onClick={handleLocalDoneModal}
           >
             Done
           </Button>
