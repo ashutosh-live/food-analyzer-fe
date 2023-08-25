@@ -111,6 +111,7 @@
                                 width:100%; 
                                 margin-bottom:20px; 
                                 margin-right:0;
+                                position:relative;    
                                 .mergeCol{
                                     width:48%;
                                     margin-right:4%;
@@ -143,10 +144,18 @@
                                         height:auto;
                                     }
                                 }
-                                .css-6j8wv5-Input{
+                                .css-6j8wv5-Input{ 
                                     input{
                                         height:auto;
                                     }
+                                } 
+                                .error{
+                                        margin: 0;
+                                    color: red;
+                                    font-weight: 500;
+                                    position: absolute;
+                                    bottom: -18px;
+                                    font-size: 12px;
                                 }  
                             }
                         }

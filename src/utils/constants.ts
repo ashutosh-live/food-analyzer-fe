@@ -365,7 +365,7 @@ export const PLANT_EXTRACTION_GRID_SETTINGS: GridSettings = {
     plantExtractionLabSampleStr: {
       label: 'Lab Samples',
       columnType: GRID_COLUMN_TYPE.TEXT,
-    }
+    },
   },
   headerKeyList: [
     'plantPart',
@@ -1189,7 +1189,7 @@ export const BULK_EXT_ALLOWED = [
 
 export const ADDITIVE_ASSIGNMENTS: GridSettings = {
   dataGridID: 'additive-assignment-data-grid',
-  dataGridClass: 'plant-dashboard-data-grid',
+  dataGridClass: 'additive-assignment-data-grid',
   stylesMap: {
     workStatus_completed: 'btn-complete',
     workStatus_researchpending: 'research-pending',
@@ -1200,6 +1200,18 @@ export const ADDITIVE_ASSIGNMENTS: GridSettings = {
     workStatus_supervisorreviewpending: 'btn-pending',
     workStatus_supervisorreviewcompleted: 'btn-complete',
   },
+  filterList: [
+    {
+      id: 'foodCategory',
+      label: 'Food Category',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'workStatus',
+      label: 'Current Status',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+  ],
   gridHeaderMap: {
     foodCategory: {
       label: 'Food Category',
