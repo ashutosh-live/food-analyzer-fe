@@ -1209,7 +1209,7 @@ export const ADDITIVE_ASSIGNMENTS: GridSettings = {
       type: GRID_FILTER_TYPE.SELECT,
     },
     {
-      id: 'status',
+      id: 'userStatus',
       label: 'Status',
       type: GRID_FILTER_TYPE.SELECT,
     },
@@ -1248,7 +1248,7 @@ export const ADDITIVE_ASSIGNMENTS: GridSettings = {
   headerKeyList: [
     'foodCategory',
     'assignedTo',
-    'status',
+    'userStatus',
     'workStatus',
     'currentComment',
     'lastUpdatedBy',
