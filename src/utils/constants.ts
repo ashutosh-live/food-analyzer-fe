@@ -1218,26 +1218,32 @@ export const ADDITIVE_ASSIGNMENTS: GridSettings = {
     foodCategory: {
       label: 'Food Category',
       columnType: GRID_COLUMN_TYPE.TEXT,
+      sortable: false,
     },
     currentComment: {
       label: 'Current Comment',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
+      sortable: false,
     },
     assignedTo: {
       label: 'Assigned To',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
+      sortable: false,
     },
     userStatus: {
       label: 'Status',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
+      sortable: false,
     },
     workStatus: {
       label: 'Current Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
+      sortable: false,
     },
     lastUpdatedBy: {
       label: 'Assigned By',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
+      sortable: false,
     },
   },
   headerKeyList: [
