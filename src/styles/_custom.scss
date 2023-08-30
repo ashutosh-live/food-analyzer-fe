@@ -901,6 +901,20 @@ select {
                         }   
                     }
                 }
+                #additive-assignment-data-grid{
+                    display: flex;
+                    flex-direction: column;
+                    width: 100%;
+                    .filterContainer{
+                        width:100%;
+                        .filterSection{
+                            width:auto;
+                            .subHeading{
+                                width:auto;
+                            }
+                        }   
+                    }
+                }
                 .sustainability-yurveda-form{
                     padding:0px;
                     float:left;

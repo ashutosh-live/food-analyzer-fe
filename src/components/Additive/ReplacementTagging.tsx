@@ -17,7 +17,7 @@ interface ReplacementTaggingProp {
   productCategoryLookUp: LookUp[];
   foodCategoryLookUp: LookUp[];
   handleCancel?: VoidFunction;
-  handleDoneModal?: VoidFunction;
+  handleDoneModal: () => void;
   setSelectedFoodCategory: (inputText: LookUp[]) => void;
   setSelectedProductCategory: (inputText: LookUp[]) => void;
   selectedProductCategory?: LookUp[];
@@ -86,18 +86,17 @@ const ReplacementTagging = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveReplacementId]);
 
-  const handleSelectChange = (
-    selectID: string,
-    selectedOption: { value: number; label: string }
-  ) => {
+  const handleSelectChange = (selectID: string, selectedOption: any) => {
     if (selectID === 'foodCategory') {
       setSelectedFoodCategory(selectedOption);
       setFoodCategoryError('');
     }
+
     if (selectID === 'productCategory') {
       setSelectedProductCategory(selectedOption);
       setProductCategoryError('');
     }
+
     selectID === 'status' && setStatus(selectedOption.value);
     selectID === 'replacementType' && setReplacementType(selectedOption.value);
   };
@@ -105,9 +104,8 @@ const ReplacementTagging = ({
     setComment(comment);
   };
   const handleLocalDoneModal = () => {
-    console.log(selectedFoodCategory);
-    console.log(selectedProductCategory);
-    selectedFoodCategory &&
+    if (
+      selectedFoodCategory &&
       selectedFoodCategory?.length > 0 &&
       selectedProductCategory &&
       selectedProductCategory?.length > 0 &&
@@ -164,7 +162,9 @@ const ReplacementTagging = ({
                 </div>
               </li>
               <li>
-                <label htmlFor="productCategory">Product Category</label>
+                <label htmlFor="productCategory">
+                  Product Category<span>*</span>
+                </label>
                 <Select
                   name="productCategory"
                   isMulti
@@ -174,10 +174,12 @@ const ReplacementTagging = ({
                   }
                   value={selectedProductCategory}
                 />
-                <p>{productCategoryError}</p>
+                <p className="error">{productCategoryError}</p>
               </li>
               <li>
-                <label htmlFor="foodCategory">Food Category</label>
+                <label htmlFor="foodCategory">
+                  Food Category<span>*</span>
+                </label>
                 <Select
                   name="foodCategory"
                   isMulti
@@ -187,7 +189,7 @@ const ReplacementTagging = ({
                   }
                   value={selectedFoodCategory}
                 />
-                <p>{foodCategoryError}</p>
+                <p className="error">{foodCategoryError}</p>
               </li>
               <li>
                 <label htmlFor="comment">Comments</label>
