@@ -108,9 +108,10 @@ const ReplacementTagging = ({
       selectedFoodCategory &&
       selectedFoodCategory?.length > 0 &&
       selectedProductCategory &&
-      selectedProductCategory?.length > 0 &&
-      handleDoneModal();
-
+      selectedProductCategory?.length > 0 
+      ) {
+        handleDoneModal();
+      } else {
     (!selectedFoodCategory ||
       (selectedFoodCategory && selectedFoodCategory.length == 0)) &&
       setFoodCategoryError('Please select the food category');
