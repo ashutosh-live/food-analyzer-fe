@@ -108,16 +108,17 @@ const ReplacementTagging = ({
       selectedFoodCategory &&
       selectedFoodCategory?.length > 0 &&
       selectedProductCategory &&
-      selectedProductCategory?.length > 0 
-      ) {
-        handleDoneModal();
-      } else {
-    (!selectedFoodCategory ||
-      (selectedFoodCategory && selectedFoodCategory.length == 0)) &&
-      setFoodCategoryError('Please select the food category');
-    (!selectedProductCategory ||
-      (selectedProductCategory && selectedProductCategory.length == 0)) &&
-      setProductCategoryError('Please select the product category');
+      selectedProductCategory?.length > 0
+    ) {
+      handleDoneModal();
+    } else {
+      (!selectedFoodCategory ||
+        (selectedFoodCategory && selectedFoodCategory.length == 0)) &&
+        setFoodCategoryError('Please select the food category');
+      (!selectedProductCategory ||
+        (selectedProductCategory && selectedProductCategory.length == 0)) &&
+        setProductCategoryError('Please select the product category');
+    }
   };
 
   return (
