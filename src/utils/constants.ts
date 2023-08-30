@@ -1199,8 +1199,8 @@ export const ADDITIVE_ASSIGNMENTS: GridSettings = {
     workStatus_qualityreviewcompleted: 'btn-complete',
     workStatus_supervisorreviewpending: 'btn-pending',
     workStatus_supervisorreviewcompleted: 'btn-complete',
-    status_active: 'btn-unassigned',
-    status_inactive: 'btn-complete',
+    userStatus_active: 'btn-unassigned',
+    userStatus_inactive: 'btn-complete',
   },
   filterList: [
     {
@@ -1232,7 +1232,7 @@ export const ADDITIVE_ASSIGNMENTS: GridSettings = {
       label: 'Assigned To',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
     },
-    status: {
+    userStatus: {
       label: 'Status',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
     },
