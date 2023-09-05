@@ -2,7 +2,7 @@ import { GRID_COLUMN_TYPE, GridSettings } from './types';
 
 export const GENE_IDS_GRID_SETTINGS: GridSettings = {
   dataGridID: 'gene-data-grid',
-  dataGridClass: 'plant-dashboard-data-grid-admin',
+  dataGridClass: 'gene-dashboard-data-grid',
   limit: 500,
   stylesMap: {},
   rowSelectSettingList: [],

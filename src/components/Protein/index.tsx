@@ -20,8 +20,8 @@ const ProteinDashboard = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const handleRowClick = (rowItem: { id: any }) => {
-    navigate(`/plants/${rowItem.id}`);
+  const handleRowClick = (rowItem: { id: number }) => {
+    dispatch(getGeneIdDetails(id));
   };
   return (
     <>
@@ -41,7 +41,6 @@ const ProteinDashboard = () => {
             gridData={{
               ...geneIdsGridData,
             }}
-            onRowClick={handleRowClick}
             onIconView={handleRowClick}
           />
         </div>

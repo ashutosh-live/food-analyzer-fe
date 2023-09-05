@@ -87,5 +87,33 @@ export const getGeneIdsData =
       dispatch(toastNotifyError(response.error));
     }
   };
+const getGeneIdDetails =
+  (geneId: number | string) => async (dispatch: AppDispatch) => {
+    dispatch(geneIdsGridDataInProgress());
+    const response = await GeneService.getGeneIds(geneId);
+    const tempData: { [k: string]: any } = {};
+    tempData.page = 1;
+    tempData.totalResultCount = response.data.count;
+    tempData.rowList = [];
+    if (response.status && response.data && response.data) {
+      response.data.count > 0 &&
+        response.data.rows.forEach(async (geneId: number) => {
+          const data: { [k: string]: any } = {};
+          data.geneId = {
+            label: geneId.toString(),
+            value: geneId,
+          };
+
+          tempData.rowList.push({
+            id: geneId,
+            data: data,
+          });
+        });
+      dispatch(geneIdsGridDataSucceeded(tempData));
+    } else {
+      dispatch(geneIdsGridDataFailed(response.error));
+      dispatch(toastNotifyError(response.error));
+    }
+  };
 
 export default proteinSlice.reducer;
