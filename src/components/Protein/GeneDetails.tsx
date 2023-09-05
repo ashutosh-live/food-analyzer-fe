@@ -49,21 +49,11 @@ const GeneDetails = ({
               <li>
                 <div className="mergeCol">
                   <label htmlFor="geneCommonName">Gene Common Name</label>
-                  <input
-                    type="text"
-                    name="geneCommonName"
-                    value={geneDetails?.geneCommonName || ''}
-                    readOnly
-                  />
+                  {geneDetails?.geneCommonName || ''}
                 </div>
                 <div className="mergeCol">
                   <label htmlFor="geneDesc">Gene Desc</label>
-                  <input
-                    type="text"
-                    name="geneDesc"
-                    value={geneDetails?.geneDesc || ''}
-                    readOnly
-                  />
+                  {geneDetails?.geneDesc || ''}
                 </div>
               </li>
               <li>
@@ -71,59 +61,30 @@ const GeneDetails = ({
                   <label htmlFor="geneScientificName">
                     Gene Scientific Name
                   </label>
-                  <input
-                    type="text"
-                    name="geneScientificName"
-                    value={geneDetails?.geneScientificName || ''}
-                    readOnly
-                  />
+                  {geneDetails?.geneScientificName || ''}
                 </div>
                 <div className="mergeCol">
                   <label htmlFor="geneSymbol">Gene Symbol</label>
-                  <input
-                    type="text"
-                    name="geneSymbol"
-                    value={geneDetails?.geneSymbol || ''}
-                    readOnly
-                  />
+                  {geneDetails?.geneSymbol || ''}
                 </div>
               </li>
               <li>
                 <div className="mergeCol">
                   <label htmlFor="fasta_length">Nucleotide Id</label>
-                  <input
-                    type="text"
-                    name="fasta_length"
-                    value={geneDetails?.nucleotide_id || ''}
-                    readOnly
-                  />
+                  {geneDetails?.nucleotide_id || ''}
                 </div>
                 <div className="mergeCol">
                   <label htmlFor="nucleotide_desc">Nucleotide Desc</label>
-                  <input
-                    type="text"
-                    name="nucleotide_desc"
-                    value={fastaDetails?.nucleotide_desc || ''}
-                    readOnly
-                  />
+                  {fastaDetails?.nucleotide_desc || ''}
                 </div>
               </li>
               <li>
                 <label htmlFor="fasta_length">Fasta Length</label>
-                <input
-                  type="text"
-                  name="fasta_length"
-                  value={fastaDetails?.fasta_length || ''}
-                  readOnly
-                />
+                {fastaDetails?.fasta_length || ''}
               </li>
               <li>
                 <label htmlFor="fasta">Fasta</label>
-                <textarea
-                  name="fasta"
-                  value={fastaDetails?.fasta || ''}
-                  readOnly
-                />
+                {fastaDetails?.fasta || ''}
               </li>
             </ul>
           </div>
