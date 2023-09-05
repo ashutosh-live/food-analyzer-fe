@@ -9,7 +9,6 @@ import ImageLoader from '../ImageLoader';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { useEffect, useState } from 'react';
 import {
-  getGeneIdsData,
   getReportTypeLookUp,
   runReport,
   setReportGridData,
@@ -33,6 +32,7 @@ import {
   WEEKLY_ENERGY_DRINK_GRID_SETTINGS,
 } from '../../utils/Report';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
+import { getGeneIdsData } from '../../slices/protein';
 
 
 const getJson = (reportFuncRow: Record<string, GridCell> | undefined = {}) =>
