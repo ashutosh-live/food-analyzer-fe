@@ -825,6 +825,118 @@
                 }
             }
         }
+        &.gene-Details-modal{
+            .modal-content{
+                max-width: initial;
+                width: 80%;
+                margin: 50px auto 0;
+                @media screen and (max-width: 1440px){
+                    margin:40px auto 0;
+                }
+                @media screen and (max-width: 1366px){
+                    margin:30px auto 0;
+                }
+                .modal-header{
+                    h3{
+                        color: #262726;
+                        font-size: 20px;
+                        font-weight: bold;
+                        letter-spacing: 0;
+                        display:inline-block;
+                        margin-bottom: 0px;
+                        line-height: 26px;
+                    }    
+                }
+                .modal-body{
+                    padding:0 25px 25px;
+                    .replacementTagging-container{
+                        float:left;
+                        width:100%;
+                        margin-top:20px;
+                        .replacementTagging-list{
+                            float:left;
+                            width:100%;
+                            li{
+                                float:left;
+                                width:100%; 
+                                margin-bottom:20px; 
+                                margin-right:0;
+                                position:relative;    
+                                .mergeCol{
+                                    width:30.66%;
+                                    margin-right:4%;
+                                    float: left;
+                                    &:last-child{
+                                        margin-right:0%;
+                                    }         
+                                }                                    
+                                label{
+                                    float: left;
+                                    width: 100%;
+                                    font-weight: 500;
+                                    color: #73788E;
+                                    font-family: "PT Sans";
+                                    font-size: 14px;
+                                    letter-spacing: 0;
+                                    line-height: 20px;
+                                    text-align: left;
+                                    width: 100%;
+                                    margin-bottom: 4px; 
+                                }
+                                span{
+                                    float: left;
+                                    width: 100%;
+                                    word-wrap: break-word;
+                                    font-weight: 500;
+                                    color: #262726;
+                                    font-family: "PT Sans";
+                                    font-size: 16px;
+                                    letter-spacing: 0;
+                                    line-height: 20px;
+                                    text-align: left;
+                                    width: 100%;                                    
+                                }
+                                .css-1s2u09g-control{
+                                    height:auto!important;
+                                }
+                                .css-1s2u09g-control, .css-1pahdxg-control{
+                                    height:auto!important;
+                                }
+                                .css-ackcql{
+                                    input{
+                                        height:auto;
+                                    }
+                                }
+                                .css-6j8wv5-Input{ 
+                                    input{
+                                        height:auto;
+                                    }
+                                } 
+                                .error{
+                                        margin: 0;
+                                    color: red;
+                                    font-weight: 500;
+                                    position: absolute;
+                                    bottom: -18px;
+                                    font-size: 12px;
+                                }  
+                            }
+                        }
+                    }                       
+                }                
+            }
+            &.modalHeightFix{
+                .modal-content{
+                    margin: 50px auto 50px; 
+                    .modal-body{
+                        padding: 0 25px 30px;
+                    }
+                    .modal-footer{
+                        padding-top:0px;
+                    }
+                }
+            }
+        }
     }
 }
 

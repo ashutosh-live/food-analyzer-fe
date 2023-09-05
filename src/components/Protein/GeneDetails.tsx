@@ -36,7 +36,7 @@ const GeneDetails = ({
     <>
       <Modal
         show={showGeneDetails}
-        dialogClassName="confirmation-modal replacementTagging-modal"
+        dialogClassName="confirmation-modal gene-Details-modal"
         onHide={handleCancel}
         animation={false}
       >
@@ -49,42 +49,40 @@ const GeneDetails = ({
               <li>
                 <div className="mergeCol">
                   <label htmlFor="geneCommonName">Gene Common Name</label>
-                  {geneDetails?.geneCommonName || ''}
+                  <span>{geneDetails?.geneCommonName || ''}</span>
                 </div>
                 <div className="mergeCol">
                   <label htmlFor="geneDesc">Gene Desc</label>
-                  {geneDetails?.geneDesc || ''}
+                  <span>{geneDetails?.geneDesc || ''}</span>
                 </div>
-              </li>
-              <li>
                 <div className="mergeCol">
                   <label htmlFor="geneScientificName">
                     Gene Scientific Name
                   </label>
-                  {geneDetails?.geneScientificName || ''}
-                </div>
-                <div className="mergeCol">
-                  <label htmlFor="geneSymbol">Gene Symbol</label>
-                  {geneDetails?.geneSymbol || ''}
+                  <span>{geneDetails?.geneScientificName || ''}</span>
                 </div>
               </li>
-              <li>
+              <li>                
                 <div className="mergeCol">
+                  <label htmlFor="geneSymbol">Gene Symbol</label>
+                  <span>{geneDetails?.geneSymbol || ''}</span>
+                </div>
+                 <div className="mergeCol">
                   <label htmlFor="fasta_length">Nucleotide Id</label>
-                  {geneDetails?.nucleotide_id || ''}
+                  <span>{geneDetails?.nucleotide_id || ''}</span>
                 </div>
                 <div className="mergeCol">
                   <label htmlFor="nucleotide_desc">Nucleotide Desc</label>
-                  {fastaDetails?.nucleotide_desc || ''}
+                  <span>{fastaDetails?.nucleotide_desc || ''}</span>
                 </div>
-              </li>
+              </li>              
               <li>
                 <label htmlFor="fasta_length">Fasta Length</label>
-                {fastaDetails?.fasta_length || ''}
+                <span>{fastaDetails?.fasta_length || ''}</span>
               </li>
               <li>
                 <label htmlFor="fasta">Fasta</label>
-                {fastaDetails?.fasta || ''}
+                <span>{fastaDetails?.fasta || ''}</span>
               </li>
             </ul>
           </div>

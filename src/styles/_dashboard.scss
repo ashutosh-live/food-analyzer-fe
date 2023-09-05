@@ -551,20 +551,22 @@
     }
     .protein-top-header{
         float:left;
-        width:100%;
-        margin-bottom:35px;
+        width:100%;        
+        display: flex;
+        gap: 15px;
+        align-items: center;
         .protein-search{
             position:relative;
             float:left;
             width:100%;
-            max-width:800px;
+            max-width:400px;
             input[type="text"]{                    
                 height: 46px;
                 color: #707070;
                 border-radius: 8px;
                 -webkit-border-radius: 8px;
                 -moz-border-radius: 8px;    
-                padding: 5px 160px 5px 15px;            
+                padding: 5px 110px 5px 15px;            
                 @media screen and (max-width:1440px) {
                     height: 44px;
                     padding: 5px 10px;
@@ -582,7 +584,7 @@
                 display: inline-block;
                 padding:5px 15px 5px 15px;                    
                 border-radius: 4px;
-                width: 150px;
+                width: 100px;
                 background: #7FB541;
                 text-align:center;
                 height: 46px;
@@ -592,6 +594,28 @@
                 -moz-border-radius: 0 8px 8px 0;
                 @media screen and (max-width:1440px) {                    
                     height:44px;  
+                }
+            }
+        }
+        .totalResults {            
+            @media screen and (max-width:480px){
+                position: absolute;
+                bottom: 6px;
+                right: 0;    
+            }
+            span {
+                color: #262726;
+                font-size: 1.563rem;
+                font-weight: bold;
+                letter-spacing: 0;
+                line-height: 32px;
+
+                @media screen and (max-width:1440px) {
+                    font-size: 1.375rem;
+                }
+
+                @media screen and (max-width:1366px) {
+                    font-size: 1.25rem;
                 }
             }
         }

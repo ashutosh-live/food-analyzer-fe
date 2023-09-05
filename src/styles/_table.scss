@@ -1653,6 +1653,29 @@
         }
     }
 }
+.gene-data-grid{
+    .table-wrapper {        
+        .table-formating { 
+            table-layout: fixed;                                                      
+            tbody {
+                td {
+                    &:first-child{
+                        text-align:left;  
+                    }           
+                    div {
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        padding-right: 15px;
+                        @media screen and (max-width:1366px) {
+                            padding-right: 10px;
+                        }
+                    }                                                                              
+                }
+            }
+        }
+    }
+}
 .plant-dashboard-data-grid {
     .table-wrapper {
         min-height: 280px;
