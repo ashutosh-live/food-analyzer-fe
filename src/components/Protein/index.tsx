@@ -8,6 +8,7 @@ import { getGeneIdsData } from '../../slices/protein';
 import { GENE_IDS_GRID_SETTINGS } from '../../utils/gene';
 import GeneDetails from './GeneDetails';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
+import { toastNotifyError } from '../../slices/toast';
 
 const ProteinDashboard = () => {
   const geneIdsGridData = useAppSelector(
@@ -26,11 +27,15 @@ const ProteinDashboard = () => {
     setShowGeneDetails(false);
   };
   const handleSearch = () => {
-    (async () => {
-      dispatch(showOverlay());
-      await dispatch(getGeneIdsData(searchString));
-      await dispatch(hideOverlay());
-    })();
+    if (searchString != '') {
+      (async () => {
+        dispatch(showOverlay());
+        await dispatch(getGeneIdsData(searchString));
+        await dispatch(hideOverlay());
+      })();
+    } else {
+      dispatch(toastNotifyError('Please enter the search string'));
+    }
   };
 
   const handleOnChange = (event: React.ChangeEvent<HTMLInputElement>) => {
