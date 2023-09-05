@@ -20,10 +20,7 @@ export const getReportGridData = (reportReportTypeFilter: ReportTypeFilter) =>
     method: 'POST',
     body: JSON.stringify(reportReportTypeFilter),
   })
-    .then((response) => {
-      console.log(response);
-      return response.json();
-    })
+    .then((response) => response.json())
     .then((data) => data)
     .catch((error) => {
       console.error('Error:', error);

@@ -1,5 +1,4 @@
-import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 
 import { useAppSelector, useAppDispatch } from '../../hooks';
 
@@ -7,21 +6,30 @@ import DataGrid from '../DataGrid';
 
 import { getGeneIdsData } from '../../slices/protein';
 import { GENE_IDS_GRID_SETTINGS } from '../../utils/gene';
+import GeneDetails from './GeneDetails';
 
 const ProteinDashboard = () => {
   const geneIdsGridData = useAppSelector(
     (state) => state.protein.geneIdsGridData
   );
   const dispatch = useAppDispatch();
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    dispatch(getGeneIdsData('LPAAT2'));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const [showGeneDetails, setShowGeneDetails] = useState(false);
+  const [geneId, setGeneId] = useState<number | string>();
+  const [searchString, setSearchString] = useState<string>('');
 
   const handleRowClick = (rowItem: { id: number }) => {
-    dispatch(getGeneIdDetails(id));
+    setGeneId(rowItem.id);
+    setShowGeneDetails(true);
+  };
+  const handleCancel = () => {
+    setShowGeneDetails(false);
+  };
+  const handleSearch = () => {
+    dispatch(getGeneIdsData(searchString));
+  };
+
+  const handleOnChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchString(event.currentTarget.value);
   };
   return (
     <>
@@ -33,10 +41,30 @@ const ProteinDashboard = () => {
                 <h1>Protein Dashboard</h1>
               </div>
             </div>
+            <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+              <div className="protein-top-header">
+                <div className="protein-search">
+                  <input
+                    type="text"
+                    placeholder="Search..."
+                    value={searchString}
+                    name="searchString"
+                    onChange={(e) => handleOnChange(e)}
+                  />
+                  <button className="btn-search" onClick={handleSearch}>
+                    Search
+                  </button>
+                </div>
+                <div className="totalResults">
+                  <span>{geneIdsGridData.totalResultCount} Results</span>
+                </div>
+              </div>
+            </div>
           </div>
           <DataGrid
             dataGridSettings={{
               ...GENE_IDS_GRID_SETTINGS,
+              showResult: false,
             }}
             gridData={{
               ...geneIdsGridData,
@@ -45,6 +73,11 @@ const ProteinDashboard = () => {
           />
         </div>
       </section>
+      <GeneDetails
+        geneId={geneId}
+        showGeneDetails={showGeneDetails}
+        handleCancel={handleCancel}
+      />
     </>
   );
 };

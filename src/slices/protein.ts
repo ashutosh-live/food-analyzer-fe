@@ -5,6 +5,7 @@ import * as GeneService from '../services/protein';
 
 import { SERVICE_STATUS, GridData } from '../utils/types';
 import { toastNotifyError } from './toast';
+import { FastaDetails, GeneDetails } from '../utils/gene';
 
 // Define a type for the slice state
 interface Protein {
@@ -12,6 +13,8 @@ interface Protein {
   errorMsg: string;
   successMsg: string;
   geneIdsGridData: GridData;
+  geneDetails: GeneDetails;
+  fastaDetails: FastaDetails;
 }
 
 // Define the initial state using that type
@@ -20,6 +23,8 @@ const initialState: Protein = {
   errorMsg: '',
   successMsg: '',
   geneIdsGridData: {},
+  geneDetails: {},
+  fastaDetails: {},
 };
 
 export const proteinSlice = createSlice({
@@ -48,6 +53,36 @@ export const proteinSlice = createSlice({
     defaultReportGridData: (state) => {
       state.geneIdsGridData = {};
     },
+    getGeneDetailsInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.geneDetails = {};
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
+    getGeneDetailsSucceeded: (state, action: PayloadAction<GeneDetails>) => {
+      state.geneDetails = action.payload;
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
+    getGeneDetailsFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.geneDetails = {};
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    getFastaDetailsInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.fastaDetails = {};
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
+    getFastsDetailsSucceeded: (state, action: PayloadAction<FastaDetails>) => {
+      state.fastaDetails = action.payload;
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
+    getFastaDetailsFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.fastaDetails = {};
+      state.status = SERVICE_STATUS.FAILED;
+    },
   },
 });
 
@@ -57,12 +92,18 @@ export const {
   geneIdsGridDataSucceeded,
   geneIdsGridDataFailed,
   defaultReportGridData,
+  getGeneDetailsInProgress,
+  getGeneDetailsSucceeded,
+  getGeneDetailsFailed,
+  getFastaDetailsInProgress,
+  getFastsDetailsSucceeded,
+  getFastaDetailsFailed,
 } = proteinSlice.actions;
 
 export const getGeneIdsData =
-  (geneId: number | string) => async (dispatch: AppDispatch) => {
+  (searchString: string) => async (dispatch: AppDispatch) => {
     dispatch(geneIdsGridDataInProgress());
-    const response = await GeneService.getGeneIds(geneId);
+    const response = await GeneService.getGeneIds(searchString);
     const tempData: { [k: string]: any } = {};
     tempData.page = 1;
     tempData.totalResultCount = response.data.count;
@@ -87,31 +128,25 @@ export const getGeneIdsData =
       dispatch(toastNotifyError(response.error));
     }
   };
-const getGeneIdDetails =
+export const getGeneIdDetails =
   (geneId: number | string) => async (dispatch: AppDispatch) => {
-    dispatch(geneIdsGridDataInProgress());
-    const response = await GeneService.getGeneIds(geneId);
-    const tempData: { [k: string]: any } = {};
-    tempData.page = 1;
-    tempData.totalResultCount = response.data.count;
-    tempData.rowList = [];
-    if (response.status && response.data && response.data) {
-      response.data.count > 0 &&
-        response.data.rows.forEach(async (geneId: number) => {
-          const data: { [k: string]: any } = {};
-          data.geneId = {
-            label: geneId.toString(),
-            value: geneId,
-          };
-
-          tempData.rowList.push({
-            id: geneId,
-            data: data,
-          });
-        });
-      dispatch(geneIdsGridDataSucceeded(tempData));
+    dispatch(getGeneDetailsInProgress());
+    const response = await GeneService.getGeneDetails(geneId);
+    if (response.status) {
+      dispatch(getGeneDetailsSucceeded(response.data));
     } else {
-      dispatch(geneIdsGridDataFailed(response.error));
+      dispatch(getGeneDetailsFailed(response.error));
+      dispatch(toastNotifyError(response.error));
+    }
+  };
+export const getfastaDetails =
+  (nucleotideId: number | string) => async (dispatch: AppDispatch) => {
+    dispatch(getFastaDetailsInProgress());
+    const response = await GeneService.getfastaData(nucleotideId);
+    if (response.status) {
+      dispatch(getFastsDetailsSucceeded(response.data));
+    } else {
+      dispatch(getFastaDetailsFailed(response.error));
       dispatch(toastNotifyError(response.error));
     }
   };

@@ -549,6 +549,53 @@
             }
         }    
     }
+    .protein-top-header{
+        float:left;
+        width:100%;
+        margin-bottom:35px;
+        .protein-search{
+            position:relative;
+            float:left;
+            width:100%;
+            max-width:800px;
+            input[type="text"]{                    
+                height: 46px;
+                color: #707070;
+                border-radius: 8px;
+                -webkit-border-radius: 8px;
+                -moz-border-radius: 8px;    
+                padding: 5px 160px 5px 15px;            
+                @media screen and (max-width:1440px) {
+                    height: 44px;
+                    padding: 5px 10px;
+                } 
+            }    
+            .btn-search{
+                position: absolute;
+                top: 0;
+                right: 0;
+                color: #fff;
+                font-size: 1rem;
+                letter-spacing: 0;
+                line-height: 29px;
+                text-align: center;
+                display: inline-block;
+                padding:5px 15px 5px 15px;                    
+                border-radius: 4px;
+                width: 150px;
+                background: #7FB541;
+                text-align:center;
+                height: 46px;
+                border: none;                
+                border-radius: 0 8px 8px 0;
+                -webkit-border-radius: 0 8px 8px 0;
+                -moz-border-radius: 0 8px 8px 0;
+                @media screen and (max-width:1440px) {                    
+                    height:44px;  
+                }
+            }
+        }
+    }
     .upload-container-block{
         float:left;
         width:100%;
