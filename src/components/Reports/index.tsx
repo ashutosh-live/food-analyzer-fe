@@ -9,6 +9,7 @@ import ImageLoader from '../ImageLoader';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { useEffect, useState } from 'react';
 import {
+  getGeneIdsData,
   getReportTypeLookUp,
   runReport,
   setReportGridData,
@@ -26,6 +27,7 @@ import {
   WEEKLY_ENERGY_DRINK_GRID_SETTINGS,
 } from '../../utils/Report';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
+
 
 const getJson = (reportFuncRow: Record<string, GridCell> | undefined = {}) =>
   Object.keys(reportFuncRow).reduce(
@@ -52,12 +54,12 @@ const ReportsDashboard = () => {
   useEffect(() => {
     // Update the document title using the browser API
     dispatch(getReportTypeLookUp());
+    dispatch(getGeneIdsData('LPAAT2'));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleSelectChange = (selectedOption: LookUp) => {
     dispatch(setReportGridData());
-    console.log(selectedOption.value.toString);
     setReportTypeFilters({
       ...reportTypeFilters,
       ['reportType']: selectedOption.value.toString(),
