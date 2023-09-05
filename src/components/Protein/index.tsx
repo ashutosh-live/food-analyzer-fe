@@ -42,6 +42,7 @@ const ProteinDashboard = () => {
               ...geneIdsGridData,
             }}
             onRowClick={handleRowClick}
+            onIconView={handleRowClick}
           />
         </div>
       </section>
