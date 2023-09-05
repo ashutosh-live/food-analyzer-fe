@@ -3,6 +3,7 @@ import { useAppDispatch, useAppSelector } from '../../hooks';
 import Overlay from '../Overlay';
 import { useEffect } from 'react';
 import { getGeneIdDetails, getfastaDetails } from '../../slices/protein';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
 interface GeneDetailsProp {
   showGeneDetails: boolean;
   geneId?: number;
@@ -20,10 +21,14 @@ const GeneDetails = ({
   );
 
   useEffect(() => {
-    geneId && dispatch(getGeneIdDetails(geneId));
-    geneDetails &&
-      geneDetails?.nucleotide_id &&
-      dispatch(getfastaDetails(geneDetails.nucleotide_id));
+    (async () => {
+      dispatch(showOverlay());
+      geneId && (await dispatch(getGeneIdDetails(geneId)));
+      geneDetails &&
+        geneDetails?.nucleotide_id &&
+        (await dispatch(getfastaDetails(geneDetails.nucleotide_id)));
+      await dispatch(hideOverlay());
+    })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [geneId]);
 

@@ -43,6 +43,8 @@ export const proteinSlice = createSlice({
       state.errorMsg = '';
       state.successMsg = '';
       state.geneIdsGridData = {};
+      state.geneDetails = {};
+      state.fastaDetails = {};
       state.status = SERVICE_STATUS.INPROGRESS;
     },
     geneIdsGridDataFailed: (state, action: PayloadAction<string>) => {

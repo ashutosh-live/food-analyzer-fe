@@ -7,6 +7,7 @@ import DataGrid from '../DataGrid';
 import { getGeneIdsData } from '../../slices/protein';
 import { GENE_IDS_GRID_SETTINGS } from '../../utils/gene';
 import GeneDetails from './GeneDetails';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
 
 const ProteinDashboard = () => {
   const geneIdsGridData = useAppSelector(
@@ -25,7 +26,11 @@ const ProteinDashboard = () => {
     setShowGeneDetails(false);
   };
   const handleSearch = () => {
-    dispatch(getGeneIdsData(searchString));
+    (async () => {
+      dispatch(showOverlay());
+      await dispatch(getGeneIdsData(searchString));
+      await dispatch(hideOverlay());
+    })();
   };
 
   const handleOnChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -55,9 +60,11 @@ const ProteinDashboard = () => {
                     Search
                   </button>
                 </div>
-                <div className="totalResults">
-                  <span>{geneIdsGridData.totalResultCount} Results</span>
-                </div>
+                {geneIdsGridData.totalResultCount > 0 && (
+                  <div className="totalResults">
+                    <span>{geneIdsGridData.totalResultCount} Results</span>
+                  </div>
+                )}
               </div>
             </div>
           </div>
