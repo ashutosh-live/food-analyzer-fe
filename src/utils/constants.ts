@@ -365,7 +365,7 @@ export const PLANT_EXTRACTION_GRID_SETTINGS: GridSettings = {
     plantExtractionLabSampleStr: {
       label: 'Lab Samples',
       columnType: GRID_COLUMN_TYPE.TEXT,
-    }
+    },
   },
   headerKeyList: [
     'plantPart',
@@ -737,9 +737,8 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
   dataGridClass: 'additive-replacement-data-grid',
   limit: 50,
   stylesMap: {
-    currentStatus_Completed: 'btn-complete',
-    currentStatus_Pending: 'btn-pending',
-    currentStatus_Unassigned: 'btn-unassigned',
+    replacementType_primary: 'btn-complete',
+    replacementType_secondary: 'btn-pending',
   },
   filterList: [
     {
@@ -792,6 +791,10 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
       label: 'Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    comment: {
+      label: 'Comment',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
   },
   headerKeyList: [
     'replacementType',
@@ -800,6 +803,7 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
     'plantForm',
     'preparation',
     'status',
+    'comment',
   ],
 };
 
@@ -1185,7 +1189,7 @@ export const BULK_EXT_ALLOWED = [
 
 export const ADDITIVE_ASSIGNMENTS: GridSettings = {
   dataGridID: 'additive-assignment-data-grid',
-  dataGridClass: 'plant-dashboard-data-grid',
+  dataGridClass: 'additive-assignment-data-grid',
   stylesMap: {
     workStatus_completed: 'btn-complete',
     workStatus_researchpending: 'research-pending',
@@ -1195,7 +1199,26 @@ export const ADDITIVE_ASSIGNMENTS: GridSettings = {
     workStatus_qualityreviewcompleted: 'btn-complete',
     workStatus_supervisorreviewpending: 'btn-pending',
     workStatus_supervisorreviewcompleted: 'btn-complete',
+    userStatus_active: 'btn-unassigned',
+    userStatus_inactive: 'btn-complete',
   },
+  filterList: [
+    {
+      id: 'foodCategory',
+      label: 'Food Category',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'userStatus',
+      label: 'Status',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'workStatus',
+      label: 'Current Status',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+  ],
   gridHeaderMap: {
     foodCategory: {
       label: 'Food Category',
@@ -1207,6 +1230,10 @@ export const ADDITIVE_ASSIGNMENTS: GridSettings = {
     },
     assignedTo: {
       label: 'Assigned To',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
+    userStatus: {
+      label: 'Status',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
     },
     workStatus: {
@@ -1221,6 +1248,7 @@ export const ADDITIVE_ASSIGNMENTS: GridSettings = {
   headerKeyList: [
     'foodCategory',
     'assignedTo',
+    'userStatus',
     'workStatus',
     'currentComment',
     'lastUpdatedBy',

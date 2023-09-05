@@ -121,7 +121,7 @@ export const addReplacements = (
   productCategory: LookUp[],
   comment: string,
   status: string | number,
-  replacementType: number
+  replacementType: number | string
 ) =>
   fetcher(`/additives/add-replacements`, {
     method: 'POST',
@@ -770,12 +770,10 @@ export const updateReplacementGroupProperties = (
       };
     });
 
-export const getAdditiveAssignments = (additiveId: number) =>
+export const getAdditiveAssignments = (additiveId: number, filters: any) =>
   fetcher(`/additives/assign-with-categories-list/${additiveId}`, {
     method: 'POST',
-    body: JSON.stringify({
-      limit: ASSIGNMENT_LIMIT,
-    }),
+    body: JSON.stringify(filters),
   })
     .then((response) => response.json())
     .then((data) => {
@@ -810,6 +808,20 @@ export const updateWorkStatus = (
     });
 export const replacementFilterOptions = () =>
   fetcher(`/additives/replacement-filters-list`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const additiveAssignmentFilterOptions = () =>
+  fetcher(`/additives/additive-assignment-filters-list`, {
     method: 'GET',
   })
     .then((response) => response.json())

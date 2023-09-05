@@ -52,6 +52,7 @@ interface AdditiveDetail {
   activeLeftMenu: string;
   additiveAssignments: GridData;
   replacementFilterOptions: GridFilterOptionsMap;
+  additiveAssignmentFilterOptions: GridFilterOptionsMap;
 }
 
 // Define the initial state using that type
@@ -88,6 +89,7 @@ const initialState: AdditiveDetail = {
   activeLeftMenu: 'additive-details',
   additiveAssignments: {},
   replacementFilterOptions: {},
+  additiveAssignmentFilterOptions: {},
 };
 
 export const additiveDetailSlice = createSlice({
@@ -430,6 +432,18 @@ export const additiveDetailSlice = createSlice({
       state.replacementFilterOptions = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    additiveAssignmentFilterOptionsFailed: (
+      state,
+      action: PayloadAction<string>
+    ) => {
+      state.errorMsg = action.payload;
+      state.additiveAssignmentFilterOptions = {};
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    additiveAssignmentFilterOptionsSucceeded: (state, action) => {
+      state.additiveAssignmentFilterOptions = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 export const {
@@ -499,6 +513,8 @@ export const {
   getAdditiveAssignmentsFailed,
   replacementFilterOptionsFailed,
   replacementFilterOptionsSucceeded,
+  additiveAssignmentFilterOptionsFailed,
+  additiveAssignmentFilterOptionsSucceeded,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -589,7 +605,7 @@ export const addReplacement =
     productCategory: LookUp[],
     comment: string,
     status: number | string,
-    replacementType: number,
+    replacementType: number | string,
     callback: VoidFunction
   ) =>
   async (dispatch: AppDispatch) => {
@@ -1158,10 +1174,11 @@ export const setLeftMenu =
     dispatch(setAdditiveLeftMenu(leftMenu));
   };
 export const getAdditiveAssignmentData =
-  (additiveId: number) => async (dispatch: AppDispatch) => {
+  (additiveId: number, filters: any) => async (dispatch: AppDispatch) => {
     dispatch(getAdditiveAssignmentsInProgress());
     const response = await AdditiveDetailService.getAdditiveAssignments(
-      additiveId
+      additiveId,
+      filters
     );
     if (!response.status) {
       dispatch(getAdditiveAssignmentsFailed(response.message));
@@ -1200,5 +1217,19 @@ export const getReplacementsFilters = () => async (dispatch: AppDispatch) => {
     dispatch(replacementFilterOptionsSucceeded(response.data.filterOptionsMap));
   }
 };
+
+export const getAdditivesAssignmentFilters =
+  () => async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const response =
+      await AdditiveDetailService.additiveAssignmentFilterOptions();
+    if (!response.status || !response.data.filterOptionsMap) {
+      dispatch(additiveAssignmentFilterOptionsFailed(response.message));
+    } else {
+      dispatch(
+        additiveAssignmentFilterOptionsSucceeded(response.data.filterOptionsMap)
+      );
+    }
+  };
 
 export default additiveDetailSlice.reducer;

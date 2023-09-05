@@ -24,6 +24,12 @@ import {
   ENERGY_DRINK_REPORT,
   FORMULATION_REPORT,
   LOG_REPORT,
+  QUALITY_REVIEW_TO_REWORK_PENDING,
+  QUALITY_REVIEW_TO_REWORK_PENDING_GRID_SETTINGS,
+  RESEARCH_PENDING_TO_QUALITY_REVIEW_PENDING,
+  RESEARCH_PENDING_TO_QUALITY_REVIEW_PENDING_GRID_SETTINGS,
+  REWORK_PENDING_TO_QUALITY_REVIEW,
+  REWORK_PENDING_TO_QUALITY_REVIEW_GRID_SETTINGS,
   WEEKLY_ENERGY_DRINK_GRID_SETTINGS,
 } from '../../utils/Report';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
@@ -242,6 +248,49 @@ const ReportsDashboard = () => {
             }}
           />
         )}
+        {reportGridData &&
+          reportGridData.reportSlug ==
+            RESEARCH_PENDING_TO_QUALITY_REVIEW_PENDING && (
+            <DataGrid
+              dataGridSettings={{
+                ...RESEARCH_PENDING_TO_QUALITY_REVIEW_PENDING_GRID_SETTINGS,
+                limit: reportGridData.totalResultCount,
+                showResult: false,
+              }}
+              gridData={{
+                ...reportGridData,
+                totalResultCount: reportGridData.totalResultCount,
+              }}
+            />
+          )}
+        {reportGridData &&
+          reportGridData.reportSlug == REWORK_PENDING_TO_QUALITY_REVIEW && (
+            <DataGrid
+              dataGridSettings={{
+                ...REWORK_PENDING_TO_QUALITY_REVIEW_GRID_SETTINGS,
+                limit: reportGridData.totalResultCount,
+                showResult: false,
+              }}
+              gridData={{
+                ...reportGridData,
+                totalResultCount: reportGridData.totalResultCount,
+              }}
+            />
+          )}
+        {reportGridData &&
+          reportGridData.reportSlug == QUALITY_REVIEW_TO_REWORK_PENDING && (
+            <DataGrid
+              dataGridSettings={{
+                ...QUALITY_REVIEW_TO_REWORK_PENDING_GRID_SETTINGS,
+                limit: reportGridData.totalResultCount,
+                showResult: false,
+              }}
+              gridData={{
+                ...reportGridData,
+                totalResultCount: reportGridData.totalResultCount,
+              }}
+            />
+          )}
         {/* <div className="table-wrapper">
             <table className="table table-formating plant-dashboard-grid">
               <thead>

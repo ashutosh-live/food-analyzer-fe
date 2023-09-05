@@ -87,7 +87,6 @@ const SearchPlantReplacement = ({
     setShowReplacementTagging(false);
     setSelectedProductCategory([]);
     setSelectedFoodCategory([]);
-    saveAdditivePlantReplacement();
   };
   const handleDoneModal = () => {
     setShowReplacementTagging(false);
@@ -101,7 +100,13 @@ const SearchPlantReplacement = ({
     }
   };
   const saveAdditivePlantReplacement = () => {
-    if (additiveId && plantFunctionalityId && extractionID) {
+    if (
+      additiveId &&
+      plantFunctionalityId &&
+      extractionID &&
+      selectedFoodCategory.length > 0 &&
+      selectedProductCategory.length > 0
+    ) {
       dispatch(
         addReplacement(
           additiveId,
@@ -245,6 +250,8 @@ const SearchPlantReplacement = ({
           handleCancel={handleCancelModal}
           setSelectedFoodCategory={setSelectedFoodCategory}
           setSelectedProductCategory={setSelectedProductCategory}
+          selectedFoodCategory={selectedFoodCategory}
+          selectedProductCategory={selectedProductCategory}
           setComment={setComment}
           comment={comment}
           setReplacementType={setReplacementType}
