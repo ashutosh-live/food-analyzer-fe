@@ -4,7 +4,7 @@ import { useAppSelector, useAppDispatch } from '../../hooks';
 
 import DataGrid from '../DataGrid';
 
-import { getGeneIdsData } from '../../slices/protein';
+import { getGeneIdsData, initialiseGeneIdsGridData } from '../../slices/protein';
 import { GENE_IDS_GRID_SETTINGS } from '../../utils/gene';
 import GeneDetails from './GeneDetails';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
@@ -18,6 +18,13 @@ const ProteinDashboard = () => {
   const [showGeneDetails, setShowGeneDetails] = useState(false);
   const [geneId, setGeneId] = useState<number | string>();
   const [searchString, setSearchString] = useState<string>('');
+
+  useEffect(() => {
+    if (searchString == '') {
+      dispatch(initialiseGeneIdsGridData());
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleRowClick = (rowItem: { id: number }) => {
     setGeneId(rowItem.id);

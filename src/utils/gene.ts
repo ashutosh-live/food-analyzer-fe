@@ -4,9 +4,6 @@ export const GENE_IDS_GRID_SETTINGS: GridSettings = {
   dataGridID: 'gene-data-grid',
   dataGridClass: 'gene-data-grid',
   limit: 5000000,
-  stylesMap: {},
-  rowSelectSettingList: [],
-  filterList: [],
   gridHeaderMap: {
     geneId: {
       label: 'Gene Ids',

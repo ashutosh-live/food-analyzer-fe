@@ -82,7 +82,7 @@ const DataGridTopControls = ({
             </div>
           )}
 
-          {searchColumnList.length > 0 && (
+          {searchColumnList && searchColumnList.length > 0 && (
             <div className="main-search">
               <input
                 type="text"
@@ -102,7 +102,7 @@ const DataGridTopControls = ({
               )}
             </div>
           )}
-          {filterColumnList.length > 0 && (
+          {filterColumnList && filterColumnList.length > 0 && (
             <div className="filterBtn">
               <button
                 className={showFilters ? 'active' : ''}

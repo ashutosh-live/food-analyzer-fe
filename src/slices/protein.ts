@@ -85,6 +85,9 @@ export const proteinSlice = createSlice({
       state.fastaDetails = {};
       state.status = SERVICE_STATUS.FAILED;
     },
+    setInitialGeneIdsGridData: (state) => {
+
+    }
   },
 });
 
@@ -102,6 +105,10 @@ export const {
   getFastaDetailsFailed,
 } = proteinSlice.actions;
 
+export const initialiseGeneIdsGridData =
+  () => async (dispatch: AppDispatch) => {
+    dispatch(defaultReportGridData());
+  };
 export const getGeneIdsData =
   (searchString: string) => async (dispatch: AppDispatch) => {
     dispatch(geneIdsGridDataInProgress());

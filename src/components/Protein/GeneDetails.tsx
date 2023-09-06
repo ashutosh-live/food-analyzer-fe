@@ -62,12 +62,12 @@ const GeneDetails = ({
                   <span>{geneDetails?.geneScientificName || ''}</span>
                 </div>
               </li>
-              <li>                
+              <li>
                 <div className="mergeCol">
                   <label htmlFor="geneSymbol">Gene Symbol</label>
                   <span>{geneDetails?.geneSymbol || ''}</span>
                 </div>
-                 <div className="mergeCol">
+                <div className="mergeCol">
                   <label htmlFor="fasta_length">Nucleotide Id</label>
                   <span>{geneDetails?.nucleotide_id || ''}</span>
                 </div>
@@ -75,7 +75,7 @@ const GeneDetails = ({
                   <label htmlFor="nucleotide_desc">Nucleotide Desc</label>
                   <span>{fastaDetails?.nucleotide_desc || ''}</span>
                 </div>
-              </li>              
+              </li>
               <li>
                 <label htmlFor="fasta_length">Fasta Length</label>
                 <span>{fastaDetails?.fasta_length || ''}</span>
