@@ -59,15 +59,18 @@ export const proteinSlice = createSlice({
       state.errorMsg = '';
       state.successMsg = '';
       state.geneDetails = {};
+      state.fastaDetails = {};
       state.status = SERVICE_STATUS.INPROGRESS;
     },
     getGeneDetailsSucceeded: (state, action: PayloadAction<GeneDetails>) => {
       state.geneDetails = action.payload;
+      state.fastaDetails = {};
       state.status = SERVICE_STATUS.INPROGRESS;
     },
     getGeneDetailsFailed: (state, action: PayloadAction<string>) => {
       state.errorMsg = action.payload;
       state.geneDetails = {};
+      state.fastaDetails = {};
       state.status = SERVICE_STATUS.FAILED;
     },
     getFastaDetailsInProgress: (state) => {

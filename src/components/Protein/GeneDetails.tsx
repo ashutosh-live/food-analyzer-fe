@@ -1,7 +1,7 @@
 import { Modal } from 'react-bootstrap';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import Overlay from '../Overlay';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { getGeneIdDetails, getfastaDetails } from '../../slices/protein';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 interface GeneDetailsProp {
@@ -19,19 +19,30 @@ const GeneDetails = ({
   const { geneDetails, fastaDetails } = useAppSelector(
     (state) => state.protein
   );
+  const [showFasta, setShowFasta] = useState<boolean>(false);
+  const [nucleotideId, setNucleotideId] = useState<number | string>();
 
   useEffect(() => {
     (async () => {
+      setShowFasta(false);
       dispatch(showOverlay());
       geneId && (await dispatch(getGeneIdDetails(geneId)));
       geneDetails &&
         geneDetails?.nucleotide_id &&
-        (await dispatch(getfastaDetails(geneDetails.nucleotide_id)));
+        setNucleotideId(geneDetails.nucleotide_id);
       await dispatch(hideOverlay());
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [geneId]);
 
+  const handleShowFasta = () => {
+    (async () => {
+      dispatch(showOverlay());
+      nucleotideId && (await dispatch(getfastaDetails(nucleotideId)));
+      await setShowFasta(true);
+      await dispatch(hideOverlay());
+    })();
+  };
   return (
     <>
       <Modal
@@ -81,7 +92,15 @@ const GeneDetails = ({
                 <span>{fastaDetails?.fasta_length || ''}</span>
               </li>
               <li>
-                <label htmlFor="fasta">Fasta</label>
+                <label htmlFor="fasta">
+                  {!showFasta ? (
+                    <span aria-hidden onClick={() => handleShowFasta()}>
+                      Show Fasta
+                    </span>
+                  ) : (
+                    <span>Fasta</span>
+                  )}
+                </label>
                 <span>{fastaDetails?.fasta || ''}</span>
               </li>
             </ul>
