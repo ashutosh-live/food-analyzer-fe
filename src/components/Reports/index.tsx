@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Select from 'react-select';
 import DatePicker from 'react-datepicker';
-import { subDays, format, getTime } from 'date-fns';
+import { subDays, addDays, format, getTime } from 'date-fns';
 import * as FileSaver from 'file-saver';
 import XLSX from 'sheetjs-style';
 import _ from 'lodash';
@@ -77,6 +77,8 @@ const ReportsDashboard = () => {
   const handleDateChange = (dates: any) => {
     if (dates) {
       const [updatedStart, updatedEnd] = dates || [null, null];
+      console.log(updatedStart, getTime(updatedStart));
+      console.log(updatedEnd, getTime(updatedEnd));
       setReportTypeFilters({
         ...reportTypeFilters,
         ['startDate']: updatedStart ? getTime(updatedStart) : updatedStart,
@@ -145,7 +147,7 @@ const ReportsDashboard = () => {
               <li>
                 <label htmlFor="dateRange">Date Range</label>
                 <DatePicker
-                  maxDate={new Date()}
+                  maxDate={addDays(new Date(), 3)}
                   startDate={reportTypeFilters.startDate}
                   endDate={reportTypeFilters.endDate}
                   onChange={(dates) => handleDateChange(dates)}
