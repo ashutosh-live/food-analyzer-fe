@@ -4,6 +4,7 @@ import Overlay from '../Overlay';
 import { useEffect, useState } from 'react';
 import { getGeneIdDetails, getfastaDetails } from '../../slices/protein';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
+import ImageLoader from '../ImageLoader';
 interface GeneDetailsProp {
   showGeneDetails: boolean;
   geneId?: number;
@@ -94,11 +95,16 @@ const GeneDetails = ({
               <li>
                 <label htmlFor="fasta">
                   {!showFasta ? (
-                    <span aria-hidden onClick={() => handleShowFasta()}>
+                    <strong aria-hidden onClick={() => handleShowFasta()}>
                       Show Fasta
-                    </span>
+                    </strong>
                   ) : (
-                    <span>Fasta</span>
+                    <div>Fasta 
+                      <a>
+                        <ImageLoader className="imgFirst" name="copy-icon.png" />
+                        <ImageLoader className="imghover" name="copy-icon-green.png" />
+                      </a>
+                    </div>
                   )}
                 </label>
                 <span>{fastaDetails?.fasta || ''}</span>
