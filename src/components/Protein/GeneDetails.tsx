@@ -122,7 +122,7 @@ const GeneDetails = ({
                               name="copy-icon-green.png"
                             />
                           </Link>
-                          {copied && <span>Copied</span>}
+                          {copied && <div className="tooltip-hover">Copied</div>}
                         </div>
                       </CopyToClipboard>
                     </div>
