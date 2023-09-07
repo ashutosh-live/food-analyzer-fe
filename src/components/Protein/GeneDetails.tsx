@@ -1,10 +1,13 @@
 import { Modal } from 'react-bootstrap';
-import { useAppDispatch, useAppSelector } from '../../hooks';
-import Overlay from '../Overlay';
 import { useEffect, useState } from 'react';
+import { useAppDispatch, useAppSelector } from '../../hooks';
+import { Link } from 'react-router-dom';
+import { CopyToClipboard } from 'react-copy-to-clipboard';
+import Overlay from '../Overlay';
 import { getGeneIdDetails, getfastaDetails } from '../../slices/protein';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import ImageLoader from '../ImageLoader';
+
 interface GeneDetailsProp {
   showGeneDetails: boolean;
   geneId?: number;
@@ -21,11 +24,13 @@ const GeneDetails = ({
     (state) => state.protein
   );
   const [showFasta, setShowFasta] = useState<boolean>(false);
+  const [copied, setCopied] = useState<boolean>(false);
   const [nucleotideId, setNucleotideId] = useState<number | string>();
 
   useEffect(() => {
     (async () => {
       setShowFasta(false);
+      setCopied(false);
       dispatch(showOverlay());
       geneId && (await dispatch(getGeneIdDetails(geneId)));
       geneDetails &&
@@ -39,6 +44,7 @@ const GeneDetails = ({
   const handleShowFasta = () => {
     (async () => {
       dispatch(showOverlay());
+      setCopied(false);
       nucleotideId && (await dispatch(getfastaDetails(nucleotideId)));
       await setShowFasta(true);
       await dispatch(hideOverlay());
@@ -99,11 +105,26 @@ const GeneDetails = ({
                       Show Fasta
                     </strong>
                   ) : (
-                    <div>Fasta 
-                      <a>
-                        <ImageLoader className="imgFirst" name="copy-icon.png" />
-                        <ImageLoader className="imghover" name="copy-icon-green.png" />
-                      </a>
+                    <div>
+                      Fasta
+                      <CopyToClipboard
+                        text={fastaDetails?.fasta || ''}
+                        onCopy={() => setCopied(true)}
+                      >
+                        <div className="copyFasta">
+                          <Link to="#">
+                            <ImageLoader
+                              className="imgFirst"
+                              name="copy-icon.png"
+                            />
+                            <ImageLoader
+                              className="imghover"
+                              name="copy-icon-green.png"
+                            />
+                          </Link>
+                          {copied && <span>Copied</span>}
+                        </div>
+                      </CopyToClipboard>
                     </div>
                   )}
                 </label>
