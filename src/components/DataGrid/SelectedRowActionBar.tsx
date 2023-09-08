@@ -97,24 +97,35 @@ const SelectedRowActionBar = ({
               </span>
             </span>
             <div className="dropDown-Menu">
-              {stagesLookUp.map((stage, index) => (
-                <div className="optionType" key={index}>
-                  <div className="radio-panel">
-                    <input
-                      type="radio"
-                      name="stage"
-                      id={`stage-radio-${index}`}
-                      value={stage.value}
-                      checked={formData.stage.value === stage.value}
-                      onChange={(e) => onChange(e.currentTarget.name, stage)}
-                      onClick={(e) => onClick(e.currentTarget.name, '')}
-                    />
-                    <label htmlFor={`stage-radio-${index}`}>
-                      {stage.label}
-                    </label>
+              <div className="bottom-search">
+                <input type="text" placeholder="Search..."/>
+                <button className="btn-search">
+                  <ImageLoader
+                    className="img-fluid"
+                    name="search-icon.svg"
+                  />
+                </button>
+              </div>
+              <div className="dropDown-Menu-scroll">
+                {stagesLookUp.map((stage, index) => (
+                  <div className="optionType" key={index}>
+                    <div className="radio-panel">
+                      <input
+                        type="radio"
+                        name="stage"
+                        id={`stage-radio-${index}`}
+                        value={stage.value}
+                        checked={formData.stage.value === stage.value}
+                        onChange={(e) => onChange(e.currentTarget.name, stage)}
+                        onClick={(e) => onClick(e.currentTarget.name, '')}
+                      />
+                      <label htmlFor={`stage-radio-${index}`}>
+                        {stage.label}
+                      </label>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>  
             </div>
           </li>
         )}
@@ -139,26 +150,37 @@ const SelectedRowActionBar = ({
               </span>
             </span>
             <div className="dropDown-Menu">
-              {assignedToLookUp.map((assignedTo, index) => (
-                <div className="optionType" key={index}>
-                  <div className="radio-panel">
-                    <input
-                      type="radio"
-                      name="assignedTo"
-                      id={`assignedTo-radio-${index}`}
-                      value={assignedTo.value}
-                      checked={formData.assignedTo.value === assignedTo.value}
-                      onChange={(e) =>
-                        onChange(e.currentTarget.name, assignedTo)
-                      }
-                      onClick={(e) => onClick(e.currentTarget.name, '')}
-                    />
-                    <label htmlFor={`assignedTo-radio-${index}`}>
-                      {assignedTo.label}
-                    </label>
+              <div className="bottom-search">
+                <input type="text" placeholder="Search..."/>
+                <button className="btn-search">
+                  <ImageLoader
+                    className="img-fluid"
+                    name="search-icon.svg"
+                  />
+                </button>
+              </div>
+              <div className="dropDown-Menu-scroll">
+                {assignedToLookUp.map((assignedTo, index) => (
+                  <div className="optionType" key={index}>
+                    <div className="radio-panel">
+                      <input
+                        type="radio"
+                        name="assignedTo"
+                        id={`assignedTo-radio-${index}`}
+                        value={assignedTo.value}
+                        checked={formData.assignedTo.value === assignedTo.value}
+                        onChange={(e) =>
+                          onChange(e.currentTarget.name, assignedTo)
+                        }
+                        onClick={(e) => onClick(e.currentTarget.name, '')}
+                      />
+                      <label htmlFor={`assignedTo-radio-${index}`}>
+                        {assignedTo.label}
+                      </label>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>    
             </div>
           </li>
         )}
