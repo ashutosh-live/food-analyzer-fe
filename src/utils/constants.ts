@@ -50,9 +50,11 @@ export const TASK_STATUS = {
   Supervisor_Review_Completed: 7,
   Completed: 8,
   Rework_Pending: 9,
+  Rework_Completed: 10,
 };
 export const MARK_COMPLETE_ALLOWED = [
   TASK_STATUS.Research_Pending,
+  TASK_STATUS.Rework_Pending,
   TASK_STATUS.Quality_Review_Pending,
   TASK_STATUS.Supervisor_Review_Pending,
 ];
