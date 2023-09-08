@@ -165,7 +165,11 @@ const AdditiveWrapper = () => {
                         authRoles?.includes(v)
                       ) && (
                         <button
-                          className="btn btnNormal"
+                          className={
+                            MARK_COMPLETE_ALLOWED.includes(additiveStatus)
+                              ? 'btn btnNormal'
+                              : 'btn btnNormal active'
+                          }
                           onClick={() =>
                             handleCurrentModel('markReworkPending')
                           }

@@ -660,9 +660,9 @@ export const getPlantExtractionsByPlantPart =
   };
 
 export const updateAdditiveStatus =
-  (plantId: number) => async (dispatch: AppDispatch) => {
+  (additiveId: number) => async (dispatch: AppDispatch) => {
     dispatch(inProgress());
-    const response = await AdditiveDetailService.updateStatus(plantId);
+    const response = await AdditiveDetailService.updateStatus(additiveId);
     if (!response.status) {
       dispatch(updateAdditiveStatusFailed(response.message));
       dispatch(toastNotifyError(response.message));
