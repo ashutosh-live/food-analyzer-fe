@@ -1653,6 +1653,49 @@
         }
     }
 }
+.gene-data-grid{
+    .table-wrapper {        
+        .table-formating { 
+            table-layout: fixed;   
+            thead{
+                th{
+                    &:first-child{
+                        text-align:left;  
+                        width:30%;   
+                    }
+                    &:last-child{
+                        text-align:left;  
+                        width:70%;   
+                    } 
+                }
+            }                                                               
+            tbody {
+                td {
+                    &:first-child{
+                        text-align:left;  
+                        width:30%;   
+                    }
+                    &:last-child{
+                        text-align:left;  
+                        width:70%;   
+                    }           
+                    div {
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        padding-right: 15px;
+                        @media screen and (max-width:1366px) {
+                            padding-right: 10px;
+                        }
+                    } 
+                    .action-Icon{
+                        justify-content: flex-start;
+                    }                                                                             
+                }
+            }
+        }
+    }
+}
 .plant-dashboard-data-grid {
     .table-wrapper {
         min-height: 280px;

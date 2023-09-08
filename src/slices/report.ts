@@ -112,4 +112,16 @@ export const runReport =
       dispatch(reportGridDataSucceeded(response.data));
     }
   };
+
+// export const getGeneIdsData =
+//   (geneId: number | string) => async (dispatch: AppDispatch) => {
+//     dispatch(reportGridDataInProgress());
+//     const response = await ReportService.getGeneIds(geneId);
+//     if (!response.status) {
+//       console.log(response);
+//     } else {
+//       console.log(response);
+//     }
+//   };
+
 export default reportSlice.reducer;
