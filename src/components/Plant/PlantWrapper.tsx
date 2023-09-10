@@ -103,20 +103,6 @@ const PlantWrapper = () => {
     setShowConfirmModel(true);
   };
 
-  const handleIsOriginal = (value: string) => {
-    setCurrentIsOriginal(value);
-    dispatch(updateIsOriginal(plantId, value, plantsData.scientificName));
-  };
-
-  const handleShowMorePlants = () => {
-    const otherPlants = plantsData.otherPlants;
-    otherPlants &&
-      otherPlants.length > 0 &&
-      otherPlants?.map((plant: any, index: number) => {
-        window.open(`/plants/${plant.id}`, `${index}`);
-      });
-  };
-
   const renderTab = () => {
     if (activeLeftMenu === 'plant-details') {
       return (

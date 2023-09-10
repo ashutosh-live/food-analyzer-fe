@@ -32,6 +32,8 @@ import {
   WEEKLY_ENERGY_DRINK_GRID_SETTINGS,
 } from '../../utils/Report';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
+import { getGeneIdsData } from '../../slices/protein';
+
 
 const getJson = (reportFuncRow: Record<string, GridCell> | undefined = {}) =>
   Object.keys(reportFuncRow).reduce(
@@ -58,6 +60,7 @@ const ReportsDashboard = () => {
   useEffect(() => {
     // Update the document title using the browser API
     dispatch(getReportTypeLookUp());
+    dispatch(getGeneIdsData('LPAAT2'));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
