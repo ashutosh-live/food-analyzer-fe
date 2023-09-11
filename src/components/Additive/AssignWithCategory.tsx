@@ -83,7 +83,7 @@ const AssignWithCategory = ({
     const searchString = event.currentTarget.value;
     const filtered = assignedToLookUp.filter((entry) =>
       Object.values(entry).some(
-        (val) => typeof val === 'string' && val.includes(searchString)
+        (val) => typeof val === 'string' && val.includes(searchString.toLowerCase())
       )
     );
     setFilterAssignedTo(filtered);
@@ -92,7 +92,7 @@ const AssignWithCategory = ({
     const searchString = event.currentTarget.value;
     const filtered = stagesLookUp.filter((entry) =>
       Object.values(entry).some(
-        (val) => typeof val === 'string' && val.includes(searchString)
+        (val) => typeof val === 'string' && val.includes(searchString.toLowerCase())
       )
     );
     setFilterStages(filtered);
@@ -104,7 +104,7 @@ const AssignWithCategory = ({
     const searchString = event.currentTarget.value;
     const filtered = foodCategoryLookUp.filter((entry) =>
       Object.values(entry).some(
-        (val) => typeof val === 'string' && val.includes(searchString)
+        (val) => typeof val === 'string' && val.includes(searchString.toLowerCase())
       )
     );
     setFilterFoodCategory(filtered);
