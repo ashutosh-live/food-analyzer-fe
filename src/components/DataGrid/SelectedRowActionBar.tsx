@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import DatePicker from 'react-datepicker';
 
@@ -56,6 +56,14 @@ const SelectedRowActionBar = ({
   });
 
   const [showSaveButton, setShowSaveButton] = useState(false);
+  const [filterAssignedTo, setFilterAssignedTo] = useState<LookUp[]>([]);
+  const [filterStages, setFilterStages] = useState<LookUp[]>([]);
+
+  useEffect(() => {
+    setFilterAssignedTo(assignedToLookUp);
+    setFilterStages(stagesLookUp);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const onChange = (name: string, value: string | LookUp | Date | null) => {
     const updatedFormData = {
@@ -73,6 +81,24 @@ const SelectedRowActionBar = ({
     };
     setFormData(updatedFormData);
     setShowSaveButton(validateFormData(updatedFormData));
+  };
+  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const searchString = event.currentTarget.value;
+    const filtered = assignedToLookUp.filter((entry) =>
+      Object.values(entry).some(
+        (val) => typeof val === 'string' && val.includes(searchString)
+      )
+    );
+    setFilterAssignedTo(filtered);
+  };
+  const handleStatusChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const searchString = event.currentTarget.value;
+    const filtered = stagesLookUp.filter((entry) =>
+      Object.values(entry).some(
+        (val) => typeof val === 'string' && val.includes(searchString)
+      )
+    );
+    setFilterStages(filtered);
   };
 
   return (
@@ -98,16 +124,17 @@ const SelectedRowActionBar = ({
             </span>
             <div className="dropDown-Menu">
               <div className="bottom-search">
-                <input type="text" placeholder="Search..."/>
+                <input
+                  type="text"
+                  placeholder="Search..."
+                  onChange={(e) => handleStatusChange(e)}
+                />
                 <button className="btn-search">
-                  <ImageLoader
-                    className="img-fluid"
-                    name="search-icon.svg"
-                  />
+                  <ImageLoader className="img-fluid" name="search-icon.svg" />
                 </button>
               </div>
               <div className="dropDown-Menu-scroll">
-                {stagesLookUp.map((stage, index) => (
+                {filterStages.map((stage, index) => (
                   <div className="optionType" key={index}>
                     <div className="radio-panel">
                       <input
@@ -125,7 +152,7 @@ const SelectedRowActionBar = ({
                     </div>
                   </div>
                 ))}
-              </div>  
+              </div>
             </div>
           </li>
         )}
@@ -151,16 +178,17 @@ const SelectedRowActionBar = ({
             </span>
             <div className="dropDown-Menu">
               <div className="bottom-search">
-                <input type="text" placeholder="Search..."/>
+                <input
+                  type="text"
+                  placeholder="Search..."
+                  onChange={(e) => handleInputChange(e)}
+                />
                 <button className="btn-search">
-                  <ImageLoader
-                    className="img-fluid"
-                    name="search-icon.svg"
-                  />
+                  <ImageLoader className="img-fluid" name="search-icon.svg" />
                 </button>
               </div>
               <div className="dropDown-Menu-scroll">
-                {assignedToLookUp.map((assignedTo, index) => (
+                {filterAssignedTo.map((assignedTo, index) => (
                   <div className="optionType" key={index}>
                     <div className="radio-panel">
                       <input
@@ -180,7 +208,7 @@ const SelectedRowActionBar = ({
                     </div>
                   </div>
                 ))}
-              </div>    
+              </div>
             </div>
           </li>
         )}
