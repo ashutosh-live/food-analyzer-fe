@@ -155,8 +155,8 @@ const PlantWrapper = () => {
               <div className="rightPanel">
                 <ul className="action-btn">
                   <li>
-                    {plantCurrentStatus != TASK_STATUS.Rework_Pending &&
-                      plantCurrentStatus != TASK_STATUS.Unassigned &&
+                    {(plantCurrentStatus != TASK_STATUS.Rework_Pending ||
+                      plantCurrentStatus != TASK_STATUS.Unassigned) &&
                       TASK_REWORK_PERMISSION.some((v) =>
                         authRoles?.includes(v)
                       ) && (
