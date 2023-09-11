@@ -184,35 +184,37 @@ const AssignWithCategory = ({
                   : 'Select'}
               </span>
             </span>
-            <div className="bottom-search">
-              <input
-                type="text"
-                placeholder="Search..."
-                onChange={(e) => handleInputChange(e)}
-              />
-              <button className="btn-search">
-                <ImageLoader className="img-fluid" name="search-icon.svg" />
-              </button>
-            </div>
             <div className="dropDown-Menu">
-              {filterAssignedTo.map((assignedTo, index) => (
-                <div className="optionType" key={index}>
-                  <div className="radio-panel">
-                    <input
-                      type="radio"
-                      name="assignedTo"
-                      id={`assignedTo-radio-${index}`}
-                      value={assignedTo.value}
-                      checked={formData.assignedTo.value === assignedTo.value}
-                      onChange={() => onChange('assignedTo', assignedTo)}
-                      onClick={() => onClick('assignedTo', '')}
-                    />
-                    <label htmlFor={`assignedTo-radio-${index}`}>
-                      {assignedTo.label}
-                    </label>
+              <div className="bottom-search">
+                <input
+                  type="text"
+                  placeholder="Search..."
+                  onChange={(e) => handleInputChange(e)}
+                />
+                <button className="btn-search">
+                  <ImageLoader className="img-fluid" name="search-icon.svg" />
+                </button>
+              </div>
+              <div className="dropDown-Menu-scroll">
+                {filterAssignedTo.map((assignedTo, index) => (
+                  <div className="optionType" key={index}>
+                    <div className="radio-panel">
+                      <input
+                        type="radio"
+                        name="assignedTo"
+                        id={`assignedTo-radio-${index}`}
+                        value={assignedTo.value}
+                        checked={formData.assignedTo.value === assignedTo.value}
+                        onChange={() => onChange('assignedTo', assignedTo)}
+                        onClick={() => onClick('assignedTo', '')}
+                      />
+                      <label htmlFor={`assignedTo-radio-${index}`}>
+                        {assignedTo.label}
+                      </label>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </li>
         )}
@@ -233,37 +235,43 @@ const AssignWithCategory = ({
                   : 'Select'}
               </span>
             </span>
-            <div className="bottom-search">
-              <input
-                type="text"
-                placeholder="Search..."
-                onChange={(e) => handleFoodCategoryChange(e)}
-              />
-              <button className="btn-search">
-                <ImageLoader className="img-fluid" name="search-icon.svg" />
-              </button>
-            </div>
             <div className="dropDown-Menu">
-              {filterFoodCategory.map((foodCategory: LookUp, index: number) => (
-                <div className="optionType" key={index}>
-                  <div className="radio-panel">
-                    <input
-                      type="radio"
-                      name="foodCategory"
-                      id={`foodCategory-radio-${index}`}
-                      value={foodCategory.value}
-                      checked={
-                        formData.foodCategory.value === foodCategory.value
-                      }
-                      onChange={() => onChange('foodCategory', foodCategory)}
-                      onClick={() => onClick('foodCategory', '')}
-                    />
-                    <label htmlFor={`foodCategory-radio-${index}`}>
-                      {foodCategory.label}
-                    </label>
-                  </div>
-                </div>
-              ))}
+              <div className="bottom-search">
+                <input
+                  type="text"
+                  placeholder="Search..."
+                  onChange={(e) => handleFoodCategoryChange(e)}
+                />
+                <button className="btn-search">
+                  <ImageLoader className="img-fluid" name="search-icon.svg" />
+                </button>
+              </div>
+              <div className="dropDown-Menu-scroll">
+                {filterFoodCategory.map(
+                  (foodCategory: LookUp, index: number) => (
+                    <div className="optionType" key={index}>
+                      <div className="radio-panel">
+                        <input
+                          type="radio"
+                          name="foodCategory"
+                          id={`foodCategory-radio-${index}`}
+                          value={foodCategory.value}
+                          checked={
+                            formData.foodCategory.value === foodCategory.value
+                          }
+                          onChange={() =>
+                            onChange('foodCategory', foodCategory)
+                          }
+                          onClick={() => onClick('foodCategory', '')}
+                        />
+                        <label htmlFor={`foodCategory-radio-${index}`}>
+                          {foodCategory.label}
+                        </label>
+                      </div>
+                    </div>
+                  )
+                )}
+              </div>
             </div>
           </li>
         )}
