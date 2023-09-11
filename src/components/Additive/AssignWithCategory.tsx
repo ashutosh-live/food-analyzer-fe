@@ -143,24 +143,26 @@ const AssignWithCategory = ({
                   <ImageLoader className="img-fluid" name="search-icon.svg" />
                 </button>
               </div>
-              {filterStages.map((workStatus, index) => (
-                <div className="optionType" key={index}>
-                  <div className="radio-panel">
-                    <input
-                      type="radio"
-                      name="stage"
-                      id={`stage-radio-${index}`}
-                      value={workStatus.value}
-                      checked={formData.workStatus.value === workStatus.value}
-                      onChange={() => onChange('workStatus', workStatus)}
-                      onClick={() => onClick('workStatus', '')}
-                    />
-                    <label htmlFor={`stage-radio-${index}`}>
-                      {workStatus.label}
-                    </label>
+              <div className="dropDown-Menu-scroll">
+                {filterStages.map((workStatus, index) => (
+                  <div className="optionType" key={index}>
+                    <div className="radio-panel">
+                      <input
+                        type="radio"
+                        name="stage"
+                        id={`stage-radio-${index}`}
+                        value={workStatus.value}
+                        checked={formData.workStatus.value === workStatus.value}
+                        onChange={() => onChange('workStatus', workStatus)}
+                        onClick={() => onClick('workStatus', '')}
+                      />
+                      <label htmlFor={`stage-radio-${index}`}>
+                        {workStatus.label}
+                      </label>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </li>
         )}
