@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { AdditiveTaskFormData, LookUp } from '../../utils/types';
@@ -51,6 +51,15 @@ const AssignWithCategory = ({
   });
 
   const [showSaveButton, setShowSaveButton] = useState(false);
+  const [filterAssignedTo, setFilterAssignedTo] = useState<LookUp[]>([]);
+  const [filterStages, setFilterStages] = useState<LookUp[]>([]);
+  const [filterFoodCategory, setFilterFoodCategory] = useState<LookUp[]>([]);
+  useEffect(() => {
+    setFilterAssignedTo(assignedToLookUp);
+    setFilterStages(stagesLookUp);
+    setFilterFoodCategory(foodCategoryLookUp);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const onChange = (name: string, value: LookUp) => {
     const updatedFormData = {
@@ -68,6 +77,37 @@ const AssignWithCategory = ({
     };
     setFormData(updatedFormData);
     setShowSaveButton(validateFormData(updatedFormData));
+  };
+
+  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const searchString = event.currentTarget.value;
+    const filtered = assignedToLookUp.filter((entry) =>
+      Object.values(entry).some(
+        (val) => typeof val === 'string' && val.includes(searchString)
+      )
+    );
+    setFilterAssignedTo(filtered);
+  };
+  const handleStatusChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const searchString = event.currentTarget.value;
+    const filtered = stagesLookUp.filter((entry) =>
+      Object.values(entry).some(
+        (val) => typeof val === 'string' && val.includes(searchString)
+      )
+    );
+    setFilterStages(filtered);
+  };
+
+  const handleFoodCategoryChange = (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const searchString = event.currentTarget.value;
+    const filtered = foodCategoryLookUp.filter((entry) =>
+      Object.values(entry).some(
+        (val) => typeof val === 'string' && val.includes(searchString)
+      )
+    );
+    setFilterFoodCategory(filtered);
   };
   return (
     <div className="fixedBottom-bar">
@@ -93,24 +133,36 @@ const AssignWithCategory = ({
               </span>
             </span>
             <div className="dropDown-Menu">
-              {stagesLookUp.map((workStatus, index) => (
-                <div className="optionType" key={index}>
-                  <div className="radio-panel">
-                    <input
-                      type="radio"
-                      name="stage"
-                      id={`stage-radio-${index}`}
-                      value={workStatus.value}
-                      checked={formData.workStatus.value === workStatus.value}
-                      onChange={() => onChange('workStatus', workStatus)}
-                      onClick={() => onClick('workStatus', '')}
-                    />
-                    <label htmlFor={`stage-radio-${index}`}>
-                      {workStatus.label}
-                    </label>
+              <div className="bottom-search">
+                <input
+                  type="text"
+                  placeholder="Search..."
+                  onChange={(e) => handleStatusChange(e)}
+                />
+                <button className="btn-search">
+                  <ImageLoader className="img-fluid" name="search-icon.svg" />
+                </button>
+              </div>
+              <div className="dropDown-Menu-scroll">
+                {filterStages.map((workStatus, index) => (
+                  <div className="optionType" key={index}>
+                    <div className="radio-panel">
+                      <input
+                        type="radio"
+                        name="stage"
+                        id={`stage-radio-${index}`}
+                        value={workStatus.value}
+                        checked={formData.workStatus.value === workStatus.value}
+                        onChange={() => onChange('workStatus', workStatus)}
+                        onClick={() => onClick('workStatus', '')}
+                      />
+                      <label htmlFor={`stage-radio-${index}`}>
+                        {workStatus.label}
+                      </label>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </li>
         )}
@@ -135,24 +187,36 @@ const AssignWithCategory = ({
               </span>
             </span>
             <div className="dropDown-Menu">
-              {assignedToLookUp.map((assignedTo, index) => (
-                <div className="optionType" key={index}>
-                  <div className="radio-panel">
-                    <input
-                      type="radio"
-                      name="assignedTo"
-                      id={`assignedTo-radio-${index}`}
-                      value={assignedTo.value}
-                      checked={formData.assignedTo.value === assignedTo.value}
-                      onChange={() => onChange('assignedTo', assignedTo)}
-                      onClick={() => onClick('assignedTo', '')}
-                    />
-                    <label htmlFor={`assignedTo-radio-${index}`}>
-                      {assignedTo.label}
-                    </label>
+              <div className="bottom-search">
+                <input
+                  type="text"
+                  placeholder="Search..."
+                  onChange={(e) => handleInputChange(e)}
+                />
+                <button className="btn-search">
+                  <ImageLoader className="img-fluid" name="search-icon.svg" />
+                </button>
+              </div>
+              <div className="dropDown-Menu-scroll">
+                {filterAssignedTo.map((assignedTo, index) => (
+                  <div className="optionType" key={index}>
+                    <div className="radio-panel">
+                      <input
+                        type="radio"
+                        name="assignedTo"
+                        id={`assignedTo-radio-${index}`}
+                        value={assignedTo.value}
+                        checked={formData.assignedTo.value === assignedTo.value}
+                        onChange={() => onChange('assignedTo', assignedTo)}
+                        onClick={() => onClick('assignedTo', '')}
+                      />
+                      <label htmlFor={`assignedTo-radio-${index}`}>
+                        {assignedTo.label}
+                      </label>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </li>
         )}
@@ -174,26 +238,42 @@ const AssignWithCategory = ({
               </span>
             </span>
             <div className="dropDown-Menu">
-              {foodCategoryLookUp.map((foodCategory: LookUp, index: number) => (
-                <div className="optionType" key={index}>
-                  <div className="radio-panel">
-                    <input
-                      type="radio"
-                      name="foodCategory"
-                      id={`foodCategory-radio-${index}`}
-                      value={foodCategory.value}
-                      checked={
-                        formData.foodCategory.value === foodCategory.value
-                      }
-                      onChange={() => onChange('foodCategory', foodCategory)}
-                      onClick={() => onClick('foodCategory', '')}
-                    />
-                    <label htmlFor={`foodCategory-radio-${index}`}>
-                      {foodCategory.label}
-                    </label>
-                  </div>
-                </div>
-              ))}
+              <div className="bottom-search">
+                <input
+                  type="text"
+                  placeholder="Search..."
+                  onChange={(e) => handleFoodCategoryChange(e)}
+                />
+                <button className="btn-search">
+                  <ImageLoader className="img-fluid" name="search-icon.svg" />
+                </button>
+              </div>
+              <div className="dropDown-Menu-scroll">
+                {filterFoodCategory.map(
+                  (foodCategory: LookUp, index: number) => (
+                    <div className="optionType" key={index}>
+                      <div className="radio-panel">
+                        <input
+                          type="radio"
+                          name="foodCategory"
+                          id={`foodCategory-radio-${index}`}
+                          value={foodCategory.value}
+                          checked={
+                            formData.foodCategory.value === foodCategory.value
+                          }
+                          onChange={() =>
+                            onChange('foodCategory', foodCategory)
+                          }
+                          onClick={() => onClick('foodCategory', '')}
+                        />
+                        <label htmlFor={`foodCategory-radio-${index}`}>
+                          {foodCategory.label}
+                        </label>
+                      </div>
+                    </div>
+                  )
+                )}
+              </div>
             </div>
           </li>
         )}

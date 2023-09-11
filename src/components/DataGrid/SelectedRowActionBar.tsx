@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import DatePicker from 'react-datepicker';
 
@@ -56,6 +56,14 @@ const SelectedRowActionBar = ({
   });
 
   const [showSaveButton, setShowSaveButton] = useState(false);
+  const [filterAssignedTo, setFilterAssignedTo] = useState<LookUp[]>([]);
+  const [filterStages, setFilterStages] = useState<LookUp[]>([]);
+
+  useEffect(() => {
+    setFilterAssignedTo(assignedToLookUp);
+    setFilterStages(stagesLookUp);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const onChange = (name: string, value: string | LookUp | Date | null) => {
     const updatedFormData = {
@@ -73,6 +81,24 @@ const SelectedRowActionBar = ({
     };
     setFormData(updatedFormData);
     setShowSaveButton(validateFormData(updatedFormData));
+  };
+  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const searchString = event.currentTarget.value;
+    const filtered = assignedToLookUp.filter((entry) =>
+      Object.values(entry).some(
+        (val) => typeof val === 'string' && val.includes(searchString)
+      )
+    );
+    setFilterAssignedTo(filtered);
+  };
+  const handleStatusChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const searchString = event.currentTarget.value;
+    const filtered = stagesLookUp.filter((entry) =>
+      Object.values(entry).some(
+        (val) => typeof val === 'string' && val.includes(searchString)
+      )
+    );
+    setFilterStages(filtered);
   };
 
   return (
@@ -97,24 +123,36 @@ const SelectedRowActionBar = ({
               </span>
             </span>
             <div className="dropDown-Menu">
-              {stagesLookUp.map((stage, index) => (
-                <div className="optionType" key={index}>
-                  <div className="radio-panel">
-                    <input
-                      type="radio"
-                      name="stage"
-                      id={`stage-radio-${index}`}
-                      value={stage.value}
-                      checked={formData.stage.value === stage.value}
-                      onChange={(e) => onChange(e.currentTarget.name, stage)}
-                      onClick={(e) => onClick(e.currentTarget.name, '')}
-                    />
-                    <label htmlFor={`stage-radio-${index}`}>
-                      {stage.label}
-                    </label>
+              <div className="bottom-search">
+                <input
+                  type="text"
+                  placeholder="Search..."
+                  onChange={(e) => handleStatusChange(e)}
+                />
+                <button className="btn-search">
+                  <ImageLoader className="img-fluid" name="search-icon.svg" />
+                </button>
+              </div>
+              <div className="dropDown-Menu-scroll">
+                {filterStages.map((stage, index) => (
+                  <div className="optionType" key={index}>
+                    <div className="radio-panel">
+                      <input
+                        type="radio"
+                        name="stage"
+                        id={`stage-radio-${index}`}
+                        value={stage.value}
+                        checked={formData.stage.value === stage.value}
+                        onChange={(e) => onChange(e.currentTarget.name, stage)}
+                        onClick={(e) => onClick(e.currentTarget.name, '')}
+                      />
+                      <label htmlFor={`stage-radio-${index}`}>
+                        {stage.label}
+                      </label>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </li>
         )}
@@ -139,26 +177,38 @@ const SelectedRowActionBar = ({
               </span>
             </span>
             <div className="dropDown-Menu">
-              {assignedToLookUp.map((assignedTo, index) => (
-                <div className="optionType" key={index}>
-                  <div className="radio-panel">
-                    <input
-                      type="radio"
-                      name="assignedTo"
-                      id={`assignedTo-radio-${index}`}
-                      value={assignedTo.value}
-                      checked={formData.assignedTo.value === assignedTo.value}
-                      onChange={(e) =>
-                        onChange(e.currentTarget.name, assignedTo)
-                      }
-                      onClick={(e) => onClick(e.currentTarget.name, '')}
-                    />
-                    <label htmlFor={`assignedTo-radio-${index}`}>
-                      {assignedTo.label}
-                    </label>
+              <div className="bottom-search">
+                <input
+                  type="text"
+                  placeholder="Search..."
+                  onChange={(e) => handleInputChange(e)}
+                />
+                <button className="btn-search">
+                  <ImageLoader className="img-fluid" name="search-icon.svg" />
+                </button>
+              </div>
+              <div className="dropDown-Menu-scroll">
+                {filterAssignedTo.map((assignedTo, index) => (
+                  <div className="optionType" key={index}>
+                    <div className="radio-panel">
+                      <input
+                        type="radio"
+                        name="assignedTo"
+                        id={`assignedTo-radio-${index}`}
+                        value={assignedTo.value}
+                        checked={formData.assignedTo.value === assignedTo.value}
+                        onChange={(e) =>
+                          onChange(e.currentTarget.name, assignedTo)
+                        }
+                        onClick={(e) => onClick(e.currentTarget.name, '')}
+                      />
+                      <label htmlFor={`assignedTo-radio-${index}`}>
+                        {assignedTo.label}
+                      </label>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </li>
         )}
