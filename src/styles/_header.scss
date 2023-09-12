@@ -785,15 +785,14 @@
                 border-radius: 8px 8px 0 0;
                 -webkit-border-radius: 8px 8px 0 0;
                 -moz-border-radius: 8px 8px 0 0;
-                padding: 25px 20px;
+                padding:17px 15px;
                 left: 50%;
                 bottom: 100px;
                 transform: translate(-50%, 0px);
                 -webkit-transform: translate(-50%, 0px);
                 -moz-transform: translate(-50%, 0px);
                 border-bottom: none;
-                max-height:400px;
-                overflow: auto;
+                
                 @media screen and (max-width:991px) {
                     width: 100%;
                 }
@@ -828,94 +827,125 @@
                     border-width: 8px;
                     margin-left: -8px;
                 }
-
-                .optionType {
+                .bottom-search{
+                    position:relative;
+                    float:left;
+                    width:100%;   
+                    margin-bottom: 15px;                 
+                    input[type="text"]{                    
+                        height:48px;
+                        color: #707070;
+                        border-radius:4px;
+                        -webkit-border-radius:4px;
+                        -moz-border-radius:4px;    
+                        padding:3px 42px 3px 10px;                                     
+                    }    
+                    .btn-search{
+                        position: absolute;
+                        top: 8px;
+                        right: 8px;
+                        height: 32px;
+                        width: 32px;
+                        border-radius: 4px;
+                        background-color: #7FB541;
+                        border: none;
+                        line-height: 13px;
+                    }
+                }
+                .dropDown-Menu-scroll{
+                    height:270px;
+                    overflow: auto;
                     float: left;
                     width: 100%;
-                    position: relative;
-                    list-style: none;
-                    margin-bottom: 10px;
-                    padding: 0;
-                    margin-right: 0;
-                    height: auto;
+                    .optionType {
+                        float: left;
+                        width: 100%;
+                        position: relative;
+                        list-style: none;
+                        margin-bottom: 10px;
+                        padding: 0;
+                        margin-right: 0;
+                        height: auto;
 
-                    &:last-child {
-                        margin-bottom: 0px;
-                    }
+                        &:last-child {
+                            margin-bottom: 0px;
+                        }
 
-                    a {
-                        .radio-panel {
-                            label {
-                                color: #6C7789;
-                                font-size: 0.875rem;
-                                font-weight: bold;
-                                letter-spacing: 0;
-                                line-height: 19px;
-                                cursor: pointer;
+                        a {
+                            .radio-panel {
+                                label {
+                                    color: #6C7789;
+                                    font-size: 0.875rem;
+                                    font-weight: bold;
+                                    letter-spacing: 0;
+                                    line-height: 19px;
+                                    cursor: pointer;
+                                }
                             }
                         }
+
                     }
-
-                }
-
-                &.dropdownBig {
-                    width: 393px;
-                    padding: 15px;
-                    overflow: visible;
-                    .optionType {
-                        .textBlock {
-                            background: #fff;
-                            border: none;
-                            height: 160px;
-                            border-radius: 4px;
-                            width: 100%;
-
-                            textarea {
-                                color: #73788E;
-                                font-family: "PT Sans";
-                                font-size: 12px;
-                                letter-spacing: 0;
-                                line-height: 15px;
+                    &.dropdownBig {
+                        width: 393px;
+                        padding: 15px;
+                        overflow: visible;
+                        .optionType {
+                            .textBlock {
                                 background: #fff;
                                 border: none;
-                                height: 110px;
-                                resize: none;
-                                padding: 13px 13px 0px 13px;
-                            }
-
-                            .btnSave {
-                                height: auto;
-                                width: auto;
-                                color: #FFFFFF;
-                                font-size: 0.75rem;
-                                font-weight: bold;
-                                letter-spacing: 0;
-                                text-align: center;
-                                display: inline-block;
-                                border: none;
-                                position: absolute;
-                                bottom: 13px;
-                                right: 17px;
-                                padding: 5px 18px;
+                                height: 160px;
                                 border-radius: 4px;
-                                background-color: #6A7587;
+                                width: 100%;
+
+                                textarea {
+                                    color: #73788E;
+                                    font-family: "PT Sans";
+                                    font-size: 12px;
+                                    letter-spacing: 0;
+                                    line-height: 15px;
+                                    background: #fff;
+                                    border: none;
+                                    height: 110px;
+                                    resize: none;
+                                    padding: 13px 13px 0px 13px;
+                                }
+
+                                .btnSave {
+                                    height: auto;
+                                    width: auto;
+                                    color: #FFFFFF;
+                                    font-size: 0.75rem;
+                                    font-weight: bold;
+                                    letter-spacing: 0;
+                                    text-align: center;
+                                    display: inline-block;
+                                    border: none;
+                                    position: absolute;
+                                    bottom: 13px;
+                                    right: 17px;
+                                    padding: 5px 18px;
+                                    border-radius: 4px;
+                                    background-color: #6A7587;
+                                }
                             }
                         }
                     }
-                }
+                }                    
             }
 
             &:nth-child(2) {
                 .dropDown-Menu {
-                    max-height: 320px;
-                    overflow: auto;
+                    .dropDown-Menu-scroll{
+                        max-height: 320px;
+                        overflow: auto;
+                    }    
                 }
             }
 
             &:hover {
-                .dropDown-Menu {
+                .dropDown-Menu {                    
                     opacity: 1;
-                    visibility: visible;
+                    visibility: visible;                      
                 }
 
                 span {
@@ -960,7 +990,9 @@
             &:nth-child(1) {
                 @media screen and (max-width:991px) {
                     .dropDown-Menu {
-                        bottom: 92px;
+                        .dropDown-Menu-scroll{
+                            bottom: 92px;
+                        }
                     }
                 }
             }
@@ -968,7 +1000,9 @@
             &:nth-child(2) {
                 @media screen and (max-width:991px) {
                     .dropDown-Menu {
-                        bottom: 92px;
+                        .dropDown-Menu-scroll{
+                            bottom: 92px;
+                        }
                     }
                 }
             }
@@ -976,7 +1010,9 @@
             &:nth-child(3) {
                 @media screen and (max-width:991px) {
                     .dropDown-Menu {
-                        bottom: 152px;
+                        .dropDown-Menu-scroll{
+                            bottom: 152px;
+                        }
                     }
                 }
             }
@@ -984,7 +1020,9 @@
             &:nth-child(4) {
                 @media screen and (max-width:991px) {
                     .dropDown-Menu {
-                        bottom: 152px;
+                        .dropDown-Menu-scroll{
+                            bottom: 152px;
+                        }
                     }
                 }
             }

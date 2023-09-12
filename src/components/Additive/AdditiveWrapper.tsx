@@ -159,8 +159,8 @@ const AdditiveWrapper = () => {
               <div className="rightPanel">
                 <ul className="action-btn">
                   <li>
-                    {additiveStatus != TASK_STATUS.Unassigned &&
-                      additiveStatus != TASK_STATUS.Rework_Pending &&
+                    {(additiveStatus != TASK_STATUS.Unassigned ||
+                      additiveStatus != TASK_STATUS.Rework_Pending) &&
                       TASK_REWORK_PERMISSION.some((v) =>
                         authRoles?.includes(v)
                       ) && (
