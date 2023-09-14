@@ -80,7 +80,10 @@ const ReportsDashboard = () => {
           : null,
       ['endDate']:
         selectedOption.value.toString() != '0' ? getTime(new Date()) : null,
+      ['fromResearchStage']: '',
+      ['toResearchStage']: [],
     });
+    setReportFromStageSelection([]);
   };
   const handleDateChange = (dates: any) => {
     if (dates) {
@@ -93,7 +96,6 @@ const ReportsDashboard = () => {
     }
   };
   const handleRunReport = () => {
-    console.log(reportTypeFilters);
     if (
       reportTypeFilters.reportType &&
       reportTypeFilters.reportType != ADDITIVE_ASSIGNMENT_STATUS_CHANGE &&
