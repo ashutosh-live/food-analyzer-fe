@@ -167,7 +167,7 @@ const ReportsDashboard = () => {
           </div>
         </div>
         <div className="row">
-          <div className="report-filter-list">
+          <div className="report-filter-list MB10">
             <ul className="filterType">
               <li>
                 <label htmlFor="reportType">Report Type</label>
@@ -185,51 +185,12 @@ const ReportsDashboard = () => {
                   {/* {langaugeError && (
                     <p className="error-msz">{ADDITIVE_MSG.SELECT_LANGUAGE}</p>
                   )} */}
-                </strong>
-              </li>
-              {reportTypeFilters.reportType ===
-                ADDITIVE_ASSIGNMENT_STATUS_CHANGE && (
-                <>
-                  <li>
-                    <label htmlFor="reportType">From Status</label>
-                    <strong>
-                      <Select
-                        name="fromResearchStage"
-                        options={stagesLookUp}
-                        onChange={(selectedOption) =>
-                          handleFromStatusChange(selectedOption)
-                        }
-                        value={stagesLookUp.find(
-                          (obj) =>
-                            obj.value === reportTypeFilters.fromResearchStage
-                        )}
-                      />
-                      {/* {langaugeError && (
-                    <p className="error-msz">{ADDITIVE_MSG.SELECT_LANGUAGE}</p>
-                  )} */}
-                    </strong>
-                  </li>
-                  <li>
-                    <label htmlFor="reportType">To Status</label>
-                    <strong>
-                      <Select
-                        name="toResearchStage"
-                        options={stagesLookUp}
-                        isMulti
-                        onChange={(selectedOption) =>
-                          handleToStatusChange(selectedOption)
-                        }
-                        value={reportFromStageSelection}
-                      />
-                      {/* {langaugeError && (
-                    <p className="error-msz">{ADDITIVE_MSG.SELECT_LANGUAGE}</p>
-                  )} */}
-                    </strong>
-                  </li>
-                </>
-              )}
+                </strong> 
 
-              <li>
+              </li>
+              
+
+              <li className="wdSmall">
                 <label htmlFor="dateRange">Date Range</label>
                 <DatePicker
                   maxDate={new Date()}
@@ -244,12 +205,72 @@ const ReportsDashboard = () => {
                   dateFormat={DEFAULT_DATE_FORMAT}
                 />
               </li>
-              <li>
+              <li className="wdRight">
                 <button className="btn-run" onClick={handleRunReport}>
                   Run Report
                 </button>
               </li>
             </ul>
+            
+          </div>
+          <div className="report-filter-list">
+            {reportTypeFilters.reportType ===
+          ADDITIVE_ASSIGNMENT_STATUS_CHANGE && (
+          <>
+           <ul className="filterType">
+            <li>
+              <label htmlFor="reportType">From Status</label>
+              <strong>
+                <Select
+                  name="fromResearchStage"
+                  options={stagesLookUp}
+                  onChange={(selectedOption) =>
+                    handleFromStatusChange(selectedOption)
+                  }
+                  value={stagesLookUp.find(
+                    (obj) =>
+                      obj.value === reportTypeFilters.fromResearchStage
+                  )}
+                />
+                {/* {langaugeError && (
+              <p className="error-msz">{ADDITIVE_MSG.SELECT_LANGUAGE}</p>
+            )} */}
+              </strong>
+            </li>
+            <li className="wdLarge">
+              <label htmlFor="reportType">To Status</label>
+              <strong>
+                <Select
+                  name="toResearchStage"
+                  options={stagesLookUp}
+                  isMulti
+                  onChange={(selectedOption) =>
+                    handleToStatusChange(selectedOption)
+                  }
+                  value={reportFromStageSelection}
+                />
+                {/* {langaugeError && (
+              <p className="error-msz">{ADDITIVE_MSG.SELECT_LANGUAGE}</p>
+            )} */}
+              </strong>
+            </li>
+            </ul>
+          </>
+        )}
+          </div>
+        </div>
+
+        {reportGridData.reportSlug && (
+          <div className="subHeading download-Item">
+            <h2>
+              {_.startCase(reportGridData.reportSlug)} ({' '}
+              {reportGridData.startDate &&
+                format(+reportGridData.startDate, DEFAULT_DATE_FORMAT)}{' '}
+              -{' '}
+              {reportGridData.endDate &&
+                format(+reportGridData.endDate, DEFAULT_DATE_FORMAT)}
+              )
+            </h2>
             {reportGridData &&
               reportGridData.rowList &&
               reportGridData.rowList.length > 0 && (
@@ -277,20 +298,6 @@ const ReportsDashboard = () => {
                   </ul>
                 </div>
               )}
-          </div>
-        </div>
-
-        {reportGridData.reportSlug && (
-          <div className="subHeading">
-            <h2>
-              {_.startCase(reportGridData.reportSlug)} ({' '}
-              {reportGridData.startDate &&
-                format(+reportGridData.startDate, DEFAULT_DATE_FORMAT)}{' '}
-              -{' '}
-              {reportGridData.endDate &&
-                format(+reportGridData.endDate, DEFAULT_DATE_FORMAT)}
-              )
-            </h2>
           </div>
         )}
         {reportGridData && reportGridData.reportSlug == LOG_REPORT && (
