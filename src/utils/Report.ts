@@ -8,7 +8,8 @@ export const REWORK_PENDING_TO_QUALITY_REVIEW =
   'rework-pending-to-quality-review';
 export const RESEARCH_PENDING_TO_QUALITY_REVIEW_PENDING =
   'research-pending-to-quality-review-pending';
-
+export const ADDITIVE_ASSIGNMENT_STATUS_CHANGE =
+  'additive-assignment-status-change';
 export const RESEARCH_PENDING_TO_QUALITY_REVIEW_PENDING_GRID_SETTINGS: GridSettings =
   {
     dataGridID: 'research-pending-to-quality-review-pending-data-grid',
@@ -96,13 +97,23 @@ export const QUALITY_REVIEW_TO_REWORK_PENDING_GRID_SETTINGS: GridSettings = {
 export const REWORK_PENDING_TO_QUALITY_REVIEW_GRID_SETTINGS: GridSettings = {
   dataGridID: 'rework-pending-to-quality-review-data-grid',
   dataGridClass: 'weekly-energy-drink-report-data-grid',
+  stylesMap: {
+    workStatus_completed: 'btn-complete',
+    workStatus_researchpending: 'research-pending',
+    workStatus_unassigned: 'btn-unassigned',
+    workStatus_researchcompleted: 'btn-complete',
+    workStatus_qualityreviewpending: 'btn-pending',
+    workStatus_qualityreviewcompleted: 'btn-complete',
+    workStatus_supervisorreviewpending: 'btn-pending',
+    workStatus_supervisorreviewcompleted: 'btn-complete',
+    workStatus_reworkpending: 'btn-rework-pending',
+    workStatus_reworkcompleted: 'btn-complete',
+    status_active: 'btn-complete',
+    status_inactive: 'research-pending',
+  },
   gridHeaderMap: {
     reportingDate: {
       label: 'Reporting Date',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
-    researcher: {
-      label: 'Researcher',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     additive: {
@@ -117,18 +128,32 @@ export const REWORK_PENDING_TO_QUALITY_REVIEW_GRID_SETTINGS: GridSettings = {
       label: 'Functionality',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    reworkStatus: {
-      label: 'Rework Status',
+    assignedTo: {
+      label: 'Assigned To',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
+    status: {
+      label: 'Status',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    assignedBy: {
+      label: 'Assigned By',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
+    workStatus: {
+      label: 'Work Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
   },
   headerKeyList: [
     'reportingDate',
-    'researcher',
     'additive',
     'foodCategory',
     'functionality',
-    'reworkStatus',
+    'assignedTo',
+    'status',
+    'assignedBy',
+    'workStatus',
   ],
 };
 export const DAILY_REPORT_GRID_SETTINGS: GridSettings = {

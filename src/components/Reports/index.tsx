@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Select from 'react-select';
 import DatePicker from 'react-datepicker';
-import { subDays, format, getTime } from 'date-fns';
+import { subDays, format, getTime, addDays } from 'date-fns';
 import * as FileSaver from 'file-saver';
 import XLSX from 'sheetjs-style';
 import _ from 'lodash';
@@ -18,6 +18,7 @@ import { GridCell, LookUp, ReportTypeFilter } from '../../utils/types';
 import DataGrid from '../DataGrid';
 
 import {
+  ADDITIVE_ASSIGNMENT_STATUS_CHANGE,
   DAILY_FORMULATION_GRID_SETTINGS,
   DAILY_REPORT_GRID_SETTINGS,
   ENERGY_DRINK_REPORT,
@@ -32,8 +33,7 @@ import {
   WEEKLY_ENERGY_DRINK_GRID_SETTINGS,
 } from '../../utils/Report';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
-import { getGeneIdsData } from '../../slices/protein';
-
+import { getAdditiveStages } from '../../slices/additive';
 
 const getJson = (reportFuncRow: Record<string, GridCell> | undefined = {}) =>
   Object.keys(reportFuncRow).reduce(
@@ -47,24 +47,29 @@ const getJson = (reportFuncRow: Record<string, GridCell> | undefined = {}) =>
 
 const ReportsDashboard = () => {
   const dispatch = useAppDispatch();
+  const stagesLookUp = useAppSelector((state) => state.additive.stagesLookUp);
   const [reportTypeFilters, setReportTypeFilters] = useState<ReportTypeFilter>({
     reportType: '',
     startDate: null,
     endDate: null,
+    fromResearchStage: '',
+    toResearchStage: [],
   });
   const reportTypeLookUp = useAppSelector(
     (state) => state.report.reportTypeLookUp
   );
   const reportGridData = useAppSelector((state) => state.report.reportGridData);
-
+  const [reportFromStageSelection, setReportFromStageSelection] = useState<
+    LookUp[]
+  >([]);
   useEffect(() => {
     // Update the document title using the browser API
     dispatch(getReportTypeLookUp());
-    dispatch(getGeneIdsData('LPAAT2'));
+    dispatch(getAdditiveStages());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const handleSelectChange = (selectedOption: LookUp) => {
+  const handleReportTypeChange = (selectedOption: LookUp) => {
     dispatch(setReportGridData());
     setReportTypeFilters({
       ...reportTypeFilters,
@@ -75,7 +80,10 @@ const ReportsDashboard = () => {
           : null,
       ['endDate']:
         selectedOption.value.toString() != '0' ? getTime(new Date()) : null,
+      ['fromResearchStage']: '',
+      ['toResearchStage']: [],
     });
+    setReportFromStageSelection([]);
   };
   const handleDateChange = (dates: any) => {
     if (dates) {
@@ -90,8 +98,22 @@ const ReportsDashboard = () => {
   const handleRunReport = () => {
     if (
       reportTypeFilters.reportType &&
+      reportTypeFilters.reportType != ADDITIVE_ASSIGNMENT_STATUS_CHANGE &&
       reportTypeFilters.startDate &&
       reportTypeFilters.endDate
+    ) {
+      (async () => {
+        dispatch(showOverlay());
+        await dispatch(runReport(reportTypeFilters));
+        dispatch(hideOverlay());
+      })();
+    } else if (
+      reportTypeFilters.reportType &&
+      reportTypeFilters.reportType === ADDITIVE_ASSIGNMENT_STATUS_CHANGE &&
+      reportTypeFilters.startDate &&
+      reportTypeFilters.endDate &&
+      reportTypeFilters.fromResearchStage &&
+      reportTypeFilters.toResearchStage.length > 0
     ) {
       (async () => {
         dispatch(showOverlay());
@@ -116,6 +138,26 @@ const ReportsDashboard = () => {
     FileSaver.saveAs(data, reportGridData.reportSlug + fileExtension);
   };
 
+  const handleFromStatusChange = (selectedOption: LookUp) => {
+    dispatch(setReportGridData());
+    setReportTypeFilters({
+      ...reportTypeFilters,
+      ['fromResearchStage']: +selectedOption.value,
+    });
+  };
+  const handleToStatusChange = (selectedOption: LookUp[]) => {
+    dispatch(setReportGridData());
+    const fromArray: number[] = [];
+    selectedOption.map((option) => {
+      fromArray.push(+option.value);
+    });
+    setReportTypeFilters({
+      ...reportTypeFilters,
+      ['toResearchStage']: fromArray,
+    });
+    setReportFromStageSelection(selectedOption);
+  };
+
   return (
     <div className="middle-wrapper report-container">
       <div className="container-fluid">
@@ -125,7 +167,7 @@ const ReportsDashboard = () => {
           </div>
         </div>
         <div className="row">
-          <div className="report-filter-list">
+          <div className="report-filter-list MB10">
             <ul className="filterType">
               <li>
                 <label htmlFor="reportType">Report Type</label>
@@ -134,7 +176,7 @@ const ReportsDashboard = () => {
                     name="reportType"
                     options={reportTypeLookUp}
                     onChange={(selectedOption) =>
-                      handleSelectChange(selectedOption)
+                      handleReportTypeChange(selectedOption)
                     }
                     value={reportTypeLookUp.find(
                       (obj) => obj.value === reportTypeFilters.reportType
@@ -145,10 +187,11 @@ const ReportsDashboard = () => {
                   )} */}
                 </strong>
               </li>
-              <li>
+
+              <li className="wdSmall">
                 <label htmlFor="dateRange">Date Range</label>
                 <DatePicker
-                  maxDate={new Date()}
+                  maxDate={addDays(new Date(), 6)}
                   startDate={reportTypeFilters.startDate}
                   endDate={reportTypeFilters.endDate}
                   onChange={(dates) => handleDateChange(dates)}
@@ -160,12 +203,71 @@ const ReportsDashboard = () => {
                   dateFormat={DEFAULT_DATE_FORMAT}
                 />
               </li>
-              <li>
+              <li className="wdRight">
                 <button className="btn-run" onClick={handleRunReport}>
                   Run Report
                 </button>
               </li>
             </ul>
+          </div>
+          <div className="report-filter-list">
+            {reportTypeFilters.reportType ===
+              ADDITIVE_ASSIGNMENT_STATUS_CHANGE && (
+              <>
+                <ul className="filterType">
+                  <li>
+                    <label htmlFor="reportType">From Status</label>
+                    <strong>
+                      <Select
+                        name="fromResearchStage"
+                        options={stagesLookUp}
+                        onChange={(selectedOption) =>
+                          handleFromStatusChange(selectedOption)
+                        }
+                        value={stagesLookUp.find(
+                          (obj) =>
+                            obj.value === reportTypeFilters.fromResearchStage
+                        )}
+                      />
+                      {/* {langaugeError && (
+              <p className="error-msz">{ADDITIVE_MSG.SELECT_LANGUAGE}</p>
+            )} */}
+                    </strong>
+                  </li>
+                  <li className="wdLarge">
+                    <label htmlFor="reportType">To Status</label>
+                    <strong>
+                      <Select
+                        name="toResearchStage"
+                        options={stagesLookUp}
+                        isMulti
+                        onChange={(selectedOption) =>
+                          handleToStatusChange(selectedOption)
+                        }
+                        value={reportFromStageSelection}
+                      />
+                      {/* {langaugeError && (
+              <p className="error-msz">{ADDITIVE_MSG.SELECT_LANGUAGE}</p>
+            )} */}
+                    </strong>
+                  </li>
+                </ul>
+              </>
+            )}
+          </div>
+        </div>
+
+        {reportGridData.reportSlug && (
+          <div className="subHeading download-Item">
+            <h2>
+              {_.startCase(reportGridData.reportSlug)} ({' '}
+              {reportGridData.startDate &&
+                format(+reportGridData.startDate, DEFAULT_DATE_FORMAT)}{' '}
+              -{' '}
+              {reportGridData.endDate &&
+                format(+reportGridData.endDate, DEFAULT_DATE_FORMAT)}
+              )
+            </h2>
             {reportGridData &&
               reportGridData.rowList &&
               reportGridData.rowList.length > 0 && (
@@ -193,20 +295,6 @@ const ReportsDashboard = () => {
                   </ul>
                 </div>
               )}
-          </div>
-        </div>
-
-        {reportGridData.reportSlug && (
-          <div className="subHeading">
-            <h2>
-              {_.startCase(reportGridData.reportSlug)} ({' '}
-              {reportGridData.startDate &&
-                format(+reportGridData.startDate, DEFAULT_DATE_FORMAT)}{' '}
-              -{' '}
-              {reportGridData.endDate &&
-                format(+reportGridData.endDate, DEFAULT_DATE_FORMAT)}
-              )
-            </h2>
           </div>
         )}
         {reportGridData && reportGridData.reportSlug == LOG_REPORT && (
@@ -264,7 +352,8 @@ const ReportsDashboard = () => {
             />
           )}
         {reportGridData &&
-          reportGridData.reportSlug == REWORK_PENDING_TO_QUALITY_REVIEW && (
+          (reportGridData.reportSlug == REWORK_PENDING_TO_QUALITY_REVIEW ||
+            reportGridData.reportSlug == ADDITIVE_ASSIGNMENT_STATUS_CHANGE) && (
             <DataGrid
               dataGridSettings={{
                 ...REWORK_PENDING_TO_QUALITY_REVIEW_GRID_SETTINGS,
