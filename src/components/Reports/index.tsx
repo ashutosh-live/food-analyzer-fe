@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Select from 'react-select';
 import DatePicker from 'react-datepicker';
-import { subDays, format, getTime } from 'date-fns';
+import { subDays, format, getTime, addDays } from 'date-fns';
 import * as FileSaver from 'file-saver';
 import XLSX from 'sheetjs-style';
 import _ from 'lodash';
@@ -185,15 +185,13 @@ const ReportsDashboard = () => {
                   {/* {langaugeError && (
                     <p className="error-msz">{ADDITIVE_MSG.SELECT_LANGUAGE}</p>
                   )} */}
-                </strong> 
-
+                </strong>
               </li>
-              
 
               <li className="wdSmall">
                 <label htmlFor="dateRange">Date Range</label>
                 <DatePicker
-                  maxDate={new Date()}
+                  maxDate={addDays(new Date(), 6)}
                   startDate={reportTypeFilters.startDate}
                   endDate={reportTypeFilters.endDate}
                   onChange={(dates) => handleDateChange(dates)}
@@ -211,52 +209,51 @@ const ReportsDashboard = () => {
                 </button>
               </li>
             </ul>
-            
           </div>
           <div className="report-filter-list">
             {reportTypeFilters.reportType ===
-          ADDITIVE_ASSIGNMENT_STATUS_CHANGE && (
-          <>
-           <ul className="filterType">
-            <li>
-              <label htmlFor="reportType">From Status</label>
-              <strong>
-                <Select
-                  name="fromResearchStage"
-                  options={stagesLookUp}
-                  onChange={(selectedOption) =>
-                    handleFromStatusChange(selectedOption)
-                  }
-                  value={stagesLookUp.find(
-                    (obj) =>
-                      obj.value === reportTypeFilters.fromResearchStage
-                  )}
-                />
-                {/* {langaugeError && (
+              ADDITIVE_ASSIGNMENT_STATUS_CHANGE && (
+              <>
+                <ul className="filterType">
+                  <li>
+                    <label htmlFor="reportType">From Status</label>
+                    <strong>
+                      <Select
+                        name="fromResearchStage"
+                        options={stagesLookUp}
+                        onChange={(selectedOption) =>
+                          handleFromStatusChange(selectedOption)
+                        }
+                        value={stagesLookUp.find(
+                          (obj) =>
+                            obj.value === reportTypeFilters.fromResearchStage
+                        )}
+                      />
+                      {/* {langaugeError && (
               <p className="error-msz">{ADDITIVE_MSG.SELECT_LANGUAGE}</p>
             )} */}
-              </strong>
-            </li>
-            <li className="wdLarge">
-              <label htmlFor="reportType">To Status</label>
-              <strong>
-                <Select
-                  name="toResearchStage"
-                  options={stagesLookUp}
-                  isMulti
-                  onChange={(selectedOption) =>
-                    handleToStatusChange(selectedOption)
-                  }
-                  value={reportFromStageSelection}
-                />
-                {/* {langaugeError && (
+                    </strong>
+                  </li>
+                  <li className="wdLarge">
+                    <label htmlFor="reportType">To Status</label>
+                    <strong>
+                      <Select
+                        name="toResearchStage"
+                        options={stagesLookUp}
+                        isMulti
+                        onChange={(selectedOption) =>
+                          handleToStatusChange(selectedOption)
+                        }
+                        value={reportFromStageSelection}
+                      />
+                      {/* {langaugeError && (
               <p className="error-msz">{ADDITIVE_MSG.SELECT_LANGUAGE}</p>
             )} */}
-              </strong>
-            </li>
-            </ul>
-          </>
-        )}
+                    </strong>
+                  </li>
+                </ul>
+              </>
+            )}
           </div>
         </div>
 
