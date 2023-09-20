@@ -542,6 +542,11 @@ export const getTabPropsValues =
       additiveDetail: false,
       physicoChemical: false,
       organoleptic: false,
+      animalIngredient: false,
+      ultraIngredient: false,
+      sustainability: false,
+      animalUsehealth: false,
+      ultraProcessedHealth: false,
     };
     dispatch(additivePropertyInProgress());
     params[tabId as keyof typeof params] = true;

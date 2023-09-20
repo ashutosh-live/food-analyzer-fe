@@ -18,6 +18,10 @@ import {
   ADDITIVE_PHYSICO_CHEMICAL_PROPERTIES,
   ADDITIVE_ORGANOLETIC_SENSORY_PROPERTIES,
   ADDITIVE_DETAILS,
+  ANIMAL_INGREDIENT,
+  ANIMAL_USE_HEALTH,
+  ULTRA_INGREDIENT,
+  ULTRA_PROCESSED_HEALTH,
 } from './additiveProperties';
 import PlantPropertiesForm from '../components/Plant/PlantPropertiesForm';
 import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesForm';
@@ -722,17 +726,41 @@ export const ADDITIVE_DETAIL_TABS: TabPaneSettings = [
     PROPERTIES: ADDITIVE_DETAILS,
   },
   {
-    ID: 'physicoChemical',
-    LABELS: ['Physico Chemical & Mechanical Properties'],
+    ID: 'ANIMAL_INGREDIENT',
+    LABELS: ['Animal Ingredient'],
     COMPONENT: AdditivePropertiesForm,
-    PROPERTIES: ADDITIVE_PHYSICO_CHEMICAL_PROPERTIES,
+    PROPERTIES: ANIMAL_INGREDIENT,
   },
   {
-    ID: 'organoleptic',
-    LABELS: ['Organoleptic/Sensory'],
+    ID: 'ANIMAL_USE_HEALTH',
+    LABELS: ['Animal Use Health'],
     COMPONENT: AdditivePropertiesForm,
-    PROPERTIES: ADDITIVE_ORGANOLETIC_SENSORY_PROPERTIES,
+    PROPERTIES: ANIMAL_USE_HEALTH,
   },
+  {
+    ID: 'ULTRA_INGREDIENT',
+    LABELS: ['Ultra Ingredient'],
+    COMPONENT: AdditivePropertiesForm,
+    PROPERTIES: ULTRA_INGREDIENT,
+  },
+  {
+    ID: 'ULTRA_PROCESSED_HEALTH',
+    LABELS: ['Ultra Processed Health'],
+    COMPONENT: AdditivePropertiesForm,
+    PROPERTIES: ULTRA_PROCESSED_HEALTH,
+  },
+  // {
+  //   ID: 'physicoChemical',
+  //   LABELS: ['Physico Chemical & Mechanical Properties'],
+  //   COMPONENT: AdditivePropertiesForm,
+  //   PROPERTIES: ADDITIVE_PHYSICO_CHEMICAL_PROPERTIES,
+  // },
+  // {
+  //   ID: 'organoleptic',
+  //   LABELS: ['Organoleptic/Sensory'],
+  //   COMPONENT: AdditivePropertiesForm,
+  //   PROPERTIES: ADDITIVE_ORGANOLETIC_SENSORY_PROPERTIES,
+  // },
 ];
 
 export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
