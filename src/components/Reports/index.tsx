@@ -105,8 +105,8 @@ const ReportsDashboard = () => {
           : updatedEnd,
       });
       setDatepickerDate({
-        ['startDate']: updatedStart ? getTime(updatedStart) : updatedStart,
-        ['endDate']: updatedEnd ? getTime(updatedEnd) : updatedEnd,
+        ['startDate']: updatedStart,
+        ['endDate']: updatedEnd,
       });
     }
   };
