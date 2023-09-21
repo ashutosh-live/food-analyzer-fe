@@ -1216,6 +1216,11 @@ export const ADDITIVE_ASSIGNMENTS: GridSettings = {
       label: 'Current Status',
       type: GRID_FILTER_TYPE.SELECT,
     },
+    {
+      id: 'userStatus',
+      label: 'User Status',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
   ],
   gridHeaderMap: {
     foodCategory: {
