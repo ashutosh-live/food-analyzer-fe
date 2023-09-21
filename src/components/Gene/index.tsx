@@ -4,16 +4,14 @@ import { useAppSelector, useAppDispatch } from '../../hooks';
 
 import DataGrid from '../DataGrid';
 
-import { getGeneIdsData, initialiseGeneIdsGridData } from '../../slices/protein';
+import { getGeneIdsData, initialiseGeneIdsGridData } from '../../slices/gene';
 import { GENE_IDS_GRID_SETTINGS } from '../../utils/gene';
 import GeneDetails from './GeneDetails';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import { toastNotifyError } from '../../slices/toast';
 
 const ProteinDashboard = () => {
-  const geneIdsGridData = useAppSelector(
-    (state) => state.protein.geneIdsGridData
-  );
+  const geneIdsGridData = useAppSelector((state) => state.gene.geneIdsGridData);
   const dispatch = useAppDispatch();
   const [showGeneDetails, setShowGeneDetails] = useState(false);
   const [geneId, setGeneId] = useState<number | string>();
@@ -55,7 +53,7 @@ const ProteinDashboard = () => {
           <div className="row">
             <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
               <div className="main-title">
-                <h1>Protein Dashboard</h1>
+                <h1>Gene Dashboard</h1>
               </div>
             </div>
             <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">

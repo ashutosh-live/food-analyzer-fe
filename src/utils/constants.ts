@@ -64,7 +64,7 @@ export const PLANT_LOG_PERMISSION = [ROLES.admin, ROLES.supervisor];
 export const ADDITIVE_LOG_PERMISSION = [ROLES.admin, ROLES.supervisor];
 export const ADMIN_ROUTE_PERMISSION = [ROLES.admin];
 export const REPORT_ROUTE_PERMISSION = [ROLES.admin, ROLES.reporting];
-export const PROTEIN_ROUTE_PERMISSION = [ROLES.admin];
+export const GENE_ROUTE_PERMISSION = [ROLES.admin];
 export const PATH_TITLE_MAP: Record<string, string> = {
   '/plants': 'Plants Dashboard',
   '/additives': 'Additives Dashboard',
