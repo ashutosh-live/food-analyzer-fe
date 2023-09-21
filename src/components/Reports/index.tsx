@@ -13,7 +13,7 @@ import {
   runReport,
   setReportGridData,
 } from '../../slices/report';
-import { DEFAULT_DATE_FORMAT } from '../../utils/constants';
+import { REPORT_DEFAULT_DATE_FORMAT } from '../../utils/constants';
 import { GridCell, LookUp, ReportTypeFilter } from '../../utils/types';
 import DataGrid from '../DataGrid';
 
@@ -80,11 +80,11 @@ const ReportsDashboard = () => {
       ['reportType']: selectedOption.value.toString(),
       ['startDate']:
         selectedOption.value.toString() != '0'
-          ? format(subDays(new Date(), 6), DEFAULT_DATE_FORMAT)
+          ? format(subDays(new Date(), 6), REPORT_DEFAULT_DATE_FORMAT)
           : null,
       ['endDate']:
         selectedOption.value.toString() != '0'
-          ? format(new Date(), DEFAULT_DATE_FORMAT)
+          ? format(new Date(), REPORT_DEFAULT_DATE_FORMAT)
           : null,
       ['fromResearchStage']: '',
       ['toResearchStage']: [],
@@ -98,10 +98,10 @@ const ReportsDashboard = () => {
       setReportTypeFilters({
         ...reportTypeFilters,
         ['startDate']: updatedStart
-          ? format(updatedStart, DEFAULT_DATE_FORMAT)
+          ? format(updatedStart, REPORT_DEFAULT_DATE_FORMAT)
           : updatedStart,
         ['endDate']: updatedEnd
-          ? format(updatedEnd, DEFAULT_DATE_FORMAT)
+          ? format(updatedEnd, REPORT_DEFAULT_DATE_FORMAT)
           : updatedEnd,
       });
       setDatepickerDate({

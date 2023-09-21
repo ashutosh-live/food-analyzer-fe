@@ -28,6 +28,7 @@ import PlantDetail from '../components/Plant/PlantDetail';
 
 // UI CONSTANTS
 export const DEFAULT_DATE_FORMAT = 'dd-MM-yyyy';
+export const REPORT_DEFAULT_DATE_FORMAT = 'yyyy-MM-dd';
 export const LIMIT = 50;
 export const ASSIGNMENT_LIMIT = 150;
 export const PLANT_REQUIRED_IMAGES = 10;
