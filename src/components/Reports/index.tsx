@@ -55,6 +55,10 @@ const ReportsDashboard = () => {
     fromResearchStage: '',
     toResearchStage: [],
   });
+  const [datepickerDate, setDatepickerDate] = useState({
+    startDate: subDays(new Date(), 6),
+    endDate: new Date(),
+  });
   const reportTypeLookUp = useAppSelector(
     (state) => state.report.reportTypeLookUp
   );
@@ -76,10 +80,12 @@ const ReportsDashboard = () => {
       ['reportType']: selectedOption.value.toString(),
       ['startDate']:
         selectedOption.value.toString() != '0'
-          ? getTime(subDays(new Date(), 6))
+          ? format(subDays(new Date(), 6), DEFAULT_DATE_FORMAT)
           : null,
       ['endDate']:
-        selectedOption.value.toString() != '0' ? getTime(new Date()) : null,
+        selectedOption.value.toString() != '0'
+          ? format(new Date(), DEFAULT_DATE_FORMAT)
+          : null,
       ['fromResearchStage']: '',
       ['toResearchStage']: [],
     });
@@ -88,8 +94,17 @@ const ReportsDashboard = () => {
   const handleDateChange = (dates: any) => {
     if (dates) {
       const [updatedStart, updatedEnd] = dates || [null, null];
+      console.log(updatedStart);
       setReportTypeFilters({
         ...reportTypeFilters,
+        ['startDate']: updatedStart
+          ? format(updatedStart, DEFAULT_DATE_FORMAT)
+          : updatedStart,
+        ['endDate']: updatedEnd
+          ? format(updatedEnd, DEFAULT_DATE_FORMAT)
+          : updatedEnd,
+      });
+      setDatepickerDate({
         ['startDate']: updatedStart ? getTime(updatedStart) : updatedStart,
         ['endDate']: updatedEnd ? getTime(updatedEnd) : updatedEnd,
       });
@@ -192,8 +207,8 @@ const ReportsDashboard = () => {
                 <label htmlFor="dateRange">Date Range</label>
                 <DatePicker
                   maxDate={addDays(new Date(), 6)}
-                  startDate={reportTypeFilters.startDate}
-                  endDate={reportTypeFilters.endDate}
+                  startDate={datepickerDate.startDate}
+                  endDate={datepickerDate.endDate}
                   onChange={(dates) => handleDateChange(dates)}
                   onCalendarClose={() => handleDateChange(null)}
                   onChangeRaw={(e) => e.preventDefault()}
@@ -261,12 +276,8 @@ const ReportsDashboard = () => {
           <div className="subHeading download-Item">
             <h2>
               {_.startCase(reportGridData.reportSlug)} ({' '}
-              {reportGridData.startDate &&
-                format(+reportGridData.startDate, DEFAULT_DATE_FORMAT)}{' '}
-              -{' '}
-              {reportGridData.endDate &&
-                format(+reportGridData.endDate, DEFAULT_DATE_FORMAT)}
-              )
+              {reportGridData.startDate && reportGridData.startDate} -{' '}
+              {reportGridData.endDate && reportGridData.endDate})
             </h2>
             {reportGridData &&
               reportGridData.rowList &&

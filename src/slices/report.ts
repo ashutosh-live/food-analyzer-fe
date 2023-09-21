@@ -102,6 +102,7 @@ export const setReportGridData = () => async (dispatch: AppDispatch) => {
 export const runReport =
   (reportReportTypeFilter: ReportTypeFilter) =>
   async (dispatch: AppDispatch) => {
+    console.log(reportReportTypeFilter);
     dispatch(reportGridDataInProgress());
     const response = await ReportService.getReportGridData(
       reportReportTypeFilter
