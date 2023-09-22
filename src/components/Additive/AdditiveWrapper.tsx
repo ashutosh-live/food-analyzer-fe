@@ -37,6 +37,8 @@ import AdditiveAssignments from './AdditiveAssignments';
 const AdditiveWrapper = () => {
   const dispatch = useAppDispatch();
   const additiveId = +(useParams().additiveId || 0);
+  const leftTab = useParams().tab || '';
+  console.log(leftTab);
   const progressStatus = useAppSelector((state) => state.additiveDetail.status);
   const authRoles = useAppSelector((state) => state.auth.authRolesLabel);
   const { additiveStatus, additiveName, activeLeftMenu } = useAppSelector(
@@ -47,7 +49,12 @@ const AdditiveWrapper = () => {
   const [currentModal, setCurrentModal] = useState('');
   useEffect(() => {
     (async () => {
-      dispatch(getTabPropsValues('additiveDetail', additiveId));
+      leftTab
+        ? dispatch(getTabPropsValues(leftTab, additiveId))
+        : dispatch(getTabPropsValues('additiveDetail', additiveId));
+      leftTab
+        ? dispatch(setLeftMenu(leftTab))
+        : dispatch(setLeftMenu('additive-details'));
       dispatch(getLanguagesLookUp());
       dispatch(getProductCategoriesLookUp());
       dispatch(getFoodCategoriesLookUp());

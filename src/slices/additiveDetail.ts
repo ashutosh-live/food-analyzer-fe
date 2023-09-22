@@ -412,6 +412,7 @@ export const additiveDetailSlice = createSlice({
     getAdditiveAssignmentsInProgress: (state) => {
       state.errorMsg = '';
       state.successMsg = '';
+      state.additiveAssignments = {};
       state.status = SERVICE_STATUS.INPROGRESS;
     },
     getAdditiveAssignmentsSucceeded: (state, action) => {

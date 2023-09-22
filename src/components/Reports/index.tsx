@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Select from 'react-select';
 import DatePicker from 'react-datepicker';
-import { subDays, format, getTime, addDays } from 'date-fns';
+import { subDays, format, addDays } from 'date-fns';
 import * as FileSaver from 'file-saver';
 import XLSX from 'sheetjs-style';
 import _ from 'lodash';
@@ -17,7 +17,7 @@ import {
   REPORT_DEFAULT_DATE_FORMAT,
   DEFAULT_DATE_FORMAT,
 } from '../../utils/constants';
-import { GridCell, LookUp, ReportTypeFilter } from '../../utils/types';
+import { GridCell, GridRow, LookUp, ReportTypeFilter } from '../../utils/types';
 import DataGrid from '../DataGrid';
 
 import {
@@ -176,6 +176,13 @@ const ReportsDashboard = () => {
     setReportFromStageSelection(selectedOption);
   };
 
+  const handleRowClick = (rowItem: GridRow) => {
+    console.log(rowItem);
+    window.open(
+      `/additives/${rowItem.data.additive.value}/additive-assignments`,
+      '_blank'
+    );
+  };
   return (
     <div className="middle-wrapper report-container">
       <div className="container-fluid">
@@ -322,6 +329,7 @@ const ReportsDashboard = () => {
               ...reportGridData,
               totalResultCount: reportGridData.totalResultCount,
             }}
+            onRowClick={handleRowClick}
           />
         )}
         {reportGridData && reportGridData.reportSlug == ENERGY_DRINK_REPORT && (
@@ -335,6 +343,7 @@ const ReportsDashboard = () => {
               ...reportGridData,
               totalResultCount: reportGridData.totalResultCount,
             }}
+            onRowClick={handleRowClick}
           />
         )}
         {reportGridData && reportGridData.reportSlug == FORMULATION_REPORT && (
@@ -348,6 +357,7 @@ const ReportsDashboard = () => {
               ...reportGridData,
               totalResultCount: reportGridData.totalResultCount,
             }}
+            onRowClick={handleRowClick}
           />
         )}
         {reportGridData &&
@@ -363,6 +373,7 @@ const ReportsDashboard = () => {
                 ...reportGridData,
                 totalResultCount: reportGridData.totalResultCount,
               }}
+              onRowClick={handleRowClick}
             />
           )}
         {reportGridData &&
@@ -378,6 +389,7 @@ const ReportsDashboard = () => {
                 ...reportGridData,
                 totalResultCount: reportGridData.totalResultCount,
               }}
+              onRowClick={handleRowClick}
             />
           )}
         {reportGridData &&
@@ -392,6 +404,7 @@ const ReportsDashboard = () => {
                 ...reportGridData,
                 totalResultCount: reportGridData.totalResultCount,
               }}
+              onRowClick={handleRowClick}
             />
           )}
         {/* <div className="table-wrapper">
