@@ -24,7 +24,7 @@ import overlayReducer from './slices/Overlay';
 import userReducer from './slices/user';
 import supplierReducer from './slices/suppliers';
 import reportReducer from './slices/report';
-import protein from './slices/protein';
+import gene from './slices/gene';
 
 const persistConfig = {
   key: 'root',
@@ -44,7 +44,7 @@ const appReducer = combineReducers({
   user: userReducer,
   suppliers: supplierReducer,
   report: reportReducer,
-  protein: protein,
+  gene: gene,
 });
 
 const rootReducer = (state: any, action: AnyAction) => {

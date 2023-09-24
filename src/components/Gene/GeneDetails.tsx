@@ -4,7 +4,7 @@ import { useAppDispatch, useAppSelector } from '../../hooks';
 import { Link } from 'react-router-dom';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 import Overlay from '../Overlay';
-import { getGeneIdDetails, getfastaDetails } from '../../slices/protein';
+import { getGeneIdDetails, getfastaDetails } from '../../slices/gene';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import ImageLoader from '../ImageLoader';
 
@@ -20,9 +20,7 @@ const GeneDetails = ({
   handleCancel,
 }: GeneDetailsProp) => {
   const dispatch = useAppDispatch();
-  const { geneDetails, fastaDetails } = useAppSelector(
-    (state) => state.protein
-  );
+  const { geneDetails, fastaDetails } = useAppSelector((state) => state.gene);
   const [showFasta, setShowFasta] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
   const [nucleotideId, setNucleotideId] = useState<number | string>();
@@ -122,7 +120,9 @@ const GeneDetails = ({
                               name="copy-icon-green.png"
                             />
                           </Link>
-                          {copied && <div className="tooltip-hover">Copied</div>}
+                          {copied && (
+                            <div className="tooltip-hover">Copied</div>
+                          )}
                         </div>
                       </CopyToClipboard>
                     </div>
