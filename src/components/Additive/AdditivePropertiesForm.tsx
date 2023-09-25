@@ -110,92 +110,98 @@ const AdditivePropertiesForm = ({
   return (
     <div className="tabsDetail-container">
       <ul className="tabsListing">
-        {tabProps.map(
-          ({ ID, DbName, Label, Type, ReadOnly, Required, ClassName }) => {
-            return (
-              <li key={ID}>
-                <label htmlFor={ID}>
-                  {`${Label}${Required ? ' *' : ''}`}
-                  {progressStatus === SERVICE_STATUS.INPROGRESS &&
-                    activeTabPropId === ID &&
-                    !activeTabPropError && (
-                      <strong id={DbName}>
-                        <ImageLoader
-                          className="imgFirst"
-                          name="spin.svg"
-                          alt=""
-                          title=""
-                        />
-                      </strong>
-                    )}
-                  {progressStatus === SERVICE_STATUS.SUCCESS &&
-                    activeTabPropId === ID &&
-                    !activeTabPropError && (
-                      <strong id={DbName}>
-                        <span className="autoHide">Saved</span>
-                      </strong>
-                    )}
-                  {progressStatus === SERVICE_STATUS.FAILED &&
-                    activeTabPropId === ID && (
-                      <strong id={DbName}>
-                        <span className="autoHide"></span>
-                      </strong>
-                    )}
-                </label>
-                {Type === 'text' && (
-                  <span>
-                    <input
-                      type="text"
-                      key={ID}
-                      name={DbName}
-                      value={tabPropsValues[ID] || ''}
-                      onChange={(e) => handleChange(e, ID, Type)}
-                      onBlur={(e) => handleBlur(e, ID)}
-                      readOnly={ReadOnly}
-                      className={ClassName}
-                    />
-                    {activeTabPropError && activeTabPropId === ID && (
-                      <p className="error-msz">{ADDITIVE_MSG.ENTER_ADD_NAME}</p>
-                    )}
-                  </span>
-                )}
-                {Type === 'textarea' && (
-                  <textarea
+        {tabProps.map(({ ID, Label, Type, ReadOnly, Required, ClassName }) => {
+          return (
+            <li key={ID}>
+              <label htmlFor={ID}>
+                {`${Label}${Required ? ' *' : ''}`}
+                {progressStatus === SERVICE_STATUS.INPROGRESS &&
+                  activeTabPropId === ID &&
+                  !activeTabPropError && (
+                    <strong id={ID}>
+                      <ImageLoader
+                        className="imgFirst"
+                        name="spin.svg"
+                        alt=""
+                        title=""
+                      />
+                    </strong>
+                  )}
+                {progressStatus === SERVICE_STATUS.SUCCESS &&
+                  activeTabPropId === ID &&
+                  !activeTabPropError && (
+                    <strong id={ID}>
+                      <span className="autoHide">Saved</span>
+                    </strong>
+                  )}
+                {progressStatus === SERVICE_STATUS.FAILED &&
+                  activeTabPropId === ID && (
+                    <strong id={ID}>
+                      <span className="autoHide"></span>
+                    </strong>
+                  )}
+              </label>
+              {Type === 'text' && (
+                <span>
+                  <input
+                    type="text"
                     key={ID}
-                    name={DbName}
+                    name={ID}
                     value={tabPropsValues[ID] || ''}
                     onChange={(e) => handleChange(e, ID, Type)}
                     onBlur={(e) => handleBlur(e, ID)}
-                  ></textarea>
-                )}
-                {Type === 'select' && (
-                  <Select name={DbName} isDisabled={ReadOnly} />
-                )}
+                    readOnly={ReadOnly}
+                    className={ClassName}
+                  />
+                  {activeTabPropError && activeTabPropId === ID && (
+                    <p className="error-msz">{ADDITIVE_MSG.ENTER_ADD_NAME}</p>
+                  )}
+                </span>
+              )}
+              {Type === 'textarea' && (
+                <textarea
+                  key={ID}
+                  name={ID}
+                  value={tabPropsValues[ID] || ''}
+                  onChange={(e) => handleChange(e, ID, Type)}
+                  onBlur={(e) => handleBlur(e, ID)}
+                ></textarea>
+              )}
+              {Type === 'select' && <Select name={ID} isDisabled={ReadOnly} />}
 
-                {(Type === 'number' || Type === 'decimalNegativePositive') && (
-                  <span>
-                    <input
-                      type="text"
-                      key={ID}
-                      name={DbName}
-                      value={tabPropsValues[ID] || ''}
-                      onChange={(e) => handleChange(e, ID, Type)}
-                      onBlur={(e) => handleBlur(e, ID)}
-                      readOnly={ReadOnly}
-                      className={ClassName}
-                    />
-                    {activeTabPropId === ID && !isFieldValidate && (
-                      <p className="number-error-msz">
-                        {Label}
-                        {Type === 'number' ? PROP_MSG.NUMBER : PROP_MSG.DECIMAL}
-                      </p>
-                    )}
-                  </span>
-                )}
-              </li>
-            );
-          }
-        )}
+              {(Type === 'number' ||
+                Type === 'decimalNegativePositive' ||
+                Type === 'range' ||
+                Type === 'decimal') && (
+                <span>
+                  <input
+                    type="text"
+                    key={ID}
+                    name={ID}
+                    value={tabPropsValues[ID] || ''}
+                    onChange={(e) => handleChange(e, ID, Type)}
+                    onBlur={(e) => handleBlur(e, ID)}
+                    readOnly={ReadOnly}
+                    className={ClassName}
+                  />
+                  {activeTabPropId === ID && !isFieldValidate && (
+                    <p className="number-error-msz">
+                      {Label}
+                      {Type === 'number'
+                        ? PROP_MSG.NUMBER
+                        : Type === 'decimalNegativePositive' ||
+                          Type === 'decimal'
+                        ? PROP_MSG.DECIMAL
+                        : Type === 'range'
+                        ? PROP_MSG.RANGE
+                        : ' Field is required'}
+                    </p>
+                  )}
+                </span>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
