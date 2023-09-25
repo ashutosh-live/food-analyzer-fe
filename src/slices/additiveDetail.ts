@@ -546,7 +546,7 @@ export const getTabPropsValues =
       animalIngredient: false,
       ultraIngredient: false,
       sustainability: false,
-      animalUsehealth: false,
+      animalUseHealth: false,
       ultraProcessedHealth: false,
     };
     dispatch(additivePropertyInProgress());

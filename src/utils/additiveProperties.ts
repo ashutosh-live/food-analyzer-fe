@@ -311,8 +311,8 @@ export const ANIMAL_INGREDIENT = [
     Type: 'text',
   },
   {
-    DbName: 'references',
-    ID: 'references',
+    DbName: 'animal_origin',
+    ID: 'animalReferences',
     Label: 'References',
     Type: 'textarea',
   },
@@ -340,8 +340,8 @@ export const ANIMAL_USE_HEALTH = [
 
 export const ULTRA_INGREDIENT = [
   {
-    DbName: 'references',
-    ID: 'references',
+    DbName: 'ultraReferences',
+    ID: 'ultraReferences',
     Label: 'References',
     Type: 'textarea',
   },
