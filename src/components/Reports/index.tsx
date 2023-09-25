@@ -34,7 +34,7 @@ import {
   REWORK_PENDING_TO_QUALITY_REVIEW,
   REWORK_PENDING_TO_QUALITY_REVIEW_GRID_SETTINGS,
   WEEKLY_ENERGY_DRINK_GRID_SETTINGS,
-} from '../../utils/Report';
+} from '../../utils/report';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import { getAdditiveStages } from '../../slices/additive';
 
@@ -97,7 +97,6 @@ const ReportsDashboard = () => {
   const handleDateChange = (dates: any) => {
     if (dates) {
       const [updatedStart, updatedEnd] = dates || [null, null];
-      console.log(updatedStart);
       setReportTypeFilters({
         ...reportTypeFilters,
         ['startDate']: updatedStart
@@ -177,7 +176,6 @@ const ReportsDashboard = () => {
   };
 
   const handleRowClick = (rowItem: GridRow) => {
-    console.log(rowItem);
     window.open(
       `/additives/${rowItem.data.additive.value}/additive-assignments`,
       '_blank'
