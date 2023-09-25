@@ -135,6 +135,12 @@ const AdditivePropertiesForm = ({
                         <span className="autoHide">Saved</span>
                       </strong>
                     )}
+                  {progressStatus === SERVICE_STATUS.FAILED &&
+                    activeTabPropId === ID && (
+                      <strong id={DbName}>
+                        <span className="autoHide"></span>
+                      </strong>
+                    )}
                 </label>
                 {Type === 'text' && (
                   <span>

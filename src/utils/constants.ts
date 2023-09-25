@@ -22,6 +22,7 @@ import {
   ANIMAL_USE_HEALTH,
   ULTRA_INGREDIENT,
   ULTRA_PROCESSED_HEALTH,
+  SUSTAINABILITY,
 } from './additiveProperties';
 import PlantPropertiesForm from '../components/Plant/PlantPropertiesForm';
 import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesForm';
@@ -748,6 +749,12 @@ export const ADDITIVE_DETAIL_TABS: TabPaneSettings = [
     LABELS: ['Ultra Processed Health'],
     COMPONENT: AdditivePropertiesForm,
     PROPERTIES: ULTRA_PROCESSED_HEALTH,
+  },
+  {
+    ID: 'SUSTAINABILITY',
+    LABELS: ['Subtainability'],
+    COMPONENT: AdditivePropertiesForm,
+    PROPERTIES: SUSTAINABILITY,
   },
   // {
   //   ID: 'physicoChemical',

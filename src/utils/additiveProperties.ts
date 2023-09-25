@@ -305,50 +305,15 @@ export const ADDITIVE_ORGANOLETIC_SENSORY_PROPERTIES = [
 ];
 export const ANIMAL_INGREDIENT = [
   {
-    ID: 'additiveName',
-    DbName: 'name',
-    Label: 'Additive Name',
-    Type: 'text',
-    ReadOnly: false,
-    Required: true,
-  },
-  {
-    ID: 'functionalityName',
-    DbName: 'functionalityName',
-    Label: 'Function',
-    Type: 'text',
-    ReadOnly: true,
-    ClassName: 'disabledField',
-  },
-  {
     DbName: 'animal_origin',
     ID: 'animalOrigin',
     Label: 'Animal Origin',
     Type: 'text',
   },
   {
-    ID: 'eNumber',
-    DbName: 'enumber',
-    Label: 'E Number',
-    Type: 'text',
-    ReadOnly: false,
-  },
-  {
     DbName: 'references',
     ID: 'references',
     Label: 'References',
-    Type: 'textarea',
-  },
-  {
-    DbName: 'description',
-    ID: 'description',
-    Label: 'Description',
-    Type: 'textarea',
-  },
-  {
-    DbName: 'comments',
-    ID: 'comments',
-    Label: 'Comments',
     Type: 'textarea',
   },
 ];
@@ -375,27 +340,9 @@ export const ANIMAL_USE_HEALTH = [
 
 export const ULTRA_INGREDIENT = [
   {
-    DbName: 'description',
-    ID: 'description',
-    Label: 'Description',
-    Type: 'textarea',
-  },
-  {
     DbName: 'references',
     ID: 'references',
     Label: 'References',
-    Type: 'textarea',
-  },
-  {
-    DbName: 'animal_origin',
-    ID: 'animalOrigin',
-    Label: 'Comments',
-    Type: 'textarea',
-  },
-  {
-    DbName: 'comments',
-    ID: 'comments',
-    Label: 'Comments',
     Type: 'textarea',
   },
 ];
@@ -410,13 +357,13 @@ export const ULTRA_PROCESSED_HEALTH = [
     DbName: 'temperature',
     ID: 'temperature',
     Label: 'Temperature',
-    Type: 'text',
+    Type: 'range',
   },
   {
     DbName: 'pressure',
     ID: 'pressure',
     Label: 'Pressure',
-    Type: 'text',
+    Type: 'range',
   },
   {
     DbName: 'chemical_residues_name',
@@ -428,7 +375,7 @@ export const ULTRA_PROCESSED_HEALTH = [
     DbName: 'chemical_residues_amount',
     ID: 'chemicalResiduesAmount',
     Label: 'Chemical Residues Amount',
-    Type: 'text',
+    Type: 'decimal',
   },
   {
     DbName: 'nutrition_before_processing',
