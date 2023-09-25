@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Select from 'react-select';
 import DatePicker from 'react-datepicker';
-import { subDays, format, getTime, addDays } from 'date-fns';
+import { subDays, format, addDays } from 'date-fns';
 import * as FileSaver from 'file-saver';
 import XLSX from 'sheetjs-style';
 import _ from 'lodash';
@@ -13,8 +13,11 @@ import {
   runReport,
   setReportGridData,
 } from '../../slices/report';
-import { DEFAULT_DATE_FORMAT } from '../../utils/constants';
-import { GridCell, LookUp, ReportTypeFilter } from '../../utils/types';
+import {
+  REPORT_DEFAULT_DATE_FORMAT,
+  DEFAULT_DATE_FORMAT,
+} from '../../utils/constants';
+import { GridCell, GridRow, LookUp, ReportTypeFilter } from '../../utils/types';
 import DataGrid from '../DataGrid';
 
 import {
@@ -31,7 +34,7 @@ import {
   REWORK_PENDING_TO_QUALITY_REVIEW,
   REWORK_PENDING_TO_QUALITY_REVIEW_GRID_SETTINGS,
   WEEKLY_ENERGY_DRINK_GRID_SETTINGS,
-} from '../../utils/Report';
+} from '../../utils/report';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import { getAdditiveStages } from '../../slices/additive';
 
@@ -55,6 +58,10 @@ const ReportsDashboard = () => {
     fromResearchStage: '',
     toResearchStage: [],
   });
+  const [datepickerDate, setDatepickerDate] = useState({
+    startDate: subDays(new Date(), 6),
+    endDate: new Date(),
+  });
   const reportTypeLookUp = useAppSelector(
     (state) => state.report.reportTypeLookUp
   );
@@ -76,12 +83,18 @@ const ReportsDashboard = () => {
       ['reportType']: selectedOption.value.toString(),
       ['startDate']:
         selectedOption.value.toString() != '0'
-          ? getTime(subDays(new Date(), 6))
+          ? format(subDays(new Date(), 6), REPORT_DEFAULT_DATE_FORMAT)
           : null,
       ['endDate']:
-        selectedOption.value.toString() != '0' ? getTime(new Date()) : null,
+        selectedOption.value.toString() != '0'
+          ? format(new Date(), REPORT_DEFAULT_DATE_FORMAT)
+          : null,
       ['fromResearchStage']: '',
       ['toResearchStage']: [],
+    });
+    setDatepickerDate({
+      ['startDate']: subDays(new Date(), 6),
+      ['endDate']: new Date(),
     });
     setReportFromStageSelection([]);
   };
@@ -90,8 +103,16 @@ const ReportsDashboard = () => {
       const [updatedStart, updatedEnd] = dates || [null, null];
       setReportTypeFilters({
         ...reportTypeFilters,
-        ['startDate']: updatedStart ? getTime(updatedStart) : updatedStart,
-        ['endDate']: updatedEnd ? getTime(updatedEnd) : updatedEnd,
+        ['startDate']: updatedStart
+          ? format(updatedStart, REPORT_DEFAULT_DATE_FORMAT)
+          : updatedStart,
+        ['endDate']: updatedEnd
+          ? format(updatedEnd, REPORT_DEFAULT_DATE_FORMAT)
+          : updatedEnd,
+      });
+      setDatepickerDate({
+        ['startDate']: updatedStart,
+        ['endDate']: updatedEnd,
       });
     }
   };
@@ -158,6 +179,12 @@ const ReportsDashboard = () => {
     setReportFromStageSelection(selectedOption);
   };
 
+  const handleRowClick = (rowItem: GridRow) => {
+    window.open(
+      `/additives/${rowItem.data.additive.value}/additive-assignments`,
+      '_blank'
+    );
+  };
   return (
     <div className="middle-wrapper report-container">
       <div className="container-fluid">
@@ -192,8 +219,8 @@ const ReportsDashboard = () => {
                 <label htmlFor="dateRange">Date Range</label>
                 <DatePicker
                   maxDate={addDays(new Date(), 6)}
-                  startDate={reportTypeFilters.startDate}
-                  endDate={reportTypeFilters.endDate}
+                  startDate={datepickerDate.startDate}
+                  endDate={datepickerDate.endDate}
                   onChange={(dates) => handleDateChange(dates)}
                   onCalendarClose={() => handleDateChange(null)}
                   onChangeRaw={(e) => e.preventDefault()}
@@ -261,12 +288,8 @@ const ReportsDashboard = () => {
           <div className="subHeading download-Item">
             <h2>
               {_.startCase(reportGridData.reportSlug)} ({' '}
-              {reportGridData.startDate &&
-                format(+reportGridData.startDate, DEFAULT_DATE_FORMAT)}{' '}
-              -{' '}
-              {reportGridData.endDate &&
-                format(+reportGridData.endDate, DEFAULT_DATE_FORMAT)}
-              )
+              {reportGridData.startDate && reportGridData.startDate} -{' '}
+              {reportGridData.endDate && reportGridData.endDate})
             </h2>
             {reportGridData &&
               reportGridData.rowList &&
@@ -308,6 +331,7 @@ const ReportsDashboard = () => {
               ...reportGridData,
               totalResultCount: reportGridData.totalResultCount,
             }}
+            onRowClick={handleRowClick}
           />
         )}
         {reportGridData && reportGridData.reportSlug == ENERGY_DRINK_REPORT && (
@@ -321,6 +345,7 @@ const ReportsDashboard = () => {
               ...reportGridData,
               totalResultCount: reportGridData.totalResultCount,
             }}
+            onRowClick={handleRowClick}
           />
         )}
         {reportGridData && reportGridData.reportSlug == FORMULATION_REPORT && (
@@ -334,6 +359,7 @@ const ReportsDashboard = () => {
               ...reportGridData,
               totalResultCount: reportGridData.totalResultCount,
             }}
+            onRowClick={handleRowClick}
           />
         )}
         {reportGridData &&
@@ -349,6 +375,7 @@ const ReportsDashboard = () => {
                 ...reportGridData,
                 totalResultCount: reportGridData.totalResultCount,
               }}
+              onRowClick={handleRowClick}
             />
           )}
         {reportGridData &&
@@ -364,6 +391,7 @@ const ReportsDashboard = () => {
                 ...reportGridData,
                 totalResultCount: reportGridData.totalResultCount,
               }}
+              onRowClick={handleRowClick}
             />
           )}
         {reportGridData &&
@@ -378,6 +406,7 @@ const ReportsDashboard = () => {
                 ...reportGridData,
                 totalResultCount: reportGridData.totalResultCount,
               }}
+              onRowClick={handleRowClick}
             />
           )}
         {/* <div className="table-wrapper">

@@ -1,14 +1,14 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 import type { AppDispatch } from '../store';
-import * as GeneService from '../services/protein';
+import * as GeneService from '../services/gene';
 
 import { SERVICE_STATUS, GridData } from '../utils/types';
 import { toastNotifyError } from './toast';
 import { FastaDetails, GeneDetails } from '../utils/gene';
 
 // Define a type for the slice state
-interface Protein {
+interface Gene {
   status: SERVICE_STATUS;
   errorMsg: string;
   successMsg: string;
@@ -18,7 +18,7 @@ interface Protein {
 }
 
 // Define the initial state using that type
-const initialState: Protein = {
+const initialState: Gene = {
   status: SERVICE_STATUS.IDLE,
   errorMsg: '',
   successMsg: '',
@@ -27,8 +27,8 @@ const initialState: Protein = {
   fastaDetails: {},
 };
 
-export const proteinSlice = createSlice({
-  name: 'protein',
+export const geneSlice = createSlice({
+  name: 'gene',
   // `createSlice` will infer the state type from the `initialState` argument
   initialState,
   reducers: {
@@ -88,9 +88,6 @@ export const proteinSlice = createSlice({
       state.fastaDetails = {};
       state.status = SERVICE_STATUS.FAILED;
     },
-    setInitialGeneIdsGridData: (state) => {
-
-    }
   },
 });
 
@@ -106,7 +103,7 @@ export const {
   getFastaDetailsInProgress,
   getFastsDetailsSucceeded,
   getFastaDetailsFailed,
-} = proteinSlice.actions;
+} = geneSlice.actions;
 
 export const initialiseGeneIdsGridData =
   () => async (dispatch: AppDispatch) => {
@@ -163,4 +160,4 @@ export const getfastaDetails =
     }
   };
 
-export default proteinSlice.reducer;
+export default geneSlice.reducer;

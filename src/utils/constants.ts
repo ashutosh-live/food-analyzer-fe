@@ -33,6 +33,7 @@ import PlantDetail from '../components/Plant/PlantDetail';
 
 // UI CONSTANTS
 export const DEFAULT_DATE_FORMAT = 'dd-MM-yyyy';
+export const REPORT_DEFAULT_DATE_FORMAT = 'yyyy-MM-dd';
 export const LIMIT = 50;
 export const ASSIGNMENT_LIMIT = 150;
 export const PLANT_REQUIRED_IMAGES = 10;
@@ -69,7 +70,7 @@ export const PLANT_LOG_PERMISSION = [ROLES.admin, ROLES.supervisor];
 export const ADDITIVE_LOG_PERMISSION = [ROLES.admin, ROLES.supervisor];
 export const ADMIN_ROUTE_PERMISSION = [ROLES.admin];
 export const REPORT_ROUTE_PERMISSION = [ROLES.admin, ROLES.reporting];
-export const PROTEIN_ROUTE_PERMISSION = [ROLES.admin];
+export const GENE_ROUTE_PERMISSION = [ROLES.admin];
 export const PATH_TITLE_MAP: Record<string, string> = {
   '/plants': 'Plants Dashboard',
   '/additives': 'Additives Dashboard',
@@ -1247,13 +1248,13 @@ export const ADDITIVE_ASSIGNMENTS: GridSettings = {
       type: GRID_FILTER_TYPE.SELECT,
     },
     {
-      id: 'userStatus',
-      label: 'Status',
+      id: 'workStatus',
+      label: 'Current Status',
       type: GRID_FILTER_TYPE.SELECT,
     },
     {
-      id: 'workStatus',
-      label: 'Current Status',
+      id: 'userStatus',
+      label: 'User Status',
       type: GRID_FILTER_TYPE.SELECT,
     },
   ],
@@ -1261,26 +1262,32 @@ export const ADDITIVE_ASSIGNMENTS: GridSettings = {
     foodCategory: {
       label: 'Food Category',
       columnType: GRID_COLUMN_TYPE.TEXT,
+      sortable: false,
     },
     currentComment: {
       label: 'Current Comment',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
+      sortable: false,
     },
     assignedTo: {
       label: 'Assigned To',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
+      sortable: false,
     },
     userStatus: {
       label: 'Status',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
+      sortable: false,
     },
     workStatus: {
       label: 'Current Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
+      sortable: false,
     },
     lastUpdatedBy: {
       label: 'Assigned By',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
+      sortable: false,
     },
   },
   headerKeyList: [

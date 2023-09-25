@@ -19,7 +19,7 @@ import ChangeProfilePassword from './components/User/ChangeProfilePassword';
 import ImportedData from './components/ImportedData';
 import Internet from './components/Internet';
 import ReportsDashboard from './components/Reports';
-import ProteinDashboard from './components/Protein';
+import GeneDashboard from './components/Gene';
 
 const App = () => (
   <Routes>
@@ -32,9 +32,13 @@ const App = () => (
         <Route path="/plants/:plantId" element={<PlantWrapper />} />
         <Route path="/plants" element={<PlantsDashboard />} />
         <Route path="/additives/:additiveId" element={<AdditiveWrapper />} />
+        <Route
+          path="/additives/:additiveId/:tab"
+          element={<AdditiveWrapper />}
+        />
         <Route path="/additives" element={<AdditivesDashboard />} />
         <Route path="/reports" element={<ReportsDashboard />} />
-        <Route path="/protein" element={<ProteinDashboard />} />
+        <Route path="/gene" element={<GeneDashboard />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/change-password" element={<ChangeProfilePassword />} />
         <Route path="/internet" element={<Internet />} />

@@ -114,7 +114,7 @@ const AdditivesDashboard = () => {
     dispatch(getAdditivesGridData(getGridFilterSelection(val)));
   };
   const handleRowClick = (rowItem: { id: number | string }) => {
-    navigate(`/additives/${rowItem.id}`);
+    navigate(`/additives/${rowItem.id}/`);
   };
   const handleScoreClick = ({
     statusId: value,
