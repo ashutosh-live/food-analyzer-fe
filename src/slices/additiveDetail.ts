@@ -12,6 +12,7 @@ import {
   ReplacementData,
   ReplacementGroupLog,
   ReplacementTagData,
+  SampleSheetData,
   SERVICE_STATUS,
   WorkStatusData,
 } from '../utils/types';
@@ -53,6 +54,7 @@ interface AdditiveDetail {
   additiveAssignments: GridData;
   replacementFilterOptions: GridFilterOptionsMap;
   additiveAssignmentFilterOptions: GridFilterOptionsMap;
+  sampleSheets: SampleSheetData;
 }
 
 // Define the initial state using that type
@@ -90,6 +92,7 @@ const initialState: AdditiveDetail = {
   additiveAssignments: {},
   replacementFilterOptions: {},
   additiveAssignmentFilterOptions: {},
+  sampleSheets: [],
 };
 
 export const additiveDetailSlice = createSlice({
@@ -445,6 +448,16 @@ export const additiveDetailSlice = createSlice({
       state.additiveAssignmentFilterOptions = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    //upload sample sheets
+    uploadSampleSheetsFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    uploadSampleSheetsSucceeded: (state, action: PayloadAction<[string]>) => {
+      state.sampleSheets = [...state.sampleSheets, ...action.payload];
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 export const {
@@ -516,6 +529,8 @@ export const {
   replacementFilterOptionsSucceeded,
   additiveAssignmentFilterOptionsFailed,
   additiveAssignmentFilterOptionsSucceeded,
+  uploadSampleSheetsFailed,
+  uploadSampleSheetsSucceeded,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -1236,6 +1251,34 @@ export const getAdditivesAssignmentFilters =
         additiveAssignmentFilterOptionsSucceeded(response.data.filterOptionsMap)
       );
     }
+  };
+
+export const uploadSampleSheets =
+  (
+    uploadSampleSheets: FormData,
+    additiveId: number,
+    ID: string,
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    const response = await AdditiveDetailService.saveSampleSheets(
+      uploadSampleSheets,
+      additiveId,
+      ID
+    );
+    if (!response.status) {
+      dispatch(uploadSampleSheetsFailed(response.message));
+    } else {
+      // TODO: After node change, this should be removed
+      const updatedSampleSheets = response.data?.map((sampleSheet: any) => ({
+        ...sampleSheet,
+        sampleSheetId: sampleSheet.sampleSheetId,
+      }));
+
+      dispatch(uploadSampleSheetsSucceeded(updatedSampleSheets));
+      dispatch(toastNotifySucess(response.message));
+    }
+    callback && callback();
   };
 
 export default additiveDetailSlice.reducer;

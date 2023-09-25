@@ -6,11 +6,13 @@ import { useAppDispatch, useAppSelector } from '../../hooks';
 import {
   getTabPropsValues,
   updateAdditiveProperty,
+  uploadSampleSheets,
 } from '../../slices/additiveDetail';
 import { ADDITIVE_MSG, PROP_MSG } from '../../utils/messages';
 import { ComponentProps, SERVICE_STATUS } from '../../utils/types';
 import { validateProperty } from '../../utils/validation';
 import ImageLoader from '../ImageLoader';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
 
 interface AdditivePropertiesFormProps {
   tabID: string;
@@ -107,6 +109,28 @@ const AdditivePropertiesForm = ({
       );
     }
   };
+
+  //Function to upload plant images
+  const uploadSheets = (
+    event: React.ChangeEvent<HTMLInputElement>,
+    ID: string
+  ) => {
+    alert(ID);
+    const selectedFilesCount = event.currentTarget.files?.length || 0;
+    console.log(selectedFilesCount);
+    console.log(ID);
+    const formdata = new FormData();
+    [...event.currentTarget.files].forEach((file) => {
+      //add default on first image upload
+      formdata.append('sampleSheets', file);
+    });
+    dispatch(showOverlay());
+    dispatch(
+      uploadSampleSheets(formdata, dataID, ID, () => {
+        dispatch(hideOverlay());
+      })
+    );
+  };
   return (
     <div className="tabsDetail-container">
       <ul className="tabsListing">
@@ -200,13 +224,30 @@ const AdditivePropertiesForm = ({
                 </span>
               )}
               {Type === 'fileUpload' && (
-                <textarea
-                  key={ID}
-                  name={ID}
-                  value={tabPropsValues[ID] || ''}
-                  onChange={(e) => handleChange(e, ID, Type)}
-                  onBlur={(e) => handleBlur(e, ID)}
-                ></textarea>
+                <>
+                  <input
+                    type="file"
+                    multiple={true}
+                    id="formFile"
+                    style={{ display: 'none' }}
+                    onChange={(e) => uploadSheets(e, ID)}
+                    accept=".pdf,.doc"
+                  />
+                  <label className="addBtn" htmlFor="formFile">
+                    <ImageLoader
+                      className="imgFirst img-fluid"
+                      name="plus.svg"
+                      alt=""
+                      title=""
+                    />
+                    <ImageLoader
+                      className="imghover img-fluid"
+                      name="plus-green.svg"
+                      alt=""
+                      title=""
+                    />
+                  </label>
+                </>
               )}
             </li>
           );

@@ -316,6 +316,12 @@ export const ANIMAL_INGREDIENT = [
     Label: 'References',
     Type: 'textarea',
   },
+  {
+    DbName: 'specification_sheet',
+    ID: 'animal',
+    Label: 'SPECIFICATION SHEET',
+    Type: 'fileUpload',
+  },
 ];
 export const ANIMAL_USE_HEALTH = [
   {
@@ -344,6 +350,12 @@ export const ULTRA_INGREDIENT = [
     ID: 'ultraReferences',
     Label: 'References',
     Type: 'textarea',
+  },
+  {
+    DbName: 'specification_sheet',
+    ID: 'ultra',
+    Label: 'SPECIFICATION SHEET',
+    Type: 'fileUpload',
   },
 ];
 export const ULTRA_PROCESSED_HEALTH = [

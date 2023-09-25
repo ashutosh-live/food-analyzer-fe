@@ -636,3 +636,9 @@ export type ReportTypeFilter = {
   toResearchStage: LookUp[] | number[];
   fromResearchStage: number | string;
 };
+export type SampleSheetData = {
+  sampleSheetId: number;
+  sampleSheetType: string;
+  fileName: string;
+  filePath: string;
+}[];
