@@ -184,7 +184,7 @@ export const getPlantFormsLookUp = () =>
         message: error,
       };
     });
-export const getLabVidationLookUp = ( plantId: number) =>
+export const getLabVidationLookUp = (plantId: number) =>
   fetcher(`/plants/get-lab-samples/${plantId}`, {
     method: 'GET',
   })

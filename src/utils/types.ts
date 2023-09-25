@@ -633,4 +633,6 @@ export type ReportTypeFilter = {
   reportType: string;
   startDate: string | number | any;
   endDate: string | number | any;
+  toResearchStage: LookUp[] | number[];
+  fromResearchStage: number | string;
 };

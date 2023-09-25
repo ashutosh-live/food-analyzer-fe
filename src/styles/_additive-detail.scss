@@ -319,6 +319,7 @@
     width: 100%;
     margin-bottom: 30px;
     margin-top: 20px;
+
     h2{
         color: #262726;            
         font-size: 20px;
@@ -327,7 +328,99 @@
         margin-right: 15px;
         margin-bottom: 0px;
         line-height: 26px;
+
     }
+    &.download-Item{
+        position:relative;    
+        .results-right-side {
+            padding: 0px;
+            position: absolute;
+            right:0px;
+            top: 0px;            
+            .rightOption {
+                float: left;
+                width: 100%;
+                text-align: right;
+                margin: 0;
+                align-items: center;
+                display: -webkit-box;
+                display: -moz-box;
+                display: -ms-flexbox;
+                display: -moz-flex;
+                display: -webkit-flex;
+                display: flex;
+                gap: 20px;
+                li {
+                    float: left;
+                    margin-right: 5px;
+                    position: relative;
+                    display: -webkit-box;
+                    display: -moz-box;
+                    display: -ms-flexbox;
+                    display: -moz-flex;
+                    display: -webkit-flex;
+                    display: flex;
+                    align-items: center;
+
+                    &:last-child {
+                        margin-right: 0px;
+                    }
+
+                    a {
+                        color: #6A7587;
+                        font-size:18px;
+                        font-weight: bold;
+                        letter-spacing: 0;
+                        line-height: 19px;
+                        display:flex; 
+                        align-items: center;
+                        span {
+                            margin: 0 6px;
+                            display: inline-block;
+                            color: #6A7587;
+                            font-size: 0.875rem;
+                            font-weight: bold;
+                            letter-spacing: 0;
+                            line-height: 19px;
+                            img {
+                                &.imgFirst {
+                                    display: inline-block;
+                                    opacity: 1;
+                                }
+
+                                &.imghover {
+                                    display: none;
+                                    opacity: 0;
+                                }
+                            }
+                        }
+                        &.downloadIcon{
+                            span{
+                                width:30px;   
+                            }
+                        }
+                        &:hover,
+                        &.active {
+                            span {
+                                img {
+                                    &.imgFirst {
+                                        display: none;
+                                        opacity: 0;
+                                    }
+
+                                    &.imghover {
+                                        display: inline-block;
+                                        opacity: 1;
+                                    }
+                                }
+                            }
+                            color:#7FB541;   
+                        }
+                    }                                       
+                }
+            }
+        }
+    }    
 }    
 .plantReplacement-Block{
     margin-top:25px;

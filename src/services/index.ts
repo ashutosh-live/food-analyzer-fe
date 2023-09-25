@@ -8,3 +8,12 @@ export const fetcher = (endpoint: string, params: RequestInit) => {
     ...params,
   });
 };
+export const fetcherPython = (endpoint: string, params: RequestInit) => {
+  return fetch(`${process.env.PYTHON_API_URL}/${endpoint}`, {
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+    },
+    mode: 'cors',
+    ...params,
+  });
+};

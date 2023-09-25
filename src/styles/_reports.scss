@@ -5,7 +5,10 @@
         float: left;
         width: 100%;
         margin-bottom:30px;
-        position:relative;    
+        position:relative; 
+        &.MB10{
+            margin-bottom:10px;
+        }   
         .filterType {
             padding: 0px;
             width: 100%;
@@ -30,6 +33,17 @@
                     &:nth-child(2n){
                         margin-right:0px;                    
                     }                               
+                }
+                &.wdSmall{
+                    width:270px;
+                }
+                &.wdRight{
+                    width:auto;
+                    float:right;
+                }
+                &.wdLarge{
+                    width: 67.17%;
+                    float: left;
                 }
                 &.bigCol {
                     width: 25%;
@@ -280,8 +294,7 @@
                     -webkit-border-radius: 8px;
                     -moz-border-radius: 8px;
                     
-                    @media screen and (max-width:1440px) {
-                        height: 44px;
+                    @media screen and (max-width:1440px) {                        
                         padding: 5px 10px;
                     }                    
                     &:last-child {

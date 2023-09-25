@@ -37,6 +37,8 @@ import AdditiveAssignments from './AdditiveAssignments';
 const AdditiveWrapper = () => {
   const dispatch = useAppDispatch();
   const additiveId = +(useParams().additiveId || 0);
+  const leftTab = useParams().tab || '';
+  console.log(leftTab);
   const progressStatus = useAppSelector((state) => state.additiveDetail.status);
   const authRoles = useAppSelector((state) => state.auth.authRolesLabel);
   const { additiveStatus, additiveName, activeLeftMenu } = useAppSelector(
@@ -47,7 +49,12 @@ const AdditiveWrapper = () => {
   const [currentModal, setCurrentModal] = useState('');
   useEffect(() => {
     (async () => {
-      dispatch(getTabPropsValues('additiveDetail', additiveId));
+      leftTab
+        ? dispatch(getTabPropsValues(leftTab, additiveId))
+        : dispatch(getTabPropsValues('additiveDetail', additiveId));
+      leftTab
+        ? dispatch(setLeftMenu(leftTab))
+        : dispatch(setLeftMenu('additive-details'));
       dispatch(getLanguagesLookUp());
       dispatch(getProductCategoriesLookUp());
       dispatch(getFoodCategoriesLookUp());
@@ -159,13 +166,17 @@ const AdditiveWrapper = () => {
               <div className="rightPanel">
                 <ul className="action-btn">
                   <li>
-                    {additiveStatus != TASK_STATUS.Unassigned &&
-                      additiveStatus != TASK_STATUS.Rework_Pending &&
+                    {(additiveStatus != TASK_STATUS.Unassigned ||
+                      additiveStatus != TASK_STATUS.Rework_Pending) &&
                       TASK_REWORK_PERMISSION.some((v) =>
                         authRoles?.includes(v)
                       ) && (
                         <button
-                          className="btn btnNormal"
+                          className={
+                            MARK_COMPLETE_ALLOWED.includes(additiveStatus)
+                              ? 'btn btnNormal'
+                              : 'btn btnNormal active'
+                          }
                           onClick={() =>
                             handleCurrentModel('markReworkPending')
                           }
