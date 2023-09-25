@@ -757,18 +757,7 @@ export const ADDITIVE_DETAIL_TABS: TabPaneSettings = [
     COMPONENT: AdditivePropertiesForm,
     PROPERTIES: SUSTAINABILITY,
   },
-  // {
-  //   ID: 'physicoChemical',
-  //   LABELS: ['Physico Chemical & Mechanical Properties'],
-  //   COMPONENT: AdditivePropertiesForm,
-  //   PROPERTIES: ADDITIVE_PHYSICO_CHEMICAL_PROPERTIES,
-  // },
-  // {
-  //   ID: 'organoleptic',
-  //   LABELS: ['Organoleptic/Sensory'],
-  //   COMPONENT: AdditivePropertiesForm,
-  //   PROPERTIES: ADDITIVE_ORGANOLETIC_SENSORY_PROPERTIES,
-  // },
+
 ];
 
 export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {

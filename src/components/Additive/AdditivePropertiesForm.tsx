@@ -199,6 +199,15 @@ const AdditivePropertiesForm = ({
                   )}
                 </span>
               )}
+              {Type === 'fileUpload' && (
+                <textarea
+                  key={ID}
+                  name={ID}
+                  value={tabPropsValues[ID] || ''}
+                  onChange={(e) => handleChange(e, ID, Type)}
+                  onBlur={(e) => handleBlur(e, ID)}
+                ></textarea>
+              )}
             </li>
           );
         })}
