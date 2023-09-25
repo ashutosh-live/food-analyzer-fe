@@ -92,6 +92,10 @@ const ReportsDashboard = () => {
       ['fromResearchStage']: '',
       ['toResearchStage']: [],
     });
+    setDatepickerDate({
+      ['startDate']: subDays(new Date(), 6),
+      ['endDate']: new Date(),
+    });
     setReportFromStageSelection([]);
   };
   const handleDateChange = (dates: any) => {
