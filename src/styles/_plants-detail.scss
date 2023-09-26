@@ -970,16 +970,19 @@
                         .upload-item{
                             font-size: 14px;
                             color: #707070;
-                            margin-top: 5px;
+                            margin-bottom: 5px;
                             display: inline-block;
                             margin-right: 6px;
                             border: 1px solid #ccc;                            
                             border-radius: 6px;
-                            padding: 3px 6px 3px 15px;
+                            padding:5px 6px 5px 15px;
                             span{
-                                width:24px;
+                                width:22px;
                                 display: inline-block;
                                 margin-left:7px; 
+                                &:last-child{
+                                    margin-left:4px; 
+                                }
                                 img {
                                     &.imgFirst {
                                         display: inline-block;
@@ -991,12 +994,7 @@
                                         opacity: 0;
                                     }
                                 } 
-                                                           
-                            }
-                            &:hover{
-                                color:#7FB541;
-                                border-color:#7FB541; 
-                                span{
+                                &:hover{                                    
                                     img{
                                         &.imgFirst {
                                             display:none;
@@ -1007,9 +1005,11 @@
                                             display:inline-block;
                                             opacity:1;
                                         }      
-                                    }
-                                }    
+                                    }                                        
+                                }
+                                                           
                             }
+                            
                         }
                         input[type="text"],
                         input[type="email"],
