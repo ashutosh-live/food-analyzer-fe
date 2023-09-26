@@ -34,7 +34,7 @@ import {
   REWORK_PENDING_TO_QUALITY_REVIEW,
   REWORK_PENDING_TO_QUALITY_REVIEW_GRID_SETTINGS,
   WEEKLY_ENERGY_DRINK_GRID_SETTINGS,
-} from '../../utils/report';
+} from '../../utils/reportConstant';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import { getAdditiveStages } from '../../slices/additive';
 
