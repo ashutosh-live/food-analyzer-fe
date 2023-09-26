@@ -839,7 +839,7 @@ export const saveSampleSheets = (
   additiveId: number,
   ID: string
 ) =>
-  fetcher(`/additives/upload-additive-sheets/${additiveId}`, {
+  fetcher(`/additives/upload-additive-sheets/${ID}/${additiveId}`, {
     method: 'POST',
     headers: {},
     body: uploadSampleSheets,
