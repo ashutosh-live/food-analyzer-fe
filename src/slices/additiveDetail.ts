@@ -54,7 +54,7 @@ interface AdditiveDetail {
   additiveAssignments: GridData;
   replacementFilterOptions: GridFilterOptionsMap;
   additiveAssignmentFilterOptions: GridFilterOptionsMap;
-  sampleSheets: SampleSheetData;
+  sampleSheets: SampleSheetData[];
 }
 
 // Define the initial state using that type

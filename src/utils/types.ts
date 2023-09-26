@@ -637,8 +637,9 @@ export type ReportTypeFilter = {
   fromResearchStage: number | string;
 };
 export type SampleSheetData = {
+  additiveId: number;
   sampleSheetId: number;
-  sampleSheetType: string;
+  sampleSheetType: number;
   fileName: string;
   filePath: string;
-}[];
+};

@@ -287,7 +287,7 @@ const GeneralInfo = (props: GeneralInfoProps) => {
                     name="download-icon-hover.png"
                   />
                 </span>
-                <span>
+                {/* <span>
                   <ImageLoader
                     className="imgFirst img-fluid"
                     name="del-icon.png"
@@ -296,10 +296,9 @@ const GeneralInfo = (props: GeneralInfoProps) => {
                     className="imghover img-fluid"
                     name="del-icon-hover.png"
                   />
-                </span>
+                </span> */}
               </Link>
             )}
-
           </li>
         </ul>
       </div>
