@@ -184,6 +184,22 @@ export type TabPaneSettings = {
     }>
   >;
 }[];
+export type AdditiveTabPaneSettings = {
+  ID: string;
+  LABELS: string[];
+  PROPERTIES: ComponentProps[];
+  IS_ANIMAL_BASED?: number;
+  IS_ULTRA_BASED?: number;
+  COMPONENT: Record<
+    string,
+    FC<{
+      tabID: string;
+      tabProps: ComponentProps[];
+      dataId: number;
+      plantExtractionId: number;
+    }>
+  >;
+}[];
 
 export type TaskScoreDetail = {
   statusId: number;

@@ -30,9 +30,7 @@ const AdditivePropertiesForm = ({
   dataID,
 }: AdditivePropertiesFormProps) => {
   const dispatch = useAppDispatch();
-  const { additiveProps, sampleSheets } = useAppSelector(
-    (state) => state.additiveDetail
-  );
+  const { additiveProps } = useAppSelector((state) => state.additiveDetail);
 
   const progressStatus = useAppSelector(
     (state) => state.additiveDetail.updatePropertyStatus
@@ -121,10 +119,6 @@ const AdditivePropertiesForm = ({
     event: React.ChangeEvent<HTMLInputElement>,
     ID: string
   ) => {
-    alert(ID);
-    const selectedFilesCount = event.currentTarget.files?.length || 0;
-    console.log(selectedFilesCount);
-    console.log(ID);
     const formdata = new FormData();
     [...event.currentTarget.files].forEach((file) => {
       //add default on first image upload
@@ -143,126 +137,103 @@ const AdditivePropertiesForm = ({
         {tabProps.map(({ ID, Label, Type, ReadOnly, Required, ClassName }) => {
           return (
             <>
-              <li key={ID}>
-                <label htmlFor={ID}>
-                  {`${Label}${Required ? ' *' : ''}`}
-                  {progressStatus === SERVICE_STATUS.INPROGRESS &&
-                    activeTabPropId === ID &&
-                    !activeTabPropError && (
-                      <strong id={ID}>
-                        <ImageLoader
-                          className="imgFirst"
-                          name="spin.svg"
-                          alt=""
-                          title=""
-                        />
-                      </strong>
-                    )}
-                  {progressStatus === SERVICE_STATUS.SUCCESS &&
-                    activeTabPropId === ID &&
-                    !activeTabPropError && (
-                      <strong id={ID}>
-                        <span className="autoHide">Saved</span>
-                      </strong>
-                    )}
-                  {progressStatus === SERVICE_STATUS.FAILED &&
-                    activeTabPropId === ID && (
-                      <strong id={ID}>
-                        <span className="autoHide"></span>
-                      </strong>
-                    )}
-                </label>
-                {Type === 'text' && (
-                  <span>
-                    <input
-                      type="text"
+              {Type != 'fileUpload' && (
+                <li key={ID}>
+                  <label htmlFor={ID}>
+                    {`${Label}${Required ? ' *' : ''}`}
+                    {progressStatus === SERVICE_STATUS.INPROGRESS &&
+                      activeTabPropId === ID &&
+                      !activeTabPropError && (
+                        <strong id={ID}>
+                          <ImageLoader
+                            className="imgFirst"
+                            name="spin.svg"
+                            alt=""
+                            title=""
+                          />
+                        </strong>
+                      )}
+                    {progressStatus === SERVICE_STATUS.SUCCESS &&
+                      activeTabPropId === ID &&
+                      !activeTabPropError && (
+                        <strong id={ID}>
+                          <span className="autoHide">Saved</span>
+                        </strong>
+                      )}
+                    {progressStatus === SERVICE_STATUS.FAILED &&
+                      activeTabPropId === ID && (
+                        <strong id={ID}>
+                          <span className="autoHide"></span>
+                        </strong>
+                      )}
+                  </label>
+                  {Type === 'text' && (
+                    <span>
+                      <input
+                        type="text"
+                        key={ID}
+                        name={ID}
+                        value={tabPropsValues[ID] || ''}
+                        onChange={(e) => handleChange(e, ID, Type)}
+                        onBlur={(e) => handleBlur(e, ID)}
+                        readOnly={ReadOnly}
+                        className={ClassName}
+                      />
+                      {activeTabPropError && activeTabPropId === ID && (
+                        <p className="error-msz">
+                          {ADDITIVE_MSG.ENTER_ADD_NAME}
+                        </p>
+                      )}
+                    </span>
+                  )}
+                  {Type === 'textarea' && (
+                    <textarea
                       key={ID}
                       name={ID}
                       value={tabPropsValues[ID] || ''}
                       onChange={(e) => handleChange(e, ID, Type)}
                       onBlur={(e) => handleBlur(e, ID)}
-                      readOnly={ReadOnly}
-                      className={ClassName}
-                    />
-                    {activeTabPropError && activeTabPropId === ID && (
-                      <p className="error-msz">{ADDITIVE_MSG.ENTER_ADD_NAME}</p>
-                    )}
-                  </span>
-                )}
-                {Type === 'textarea' && (
-                  <textarea
-                    key={ID}
-                    name={ID}
-                    value={tabPropsValues[ID] || ''}
-                    onChange={(e) => handleChange(e, ID, Type)}
-                    onBlur={(e) => handleBlur(e, ID)}
-                  ></textarea>
-                )}
-                {Type === 'select' && (
-                  <Select name={ID} isDisabled={ReadOnly} />
-                )}
-
-                {(Type === 'number' ||
-                  Type === 'decimalNegativePositive' ||
-                  Type === 'range' ||
-                  Type === 'decimal') && (
-                  <span>
-                    <input
-                      type="text"
-                      key={ID}
-                      name={ID}
-                      value={tabPropsValues[ID] || ''}
-                      onChange={(e) => handleChange(e, ID, Type)}
-                      onBlur={(e) => handleBlur(e, ID)}
-                      readOnly={ReadOnly}
-                      className={ClassName}
-                    />
-                    {activeTabPropId === ID && !isFieldValidate && (
-                      <p className="number-error-msz">
-                        {Label}
-                        {Type === 'number'
-                          ? PROP_MSG.NUMBER
-                          : Type === 'decimalNegativePositive' ||
-                            Type === 'decimal'
-                          ? PROP_MSG.DECIMAL
-                          : Type === 'range'
-                          ? PROP_MSG.RANGE
-                          : ' Field is required'}
-                      </p>
-                    )}
-                  </span>
-                )}
-                {/* {Type === 'fileUpload' && (
-                  <>
-                    <input
-                      type="file"
-                      multiple={true}
-                      id="formFile"
-                      style={{ display: 'none' }}
-                      onChange={(e) => uploadSheets(e, ID)}
-                      accept=".pdf,.doc"
-                    />
-                    <label className="addBtn" htmlFor="formFile">
-                      <ImageLoader
-                        className="imgFirst img-fluid"
-                        name="plus.svg"
-                        alt=""
-                        title=""
+                    ></textarea>
+                  )}
+                  {Type === 'select' && (
+                    <Select name={ID} isDisabled={ReadOnly} />
+                  )}
+                  {(Type === 'number' ||
+                    Type === 'decimalNegativePositive' ||
+                    Type === 'range' ||
+                    Type === 'decimal') && (
+                    <span>
+                      <input
+                        type="text"
+                        key={ID}
+                        name={ID}
+                        value={tabPropsValues[ID] || ''}
+                        onChange={(e) => handleChange(e, ID, Type)}
+                        onBlur={(e) => handleBlur(e, ID)}
+                        readOnly={ReadOnly}
+                        className={ClassName}
                       />
-                      <ImageLoader
-                        className="imghover img-fluid"
-                        name="plus-green.svg"
-                        alt=""
-                        title=""
-                      />
-                    </label>
-                  </>
-                )} */}
-              </li>
+                      {activeTabPropId === ID && !isFieldValidate && (
+                        <p className="number-error-msz">
+                          {Label}
+                          {Type === 'number'
+                            ? PROP_MSG.NUMBER
+                            : Type === 'decimalNegativePositive' ||
+                              Type === 'decimal'
+                            ? PROP_MSG.DECIMAL
+                            : Type === 'range'
+                            ? PROP_MSG.RANGE
+                            : ' Field is required'}
+                        </p>
+                      )}
+                    </span>
+                  )}
+                </li>
+              )}
               {Type === 'fileUpload' && (
-                <li key="fileUpload" className="fullCol">
+                <li key={ID} className="fullCol">
                   <label htmlFor="sampleSheet" aria-hidden>
-                    Sample Sheet - ( Click To upload )
+                    {`${Label} - ( Click To upload )`}
                   </label>
                   <strong className="download-btn">
                     <input
@@ -274,7 +245,6 @@ const AdditivePropertiesForm = ({
                       multiple={true}
                     />
                   </strong>
-
                   {tabPropsValues['additiveUploadSheets'] &&
                     tabPropsValues['additiveUploadSheets'].length > 0 &&
                     tabPropsValues['additiveUploadSheets'].map(

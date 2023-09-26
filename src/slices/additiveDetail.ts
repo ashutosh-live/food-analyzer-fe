@@ -28,11 +28,27 @@ interface AdditiveDetail {
   additiveName: string;
   additiveFunctionality: number;
   additiveFunctionalityName: string;
+  isAnimalBased: number;
+  isUltraprocessed: number;
   additiveStatus: number;
   additiveProps: {
     additiveDetail: AdditiveData;
     physicoChemical: object;
     organoleptic: object;
+    animalIngredient: {
+      description: string;
+      animalReferences: string;
+      animalOrigin: string;
+      additiveUploadSheets: SampleSheetData[];
+    };
+    animalUseHealth: object;
+    ultraIngredient: {
+      description: string;
+      ultraReferences: string;
+      additiveUploadSheets: SampleSheetData[];
+    };
+    ultraProcessedHealth: object;
+    sustainability: object;
     //[key: string]: object;
   };
   replacementGroupProps: object;
@@ -54,7 +70,6 @@ interface AdditiveDetail {
   additiveAssignments: GridData;
   replacementFilterOptions: GridFilterOptionsMap;
   additiveAssignmentFilterOptions: GridFilterOptionsMap;
-  sampleSheets: SampleSheetData[];
 }
 
 // Define the initial state using that type
@@ -66,10 +81,26 @@ const initialState: AdditiveDetail = {
   additiveFunctionality: 0,
   additiveFunctionalityName: '',
   additiveStatus: 0,
+  isAnimalBased: 0,
+  isUltraprocessed: 0,
   additiveProps: {
     additiveDetail: <AdditiveData>{},
     physicoChemical: {},
     organoleptic: {},
+    animalIngredient: {
+      description: '',
+      animalReferences: '',
+      animalOrigin: '',
+      additiveUploadSheets: [],
+    },
+    animalUseHealth: {},
+    ultraIngredient: {
+      description: '',
+      ultraReferences: '',
+      additiveUploadSheets: [],
+    },
+    ultraProcessedHealth: {},
+    sustainability: {},
   },
   replacementGroupProps: {},
   productCategoryLookUp: [],
@@ -92,7 +123,6 @@ const initialState: AdditiveDetail = {
   additiveAssignments: {},
   replacementFilterOptions: {},
   additiveAssignmentFilterOptions: {},
-  sampleSheets: [],
 };
 
 export const additiveDetailSlice = createSlice({
@@ -143,6 +173,8 @@ export const additiveDetailSlice = createSlice({
       state.additiveFunctionality = action.payload.data.additiveFunctionality;
       state.additiveFunctionalityName =
         action.payload.data.additiveFunctionalityName;
+      state.isAnimalBased = action.payload.data.isAnimalBased;
+      state.isUltraprocessed = action.payload.data.isUltraprocessed;
       state.additiveProps = action.payload.data;
       state.additiveStatus = action.payload.data.additiveStatus;
       state.status = SERVICE_STATUS.SUCCESS;
@@ -453,8 +485,22 @@ export const additiveDetailSlice = createSlice({
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
-    uploadSampleSheetsSucceeded: (state, action: PayloadAction<[string]>) => {
-      state.sampleSheets = [...state.sampleSheets, ...action.payload];
+    uploadSampleSheetsSucceeded: (
+      state,
+      action: PayloadAction<{ tabID: string; sampleSheets: SampleSheetData[] }>
+    ) => {
+      if (action.payload.tabID === 'animal') {
+        state.additiveProps.animalIngredient.additiveUploadSheets = [
+          ...state.additiveProps.animalIngredient.additiveUploadSheets,
+          ...action.payload.sampleSheets,
+        ];
+      }
+      if (action.payload.tabID === 'ultra') {
+        state.additiveProps.ultraIngredient.additiveUploadSheets = [
+          ...state.additiveProps.ultraIngredient.additiveUploadSheets,
+          ...action.payload.sampleSheets,
+        ];
+      }
       state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
     },
@@ -1275,7 +1321,12 @@ export const uploadSampleSheets =
         sampleSheetId: sampleSheet.sampleSheetId,
       }));
 
-      dispatch(uploadSampleSheetsSucceeded(updatedSampleSheets));
+      dispatch(
+        uploadSampleSheetsSucceeded({
+          tabID: ID,
+          sampleSheets: updatedSampleSheets,
+        })
+      );
       dispatch(toastNotifySucess(response.message));
     }
     callback && callback();

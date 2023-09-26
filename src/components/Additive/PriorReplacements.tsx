@@ -1,5 +1,5 @@
 import DataGrid, { computeFilters } from '../DataGrid';
-import { ADDITIVE_REPLACEMENT_GRID_SETTINGS } from '../../utils/constants';
+import { ADDITIVE_REPLACEMENT_GRID_SETTINGS } from '../../utils/additive';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import {
   deleteAdditivePlantReplacement,
