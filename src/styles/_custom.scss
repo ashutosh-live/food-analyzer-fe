@@ -1135,6 +1135,107 @@ select {
                         }
                     }
                 }
+                &.additivesTabs-inner{
+                    float: left;
+                    width: 100%;
+                    margin: 0;
+                    .nav{
+                        justify-content: left;
+                        .nav-link{
+                            font-size:18px;  
+                            padding: 25px 30px; 
+                            @media screen and (max-width:1680px) {
+                                font-size:17px;   
+                            }                
+                            @media screen and (max-width:1440px) {
+                                font-size:16px;   
+                                padding: 25px 28px; 
+                            }
+                            @media screen and (max-width:1366px) {
+                                font-size:15px; 
+                                padding: 25px 27px;   
+                            }
+                            @media screen and (max-width:991px) {
+                                font-size:18px; 
+                                white-space: nowrap;  
+                                min-width:auto;   
+                            }                
+                            &.active{
+                                background:#F5F7FB;
+                                font-size:18px; 
+                                @media screen and (max-width:1680px) {
+                                    font-size:17px;   
+                                }                
+                                @media screen and (max-width:1440px) {
+                                    font-size:16px;   
+                                }
+                                @media screen and (max-width:1366px) {
+                                    font-size:15px;   
+                                } 
+                                @media screen and (max-width:991px) {
+                                    font-size:18px;   
+                                }   
+                            }
+                        }
+                    }        
+                    .tab-content{
+                        background: #F5F7FB;
+                        border-radius: 0 16px 16px 16px;
+                        padding: 40px 54px 60px;
+                        box-shadow: none;
+                        @media screen and (max-width:991px) {
+                            padding: 40px 25px 60px;
+                            border-radius: 0px 0px 16px 16px;
+                        }
+                        .tabsDetail-container{
+                            .tabsListing{
+                                display: -webkit-box;
+                                display: -moz-box;
+                                display: -ms-flexbox;
+                                display: -moz-flex;
+                                display: -webkit-flex;
+                                display: flex;
+                                flex-wrap: wrap;
+                                justify-content: space-between;
+                                width: 100%;    
+                                li{                                                          
+                                    label{
+                                        margin-bottom: 10px;             
+                                    }                                           
+                                    input[type="text"], 
+                                    input[type="email"],  
+                                    input[type="password"]{                            
+                                        background-color: #fff;
+                                        &:focus{                            
+                                            color:#73788E; 
+                                        }
+                                        &:focus::placeholder{                            
+                                            color:#73788E; 
+                                        }
+                                        &:focus:-ms-input-placeholder{                            
+                                            color:#73788E; 
+                                        }
+                                        &:focus::-ms-input-placeholder{                            
+                                            color:#73788E; 
+                                        } 
+                                    } 
+                                    textarea{                            
+                                        background: #fff;
+                                    }                           
+                                    &.disabledselect{
+                                        .css-b62m3t-container{
+                                            pointer-events: none;
+                                            cursor: not-allowed;
+                                            opacity: 0.7;
+                                            border: 1px solid #efefef;
+                                            border-radius: 5px;
+                                        }
+                                    }                                                                   
+                                }
+                            }    
+                        }
+                    }        
+                }               
             }
             .internet-container{
                 float:left;
@@ -1246,7 +1347,7 @@ select {
                     }
                 }
             }
-            .plantsTabs {
+            .plantsTabs { 
                 float: left;
                 width: 100%;
                 margin: 0px;    
@@ -1525,6 +1626,9 @@ select {
                                         }
                                     }
                                 }
+                                &.fullCol{
+                                    flex: 0 100%;     
+                                }
                             }
                         }
                     }
@@ -1537,6 +1641,9 @@ select {
                         }
                     }
                 }
+            }
+            .additivesTabs-inner{
+
             } 
         }                     
     }

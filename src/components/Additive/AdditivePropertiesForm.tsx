@@ -250,11 +250,9 @@ const AdditivePropertiesForm = ({
                 </>
               )}
             </li>
-            //code for the SPECIFICATION SHEET
-            //
           );
         })}
-      </ul>
+      </ul>        
     </div>
   );
 };
