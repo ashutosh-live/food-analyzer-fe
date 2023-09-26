@@ -241,7 +241,7 @@ const AdditiveWrapper = () => {
                 <div
                   className={
                     activeLeftMenu === 'additive-details'
-                      ? `tab-pane plantsTabs-inner fade active show`
+                      ? `tab-pane additivesTabs-inner fade active show`
                       : `tab-pane fade active show`
                   }
                   role="tabpanel"
