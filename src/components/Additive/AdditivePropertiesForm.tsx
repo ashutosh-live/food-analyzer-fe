@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Select from 'react-select';
+import FileSaver from 'file-saver';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import {
+  deleteSampleSheets,
   getTabPropsValues,
   updateAdditiveProperty,
   uploadSampleSheets,
@@ -127,6 +129,20 @@ const AdditivePropertiesForm = ({
     dispatch(showOverlay());
     dispatch(
       uploadSampleSheets(formdata, dataID, ID, () => {
+        dispatch(hideOverlay());
+      })
+    );
+  };
+
+  const saveFile = (sampleSheetPath: string, sampleSheet: string) => {
+    FileSaver.saveAs(sampleSheetPath, sampleSheet);
+  };
+
+  const deleteSampleSheet = (ID: string, sampleSheetId: number) => {
+    alert(sampleSheetId);
+    dispatch(showOverlay());
+    dispatch(
+      deleteSampleSheets(ID, sampleSheetId, () => {
         dispatch(hideOverlay());
       })
     );
@@ -255,7 +271,15 @@ const AdditivePropertiesForm = ({
                           to="#"
                         >
                           {sampleSheet.fileName}
-                          <span>
+                          <span
+                            aria-hidden
+                            onClick={() =>
+                              saveFile(
+                                sampleSheet.filePath,
+                                sampleSheet.fileName
+                              )
+                            }
+                          >
                             <ImageLoader
                               className="imgFirst img-fluid"
                               name="download-icon.png"
@@ -265,7 +289,12 @@ const AdditivePropertiesForm = ({
                               name="download-icon-hover.png"
                             />
                           </span>
-                          <span>
+                          <span
+                            aria-hidden
+                            onClick={() =>
+                              deleteSampleSheet(ID, sampleSheet.sampleSheetId)
+                            }
+                          >
                             <ImageLoader
                               className="imgFirst img-fluid"
                               name="del-icon.png"

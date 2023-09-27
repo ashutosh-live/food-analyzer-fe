@@ -856,3 +856,18 @@ export const saveSampleSheets = (
         message: error,
       };
     });
+
+export const deleteSampleSheet = (sampleSheetIdId: number) =>
+  fetcher(`/additives/delete-additive-sheets/${sampleSheetIdId}`, {
+    method: 'DELETE',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });

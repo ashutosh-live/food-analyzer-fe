@@ -504,6 +504,32 @@ export const additiveDetailSlice = createSlice({
       state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    //delete sample sheet image
+    deleteSampleSheetSucceeded: (
+      state,
+      action: PayloadAction<{ tabId: string; sampleSheetId: number }>
+    ) => {
+      if (action.payload.tabId === 'animal') {
+        state.additiveProps.animalIngredient.additiveUploadSheets =
+          state.additiveProps.animalIngredient.additiveUploadSheets.filter(
+            ({ sampleSheetId }) =>
+              action.payload.sampleSheetId !== sampleSheetId
+          );
+      }
+      if (action.payload.tabId === 'ultra') {
+        state.additiveProps.ultraIngredient.additiveUploadSheets =
+          state.additiveProps.ultraIngredient.additiveUploadSheets.filter(
+            ({ sampleSheetId }) =>
+              action.payload.sampleSheetId !== sampleSheetId
+          );
+      }
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    deleteSampleSheetFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
   },
 });
 export const {
@@ -577,6 +603,8 @@ export const {
   additiveAssignmentFilterOptionsSucceeded,
   uploadSampleSheetsFailed,
   uploadSampleSheetsSucceeded,
+  deleteSampleSheetSucceeded,
+  deleteSampleSheetFailed,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -1330,6 +1358,24 @@ export const uploadSampleSheets =
       dispatch(toastNotifySucess(response.message));
     }
     callback && callback();
+  };
+
+export const deleteSampleSheets =
+  (ID: string, sampleSheetId: number, callback?: VoidFunction) =>
+  async (dispatch: AppDispatch) => {
+    const response = await AdditiveDetailService.deleteSampleSheet(
+      sampleSheetId
+    );
+    if (!response.status) {
+      dispatch(deleteSampleSheetFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(
+        deleteSampleSheetSucceeded({ tabId: ID, sampleSheetId: sampleSheetId })
+      );
+      callback && callback();
+      dispatch(toastNotifySucess(response.message));
+    }
   };
 
 export default additiveDetailSlice.reducer;

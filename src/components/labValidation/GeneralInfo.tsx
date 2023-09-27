@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import FileSaver from 'file-saver';
 import { LabSampleType } from '../../utils/types';
 import Select from 'react-select';
 import { PLANT_MSG } from '../../utils/messages';
@@ -7,7 +8,6 @@ import { useAppDispatch, useAppSelector } from '../../hooks';
 import { setLabSampleSheet, uploadSampleSheet } from '../../slices/plantDetail';
 import { Link } from 'react-router-dom';
 import ImageLoader from '../ImageLoader';
-import FileSaver from 'file-saver';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 
 type GeneralInfoProps = {
