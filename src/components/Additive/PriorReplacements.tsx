@@ -182,7 +182,7 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
         dataGridSettings={{
           ...ADDITIVE_REPLACEMENT_GRID_SETTINGS,
           showTitle: true,
-          title: `Prior Replacements (Functionality - ${additiveFunctionalityName} )`,
+          title: `Prior Replacements (Functionality - ${additiveFunctionalityName ? additiveFunctionalityName : ''} )`,
         }}
         gridData={{
           ...replacementGridData,
