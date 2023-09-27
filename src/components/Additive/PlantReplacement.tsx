@@ -10,7 +10,7 @@ import DataGrid from '../DataGrid';
 import {
   ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID_SETTINGS,
   ADDITIVE_SUGGESION_FILTERS,
-} from '../../utils/constants';
+} from '../../utils/additive';
 import { searchPlantsReplacementSuggestion } from '../../slices/additiveDetail';
 
 interface PlantReplacementProps {

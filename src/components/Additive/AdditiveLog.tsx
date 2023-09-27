@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { getAdditiveActivityLogs } from '../../slices/additiveDetail';
-import { ADDITIVE_LOG_GRID_SETTINGS } from '../../utils/constants';
+import { ADDITIVE_LOG_GRID_SETTINGS } from '../../utils/additive';
 import DataGrid from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
 interface AdditiveLogProp {

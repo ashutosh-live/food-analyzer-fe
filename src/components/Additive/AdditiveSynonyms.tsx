@@ -4,7 +4,7 @@ import { useAppDispatch, useAppSelector } from '../../hooks';
 import Select from 'react-select';
 import ImageLoader from '../ImageLoader';
 import { GridCell, GridRow } from '../../utils/types';
-import { ADDITIVE_SYNONYMS_GRID_SETTING } from '../../utils/constants';
+import { ADDITIVE_SYNONYMS_GRID_SETTING } from '../../utils/additive';
 import DataGrid from '../DataGrid';
 import {
   getSynonyms,

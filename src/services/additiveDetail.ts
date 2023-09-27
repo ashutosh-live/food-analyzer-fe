@@ -834,3 +834,40 @@ export const additiveAssignmentFilterOptions = () =>
         message: error,
       };
     });
+export const saveSampleSheets = (
+  uploadSampleSheets: FormData,
+  additiveId: number,
+  ID: string
+) =>
+  fetcher(`/additives/upload-additive-sheets/${ID}/${additiveId}`, {
+    method: 'POST',
+    headers: {},
+    body: uploadSampleSheets,
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+
+export const deleteSampleSheet = (sampleSheetIdId: number) =>
+  fetcher(`/additives/delete-additive-sheets/${sampleSheetIdId}`, {
+    method: 'DELETE',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
