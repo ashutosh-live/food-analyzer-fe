@@ -1,16 +1,24 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Select from 'react-select';
+import FileSaver from 'file-saver';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import {
+  deleteSampleSheets,
   getTabPropsValues,
   updateAdditiveProperty,
+  uploadSampleSheets,
 } from '../../slices/additiveDetail';
 import { ADDITIVE_MSG, PROP_MSG } from '../../utils/messages';
-import { ComponentProps, SERVICE_STATUS } from '../../utils/types';
+import {
+  ComponentProps,
+  SERVICE_STATUS,
+  SampleSheetData,
+} from '../../utils/types';
 import { validateProperty } from '../../utils/validation';
 import ImageLoader from '../ImageLoader';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
 
 interface AdditivePropertiesFormProps {
   tabID: string;
@@ -107,89 +115,203 @@ const AdditivePropertiesForm = ({
       );
     }
   };
+
+  //Function to upload plant images
+  const uploadSheets = (
+    event: React.ChangeEvent<HTMLInputElement>,
+    ID: string
+  ) => {
+    const formdata = new FormData();
+    [...event.currentTarget.files].forEach((file) => {
+      //add default on first image upload
+      formdata.append('sampleSheets', file);
+    });
+    dispatch(showOverlay());
+    dispatch(
+      uploadSampleSheets(formdata, dataID, ID, () => {
+        dispatch(hideOverlay());
+      })
+    );
+  };
+
+  const saveFile = (sampleSheetPath: string, sampleSheet: string) => {
+    FileSaver.saveAs(sampleSheetPath, sampleSheet);
+  };
+
+  const deleteSampleSheet = (ID: string, sampleSheetId: number) => {
+    alert(sampleSheetId);
+    dispatch(showOverlay());
+    dispatch(
+      deleteSampleSheets(ID, sampleSheetId, () => {
+        dispatch(hideOverlay());
+      })
+    );
+  };
   return (
     <div className="tabsDetail-container">
       <ul className="tabsListing">
-        {tabProps.map(
-          ({ ID, DbName, Label, Type, ReadOnly, Required, ClassName }) => {
-            return (
-              <li key={ID}>
-                <label htmlFor={ID}>
-                  {`${Label}${Required ? ' *' : ''}`}
-                  {progressStatus === SERVICE_STATUS.INPROGRESS &&
-                    activeTabPropId === ID &&
-                    !activeTabPropError && (
-                      <strong id={DbName}>
-                        <ImageLoader
-                          className="imgFirst"
-                          name="spin.svg"
-                          alt=""
-                          title=""
-                        />
-                      </strong>
-                    )}
-                  {progressStatus === SERVICE_STATUS.SUCCESS &&
-                    activeTabPropId === ID &&
-                    !activeTabPropError && (
-                      <strong id={DbName}>
-                        <span className="autoHide">Saved</span>
-                      </strong>
-                    )}
-                </label>
-                {Type === 'text' && (
-                  <span>
-                    <input
-                      type="text"
+        {tabProps.map(({ ID, Label, Type, ReadOnly, Required, ClassName }) => {
+          return (
+            <>
+              {Type != 'fileUpload' && (
+                <li key={ID}>
+                  <label htmlFor={ID}>
+                    {`${Label}${Required ? ' *' : ''}`}
+                    {progressStatus === SERVICE_STATUS.INPROGRESS &&
+                      activeTabPropId === ID &&
+                      !activeTabPropError && (
+                        <strong id={ID}>
+                          <ImageLoader
+                            className="imgFirst"
+                            name="spin.svg"
+                            alt=""
+                            title=""
+                          />
+                        </strong>
+                      )}
+                    {progressStatus === SERVICE_STATUS.SUCCESS &&
+                      activeTabPropId === ID &&
+                      !activeTabPropError && (
+                        <strong id={ID}>
+                          <span className="autoHide">Saved</span>
+                        </strong>
+                      )}
+                    {progressStatus === SERVICE_STATUS.FAILED &&
+                      activeTabPropId === ID && (
+                        <strong id={ID}>
+                          <span className="autoHide"></span>
+                        </strong>
+                      )}
+                  </label>
+                  {Type === 'text' && (
+                    <span>
+                      <input
+                        type="text"
+                        key={ID}
+                        name={ID}
+                        value={tabPropsValues[ID] || ''}
+                        onChange={(e) => handleChange(e, ID, Type)}
+                        onBlur={(e) => handleBlur(e, ID)}
+                        readOnly={ReadOnly}
+                        className={ClassName}
+                      />
+                      {activeTabPropError && activeTabPropId === ID && (
+                        <p className="error-msz">
+                          {ADDITIVE_MSG.ENTER_ADD_NAME}
+                        </p>
+                      )}
+                    </span>
+                  )}
+                  {Type === 'textarea' && (
+                    <textarea
                       key={ID}
-                      name={DbName}
+                      name={ID}
                       value={tabPropsValues[ID] || ''}
                       onChange={(e) => handleChange(e, ID, Type)}
                       onBlur={(e) => handleBlur(e, ID)}
-                      readOnly={ReadOnly}
-                      className={ClassName}
-                    />
-                    {activeTabPropError && activeTabPropId === ID && (
-                      <p className="error-msz">{ADDITIVE_MSG.ENTER_ADD_NAME}</p>
-                    )}
-                  </span>
-                )}
-                {Type === 'textarea' && (
-                  <textarea
-                    key={ID}
-                    name={DbName}
-                    value={tabPropsValues[ID] || ''}
-                    onChange={(e) => handleChange(e, ID, Type)}
-                    onBlur={(e) => handleBlur(e, ID)}
-                  ></textarea>
-                )}
-                {Type === 'select' && (
-                  <Select name={DbName} isDisabled={ReadOnly} />
-                )}
-
-                {(Type === 'number' || Type === 'decimalNegativePositive') && (
-                  <span>
+                    ></textarea>
+                  )}
+                  {Type === 'select' && (
+                    <Select name={ID} isDisabled={ReadOnly} />
+                  )}
+                  {(Type === 'number' ||
+                    Type === 'decimalNegativePositive' ||
+                    Type === 'range' ||
+                    Type === 'decimal') && (
+                    <span>
+                      <input
+                        type="text"
+                        key={ID}
+                        name={ID}
+                        value={tabPropsValues[ID] || ''}
+                        onChange={(e) => handleChange(e, ID, Type)}
+                        onBlur={(e) => handleBlur(e, ID)}
+                        readOnly={ReadOnly}
+                        className={ClassName}
+                      />
+                      {activeTabPropId === ID && !isFieldValidate && (
+                        <p className="number-error-msz">
+                          {Label}
+                          {Type === 'number'
+                            ? PROP_MSG.NUMBER
+                            : Type === 'decimalNegativePositive' ||
+                              Type === 'decimal'
+                            ? PROP_MSG.DECIMAL
+                            : Type === 'range'
+                            ? PROP_MSG.RANGE
+                            : ' Field is required'}
+                        </p>
+                      )}
+                    </span>
+                  )}
+                </li>
+              )}
+              {Type === 'fileUpload' && (
+                <li key={ID} className="fullCol">
+                  <label htmlFor="sampleSheet" aria-hidden>
+                    {`${Label} - ( Click To upload )`}
+                  </label>
+                  <strong className="download-btn">
                     <input
-                      type="text"
-                      key={ID}
-                      name={DbName}
-                      value={tabPropsValues[ID] || ''}
-                      onChange={(e) => handleChange(e, ID, Type)}
-                      onBlur={(e) => handleBlur(e, ID)}
-                      readOnly={ReadOnly}
-                      className={ClassName}
+                      type="file"
+                      id="sampleSheet"
+                      style={{ display: 'none' }}
+                      onChange={(e) => uploadSheets(e, ID)}
+                      accept="application/pdf"
+                      multiple={true}
                     />
-                    {activeTabPropId === ID && !isFieldValidate && (
-                      <p className="number-error-msz">
-                        {Label}
-                        {Type === 'number' ? PROP_MSG.NUMBER : PROP_MSG.DECIMAL}
-                      </p>
+                  </strong>
+                  {tabPropsValues['additiveUploadSheets'] &&
+                    tabPropsValues['additiveUploadSheets'].length > 0 &&
+                    tabPropsValues['additiveUploadSheets'].map(
+                      (sampleSheet: SampleSheetData) => (
+                        <Link
+                          key={sampleSheet.sampleSheetId}
+                          className="upload-item"
+                          to="#"
+                        >
+                          {sampleSheet.fileName}
+                          <span
+                            aria-hidden
+                            onClick={() =>
+                              saveFile(
+                                sampleSheet.filePath,
+                                sampleSheet.fileName
+                              )
+                            }
+                          >
+                            <ImageLoader
+                              className="imgFirst img-fluid"
+                              name="download-icon.png"
+                            />
+                            <ImageLoader
+                              className="imghover img-fluid"
+                              name="download-icon-hover.png"
+                            />
+                          </span>
+                          <span
+                            aria-hidden
+                            onClick={() =>
+                              deleteSampleSheet(ID, sampleSheet.sampleSheetId)
+                            }
+                          >
+                            <ImageLoader
+                              className="imgFirst img-fluid"
+                              name="del-icon.png"
+                            />
+                            <ImageLoader
+                              className="imghover img-fluid"
+                              name="del-icon-hover.png"
+                            />
+                          </span>
+                        </Link>
+                      )
                     )}
-                  </span>
-                )}
-              </li>
-            );
-          }
-        )}
+                </li>
+              )}
+            </>
+          );
+        })}
       </ul>
     </div>
   );

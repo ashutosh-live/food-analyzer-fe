@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import ImageLoader from '../ImageLoader';
 import { GridRow } from '../../utils/types';
-import { ADDITIVE_REPLACEMENT_GROUPS_SETTING } from '../../utils/constants';
+import { ADDITIVE_REPLACEMENT_GROUPS_SETTING } from '../../utils/additive';
 import DataGrid from '../DataGrid';
 import AddReplacementGroup from './AddReplacementGroup';
 import ConfirmModal from '../ConfirmModal';

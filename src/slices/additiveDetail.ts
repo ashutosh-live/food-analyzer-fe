@@ -12,6 +12,7 @@ import {
   ReplacementData,
   ReplacementGroupLog,
   ReplacementTagData,
+  SampleSheetData,
   SERVICE_STATUS,
   WorkStatusData,
 } from '../utils/types';
@@ -27,11 +28,27 @@ interface AdditiveDetail {
   additiveName: string;
   additiveFunctionality: number;
   additiveFunctionalityName: string;
+  isAnimalBased: number;
+  isUltraprocessed: number;
   additiveStatus: number;
   additiveProps: {
     additiveDetail: AdditiveData;
     physicoChemical: object;
     organoleptic: object;
+    animalIngredient: {
+      description: string;
+      animalReferences: string;
+      animalOrigin: string;
+      additiveUploadSheets: SampleSheetData[];
+    };
+    animalUseHealth: object;
+    ultraIngredient: {
+      description: string;
+      ultraReferences: string;
+      additiveUploadSheets: SampleSheetData[];
+    };
+    ultraProcessedHealth: object;
+    sustainability: object;
     //[key: string]: object;
   };
   replacementGroupProps: object;
@@ -64,10 +81,26 @@ const initialState: AdditiveDetail = {
   additiveFunctionality: 0,
   additiveFunctionalityName: '',
   additiveStatus: 0,
+  isAnimalBased: 0,
+  isUltraprocessed: 0,
   additiveProps: {
     additiveDetail: <AdditiveData>{},
     physicoChemical: {},
     organoleptic: {},
+    animalIngredient: {
+      description: '',
+      animalReferences: '',
+      animalOrigin: '',
+      additiveUploadSheets: [],
+    },
+    animalUseHealth: {},
+    ultraIngredient: {
+      description: '',
+      ultraReferences: '',
+      additiveUploadSheets: [],
+    },
+    ultraProcessedHealth: {},
+    sustainability: {},
   },
   replacementGroupProps: {},
   productCategoryLookUp: [],
@@ -140,6 +173,8 @@ export const additiveDetailSlice = createSlice({
       state.additiveFunctionality = action.payload.data.additiveFunctionality;
       state.additiveFunctionalityName =
         action.payload.data.additiveFunctionalityName;
+      state.isAnimalBased = action.payload.data.isAnimalBased;
+      state.isUltraprocessed = action.payload.data.isUltraprocessed;
       state.additiveProps = action.payload.data;
       state.additiveStatus = action.payload.data.additiveStatus;
       state.status = SERVICE_STATUS.SUCCESS;
@@ -445,6 +480,56 @@ export const additiveDetailSlice = createSlice({
       state.additiveAssignmentFilterOptions = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    //upload sample sheets
+    uploadSampleSheetsFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    uploadSampleSheetsSucceeded: (
+      state,
+      action: PayloadAction<{ tabID: string; sampleSheets: SampleSheetData[] }>
+    ) => {
+      if (action.payload.tabID === 'animal') {
+        state.additiveProps.animalIngredient.additiveUploadSheets = [
+          ...state.additiveProps.animalIngredient.additiveUploadSheets,
+          ...action.payload.sampleSheets,
+        ];
+      }
+      if (action.payload.tabID === 'ultra') {
+        state.additiveProps.ultraIngredient.additiveUploadSheets = [
+          ...state.additiveProps.ultraIngredient.additiveUploadSheets,
+          ...action.payload.sampleSheets,
+        ];
+      }
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    //delete sample sheet image
+    deleteSampleSheetSucceeded: (
+      state,
+      action: PayloadAction<{ tabId: string; sampleSheetId: number }>
+    ) => {
+      if (action.payload.tabId === 'animal') {
+        state.additiveProps.animalIngredient.additiveUploadSheets =
+          state.additiveProps.animalIngredient.additiveUploadSheets.filter(
+            ({ sampleSheetId }) =>
+              action.payload.sampleSheetId !== sampleSheetId
+          );
+      }
+      if (action.payload.tabId === 'ultra') {
+        state.additiveProps.ultraIngredient.additiveUploadSheets =
+          state.additiveProps.ultraIngredient.additiveUploadSheets.filter(
+            ({ sampleSheetId }) =>
+              action.payload.sampleSheetId !== sampleSheetId
+          );
+      }
+      state.errorMsg = '';
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    deleteSampleSheetFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
   },
 });
 export const {
@@ -516,6 +601,10 @@ export const {
   replacementFilterOptionsSucceeded,
   additiveAssignmentFilterOptionsFailed,
   additiveAssignmentFilterOptionsSucceeded,
+  uploadSampleSheetsFailed,
+  uploadSampleSheetsSucceeded,
+  deleteSampleSheetSucceeded,
+  deleteSampleSheetFailed,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -543,6 +632,11 @@ export const getTabPropsValues =
       additiveDetail: false,
       physicoChemical: false,
       organoleptic: false,
+      animalIngredient: false,
+      ultraIngredient: false,
+      sustainability: false,
+      animalUseHealth: false,
+      ultraProcessedHealth: false,
     };
     dispatch(additivePropertyInProgress());
     params[tabId as keyof typeof params] = true;
@@ -1230,6 +1324,57 @@ export const getAdditivesAssignmentFilters =
       dispatch(
         additiveAssignmentFilterOptionsSucceeded(response.data.filterOptionsMap)
       );
+    }
+  };
+
+export const uploadSampleSheets =
+  (
+    uploadSampleSheets: FormData,
+    additiveId: number,
+    ID: string,
+    callback: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    const response = await AdditiveDetailService.saveSampleSheets(
+      uploadSampleSheets,
+      additiveId,
+      ID
+    );
+    if (!response.status) {
+      dispatch(uploadSampleSheetsFailed(response.message));
+    } else {
+      // TODO: After node change, this should be removed
+      const updatedSampleSheets = response.data?.map((sampleSheet: any) => ({
+        ...sampleSheet,
+        sampleSheetId: sampleSheet.sampleSheetId,
+      }));
+
+      dispatch(
+        uploadSampleSheetsSucceeded({
+          tabID: ID,
+          sampleSheets: updatedSampleSheets,
+        })
+      );
+      dispatch(toastNotifySucess(response.message));
+    }
+    callback && callback();
+  };
+
+export const deleteSampleSheets =
+  (ID: string, sampleSheetId: number, callback?: VoidFunction) =>
+  async (dispatch: AppDispatch) => {
+    const response = await AdditiveDetailService.deleteSampleSheet(
+      sampleSheetId
+    );
+    if (!response.status) {
+      dispatch(deleteSampleSheetFailed(response.message));
+      dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(
+        deleteSampleSheetSucceeded({ tabId: ID, sampleSheetId: sampleSheetId })
+      );
+      callback && callback();
+      dispatch(toastNotifySucess(response.message));
     }
   };
 

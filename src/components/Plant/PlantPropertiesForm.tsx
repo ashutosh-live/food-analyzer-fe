@@ -72,7 +72,6 @@ const PlantPropertiesForm = ({
   };
 
   const handleBlur = (ID: string, DbName: string) => {
-    console.log(changeValue, '---', isFieldValidate);
     if (changeValue && isFieldValidate) {
       setChangeValue(false);
       setIsFieldValidate(true);
