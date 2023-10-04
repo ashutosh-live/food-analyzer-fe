@@ -1,6 +1,8 @@
 import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesForm';
 import {
   ADDITIVE_DETAILS,
+  ADDITIVE_ORGANOLETIC_SENSORY_PROPERTIES,
+  ADDITIVE_PHYSICO_CHEMICAL_PROPERTIES,
   ANIMAL_INGREDIENT,
   ANIMAL_USE_HEALTH,
   SUSTAINABILITY,
@@ -74,6 +76,18 @@ export const ADDITIVE_DETAIL_TABS: AdditiveTabPaneSettings = [
     LABELS: ['Additive Details'],
     COMPONENT: AdditivePropertiesForm,
     PROPERTIES: ADDITIVE_DETAILS,
+  },
+  {
+    ID: 'physicoChemical',
+    LABELS: ['Physico Chemical & Mechanical Properties'],
+    COMPONENT: AdditivePropertiesForm,
+    PROPERTIES: ADDITIVE_PHYSICO_CHEMICAL_PROPERTIES,
+  },
+  {
+    ID: 'organoleptic',
+    LABELS: ['Organoleptic/Sensory'],
+    COMPONENT: AdditivePropertiesForm,
+    PROPERTIES: ADDITIVE_ORGANOLETIC_SENSORY_PROPERTIES,
   },
   {
     ID: 'sustainability',
