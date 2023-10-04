@@ -78,12 +78,6 @@ export const ADDITIVE_DETAIL_TABS: AdditiveTabPaneSettings = [
     PROPERTIES: ADDITIVE_DETAILS,
   },
   {
-    ID: 'sustainability',
-    LABELS: ['Subtainability'],
-    COMPONENT: AdditivePropertiesForm,
-    PROPERTIES: SUSTAINABILITY,
-  },
-  {
     ID: 'physicoChemical',
     LABELS: ['Physico Chemical & Mechanical Properties'],
     COMPONENT: AdditivePropertiesForm,
@@ -94,6 +88,12 @@ export const ADDITIVE_DETAIL_TABS: AdditiveTabPaneSettings = [
     LABELS: ['Organoleptic/Sensory'],
     COMPONENT: AdditivePropertiesForm,
     PROPERTIES: ADDITIVE_ORGANOLETIC_SENSORY_PROPERTIES,
+  },
+  {
+    ID: 'sustainability',
+    LABELS: ['Subtainability'],
+    COMPONENT: AdditivePropertiesForm,
+    PROPERTIES: SUSTAINABILITY,
   },
 ];
 export const ADDITIVE_ALL_TABS: AdditiveTabPaneSettings = [
