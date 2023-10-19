@@ -1172,6 +1172,11 @@
                             }
                         }
                     }
+                    &.tabsInventory{
+                        li{
+                            flex: 0 16%;  
+                        }
+                    }
                 }
             }
         }

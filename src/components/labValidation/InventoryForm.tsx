@@ -32,7 +32,37 @@ const InventoryForm = (props: InventoryInfoProps) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inventoryObj]);
 
-  return <div>I am here</div>;
+  return <div className="tabsDetail-container">
+    <ul className="tabsListing tabsInventory">
+      <li>
+        <label>Price</label>
+        <span><input name="totalVolume" type="number" value="" /></span>
+      </li>
+      <li>
+        <label>Price Unit</label>
+        <span>
+          <select></select>
+        </span>
+      </li>
+      
+      <li>
+        <label>Quantity</label>
+        <span><input name="totalVolume" type="number" value="" /></span>
+      </li>
+      <li>
+        <label>Quantity Unit:</label>
+        <span><input name="totalVolume" type="number" value="" /></span>
+      </li>
+      <li>
+        <label>Order date</label>
+        <span><input name="totalVolume" type="number" value="" /></span>
+      </li>
+      <li>
+        <label>Total Quantity</label>
+        <span>$5000</span>
+      </li>
+    </ul>
+  </div>;
 };
 
 export default InventoryForm;
