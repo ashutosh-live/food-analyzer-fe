@@ -366,6 +366,13 @@ export type DsgType = {
   dsg: number;
   balance: string;
 };
+export type InventoryType = {
+  w0: number;
+  w1: number;
+  w2: number;
+  dsg: number;
+  balance: string;
+};
 
 export type BulkDensityType = {
   weight: number;
@@ -480,6 +487,7 @@ export type ValidationInfoModalDataType = {
     whc: WhcType;
     es: ESType;
     ec: ECType;
+    inventory: InventoryEntry;
   };
 };
 

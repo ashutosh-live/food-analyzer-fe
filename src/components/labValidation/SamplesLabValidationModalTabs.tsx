@@ -26,10 +26,12 @@ import {
   DsgType,
   ESType,
   ECType,
+  InventoryType,
 } from '../../utils/types';
 import EsForm from './EsForm';
 import EcForm from './EcForm';
 import Overlay from '../Overlay';
+import InventoryForm from './InventoryForm';
 
 interface SamplePropertiesProps {
   validationInfo: ValidationInfoModalDataType;
@@ -51,6 +53,7 @@ const SamplesLabValidationModalTabs = ({
   const [whcEntry, setWhcEntry] = useState<WhcType>();
   const [moistureEntry, setMoistureEntry] = useState<MoistureType>();
   const [esEntry, setESEntry] = useState<ESType>();
+  const [inventoryEntry, setInventoryEntry] = useState<InventoryType>();
   const [ecEntry, setECEntry] = useState<ECType>();
   const [lgcEntry, setLgcEntry] = useState<LgcType>();
   const [densityEntry, setDensityEntry] = useState<BulkDensityType>();
@@ -67,6 +70,7 @@ const SamplesLabValidationModalTabs = ({
     setLgcEntry(validationInfo?.observationInputs?.lgc);
     setMoistureEntry(validationInfo?.observationInputs?.moisture);
     setESEntry(validationInfo?.observationInputs?.es);
+    setInventoryEntry(validationInfo?.observationInputs?.inventory);
     setECEntry(validationInfo?.observationInputs?.ec);
     setValidationInfoFinal(validationInfo);
   }, [validationInfo]);
@@ -87,6 +91,11 @@ const SamplesLabValidationModalTabs = ({
 
   const updateDsgInfo = (dsgInfo: DsgType) => {
     validationInfoFinal.observationInputs.dsg = { ...dsgInfo };
+    setValidationInfoFinal(validationInfoFinal);
+    callback(validationInfoFinal);
+  };
+  const updateInventoryInfo = (inventoryInfo: InventoryType) => {
+    validationInfoFinal.observationInputs.inventory = { ...inventoryInfo };
     setValidationInfoFinal(validationInfoFinal);
     callback(validationInfoFinal);
   };
@@ -199,6 +208,12 @@ const SamplesLabValidationModalTabs = ({
           </Tab>
           <Tab eventKey="ec" title="EC">
             {ecEntry && <EcForm EC={ecEntry} updateFunc={updateECInfo} />}
+          </Tab>
+          <Tab eventKey="inventory" title="Inventory">
+            <InventoryForm
+              inventory={inventoryEntry}
+              updateFunc={updateInventoryInfo}
+            />
           </Tab>
         </Tabs>
       </div>
