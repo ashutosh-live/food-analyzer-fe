@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
+import ImageLoader from '../ImageLoader';
+import { Link } from 'react-router-dom';
 import _ from 'underscore';
 import { InventoryType } from '../../utils/types';
-
 type InventoryInfoProps = {
   inventory?: InventoryType;
   updateFunc: (inventoryObj: InventoryType) => void;
@@ -33,35 +34,56 @@ const InventoryForm = (props: InventoryInfoProps) => {
   }, [inventoryObj]);
 
   return <div className="tabsDetail-container">
-    <ul className="tabsListing tabsInventory">
-      <li>
-        <label>Price</label>
-        <span><input name="totalVolume" type="number" value="" /></span>
-      </li>
-      <li>
-        <label>Price Unit</label>
-        <span>
-          <select></select>
-        </span>
-      </li>
-      
-      <li>
-        <label>Quantity</label>
-        <span><input name="totalVolume" type="number" value="" /></span>
-      </li>
-      <li>
-        <label>Quantity Unit:</label>
-        <span><input name="totalVolume" type="number" value="" /></span>
-      </li>
-      <li>
-        <label>Order date</label>
-        <span><input name="totalVolume" type="number" value="" /></span>
-      </li>
-      <li>
-        <label>Total Quantity</label>
-        <span>$5000</span>
-      </li>
-    </ul>
+    <div className="inventory-container">
+      <div className="delIcon">
+        <ImageLoader
+          name="del-icon.png"
+          className="imgFirst img-fluid"
+        />
+        <ImageLoader
+          name="del-icon-hover.png"
+          className="imghover img-fluid"
+        />
+      </div>
+      <ul className="tabsListing tabsInventory">      
+        <li>
+          <label>Price</label>
+          <span><input name="totalVolume" type="number" value="" /></span>
+        </li>
+        <li>
+          <label>Price Unit</label>
+          <span>
+            <select></select>
+          </span>
+        </li>
+        
+        <li>
+          <label>Quantity</label>
+          <span><input name="totalVolume" type="text" value="" /></span>
+        </li>
+        <li>
+          <label>Quantity Unit:</label>
+          <span><input name="totalVolume" type="text" value="" /></span>
+        </li>
+        <li>
+          <label>Order date</label>
+          <span><input name="totalVolume" type="text" value="" /></span>
+        </li>
+        <li>
+          <label>Total Quantity</label>
+          <span><input className="disabledInput" name="totalVolume" type="text" value="" /></span>
+        </li>         
+      </ul>                  
+      <div className="addRow">
+        <Link to="">
+        <span>Add Inventory</span>          
+        <ImageLoader
+          name="plus-icon.svg"
+          className="imgFirst img-fluid"
+        />                          
+        </Link>        
+      </div> 
+    </div>  
   </div>;
 };
 
