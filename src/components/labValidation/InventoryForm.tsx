@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import _ from 'underscore';
 import { InventoryType } from '../../utils/types';
+import ImageLoader from '../ImageLoader';
+import { Link } from 'react-router-dom';
 
 type InventoryInfoProps = {
   inventory?: InventoryType;
@@ -32,37 +34,58 @@ const InventoryForm = (props: InventoryInfoProps) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inventoryObj]);
 
-  return <div className="tabsDetail-container">
-    <ul className="tabsListing tabsInventory">
-      <li>
-        <label>Price</label>
-        <span><input name="totalVolume" type="number" value="" /></span>
-      </li>
-      <li>
-        <label>Price Unit</label>
-        <span>
-          <select></select>
-        </span>
-      </li>
-      
-      <li>
-        <label>Quantity</label>
-        <span><input name="totalVolume" type="number" value="" /></span>
-      </li>
-      <li>
-        <label>Quantity Unit:</label>
-        <span><input name="totalVolume" type="number" value="" /></span>
-      </li>
-      <li>
-        <label>Order date</label>
-        <span><input name="totalVolume" type="number" value="" /></span>
-      </li>
-      <li>
-        <label>Total Quantity</label>
-        <span>$5000</span>
-      </li>
-    </ul>
-  </div>;
+  return (
+    <div className="tabsDetail-container">
+      <ul className="tabsListing tabsInventory">
+        <li>
+          <label htmlFor="price">Price</label>
+          <span>
+            <input name="price" type="number" value="" />
+          </span>
+        </li>
+        <li>
+          <label htmlFor="priceUnit">Price Unit</label>
+          <span>
+            <select name="priceUnit">
+              <option value="INR" selected>
+                INR
+              </option>
+              <option value="USD">USD</option>
+            </select>
+          </span>
+        </li>
+
+        <li>
+          <label>Quantity</label>
+          <span>
+            <input name="totalVolume" type="number" value="" />
+          </span>
+        </li>
+        <li>
+          <label>Quantity Unit:</label>
+          <span>
+            <select name="quantityUnit">
+              <option value="INR" selected>
+                INR
+              </option>
+              <option value="USD">USD</option>
+            </select>
+          </span>
+        </li>
+        <li>
+          <label>Order date</label>
+          <span>
+            <input name="totalVolume" type="number" value="" />
+          </span>
+        </li>
+        <li>
+          <label>Total Quantity</label>
+          <span>$5000</span>
+          <Link />
+        </li>
+      </ul>
+    </div>
+  );
 };
 
 export default InventoryForm;
