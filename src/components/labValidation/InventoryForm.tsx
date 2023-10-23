@@ -135,7 +135,6 @@ const InventoryForm = (props: InventoryInfoProps) => {
                   </span>
                 </li>
               </ul>
-              <br />
             </>
           );
         })}
