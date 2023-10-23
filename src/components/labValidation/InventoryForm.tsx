@@ -62,16 +62,19 @@ const InventoryForm = (props: InventoryInfoProps) => {
   return (
     <div className="tabsDetail-container">
       <div className="inventory-container">
-        <div className="delIcon">
-          <ImageLoader name="del-icon.png" className="imgFirst img-fluid" />
-          <ImageLoader
-            name="del-icon-hover.png"
-            className="imghover img-fluid"
-          />
-        </div>
         {localInventoryObj.inventoryData.map((inventoryDt: InventoryData) => {
           return (
             <>
+              <div className="delIcon">
+                <ImageLoader
+                  name="del-icon.png"
+                  className="imgFirst img-fluid"
+                />
+                <ImageLoader
+                  name="del-icon-hover.png"
+                  className="imghover img-fluid"
+                />
+              </div>
               <ul className="tabsListing tabsInventory">
                 <li>
                   <label htmlFor="price">Price</label>
