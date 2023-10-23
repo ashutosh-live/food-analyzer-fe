@@ -10,7 +10,16 @@ type InventoryInfoProps = {
 
 const InventoryForm = (props: InventoryInfoProps) => {
   const emptyObj: InventoryType = {
-    inventoryData: [],
+    inventoryData: [
+      {
+        price: 0,
+        priceUnit: 'INR',
+        quantity: 0,
+        quantityUnit: 'ml',
+        orderDate: 0,
+        totalQuantity: 0,
+      },
+    ],
     totalQuantity: 0,
   };
   const [inventoryObj, setInventoryObj] = useState<InventoryType>(emptyObj);
@@ -123,7 +132,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
                   </span>
                 </li>
               </ul>
-              <br/>
+              <br />
             </>
           );
         })}
