@@ -62,89 +62,93 @@ const InventoryForm = (props: InventoryInfoProps) => {
   return (
     <div className="tabsDetail-container inventory-full-section">
       <div className="inventory-container">
-        {localInventoryObj.inventoryData.map((inventoryDt: InventoryData) => {
-          return (
-            <>
-              <div className="delIcon">
-                <ImageLoader
-                  name="del-icon.png"
-                  className="imgFirst img-fluid"
-                />
-                <ImageLoader
-                  name="del-icon-hover.png"
-                  className="imghover img-fluid"
-                />
-              </div>
-              <ul className="tabsListing tabsInventory">
-                <li>
-                  <label htmlFor="price">Price</label>
-                  <span>
-                    <input
-                      name="price"
-                      type="number"
-                      value={inventoryDt.price}
-                    />
-                  </span>
-                </li>
-                <li>
-                  <label htmlFor="priceUnit">Price Unit</label>
-                  <span>
-                    <select></select>
-                  </span>
-                </li>
-
-                <li>
-                  <label htmlFor="quantity">Quantity</label>
-                  <span>
-                    <input
-                      name="quantity"
-                      type="text"
-                      value={inventoryDt.quantity}
-                    />
-                  </span>
-                </li>
-                <li>
-                  <label htmlFor="quantityUnit">Quantity Unit:</label>
-                  <span>
-                    <input
-                      name="quantityUnit"
-                      type="text"
-                      value={inventoryDt.quantityUnit}
-                    />
-                  </span>
-                </li>
-                <li>
-                  <label htmlFor="orderDate">Order date</label>
-                  <span>
-                    <input
-                      name="orderDate"
-                      type="text"
-                      value={inventoryDt.orderDate}
-                    />
-                  </span>
-                </li>
-                <li>
-                  <label htmlFor="totaQuantity">Total Quantity</label>
-                  <span>
-                    <input
-                      className="disabledInput"
-                      name="totaQuantity"
-                      type="text"
-                      value={inventoryDt.totalQuantity}
-                    />
-                  </span>
-                </li>
-              </ul>
-            </>
-          );
-        })}
-
         <div className="addRow">
           <Link to="" onClick={handleAdd}>
             <span>Add Inventory</span>
             <ImageLoader name="plus-icon.svg" className="imgFirst img-fluid" />
           </Link>
         </div>
+        {localInventoryObj.inventoryData.map((inventoryDt: InventoryData) => {
+          return (
+            <>
+              <div className="inventoryTable">
+                
+                <ul className="tabsListing tabsInventory">
+                  <li>
+                    <label htmlFor="price">Price</label>
+                    <span>
+                      <input
+                        name="price"
+                        type="number"
+                        value={inventoryDt.price}
+                      />
+                    </span>
+                  </li>
+                  <li>
+                    <label htmlFor="priceUnit">Price Unit</label>
+                    <span>
+                      <select></select>
+                    </span>
+                  </li>
+
+                  <li>
+                    <label htmlFor="quantity">Quantity</label>
+                    <span>
+                      <input
+                        name="quantity"
+                        type="text"
+                        value={inventoryDt.quantity}
+                      />
+                    </span>
+                  </li>
+                  <li>
+                    <label htmlFor="quantityUnit">Quantity Unit:</label>
+                    <span>
+                      <input
+                        name="quantityUnit"
+                        type="text"
+                        value={inventoryDt.quantityUnit}
+                      />
+                    </span>
+                  </li>
+                  <li>
+                    <label htmlFor="orderDate">Order date</label>
+                    <span>
+                      <input
+                        name="orderDate"
+                        type="text"
+                        value={inventoryDt.orderDate}
+                      />
+                    </span>
+                  </li>
+                  <li>
+                    <label htmlFor="totaQuantity">Total Quantity</label>
+                    <span>
+                      <input
+                        className="disabledInput"
+                        name="totaQuantity"
+                        type="text"
+                        value={inventoryDt.totalQuantity}
+                      />
+                    </span>
+                  </li>
+                  <li>
+                    <div className="delIcon">
+                      <ImageLoader
+                        name="del-icon.png"
+                        className="imgFirst img-fluid"
+                      />
+                      <ImageLoader
+                        name="del-icon-hover.png"
+                        className="imghover img-fluid"
+                      />
+                    </div>
+                  </li>
+                </ul>
+              </div>  
+            </>
+          );
+        })}        
       </div>
     </div>
   );

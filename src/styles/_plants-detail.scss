@@ -1178,62 +1178,13 @@
                     width: 100%;
                     display: flex;
                     gap: 20px;
-                    align-items: center;
+                    align-items: end;
                     position:relative; 
-                    padding: 0 0px 0 30px;
-                    .delIcon{                                    
-                        width:22px;
-                        display: inline-block;
-                        cursor:pointer;                                      
-                        position:absolute;
-                        left:0px;
-                        top:38px;    
-                        &:last-child{
-                            margin-left:4px; 
-                        }
-                        img {
-                            &.imgFirst {
-                                display: inline-block;
-                                opacity: 1;
-                            }
-
-                            &.imghover {
-                                display: none;
-                                opacity: 0;
-                            }
-                        } 
-                        &:hover{                                    
-                            img{
-                                &.imgFirst {
-                                    display:none;
-                                    opacity:0;
-                                }
-
-                                &.imghover {
-                                    display:inline-block;
-                                    opacity:1;
-                                }      
-                            }                                        
-                        }                                                                                               
-                    }
-                    .tabsInventory{
-                        display:block; 
-                        li{
-                            margin: 0px;
-                            width:15.83%;
-                            float: left;
-                            margin-right: 1%;                             
-                            &:last-child{
-                                margin-right:0px;                                   
-                            }
-                        }
-                    }
+                    padding: 0 0px 0 0px;
+                    flex-direction: column;
                     .addRow{
-                        display: flex;
-                        align-items: center;
-                        gap: 10px;
-                        width:120px; 
-                        margin-top: 28px; 
+                        display: flex;                        
+                        gap:0px;                                            
                         a{ 
                             span{
                                 color: #73788E;
@@ -1249,6 +1200,58 @@
                                 }
                             }
                         }     
+                    }
+                    .inventoryTable{
+                        float:left;
+                        width:100%;                                        
+                        .tabsInventory{
+                            display:block; 
+                            li{
+                                margin: 0px;
+                                width:14.83%;
+                                float: left;
+                                margin-right: 1%;                             
+                                &:last-child{
+                                    margin-right:0px;                                   
+                                    width:50px;
+                                }
+                                .delIcon{                                    
+                                    width:22px;
+                                    display: inline-block;
+                                    cursor:pointer;                                      
+                                    position:absolute;
+                                    left:0px;
+                                    top:38px;    
+                                    &:last-child{
+                                        margin-left:4px; 
+                                    }
+                                    img {
+                                        &.imgFirst {
+                                            display: inline-block;
+                                            opacity: 1;
+                                        }
+
+                                        &.imghover {
+                                            display: none;
+                                            opacity: 0;
+                                        }
+                                    } 
+                                    &:hover{                                    
+                                        img{
+                                            &.imgFirst {
+                                                display:none;
+                                                opacity:0;
+                                            }
+
+                                            &.imghover {
+                                                display:inline-block;
+                                                opacity:1;
+                                            }      
+                                        }                                        
+                                    }                                                                                               
+                                }
+                            }
+                        }
                     }
                 }
                 
