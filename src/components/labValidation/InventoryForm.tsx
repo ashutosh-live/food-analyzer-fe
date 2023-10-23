@@ -60,7 +60,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
   };
 
   return (
-    <div className="tabsDetail-container">
+    <div className="tabsDetail-container inventory-full-section">
       <div className="inventory-container">
         {localInventoryObj.inventoryData.map((inventoryDt: InventoryData) => {
           return (
