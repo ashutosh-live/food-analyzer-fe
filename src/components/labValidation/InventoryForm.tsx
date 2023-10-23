@@ -58,14 +58,16 @@ const InventoryForm = (props: InventoryInfoProps) => {
       ],
     });
   };
-
+  const handleRemove = () => {
+    localInventoryObj.inventoryData.filter();
+  };
   return (
     <div className="tabsDetail-container inventory-full-section">
       <div className="inventory-container">
         {localInventoryObj.inventoryData.map((inventoryDt: InventoryData) => {
           return (
             <>
-              <div className="delIcon">
+              <div className="delIcon" aria-hidden onClick={handleRemove}>
                 <ImageLoader
                   name="del-icon.png"
                   className="imgFirst img-fluid"
