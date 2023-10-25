@@ -7,22 +7,27 @@ import { InventoryData, InventoryType, LookUp } from '../../utils/types';
 import addDays from 'date-fns/addDays';
 import { DEFAULT_DATE_FORMAT } from '../../utils/constants';
 import _ from 'underscore';
+import getTime from 'date-fns/getTime';
+import { validateProperty } from '../../utils/validation';
+import { toast } from 'react-toastify';
+import { toastNotifyError } from '../../slices/toast';
+import { useAppDispatch } from '../../hooks';
 type InventoryInfoProps = {
-  inventory?: InventoryType;
+  inventory: InventoryType;
   updateFunc: (inventoryObj: InventoryType) => void;
 };
 
 const InventoryForm = (props: InventoryInfoProps) => {
+  const dispatch = useAppDispatch();
   const emptyObj: InventoryType = {
     inventoryData: [
       {
         dataId: 1,
-        price: 0,
+        price: '',
         priceUnit: 'INR',
-        quantity: 0,
+        quantity: '',
         quantityUnit: 'ml/litre',
-        orderDate: 0,
-        totalQuantity: 0,
+        totalQuantity: '',
       },
     ],
     totalQuantity: 0,
@@ -37,7 +42,10 @@ const InventoryForm = (props: InventoryInfoProps) => {
     { value: 'g/kg', label: 'g/kg' },
   ];
   useEffect(() => {
-    if (_.isEqual(inventoryObj, emptyObj)) setInventoryObj(props.inventory);
+    if (!_.isEmpty(props.inventory)) {
+      setInventoryObj(props.inventory);
+    }
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -59,12 +67,11 @@ const InventoryForm = (props: InventoryInfoProps) => {
         ...inventoryObj.inventoryData,
         {
           dataId: inventoryObj.inventoryData.length + 1,
-          price: 0,
+          price: '',
           priceUnit: 'INR',
-          quantity: 0,
+          quantity: '',
           quantityUnit: 'ml/litre',
-          orderDate: 0,
-          totalQuantity: 0,
+          totalQuantity: '',
         },
       ],
     });
@@ -86,29 +93,42 @@ const InventoryForm = (props: InventoryInfoProps) => {
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     inventoryData: InventoryData
   ) => {
-    const index = _.findIndex(inventoryObj.inventoryData, {
-      dataId: inventoryData.dataId,
-    });
-    const filteredArray = inventoryObj.inventoryData;
+    //check if data is number or not
+    if (!validateProperty(event.currentTarget.value, 'decimal')) {
+      dispatch(toastNotifyError('Please enter the decimal upto 2 places'));
+    } else {
+      const filteredArray = [...inventoryObj.inventoryData];
+      const index = _.findIndex(filteredArray, {
+        dataId: inventoryData.dataId,
+      });
 
-    const updateobj: InventoryData = inventoryData;
-    updateobj[event.currentTarget.name] = event.currentTarget.value;
-    filteredArray[index] = updateobj;
+      const updateobj: InventoryData = { ...inventoryData };
+      updateobj[event.currentTarget.name] = event.currentTarget.value;
+      filteredArray[index] = updateobj;
 
-    let totalQuantity = 0;
-    if (
-      event.currentTarget.name == 'quantity' &&
-      event.currentTarget.value != ''
-    ) {
-      totalQuantity = +event.currentTarget.value;
-      updateobj['totalQuantity'] = inventoryObj.totalQuantity + totalQuantity;
+      let totalQuantity = 0;
+      const previousQuantity =
+        index > 0 ? filteredArray[index - 1].totalQuantity : 0;
+      if (
+        event.currentTarget.name == 'quantity' &&
+        event.currentTarget.value != ''
+      ) {
+        totalQuantity = +event.currentTarget.value;
+        updateobj['totalQuantity'] = +previousQuantity + totalQuantity;
+      } else {
+        updateobj['totalQuantity'] = '';
+      }
+
+      setInventoryObj({
+        ...inventoryObj,
+        ['inventoryData']: filteredArray,
+        ['totalQuantity']:
+          inventoryObj.totalQuantity + +updateobj['totalQuantity'],
+      });
     }
-    setInventoryObj({
-      ...inventoryObj,
-      ['inventoryData']: filteredArray,
-      ['totalQuantity']: inventoryObj.totalQuantity + totalQuantity,
-    });
+    //
   };
+
   const handleSelectChange = (
     selectID: string,
     selectedOption: { value: number; label: string },
@@ -117,8 +137,8 @@ const InventoryForm = (props: InventoryInfoProps) => {
     const index = _.findIndex(inventoryObj.inventoryData, {
       dataId: inventoryData.dataId,
     });
-    const filteredArray = inventoryObj.inventoryData;
-    const updateobj: InventoryData = inventoryData;
+    const filteredArray = [...inventoryObj.inventoryData];
+    const updateobj: InventoryData = { ...inventoryData };
     updateobj[selectID] = selectedOption.value;
     filteredArray[index] = updateobj;
     setInventoryObj({
@@ -131,15 +151,16 @@ const InventoryForm = (props: InventoryInfoProps) => {
     const index = _.findIndex(inventoryObj.inventoryData, {
       dataId: inventoryData.dataId,
     });
-    const filteredArray = inventoryObj.inventoryData;
-    const updateobj: InventoryData = inventoryData;
-    updateobj['orderDate'] = date;
+    const filteredArray = [...inventoryObj.inventoryData];
+    const updateobj: InventoryData = { ...inventoryData };
+    updateobj['orderDate'] = getTime(date);
     filteredArray[index] = updateobj;
     setInventoryObj({
       ...inventoryObj,
       ['inventoryData']: filteredArray,
     });
   };
+  console.log(inventoryObj);
   return (
     <div className="tabsDetail-container inventory-full-section">
       <div className="inventory-container">
@@ -156,7 +177,10 @@ const InventoryForm = (props: InventoryInfoProps) => {
               return (
                 <>
                   <div className="inventoryTable" key={key}>
-                    <ul className="tabsListing tabsInventory" key={key}>
+                    <ul
+                      className="tabsListing tabsInventory"
+                      key={inventoryDt.dataId}
+                    >
                       <li>
                         <label htmlFor="price">Price</label>
                         <span>
@@ -236,22 +260,26 @@ const InventoryForm = (props: InventoryInfoProps) => {
                             placeholderText="Select Order Date"
                             isClearable={true}
                             dateFormat={DEFAULT_DATE_FORMAT}
-                            selected={inventoryDt.orderDate}
+                            selected={
+                              inventoryDt.orderDate
+                                ? new Date(inventoryDt.orderDate)
+                                : new Date()
+                            }
                           />
                         </span>
                       </li>
-                      {/* <li>
-                    <label htmlFor="totaQuantity">Total Quantity</label>
-                    <span>
-                      <input
-                        className="disabledInput"
-                        name="totaQuantity"
-                        type="text"
-                        value={t}
-                        readOnly
-                      />
-                    </span>
-                  </li> */}
+                      <li>
+                        <label htmlFor="totaQuantity">Total Quantity</label>
+                        <span>
+                          <input
+                            className="disabledInput"
+                            name="totaQuantity"
+                            type="text"
+                            value={inventoryDt.totalQuantity}
+                            readOnly
+                          />
+                        </span>
+                      </li>
 
                       <li>
                         <div

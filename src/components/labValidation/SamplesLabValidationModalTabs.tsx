@@ -55,20 +55,9 @@ const SamplesLabValidationModalTabs = ({
   const [ecEntry, setECEntry] = useState<ECType>();
   const [lgcEntry, setLgcEntry] = useState<LgcType>();
   const [densityEntry, setDensityEntry] = useState<BulkDensityType>();
-  const [inventoryEntry, setInventoryEntry] = useState<InventoryType>({
-    inventoryData: [
-      {
-        dataId: 1,
-        price: 0,
-        priceUnit: 'INR',
-        quantity: 0,
-        quantityUnit: 'ml/litre',
-        orderDate: 0,
-        totalQuantity: 0,
-      },
-    ],
-    totalQuantity: 0,
-  });
+  const [inventoryEntry, setInventoryEntry] = useState<InventoryType>(
+    validationInfo?.observationInputs?.inventory
+  );
 
   useEffect(() => {
     setlabSampleEntry(validationInfo?.labSample);
@@ -85,6 +74,7 @@ const SamplesLabValidationModalTabs = ({
     setECEntry(validationInfo?.observationInputs?.ec);
     setInventoryEntry(validationInfo?.observationInputs?.inventory);
     setValidationInfoFinal(validationInfo);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [validationInfo]);
 
   useEffect(() => {}, [validationInfoFinal]);
@@ -164,7 +154,6 @@ const SamplesLabValidationModalTabs = ({
     setValidationInfoFinal(validationInfoFinal);
     callback(validationInfoFinal);
   };
-  console.log(validationInfo);
   return (
     <div className="plantsTabs-container" style={{ margin: 0, padding: 0 }}>
       <div className="plantsTabs plantsModal-New">

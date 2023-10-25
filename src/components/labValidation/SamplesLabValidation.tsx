@@ -12,6 +12,7 @@ import {
   LabSampleValidationApiResponseType,
   UpdateLabSampleType,
   ValidationInfoModalDataType,
+  InventoryType,
 } from '../../utils/types';
 import {
   createLabSample,
@@ -400,58 +401,63 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
   useEffect(() => {
     dispatch(getSuppliers());
     dispatch(getLabSamplesByPlantId(plantId));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
 
   useEffect(() => {
-    console.log(selectedLabSampleData.data.labValidation.observation_inputs);
-
-    validationInfoModalData.labSample = {
+    const validationInfoModalDat: ValidationInfoModalDataType =
+      emptyValidationObj;
+    validationInfoModalDat.labSample = {
       ...selectedLabSampleData?.data?.labSampleInfo,
       labSampleId: selectedLabSampleData?.id,
     };
-    validationInfoModalData.labValidationId =
+    validationInfoModalDat.labValidationId =
       selectedLabSampleData?.data?.labValidation?.id;
-    validationInfoModalData.observationInputs.bd = {
+
+    validationInfoModalDat.observationInputs.bd = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.bd,
     };
-    validationInfoModalData.observationInputs.dsg = {
+    validationInfoModalDat.observationInputs.dsg = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.dsg,
     };
-    validationInfoModalData.observationInputs.fc = {
+    validationInfoModalDat.observationInputs.fc = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.fc,
     };
-    validationInfoModalData.observationInputs.fs = {
+    validationInfoModalDat.observationInputs.fs = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.fs,
     };
-    validationInfoModalData.observationInputs.lgc = {
+    validationInfoModalDat.observationInputs.lgc = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.lgc,
     };
-    validationInfoModalData.observationInputs.moisture = {
+    validationInfoModalDat.observationInputs.moisture = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs
         ?.moisture,
     };
-    validationInfoModalData.observationInputs.ohc = {
+    validationInfoModalDat.observationInputs.ohc = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.ohc,
     };
-    validationInfoModalData.observationInputs.ph = {
+    validationInfoModalDat.observationInputs.ph = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.ph,
     };
-    validationInfoModalData.observationInputs.whc = {
+    validationInfoModalDat.observationInputs.whc = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.whc,
     };
-    validationInfoModalData.observationInputs.es = {
+    validationInfoModalDat.observationInputs.es = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.es,
     };
 
-    validationInfoModalData.observationInputs.ec = {
+    validationInfoModalDat.observationInputs.ec = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.ec,
     };
-
-    validationInfoModalData.observationInputs.inventory = {
+    console.log(
+      selectedLabSampleData?.data?.labValidation?.observation_inputs?.inventory
+    );
+    validationInfoModalDat.observationInputs.inventory = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs
         ?.inventory,
     };
-    setValidationInfoModalData(validationInfoModalData);
+
+    setValidationInfoModalData(validationInfoModalDat);
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedLabSampleData]);
@@ -504,18 +510,10 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
     validationInfoModalData.observationInputs.ec = {
       ...labSampleData?.data?.labValidation?.observation_inputs?.ec,
     };
-    if (
-      labSampleData.data.labValidation.observation_inputs.inventory
-        .inventoryData.length > 1
-    ) {
-      console.log(
-        'updatedValidation',
-        labSampleData.data.labValidation.observation_inputs.inventory
-      );
-      validationInfoModalData.observationInputs.inventory = {
-        ...labSampleData?.data?.labValidation?.observation_inputs?.inventory,
-      };
-    }
+
+    validationInfoModalData.observationInputs.inventory = {
+      ...labSampleData?.data?.labValidation?.observation_inputs?.inventory,
+    };
 
     setValidationInfoModalData(validationInfoModalData);
   };

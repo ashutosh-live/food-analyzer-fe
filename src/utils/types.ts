@@ -368,12 +368,12 @@ export type DsgType = {
 };
 export type InventoryData = {
   dataId: number;
-  price: number;
+  price: number | string;
   priceUnit: string;
-  quantity: number;
+  quantity: number | string;
   quantityUnit: string;
-  orderDate: number;
-  totalQuantity: number;
+  orderDate?: number | string | Date;
+  totalQuantity: number | string;
 };
 export type InventoryType = {
   inventoryData: InventoryData[];
