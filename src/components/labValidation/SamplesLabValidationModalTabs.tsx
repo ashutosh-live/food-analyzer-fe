@@ -11,7 +11,7 @@ import FcForm from './FcForm';
 import FsForm from './FsForm';
 import LgcForm from './LgcForm';
 import MoistureForm from './MoistureForm';
-
+import InventoryForm from './InventoryForm';
 import {
   PhType,
   ValidationInfoModalDataType,
@@ -31,7 +31,6 @@ import {
 import EsForm from './EsForm';
 import EcForm from './EcForm';
 import Overlay from '../Overlay';
-import InventoryForm from './InventoryForm';
 
 interface SamplePropertiesProps {
   validationInfo: ValidationInfoModalDataType;
@@ -53,10 +52,23 @@ const SamplesLabValidationModalTabs = ({
   const [whcEntry, setWhcEntry] = useState<WhcType>();
   const [moistureEntry, setMoistureEntry] = useState<MoistureType>();
   const [esEntry, setESEntry] = useState<ESType>();
-  const [inventoryEntry, setInventoryEntry] = useState<InventoryType>();
   const [ecEntry, setECEntry] = useState<ECType>();
   const [lgcEntry, setLgcEntry] = useState<LgcType>();
   const [densityEntry, setDensityEntry] = useState<BulkDensityType>();
+  const [inventoryEntry, setInventoryEntry] = useState<InventoryType>({
+    inventoryData: [
+      {
+        dataId: 1,
+        price: 0,
+        priceUnit: 'INR',
+        quantity: 0,
+        quantityUnit: 'ml/litre',
+        orderDate: 0,
+        totalQuantity: 0,
+      },
+    ],
+    totalQuantity: 0,
+  });
 
   useEffect(() => {
     setlabSampleEntry(validationInfo?.labSample);
@@ -70,8 +82,8 @@ const SamplesLabValidationModalTabs = ({
     setLgcEntry(validationInfo?.observationInputs?.lgc);
     setMoistureEntry(validationInfo?.observationInputs?.moisture);
     setESEntry(validationInfo?.observationInputs?.es);
-    setInventoryEntry(validationInfo?.observationInputs?.inventory);
     setECEntry(validationInfo?.observationInputs?.ec);
+    setInventoryEntry(validationInfo?.observationInputs?.inventory);
     setValidationInfoFinal(validationInfo);
   }, [validationInfo]);
 
@@ -94,12 +106,6 @@ const SamplesLabValidationModalTabs = ({
     setValidationInfoFinal(validationInfoFinal);
     callback(validationInfoFinal);
   };
-  const updateInventoryInfo = (inventoryInfo: InventoryType) => {
-    validationInfoFinal.observationInputs.inventory = { ...inventoryInfo };
-    setValidationInfoFinal(validationInfoFinal);
-    callback(validationInfoFinal);
-  };
-
   const updateOhcInfo = (ohcInfo: OhcType) => {
     validationInfoFinal.observationInputs.ohc = { ...ohcInfo };
     setValidationInfoFinal(validationInfoFinal);
@@ -153,7 +159,12 @@ const SamplesLabValidationModalTabs = ({
     setValidationInfoFinal(validationInfoFinal);
     callback(validationInfoFinal);
   };
-
+  const updateInventoryInfo = (inventoryInfo: InventoryType) => {
+    validationInfoFinal.observationInputs.inventory = { ...inventoryInfo };
+    setValidationInfoFinal(validationInfoFinal);
+    callback(validationInfoFinal);
+  };
+  console.log(validationInfo);
   return (
     <div className="plantsTabs-container" style={{ margin: 0, padding: 0 }}>
       <div className="plantsTabs plantsModal-New">

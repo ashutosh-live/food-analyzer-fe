@@ -324,8 +324,8 @@ export type LabSampleType = {
   supplierId: number;
   plantId: number | string;
   geographicalArea: number;
-  sampleSheet: string;
-  sampleSheetPath: string;
+  sampleSheet?: string;
+  sampleSheetPath?: string;
 };
 
 export type AddLabSampleType = {
@@ -367,6 +367,7 @@ export type DsgType = {
   balance: string;
 };
 export type InventoryData = {
+  dataId: number;
   price: number;
   priceUnit: string;
   quantity: number;
@@ -509,6 +510,7 @@ export type LabValidationResponseType = {
   moisture: number;
   es: number;
   ec: number;
+  totalQuantity: number;
   analysis_status: number;
   disposal_status: number;
   created_at: string | undefined;
@@ -527,6 +529,7 @@ export type LabValidationResponseType = {
     whc: WhcType;
     es: ESType;
     ec: ECType;
+    inventory: InventoryType;
   };
 };
 
@@ -543,6 +546,7 @@ export type LabValidationUpdateType = {
   moisture: number;
   es: number;
   ec: number;
+  totalQuantity: number;
   analysis_status: number;
   disposal_status: number;
   observation_inputs: {
@@ -557,6 +561,7 @@ export type LabValidationUpdateType = {
     whc: WhcType;
     es: ESType;
     ec: ECType;
+    inventory: InventoryType;
   };
 };
 
@@ -576,6 +581,7 @@ export type LabSampleValidationApiResponseType = {
     whc: any;
     es: any;
     ec: any;
+    totalQuantity: any;
     sampleNo: any;
     plantPart: any;
     plantForm: any;
