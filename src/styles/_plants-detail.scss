@@ -1215,6 +1215,12 @@
                                     margin-right:0px;                                   
                                     width:50px;
                                 }
+                                input[type="text"],
+                                input[type="email"],
+                                input[type="password"],
+                                input[type="number"] {
+                                    height:46px;  
+                                }
                                 .delIcon{                                    
                                     width:22px;
                                     display: inline-block;
