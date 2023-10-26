@@ -662,3 +662,41 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     'plantReplacement',
   ],
 };
+export const OTHER_PRIOR_ADDITIVES: GridSettings = {
+  dataGridID: 'other-prior-additive-data-grid',
+  dataGridClass: 'other-prior-additive-data-grid',
+  gridHeaderMap: {
+    additiveName: {
+      label: 'Additive Name',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    replacementType: {
+      label: 'Replacement Type',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plantName: {
+      label: 'Plant Name',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plantPartName: {
+      label: 'Plant Part',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    formName: {
+      label: 'Plant Part',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    status: {
+      label: 'Status',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+  },
+  headerKeyList: [
+    'additiveName',
+    'replacementType',
+    'plantName',
+    'plantPartName',
+    'formName',
+    'status',
+  ],
+};

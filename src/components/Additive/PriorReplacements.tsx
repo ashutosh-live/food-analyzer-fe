@@ -170,6 +170,7 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
   const handleGridAttrChange = (val: any) => {
     dispatch(getReplacementGridData(additiveId, getGridFilterSelection(val)));
   };
+  console.log(replacementGridData);
   return (
     <>
       {/* <div className="subHeading">

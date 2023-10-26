@@ -70,6 +70,7 @@ interface AdditiveDetail {
   additiveAssignments: GridData;
   replacementFilterOptions: GridFilterOptionsMap;
   additiveAssignmentFilterOptions: GridFilterOptionsMap;
+  otherPriorReplacements: GridData;
 }
 
 // Define the initial state using that type
@@ -123,6 +124,7 @@ const initialState: AdditiveDetail = {
   additiveAssignments: {},
   replacementFilterOptions: {},
   additiveAssignmentFilterOptions: {},
+  otherPriorReplacements: {},
 };
 
 export const additiveDetailSlice = createSlice({
@@ -530,6 +532,15 @@ export const additiveDetailSlice = createSlice({
       state.errorMsg = action.payload;
       state.status = SERVICE_STATUS.FAILED;
     },
+    otherPriorReplacementsFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.otherPriorReplacements = {};
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    otherPriorReplacementsSucceeded: (state, action) => {
+      state.otherPriorReplacements = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 export const {
@@ -605,6 +616,8 @@ export const {
   uploadSampleSheetsSucceeded,
   deleteSampleSheetSucceeded,
   deleteSampleSheetFailed,
+  otherPriorReplacementsFailed,
+  otherPriorReplacementsSucceeded,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -1375,6 +1388,18 @@ export const deleteSampleSheets =
       );
       callback && callback();
       dispatch(toastNotifySucess(response.message));
+    }
+  };
+export const getOtherPriorAdditives =
+  (additiveReplacementId: number) => async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const response = await AdditiveDetailService.otherPriorAdditives(
+      additiveReplacementId
+    );
+    if (!response.status) {
+      dispatch(otherPriorReplacementsFailed(response.message));
+    } else {
+      dispatch(otherPriorReplacementsSucceeded(response.data));
     }
   };
 
