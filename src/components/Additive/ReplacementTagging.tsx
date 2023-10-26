@@ -207,32 +207,34 @@ const ReplacementTagging = ({
                   placeholder="Write your comments here"
                 />
               </li>
+              <li className="btnSection">
+                <Button bsPrefix="btn btnSmall" variant="" onClick={handleCancel}>
+                  Cancel
+                </Button>
+                <Button
+                  bsPrefix="btn btnSmall active"
+                  variant=""
+                  onClick={handleLocalDoneModal}
+                >
+                  Done
+                </Button>
+              </li>
             </ul>
+            <div className="additiveTable-New">
+              <h3>Replacement Details</h3>
+              <DataGrid
+                dataGridSettings={{
+                  ...OTHER_PRIOR_ADDITIVES,
+                  showResult: false,
+                }}
+                gridData={{
+                  ...otherPriorReplacements,
+                  totalResultCount: otherPriorReplacements.totalResultCount,
+                }}
+              />
+            </div>  
           </div>
-        </Modal.Body>
-        <Modal.Footer>
-          <Button bsPrefix="btn btnSmall" variant="" onClick={handleCancel}>
-            Cancel
-          </Button>
-          <Button
-            bsPrefix="btn btnSmall active"
-            variant=""
-            onClick={handleLocalDoneModal}
-          >
-            Done
-          </Button>
-
-          <DataGrid
-            dataGridSettings={{
-              ...OTHER_PRIOR_ADDITIVES,
-              showResult: false,
-            }}
-            gridData={{
-              ...otherPriorReplacements,
-              totalResultCount: otherPriorReplacements.totalResultCount,
-            }}
-          />
-        </Modal.Footer>
+        </Modal.Body>        
         <Overlay />
       </Modal>
     </>
