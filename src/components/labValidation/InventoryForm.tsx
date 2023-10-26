@@ -9,6 +9,7 @@ import { DEFAULT_DATE_FORMAT } from '../../utils/constants';
 import _ from 'underscore';
 import getTime from 'date-fns/getTime';
 import { validateProperty } from '../../utils/validation';
+import { toast } from 'react-toastify';
 import { toastNotifyError } from '../../slices/toast';
 import { useAppDispatch } from '../../hooks';
 type InventoryInfoProps = {
@@ -69,7 +70,6 @@ const InventoryForm = (props: InventoryInfoProps) => {
           priceUnit: 'INR',
           quantity: '',
           quantityUnit: 'ml/litre',
-          totalQuantity: '',
         },
       ],
     });
@@ -99,6 +99,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
 
       updatedInventoryRow[event.currentTarget.name] = event.currentTarget.value;
       filteredArray[index] = updatedInventoryRow;
+
       setInventoryObj({
         ...inventoryObj,
         ['inventoryData']: filteredArray,
@@ -116,8 +117,11 @@ const InventoryForm = (props: InventoryInfoProps) => {
       dataId: inventoryData.dataId,
     });
     const filteredArray = [...inventoryObj.inventoryData];
-    inventoryData[selectID] = selectedOption.value;
-    filteredArray[index] = inventoryData;
+
+    const updateobj: InventoryData = { ...inventoryData };
+    updateobj[selectID] = selectedOption.value;
+    filteredArray[index] = updateobj;
+
     setInventoryObj({
       ...inventoryObj,
       ['inventoryData']: filteredArray,
@@ -129,9 +133,9 @@ const InventoryForm = (props: InventoryInfoProps) => {
       dataId: inventoryData.dataId,
     });
     const filteredArray = [...inventoryObj.inventoryData];
-
-    inventoryData['orderDate'] = getTime(date);
-    filteredArray[index] = inventoryData;
+    const updateobj: InventoryData = { ...inventoryData };
+    updateobj['orderDate'] = getTime(date);
+    filteredArray[index] = updateobj;
     setInventoryObj({
       ...inventoryObj,
       ['inventoryData']: filteredArray,
