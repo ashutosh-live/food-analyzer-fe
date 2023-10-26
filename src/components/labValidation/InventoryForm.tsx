@@ -78,20 +78,17 @@ const InventoryForm = (props: InventoryInfoProps) => {
   };
   //handle click on the delete icon
   const handleRemove = (inventoryData: InventoryData) => {
-    const rowQuantity = +inventoryData.quantity;
-
     const filteredArray = inventoryObj.inventoryData.filter(
       (item) => item.dataId !== inventoryData.dataId
     );
     setInventoryObj({
       ...inventoryObj,
       ['inventoryData']: filteredArray,
-      ['totalQuantity']: inventoryObj.totalQuantity - rowQuantity,
     });
   };
   const handleFormChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-    inventoryData: InventoryData
+    updatedInventoryRow: InventoryData
   ) => {
     //check if data is number or not
     if (!validateProperty(event.currentTarget.value, 'decimal')) {
@@ -99,31 +96,15 @@ const InventoryForm = (props: InventoryInfoProps) => {
     } else {
       const filteredArray = [...inventoryObj.inventoryData];
       const index = _.findIndex(filteredArray, {
-        dataId: inventoryData.dataId,
+        dataId: updatedInventoryRow.dataId,
       });
 
-      const updateobj: InventoryData = { ...inventoryData };
-      updateobj[event.currentTarget.name] = event.currentTarget.value;
-      filteredArray[index] = updateobj;
-
-      let totalQuantity = 0;
-      const previousQuantity =
-        index > 0 ? filteredArray[index - 1].totalQuantity : 0;
-      if (
-        event.currentTarget.name == 'quantity' &&
-        event.currentTarget.value != ''
-      ) {
-        totalQuantity = +event.currentTarget.value;
-        updateobj['totalQuantity'] = +previousQuantity + totalQuantity;
-      } else {
-        updateobj['totalQuantity'] = '';
-      }
+      updatedInventoryRow[event.currentTarget.name] = event.currentTarget.value;
+      filteredArray[index] = updatedInventoryRow;
 
       setInventoryObj({
         ...inventoryObj,
         ['inventoryData']: filteredArray,
-        ['totalQuantity']:
-          inventoryObj.totalQuantity + +updateobj['totalQuantity'],
       });
     }
     //
@@ -138,9 +119,8 @@ const InventoryForm = (props: InventoryInfoProps) => {
       dataId: inventoryData.dataId,
     });
     const filteredArray = [...inventoryObj.inventoryData];
-    const updateobj: InventoryData = { ...inventoryData };
-    updateobj[selectID] = selectedOption.value;
-    filteredArray[index] = updateobj;
+    inventoryData[selectID] = selectedOption.value;
+    filteredArray[index] = inventoryData;
     setInventoryObj({
       ...inventoryObj,
       ['inventoryData']: filteredArray,
@@ -152,15 +132,15 @@ const InventoryForm = (props: InventoryInfoProps) => {
       dataId: inventoryData.dataId,
     });
     const filteredArray = [...inventoryObj.inventoryData];
-    const updateobj: InventoryData = { ...inventoryData };
-    updateobj['orderDate'] = getTime(date);
-    filteredArray[index] = updateobj;
+
+    inventoryData['orderDate'] = getTime(date);
+    filteredArray[index] = inventoryData;
     setInventoryObj({
       ...inventoryObj,
       ['inventoryData']: filteredArray,
     });
   };
-  console.log(inventoryObj);
+
   return (
     <div className="tabsDetail-container inventory-full-section">
       <div className="inventory-container">
@@ -173,10 +153,10 @@ const InventoryForm = (props: InventoryInfoProps) => {
         {inventoryObj &&
           inventoryObj.inventoryData &&
           inventoryObj.inventoryData.map(
-            (inventoryDt: InventoryData, key: number) => {
+            (inventoryDt: InventoryData, index: number) => {
               return (
                 <>
-                  <div className="inventoryTable" key={key}>
+                  <div className="inventoryTable" key={index}>
                     <ul
                       className="tabsListing tabsInventory"
                       key={inventoryDt.dataId}
@@ -275,12 +255,19 @@ const InventoryForm = (props: InventoryInfoProps) => {
                             className="disabledInput"
                             name="totaQuantity"
                             type="text"
-                            value={inventoryDt.totalQuantity}
+                            value={inventoryObj.inventoryData.reduce(
+                              (sum, item, currentIndex) => {
+                                if (currentIndex <= index) {
+                                  return sum + +item.quantity;
+                                }
+                                return sum;
+                              },
+                              0
+                            )}
                             readOnly
                           />
                         </span>
                       </li>
-
                       <li>
                         <div
                           className="delIcon"
@@ -303,9 +290,6 @@ const InventoryForm = (props: InventoryInfoProps) => {
               );
             }
           )}
-        {inventoryObj && inventoryObj.totalQuantity && (
-          <span>Total = {inventoryObj.totalQuantity}</span>
-        )}
       </div>
     </div>
   );
