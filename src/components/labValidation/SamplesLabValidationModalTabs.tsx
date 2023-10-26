@@ -150,6 +150,10 @@ const SamplesLabValidationModalTabs = ({
     callback(validationInfoFinal);
   };
   const updateInventoryInfo = (inventoryInfo: InventoryType) => {
+    inventoryInfo.inventoryData.map((inventory) => {
+      inventoryInfo.totalQuantity =
+        inventoryInfo.totalQuantity + +inventory.quantity;
+    });
     validationInfoFinal.observationInputs.inventory = { ...inventoryInfo };
     setValidationInfoFinal(validationInfoFinal);
     callback(validationInfoFinal);

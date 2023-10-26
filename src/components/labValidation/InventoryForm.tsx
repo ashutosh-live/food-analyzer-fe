@@ -9,7 +9,6 @@ import { DEFAULT_DATE_FORMAT } from '../../utils/constants';
 import _ from 'underscore';
 import getTime from 'date-fns/getTime';
 import { validateProperty } from '../../utils/validation';
-import { toast } from 'react-toastify';
 import { toastNotifyError } from '../../slices/toast';
 import { useAppDispatch } from '../../hooks';
 type InventoryInfoProps = {
@@ -27,7 +26,6 @@ const InventoryForm = (props: InventoryInfoProps) => {
         priceUnit: 'INR',
         quantity: '',
         quantityUnit: 'ml/litre',
-        totalQuantity: '',
       },
     ],
     totalQuantity: 0,
@@ -101,7 +99,6 @@ const InventoryForm = (props: InventoryInfoProps) => {
 
       updatedInventoryRow[event.currentTarget.name] = event.currentTarget.value;
       filteredArray[index] = updatedInventoryRow;
-
       setInventoryObj({
         ...inventoryObj,
         ['inventoryData']: filteredArray,

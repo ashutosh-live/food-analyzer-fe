@@ -373,7 +373,6 @@ export type InventoryData = {
   quantity: number | string;
   quantityUnit: string;
   orderDate?: number | string | Date;
-  totalQuantity: number | string;
 };
 export type InventoryType = {
   inventoryData: InventoryData[];
