@@ -65,7 +65,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
       ['inventoryData']: [
         ...inventoryObj.inventoryData,
         {
-          dataId: inventoryObj.inventoryData.length + 1,
+          dataId: inventoryObj.inventoryData.length,
           price: '',
           priceUnit: 'INR',
           quantity: '',
@@ -93,13 +93,15 @@ const InventoryForm = (props: InventoryInfoProps) => {
       dispatch(toastNotifyError('Please enter the decimal upto 2 places'));
     } else {
       const filteredArray = [...inventoryObj.inventoryData];
+      console.log(filteredArray);
       const index = _.findIndex(filteredArray, {
         dataId: updatedInventoryRow.dataId,
       });
-
-      updatedInventoryRow[event.currentTarget.name] = event.currentTarget.value;
-      filteredArray[index] = updatedInventoryRow;
-
+      console.log('index', index);
+      const updateobj: InventoryData = { ...updatedInventoryRow };
+      updateobj[event.currentTarget.name] = event.currentTarget.value;
+      filteredArray[index] = updateobj;
+      console.log('updateobj', updateobj);
       setInventoryObj({
         ...inventoryObj,
         ['inventoryData']: filteredArray,

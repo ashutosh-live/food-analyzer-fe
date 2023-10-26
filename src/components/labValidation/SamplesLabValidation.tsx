@@ -209,7 +209,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
             inventory: {
               inventoryData: [
                 {
-                  dataId: 1,
+                  dataId: 0,
                   price: '',
                   priceUnit: 'INR',
                   quantity: '',
