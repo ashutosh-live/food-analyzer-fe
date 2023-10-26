@@ -171,6 +171,10 @@ textarea {
         color: #D41C26 !important;
     }
 }
+
+.disabledInput{                                
+    pointer-events: none;                                 
+}
 .error-msz{    
     color: #D41C27 !important;
     font-size:12px;

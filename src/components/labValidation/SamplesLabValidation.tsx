@@ -12,13 +12,13 @@ import {
   LabSampleValidationApiResponseType,
   UpdateLabSampleType,
   ValidationInfoModalDataType,
+  InventoryType,
 } from '../../utils/types';
 import {
   createLabSample,
   getLabSamplesByPlantId,
   getLatestSampleId,
   updateLabSample,
-  uploadSampleSheet,
 } from '../../slices/plantDetail';
 import {
   PLANT_FORM_EXCLUDE_IDS,
@@ -95,6 +95,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
           moisture: -1,
           es: -1,
           ec: -1,
+          totalQuantity: 0,
           analysis_status: -1,
           disposal_status: -1,
           created_at: undefined,
@@ -205,6 +206,19 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
               balance: '',
               mixer: '',
             },
+            inventory: {
+              inventoryData: [
+                {
+                  dataId: 1,
+                  price: '',
+                  priceUnit: 'INR',
+                  quantity: '',
+                  quantityUnit: 'ml/litre',
+                  orderDate: '',
+                },
+              ],
+              totalQuantity: 0,
+            },
           },
         },
         ph: undefined,
@@ -218,6 +232,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
         es: undefined,
         ec: undefined,
         whc: undefined,
+        totalQuantity: undefined,
         sampleNo: undefined,
         plantPart: undefined,
         plantForm: undefined,
@@ -252,6 +267,8 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
       supplierId: -1,
       plantId: '',
       geographicalArea: -1,
+      sampleSheet: '',
+      sampleSheetPath: '',
     },
     observationInputs: {
       ph: {
@@ -357,6 +374,20 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
         balance: '',
         mixer: '',
       },
+      inventory: {
+        inventoryData: [
+          {
+            dataId: 1,
+            price: 0,
+            priceUnit: 'INR',
+            quantity: 0,
+            quantityUnit: 'ml/litre',
+            orderDate: 0,
+            totalQuantity: 0,
+          },
+        ],
+        totalQuantity: 0,
+      },
     },
   };
   const [validationInfoModalData, setValidationInfoModalData] =
@@ -369,52 +400,63 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
   useEffect(() => {
     dispatch(getSuppliers());
     dispatch(getLabSamplesByPlantId(plantId));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
 
   useEffect(() => {
-    validationInfoModalData.labSample = {
+    const validationInfoModalDat: ValidationInfoModalDataType =
+      emptyValidationObj;
+    validationInfoModalDat.labSample = {
       ...selectedLabSampleData?.data?.labSampleInfo,
       labSampleId: selectedLabSampleData?.id,
     };
-    validationInfoModalData.labValidationId =
+    validationInfoModalDat.labValidationId =
       selectedLabSampleData?.data?.labValidation?.id;
-    validationInfoModalData.observationInputs.bd = {
+
+    validationInfoModalDat.observationInputs.bd = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.bd,
     };
-    validationInfoModalData.observationInputs.dsg = {
+    validationInfoModalDat.observationInputs.dsg = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.dsg,
     };
-    validationInfoModalData.observationInputs.fc = {
+    validationInfoModalDat.observationInputs.fc = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.fc,
     };
-    validationInfoModalData.observationInputs.fs = {
+    validationInfoModalDat.observationInputs.fs = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.fs,
     };
-    validationInfoModalData.observationInputs.lgc = {
+    validationInfoModalDat.observationInputs.lgc = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.lgc,
     };
-    validationInfoModalData.observationInputs.moisture = {
+    validationInfoModalDat.observationInputs.moisture = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs
         ?.moisture,
     };
-    validationInfoModalData.observationInputs.ohc = {
+    validationInfoModalDat.observationInputs.ohc = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.ohc,
     };
-    validationInfoModalData.observationInputs.ph = {
+    validationInfoModalDat.observationInputs.ph = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.ph,
     };
-    validationInfoModalData.observationInputs.whc = {
+    validationInfoModalDat.observationInputs.whc = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.whc,
     };
-    validationInfoModalData.observationInputs.es = {
+    validationInfoModalDat.observationInputs.es = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.es,
     };
 
-    validationInfoModalData.observationInputs.ec = {
+    validationInfoModalDat.observationInputs.ec = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.ec,
     };
+    console.log(
+      selectedLabSampleData?.data?.labValidation?.observation_inputs?.inventory
+    );
+    validationInfoModalDat.observationInputs.inventory = {
+      ...selectedLabSampleData?.data?.labValidation?.observation_inputs
+        ?.inventory,
+    };
 
-    setValidationInfoModalData(validationInfoModalData);
+    setValidationInfoModalData(validationInfoModalDat);
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedLabSampleData]);
@@ -466,6 +508,10 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
     };
     validationInfoModalData.observationInputs.ec = {
       ...labSampleData?.data?.labValidation?.observation_inputs?.ec,
+    };
+
+    validationInfoModalData.observationInputs.inventory = {
+      ...labSampleData?.data?.labValidation?.observation_inputs?.inventory,
     };
 
     setValidationInfoModalData(validationInfoModalData);
@@ -590,6 +636,9 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
           validationInfoModalDataFinal?.observationInputs?.moisture?.moisture,
         es: validationInfoModalDataFinal?.observationInputs?.es?.ES,
         ec: validationInfoModalDataFinal?.observationInputs?.ec?.EC,
+        totalQuantity:
+          validationInfoModalDataFinal?.observationInputs?.inventory
+            ?.totalQuantity,
         analysis_status: 1,
         disposal_status: 1,
         observation_inputs: {
@@ -606,6 +655,9 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
           whc: { ...validationInfoModalDataFinal?.observationInputs?.whc },
           es: { ...validationInfoModalDataFinal?.observationInputs?.es },
           ec: { ...validationInfoModalDataFinal?.observationInputs?.ec },
+          inventory: {
+            ...validationInfoModalDataFinal?.observationInputs?.inventory,
+          },
         },
       },
     };
@@ -673,7 +725,6 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
     valueChange && setShowConfirmModel(true);
     !valueChange && handleToggle();
   };
-
   return (
     <>
       <div className="row" ref={extractRef}>
