@@ -58,6 +58,12 @@ const ReplacementTagging = ({
   const [productCategoryError, setProductCategoryError] = useState('');
 
   const dispatch = useAppDispatch();
+  const handleAdditiveClick = (rowItem: {
+    id: number | string;
+    data: { additiveName: { value: number; label: string } };
+  }) => {
+    window.open(`/additives/${rowItem.data.additiveName.value}`, '_blank');
+  };
   useEffect(() => {
     dispatch(getOtherPriorAdditives(additiveReplacementId));
     (async () => {
@@ -125,7 +131,6 @@ const ReplacementTagging = ({
         setProductCategoryError('Please select the product category');
     }
   };
-  console.log(otherPriorReplacements);
   return (
     <>
       <Modal
@@ -207,8 +212,12 @@ const ReplacementTagging = ({
                   placeholder="Write your comments here"
                 />
               </li>
-              <li className="btnSection">
-                <Button bsPrefix="btn btnSmall" variant="" onClick={handleCancel}>
+              {/* <li className="btnSection">
+                <Button
+                  bsPrefix="btn btnSmall"
+                  variant=""
+                  onClick={handleCancel}
+                >
                   Cancel
                 </Button>
                 <Button
@@ -218,10 +227,10 @@ const ReplacementTagging = ({
                 >
                   Done
                 </Button>
-              </li>
+              </li> */}
             </ul>
             <div className="additiveTable-New">
-              <h3>Replacement Details</h3>
+              <h3>Other Replacements</h3>
               <DataGrid
                 dataGridSettings={{
                   ...OTHER_PRIOR_ADDITIVES,
@@ -231,10 +240,23 @@ const ReplacementTagging = ({
                   ...otherPriorReplacements,
                   totalResultCount: otherPriorReplacements.totalResultCount,
                 }}
+                onRowClick={handleAdditiveClick}
               />
-            </div>  
+            </div>
           </div>
-        </Modal.Body>        
+        </Modal.Body>
+        <Modal.Footer>
+          <Button bsPrefix="btn btnSmall" variant="" onClick={handleCancel}>
+            Cancel
+          </Button>
+          <Button
+            bsPrefix="btn btnSmall active"
+            variant=""
+            onClick={handleLocalDoneModal}
+          >
+            Done
+          </Button>
+        </Modal.Footer>
         <Overlay />
       </Modal>
     </>
