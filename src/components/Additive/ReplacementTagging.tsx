@@ -3,13 +3,18 @@ import { Button, Modal } from 'react-bootstrap';
 import { LookUp } from '../../utils/types';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { useEffect, useState } from 'react';
-import { getAdditiveReplacementTags } from '../../slices/additiveDetail';
+import {
+  getAdditiveReplacementTags,
+  getOtherPriorAdditives,
+} from '../../slices/additiveDetail';
 import Overlay from '../Overlay';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import {
   PRIOR_REPLACEMENT_STATUS_LIST,
   PRIOR_REPLACEMENT_TYPE_LIST,
 } from '../../utils/constants';
+import DataGrid from '../DataGrid';
+import { OTHER_PRIOR_ADDITIVES } from '../../utils/additive';
 interface ReplacementTaggingProp {
   showReplacementTagging: boolean;
   additiveId: number;
@@ -47,14 +52,14 @@ const ReplacementTagging = ({
   replacementType,
   status,
 }: ReplacementTaggingProp) => {
-  const { productCategoryLookUp, foodCategoryLookUp } = useAppSelector(
-    (state) => state.additiveDetail
-  );
+  const { productCategoryLookUp, foodCategoryLookUp, otherPriorReplacements } =
+    useAppSelector((state) => state.additiveDetail);
   const [foodCategoryError, setFoodCategoryError] = useState('');
   const [productCategoryError, setProductCategoryError] = useState('');
 
   const dispatch = useAppDispatch();
   useEffect(() => {
+    dispatch(getOtherPriorAdditives(additiveReplacementId));
     (async () => {
       dispatch(showOverlay());
       if (additiveId > 0 && additiveReplacementId > 0) {
@@ -120,7 +125,7 @@ const ReplacementTagging = ({
         setProductCategoryError('Please select the product category');
     }
   };
-
+  console.log(otherPriorReplacements);
   return (
     <>
       <Modal
@@ -216,6 +221,17 @@ const ReplacementTagging = ({
           >
             Done
           </Button>
+
+          <DataGrid
+            dataGridSettings={{
+              ...OTHER_PRIOR_ADDITIVES,
+              showResult: false,
+            }}
+            gridData={{
+              ...otherPriorReplacements,
+              totalResultCount: otherPriorReplacements.totalResultCount,
+            }}
+          />
         </Modal.Footer>
         <Overlay />
       </Modal>

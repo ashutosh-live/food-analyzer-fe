@@ -31,13 +31,18 @@ import ConfirmModal from '../ConfirmModal';
 import { ADDITIVE_MSG } from '../../utils/messages';
 import Internet from '../Internet';
 import AdditiveAssignments from './AdditiveAssignments';
-import { ADDITIVE_ALL_TABS, ADDITIVE_ANIMAL_TABS, ADDITIVE_DETAIL_TABS, ADDITIVE_LEFT_MENU, ADDITIVE_ULTRA_TABS } from '../../utils/additive';
+import {
+  ADDITIVE_ALL_TABS,
+  ADDITIVE_ANIMAL_TABS,
+  ADDITIVE_DETAIL_TABS,
+  ADDITIVE_LEFT_MENU,
+  ADDITIVE_ULTRA_TABS,
+} from '../../utils/additive';
 
 const AdditiveWrapper = () => {
   const dispatch = useAppDispatch();
   const additiveId = +(useParams().additiveId || 0);
   const leftTab = useParams().tab || '';
-  console.log(leftTab);
   const progressStatus = useAppSelector((state) => state.additiveDetail.status);
   const authRoles = useAppSelector((state) => state.auth.authRolesLabel);
   const {

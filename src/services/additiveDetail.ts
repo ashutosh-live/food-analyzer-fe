@@ -871,3 +871,20 @@ export const deleteSampleSheet = (sampleSheetIdId: number) =>
         message: error,
       };
     });
+export const otherPriorAdditives = (additiveReplacementId: number) =>
+  fetcher(
+    `/additiveReplacements/get-other-additives/${additiveReplacementId}`,
+    {
+      method: 'GET',
+    }
+  )
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
