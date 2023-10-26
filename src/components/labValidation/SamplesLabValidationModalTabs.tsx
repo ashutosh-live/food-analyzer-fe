@@ -11,7 +11,7 @@ import FcForm from './FcForm';
 import FsForm from './FsForm';
 import LgcForm from './LgcForm';
 import MoistureForm from './MoistureForm';
-
+import InventoryForm from './InventoryForm';
 import {
   PhType,
   ValidationInfoModalDataType,
@@ -26,6 +26,7 @@ import {
   DsgType,
   ESType,
   ECType,
+  InventoryType,
 } from '../../utils/types';
 import EsForm from './EsForm';
 import EcForm from './EcForm';
@@ -54,6 +55,9 @@ const SamplesLabValidationModalTabs = ({
   const [ecEntry, setECEntry] = useState<ECType>();
   const [lgcEntry, setLgcEntry] = useState<LgcType>();
   const [densityEntry, setDensityEntry] = useState<BulkDensityType>();
+  const [inventoryEntry, setInventoryEntry] = useState<InventoryType>(
+    validationInfo?.observationInputs?.inventory
+  );
 
   useEffect(() => {
     setlabSampleEntry(validationInfo?.labSample);
@@ -68,7 +72,9 @@ const SamplesLabValidationModalTabs = ({
     setMoistureEntry(validationInfo?.observationInputs?.moisture);
     setESEntry(validationInfo?.observationInputs?.es);
     setECEntry(validationInfo?.observationInputs?.ec);
+    setInventoryEntry(validationInfo?.observationInputs?.inventory);
     setValidationInfoFinal(validationInfo);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [validationInfo]);
 
   useEffect(() => {}, [validationInfoFinal]);
@@ -90,7 +96,6 @@ const SamplesLabValidationModalTabs = ({
     setValidationInfoFinal(validationInfoFinal);
     callback(validationInfoFinal);
   };
-
   const updateOhcInfo = (ohcInfo: OhcType) => {
     validationInfoFinal.observationInputs.ohc = { ...ohcInfo };
     setValidationInfoFinal(validationInfoFinal);
@@ -144,7 +149,11 @@ const SamplesLabValidationModalTabs = ({
     setValidationInfoFinal(validationInfoFinal);
     callback(validationInfoFinal);
   };
-
+  const updateInventoryInfo = (inventoryInfo: InventoryType) => {
+    validationInfoFinal.observationInputs.inventory = { ...inventoryInfo };
+    setValidationInfoFinal(validationInfoFinal);
+    callback(validationInfoFinal);
+  };
   return (
     <div className="plantsTabs-container" style={{ margin: 0, padding: 0 }}>
       <div className="plantsTabs plantsModal-New">
@@ -199,6 +208,12 @@ const SamplesLabValidationModalTabs = ({
           </Tab>
           <Tab eventKey="ec" title="EC">
             {ecEntry && <EcForm EC={ecEntry} updateFunc={updateECInfo} />}
+          </Tab>
+          <Tab eventKey="inventory" title="Inventory">
+            <InventoryForm
+              inventory={inventoryEntry}
+              updateFunc={updateInventoryInfo}
+            />
           </Tab>
         </Tabs>
       </div>
