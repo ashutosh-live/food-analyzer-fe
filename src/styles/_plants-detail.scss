@@ -968,15 +968,21 @@
                             float:left;                                                       
                         }                               
                         .upload-item{
-                            padding: 0;
-                            font-size: 15px;
+                            font-size: 14px;
                             color: #707070;
-                            margin-top: 5px;
-                            display: inline-block; 
+                            margin-bottom: 5px;
+                            display: inline-block;
+                            margin-right: 6px;
+                            border: 1px solid #ccc;                            
+                            border-radius: 6px;
+                            padding:5px 6px 5px 15px;
                             span{
-                                width: 30px;
+                                width:22px;
                                 display: inline-block;
-                                margin-left: 5px; 
+                                margin-left:7px; 
+                                &:last-child{
+                                    margin-left:4px; 
+                                }
                                 img {
                                     &.imgFirst {
                                         display: inline-block;
@@ -988,7 +994,7 @@
                                         opacity: 0;
                                     }
                                 } 
-                                &:hover{
+                                &:hover{                                    
                                     img{
                                         &.imgFirst {
                                             display:none;
@@ -999,9 +1005,11 @@
                                             display:inline-block;
                                             opacity:1;
                                         }      
-                                    }
-                                }                           
+                                    }                                        
+                                }
+                                                           
                             }
+                            
                         }
                         input[type="text"],
                         input[type="email"],
@@ -1041,7 +1049,7 @@
                             &.disabledField {
                                 background: #efefef!important;
                                 border: 1px solid #ccc!important;
-                            }
+                            }                            
                         }
                         textarea {
                             box-shadow: none;
@@ -1164,7 +1172,95 @@
                             }
                         }
                     }
+                    
                 }
+                .inventory-container{
+                    width: 100%;
+                    display: flex;
+                    gap: 20px;
+                    align-items: end;
+                    position:relative; 
+                    padding: 0 0px 0 0px;
+                    flex-direction: column;
+                    .addRow{
+                        display: flex;                        
+                        gap:0px;                                            
+                        a{ 
+                            span{
+                                color: #73788E;
+                                font-family: "PT Sans";
+                                font-size: 12px;
+                                letter-spacing: 0;
+                                line-height: 20px;                            
+                                margin-right:5px;      
+                            }
+                            &:hover{
+                                span{
+                                    color: rgb(127, 181, 65);
+                                }
+                            }
+                        }     
+                    }
+                    .inventoryTable{
+                        float:left;
+                        width:100%;                                        
+                        .tabsInventory{
+                            display:block; 
+                            li{
+                                margin: 0px;
+                                width:14.83%;
+                                float: left;
+                                margin-right: 1%;                             
+                                &:last-child{
+                                    margin-right:0px;                                   
+                                    width:50px;
+                                }
+                                input[type="text"],
+                                input[type="email"],
+                                input[type="password"],
+                                input[type="number"] {
+                                    height:46px;  
+                                }
+                                .delIcon{                                    
+                                    width:22px;
+                                    display: inline-block;
+                                    cursor:pointer;                                      
+                                    position:absolute;
+                                    left:0px;
+                                    top:38px;    
+                                    &:last-child{
+                                        margin-left:4px; 
+                                    }
+                                    img {
+                                        &.imgFirst {
+                                            display: inline-block;
+                                            opacity: 1;
+                                        }
+
+                                        &.imghover {
+                                            display: none;
+                                            opacity: 0;
+                                        }
+                                    } 
+                                    &:hover{                                    
+                                        img{
+                                            &.imgFirst {
+                                                display:none;
+                                                opacity:0;
+                                            }
+
+                                            &.imghover {
+                                                display:inline-block;
+                                                opacity:1;
+                                            }      
+                                        }                                        
+                                    }                                                                                               
+                                }
+                            }
+                        }
+                    }
+                }
+                
             }
         }
     }        

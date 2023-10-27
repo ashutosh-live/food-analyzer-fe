@@ -103,20 +103,6 @@ const PlantWrapper = () => {
     setShowConfirmModel(true);
   };
 
-  const handleIsOriginal = (value: string) => {
-    setCurrentIsOriginal(value);
-    dispatch(updateIsOriginal(plantId, value, plantsData.scientificName));
-  };
-
-  const handleShowMorePlants = () => {
-    const otherPlants = plantsData.otherPlants;
-    otherPlants &&
-      otherPlants.length > 0 &&
-      otherPlants?.map((plant: any, index: number) => {
-        window.open(`/plants/${plant.id}`, `${index}`);
-      });
-  };
-
   const renderTab = () => {
     if (activeLeftMenu === 'plant-details') {
       return (
@@ -169,8 +155,8 @@ const PlantWrapper = () => {
               <div className="rightPanel">
                 <ul className="action-btn">
                   <li>
-                    {plantCurrentStatus != TASK_STATUS.Rework_Pending &&
-                      plantCurrentStatus != TASK_STATUS.Unassigned &&
+                    {(plantCurrentStatus != TASK_STATUS.Rework_Pending ||
+                      plantCurrentStatus != TASK_STATUS.Unassigned) &&
                       TASK_REWORK_PERMISSION.some((v) =>
                         authRoles?.includes(v)
                       ) && (

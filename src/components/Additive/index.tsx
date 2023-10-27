@@ -12,10 +12,7 @@ import {
   assignAdditiveTasks,
 } from '../../slices/additive';
 import { setGridSelections } from '../../slices/dataGrid';
-import {
-  ADDITIVE_GRID_SETTINGS,
-  ADMIN_ROUTE_PERMISSION,
-} from '../../utils/constants';
+import { ADMIN_ROUTE_PERMISSION } from '../../utils/constants';
 import DataGrid, { computeFilters } from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
 import SelectedRowActionBar from '../DataGrid/SelectedRowActionBar';
@@ -35,6 +32,7 @@ import {
   getFoodCategoriesLookUp,
   getProductCategoriesLookUp,
 } from '../../slices/additiveDetail';
+import { ADDITIVE_GRID_SETTINGS } from '../../utils/additive';
 
 const getGridFilterSelection = ({
   page = 1,
@@ -114,7 +112,7 @@ const AdditivesDashboard = () => {
     dispatch(getAdditivesGridData(getGridFilterSelection(val)));
   };
   const handleRowClick = (rowItem: { id: number | string }) => {
-    navigate(`/additives/${rowItem.id}`);
+    navigate(`/additives/${rowItem.id}/`);
   };
   const handleScoreClick = ({
     statusId: value,

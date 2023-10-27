@@ -1,4 +1,4 @@
-import { fetcher } from '.';
+import { fetcher, fetcherPython } from '.';
 import { ReportTypeFilter } from '../utils/types';
 
 export const getReportTypes = () =>
@@ -19,6 +19,20 @@ export const getReportGridData = (reportReportTypeFilter: ReportTypeFilter) =>
   fetcher(`/report/get-report`, {
     method: 'POST',
     body: JSON.stringify(reportReportTypeFilter),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const getGeneIds = (geneId: number | string) =>
+  fetcherPython(`?term=${geneId}`, {
+    method: 'GET',
   })
     .then((response) => response.json())
     .then((data) => data)

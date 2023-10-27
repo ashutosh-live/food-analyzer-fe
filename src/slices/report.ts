@@ -102,6 +102,7 @@ export const setReportGridData = () => async (dispatch: AppDispatch) => {
 export const runReport =
   (reportReportTypeFilter: ReportTypeFilter) =>
   async (dispatch: AppDispatch) => {
+    console.log(reportReportTypeFilter);
     dispatch(reportGridDataInProgress());
     const response = await ReportService.getReportGridData(
       reportReportTypeFilter
@@ -112,4 +113,16 @@ export const runReport =
       dispatch(reportGridDataSucceeded(response.data));
     }
   };
+
+// export const getGeneIdsData =
+//   (geneId: number | string) => async (dispatch: AppDispatch) => {
+//     dispatch(reportGridDataInProgress());
+//     const response = await ReportService.getGeneIds(geneId);
+//     if (!response.status) {
+//       console.log(response);
+//     } else {
+//       console.log(response);
+//     }
+//   };
+
 export default reportSlice.reducer;

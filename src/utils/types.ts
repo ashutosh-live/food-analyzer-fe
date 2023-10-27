@@ -184,6 +184,22 @@ export type TabPaneSettings = {
     }>
   >;
 }[];
+export type AdditiveTabPaneSettings = {
+  ID: string;
+  LABELS: string[];
+  PROPERTIES: ComponentProps[];
+  IS_ANIMAL_BASED?: number;
+  IS_ULTRA_BASED?: number;
+  COMPONENT: Record<
+    string,
+    FC<{
+      tabID: string;
+      tabProps: ComponentProps[];
+      dataId: number;
+      plantExtractionId: number;
+    }>
+  >;
+}[];
 
 export type TaskScoreDetail = {
   statusId: number;
@@ -308,8 +324,8 @@ export type LabSampleType = {
   supplierId: number;
   plantId: number | string;
   geographicalArea: number;
-  sampleSheet: string;
-  sampleSheetPath: string;
+  sampleSheet?: string;
+  sampleSheetPath?: string;
 };
 
 export type AddLabSampleType = {
@@ -349,6 +365,18 @@ export type DsgType = {
   w2: number;
   dsg: number;
   balance: string;
+};
+export type InventoryData = {
+  dataId: number;
+  price: number | string;
+  priceUnit: string;
+  quantity: number | string;
+  quantityUnit: string;
+  orderDate?: number | string | Date;
+};
+export type InventoryType = {
+  inventoryData: InventoryData[];
+  totalQuantity: number;
 };
 
 export type BulkDensityType = {
@@ -464,6 +492,7 @@ export type ValidationInfoModalDataType = {
     whc: WhcType;
     es: ESType;
     ec: ECType;
+    inventory: InventoryType;
   };
 };
 
@@ -480,6 +509,7 @@ export type LabValidationResponseType = {
   moisture: number;
   es: number;
   ec: number;
+  totalQuantity: number;
   analysis_status: number;
   disposal_status: number;
   created_at: string | undefined;
@@ -498,6 +528,7 @@ export type LabValidationResponseType = {
     whc: WhcType;
     es: ESType;
     ec: ECType;
+    inventory: InventoryType;
   };
 };
 
@@ -514,6 +545,7 @@ export type LabValidationUpdateType = {
   moisture: number;
   es: number;
   ec: number;
+  totalQuantity: number;
   analysis_status: number;
   disposal_status: number;
   observation_inputs: {
@@ -528,6 +560,7 @@ export type LabValidationUpdateType = {
     whc: WhcType;
     es: ESType;
     ec: ECType;
+    inventory: InventoryType;
   };
 };
 
@@ -547,6 +580,7 @@ export type LabSampleValidationApiResponseType = {
     whc: any;
     es: any;
     ec: any;
+    totalQuantity: any;
     sampleNo: any;
     plantPart: any;
     plantForm: any;
@@ -633,4 +667,13 @@ export type ReportTypeFilter = {
   reportType: string;
   startDate: string | number | any;
   endDate: string | number | any;
+  toResearchStage: LookUp[] | number[];
+  fromResearchStage: number | string;
+};
+export type SampleSheetData = {
+  additiveId: number;
+  sampleSheetId: number;
+  sampleSheetType: number;
+  fileName: string;
+  filePath: string;
 };

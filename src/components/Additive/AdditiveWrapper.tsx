@@ -17,8 +17,6 @@ import PlantReplacement from './PlantReplacement';
 import AdditiveSynonyms from './AdditiveSynonyms';
 import AdditiveLog from './AdditiveLog';
 import {
-  ADDITIVE_DETAIL_TABS,
-  ADDITIVE_LEFT_MENU,
   ADDITIVE_LOG_PERMISSION,
   MARK_COMPLETE_ALLOWED,
   TASK_REWORK_PERMISSION,
@@ -33,21 +31,38 @@ import ConfirmModal from '../ConfirmModal';
 import { ADDITIVE_MSG } from '../../utils/messages';
 import Internet from '../Internet';
 import AdditiveAssignments from './AdditiveAssignments';
+import {
+  ADDITIVE_ALL_TABS,
+  ADDITIVE_ANIMAL_TABS,
+  ADDITIVE_DETAIL_TABS,
+  ADDITIVE_LEFT_MENU,
+  ADDITIVE_ULTRA_TABS,
+} from '../../utils/additive';
 
 const AdditiveWrapper = () => {
   const dispatch = useAppDispatch();
   const additiveId = +(useParams().additiveId || 0);
+  const leftTab = useParams().tab || '';
   const progressStatus = useAppSelector((state) => state.additiveDetail.status);
   const authRoles = useAppSelector((state) => state.auth.authRolesLabel);
-  const { additiveStatus, additiveName, activeLeftMenu } = useAppSelector(
-    (state) => state.additiveDetail
-  );
+  const {
+    additiveStatus,
+    additiveName,
+    activeLeftMenu,
+    isAnimalBased,
+    isUltraprocessed,
+  } = useAppSelector((state) => state.additiveDetail);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [isSaveBtnClick, setSaveBtnClick] = useState(false);
   const [currentModal, setCurrentModal] = useState('');
   useEffect(() => {
     (async () => {
-      dispatch(getTabPropsValues('additiveDetail', additiveId));
+      leftTab
+        ? dispatch(getTabPropsValues(leftTab, additiveId))
+        : dispatch(getTabPropsValues('additiveDetail', additiveId));
+      leftTab
+        ? dispatch(setLeftMenu(leftTab))
+        : dispatch(setLeftMenu('additive-details'));
       dispatch(getLanguagesLookUp());
       dispatch(getProductCategoriesLookUp());
       dispatch(getFoodCategoriesLookUp());
@@ -84,7 +99,47 @@ const AdditiveWrapper = () => {
   };
 
   const renderTab = () => {
-    if (activeLeftMenu === 'additive-details') {
+    if (
+      activeLeftMenu === 'additive-details' &&
+      isAnimalBased == 1 &&
+      isUltraprocessed == 0
+    ) {
+      return (
+        <TabPaneGrid
+          tabList={ADDITIVE_ANIMAL_TABS}
+          activeTab="additiveDetail"
+          dataID={additiveId}
+        />
+      );
+    } else if (
+      activeLeftMenu === 'additive-details' &&
+      isUltraprocessed == 1 &&
+      isAnimalBased == 0
+    ) {
+      return (
+        <TabPaneGrid
+          tabList={ADDITIVE_ULTRA_TABS}
+          activeTab="additiveDetail"
+          dataID={additiveId}
+        />
+      );
+    } else if (
+      activeLeftMenu === 'additive-details' &&
+      isUltraprocessed == 1 &&
+      isAnimalBased == 1
+    ) {
+      return (
+        <TabPaneGrid
+          tabList={ADDITIVE_ALL_TABS}
+          activeTab="additiveDetail"
+          dataID={additiveId}
+        />
+      );
+    } else if (
+      activeLeftMenu === 'additive-details' &&
+      isUltraprocessed == 0 &&
+      isAnimalBased == 0
+    ) {
       return (
         <TabPaneGrid
           tabList={ADDITIVE_DETAIL_TABS}
@@ -159,13 +214,17 @@ const AdditiveWrapper = () => {
               <div className="rightPanel">
                 <ul className="action-btn">
                   <li>
-                    {additiveStatus != TASK_STATUS.Unassigned &&
-                      additiveStatus != TASK_STATUS.Rework_Pending &&
+                    {(additiveStatus != TASK_STATUS.Unassigned ||
+                      additiveStatus != TASK_STATUS.Rework_Pending) &&
                       TASK_REWORK_PERMISSION.some((v) =>
                         authRoles?.includes(v)
                       ) && (
                         <button
-                          className="btn btnNormal"
+                          className={
+                            MARK_COMPLETE_ALLOWED.includes(additiveStatus)
+                              ? 'btn btnNormal'
+                              : 'btn btnNormal active'
+                          }
                           onClick={() =>
                             handleCurrentModel('markReworkPending')
                           }
@@ -230,7 +289,7 @@ const AdditiveWrapper = () => {
                 <div
                   className={
                     activeLeftMenu === 'additive-details'
-                      ? `tab-pane plantsTabs-inner fade active show`
+                      ? `tab-pane additivesTabs-inner fade active show`
                       : `tab-pane fade active show`
                   }
                   role="tabpanel"

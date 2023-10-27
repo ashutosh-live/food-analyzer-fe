@@ -3,13 +3,18 @@ import { Button, Modal } from 'react-bootstrap';
 import { LookUp } from '../../utils/types';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { useEffect, useState } from 'react';
-import { getAdditiveReplacementTags } from '../../slices/additiveDetail';
+import {
+  getAdditiveReplacementTags,
+  getOtherPriorAdditives,
+} from '../../slices/additiveDetail';
 import Overlay from '../Overlay';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import {
   PRIOR_REPLACEMENT_STATUS_LIST,
   PRIOR_REPLACEMENT_TYPE_LIST,
 } from '../../utils/constants';
+import DataGrid from '../DataGrid';
+import { OTHER_PRIOR_ADDITIVES } from '../../utils/additive';
 interface ReplacementTaggingProp {
   showReplacementTagging: boolean;
   additiveId: number;
@@ -17,7 +22,7 @@ interface ReplacementTaggingProp {
   productCategoryLookUp: LookUp[];
   foodCategoryLookUp: LookUp[];
   handleCancel?: VoidFunction;
-  handleDoneModal?: VoidFunction;
+  handleDoneModal: () => void;
   setSelectedFoodCategory: (inputText: LookUp[]) => void;
   setSelectedProductCategory: (inputText: LookUp[]) => void;
   selectedProductCategory?: LookUp[];
@@ -47,14 +52,20 @@ const ReplacementTagging = ({
   replacementType,
   status,
 }: ReplacementTaggingProp) => {
-  const { productCategoryLookUp, foodCategoryLookUp } = useAppSelector(
-    (state) => state.additiveDetail
-  );
+  const { productCategoryLookUp, foodCategoryLookUp, otherPriorReplacements } =
+    useAppSelector((state) => state.additiveDetail);
   const [foodCategoryError, setFoodCategoryError] = useState('');
   const [productCategoryError, setProductCategoryError] = useState('');
 
   const dispatch = useAppDispatch();
+  const handleAdditiveClick = (rowItem: {
+    id: number | string;
+    data: { additiveName: { value: number; label: string } };
+  }) => {
+    window.open(`/additives/${rowItem.data.additiveName.value}`, '_blank');
+  };
   useEffect(() => {
+    dispatch(getOtherPriorAdditives(additiveReplacementId));
     (async () => {
       dispatch(showOverlay());
       if (additiveId > 0 && additiveReplacementId > 0) {
@@ -86,18 +97,17 @@ const ReplacementTagging = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveReplacementId]);
 
-  const handleSelectChange = (
-    selectID: string,
-    selectedOption: { value: number; label: string }
-  ) => {
+  const handleSelectChange = (selectID: string, selectedOption: any) => {
     if (selectID === 'foodCategory') {
       setSelectedFoodCategory(selectedOption);
       setFoodCategoryError('');
     }
+
     if (selectID === 'productCategory') {
       setSelectedProductCategory(selectedOption);
       setProductCategoryError('');
     }
+
     selectID === 'status' && setStatus(selectedOption.value);
     selectID === 'replacementType' && setReplacementType(selectedOption.value);
   };
@@ -105,22 +115,22 @@ const ReplacementTagging = ({
     setComment(comment);
   };
   const handleLocalDoneModal = () => {
-    console.log(selectedFoodCategory);
-    console.log(selectedProductCategory);
-    selectedFoodCategory &&
+    if (
+      selectedFoodCategory &&
       selectedFoodCategory?.length > 0 &&
       selectedProductCategory &&
-      selectedProductCategory?.length > 0 &&
+      selectedProductCategory?.length > 0
+    ) {
       handleDoneModal();
-
-    (!selectedFoodCategory ||
-      (selectedFoodCategory && selectedFoodCategory.length == 0)) &&
-      setFoodCategoryError('Please select the food category');
-    (!selectedProductCategory ||
-      (selectedProductCategory && selectedProductCategory.length == 0)) &&
-      setProductCategoryError('Please select the product category');
+    } else {
+      (!selectedFoodCategory ||
+        (selectedFoodCategory && selectedFoodCategory.length == 0)) &&
+        setFoodCategoryError('Please select the food category');
+      (!selectedProductCategory ||
+        (selectedProductCategory && selectedProductCategory.length == 0)) &&
+        setProductCategoryError('Please select the product category');
+    }
   };
-
   return (
     <>
       <Modal
@@ -164,7 +174,9 @@ const ReplacementTagging = ({
                 </div>
               </li>
               <li>
-                <label htmlFor="productCategory">Product Category</label>
+                <label htmlFor="productCategory">
+                  Product Category<span>*</span>
+                </label>
                 <Select
                   name="productCategory"
                   isMulti
@@ -174,10 +186,12 @@ const ReplacementTagging = ({
                   }
                   value={selectedProductCategory}
                 />
-                <p>{productCategoryError}</p>
+                <p className="error">{productCategoryError}</p>
               </li>
               <li>
-                <label htmlFor="foodCategory">Food Category</label>
+                <label htmlFor="foodCategory">
+                  Food Category<span>*</span>
+                </label>
                 <Select
                   name="foodCategory"
                   isMulti
@@ -187,7 +201,7 @@ const ReplacementTagging = ({
                   }
                   value={selectedFoodCategory}
                 />
-                <p>{foodCategoryError}</p>
+                <p className="error">{foodCategoryError}</p>
               </li>
               <li>
                 <label htmlFor="comment">Comments</label>
@@ -198,7 +212,37 @@ const ReplacementTagging = ({
                   placeholder="Write your comments here"
                 />
               </li>
+              {/* <li className="btnSection">
+                <Button
+                  bsPrefix="btn btnSmall"
+                  variant=""
+                  onClick={handleCancel}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  bsPrefix="btn btnSmall active"
+                  variant=""
+                  onClick={handleLocalDoneModal}
+                >
+                  Done
+                </Button>
+              </li> */}
             </ul>
+            <div className="additiveTable-New">
+              <h3>Other Replacements</h3>
+              <DataGrid
+                dataGridSettings={{
+                  ...OTHER_PRIOR_ADDITIVES,
+                  showResult: false,
+                }}
+                gridData={{
+                  ...otherPriorReplacements,
+                  totalResultCount: otherPriorReplacements.totalResultCount,
+                }}
+                onRowClick={handleAdditiveClick}
+              />
+            </div>
           </div>
         </Modal.Body>
         <Modal.Footer>

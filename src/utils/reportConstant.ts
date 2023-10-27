@@ -8,7 +8,8 @@ export const REWORK_PENDING_TO_QUALITY_REVIEW =
   'rework-pending-to-quality-review';
 export const RESEARCH_PENDING_TO_QUALITY_REVIEW_PENDING =
   'research-pending-to-quality-review-pending';
-
+export const ADDITIVE_ASSIGNMENT_STATUS_CHANGE =
+  'additive-assignment-status-change';
 export const RESEARCH_PENDING_TO_QUALITY_REVIEW_PENDING_GRID_SETTINGS: GridSettings =
   {
     dataGridID: 'research-pending-to-quality-review-pending-data-grid',
@@ -96,13 +97,31 @@ export const QUALITY_REVIEW_TO_REWORK_PENDING_GRID_SETTINGS: GridSettings = {
 export const REWORK_PENDING_TO_QUALITY_REVIEW_GRID_SETTINGS: GridSettings = {
   dataGridID: 'rework-pending-to-quality-review-data-grid',
   dataGridClass: 'weekly-energy-drink-report-data-grid',
+  stylesMap: {
+    toStatus_completed: 'btn-complete',
+    toStatus_researchpending: 'research-pending',
+    toStatus_unassigned: 'btn-unassigned',
+    toStatus_researchcompleted: 'btn-complete',
+    toStatus_qualityreviewpending: 'btn-pending',
+    toStatus_qualityreviewcompleted: 'btn-complete',
+    toStatus_supervisorreviewpending: 'btn-pending',
+    toStatus_supervisorreviewcompleted: 'btn-complete',
+    toStatus_reworkpending: 'btn-rework-pending',
+    toStatus_reworkcompleted: 'btn-complete',
+    fromStatus_completed: 'btn-complete',
+    fromStatus_researchpending: 'research-pending',
+    fromStatus_unassigned: 'btn-unassigned',
+    fromStatus_researchcompleted: 'btn-complete',
+    fromStatus_qualityreviewpending: 'btn-pending',
+    fromStatus_qualityreviewcompleted: 'btn-complete',
+    fromStatus_supervisorreviewpending: 'btn-pending',
+    fromStatus_supervisorreviewcompleted: 'btn-complete',
+    fromStatus_reworkpending: 'btn-rework-pending',
+    fromStatus_reworkcompleted: 'btn-complete',
+  },
   gridHeaderMap: {
     reportingDate: {
       label: 'Reporting Date',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
-    researcher: {
-      label: 'Researcher',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     additive: {
@@ -117,18 +136,32 @@ export const REWORK_PENDING_TO_QUALITY_REVIEW_GRID_SETTINGS: GridSettings = {
       label: 'Functionality',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    reworkStatus: {
-      label: 'Rework Status',
+    assignedTo: {
+      label: 'Assigned To',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
+    fromStatus: {
+      label: 'From Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    toStatus: {
+      label: 'To Status',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    assignedBy: {
+      label: 'Assigned By',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
     },
   },
   headerKeyList: [
     'reportingDate',
-    'researcher',
     'additive',
     'foodCategory',
     'functionality',
-    'reworkStatus',
+    'assignedTo',
+    'fromStatus',
+    'toStatus',
+    'assignedBy',
   ],
 };
 export const DAILY_REPORT_GRID_SETTINGS: GridSettings = {
@@ -250,3 +283,5 @@ export const DAILY_FORMULATION_GRID_SETTINGS: GridSettings = {
     'replacementGroup',
   ],
 };
+
+//test file comment

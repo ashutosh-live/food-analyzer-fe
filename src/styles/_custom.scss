@@ -171,6 +171,10 @@ textarea {
         color: #D41C26 !important;
     }
 }
+
+.disabledInput{                                
+    pointer-events: none;                                 
+}
 .error-msz{    
     color: #D41C27 !important;
     font-size:12px;
@@ -901,6 +905,20 @@ select {
                         }   
                     }
                 }
+                #additive-assignment-data-grid{
+                    display: flex;
+                    flex-direction: column;
+                    width: 100%;
+                    .filterContainer{
+                        width:100%;
+                        .filterSection{
+                            width:auto;
+                            .subHeading{
+                                width:auto;
+                            }
+                        }   
+                    }
+                }
                 .sustainability-yurveda-form{
                     padding:0px;
                     float:left;
@@ -1121,6 +1139,107 @@ select {
                         }
                     }
                 }
+                &.additivesTabs-inner{
+                    float: left;
+                    width: 100%;
+                    margin: 0;
+                    .nav{
+                        justify-content: left;
+                        .nav-link{
+                            font-size:18px;  
+                            padding: 25px 30px; 
+                            @media screen and (max-width:1680px) {
+                                font-size:17px;   
+                            }                
+                            @media screen and (max-width:1440px) {
+                                font-size:16px;   
+                                padding: 25px 28px; 
+                            }
+                            @media screen and (max-width:1366px) {
+                                font-size:15px; 
+                                padding: 25px 27px;   
+                            }
+                            @media screen and (max-width:991px) {
+                                font-size:18px; 
+                                white-space: nowrap;  
+                                min-width:auto;   
+                            }                
+                            &.active{
+                                background:#F5F7FB;
+                                font-size:18px; 
+                                @media screen and (max-width:1680px) {
+                                    font-size:17px;   
+                                }                
+                                @media screen and (max-width:1440px) {
+                                    font-size:16px;   
+                                }
+                                @media screen and (max-width:1366px) {
+                                    font-size:15px;   
+                                } 
+                                @media screen and (max-width:991px) {
+                                    font-size:18px;   
+                                }   
+                            }
+                        }
+                    }        
+                    .tab-content{
+                        background: #F5F7FB;
+                        border-radius: 0 16px 16px 16px;
+                        padding: 40px 54px 60px;
+                        box-shadow: none;
+                        @media screen and (max-width:991px) {
+                            padding: 40px 25px 60px;
+                            border-radius: 0px 0px 16px 16px;
+                        }
+                        .tabsDetail-container{
+                            .tabsListing{
+                                display: -webkit-box;
+                                display: -moz-box;
+                                display: -ms-flexbox;
+                                display: -moz-flex;
+                                display: -webkit-flex;
+                                display: flex;
+                                flex-wrap: wrap;
+                                justify-content: space-between;
+                                width: 100%;    
+                                li{                                                          
+                                    label{
+                                        margin-bottom: 10px;             
+                                    }                                           
+                                    input[type="text"], 
+                                    input[type="email"],  
+                                    input[type="password"]{                            
+                                        background-color: #fff;
+                                        &:focus{                            
+                                            color:#73788E; 
+                                        }
+                                        &:focus::placeholder{                            
+                                            color:#73788E; 
+                                        }
+                                        &:focus:-ms-input-placeholder{                            
+                                            color:#73788E; 
+                                        }
+                                        &:focus::-ms-input-placeholder{                            
+                                            color:#73788E; 
+                                        } 
+                                    } 
+                                    textarea{                            
+                                        background: #fff;
+                                    }                           
+                                    &.disabledselect{
+                                        .css-b62m3t-container{
+                                            pointer-events: none;
+                                            cursor: not-allowed;
+                                            opacity: 0.7;
+                                            border: 1px solid #efefef;
+                                            border-radius: 5px;
+                                        }
+                                    }                                                                   
+                                }
+                            }    
+                        }
+                    }        
+                }               
             }
             .internet-container{
                 float:left;
@@ -1232,7 +1351,7 @@ select {
                     }
                 }
             }
-            .plantsTabs {
+            .plantsTabs { 
                 float: left;
                 width: 100%;
                 margin: 0px;    
@@ -1304,7 +1423,7 @@ select {
                         width: 100%;
                         display: -webkit-box;
                         display: -moz-box;
-                        display: -ms-flexbox;
+                        display: -ms-flexbox; 
                         display: -moz-flex;
                         display: -webkit-flex;
                         display: flex;
@@ -1465,6 +1584,50 @@ select {
                                         color: #73788E;
                                     }
                                 }
+                                .upload-item{
+                                    font-size: 14px;
+                                    color: #707070;
+                                    margin-bottom: 5px;
+                                    display: inline-block;
+                                    margin-right: 6px;
+                                    border: 1px solid #ccc;                            
+                                    border-radius: 6px;
+                                    padding:5px 6px 5px 15px;
+                                    span{
+                                        width:22px;
+                                        display: inline-block;
+                                        margin-left:7px; 
+                                        &:last-child{
+                                            margin-left:4px; 
+                                        }
+                                        img {
+                                            &.imgFirst {
+                                                display: inline-block;
+                                                opacity: 1;
+                                            }
+
+                                            &.imghover {
+                                                display: none;
+                                                opacity: 0;
+                                            }
+                                        } 
+                                        &:hover{                                    
+                                            img{
+                                                &.imgFirst {
+                                                    display:none;
+                                                    opacity:0;
+                                                }
+
+                                                &.imghover {
+                                                    display:inline-block;
+                                                    opacity:1;
+                                                }      
+                                            }                                        
+                                        }
+                                                                   
+                                    }
+                                    
+                                }
                                 &.topAlign {
                                     align-items: start;
                                 }
@@ -1511,6 +1674,9 @@ select {
                                         }
                                     }
                                 }
+                                &.fullCol{
+                                    flex: 0 100%;     
+                                }
                             }
                         }
                     }
@@ -1523,6 +1689,9 @@ select {
                         }
                     }
                 }
+            }
+            .additivesTabs-inner{
+
             } 
         }                     
     }

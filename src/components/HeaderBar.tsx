@@ -8,6 +8,7 @@ import { SERVICE_STATUS, IMAGE_CATEGORY } from '../utils/types';
 import { checkPermission } from '../utils/common';
 import {
   ADMIN_ROUTE_PERMISSION,
+  GENE_ROUTE_PERMISSION,
   REPORT_ROUTE_PERMISSION,
 } from '../utils/constants';
 import { hotjar } from 'react-hotjar';
@@ -69,6 +70,15 @@ const HeaderBar = () => {
                       }`}
                     >
                       <Link to="/users">Users</Link>
+                    </li>
+                  )}
+                  {checkPermission(GENE_ROUTE_PERMISSION, authRoles) && (
+                    <li
+                      className={`list-item ${
+                        location.pathname.includes('/Gene') ? 'active' : ''
+                      }`}
+                    >
+                      <Link to="/Gene">Gene</Link>
                     </li>
                   )}
                 </ul>

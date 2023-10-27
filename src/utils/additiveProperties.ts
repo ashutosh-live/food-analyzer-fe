@@ -303,3 +303,152 @@ export const ADDITIVE_ORGANOLETIC_SENSORY_PROPERTIES = [
     ReadOnly: false,
   },
 ];
+export const ANIMAL_INGREDIENT = [
+  {
+    DbName: 'animal_origin',
+    ID: 'animalOrigin',
+    Label: 'Animal Origin',
+    Type: 'text',
+  },
+  {
+    DbName: 'animal_origin',
+    ID: 'animalReferences',
+    Label: 'References',
+    Type: 'textarea',
+  },
+  {
+    DbName: 'specification_sheet',
+    ID: 'animal',
+    Label: 'SPECIFICATION SHEET',
+    Type: 'fileUpload',
+  },
+];
+export const ANIMAL_USE_HEALTH = [
+  {
+    DbName: 'food_uses',
+    ID: 'foodUses',
+    Label: 'Food Uses',
+    Type: 'textarea',
+  },
+  {
+    DbName: 'other_uses',
+    ID: 'otherUses',
+    Label: 'Other Uses',
+    Type: 'textarea',
+  },
+  {
+    DbName: 'health_impact',
+    ID: 'healthImpact',
+    Label: 'Health Impact',
+    Type: 'textarea',
+  },
+];
+
+export const ULTRA_INGREDIENT = [
+  {
+    DbName: 'ultraReferences',
+    ID: 'ultraReferences',
+    Label: 'References',
+    Type: 'textarea',
+  },
+  {
+    DbName: 'specification_sheet',
+    ID: 'ultra',
+    Label: 'SPECIFICATION SHEET',
+    Type: 'fileUpload',
+  },
+];
+export const ULTRA_PROCESSED_HEALTH = [
+  {
+    DbName: 'no_of_prosess_steps',
+    ID: 'noOfProsessSteps',
+    Label: '# Of Prosess Steps',
+    Type: 'text',
+  },
+  {
+    DbName: 'temperature',
+    ID: 'temperature',
+    Label: 'Temperature',
+    Type: 'range',
+  },
+  {
+    DbName: 'pressure',
+    ID: 'pressure',
+    Label: 'Pressure',
+    Type: 'range',
+  },
+  {
+    DbName: 'chemical_residues_name',
+    ID: 'chemicalResiduesName',
+    Label: 'Chemical Residues Name',
+    Type: 'text',
+  },
+  {
+    DbName: 'chemical_residues_amount',
+    ID: 'chemicalResiduesAmount',
+    Label: 'Chemical Residues Amount',
+    Type: 'decimal',
+  },
+  {
+    DbName: 'nutrition_before_processing',
+    ID: 'nutritionBeforeProcessing',
+    Label: 'Nutrition Before Processing',
+    Type: 'text',
+  },
+  {
+    DbName: 'nutrition_after_processing',
+    ID: 'nutritionAfterProcessing',
+    Label: 'Nutrition After Processing',
+    Type: 'text',
+  },
+  {
+    DbName: 'food_uses',
+    ID: 'foodUses',
+    Label: 'Food Uses',
+    Type: 'text',
+  },
+  {
+    DbName: 'other_uses',
+    ID: 'otherUses',
+    Label: 'Other Uses',
+    Type: 'textarea',
+  },
+  {
+    DbName: 'health_impact',
+    ID: 'healthImpact',
+    Label: 'Health Impact',
+    Type: 'text',
+  },
+];
+export const SUSTAINABILITY = [
+  {
+    DbName: 'carbon_foot_print',
+    ID: 'carbonFootPrint',
+    Label: 'Carbon Foot Print',
+    Type: 'text',
+  },
+  {
+    DbName: 'additional_comments',
+    ID: 'additionalComments',
+    Label: 'Additional Comments',
+    Type: 'textarea',
+  },
+  {
+    DbName: 'energy_consumptions',
+    ID: 'energyConsumptions',
+    Label: 'Energy Consumptions',
+    Type: 'text',
+  },
+  {
+    DbName: 'water_consumptions',
+    ID: 'waterConsumptions',
+    Label: 'Water Consumptions',
+    Type: 'text',
+  },
+  {
+    DbName: 'land_consumptions',
+    ID: 'landConsumptions',
+    Label: 'Land Consumptions',
+    Type: 'text',
+  },
+];
