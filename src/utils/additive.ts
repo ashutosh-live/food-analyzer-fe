@@ -670,10 +670,6 @@ export const OTHER_PRIOR_ADDITIVES: GridSettings = {
       label: 'Additive Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    replacementType: {
-      label: 'Replacement Type',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
     plantName: {
       label: 'Plant Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
@@ -686,6 +682,10 @@ export const OTHER_PRIOR_ADDITIVES: GridSettings = {
       label: 'Plant Part',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    comment: {
+      label: 'Comment',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },    
     status: {
       label: 'Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
