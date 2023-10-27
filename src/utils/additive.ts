@@ -693,10 +693,10 @@ export const OTHER_PRIOR_ADDITIVES: GridSettings = {
   },
   headerKeyList: [
     'additiveName',
-    'replacementType',
     'plantName',
     'plantPartName',
     'formName',
+    'comment',
     'status',
   ],
 };
