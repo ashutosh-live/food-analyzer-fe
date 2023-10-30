@@ -103,11 +103,9 @@ const InventoryForm = (props: InventoryInfoProps) => {
       const index = _.findIndex(filteredArray, {
         dataId: updatedInventoryRow.dataId,
       });
-
       const updateobj: InventoryData = { ...updatedInventoryRow };
-      updateobj[event.currentTarget.name] = +event.currentTarget.value;
+      updateobj[event.currentTarget.name] = event.currentTarget.value;
       filteredArray[index] = updateobj;
-
       setInventoryObj({
         ...inventoryObj,
         ['inventoryData']: filteredArray,
@@ -267,9 +265,11 @@ const InventoryForm = (props: InventoryInfoProps) => {
                             value={inventoryObj.inventoryData.reduce(
                               (sum, item, currentIndex) => {
                                 if (currentIndex <= index) {
-                                  return sum + +item.quantity;
+                                  return parseFloat(
+                                    (sum + +item.quantity).toFixed(2)
+                                  );
                                 }
-                                return sum;
+                                return parseFloat(sum.toFixed(2));
                               },
                               0
                             )}

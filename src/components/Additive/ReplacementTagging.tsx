@@ -232,21 +232,20 @@ const ReplacementTagging = ({
             </ul>
             {additiveReplacementId > 0 && (
               <div className="additiveTable-New">
-              <h3>Other Replacements</h3>
-              <DataGrid
-                dataGridSettings={{
-                  ...OTHER_PRIOR_ADDITIVES,
-                  showResult: false,
-                }}
-                gridData={{
-                  ...otherPriorReplacements,
-                  totalResultCount: otherPriorReplacements.totalResultCount,
-                }}
-                onRowClick={handleAdditiveClick}
-              />
-            </div>
+                <h3>Other Replacements</h3>
+                <DataGrid
+                  dataGridSettings={{
+                    ...OTHER_PRIOR_ADDITIVES,
+                    showResult: false,
+                  }}
+                  gridData={{
+                    ...otherPriorReplacements,
+                    totalResultCount: otherPriorReplacements.totalResultCount,
+                  }}
+                  onRowClick={handleAdditiveClick}
+                />
+              </div>
             )}
-            
           </div>
         </Modal.Body>
         <Modal.Footer>
