@@ -154,8 +154,7 @@ const SamplesLabValidationModalTabs = ({
     inventoryInfo.inventoryData.map((inv) => {
       total = total + Number(inv.quantity);
     });
-    console.log(parseFloat(total.toFixed(2)));
-    inventoryInfo.totalQuantity = total;
+    inventoryInfo.totalQuantity = parseFloat(total.toFixed(2));
     validationInfoFinal.observationInputs.inventory = { ...inventoryInfo };
     setValidationInfoFinal(validationInfoFinal);
     callback(validationInfoFinal);
