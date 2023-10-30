@@ -65,7 +65,8 @@ const ReplacementTagging = ({
     window.open(`/additives/${rowItem.data.additiveName.value}`, '_blank');
   };
   useEffect(() => {
-    dispatch(getOtherPriorAdditives(additiveReplacementId));
+    additiveReplacementId > 0 &&
+      dispatch(getOtherPriorAdditives(additiveReplacementId));
     (async () => {
       dispatch(showOverlay());
       if (additiveId > 0 && additiveReplacementId > 0) {
@@ -229,7 +230,8 @@ const ReplacementTagging = ({
                 </Button>
               </li> */}
             </ul>
-            <div className="additiveTable-New">
+            {additiveReplacementId > 0 && (
+              <div className="additiveTable-New">
               <h3>Other Replacements</h3>
               <DataGrid
                 dataGridSettings={{
@@ -243,6 +245,8 @@ const ReplacementTagging = ({
                 onRowClick={handleAdditiveClick}
               />
             </div>
+            )}
+            
           </div>
         </Modal.Body>
         <Modal.Footer>

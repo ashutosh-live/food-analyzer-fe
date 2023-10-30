@@ -60,12 +60,17 @@ const InventoryForm = (props: InventoryInfoProps) => {
 
   //click on the Add plus
   const handleAdd = () => {
+    const dataId =
+      inventoryObj.inventoryData.length > 0
+        ? inventoryObj.inventoryData[inventoryObj.inventoryData.length - 1].dataId + 1
+        : 1;
+    console.log('dataId', dataId);
     setInventoryObj({
       ...inventoryObj,
       ['inventoryData']: [
         ...inventoryObj.inventoryData,
         {
-          dataId: inventoryObj.inventoryData.length,
+          dataId: dataId,
           price: '',
           priceUnit: 'INR',
           quantity: '',
