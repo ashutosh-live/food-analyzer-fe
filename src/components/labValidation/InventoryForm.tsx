@@ -62,7 +62,8 @@ const InventoryForm = (props: InventoryInfoProps) => {
   const handleAdd = () => {
     const dataId =
       inventoryObj.inventoryData.length > 0
-        ? inventoryObj.inventoryData[inventoryObj.inventoryData.length - 1].dataId + 1
+        ? inventoryObj.inventoryData[inventoryObj.inventoryData.length - 1]
+            .dataId + 1
         : 1;
     console.log('dataId', dataId);
     setInventoryObj({
@@ -102,11 +103,11 @@ const InventoryForm = (props: InventoryInfoProps) => {
       const index = _.findIndex(filteredArray, {
         dataId: updatedInventoryRow.dataId,
       });
-      console.log('index', index);
+
       const updateobj: InventoryData = { ...updatedInventoryRow };
-      updateobj[event.currentTarget.name] = event.currentTarget.value;
+      updateobj[event.currentTarget.name] = +event.currentTarget.value;
       filteredArray[index] = updateobj;
-      console.log('updateobj', updateobj);
+
       setInventoryObj({
         ...inventoryObj,
         ['inventoryData']: filteredArray,
