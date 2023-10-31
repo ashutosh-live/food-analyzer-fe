@@ -11,6 +11,8 @@ import NotFound from './components/NotFound';
 import PlantsDashboard from './components/Plant';
 import PlantWrapper from './components/Plant/PlantWrapper';
 import AdditivesDashboard from './components/Additive';
+import AnimalBasedAdditivesDashboard from './components/Additive/AnimalBasedAdditivesDashboard';
+import UltraProcessedAdditivesDashboard from './components/Additive/UltraProcessedAdditivesDashboard';
 import AdditiveWrapper from './components/Additive/AdditiveWrapper';
 import VerifyOtp from './components/User/VerifyOtp';
 import UsersList from './components/User';
@@ -37,6 +39,14 @@ const App = () => (
           element={<AdditiveWrapper />}
         />
         <Route path="/additives" element={<AdditivesDashboard />} />
+        <Route
+          path="/ultra-processed"
+          element={<UltraProcessedAdditivesDashboard />}
+        />
+        <Route
+          path="/animal-based"
+          element={<AnimalBasedAdditivesDashboard />}
+        />
         <Route path="/reports" element={<ReportsDashboard />} />
         <Route path="/gene" element={<GeneDashboard />} />
         <Route path="/profile" element={<Profile />} />
