@@ -54,6 +54,24 @@ const HeaderBar = () => {
                   >
                     <Link to="/additives">Additives</Link>
                   </li>
+                  <li
+                    className={`list-item ${
+                      location.pathname.includes('/ultra-processed')
+                        ? 'active'
+                        : ''
+                    }`}
+                  >
+                    <Link to="/ultra-processed">Ultra Processed</Link>
+                  </li>
+                  <li
+                    className={`list-item ${
+                      location.pathname.includes('/animal-based')
+                        ? 'active'
+                        : ''
+                    }`}
+                  >
+                    <Link to="/animal-based">Animal Based</Link>
+                  </li>
                   {checkPermission(REPORT_ROUTE_PERMISSION, authRoles) && (
                     <li
                       className={`list-item ${
