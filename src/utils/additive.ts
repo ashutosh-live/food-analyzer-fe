@@ -593,6 +593,12 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
       role: [ROLES.admin, ROLES.supervisor],
     },
     {
+      id: 'categoryStatus',
+      label: 'Food Category Status',
+      type: GRID_FILTER_TYPE.SELECT,
+      role: [ROLES.admin, ROLES.supervisor],
+    },
+    {
       id: 'isAnimalBased',
       label: 'Is Animal Based',
       type: GRID_FILTER_TYPE.SELECT,

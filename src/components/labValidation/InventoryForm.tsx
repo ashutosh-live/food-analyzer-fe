@@ -60,12 +60,18 @@ const InventoryForm = (props: InventoryInfoProps) => {
 
   //click on the Add plus
   const handleAdd = () => {
+    const dataId =
+      inventoryObj.inventoryData.length > 0
+        ? inventoryObj.inventoryData[inventoryObj.inventoryData.length - 1]
+            .dataId + 1
+        : 1;
+    console.log('dataId', dataId);
     setInventoryObj({
       ...inventoryObj,
       ['inventoryData']: [
         ...inventoryObj.inventoryData,
         {
-          dataId: inventoryObj.inventoryData.length,
+          dataId: dataId,
           price: '',
           priceUnit: 'INR',
           quantity: '',
@@ -97,11 +103,9 @@ const InventoryForm = (props: InventoryInfoProps) => {
       const index = _.findIndex(filteredArray, {
         dataId: updatedInventoryRow.dataId,
       });
-      console.log('index', index);
       const updateobj: InventoryData = { ...updatedInventoryRow };
       updateobj[event.currentTarget.name] = event.currentTarget.value;
       filteredArray[index] = updateobj;
-      console.log('updateobj', updateobj);
       setInventoryObj({
         ...inventoryObj,
         ['inventoryData']: filteredArray,
@@ -261,9 +265,11 @@ const InventoryForm = (props: InventoryInfoProps) => {
                             value={inventoryObj.inventoryData.reduce(
                               (sum, item, currentIndex) => {
                                 if (currentIndex <= index) {
-                                  return sum + +item.quantity;
+                                  return parseFloat(
+                                    (sum + +item.quantity).toFixed(2)
+                                  );
                                 }
-                                return sum;
+                                return parseFloat(sum.toFixed(2));
                               },
                               0
                             )}
