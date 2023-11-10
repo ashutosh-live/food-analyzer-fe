@@ -134,6 +134,10 @@
                                     width: 100%;
                                     margin-bottom: 4px; 
                                 }
+                                textarea{
+                                    color:#6C7789;
+                                    height:53px;     
+                                }
                                 .css-1s2u09g-control{
                                     height:auto!important;
                                 }
@@ -186,6 +190,7 @@
                             width:100%;
                             .additive-col-new{
                                 float:left;
+                                margin-bottom:25px;
                                 width:100%;                            
                                 .product-title-header{
                                     display: flex;
@@ -217,11 +222,21 @@
                                     float:left;
                                     width:100%;
                                     li{
-                                        float:left;
-                                        width:100%; 
-                                        margin-bottom:20px; 
-                                        margin-right:0;
-                                        position:relative;    
+                                        float: left;
+                                        width: 100%;                                                                                
+                                        position: relative;
+                                        background: #F5F7FB;
+                                        margin:10px 0 0px;
+                                        padding: 15px;
+                                        border-radius: 10px;  
+                                        .close-header{
+                                           position: absolute;
+                                            right: 8px;
+                                            top: 8px; 
+                                            button{
+                                                font-size:12px;     
+                                            }
+                                        }  
                                         .mergeCol{
                                             width:48%;
                                             margin-right:4%;
@@ -259,6 +274,10 @@
                                             text-align: left;
                                             width: 100%;
                                             margin-bottom: 4px; 
+                                        }
+                                        textarea{
+                                            color:#6C7789;
+                                            height:53px;     
                                         }
                                         .css-1s2u09g-control{
                                             height:auto!important;

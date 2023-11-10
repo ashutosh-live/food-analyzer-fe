@@ -203,7 +203,7 @@ const ReplacementTagging = ({
               </li> */}
             </ul>
             <div className="additive-Full-sec">
-              <div className="additive-col-new">
+              <div className="additive-col-new">                
                 <div className="product-title-header">
                   <div className="product-title">
                     Product Category<span>*</span>
@@ -214,6 +214,9 @@ const ReplacementTagging = ({
                 </div>  
                 <ul className="newCol-Full">
                   <li>
+                      <div className="close-header">
+                        <button type="button" class="btn-close" ></button>
+                      </div>  
                       <div className="block-1">
                         <label htmlFor="productCategory">
                           Product Category<span>*</span>
