@@ -153,7 +153,7 @@ const ReplacementTagging = ({
                     name="status"
                     options={PRIOR_REPLACEMENT_STATUS_LIST}
                     onChange={(selectedOption) =>
-                      handleSelectChange('status', selectedOption)
+                      handleSelectChange('status', selectedOption) 
                     }
                     value={PRIOR_REPLACEMENT_STATUS_LIST.find(
                       (obj) => obj.value == status
@@ -175,36 +175,6 @@ const ReplacementTagging = ({
                 </div>
               </li>
               <li>
-                <label htmlFor="productCategory">
-                  Product Category<span>*</span>
-                </label>
-                <Select
-                  name="productCategory"
-                  isMulti
-                  options={productCategoryLookUp}
-                  onChange={(selectedOption) =>
-                    handleSelectChange('productCategory', selectedOption)
-                  }
-                  value={selectedProductCategory}
-                />
-                <p className="error">{productCategoryError}</p>
-              </li>
-              <li>
-                <label htmlFor="foodCategory">
-                  Food Category<span>*</span>
-                </label>
-                <Select
-                  name="foodCategory"
-                  isMulti
-                  options={foodCategoryLookUp}
-                  onChange={(selectedOption) =>
-                    handleSelectChange('foodCategory', selectedOption)
-                  }
-                  value={selectedFoodCategory}
-                />
-                <p className="error">{foodCategoryError}</p>
-              </li>
-              <li>
                 <label htmlFor="comment">Comments</label>
                 <textarea
                   name="comment"
@@ -213,6 +183,8 @@ const ReplacementTagging = ({
                   placeholder="Write your comments here"
                 />
               </li>
+              
+              
               {/* <li className="btnSection">
                 <Button
                   bsPrefix="btn btnSmall"
@@ -230,6 +202,114 @@ const ReplacementTagging = ({
                 </Button>
               </li> */}
             </ul>
+            <div className="additive-Full-sec">
+              <div className="additive-col-new">
+                <div className="product-title-header">
+                  <div className="product-title">
+                    Product Category<span>*</span>
+                  </div>
+                  <div className="add-col">
+                      <a href="#">Add Field</a>
+                  </div>
+                </div>  
+                <ul className="newCol-Full">
+                  <li>
+                      <div className="block-1">
+                        <label htmlFor="productCategory">
+                          Product Category<span>*</span>
+                        </label>
+                        <Select
+                          name="productCategory"
+                          isMulti
+                          options={productCategoryLookUp}
+                          onChange={(selectedOption) =>
+                            handleSelectChange('productCategory', selectedOption)
+                          }
+                          value={selectedProductCategory}
+                        />
+                        <p className="error">{productCategoryError}</p>
+                      </div>
+                      <div className="block-2">
+                        <label htmlFor="productCategory">
+                          Product Category<span>*</span>
+                        </label>
+                        <Select
+                          name="productCategory"
+                          isMulti
+                          options={productCategoryLookUp}
+                          onChange={(selectedOption) =>
+                            handleSelectChange('productCategory', selectedOption)
+                          }
+                          value={selectedProductCategory}
+                        />
+                        <p className="error">{productCategoryError}</p>
+                      </div>
+                      <div className="block-3">
+                        <label htmlFor="comment">Comments</label>
+                        <textarea
+                          name="comment"
+                          value={comment}
+                          onChange={(e) => onChange(e.currentTarget.value)}
+                          placeholder="Write your comments here"
+                        /> 
+                      </div>    
+                    </li>                    
+                </ul> 
+              </div>
+              <div className="additive-col-new">
+                <div className="product-title-header">
+                  <div className="product-title">
+                     Food Category<span>*</span>
+                  </div>
+                  <div className="add-col">
+                      <a href="#">Add Field</a>
+                  </div>
+                </div>  
+                <ul className="newCol-Full">                  
+                  <li>
+                    <div className="block-1">
+                      <label htmlFor="foodCategory">
+                        Food Category<span>*</span>
+                      </label>
+                      <Select
+                        name="foodCategory"
+                        isMulti
+                        options={foodCategoryLookUp}
+                        onChange={(selectedOption) =>
+                          handleSelectChange('foodCategory', selectedOption)
+                        }
+                        value={selectedFoodCategory}
+                      />
+                      <p className="error">{foodCategoryError}</p>
+                    </div> 
+                    <div className="block-2">
+                      <label htmlFor="foodCategory">
+                        Food Category<span>*</span>
+                      </label>
+                      <Select
+                        name="foodCategory"
+                        isMulti
+                        options={foodCategoryLookUp}
+                        onChange={(selectedOption) =>
+                          handleSelectChange('foodCategory', selectedOption)
+                        }
+                        value={selectedFoodCategory}
+                      />
+                      <p className="error">{foodCategoryError}</p>
+                    </div>  
+                    <div className="block-3">
+                        <label htmlFor="comment">Comments</label>
+                        <textarea
+                          name="comment"
+                          value={comment}
+                          onChange={(e) => onChange(e.currentTarget.value)}
+                          placeholder="Write your comments here"
+                        /> 
+                      </div>
+                  </li>             
+                </ul> 
+              </div>                  
+            </div>  
             {additiveReplacementId > 0 && (
               <div className="additiveTable-New">
                 <h3>Other Replacements</h3>

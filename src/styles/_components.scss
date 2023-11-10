@@ -79,7 +79,7 @@
         }
         &.replacementTagging-modal{
             .modal-content{
-                max-width:1000px; 
+                max-width:80%; 
                 margin: 30px auto 0;
                 @media screen and (max-width: 1440px){
                     margin:30px auto 0;
@@ -181,6 +181,134 @@
                                 } 
                             }
                         }
+                        .additive-Full-sec{
+                            float:left;
+                            width:100%;
+                            .additive-col-new{
+                                float:left;
+                                width:100%;                            
+                                .product-title-header{
+                                    display: flex;
+                                    justify-content: space-between;      
+                                    .product-title{
+                                        color: #262726;
+                                        font-size: 20px;
+                                        font-weight: bold;
+                                        letter-spacing: 0;
+                                        margin-bottom: 0px;
+                                        line-height: 26px;
+                                    }                      
+                                    .add-col{
+                                        padding:0px;
+                                        a{
+                                            font-size: 13px;
+                                            border: 1px solid #ccc;
+                                            padding:6px 14px;
+                                            border-radius: 5px; 
+                                            display:inline-block; 
+                                            &:hover{
+                                                border-color:#7FB541;
+                                                color:#7FB541;         
+                                            }
+                                        }    
+                                    }
+                                }    
+                                .newCol-Full{
+                                    float:left;
+                                    width:100%;
+                                    li{
+                                        float:left;
+                                        width:100%; 
+                                        margin-bottom:20px; 
+                                        margin-right:0;
+                                        position:relative;    
+                                        .mergeCol{
+                                            width:48%;
+                                            margin-right:4%;
+                                            float: left;
+                                            &:last-child{
+                                                margin-right:0%;
+                                            }         
+                                        }
+                                        .block-1{
+                                            float: left;
+                                            width: 48%;
+                                            margin-right: 4%;
+                                            margin-bottom: 25px;
+                                        }
+                                        .block-2{
+                                            float:right;
+                                            width: 48%;
+                                            margin-right:0%;
+                                            margin-bottom: 25px;
+                                        }
+                                        .block-3{
+                                            float:right;
+                                            width: 100%;
+                                            margin-right:0%;
+                                        }                                    
+                                        label{
+                                            float: left;
+                                            width: 100%;
+                                            font-weight: 500;
+                                            color: #73788E;
+                                            font-family: "PT Sans";
+                                            font-size: 14px;
+                                            letter-spacing: 0;
+                                            line-height: 20px;
+                                            text-align: left;
+                                            width: 100%;
+                                            margin-bottom: 4px; 
+                                        }
+                                        .css-1s2u09g-control{
+                                            height:auto!important;
+                                        }
+                                        .css-1s2u09g-control, .css-1pahdxg-control{
+                                            height:auto!important;
+                                        }
+                                        .css-ackcql{
+                                            input{
+                                                height:auto;
+                                            }
+                                        }
+                                        .css-6j8wv5-Input{ 
+                                            input{
+                                                height:auto;
+                                            }
+                                        } 
+                                        .error{
+                                                margin: 0;
+                                            color: red;
+                                            font-weight: 500;
+                                            position: absolute;
+                                            bottom: -18px;
+                                            font-size: 12px;
+                                        } 
+                                        &.btnSection{
+                                            padding:0px;
+                                            text-align:center;  
+                                            .btnSmall{
+                                                color: #7FB541;
+                                                border:2px solid #7FB541;  
+                                                font-size: 1rem;
+                                                letter-spacing: 0;
+                                                line-height: 27px;
+                                                text-align: center;
+                                                display: inline-block;
+                                                padding: 5px 20px;
+                                                height: 40px;                                        
+                                                background: #fff;
+                                                margin-right: 10px;
+                                                &.active{
+                                                    background: #7FB541;
+                                                    color:#fff;   
+                                                }
+                                            }
+                                        } 
+                                    }
+                                }
+                            }    
+                        }    
                     }  
                     .create_Replacement_Group{
                         float:left;
