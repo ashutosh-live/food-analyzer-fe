@@ -11,9 +11,11 @@ import { useEffect, useState } from 'react';
 import ConfirmModal from '../ConfirmModal';
 import ReplacementTagging from './ReplacementTagging';
 import {
+  FoodCategoryLookUp,
   GRID_FILTER_TYPE,
   GridRow,
   LookUp,
+  ProductCategoryLookUp,
   SORT_ORDER,
 } from '../../utils/types';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
@@ -74,11 +76,11 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
   const [comment, setComment] = useState<string>('');
   const [status, setStatus] = useState<string | number>('');
   const [replacementType, setReplacementType] = useState<string | number>('');
-  const [selectedFoodCategory, setSelectedFoodCategory] = useState<LookUp[]>(
-    []
-  );
+  const [selectedFoodCategory, setSelectedFoodCategory] = useState<
+    FoodCategoryLookUp[]
+  >([]);
   const [selectedProductCategory, setSelectedProductCategory] = useState<
-    LookUp[]
+    ProductCategoryLookUp[]
   >([]);
   const dataGridSelections =
     useAppSelector(

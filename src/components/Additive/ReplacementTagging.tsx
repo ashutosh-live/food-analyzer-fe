@@ -1,6 +1,10 @@
 import Select from 'react-select';
 import { Button, Modal } from 'react-bootstrap';
-import { LookUp } from '../../utils/types';
+import {
+  FoodCategoryLookUp,
+  LookUp,
+  ProductCategoryLookUp,
+} from '../../utils/types';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { useEffect, useState } from 'react';
 import {
@@ -15,6 +19,8 @@ import {
 } from '../../utils/constants';
 import DataGrid from '../DataGrid';
 import { OTHER_PRIOR_ADDITIVES } from '../../utils/additive';
+import { Link } from 'react-router-dom';
+import _ from 'underscore';
 interface ReplacementTaggingProp {
   showReplacementTagging: boolean;
   additiveId: number;
@@ -23,10 +29,10 @@ interface ReplacementTaggingProp {
   foodCategoryLookUp: LookUp[];
   handleCancel?: VoidFunction;
   handleDoneModal: () => void;
-  setSelectedFoodCategory: (inputText: LookUp[]) => void;
-  setSelectedProductCategory: (inputText: LookUp[]) => void;
-  selectedProductCategory?: LookUp[];
-  selectedFoodCategory?: LookUp[];
+  setSelectedFoodCategory: (inputText: FoodCategoryLookUp[]) => void;
+  selectedFoodCategory: FoodCategoryLookUp[];
+  setSelectedProductCategory: (inputText: ProductCategoryLookUp[]) => void;
+  selectedProductCategory: ProductCategoryLookUp[];
   setComment: (inputText: string) => void;
   comment: string;
   setReplacementType: (inputText: string | number) => void;
@@ -56,7 +62,11 @@ const ReplacementTagging = ({
     useAppSelector((state) => state.additiveDetail);
   const [foodCategoryError, setFoodCategoryError] = useState('');
   const [productCategoryError, setProductCategoryError] = useState('');
-
+  const [localFoodCategoryLookUp, setLocalFoodCategoryLookUp] =
+    useState(foodCategoryLookUp);
+  const [localProductCategoryLookUp, setLocalProductCategoryLookUp] = useState(
+    productCategoryLookUp
+  );
   const dispatch = useAppDispatch();
   const handleAdditiveClick = (rowItem: {
     id: number | string;
@@ -77,38 +87,46 @@ const ReplacementTagging = ({
             (replacementTagDt: any) => {
               replacementTagDt.productCategory &&
                 replacementTagDt.productCategory.length > 0 &&
-                setSelectedProductCategory(
-                  productCategoryLookUp.filter((obj) =>
-                    replacementTagDt.productCategory.includes(obj.value)
-                  )
-                );
+                setSelectedProductCategory(replacementTagDt.productCategory);
               replacementTagDt.foodCategory &&
                 replacementTagDt.foodCategory.length > 0 &&
-                setSelectedFoodCategory(
-                  foodCategoryLookUp.filter((obj) =>
-                    replacementTagDt.foodCategory.includes(obj.value)
-                  )
-                );
+                setSelectedFoodCategory(replacementTagDt.foodCategory);
             }
           )
         );
+      } else {
+        setSelectedProductCategory([
+          {
+            dataId: 1 + '-PC',
+            value: '',
+            status: '',
+            comment: '',
+          },
+        ]);
+        setSelectedFoodCategory([
+          {
+            dataId: 1 + '-FC',
+            value: '',
+            status: '',
+            comment: '',
+          },
+        ]);
       }
       await dispatch(hideOverlay());
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveReplacementId]);
 
+  // useEffect(() => {
+  //   updatedFoodCategoryLookUp();
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [selectedFoodCategory]);
+  // useEffect(() => {
+  //   updatedProductCategoryLookUp();
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [selectedProductCategory]);
+
   const handleSelectChange = (selectID: string, selectedOption: any) => {
-    if (selectID === 'foodCategory') {
-      setSelectedFoodCategory(selectedOption);
-      setFoodCategoryError('');
-    }
-
-    if (selectID === 'productCategory') {
-      setSelectedProductCategory(selectedOption);
-      setProductCategoryError('');
-    }
-
     selectID === 'status' && setStatus(selectedOption.value);
     selectID === 'replacementType' && setReplacementType(selectedOption.value);
   };
@@ -132,6 +150,168 @@ const ReplacementTagging = ({
         setProductCategoryError('Please select the product category');
     }
   };
+  const handleAddProductCategory = () => {
+    let dataId = 1;
+    if (selectedProductCategory && selectedProductCategory?.length > 0) {
+      const currentDataIdArr = selectedProductCategory[
+        selectedProductCategory?.length - 1
+      ].dataId
+        .toString()
+        .split('-');
+      dataId = +currentDataIdArr[0] + 1;
+    }
+
+    setSelectedProductCategory([
+      ...selectedProductCategory,
+      {
+        dataId: dataId + '-PC',
+        value: '',
+        status: '',
+        comment: '',
+      },
+    ]);
+  };
+  const handleRemoveProductCategory = (
+    removeProductCategory: ProductCategoryLookUp
+  ) => {
+    const filteredArray = selectedProductCategory.filter(
+      (item) => item.dataId !== removeProductCategory.dataId
+    );
+    setSelectedProductCategory(filteredArray);
+  };
+  const handleProductCategoryChange = (
+    selectedOption: any,
+    currentProductCategory: ProductCategoryLookUp
+  ) => {
+    const filteredArray = [...selectedProductCategory];
+    const index = _.findIndex(filteredArray, {
+      dataId: currentProductCategory.dataId,
+    });
+    const updateobj: ProductCategoryLookUp = { ...currentProductCategory };
+    updateobj['value'] = selectedOption.value;
+    filteredArray[index] = updateobj;
+    setSelectedProductCategory(filteredArray);
+    console.log(updateobj);
+  };
+  const handleProductCategoryStatus = (
+    selectedOption: any,
+    currentProductCategory: ProductCategoryLookUp
+  ) => {
+    console.log(selectedProductCategory);
+    const filteredArray = [...selectedProductCategory];
+    const index = _.findIndex(filteredArray, {
+      dataId: currentProductCategory.dataId,
+    });
+    const updateobj: ProductCategoryLookUp = { ...currentProductCategory };
+    updateobj['status'] = selectedOption.value;
+    filteredArray[index] = updateobj;
+    setSelectedProductCategory(filteredArray);
+    console.log(updateobj);
+  };
+  const handleProductCategoryComment = (
+    comment: string,
+    currentProductCategory: ProductCategoryLookUp
+  ) => {
+    const filteredArray = [...selectedProductCategory];
+    const index = _.findIndex(filteredArray, {
+      dataId: currentProductCategory.dataId,
+    });
+    const updateobj: ProductCategoryLookUp = { ...currentProductCategory };
+    updateobj['comment'] = comment;
+    filteredArray[index] = updateobj;
+    setSelectedProductCategory(filteredArray);
+    console.log(updateobj);
+  };
+  // Food Category Section
+  const handleAddFoodCategory = () => {
+    let dataId = 1;
+    if (selectedFoodCategory && selectedFoodCategory?.length > 0) {
+      const currentDataIdArr = selectedFoodCategory[
+        selectedFoodCategory?.length - 1
+      ].dataId
+        .toString()
+        .split('-');
+      dataId = +currentDataIdArr[0] + 1;
+    }
+
+    setSelectedFoodCategory([
+      ...selectedFoodCategory,
+      {
+        dataId: dataId + '-FC',
+        value: '',
+        status: '',
+        comment: '',
+      },
+    ]);
+  };
+  const handleRemoveFoodCategory = (removeFoodCategory: FoodCategoryLookUp) => {
+    console.log(removeFoodCategory.dataId);
+    console.log(selectedFoodCategory);
+    const filteredArray = selectedFoodCategory.filter(
+      (item) => item.value != removeFoodCategory.value
+    );
+    setSelectedFoodCategory(filteredArray);
+  };
+  const handleFoodCategoryChange = (
+    selectedOption: any,
+    currentFoodCategory: FoodCategoryLookUp
+  ) => {
+    const filteredArray = [...selectedFoodCategory];
+    const index = _.findIndex(filteredArray, {
+      dataId: currentFoodCategory.dataId,
+    });
+    const updateobj: FoodCategoryLookUp = { ...currentFoodCategory };
+    updateobj['value'] = selectedOption.value;
+    filteredArray[index] = updateobj;
+    setSelectedFoodCategory(filteredArray);
+  };
+  const handleFoodCategoryStatus = (
+    selectedOption: any,
+    currentFoodCategory: FoodCategoryLookUp
+  ) => {
+    const filteredArray = [...selectedFoodCategory];
+    const index = _.findIndex(filteredArray, {
+      dataId: currentFoodCategory.dataId,
+    });
+    const updateobj: FoodCategoryLookUp = { ...currentFoodCategory };
+    updateobj['status'] = selectedOption.value;
+    filteredArray[index] = updateobj;
+    setSelectedFoodCategory(filteredArray);
+    console.log(updateobj);
+  };
+  const handleFoodCategoryComment = (
+    comment: string,
+    currentFoodCategory: FoodCategoryLookUp
+  ) => {
+    const filteredArray = [...selectedFoodCategory];
+    const index = _.findIndex(filteredArray, {
+      dataId: currentFoodCategory.dataId,
+    });
+    const updateobj: FoodCategoryLookUp = { ...currentFoodCategory };
+    updateobj['comment'] = comment;
+    filteredArray[index] = updateobj;
+    setSelectedFoodCategory(filteredArray);
+    console.log(updateobj);
+  };
+  const updatedFoodCategoryLookUp = () => {
+    console.log('--->', selectedFoodCategory);
+    let fLookUp = foodCategoryLookUp;
+    selectedFoodCategory.map((fd) => {
+      console.log(fd.value);
+      fLookUp = fLookUp.filter((item: LookUp) => item.value != fd.value);
+      console.log(fLookUp);
+    });
+    console.log('fLookUp', fLookUp);
+    setLocalFoodCategoryLookUp(fLookUp);
+  };
+  const updatedProductCategoryLookUp = () => {
+    let pLookUp = productCategoryLookUp;
+    selectedProductCategory.map((fd) => {
+      pLookUp = pLookUp.filter((item: LookUp) => item.value != fd.value);
+    });
+    setLocalProductCategoryLookUp(pLookUp);
+  };
+
   return (
     <>
       <Modal
@@ -153,7 +333,7 @@ const ReplacementTagging = ({
                     name="status"
                     options={PRIOR_REPLACEMENT_STATUS_LIST}
                     onChange={(selectedOption) =>
-                      handleSelectChange('status', selectedOption) 
+                      handleSelectChange('status', selectedOption)
                     }
                     value={PRIOR_REPLACEMENT_STATUS_LIST.find(
                       (obj) => obj.value == status
@@ -183,136 +363,178 @@ const ReplacementTagging = ({
                   placeholder="Write your comments here"
                 />
               </li>
-              
-              
-              {/* <li className="btnSection">
-                <Button
-                  bsPrefix="btn btnSmall"
-                  variant=""
-                  onClick={handleCancel}
-                >
-                  Cancel
-                </Button>
-                <Button
-                  bsPrefix="btn btnSmall active"
-                  variant=""
-                  onClick={handleLocalDoneModal}
-                >
-                  Done
-                </Button>
-              </li> */}
             </ul>
             <div className="additive-Full-sec">
-              <div className="additive-col-new">                
+              <div className="additive-col-new">
                 <div className="product-title-header">
                   <div className="product-title">
                     Product Category<span>*</span>
                   </div>
                   <div className="add-col">
-                      <a href="#">Add Field</a>
+                    <Link to="#" onClick={handleAddProductCategory}>
+                      Add Product Category
+                    </Link>
                   </div>
-                </div>  
+                </div>
                 <ul className="newCol-Full">
-                  <li>
-                      <div className="close-header">
-                        <button type="button" class="btn-close" ></button>
-                      </div>  
-                      <div className="block-1">
-                        <label htmlFor="productCategory">
-                          Product Category<span>*</span>
-                        </label>
-                        <Select
-                          name="productCategory"
-                          isMulti
-                          options={productCategoryLookUp}
-                          onChange={(selectedOption) =>
-                            handleSelectChange('productCategory', selectedOption)
-                          }
-                          value={selectedProductCategory}
-                        />
-                        <p className="error">{productCategoryError}</p>
-                      </div>
-                      <div className="block-2">
-                        <label htmlFor="productCategory">
-                          Product Category<span>*</span>
-                        </label>
-                        <Select
-                          name="productCategory"
-                          isMulti
-                          options={productCategoryLookUp}
-                          onChange={(selectedOption) =>
-                            handleSelectChange('productCategory', selectedOption)
-                          }
-                          value={selectedProductCategory}
-                        />
-                        <p className="error">{productCategoryError}</p>
-                      </div>
-                      <div className="block-3">
-                        <label htmlFor="comment">Comments</label>
-                        <textarea
-                          name="comment"
-                          value={comment}
-                          onChange={(e) => onChange(e.currentTarget.value)}
-                          placeholder="Write your comments here"
-                        /> 
-                      </div>    
-                    </li>                    
-                </ul> 
+                  {selectedProductCategory &&
+                    selectedProductCategory.length > 0 &&
+                    selectedProductCategory.map((productCategory, key) => {
+                      return (
+                        <li key={key}>
+                          <div className="close-header">
+                            <button
+                              type="button"
+                              className="btn-close"
+                              onClick={() =>
+                                handleRemoveProductCategory(productCategory)
+                              }
+                            ></button>
+                          </div>
+                          <div className="block-1">
+                            <label htmlFor="productCategory">
+                              Product Category<span>*</span>
+                            </label>
+                            <Select
+                              name="productCategory"
+                              isSearchable
+                              options={localProductCategoryLookUp}
+                              onChange={(selectedOption) =>
+                                handleProductCategoryChange(
+                                  selectedOption,
+                                  productCategory
+                                )
+                              }
+                              value={localProductCategoryLookUp.find(
+                                (obj) => obj.value == productCategory.value
+                              )}
+                            />
+                            <p className="error">{productCategoryError}</p>
+                          </div>
+                          <div className="block-2">
+                            <label htmlFor="productCategory">
+                              Status<span>*</span>
+                            </label>
+                            <Select
+                              name="status"
+                              options={PRIOR_REPLACEMENT_STATUS_LIST}
+                              onChange={(selectedOption) =>
+                                handleProductCategoryStatus(
+                                  selectedOption,
+                                  productCategory
+                                )
+                              }
+                              value={PRIOR_REPLACEMENT_STATUS_LIST.find(
+                                (obj) => obj.value == productCategory.status
+                              )}
+                            />
+                            <p className="error">{productCategoryError}</p>
+                          </div>
+                          <div className="block-3">
+                            <label htmlFor="comment">Comments</label>
+                            <textarea
+                              name="comment"
+                              value={productCategory.comment}
+                              onChange={(e) =>
+                                handleProductCategoryComment(
+                                  e.currentTarget.value,
+                                  productCategory
+                                )
+                              }
+                              placeholder="Write your comments here"
+                            />
+                          </div>
+                        </li>
+                      );
+                    })}
+                </ul>
               </div>
               <div className="additive-col-new">
                 <div className="product-title-header">
                   <div className="product-title">
-                     Food Category<span>*</span>
+                    Food Category<span>*</span>
                   </div>
                   <div className="add-col">
-                      <a href="#">Add Field</a>
+                    <Link to="#" onClick={handleAddFoodCategory}>
+                      Add Food Category
+                    </Link>
                   </div>
-                </div>  
-                <ul className="newCol-Full">                  
-                  <li>
-                    <div className="block-1">
-                      <label htmlFor="foodCategory">
-                        Food Category<span>*</span>
-                      </label>
-                      <Select
-                        name="foodCategory"
-                        isMulti
-                        options={foodCategoryLookUp}
-                        onChange={(selectedOption) =>
-                          handleSelectChange('foodCategory', selectedOption)
-                        }
-                        value={selectedFoodCategory}
-                      />
-                      <p className="error">{foodCategoryError}</p>
-                    </div> 
-                    <div className="block-2">
-                      <label htmlFor="foodCategory">
-                        Food Category<span>*</span>
-                      </label>
-                      <Select
-                        name="foodCategory"
-                        isMulti
-                        options={foodCategoryLookUp}
-                        onChange={(selectedOption) =>
-                          handleSelectChange('foodCategory', selectedOption)
-                        }
-                        value={selectedFoodCategory}
-                      />
-                      <p className="error">{foodCategoryError}</p>
-                    </div>  
-                    <div className="block-3">
-                        <label htmlFor="comment">Comments</label>
-                        <textarea
-                          name="comment"
-                          value={comment}
-                          onChange={(e) => onChange(e.currentTarget.value)}
-                          placeholder="Write your comments here"
-                        /> 
-                      </div>
-                  </li>             
-                </ul> 
-              </div>                  
-            </div>  
+                </div>
+                <ul className="newCol-Full">
+                  {selectedFoodCategory &&
+                    selectedFoodCategory.length > 0 &&
+                    selectedFoodCategory.map((foodCategory, key) => {
+                      console.log(foodCategory);
+                      return (
+                        <li key={key}>
+                          <div className="close-header">
+                            <button
+                              type="button"
+                              className="btn-close"
+                              onClick={() =>
+                                handleRemoveFoodCategory(foodCategory)
+                              }
+                            ></button>
+                          </div>
+                          <div className="block-1">
+                            <label htmlFor="foodCategory">
+                              Food Category<span>*</span>
+                            </label>
+                            <Select
+                              name="foodCategory"
+                              isSearchable
+                              options={localFoodCategoryLookUp}
+                              onChange={(selectedOption) =>
+                                handleFoodCategoryChange(
+                                  selectedOption,
+                                  foodCategory
+                                )
+                              }
+                              value={localFoodCategoryLookUp.find(
+                                (obj) => obj.value == foodCategory.value
+                              )}
+                            />
+                            <p className="error">{foodCategoryError}</p>
+                          </div>
+                          <div className="block-2">
+                            <label htmlFor="status">
+                              Status<span>*</span>
+                            </label>
+                            <Select
+                              name="status"
+                              options={PRIOR_REPLACEMENT_STATUS_LIST}
+                              onChange={(selectedOption) =>
+                                handleFoodCategoryStatus(
+                                  selectedOption,
+                                  foodCategory
+                                )
+                              }
+                              value={PRIOR_REPLACEMENT_STATUS_LIST.find(
+                                (obj) => obj.value == foodCategory.status
+                              )}
+                            />
+                            <p className="error">{foodCategoryError}</p>
+                          </div>
+                          <div className="block-3">
+                            <label htmlFor="comment">Comments</label>
+                            <textarea
+                              name="comment"
+                              value={foodCategory.comment}
+                              onChange={(e) =>
+                                handleFoodCategoryComment(
+                                  e.currentTarget.value,
+                                  foodCategory
+                                )
+                              }
+                              placeholder="Write your comments here"
+                            />
+                          </div>
+                        </li>
+                      );
+                    })}
+                </ul>
+              </div>
+            </div>
             {additiveReplacementId > 0 && (
               <div className="additiveTable-New">
                 <h3>Other Replacements</h3>

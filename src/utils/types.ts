@@ -677,3 +677,15 @@ export type SampleSheetData = {
   fileName: string;
   filePath: string;
 };
+export type ProductCategoryLookUp = {
+  dataId: number | string;
+  value: number | string;
+  status: number | string;
+  comment: string;
+};
+export type FoodCategoryLookUp = {
+  dataId: number | string;
+  value: number | string;
+  status: number | string;
+  comment: string;
+};

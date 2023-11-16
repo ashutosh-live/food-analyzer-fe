@@ -3,7 +3,7 @@ import PlantProperties from '../Plant/PlantProperties';
 import { Link } from 'react-router-dom';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import { GridRow, LookUp } from '../../utils/types';
+import { FoodCategoryLookUp, GridRow, LookUp, ProductCategoryLookUp } from '../../utils/types';
 import DataGrid from '../DataGrid';
 import { PLANT_FUNCTIONALITY_GRID_SETTINGS } from '../../utils/constants';
 import {
@@ -45,11 +45,11 @@ const SearchPlantReplacement = ({
   const dispatch = useAppDispatch();
   const [activeRowId, setActiveRowId] = useState('');
   const [showReplacementTagging, setShowReplacementTagging] = useState(false);
-  const [selectedFoodCategory, setSelectedFoodCategory] = useState<LookUp[]>(
-    []
-  );
+  const [selectedFoodCategory, setSelectedFoodCategory] = useState<
+    FoodCategoryLookUp[]
+  >([]);
   const [selectedProductCategory, setSelectedProductCategory] = useState<
-    LookUp[]
+    ProductCategoryLookUp[]
   >([]);
   const [comment, setComment] = useState<string>('');
   const [status, setStatus] = useState<string | number>('');
