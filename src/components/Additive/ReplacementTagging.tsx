@@ -1,4 +1,5 @@
 import Select from 'react-select';
+import ImageLoader from '../ImageLoader';
 import { Button, Modal } from 'react-bootstrap';
 import {
   FoodCategoryLookUp,
@@ -389,13 +390,20 @@ const ReplacementTagging = ({
               <div className="additive-col-new">
                 <div className="product-title-header">
                   <div className="product-title">
-                    Product Category<span>*</span>
-                  </div>
-                  <div className="add-col">
-                    <Link to="#" onClick={handleAddProductCategory}>
-                      Add Product Category
+                    Product Category
+                    <Link to="#" className="addBtn" onClick={handleAddProductCategory}>
+                      <span>
+                        <ImageLoader
+                          className="imgFirst img-fluid"
+                          name="plus.svg"
+                        />
+                        <ImageLoader
+                          className="imghover img-fluid"
+                          name="plus-green.svg"
+                        />
+                      </span>
                     </Link>
-                  </div>
+                  </div>                 
                 </div>
                 <ul className="newCol-Full">
                   {selectedProductCategory &&
@@ -424,7 +432,7 @@ const ReplacementTagging = ({
                               ></button>
                             </div>
                           )}
-                          <div className="main-block">
+                          <div className="main-block"> 
                             <div className="block-1">
                               <label htmlFor="productCategory">
                                 Product Category<span>*</span>
@@ -495,13 +503,20 @@ const ReplacementTagging = ({
               <div className="additive-col-new">
                 <div className="product-title-header">
                   <div className="product-title">
-                    Food Category<span>*</span>
-                  </div>
-                  <div className="add-col">
-                    <Link to="#" onClick={handleAddFoodCategory}>
-                      Add Food Category
+                    Food Category
+                    <Link to="#" className="addBtn" onClick={handleAddFoodCategory}>
+                      <span>
+                        <ImageLoader
+                          className="imgFirst img-fluid"
+                          name="plus.svg"
+                        />
+                        <ImageLoader
+                          className="imghover img-fluid"
+                          name="plus-green.svg"
+                        />
+                      </span>
                     </Link>
-                  </div>
+                  </div>                  
                 </div>
                 <ul className="newCol-Full">
                   {selectedFoodCategory &&
