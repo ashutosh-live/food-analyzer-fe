@@ -336,7 +336,7 @@ const ReplacementTagging = ({
                       handleSelectChange('status', selectedOption)
                     }
                     value={PRIOR_REPLACEMENT_STATUS_LIST.find(
-                      (obj) => obj.value == status
+                      (obj) => obj.value == status 
                     )}
                   />
                 </div>
@@ -391,59 +391,63 @@ const ReplacementTagging = ({
                               }
                             ></button>
                           </div>
-                          <div className="block-1">
-                            <label htmlFor="productCategory">
-                              Product Category<span>*</span>
-                            </label>
-                            <Select
-                              name="productCategory"
-                              isSearchable
-                              options={localProductCategoryLookUp}
-                              onChange={(selectedOption) =>
-                                handleProductCategoryChange(
-                                  selectedOption,
-                                  productCategory
-                                )
-                              }
-                              value={localProductCategoryLookUp.find(
-                                (obj) => obj.value == productCategory.value
-                              )}
-                            />
-                            <p className="error">{productCategoryError}</p>
-                          </div>
-                          <div className="block-2">
-                            <label htmlFor="productCategory">
-                              Status<span>*</span>
-                            </label>
-                            <Select
-                              name="status"
-                              options={PRIOR_REPLACEMENT_STATUS_LIST}
-                              onChange={(selectedOption) =>
-                                handleProductCategoryStatus(
-                                  selectedOption,
-                                  productCategory
-                                )
-                              }
-                              value={PRIOR_REPLACEMENT_STATUS_LIST.find(
-                                (obj) => obj.value == productCategory.status
-                              )}
-                            />
-                            <p className="error">{productCategoryError}</p>
-                          </div>
-                          <div className="block-3">
-                            <label htmlFor="comment">Comments</label>
-                            <textarea
-                              name="comment"
-                              value={productCategory.comment}
-                              onChange={(e) =>
-                                handleProductCategoryComment(
-                                  e.currentTarget.value,
-                                  productCategory
-                                )
-                              }
-                              placeholder="Write your comments here"
-                            />
-                          </div>
+                          <div className="main-block">
+                            <div className="block-1">
+                              <label htmlFor="productCategory">
+                                Product Category<span>*</span>
+                              </label>
+                              <Select
+                                name="productCategory"
+                                isSearchable
+                                options={localProductCategoryLookUp}
+                                onChange={(selectedOption) =>
+                                  handleProductCategoryChange(
+                                    selectedOption,
+                                    productCategory
+                                  )
+                                }
+                                value={localProductCategoryLookUp.find(
+                                  (obj) => obj.value == productCategory.value
+                                )}
+                              />
+                              <p className="error">{productCategoryError}</p>
+                            </div>
+                            <div className="block-1">
+                                <label htmlFor="productCategory">
+                                  Status<span>*</span>
+                                </label>
+                                <Select
+                                  name="status"
+                                  options={PRIOR_REPLACEMENT_STATUS_LIST}
+                                  onChange={(selectedOption) =>
+                                    handleProductCategoryStatus(
+                                      selectedOption,
+                                      productCategory
+                                    )
+                                  }
+                                  value={PRIOR_REPLACEMENT_STATUS_LIST.find(
+                                    (obj) => obj.value == productCategory.status
+                                  )}
+                                />
+                                <p className="error">{productCategoryError}</p>
+                            </div>
+                          </div> 
+                          <div className="main-block"> 
+                            <div className="block-3">
+                              <label htmlFor="comment">Comments</label>
+                              <textarea
+                                name="comment"
+                                value={productCategory.comment}
+                                onChange={(e) =>
+                                  handleProductCategoryComment(
+                                    e.currentTarget.value,
+                                    productCategory
+                                  )
+                                }
+                                placeholder="Write your comments here"
+                              />
+                            </div>
+                          </div>  
                         </li>
                       );
                     })}
@@ -476,59 +480,63 @@ const ReplacementTagging = ({
                               }
                             ></button>
                           </div>
-                          <div className="block-1">
-                            <label htmlFor="foodCategory">
-                              Food Category<span>*</span>
-                            </label>
-                            <Select
-                              name="foodCategory"
-                              isSearchable
-                              options={localFoodCategoryLookUp}
-                              onChange={(selectedOption) =>
-                                handleFoodCategoryChange(
-                                  selectedOption,
-                                  foodCategory
-                                )
-                              }
-                              value={localFoodCategoryLookUp.find(
-                                (obj) => obj.value == foodCategory.value
-                              )}
-                            />
-                            <p className="error">{foodCategoryError}</p>
-                          </div>
-                          <div className="block-2">
-                            <label htmlFor="status">
-                              Status<span>*</span>
-                            </label>
-                            <Select
-                              name="status"
-                              options={PRIOR_REPLACEMENT_STATUS_LIST}
-                              onChange={(selectedOption) =>
-                                handleFoodCategoryStatus(
-                                  selectedOption,
-                                  foodCategory
-                                )
-                              }
-                              value={PRIOR_REPLACEMENT_STATUS_LIST.find(
-                                (obj) => obj.value == foodCategory.status
-                              )}
-                            />
-                            <p className="error">{foodCategoryError}</p>
-                          </div>
-                          <div className="block-3">
-                            <label htmlFor="comment">Comments</label>
-                            <textarea
-                              name="comment"
-                              value={foodCategory.comment}
-                              onChange={(e) =>
-                                handleFoodCategoryComment(
-                                  e.currentTarget.value,
-                                  foodCategory
-                                )
-                              }
-                              placeholder="Write your comments here"
-                            />
-                          </div>
+                          <div className="main-block"> 
+                            <div className="block-1">
+                              <label htmlFor="foodCategory">
+                                Food Category<span>*</span>
+                              </label>
+                              <Select
+                                name="foodCategory"
+                                isSearchable
+                                options={localFoodCategoryLookUp}
+                                onChange={(selectedOption) =>
+                                  handleFoodCategoryChange(
+                                    selectedOption,
+                                    foodCategory
+                                  )
+                                }
+                                value={localFoodCategoryLookUp.find(
+                                  (obj) => obj.value == foodCategory.value
+                                )}
+                              />
+                              <p className="error">{foodCategoryError}</p>
+                            </div>
+                            <div className="block-1">
+                              <label htmlFor="status">
+                                Status<span>*</span>
+                              </label>
+                              <Select
+                                name="status"
+                                options={PRIOR_REPLACEMENT_STATUS_LIST}
+                                onChange={(selectedOption) =>
+                                  handleFoodCategoryStatus(
+                                    selectedOption,
+                                    foodCategory
+                                  )
+                                }
+                                value={PRIOR_REPLACEMENT_STATUS_LIST.find(
+                                  (obj) => obj.value == foodCategory.status
+                                )}
+                              />
+                              <p className="error">{foodCategoryError}</p>
+                            </div>
+                          </div>  
+                          <div className="main-block"> 
+                            <div className="block-3">
+                              <label htmlFor="comment">Comments</label>
+                              <textarea
+                                name="comment"
+                                value={foodCategory.comment}
+                                onChange={(e) =>
+                                  handleFoodCategoryComment(
+                                    e.currentTarget.value,
+                                    foodCategory
+                                  )
+                                }
+                                placeholder="Write your comments here"
+                              />
+                            </div>
+                          </div>  
                         </li>
                       );
                     })}

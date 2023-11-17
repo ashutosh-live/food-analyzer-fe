@@ -79,7 +79,7 @@
         }
         &.replacementTagging-modal{
             .modal-content{
-                max-width:80%; 
+                max-width:90%; 
                 margin: 30px auto 0;
                 @media screen and (max-width: 1440px){
                     margin:30px auto 0;
@@ -109,10 +109,13 @@
                             width:100%;
                             li{
                                 float:left;
-                                width:100%; 
+                                width:48%; 
                                 margin-bottom:20px; 
-                                margin-right:0;
+                                margin-right:4%;
                                 position:relative;    
+                                &:last-child{
+                                    margin-right:0px;
+                                }
                                 .mergeCol{
                                     width:48%;
                                     margin-right:4%;
@@ -135,8 +138,10 @@
                                     margin-bottom: 4px; 
                                 }
                                 textarea{
-                                    color:#6C7789;
-                                    height:53px;     
+                                    color: #6C7789;
+                                    height: 46px;
+                                    padding: 12px 10px 0px 10px;
+                                    font-weight: 400;  
                                 }
                                 .css-1s2u09g-control{
                                     height:auto!important;
@@ -195,6 +200,7 @@
                                 .product-title-header{
                                     display: flex;
                                     justify-content: space-between;      
+                                    margin-bottom: 10px;
                                     .product-title{
                                         color: #262726;
                                         font-size: 20px;
@@ -224,17 +230,14 @@
                                     li{
                                         float: left;
                                         width: 100%;                                                                                
-                                        position: relative;
-                                        background: #F5F7FB;
-                                        margin:10px 0 0px;
-                                        padding: 15px;
-                                        border-radius: 10px;  
+                                        position: relative;                                        
                                         .close-header{
                                            position: absolute;
-                                            right: 8px;
-                                            top: 8px; 
+                                            right:2px;
+                                            top:3px; 
                                             button{
-                                                font-size:12px;     
+                                                font-size:12px;  
+                                                padding:0px;   
                                             }
                                         }  
                                         .mergeCol{
@@ -245,23 +248,29 @@
                                                 margin-right:0%;
                                             }         
                                         }
-                                        .block-1{
+                                        .main-block{
+                                            width:48%;
+                                            margin-right:4%;
                                             float: left;
-                                            width: 48%;
-                                            margin-right: 4%;
-                                            margin-bottom: 25px;
-                                        }
-                                        .block-2{
-                                            float:right;
-                                            width: 48%;
-                                            margin-right:0%;
-                                            margin-bottom: 25px;
-                                        }
-                                        .block-3{
-                                            float:right;
-                                            width: 100%;
-                                            margin-right:0%;
-                                        }                                    
+                                            &:last-child{
+                                                margin-right:0%;
+                                            }                                           
+                                            .block-1{
+                                                float: left;
+                                                width: 48%;
+                                                margin-right: 4%;
+                                                margin-bottom: 25px;
+                                                &:last-child{
+                                                    margin-right:0px;
+                                                }
+                                            }
+                                            
+                                            .block-3{
+                                                float:right;
+                                                width: 100%;
+                                                margin-right:0%;
+                                            } 
+                                        }                                       
                                         label{
                                             float: left;
                                             width: 100%;
@@ -276,8 +285,10 @@
                                             margin-bottom: 4px; 
                                         }
                                         textarea{
-                                            color:#6C7789;
-                                            height:53px;     
+                                            color: #6C7789;
+                                            height: 46px;
+                                            padding: 12px 10px 0px 10px;
+                                            font-weight: 400;     
                                         }
                                         .css-1s2u09g-control{
                                             height:auto!important;
