@@ -682,10 +682,14 @@ export type ProductCategoryLookUp = {
   value: number | string;
   status: number | string;
   comment: string;
+  categoryError?: string;
+  statusError?: string;
 };
 export type FoodCategoryLookUp = {
   dataId: number | string;
   value: number | string;
   status: number | string;
   comment: string;
+  categoryError?: string;
+  statusError?: string;
 };

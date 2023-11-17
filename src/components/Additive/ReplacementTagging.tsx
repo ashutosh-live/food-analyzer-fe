@@ -61,12 +61,6 @@ const ReplacementTagging = ({
   const { productCategoryLookUp, foodCategoryLookUp, otherPriorReplacements } =
     useAppSelector((state) => state.additiveDetail);
   const [foodCategoryError, setFoodCategoryError] = useState('');
-  const [productCategoryError, setProductCategoryError] = useState('');
-  const [localFoodCategoryLookUp, setLocalFoodCategoryLookUp] =
-    useState(foodCategoryLookUp);
-  const [localProductCategoryLookUp, setLocalProductCategoryLookUp] = useState(
-    productCategoryLookUp
-  );
   const dispatch = useAppDispatch();
   const handleAdditiveClick = (rowItem: {
     id: number | string;
@@ -134,22 +128,50 @@ const ReplacementTagging = ({
     setComment(comment);
   };
   const handleLocalDoneModal = () => {
-    if (
-      selectedFoodCategory &&
-      selectedFoodCategory?.length > 0 &&
-      selectedProductCategory &&
-      selectedProductCategory?.length > 0
-    ) {
+    // if (
+    //   selectedFoodCategory &&
+    //   selectedFoodCategory?.length > 0 &&
+    //   selectedProductCategory &&
+    //   selectedProductCategory?.length > 0
+    // ) {
+    //   handleDoneModal();
+    // } else {
+    //   (!selectedFoodCategory ||
+    //     (selectedFoodCategory && selectedFoodCategory.length == 0)) &&
+    //     setFoodCategoryError('Please select the food category');
+    // }
+    let erorrExist = 0;
+    const filteredProductArray = [...selectedProductCategory];
+    selectedProductCategory.map((pc, index) => {
+      const updateobj: ProductCategoryLookUp = { ...pc };
+      updateobj['categoryError'] =
+        updateobj.value == '' ? 'Please select the product category' : '';
+      updateobj['statusError'] =
+        updateobj.status == '' ? 'Please select the status' : '';
+      filteredProductArray[index] = updateobj;
+      setSelectedProductCategory(filteredProductArray);
+      if (updateobj.statusError || updateobj.categoryError) {
+        erorrExist = erorrExist + 1;
+      }
+    });
+    const filteredFoodArray = [...selectedFoodCategory];
+    selectedFoodCategory.map((pc, index) => {
+      const updateobj: FoodCategoryLookUp = { ...pc };
+      updateobj['categoryError'] =
+        updateobj.value == '' ? 'Please select the food category' : '';
+      updateobj['statusError'] =
+        updateobj.status == '' ? 'Please select the status' : '';
+      filteredFoodArray[index] = updateobj;
+      setSelectedFoodCategory(filteredFoodArray);
+      if (updateobj.statusError || updateobj.categoryError) {
+        erorrExist = erorrExist + 1;
+      }
+    });
+    if (erorrExist == 0) {
       handleDoneModal();
-    } else {
-      (!selectedFoodCategory ||
-        (selectedFoodCategory && selectedFoodCategory.length == 0)) &&
-        setFoodCategoryError('Please select the food category');
-      (!selectedProductCategory ||
-        (selectedProductCategory && selectedProductCategory.length == 0)) &&
-        setProductCategoryError('Please select the product category');
     }
   };
+
   const handleAddProductCategory = () => {
     let dataId = 1;
     if (selectedProductCategory && selectedProductCategory?.length > 0) {
@@ -189,15 +211,14 @@ const ReplacementTagging = ({
     });
     const updateobj: ProductCategoryLookUp = { ...currentProductCategory };
     updateobj['value'] = selectedOption.value;
+    updateobj['categoryError'] = '';
     filteredArray[index] = updateobj;
     setSelectedProductCategory(filteredArray);
-    console.log(updateobj);
   };
   const handleProductCategoryStatus = (
     selectedOption: any,
     currentProductCategory: ProductCategoryLookUp
   ) => {
-    console.log(selectedProductCategory);
     const filteredArray = [...selectedProductCategory];
     const index = _.findIndex(filteredArray, {
       dataId: currentProductCategory.dataId,
@@ -205,8 +226,8 @@ const ReplacementTagging = ({
     const updateobj: ProductCategoryLookUp = { ...currentProductCategory };
     updateobj['status'] = selectedOption.value;
     filteredArray[index] = updateobj;
+    updateobj['statusError'] = '';
     setSelectedProductCategory(filteredArray);
-    console.log(updateobj);
   };
   const handleProductCategoryComment = (
     comment: string,
@@ -293,24 +314,24 @@ const ReplacementTagging = ({
     setSelectedFoodCategory(filteredArray);
     console.log(updateobj);
   };
-  const updatedFoodCategoryLookUp = () => {
-    console.log('--->', selectedFoodCategory);
-    let fLookUp = foodCategoryLookUp;
-    selectedFoodCategory.map((fd) => {
-      console.log(fd.value);
-      fLookUp = fLookUp.filter((item: LookUp) => item.value != fd.value);
-      console.log(fLookUp);
-    });
-    console.log('fLookUp', fLookUp);
-    setLocalFoodCategoryLookUp(fLookUp);
-  };
-  const updatedProductCategoryLookUp = () => {
-    let pLookUp = productCategoryLookUp;
-    selectedProductCategory.map((fd) => {
-      pLookUp = pLookUp.filter((item: LookUp) => item.value != fd.value);
-    });
-    setLocalProductCategoryLookUp(pLookUp);
-  };
+  // const updatedFoodCategoryLookUp = () => {
+  //   console.log('--->', selectedFoodCategory);
+  //   let fLookUp = foodCategoryLookUp;
+  //   selectedFoodCategory.map((fd) => {
+  //     console.log(fd.value);
+  //     fLookUp = fLookUp.filter((item: LookUp) => item.value != fd.value);
+  //     console.log(fLookUp);
+  //   });
+  //   console.log('fLookUp', fLookUp);
+  //   setLocalFoodCategoryLookUp(fLookUp);
+  // };
+  // const updatedProductCategoryLookUp = () => {
+  //   let pLookUp = productCategoryLookUp;
+  //   selectedProductCategory.map((fd) => {
+  //     pLookUp = pLookUp.filter((item: LookUp) => item.value != fd.value);
+  //   });
+  //   setLocalProductCategoryLookUp(pLookUp);
+  // };
 
   return (
     <>
@@ -336,7 +357,7 @@ const ReplacementTagging = ({
                       handleSelectChange('status', selectedOption)
                     }
                     value={PRIOR_REPLACEMENT_STATUS_LIST.find(
-                      (obj) => obj.value == status 
+                      (obj) => obj.value == status
                     )}
                   />
                 </div>
@@ -380,17 +401,29 @@ const ReplacementTagging = ({
                   {selectedProductCategory &&
                     selectedProductCategory.length > 0 &&
                     selectedProductCategory.map((productCategory, key) => {
+                      //for the product categoty picklist
+                      let pLookUp = productCategoryLookUp;
+                      selectedProductCategory.map((fd) => {
+                        pLookUp = pLookUp.filter(
+                          (item: LookUp) =>
+                            item.value != fd.value ||
+                            item.value == productCategory.value
+                        );
+                      });
+                      console.log(key);
                       return (
                         <li key={key}>
-                          <div className="close-header">
-                            <button
-                              type="button"
-                              className="btn-close"
-                              onClick={() =>
-                                handleRemoveProductCategory(productCategory)
-                              }
-                            ></button>
-                          </div>
+                          {key > 0 && (
+                            <div className="close-header">
+                              <button
+                                type="button"
+                                className="btn-close"
+                                onClick={() =>
+                                  handleRemoveProductCategory(productCategory)
+                                }
+                              ></button>
+                            </div>
+                          )}
                           <div className="main-block">
                             <div className="block-1">
                               <label htmlFor="productCategory">
@@ -399,40 +432,46 @@ const ReplacementTagging = ({
                               <Select
                                 name="productCategory"
                                 isSearchable
-                                options={localProductCategoryLookUp}
+                                options={pLookUp}
                                 onChange={(selectedOption) =>
                                   handleProductCategoryChange(
                                     selectedOption,
                                     productCategory
                                   )
                                 }
-                                value={localProductCategoryLookUp.find(
+                                value={pLookUp.find(
                                   (obj) => obj.value == productCategory.value
                                 )}
                               />
-                              <p className="error">{productCategoryError}</p>
+                              <p className="error">
+                                {productCategory.categoryError &&
+                                  productCategory.categoryError}
+                              </p>
                             </div>
                             <div className="block-1">
-                                <label htmlFor="productCategory">
-                                  Status<span>*</span>
-                                </label>
-                                <Select
-                                  name="status"
-                                  options={PRIOR_REPLACEMENT_STATUS_LIST}
-                                  onChange={(selectedOption) =>
-                                    handleProductCategoryStatus(
-                                      selectedOption,
-                                      productCategory
-                                    )
-                                  }
-                                  value={PRIOR_REPLACEMENT_STATUS_LIST.find(
-                                    (obj) => obj.value == productCategory.status
-                                  )}
-                                />
-                                <p className="error">{productCategoryError}</p>
+                              <label htmlFor="productCategory">
+                                Status<span>*</span>
+                              </label>
+                              <Select
+                                name="status"
+                                options={PRIOR_REPLACEMENT_STATUS_LIST}
+                                onChange={(selectedOption) =>
+                                  handleProductCategoryStatus(
+                                    selectedOption,
+                                    productCategory
+                                  )
+                                }
+                                value={PRIOR_REPLACEMENT_STATUS_LIST.find(
+                                  (obj) => obj.value == productCategory.status
+                                )}
+                              />
+                              <p className="error">
+                                {productCategory.statusError &&
+                                  productCategory.statusError}
+                              </p>
                             </div>
-                          </div> 
-                          <div className="main-block"> 
+                          </div>
+                          <div className="main-block">
                             <div className="block-3">
                               <label htmlFor="comment">Comments</label>
                               <textarea
@@ -447,7 +486,7 @@ const ReplacementTagging = ({
                                 placeholder="Write your comments here"
                               />
                             </div>
-                          </div>  
+                          </div>
                         </li>
                       );
                     })}
@@ -468,19 +507,29 @@ const ReplacementTagging = ({
                   {selectedFoodCategory &&
                     selectedFoodCategory.length > 0 &&
                     selectedFoodCategory.map((foodCategory, key) => {
-                      console.log(foodCategory);
+                      //for the food categoty picklist
+                      let fLookUp = foodCategoryLookUp;
+                      selectedFoodCategory.map((fd) => {
+                        fLookUp = fLookUp.filter(
+                          (item: LookUp) =>
+                            item.value != fd.value ||
+                            item.value == foodCategory.value
+                        );
+                      });
                       return (
                         <li key={key}>
-                          <div className="close-header">
-                            <button
-                              type="button"
-                              className="btn-close"
-                              onClick={() =>
-                                handleRemoveFoodCategory(foodCategory)
-                              }
-                            ></button>
-                          </div>
-                          <div className="main-block"> 
+                          {key > 0 && (
+                            <div className="close-header">
+                              <button
+                                type="button"
+                                className="btn-close"
+                                onClick={() =>
+                                  handleRemoveFoodCategory(foodCategory)
+                                }
+                              ></button>
+                            </div>
+                          )}
+                          <div className="main-block">
                             <div className="block-1">
                               <label htmlFor="foodCategory">
                                 Food Category<span>*</span>
@@ -488,18 +537,21 @@ const ReplacementTagging = ({
                               <Select
                                 name="foodCategory"
                                 isSearchable
-                                options={localFoodCategoryLookUp}
+                                options={fLookUp}
                                 onChange={(selectedOption) =>
                                   handleFoodCategoryChange(
                                     selectedOption,
                                     foodCategory
                                   )
                                 }
-                                value={localFoodCategoryLookUp.find(
+                                value={fLookUp.find(
                                   (obj) => obj.value == foodCategory.value
                                 )}
                               />
-                              <p className="error">{foodCategoryError}</p>
+                              <p className="error">
+                                {foodCategory.categoryError &&
+                                  foodCategory.categoryError}
+                              </p>
                             </div>
                             <div className="block-1">
                               <label htmlFor="status">
@@ -518,10 +570,13 @@ const ReplacementTagging = ({
                                   (obj) => obj.value == foodCategory.status
                                 )}
                               />
-                              <p className="error">{foodCategoryError}</p>
+                              <p className="error">
+                                {foodCategory.statusError &&
+                                  foodCategory.statusError}
+                              </p>
                             </div>
-                          </div>  
-                          <div className="main-block"> 
+                          </div>
+                          <div className="main-block">
                             <div className="block-3">
                               <label htmlFor="comment">Comments</label>
                               <textarea
@@ -536,7 +591,7 @@ const ReplacementTagging = ({
                                 placeholder="Write your comments here"
                               />
                             </div>
-                          </div>  
+                          </div>
                         </li>
                       );
                     })}
