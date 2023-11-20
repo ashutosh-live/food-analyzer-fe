@@ -65,7 +65,6 @@ const InventoryForm = (props: InventoryInfoProps) => {
         ? inventoryObj.inventoryData[inventoryObj.inventoryData.length - 1]
             .dataId + 1
         : 1;
-    console.log('dataId', dataId);
     setInventoryObj({
       ...inventoryObj,
       ['inventoryData']: [
@@ -99,7 +98,6 @@ const InventoryForm = (props: InventoryInfoProps) => {
       dispatch(toastNotifyError('Please enter the decimal upto 2 places'));
     } else {
       const filteredArray = [...inventoryObj.inventoryData];
-      console.log(filteredArray);
       const index = _.findIndex(filteredArray, {
         dataId: updatedInventoryRow.dataId,
       });
