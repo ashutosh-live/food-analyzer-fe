@@ -112,6 +112,19 @@ const NutritionalForm = (props: NutritionalInfoProps) => {
             </span>
           </li>
           <li>
+            <label htmlFor="totalFat">Total Fat (g/100G)</label>
+            <span>
+              <input
+                name="totalFat"
+                type="number"
+                value={
+                  +nutritionalObj.totalFat > -1 ? nutritionalObj.totalFat : ''
+                }
+                onChange={handleFormChange}
+              ></input>
+            </span>
+          </li>
+          <li>
             <label htmlFor="fiber">Fiber(g) per 100g</label>
             <span>
               <input
@@ -201,7 +214,7 @@ const NutritionalForm = (props: NutritionalInfoProps) => {
             </span>
           </li>
           <li>
-            <label htmlFor="potassium">Potassium (g/100G)</label>
+            <label htmlFor="potassium">Potassium (mg/100G)</label>
             <span>
               <input
                 name="potassium"

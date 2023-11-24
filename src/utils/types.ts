@@ -699,6 +699,7 @@ export type FoodCategoryLookUp = {
 export type NutritionalType = {
   calories: number | string;
   proteins: number | string;
+  totalFat: number | string;
   carbohydrates: number | string;
   fiber: number | string;
   sodium: number | string;
