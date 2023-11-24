@@ -169,7 +169,7 @@ const NutritionalForm = (props: NutritionalInfoProps) => {
             <span>
               <input
                 name="transFats"
-                type="text"
+                type="number"
                 value={
                   +nutritionalObj.transFats > -1 ? nutritionalObj.transFats : ''
                 }
@@ -232,7 +232,7 @@ const NutritionalForm = (props: NutritionalInfoProps) => {
             <span>
               <input
                 name="vitaminA"
-                type="text"
+                type="number"
                 value={
                   +nutritionalObj.vitaminA > -1 ? nutritionalObj.vitaminA : ''
                 }
@@ -245,7 +245,7 @@ const NutritionalForm = (props: NutritionalInfoProps) => {
             <span>
               <input
                 name="vitaminC"
-                type="text"
+                type="number"
                 value={
                   +nutritionalObj.vitaminC > -1 ? nutritionalObj.vitaminC : ''
                 }
@@ -258,7 +258,7 @@ const NutritionalForm = (props: NutritionalInfoProps) => {
             <span>
               <input
                 name="thiamin"
-                type="text"
+                type="number"
                 value={
                   +nutritionalObj.thiamin > -1 ? nutritionalObj.thiamin : ''
                 }
@@ -271,7 +271,7 @@ const NutritionalForm = (props: NutritionalInfoProps) => {
             <span>
               <input
                 name="riboflavin"
-                type="text"
+                type="number"
                 value={
                   +nutritionalObj.riboflavin > -1
                     ? nutritionalObj.riboflavin
@@ -286,7 +286,7 @@ const NutritionalForm = (props: NutritionalInfoProps) => {
             <span>
               <input
                 name="niacin"
-                type="text"
+                type="number"
                 value={+nutritionalObj.niacin > -1 ? nutritionalObj.niacin : ''}
                 onChange={handleFormChange}
               ></input>
@@ -297,7 +297,7 @@ const NutritionalForm = (props: NutritionalInfoProps) => {
             <span>
               <input
                 name="vitaminD"
-                type="text"
+                type="number"
                 value={
                   +nutritionalObj.vitaminD > -1 ? nutritionalObj.vitaminD : ''
                 }
@@ -310,7 +310,7 @@ const NutritionalForm = (props: NutritionalInfoProps) => {
             <span>
               <input
                 name="vitaminB12"
-                type="text"
+                type="number"
                 value={
                   +nutritionalObj.vitaminB12 > -1
                     ? nutritionalObj.vitaminB12
