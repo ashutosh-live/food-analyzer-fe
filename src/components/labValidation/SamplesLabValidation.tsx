@@ -219,6 +219,26 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
               ],
               totalQuantity: 0,
             },
+            nutritional: {
+              calories: -1,
+              proteins: -1,
+              carbohydrates: -1,
+              fiber: -1,
+              sodium: -1,
+              saturatedFats: -1,
+              transFats: -1,
+              sugar: -1,
+              calcium: -1,
+              iron: -1,
+              potassium: -1,
+              vitaminA: -1,
+              vitaminC: -1,
+              thiamin: -1,
+              riboflavin: -1,
+              niacin: -1,
+              vitaminD: -1,
+              vitaminB12: -1,
+            },
           },
         },
         ph: undefined,
@@ -383,10 +403,29 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
             quantity: 0,
             quantityUnit: 'ml/litre',
             orderDate: 0,
-            totalQuantity: 0,
           },
         ],
         totalQuantity: 0,
+      },
+      nutritional: {
+        calories: -1,
+        proteins: -1,
+        carbohydrates: -1,
+        fiber: -1,
+        sodium: -1,
+        saturatedFats: -1,
+        transFats: -1,
+        sugar: -1,
+        calcium: -1,
+        iron: -1,
+        potassium: -1,
+        vitaminA: -1,
+        vitaminC: -1,
+        thiamin: -1,
+        riboflavin: -1,
+        niacin: -1,
+        vitaminD: -1,
+        vitaminB12: -1,
       },
     },
   };
@@ -448,12 +487,15 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
     validationInfoModalDat.observationInputs.ec = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs?.ec,
     };
-    console.log(
-      selectedLabSampleData?.data?.labValidation?.observation_inputs?.inventory
-    );
+
     validationInfoModalDat.observationInputs.inventory = {
       ...selectedLabSampleData?.data?.labValidation?.observation_inputs
         ?.inventory,
+    };
+
+    validationInfoModalDat.observationInputs.nutritional = {
+      ...selectedLabSampleData?.data?.labValidation?.observation_inputs
+        ?.nutritional,
     };
 
     setValidationInfoModalData(validationInfoModalDat);
@@ -512,6 +554,10 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
 
     validationInfoModalData.observationInputs.inventory = {
       ...labSampleData?.data?.labValidation?.observation_inputs?.inventory,
+    };
+
+    validationInfoModalData.observationInputs.nutritional = {
+      ...labSampleData?.data?.labValidation?.observation_inputs?.nutritional,
     };
 
     setValidationInfoModalData(validationInfoModalData);
@@ -657,6 +703,9 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
           ec: { ...validationInfoModalDataFinal?.observationInputs?.ec },
           inventory: {
             ...validationInfoModalDataFinal?.observationInputs?.inventory,
+          },
+          nutritional: {
+            ...validationInfoModalDataFinal?.observationInputs?.nutritional,
           },
         },
       },
