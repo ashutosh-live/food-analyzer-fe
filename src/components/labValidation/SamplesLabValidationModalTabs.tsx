@@ -27,10 +27,12 @@ import {
   ESType,
   ECType,
   InventoryType,
+  NutritionalType,
 } from '../../utils/types';
 import EsForm from './EsForm';
 import EcForm from './EcForm';
 import Overlay from '../Overlay';
+import NutritionalForm from './NutritionalForm';
 
 interface SamplePropertiesProps {
   validationInfo: ValidationInfoModalDataType;
@@ -58,6 +60,9 @@ const SamplesLabValidationModalTabs = ({
   const [inventoryEntry, setInventoryEntry] = useState<InventoryType>(
     validationInfo?.observationInputs?.inventory
   );
+  const [nutritionalEntry, setNutritionalEntry] = useState<NutritionalType>(
+    validationInfo?.observationInputs?.nutritional
+  );
 
   useEffect(() => {
     setlabSampleEntry(validationInfo?.labSample);
@@ -73,6 +78,7 @@ const SamplesLabValidationModalTabs = ({
     setESEntry(validationInfo?.observationInputs?.es);
     setECEntry(validationInfo?.observationInputs?.ec);
     setInventoryEntry(validationInfo?.observationInputs?.inventory);
+    setNutritionalEntry(validationInfo?.observationInputs?.nutritional);
     setValidationInfoFinal(validationInfo);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [validationInfo]);
@@ -160,6 +166,12 @@ const SamplesLabValidationModalTabs = ({
     setValidationInfoFinal(validationInfoFinal);
     callback(validationInfoFinal);
   };
+  const updateNutritionalInfo = (nutritionalInfo: NutritionalType) => {
+    console.log(nutritionalInfo);
+    validationInfoFinal.observationInputs.nutritional = { ...nutritionalInfo };
+    setValidationInfoFinal(validationInfoFinal);
+    callback(validationInfoFinal);
+  };
   return (
     <div className="plantsTabs-container" style={{ margin: 0, padding: 0 }}>
       <div className="plantsTabs plantsModal-New">
@@ -219,6 +231,12 @@ const SamplesLabValidationModalTabs = ({
             <InventoryForm
               inventory={inventoryEntry}
               updateFunc={updateInventoryInfo}
+            />
+          </Tab>
+          <Tab eventKey="nutritional" title="Nutritional">
+            <NutritionalForm
+              nutritional={nutritionalEntry}
+              updateFunc={updateNutritionalInfo}
             />
           </Tab>
         </Tabs>

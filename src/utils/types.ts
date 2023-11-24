@@ -493,6 +493,7 @@ export type ValidationInfoModalDataType = {
     es: ESType;
     ec: ECType;
     inventory: InventoryType;
+    nutritional: NutritionalType;
   };
 };
 
@@ -529,6 +530,7 @@ export type LabValidationResponseType = {
     es: ESType;
     ec: ECType;
     inventory: InventoryType;
+    nutritional: NutritionalType;
   };
 };
 
@@ -561,6 +563,7 @@ export type LabValidationUpdateType = {
     es: ESType;
     ec: ECType;
     inventory: InventoryType;
+    nutritional: NutritionalType;
   };
 };
 
@@ -692,4 +695,24 @@ export type FoodCategoryLookUp = {
   comment: string;
   categoryError?: string;
   statusError?: string;
+};
+export type NutritionalType = {
+  calories: number | string;
+  proteins: number | string;
+  carbohydrates: number | string;
+  fiber: number | string;
+  sodium: number | string;
+  saturatedFats: number | string;
+  transFats: number | string;
+  sugar: number | string;
+  calcium: number | string;
+  iron: number | string;
+  potassium: number | string;
+  vitaminA: number | string;
+  vitaminC: number | string;
+  thiamin: number | string;
+  riboflavin: number | string;
+  niacin: number | string;
+  vitaminD: number | string;
+  vitaminB12: number | string;
 };
