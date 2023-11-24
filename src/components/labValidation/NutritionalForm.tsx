@@ -11,6 +11,7 @@ const NutritionalForm = (props: NutritionalInfoProps) => {
   const emptyObj: NutritionalType = {
     calories: -1,
     proteins: -1,
+    totalFat: -1,
     carbohydrates: -1,
     fiber: -1,
     sodium: -1,
