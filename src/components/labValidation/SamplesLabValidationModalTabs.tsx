@@ -190,7 +190,7 @@ const SamplesLabValidationModalTabs = ({
             )}
           </Tab>
 
-          <Tab eventKey="PhsiyoChemical" title="PhsiyoChemical">
+          <Tab eventKey="Physico Chemical" title="Physico Chemical">
             <div className="inner-Tabs-view">
               <ul className="tab-inner-list">
                 <li>
