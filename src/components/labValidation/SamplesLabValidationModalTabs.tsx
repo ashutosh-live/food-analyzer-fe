@@ -33,6 +33,7 @@ import EsForm from './EsForm';
 import EcForm from './EcForm';
 import Overlay from '../Overlay';
 import NutritionalForm from './NutritionalForm';
+import { Link } from 'react-router-dom';
 
 interface SamplePropertiesProps {
   validationInfo: ValidationInfoModalDataType;
@@ -43,6 +44,7 @@ const SamplesLabValidationModalTabs = ({
   validationInfo,
   callback,
 }: SamplePropertiesProps) => {
+  const [activeSubTab, setActiveSubTab] = useState('pH');
   const [validationInfoFinal, setValidationInfoFinal] =
     useState(validationInfo);
   const [labSampleEntry, setlabSampleEntry] = useState<LabSampleType>();
@@ -172,6 +174,9 @@ const SamplesLabValidationModalTabs = ({
     setValidationInfoFinal(validationInfoFinal);
     callback(validationInfoFinal);
   };
+  const handlePhsiyoChemical = (clickedTab: string) => {
+    setActiveSubTab(clickedTab);
+  };
   return (
     <div className="plantsTabs-container" style={{ margin: 0, padding: 0 }}>
       <div className="plantsTabs plantsModal-New">
@@ -184,49 +189,152 @@ const SamplesLabValidationModalTabs = ({
               />
             )}
           </Tab>
-          <Tab eventKey="ph" title="pH">
-            {phEntry && <PhForm ph={phEntry} updateFunc={updatePhInfo} />}
+
+          <Tab eventKey="Physico Chemical" title="Physico Chemical">
+            <div className="inner-Tabs-view">
+              <ul className="tab-inner-list">
+                <li>
+                  <Link
+                    to="#"
+                    className={activeSubTab == 'pH' ? 'active' : ''}
+                    onClick={() => handlePhsiyoChemical('pH')}
+                  >
+                    pH
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="#"
+                    className={activeSubTab == 'dsg' ? 'active' : ''}
+                    onClick={() => handlePhsiyoChemical('dsg')}
+                  >
+                    DSG
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="#"
+                    className={activeSubTab == 'ohc' ? 'active' : ''}
+                    onClick={() => handlePhsiyoChemical('ohc')}
+                  >
+                    OHC
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="#"
+                    className={activeSubTab == 'fc' ? 'active' : ''}
+                    onClick={() => handlePhsiyoChemical('fc')}
+                  >
+                    FC
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="#"
+                    className={activeSubTab == 'fs' ? 'active' : ''}
+                    onClick={() => handlePhsiyoChemical('fs')}
+                  >
+                    FS
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="#"
+                    className={activeSubTab == 'bd' ? 'active' : ''}
+                    onClick={() => handlePhsiyoChemical('bd')}
+                  >
+                    BD
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="#"
+                    className={activeSubTab == 'whc' ? 'active' : ''}
+                    onClick={() => handlePhsiyoChemical('whc')}
+                  >
+                    WHC
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="#"
+                    className={activeSubTab == 'lgc' ? 'active' : ''}
+                    onClick={() => handlePhsiyoChemical('lgc')}
+                  >
+                    LGC
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="#"
+                    className={activeSubTab == 'moisture' ? 'active' : ''}
+                    onClick={() => handlePhsiyoChemical('moisture')}
+                  >
+                    Moisture
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="#"
+                    className={activeSubTab == 'es' ? 'active' : ''}
+                    onClick={() => handlePhsiyoChemical('es')}
+                  >
+                    ES
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="#"
+                    className={activeSubTab == 'ec' ? 'active' : ''}
+                    onClick={() => handlePhsiyoChemical('ec')}
+                  >
+                    EC
+                  </Link>
+                </li>
+              </ul>
+              {activeSubTab == 'pH' && phEntry && (
+                <PhForm ph={phEntry} updateFunc={updatePhInfo} />
+              )}
+              {activeSubTab == 'ohc' && ohcEntry && (
+                <OhcForm ohc={ohcEntry} updateFunc={updateOhcInfo} />
+              )}
+              {activeSubTab == 'dsg' && dsgEntry && (
+                <DsgForm dsg={dsgEntry} updateFunc={updateDsgInfo} />
+              )}
+              {activeSubTab == 'fc' && fcEntry && (
+                <FcForm fc={fcEntry} updateFunc={updateFcInfo} />
+              )}
+              {activeSubTab == 'fs' && fsEntry && (
+                <FsForm fs={fsEntry} updateFunc={updateFsInfo} />
+              )}
+              {activeSubTab == 'bd' && densityEntry && (
+                <BulkDensityForm
+                  bd={densityEntry}
+                  updateFunc={updateDensityInfo}
+                />
+              )}
+              {activeSubTab == 'whc' && whcEntry && (
+                <WhcForm whc={whcEntry} updateFunc={updateWhcInfo} />
+              )}
+              {activeSubTab == 'lgc' && lgcEntry && (
+                <LgcForm lgc={lgcEntry} updateFunc={updateLgcInfo} />
+              )}
+              {activeSubTab == 'moisture' && moistureEntry && (
+                <MoistureForm
+                  moisture={moistureEntry}
+                  updateFunc={updateMoistureInfo}
+                />
+              )}
+              {activeSubTab == 'es' && esEntry && (
+                <EsForm ES={esEntry} updateFunc={updateESInfo} />
+              )}
+              {activeSubTab == 'ec' && ecEntry && (
+                <EcForm EC={ecEntry} updateFunc={updateECInfo} />
+              )}
+            </div>
           </Tab>
-          <Tab eventKey="ohc" title="OHC">
-            {ohcEntry && <OhcForm ohc={ohcEntry} updateFunc={updateOhcInfo} />}
-          </Tab>
-          <Tab eventKey="dsg" title="DSG">
-            {dsgEntry && <DsgForm dsg={dsgEntry} updateFunc={updateDsgInfo} />}
-          </Tab>
-          <Tab eventKey="fc" title="FC">
-            {fcEntry && <FcForm fc={fcEntry} updateFunc={updateFcInfo} />}
-          </Tab>
-          <Tab eventKey="fs" title="FS">
-            {fsEntry && <FsForm fs={fsEntry} updateFunc={updateFsInfo} />}
-          </Tab>
-          <Tab eventKey="density" title="BD">
-            {densityEntry && (
-              <BulkDensityForm
-                bd={densityEntry}
-                updateFunc={updateDensityInfo}
-              />
-            )}
-          </Tab>
-          <Tab eventKey="whc" title="WHC">
-            {whcEntry && <WhcForm whc={whcEntry} updateFunc={updateWhcInfo} />}
-          </Tab>
-          <Tab eventKey="lgc" title="LGC">
-            {lgcEntry && <LgcForm lgc={lgcEntry} updateFunc={updateLgcInfo} />}
-          </Tab>
-          <Tab eventKey="moisture" title="Moisture">
-            {moistureEntry && (
-              <MoistureForm
-                moisture={moistureEntry}
-                updateFunc={updateMoistureInfo}
-              />
-            )}
-          </Tab>
-          <Tab eventKey="es" title="ES">
-            {esEntry && <EsForm ES={esEntry} updateFunc={updateESInfo} />}
-          </Tab>
-          <Tab eventKey="ec" title="EC">
-            {ecEntry && <EcForm EC={ecEntry} updateFunc={updateECInfo} />}
-          </Tab>
+
           <Tab eventKey="inventory" title="Inventory">
             <InventoryForm
               inventory={inventoryEntry}
