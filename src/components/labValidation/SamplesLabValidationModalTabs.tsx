@@ -184,6 +184,8 @@ const SamplesLabValidationModalTabs = ({
               />
             )}
           </Tab>
+
+          <Tab eventKey="PhsiyoChemical" title="PhsiyoChemical"></Tab>
           <Tab eventKey="ph" title="pH">
             {phEntry && <PhForm ph={phEntry} updateFunc={updatePhInfo} />}
           </Tab>
