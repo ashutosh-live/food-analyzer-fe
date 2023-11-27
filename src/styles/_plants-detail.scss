@@ -892,7 +892,7 @@
             -moz-border-radius: 16px;
             float: left;
             width: 100%;
-            padding: 56px 48px;
+            padding:30px 48px;
             box-shadow:none;  
             @media screen and (max-width: 991px) {
                 border-radius: 0 0 16px 16px;
@@ -1259,10 +1259,79 @@
                             }
                         }
                     }
-                }
-                
-            }
+                }                
+            }            
         }
     }        
+}
+
+.inner-Tabs-view{
+    float: left;
+    width: 100%;    
+    .tab-inner-list{
+        float: left;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap:5px;
+        margin-bottom:20px;     
+        li{
+            padding:0px;
+            a{
+                border: none;
+                padding: 2px 20px;
+                min-width: 95px;                
+                cursor: pointer;
+                border-radius: 80px;
+                -webkit-border-radius: 80px;
+                -moz-border-radius: 80px;
+                -ms-border-radius: 80px;
+                -o-border-radius: 80px;
+                height: 45px;
+                display: inline-block;
+                transition: none;
+                text-decoration: none;
+                color: #73788E;
+                font-size: 1rem;
+                font-weight: bold;
+                letter-spacing: 0.15px;
+                line-height: 41px;
+                position: relative;
+                text-align: center;
+                @media screen and (max-width: 1440px) {
+                    font-size: 0.9rem;
+                }
+                @media screen and (max-width:1366px) {
+                    font-size: 0.8rem;
+                }
+                &:hover {
+                    background: #EBF0F7;
+                    color: #69778B;
+                }
+                &.active {
+                    padding: 2px 20px 2px 38px;
+                    background: #EBF0F7;
+                    color: #69778B;
+                    &:after {
+                        content: "";
+                        width: 17px;
+                        margin-left: 0;
+                        height: 17px;
+                        background: url(assets/images/greentick.svg) no-repeat 0px 0px;
+                        background-size: 100%;
+                        left: 15px;
+                        top: 14px;
+                        position: absolute;
+                        transition: all 0.5s ease;
+                        -webkit-transition: all 0.5s ease;
+                        -moz-transition: all 0.5s ease;
+                        -ms-transition: all 0.5s ease;
+                        -o-transition: all 0.5s ease;
+                    }
+                }
+            }    
+        }
+    }   
 }
 
