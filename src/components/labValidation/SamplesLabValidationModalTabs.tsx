@@ -175,7 +175,7 @@ const SamplesLabValidationModalTabs = ({
   return (
     <div className="plantsTabs-container" style={{ margin: 0, padding: 0 }}>
       <div className="plantsTabs plantsModal-New">
-        <Tabs defaultActiveKey="general">
+        {/* <Tabs defaultActiveKey="general">
           <Tab eventKey="general" title="General Info">
             {labSampleEntry && (
               <GeneralInfo
@@ -184,8 +184,6 @@ const SamplesLabValidationModalTabs = ({
               />
             )}
           </Tab>
-
-          <Tab eventKey="PhsiyoChemical" title="PhsiyoChemical"></Tab>
           <Tab eventKey="ph" title="pH">
             {phEntry && <PhForm ph={phEntry} updateFunc={updatePhInfo} />}
           </Tab>
@@ -241,7 +239,7 @@ const SamplesLabValidationModalTabs = ({
               updateFunc={updateNutritionalInfo}
             />
           </Tab>
-        </Tabs>
+        </Tabs> */}
       </div>
       <Overlay />
     </div>
