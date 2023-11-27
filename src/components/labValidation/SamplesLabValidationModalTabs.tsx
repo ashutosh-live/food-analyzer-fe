@@ -194,7 +194,6 @@ const SamplesLabValidationModalTabs = ({
                 <li><a href="#">Moisture</a></li>
                 <li><a href="#">ES</a></li>
                 <li><a href="#">EC</a></li>
-
               </ul>
             </div>
           </Tab>
