@@ -185,22 +185,20 @@ const SamplesLabValidationModalTabs = ({
             )}
           </Tab>
 
-          <Tab eventKey="PhsiyoChemical" title="PhsiyoChemical"></Tab>
-          <Tab eventKey="ph" title="pH">
-            {phEntry && <PhForm ph={phEntry} updateFunc={updatePhInfo} />}
+          <Tab eventKey="PhsiyoChemical" title="PhsiyoChemical">
+            <div className="inner-Tabs-view">
+              <ul className="tab-inner-list">
+                <li><a href="#" class="active">BD</a></li>
+                <li><a href="#">WHC</a></li>
+                <li><a href="#">LGC</a></li>
+                <li><a href="#">Moisture</a></li>
+                <li><a href="#">ES</a></li>
+                <li><a href="#">EC</a></li>
+
+              </ul>
+            </div>
           </Tab>
-          <Tab eventKey="ohc" title="OHC">
-            {ohcEntry && <OhcForm ohc={ohcEntry} updateFunc={updateOhcInfo} />}
-          </Tab>
-          <Tab eventKey="dsg" title="DSG">
-            {dsgEntry && <DsgForm dsg={dsgEntry} updateFunc={updateDsgInfo} />}
-          </Tab>
-          <Tab eventKey="fc" title="FC">
-            {fcEntry && <FcForm fc={fcEntry} updateFunc={updateFcInfo} />}
-          </Tab>
-          <Tab eventKey="fs" title="FS">
-            {fsEntry && <FsForm fs={fsEntry} updateFunc={updateFsInfo} />}
-          </Tab>
+          
           <Tab eventKey="density" title="BD">
             {densityEntry && (
               <BulkDensityForm
