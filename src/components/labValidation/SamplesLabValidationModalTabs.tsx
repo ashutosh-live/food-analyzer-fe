@@ -335,19 +335,6 @@ const SamplesLabValidationModalTabs = ({
             </div>
           </Tab>
 
-          {/* <Tab eventKey="density" title="BD">
-            {densityEntry && (
-              <BulkDensityForm
-                bd={densityEntry}
-                updateFunc={updateDensityInfo}
-              />
-            )}
-          </Tab> */}
-          {/* <Tab eventKey="whc" title="WHC"></Tab>
-          <Tab eventKey="lgc" title="LGC"></Tab>
-          <Tab eventKey="moisture" title="Moisture"></Tab>
-          <Tab eventKey="es" title="ES"></Tab>
-          <Tab eventKey="ec" title="EC"></Tab> */}
           <Tab eventKey="inventory" title="Inventory">
             <InventoryForm
               inventory={inventoryEntry}
