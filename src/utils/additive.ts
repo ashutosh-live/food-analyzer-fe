@@ -27,7 +27,7 @@ export const ADDITIVE_ULTRA_TABS: AdditiveTabPaneSettings = [
   },
   {
     ID: 'ultraIngredient',
-    LABELS: ['Ultra Ingredient'],
+    LABELS: ['Ultra Processed'],
     COMPONENT: AdditivePropertiesForm,
     PROPERTIES: ULTRA_INGREDIENT,
   },
@@ -117,7 +117,7 @@ export const ADDITIVE_ALL_TABS: AdditiveTabPaneSettings = [
   },
   {
     ID: 'ultraIngredient',
-    LABELS: ['Ultra Ingredient'],
+    LABELS: ['Ultra Processed'],
     COMPONENT: AdditivePropertiesForm,
     PROPERTIES: ULTRA_INGREDIENT,
   },
