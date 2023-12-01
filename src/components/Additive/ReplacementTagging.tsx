@@ -7,7 +7,7 @@ import {
   ProductCategoryLookUp,
 } from '../../utils/types';
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import {
   getAdditiveReplacementTags,
   getOtherPriorAdditives,
@@ -61,7 +61,6 @@ const ReplacementTagging = ({
 }: ReplacementTaggingProp) => {
   const { productCategoryLookUp, foodCategoryLookUp, otherPriorReplacements } =
     useAppSelector((state) => state.additiveDetail);
-  const [foodCategoryError, setFoodCategoryError] = useState('');
   const dispatch = useAppDispatch();
   const handleAdditiveClick = (rowItem: {
     id: number | string;
@@ -129,6 +128,7 @@ const ReplacementTagging = ({
     setComment(comment);
   };
   const handleLocalDoneModal = () => {
+    handleDoneModal();
     // if (
     //   selectedFoodCategory &&
     //   selectedFoodCategory?.length > 0 &&
@@ -141,36 +141,36 @@ const ReplacementTagging = ({
     //     (selectedFoodCategory && selectedFoodCategory.length == 0)) &&
     //     setFoodCategoryError('Please select the food category');
     // }
-    let erorrExist = 0;
-    const filteredProductArray = [...selectedProductCategory];
-    selectedProductCategory.map((pc, index) => {
-      const updateobj: ProductCategoryLookUp = { ...pc };
-      updateobj['categoryError'] =
-        updateobj.value == '' ? 'Please select the product category' : '';
-      updateobj['statusError'] =
-        updateobj.status == '' ? 'Please select the status' : '';
-      filteredProductArray[index] = updateobj;
-      setSelectedProductCategory(filteredProductArray);
-      if (updateobj.statusError || updateobj.categoryError) {
-        erorrExist = erorrExist + 1;
-      }
-    });
-    const filteredFoodArray = [...selectedFoodCategory];
-    selectedFoodCategory.map((pc, index) => {
-      const updateobj: FoodCategoryLookUp = { ...pc };
-      updateobj['categoryError'] =
-        updateobj.value == '' ? 'Please select the food category' : '';
-      updateobj['statusError'] =
-        updateobj.status == '' ? 'Please select the status' : '';
-      filteredFoodArray[index] = updateobj;
-      setSelectedFoodCategory(filteredFoodArray);
-      if (updateobj.statusError || updateobj.categoryError) {
-        erorrExist = erorrExist + 1;
-      }
-    });
-    if (erorrExist == 0) {
-      handleDoneModal();
-    }
+    // let erorrExist = 0;
+    // const filteredProductArray = [...selectedProductCategory];
+    // selectedProductCategory.map((pc, index) => {
+    //   const updateobj: ProductCategoryLookUp = { ...pc };
+    //   updateobj['categoryError'] =
+    //     updateobj.value == '' ? 'Please select the product category' : '';
+    //   updateobj['statusError'] =
+    //     updateobj.status == '' ? 'Please select the status' : '';
+    //   filteredProductArray[index] = updateobj;
+    //   setSelectedProductCategory(filteredProductArray);
+    //   if (updateobj.statusError || updateobj.categoryError) {
+    //     erorrExist = erorrExist + 1;
+    //   }
+    // });
+    // const filteredFoodArray = [...selectedFoodCategory];
+    // selectedFoodCategory.map((pc, index) => {
+    //   const updateobj: FoodCategoryLookUp = { ...pc };
+    //   updateobj['categoryError'] =
+    //     updateobj.value == '' ? 'Please select the food category' : '';
+    //   updateobj['statusError'] =
+    //     updateobj.status == '' ? 'Please select the status' : '';
+    //   filteredFoodArray[index] = updateobj;
+    //   setSelectedFoodCategory(filteredFoodArray);
+    //   if (updateobj.statusError || updateobj.categoryError) {
+    //     erorrExist = erorrExist + 1;
+    //   }
+    // });
+    // if (erorrExist == 0) {
+    //   handleDoneModal();
+    // }
   };
 
   const handleAddProductCategory = () => {
@@ -267,8 +267,6 @@ const ReplacementTagging = ({
     ]);
   };
   const handleRemoveFoodCategory = (removeFoodCategory: FoodCategoryLookUp) => {
-    console.log(removeFoodCategory.dataId);
-    console.log(selectedFoodCategory);
     const filteredArray = selectedFoodCategory.filter(
       (item) => item.value != removeFoodCategory.value
     );
@@ -299,7 +297,6 @@ const ReplacementTagging = ({
     updateobj['status'] = selectedOption.value;
     filteredArray[index] = updateobj;
     setSelectedFoodCategory(filteredArray);
-    console.log(updateobj);
   };
   const handleFoodCategoryComment = (
     comment: string,
@@ -315,24 +312,6 @@ const ReplacementTagging = ({
     setSelectedFoodCategory(filteredArray);
     console.log(updateobj);
   };
-  // const updatedFoodCategoryLookUp = () => {
-  //   console.log('--->', selectedFoodCategory);
-  //   let fLookUp = foodCategoryLookUp;
-  //   selectedFoodCategory.map((fd) => {
-  //     console.log(fd.value);
-  //     fLookUp = fLookUp.filter((item: LookUp) => item.value != fd.value);
-  //     console.log(fLookUp);
-  //   });
-  //   console.log('fLookUp', fLookUp);
-  //   setLocalFoodCategoryLookUp(fLookUp);
-  // };
-  // const updatedProductCategoryLookUp = () => {
-  //   let pLookUp = productCategoryLookUp;
-  //   selectedProductCategory.map((fd) => {
-  //     pLookUp = pLookUp.filter((item: LookUp) => item.value != fd.value);
-  //   });
-  //   setLocalProductCategoryLookUp(pLookUp);
-  // };
 
   return (
     <>
@@ -391,7 +370,11 @@ const ReplacementTagging = ({
                 <div className="product-title-header">
                   <div className="product-title">
                     Product Category
-                    <Link to="#" className="addBtn" onClick={handleAddProductCategory}>
+                    <Link
+                      to="#"
+                      className="addBtn"
+                      onClick={handleAddProductCategory}
+                    >
                       <span>
                         <ImageLoader
                           className="imgFirst img-fluid"
@@ -403,14 +386,17 @@ const ReplacementTagging = ({
                         />
                       </span>
                     </Link>
-                  </div>                 
+                  </div>
                 </div>
                 <ul className="newCol-Full">
                   {selectedProductCategory &&
                     selectedProductCategory.length > 0 &&
                     selectedProductCategory.map((productCategory, key) => {
                       //for the product categoty picklist
-                      let pLookUp = productCategoryLookUp;
+                      let pLookUp = [
+                        { label: 'Select...', value: '' },
+                        ...productCategoryLookUp,
+                      ];
                       selectedProductCategory.map((fd) => {
                         pLookUp = pLookUp.filter(
                           (item: LookUp) =>
@@ -418,7 +404,6 @@ const ReplacementTagging = ({
                             item.value == productCategory.value
                         );
                       });
-                      console.log(key);
                       return (
                         <li key={key}>
                           {key > 0 && (
@@ -432,10 +417,10 @@ const ReplacementTagging = ({
                               ></button>
                             </div>
                           )}
-                          <div className="main-block"> 
+                          <div className="main-block">
                             <div className="block-1">
                               <label htmlFor="productCategory">
-                                Product Category<span>*</span>
+                                Product Category
                               </label>
                               <Select
                                 name="productCategory"
@@ -457,9 +442,7 @@ const ReplacementTagging = ({
                               </p>
                             </div>
                             <div className="block-1">
-                              <label htmlFor="productCategory">
-                                Status<span>*</span>
-                              </label>
+                              <label htmlFor="productCategory">Status</label>
                               <Select
                                 name="status"
                                 options={PRIOR_REPLACEMENT_STATUS_LIST}
@@ -504,7 +487,11 @@ const ReplacementTagging = ({
                 <div className="product-title-header">
                   <div className="product-title">
                     Food Category
-                    <Link to="#" className="addBtn" onClick={handleAddFoodCategory}>
+                    <Link
+                      to="#"
+                      className="addBtn"
+                      onClick={handleAddFoodCategory}
+                    >
                       <span>
                         <ImageLoader
                           className="imgFirst img-fluid"
@@ -516,14 +503,17 @@ const ReplacementTagging = ({
                         />
                       </span>
                     </Link>
-                  </div>                  
+                  </div>
                 </div>
                 <ul className="newCol-Full">
                   {selectedFoodCategory &&
                     selectedFoodCategory.length > 0 &&
                     selectedFoodCategory.map((foodCategory, key) => {
                       //for the food categoty picklist
-                      let fLookUp = foodCategoryLookUp;
+                      let fLookUp = [
+                        { label: 'Select...', value: '' },
+                        ...foodCategoryLookUp,
+                      ];
                       selectedFoodCategory.map((fd) => {
                         fLookUp = fLookUp.filter(
                           (item: LookUp) =>
@@ -547,7 +537,7 @@ const ReplacementTagging = ({
                           <div className="main-block">
                             <div className="block-1">
                               <label htmlFor="foodCategory">
-                                Food Category<span>*</span>
+                                Food Category
                               </label>
                               <Select
                                 name="foodCategory"
@@ -569,9 +559,7 @@ const ReplacementTagging = ({
                               </p>
                             </div>
                             <div className="block-1">
-                              <label htmlFor="status">
-                                Status<span>*</span>
-                              </label>
+                              <label htmlFor="status">Status</label>
                               <Select
                                 name="status"
                                 options={PRIOR_REPLACEMENT_STATUS_LIST}
