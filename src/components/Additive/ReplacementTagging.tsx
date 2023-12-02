@@ -406,7 +406,7 @@ const ReplacementTagging = ({
                       });
                       return (
                         <li key={key}>
-                          {key > 0 && (
+                          {key >= 0 && (
                             <div className="close-header">
                               <button
                                 type="button"
@@ -523,7 +523,7 @@ const ReplacementTagging = ({
                       });
                       return (
                         <li key={key}>
-                          {key > 0 && (
+                          {key >= 0 && (
                             <div className="close-header">
                               <button
                                 type="button"

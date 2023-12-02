@@ -362,7 +362,7 @@ export const ULTRA_PROCESSED_HEALTH = [
   {
     DbName: 'no_of_prosess_steps',
     ID: 'noOfProsessSteps',
-    Label: '# Of Prosess Steps',
+    Label: '# Of Process Steps',
     Type: 'text',
   },
   {
