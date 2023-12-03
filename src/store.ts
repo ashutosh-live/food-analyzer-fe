@@ -27,6 +27,7 @@ import reportReducer from './slices/report';
 import gene from './slices/gene';
 import animalBasedReducer from './slices/animalBased';
 import ultraProcessedReducer from './slices/ultraProcessed';
+import additiveAssignmentReducer from './slices/additiveAssignment';
 
 const persistConfig = {
   key: 'root',
@@ -49,6 +50,7 @@ const appReducer = combineReducers({
   gene: gene,
   animalBased: animalBasedReducer,
   ultraProcessed: ultraProcessedReducer,
+  additiveAssignment: additiveAssignmentReducer,
 });
 
 const rootReducer = (state: any, action: AnyAction) => {

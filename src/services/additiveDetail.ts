@@ -1,5 +1,4 @@
 import { fetcher } from '.';
-import { ASSIGNMENT_LIMIT } from '../utils/constants';
 import { LookUp, ReplacementData, WorkStatusData } from '../utils/types';
 
 export const getAdditiveDetail = (additiveId: number) =>
