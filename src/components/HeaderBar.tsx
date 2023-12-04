@@ -54,14 +54,14 @@ const HeaderBar = () => {
                   >
                     <Link to="/additives">Additives</Link>
                     <ul className="subDropdown-Menu">
-                       <li
+                      <li
                         className={`list-item ${
-                          location.pathname.includes('/additive-assignment')
+                          location.pathname.includes('/animal-based')
                             ? 'active'
                             : ''
                         }`}
                       >
-                        <Link to="/additive-assignment">Additives Assignment</Link>
+                        <Link to="/animal-based">Animal Based</Link>
                       </li>
                       <li
                         className={`list-item ${
@@ -71,19 +71,17 @@ const HeaderBar = () => {
                         }`}
                       >
                         <Link to="/ultra-processed">Ultra Processed</Link>
-                      </li>                               
+                      </li>
                     </ul>
                   </li>
-                 
-                  
                   <li
                     className={`list-item ${
-                      location.pathname.includes('/animal-based')
+                      location.pathname.includes('/additive-assignment')
                         ? 'active'
                         : ''
                     }`}
                   >
-                    <Link to="/animal-based">Animal Based</Link>
+                    <Link to="/additive-assignment">Additives Assignment</Link>
                   </li>
                   {checkPermission(REPORT_ROUTE_PERMISSION, authRoles) && (
                     <li

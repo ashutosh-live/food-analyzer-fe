@@ -101,7 +101,7 @@ const AdditivesDashboard = () => {
     dispatch(getAdditivesGridData(getGridFilterSelection(val)));
   };
   const handleRowClick = (rowItem: { id: number | string }) => {
-    navigate(`/additives/${rowItem.id}/`);
+    window.open(`/additives/${rowItem.id}/`, '_blank');
   };
 
   const createTaskWithCategory = (formData: AdditiveTaskFormData) => {
