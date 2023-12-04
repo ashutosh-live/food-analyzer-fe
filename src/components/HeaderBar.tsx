@@ -53,26 +53,6 @@ const HeaderBar = () => {
                     }`}
                   >
                     <Link to="/additives">Additives</Link>
-                    <ul className="subDropdown-Menu">
-                      <li
-                        className={`list-item ${
-                          location.pathname.includes('/animal-based')
-                            ? 'active'
-                            : ''
-                        }`}
-                      >
-                        <Link to="/animal-based">Animal Based</Link>
-                      </li>
-                      <li
-                        className={`list-item ${
-                          location.pathname.includes('/ultra-processed')
-                            ? 'active'
-                            : ''
-                        }`}
-                      >
-                        <Link to="/ultra-processed">Ultra Processed</Link>
-                      </li>
-                    </ul>
                   </li>
                   <li
                     className={`list-item ${
@@ -82,6 +62,24 @@ const HeaderBar = () => {
                     }`}
                   >
                     <Link to="/additive-assignment">Additives Assignment</Link>
+                  </li>
+                  <li
+                    className={`list-item ${
+                      location.pathname.includes('/animal-based')
+                        ? 'active'
+                        : ''
+                    }`}
+                  >
+                    <Link to="/animal-based">Animal Based</Link>
+                  </li>
+                  <li
+                    className={`list-item ${
+                      location.pathname.includes('/ultra-processed')
+                        ? 'active'
+                        : ''
+                    }`}
+                  >
+                    <Link to="/ultra-processed">Ultra Processed</Link>
                   </li>
                   {checkPermission(REPORT_ROUTE_PERMISSION, authRoles) && (
                     <li

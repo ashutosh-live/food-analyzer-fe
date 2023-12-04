@@ -827,13 +827,14 @@ export const ADDITIVE_ASSIGNMENT_GRID_SETTINGS: GridSettings = {
       label: '# Of Replacement',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    assignedBy: {
-      label: 'Assigned By',
-      columnType: GRID_COLUMN_TYPE.CUSTOM,
-    },
     assignedTo: {
       label: 'Assigned To',
       columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
+    lastUpdatedBy: {
+      label: 'Assigned By',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+      role: [ROLES.admin, ROLES.supervisor],
     },
   },
   headerKeyList: [
@@ -843,7 +844,7 @@ export const ADDITIVE_ASSIGNMENT_GRID_SETTINGS: GridSettings = {
     'function',
     'assignedTo',
     'workStatus',
-    'assignedBy',
+    'lastUpdatedBy',
     'currentComment',
     'plantReplacement',
   ],
