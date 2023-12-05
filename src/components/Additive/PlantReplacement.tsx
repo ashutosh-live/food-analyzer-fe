@@ -17,12 +17,14 @@ interface PlantReplacementProps {
   additiveId: number;
   functionality: number;
   additivePlantReplacementTagging: number;
+  functionalityName: string;
 }
 
 const PlantReplacement = ({
   additiveId,
   functionality,
   additivePlantReplacementTagging,
+  functionalityName,
 }: PlantReplacementProps) => {
   const dispatch = useAppDispatch();
   const [plantId, setPlantId] = useState(0);
@@ -109,7 +111,8 @@ const PlantReplacement = ({
     setAdditiveSuggestionFilters(updateFilters);
     dispatch(searchPlantsReplacementSuggestion(additiveId, updateFilters));
   };
-
+  console.log(functionalityName);
+  console.log(ADDITIVE_SUGGESION_FILTERS['emulsifier']);
   return (
     <div className="row">
       <div className="additivesContanier plantsParts-container">
@@ -171,19 +174,21 @@ const PlantReplacement = ({
         {showFilters && (
           <div className="additive-filter-listing">
             <ul className="filterType">
-              {ADDITIVE_SUGGESION_FILTERS.map((filter, KEY) => {
-                return (
-                  <li key={KEY}>
-                    <label>{filter.label}</label>
-                    <input
-                      type="text"
-                      name={filter.id}
-                      value={additiveSuggestionFilters[filter.id] || ''}
-                      onChange={(e) => handleFilterChange(e)}
-                    />
-                  </li>
-                );
-              })}
+              {ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
+                (filter: any, KEY: any) => {
+                  return (
+                    <li key={KEY}>
+                      <label>{filter.Label}</label>
+                      <input
+                        type="text"
+                        name={filter.ID}
+                        value={additiveSuggestionFilters[filter.ID] || ''}
+                        onChange={(e) => handleFilterChange(e)}
+                      />
+                    </li>
+                  );
+                }
+              )}
             </ul>
           </div>
         )}

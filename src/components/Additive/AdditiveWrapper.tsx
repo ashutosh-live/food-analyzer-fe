@@ -70,9 +70,8 @@ const AdditiveWrapper = () => {
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);
-  const { additiveFunctionality, projectSettings } = useAppSelector(
-    (state) => state.additiveDetail
-  );
+  const { additiveFunctionality, projectSettings, additiveFunctionalityName } =
+    useAppSelector((state) => state.additiveDetail);
   const additivePlantReplacementTagging = projectSettings.filter(
     (obj: any) =>
       obj.flag_name == 'additivePlantReplacementGrouping' && obj.flag_value == 1
@@ -155,6 +154,7 @@ const AdditiveWrapper = () => {
           additiveId={additiveId}
           functionality={additiveFunctionality}
           additivePlantReplacementTagging={additivePlantReplacementTagging}
+          functionalityName={additiveFunctionalityName.toLowerCase()}
         />
       );
     } else if (

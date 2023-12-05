@@ -1,5 +1,5 @@
 export const ADDITIVE_SUGGESION_FILTERS = {
-  ['emulisifier']: [
+  emulsifier: [
     {
       ID: 'boilingPoint',
       Label: 'Emulsion capacity',
@@ -41,7 +41,7 @@ export const ADDITIVE_SUGGESION_FILTERS = {
       Max: -40,
     },
   ],
-  ['stabiliser']: [
+  stabiliser: [
     {
       ID: 'boilingPoint',
       Label: 'Emulsion capacity',
@@ -83,7 +83,7 @@ export const ADDITIVE_SUGGESION_FILTERS = {
       Max: -40,
     },
   ],
-  ['antioxidant']: [
+  antioxidant: [
     {
       ID: 'boilingPoint',
       Label: 'Emulsion capacity',
