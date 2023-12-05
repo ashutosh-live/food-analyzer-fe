@@ -7,11 +7,9 @@ import SearchPlantReplacement from './SearchPlantReplacement';
 import { LookUp } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
 import DataGrid from '../DataGrid';
-import {
-  ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID_SETTINGS,
-  ADDITIVE_SUGGESION_FILTERS,
-} from '../../utils/additive';
+import { ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID_SETTINGS } from '../../utils/additive';
 import { searchPlantsReplacementSuggestion } from '../../slices/additiveDetail';
+import { ADDITIVE_SUGGESION_FILTERS } from '../../utils/additiveFunctionalityMapping';
 
 interface PlantReplacementProps {
   additiveId: number;
@@ -111,8 +109,6 @@ const PlantReplacement = ({
     setAdditiveSuggestionFilters(updateFilters);
     dispatch(searchPlantsReplacementSuggestion(additiveId, updateFilters));
   };
-  console.log(functionalityName);
-  console.log(ADDITIVE_SUGGESION_FILTERS['emulsifier']);
   return (
     <div className="row">
       <div className="additivesContanier plantsParts-container">
@@ -173,6 +169,10 @@ const PlantReplacement = ({
         </div>
         {showFilters && (
           <div className="additive-filter-listing">
+            <div>
+              <input type="range" id="volume" name="volume" min="0" max="11" />
+              <label htmlFor="volume">Volume</label>
+            </div>
             <ul className="filterType">
               {ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
                 (filter: any, KEY: any) => {
