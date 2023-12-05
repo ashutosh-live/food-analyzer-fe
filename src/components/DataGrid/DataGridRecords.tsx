@@ -30,6 +30,7 @@ const DataGridCell = ({
   headerClass,
 }: DataGridCellProps) => {
   const SpecificStory: UserDateCellProps = customColumns[headerItem];
+  console.log(headerClass);
   return (
     <td className={headerClass ? headerClass : ''}>
       {SpecificStory ? (

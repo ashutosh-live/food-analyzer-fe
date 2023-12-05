@@ -717,3 +717,11 @@ export type NutritionalType = {
   vitaminD: number | string;
   vitaminB12: number | string;
 };
+export type AdditiveFunctionalityMapping = {
+  ID: string;
+  Label: string;
+  AbsoluteValue: string;
+  Unit: string;
+  Min: number;
+  Max: number;
+}[];
