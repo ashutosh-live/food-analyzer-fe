@@ -122,3 +122,20 @@ export const assignAdditiveTasks = (taskFormData: AssignAdditiveTask[]) =>
         message: error,
       };
     });
+export const additivesAssignmentGridData = (filters: []) =>
+  fetcher(`/additives/assign-with-categories-list`, {
+    method: 'POST',
+    body: JSON.stringify(filters),
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });

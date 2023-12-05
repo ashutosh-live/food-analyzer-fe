@@ -22,6 +22,7 @@ import ImportedData from './components/ImportedData';
 import Internet from './components/Internet';
 import ReportsDashboard from './components/Reports';
 import GeneDashboard from './components/Gene';
+import AdditiveAssignmentDashboard from './components/Additive/AdditiveAssignmentDashboard';
 
 const App = () => (
   <Routes>
@@ -39,6 +40,10 @@ const App = () => (
           element={<AdditiveWrapper />}
         />
         <Route path="/additives" element={<AdditivesDashboard />} />
+        <Route
+          path="/additive-assignment"
+          element={<AdditiveAssignmentDashboard />}
+        />
         <Route
           path="/ultra-processed"
           element={<UltraProcessedAdditivesDashboard />}

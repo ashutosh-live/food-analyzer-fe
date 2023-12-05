@@ -2863,6 +2863,368 @@
         }
     }
 }
+.header-additiveName-assignment{
+    .table-wrapper {
+        min-height: 280px;
+        @media screen and (max-width:1600px) {
+            min-height: 220px;  
+        }
+        .table-formating { 
+            table-layout: fixed;    
+            display:table;   
+            thead{
+                th{
+                    &:first-child{
+                        text-align:left;  
+                        width:250px;
+                        @media screen and (max-width:1440px){              
+                            width:200px;
+                        }
+                        @media screen and (max-width:1280px){              
+                            width:180px;
+                        }
+                    }
+                    &.plantReplacement{
+                        width: 100px;
+                    } 
+                }
+            }         
+            tbody {
+                td {
+                    &:first-child{
+                        text-align: left;
+                    }
+                    div {                                            
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        padding-right: 15px;                                                
+                    }                    
+                    .checkbox {
+                        padding-right: 0px;
+                    } 
+                    .userSec{
+                        padding-right:0px;
+                        width:160px;                        
+                        @media screen and (max-width:1600px){
+                            width:140px;  
+                        }
+                        @media screen and (max-width:1440px){
+                            width:100px;  
+                        }
+                        @media screen and (max-width:1300px){
+                            width:80px;  
+                        } 
+                        label{
+                            width:90%;
+                            h3{
+                                width:100%;   
+                            }   
+                        }    
+                    }                    
+                    &.header-additiveName{
+                        width:180px;
+                        text-align: left;
+                        @media screen and (max-width:1600px){
+                            width:160px;  
+                        }
+                        @media screen and (max-width:1440px){
+                            width:130px;  
+                        }
+                        @media screen and (max-width:1366px){
+                            width:120px;  
+                        }
+                        @media screen and (max-width:1300px){
+                            width:110px;  
+                        }
+                        div{
+                            width:160px;                                                           
+                            @media screen and (max-width:1600px){
+                                width:140px;  
+                            }
+                            @media screen and (max-width:1440px){
+                                width:110px;  
+                            }
+                            @media screen and (max-width:1366px){
+                                width:100px;  
+                            }
+                            @media screen and (max-width:1300px){
+                                width:90px;  
+                            }
+                        }
+                    } 
+                    &.header-foodCategory{
+                        width:180px;
+                        text-align: left;
+                        @media screen and (max-width:1600px){
+                            width:160px;  
+                        }
+                        @media screen and (max-width:1440px){
+                            width:130px;  
+                        }
+                        @media screen and (max-width:1366px){
+                            width:120px;  
+                        }
+                        @media screen and (max-width:1300px){
+                            width:110px;  
+                        }
+                        div{
+                            width:160px;                                                           
+                            @media screen and (max-width:1600px){
+                                width:140px;  
+                            }
+                            @media screen and (max-width:1440px){
+                                width:110px;  
+                            }
+                            @media screen and (max-width:1366px){
+                                width:100px;  
+                            }
+                            @media screen and (max-width:1300px){
+                                width:90px;  
+                            }
+                        }
+                    } 
+                    &.header-assignedTo{
+                        width:180px;
+                        text-align: left;
+                        @media screen and (max-width:1600px){
+                            width:160px;  
+                        }
+                        @media screen and (max-width:1440px){
+                            width:120px;  
+                        }
+                        @media screen and (max-width:1300px){
+                            width:100px;  
+                        }                        
+                    } 
+                    &.header-lastUpdatedBy{
+                        width:180px;  
+                        @media screen and (max-width:1600px){
+                            width:160px;  
+                        } 
+                        @media screen and (max-width:1440px){
+                            width:120px;  
+                        }    
+                        @media screen and (max-width:1300px){
+                            width:100px;  
+                        }                                          
+                    } 
+                    &.header-currentComment{
+                        width:150px;  
+                        @media screen and (max-width:1680px){
+                            width:130px;  
+                        } 
+                        @media screen and (max-width:1440px){
+                            width:120px;  
+                        }   
+                        @media screen and (max-width:1300px){
+                            width:100px;  
+                        }                  
+                        div{
+                            width:130px;                                                                
+                            @media screen and (max-width:1680px){
+                                width:110px;  
+                            }
+                            @media screen and (max-width:1440px){
+                                width:100px;  
+                            }
+                            @media screen and (max-width:1300px){
+                                width:80px;  
+                            }
+                        }
+                    }
+                    &.header-plantReplacement{
+                        width:90px;                        
+                        div{
+                            width:70px;                                                                
+                        }
+                    }                                                                             
+                }
+            }
+        }
+    }
+}
+.header-enumber-assignment{
+    .table-wrapper {
+        min-height: 280px;
+        @media screen and (max-width:1600px) {
+            min-height: 220px;  
+        }
+        .table-formating { 
+            table-layout: fixed;    
+            display:table;   
+            thead{
+                th{
+                    &:first-child{
+                        text-align:left;  
+                        width:250px;
+                        @media screen and (max-width:1440px){              
+                            width:200px;
+                        }
+                        @media screen and (max-width:1280px){              
+                            width:180px;
+                        }
+                    }
+                    &.plantReplacement{
+                        width: 100px;
+                    } 
+                }
+            }         
+            tbody {
+                td {
+                    &:first-child{
+                        text-align: left;
+                    }
+                    div {                                            
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        padding-right: 15px;                                                
+                    }                    
+                    .checkbox {
+                        padding-right: 0px;
+                    } 
+                    .userSec{
+                        padding-right:0px;
+                        width:160px;                        
+                        @media screen and (max-width:1600px){
+                            width:140px;  
+                        }
+                        @media screen and (max-width:1440px){
+                            width:100px;  
+                        }
+                        @media screen and (max-width:1300px){
+                            width:80px;  
+                        } 
+                        label{
+                            width:90%;
+                            h3{
+                                width:100%;   
+                            }   
+                        }    
+                    }                    
+                    &.header-additiveName{
+                        width:180px;
+                        text-align: left;
+                        @media screen and (max-width:1600px){
+                            width:160px;  
+                        }
+                        @media screen and (max-width:1440px){
+                            width:130px;  
+                        }
+                        @media screen and (max-width:1366px){
+                            width:120px;  
+                        }
+                        @media screen and (max-width:1300px){
+                            width:110px;  
+                        }
+                        div{
+                            width:160px;                                                           
+                            @media screen and (max-width:1600px){
+                                width:140px;  
+                            }
+                            @media screen and (max-width:1440px){
+                                width:110px;  
+                            }
+                            @media screen and (max-width:1366px){
+                                width:100px;  
+                            }
+                            @media screen and (max-width:1300px){
+                                width:90px;  
+                            }
+                        }
+                    } 
+                    &.header-foodCategory{
+                        width:180px;
+                        text-align: left;
+                        @media screen and (max-width:1600px){
+                            width:160px;  
+                        }
+                        @media screen and (max-width:1440px){
+                            width:130px;  
+                        }
+                        @media screen and (max-width:1366px){
+                            width:120px;  
+                        }
+                        @media screen and (max-width:1300px){
+                            width:110px;  
+                        }
+                        div{
+                            width:160px;                                                           
+                            @media screen and (max-width:1600px){
+                                width:140px;  
+                            }
+                            @media screen and (max-width:1440px){
+                                width:110px;  
+                            }
+                            @media screen and (max-width:1366px){
+                                width:100px;  
+                            }
+                            @media screen and (max-width:1300px){
+                                width:90px;  
+                            }
+                        }
+                    } 
+                    &.header-assignedTo{
+                        width:180px;
+                        text-align: left;
+                        @media screen and (max-width:1600px){
+                            width:160px;  
+                        }
+                        @media screen and (max-width:1440px){
+                            width:120px;  
+                        }
+                        @media screen and (max-width:1300px){
+                            width:100px;  
+                        }                        
+                    } 
+                    &.header-lastUpdatedBy{
+                        width:180px;  
+                        @media screen and (max-width:1600px){
+                            width:160px;  
+                        } 
+                        @media screen and (max-width:1440px){
+                            width:120px;  
+                        }    
+                        @media screen and (max-width:1300px){
+                            width:100px;  
+                        }                                          
+                    } 
+                    &.header-currentComment{
+                        width:150px;  
+                        @media screen and (max-width:1680px){
+                            width:130px;  
+                        } 
+                        @media screen and (max-width:1440px){
+                            width:120px;  
+                        }   
+                        @media screen and (max-width:1300px){
+                            width:100px;  
+                        }                  
+                        div{
+                            width:130px;                                                                
+                            @media screen and (max-width:1680px){
+                                width:110px;  
+                            }
+                            @media screen and (max-width:1440px){
+                                width:100px;  
+                            }
+                            @media screen and (max-width:1300px){
+                                width:80px;  
+                            }
+                        }
+                    }
+                    &.header-plantReplacement{
+                        width:90px;                        
+                        div{
+                            width:70px;                                                                
+                        }
+                    }                                                                             
+                }
+            }
+        }
+    }
+}
 .additive-log-dashboard-data-grid{
     .table-wrapper {
         min-height: 280px;
