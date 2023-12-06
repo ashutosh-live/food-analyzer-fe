@@ -168,14 +168,36 @@ const PlantReplacement = ({
           </div>
         </div>
         {showFilters && (
-          <div className="additive-filter-listing">
-            <div>
-              <input type="range" id="volume" name="volume" min="0" max="11" />
-              <label htmlFor="volume">Volume</label>
-            </div>
-            <ul className="filterType">
-              <li>Test</li>
-              {ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
+          <div className="additive-filter-listing MB0"> 
+            <ul className="range-filter">
+              <li>
+                <h3>Beds</h3>
+                <div className="range-Value">
+                  <a className="removeFilter" href="#"><ImageLoader className="imgFirst" name="close-icon-small.png" /></a>
+                  <span className="halfSec">
+                    <input className="minInput" type="text" />
+                    <label>Min</label>
+                  </span>
+                  <span className="halfSec">
+                    <input className="minInput" type="text" />
+                    <label>Max</label>
+                  </span>
+                </div>              
+              </li>
+              <li>
+                <h3>Beds</h3>
+                <div className="range-Value">
+                  <span className="halfSec">
+                    <input className="minInput" type="text" />
+                    <label>Min</label>
+                  </span>
+                  <span className="halfSec">
+                    <input className="minInput" type="text" />
+                    <label>Max</label>
+                  </span>
+                </div>              
+              </li>              
+              {/* {ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
                 (filter: any, KEY: any) => {
                   return (
                     <li key={KEY}>
@@ -189,7 +211,7 @@ const PlantReplacement = ({
                     </li>
                   );
                 }
-              )}
+              )} */}
             </ul>
           </div>
         )}

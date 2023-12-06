@@ -1411,6 +1411,291 @@
             }
         }        
     }
+    &.MB0{
+        margin-bottom:0px;
+    }
+    .range-filter {
+        padding: 0px;
+        width: 100%;
+        margin: 0px;
+        float: left;    
+        li {
+            float: left;
+            width: 100%;
+            width: 15.83%;
+            margin-right:1%;
+            padding:13px 17px 10px; 
+            margin-bottom:30px;
+            border:2px solid #E9E9E9;            
+            position: relative;
+            -moz-border-radius: 8px;
+            -webkit-border-radius: 8px;
+            border-radius: 8px;            
+            &:nth-child(6n){
+                margin-right: 0px;
+            }
+            .removeFilter{
+                position: absolute;
+                top:7px;
+                right: 8px;
+                z-index: 9999;
+                line-height: 7px;
+                display:block;
+                img{
+                    width:8px;
+                }
+            }    
+            h3{
+                position: absolute;
+                font-weight: bold;
+                font-size: 18px;
+                line-height: 21px;
+                color: #6C7789;
+                background: #fff;
+                padding: 0px 8px;
+                top: -11px;
+                left: 9px;
+                z-index: 9999;
+            }
+            .range-Value{
+                width: 100%;
+                margin: 10px 0 0;
+                float: left;
+                .halfSec{
+                    width:48%;
+                    margin-right:4%;
+                    float:left;
+                    &:last-child{
+                        margin-right:0px;
+                    }
+                    input[type="text"] {
+                        font-size: 14px;
+                        font-weight: 600;
+                        height: 36px;
+                        color: #464646;
+                        border-radius: 6px;
+                        -webkit-border-radius: 6px;
+                        -moz-border-radius: 6px;
+                        border: none;
+                        background: #f8f8f8;  
+                        text-align: center;                      
+                    }
+                    label {
+                        color: #6C7789;
+                        font-size: 13px;
+                        font-weight: 600;
+                        letter-spacing: 0;
+                        line-height: 22px;
+                        float: left;
+                        width: 100%;
+                        text-align: center;
+                    }
+                }
+            }           
+                    
+            .css-b62m3t-container {
+                width: 100%;
+            }
+            .css-1s2u09g-control,
+            .css-1pahdxg-control {
+                font-size: 1rem !important;
+                font-weight: 400 !important;
+                border: 2px solid #E9E9E9 !important;
+                height: 48px !important;
+                color: #707070 !important;
+                border-radius: 8px !important;
+                -webkit-border-radius: 8px !important;
+                -moz-border-radius: 8px !important;
+                width: 100% !important;
+                min-height: 48px !important;
+                box-shadow: none !important;
+                -webkit-box-shadow: none !important;
+                -moz-box-shadow: none !important;
+                padding: 0px !important;
+                box-sizing: border-box !important;
+                background-color: #ffffff !important;
+                outline: none !important;
+                max-width: inherit !important;
+                @media screen and (max-width:1600px) {
+                    font-size: 0.85rem !important;
+                }
+                @media screen and (max-width:1440px) {
+                    height: 44px !important;
+                    min-height: 44px !important;
+                    font-size: 0.85rem !important;
+                }
+                @media screen and (max-width:1366px) {
+                    font-size: 0.8rem !important;
+                }
+                @media screen and (max-width:1280px) {
+                    font-size: 0.7.5rem !important;
+                }                   
+            }
+
+            .css-1wy0on6 {
+                margin-right: 3px;
+            }
+
+            .css-1hb7zxy-IndicatorsContainer {
+                margin-right: 3px;
+            }
+
+            .css-tlfecz-indicatorContainer {
+                background: transparent;
+                color: #707070;
+                border-radius: 50%;
+                width: 20px;
+                height: 24px;
+                margin: 0 2px;
+                cursor: pointer;
+                position: relative;
+                padding: 1px;
+            }
+
+            .css-1gtu0rj-indicatorContainer {
+                background: transparent;
+                color: #707070;
+                border-radius: 50%;
+                width: 20px;
+                height: 24px;
+                margin: 0 2px;
+                position: relative;
+                padding: 1px;
+            }
+
+            .css-tj5bde-Svg {
+                display: inline-block;
+                fill: currentColor;
+                line-height: 1;
+                stroke: currentColor;
+                stroke-width: 0;
+                width: 18px;
+                height: 18px;
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+            }
+
+            .css-319lph-ValueContainer {
+                height: 42px !important;
+                padding: 0px 10px 0px 15px !important;
+
+                @media screen and (max-width:1440px) {
+                    height: 38px !important;
+                    padding: 0px 10px !important;
+                }
+            }
+
+            .css-1okebmr-indicatorSeparator {
+                margin-left: 0px !important;
+                width: 1px !important;
+            }
+
+            .css-1f43avz-a11yText-A11yText {
+                margin-left: 0px !important;
+                width: 1px !important;
+            }
+
+            .css-14el2xx-placeholder {
+                margin: 0px !important;
+            }
+
+            .css-6j8wv5-Input {
+                margin: 0 !important;
+                padding-bottom: 0 !important;
+                padding-top: 0 !important;
+                color: #73788E !important;
+            }
+
+            .css-1okebmr-indicatorSeparator {
+                display: none !important;
+            }
+
+            .css-6j8wv5-Input input {
+                color: #73788E !important;
+            }
+
+            .css-qc6sy-singleValue {
+                color: #73788E !important;
+                margin: 0px !important;
+            }
+
+            .css-26l3qy-menu {
+                margin-top: 0px !important;
+                border: 1px solid #E9E9E9 !important;
+                border-radius: 0 0 4px 4px !important;
+                box-shadow: none !important;
+                border-top: none !important;
+            }
+
+            .css-1n7v3ny-option {
+                color: #6EB724 !important;
+                font-size: 16px !important;
+                letter-spacing: 0 !important;
+                line-height: 20px !important;
+                display: block !important;
+                background-color: #fff !important;
+                cursor: pointer !important;
+
+                @media screen and (max-width:1440px) {
+                    font-size: 13px !important;
+                    line-height: 16px !important;
+                    padding: 6px 10px !important;
+                }
+            }
+
+            .css-yt9ioa-option {
+                color: #6C7789 !important;
+                cursor: pointer !important;
+                font-size: 16px !important;
+                letter-spacing: 0 !important;
+                line-height: 20px !important;
+                display: block !important;
+                background-color: #fff !important;
+
+                @media screen and (max-width:1440px) {
+                    font-size: 13px !important;
+                    line-height: 16px !important;
+                    padding: 6px 10px !important;
+                }
+            }
+
+            .css-4ljt47-MenuList {
+                max-height: 300px !important;
+                overflow-y: auto !important;
+                padding-bottom: 0 !important;
+                padding-top: 0 !important;
+            }
+
+            .css-9gakcf-option {
+                background: #7FB541 !important;
+                color: #fff !important;
+            }
+
+            
+
+            select {
+                width: 100%;
+                font-size: 1rem;
+                font-weight: 400;
+                color: #707070;
+                height: 48px;
+                border-radius: 8px;
+                -webkit-border-radius: 8px;
+                -moz-border-radius: 8px;
+            }
+
+            .filterDropdown {
+                top: 72px;
+
+                li {
+                    margin-right: 0px;
+                    width: 100%;
+                }
+            }
+        }        
+    }
 }
 .addPlant-block{    
     float:left;
