@@ -169,12 +169,8 @@ const PlantReplacement = ({
         </div>
         {showFilters && (
           <div className="additive-filter-listing">
-            <div>
-              <input type="range" id="volume" name="volume" min="0" max="11" />
-              <label htmlFor="volume">Volume</label>
-            </div>
             <ul className="filterType">
-              {ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
+              {/* {ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
                 (filter: any, KEY: any) => {
                   return (
                     <li key={KEY}>
@@ -188,7 +184,7 @@ const PlantReplacement = ({
                     </li>
                   );
                 }
-              )}
+              )} */}
             </ul>
           </div>
         )}
