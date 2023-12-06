@@ -174,6 +174,7 @@ const PlantReplacement = ({
               <label htmlFor="volume">Volume</label>
             </div>
             <ul className="filterType">
+              <li>Test</li>
               {ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
                 (filter: any, KEY: any) => {
                   return (
