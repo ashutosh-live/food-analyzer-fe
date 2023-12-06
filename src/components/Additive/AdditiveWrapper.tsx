@@ -3,7 +3,6 @@ import { useAppDispatch, useAppSelector } from '../../hooks';
 import { useEffect, useState } from 'react';
 
 import {
-  getReplacementGridData,
   getTabPropsValues,
   getLanguagesLookUp,
   getProductCategoriesLookUp,

@@ -4,12 +4,17 @@ import { debounce } from 'underscore';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { getPlantReplacementSuggestions } from '../../services/additiveDetail';
 import SearchPlantReplacement from './SearchPlantReplacement';
-import { LookUp } from '../../utils/types';
+import {
+  AdditiveFunctionalityField,
+  AdditiveSuggestionFilters,
+  LookUp,
+} from '../../utils/types';
 import ImageLoader from '../ImageLoader';
 import DataGrid from '../DataGrid';
 import { ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID_SETTINGS } from '../../utils/additive';
 import { searchPlantsReplacementSuggestion } from '../../slices/additiveDetail';
 import { ADDITIVE_SUGGESION_FILTERS } from '../../utils/additiveFunctionalityMapping';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
 
 interface PlantReplacementProps {
   additiveId: number;
@@ -34,13 +39,42 @@ const PlantReplacement = ({
     (state) => state.additiveDetail
   );
   const [showFilters, setShowFilters] = useState(false);
-  const [additiveSuggestionFilters, setAdditiveSuggestionFilters] = useState(
-    []
-  );
+  const [additiveSuggestionFilters, setAdditiveSuggestionFilters] =
+    useState<AdditiveSuggestionFilters>();
   useEffect(() => {
-    dispatch(searchPlantsReplacementSuggestion(additiveId, {}));
+    let updateFilters = additiveSuggestionFilters;
+    ADDITIVE_SUGGESION_FILTERS[functionalityName] &&
+      ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
+        (filter: AdditiveFunctionalityField) => {
+          updateFilters = {
+            ...updateFilters,
+            [filter.ID]: {
+              min: +filter.Min,
+              max: +filter.Max,
+            },
+          };
+        }
+      );
+    setAdditiveSuggestionFilters(updateFilters);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    (async () => {
+      dispatch(showOverlay());
+      dispatch(
+        searchPlantsReplacementSuggestion(
+          additiveId,
+          additiveSuggestionFilters,
+          () => dispatch(hideOverlay())
+        )
+      );
+      //dispatch(hideOverlay());
+    })();
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);
+
   const handleFilterToggle = () => {
     setShowFilters(!showFilters);
   };
@@ -99,15 +133,33 @@ const PlantReplacement = ({
   };
 
   const handleFilterChange = (
-    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    field: string
   ) => {
     const e = event.currentTarget;
+    const fieldObj = additiveSuggestionFilters && {
+      ...additiveSuggestionFilters[field],
+      [e.name]: +e.value,
+    };
     const updateFilters = {
       ...additiveSuggestionFilters,
-      [e.name]: e.value,
+      [field]: fieldObj,
     };
     setAdditiveSuggestionFilters(updateFilters);
-    dispatch(searchPlantsReplacementSuggestion(additiveId, updateFilters));
+  };
+
+  const searchPlantsReplacementSuggestions = () => {
+    (async () => {
+      dispatch(showOverlay());
+      dispatch(
+        searchPlantsReplacementSuggestion(
+          additiveId,
+          additiveSuggestionFilters,
+          () => dispatch(hideOverlay())
+        )
+      );
+      //dispatch(hideOverlay());
+    })();
   };
   return (
     <div className="row">
@@ -153,50 +205,69 @@ const PlantReplacement = ({
                 />
               </button>
             </div>
-            <div className="filterBtn">
-              <button id="filterToggle" onClick={handleFilterToggle}>
-                <span>
-                  <ImageLoader className="imgFirst" name="Filter.svg" />
-                  <ImageLoader className="imghover" name="Filter-green.svg" />
-                </span>
-                <label htmlFor="fileters">Filters</label>
-              </button>
-            </div>
+            {ADDITIVE_SUGGESION_FILTERS[functionalityName] && (
+              <div className="filterBtn">
+                <button id="filterToggle" onClick={handleFilterToggle}>
+                  <span>
+                    <ImageLoader className="imgFirst" name="Filter.svg" />
+                    <ImageLoader className="imghover" name="Filter-green.svg" />
+                  </span>
+                  <label htmlFor="fileters">Filters</label>
+                </button>
+              </div>
+            )}
+
             {/* <div className="totalResults">
               <span>136112 Results</span>
             </div> */}
           </div>
         </div>
         {showFilters && (
-          <div className="additive-filter-listing MB0"> 
+          <div className="additive-filter-listing MB0">
             <ul className="range-filter">
-              <li>
-                <h3>Beds</h3>
-                <div className="range-Value">
-                  <a className="removeFilter" href="#"><ImageLoader className="imgFirst" name="close-icon-small.png" /></a>
-                  <span className="halfSec">
-                    <label>Min</label>
-                    <input className="minInput" type="text" />                    
-                  </span>
-                  <span className="halfSec">
-                    <label>Max</label>
-                    <input className="minInput" type="text" />
-                  </span>
-                </div>              
-              </li>
-              <li>
-                <h3>Beds</h3>
-                <div className="range-Value">
-                  <span className="halfSec">
-                    <label>Min</label>
-                    <input className="minInput" type="text" />                    
-                  </span>
-                  <span className="halfSec">
-                    <label>Max</label>
-                    <input className="minInput" type="text" />                    
-                  </span>
-                </div>              
-              </li>              
+              {ADDITIVE_SUGGESION_FILTERS[functionalityName] &&
+                ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
+                  (filter: any, KEY: any) => {
+                    return (
+                      <li key={KEY}>
+                        <h3>{filter.Label}</h3>
+                        <div className="range-Value">
+                          <span className="halfSec">
+                            <label htmlFor="min">Min</label>
+                            <input
+                              className="minInput"
+                              type="number"
+                              name="min"
+                              value={
+                                additiveSuggestionFilters[filter.ID]['min']
+                              }
+                              onChange={(e) => handleFilterChange(e, filter.ID)}
+                              onBlur={() =>
+                                searchPlantsReplacementSuggestions()
+                              }
+                            />
+                          </span>
+                          <span className="halfSec">
+                            <label htmlFor="max">Max</label>
+                            <input
+                              className="minInput"
+                              type="number"
+                              name="max"
+                              value={
+                                additiveSuggestionFilters[filter.ID]['max']
+                              }
+                              onChange={(e) => handleFilterChange(e, filter.ID)}
+                              onBlur={() =>
+                                searchPlantsReplacementSuggestions()
+                              }
+                            />
+                          </span>
+                        </div>
+                      </li>
+                    );
+                  }
+                )}
+
               {/* {ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
                 (filter: any, KEY: any) => {
                   return (
