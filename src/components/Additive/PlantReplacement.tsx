@@ -175,12 +175,12 @@ const PlantReplacement = ({
                 <div className="range-Value">
                   <a className="removeFilter" href="#"><ImageLoader className="imgFirst" name="close-icon-small.png" /></a>
                   <span className="halfSec">
-                    <input className="minInput" type="text" />
                     <label>Min</label>
+                    <input className="minInput" type="text" />                    
                   </span>
                   <span className="halfSec">
-                    <input className="minInput" type="text" />
                     <label>Max</label>
+                    <input className="minInput" type="text" />
                   </span>
                 </div>              
               </li>
@@ -188,12 +188,12 @@ const PlantReplacement = ({
                 <h3>Beds</h3>
                 <div className="range-Value">
                   <span className="halfSec">
-                    <input className="minInput" type="text" />
                     <label>Min</label>
+                    <input className="minInput" type="text" />                    
                   </span>
                   <span className="halfSec">
-                    <input className="minInput" type="text" />
                     <label>Max</label>
+                    <input className="minInput" type="text" />                    
                   </span>
                 </div>              
               </li>              
