@@ -726,13 +726,13 @@ export type AdditiveFunctionalityField = {
   Label: string;
   AbsoluteValue: string;
   Unit: string;
-  Min: number;
-  Max: number;
+  Min: string;
+  Max: string;
 };
 export type AdditiveSuggestionFilters = Record<
   string,
   {
-    min: number;
-    max: number;
+    min: string;
+    max: string;
   }
 >;

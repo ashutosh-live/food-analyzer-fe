@@ -15,6 +15,8 @@ import { ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID_SETTINGS } from '../../utils/addi
 import { searchPlantsReplacementSuggestion } from '../../slices/additiveDetail';
 import { ADDITIVE_SUGGESION_FILTERS } from '../../utils/additiveFunctionalityMapping';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
+import { validateProperty } from '../../utils/validation';
+import { toastNotifyError } from '../../slices/toast';
 
 interface PlantReplacementProps {
   additiveId: number;
@@ -40,7 +42,7 @@ const PlantReplacement = ({
   );
   const [showFilters, setShowFilters] = useState(false);
   const [additiveSuggestionFilters, setAdditiveSuggestionFilters] =
-    useState<AdditiveSuggestionFilters>();
+    useState<AdditiveSuggestionFilters>([]);
   useEffect(() => {
     let updateFilters = additiveSuggestionFilters;
     ADDITIVE_SUGGESION_FILTERS[functionalityName] &&
@@ -49,8 +51,8 @@ const PlantReplacement = ({
           updateFilters = {
             ...updateFilters,
             [filter.ID]: {
-              min: +filter.Min,
-              max: +filter.Max,
+              min: filter.Min,
+              max: filter.Max,
             },
           };
         }
@@ -69,9 +71,8 @@ const PlantReplacement = ({
           () => dispatch(hideOverlay())
         )
       );
-      //dispatch(hideOverlay());
+      dispatch(hideOverlay());
     })();
-
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);
 
@@ -104,23 +105,6 @@ const PlantReplacement = ({
     getPlantReplacementSuggestions(inputValue, functionalityId).then(
       (response) => response.data
     );
-  // const formatOptionLabel = ({
-  //   label,
-  //   scientificName,
-  // }: {
-  //   value: string;
-  //   label: string;
-  //   scientificName: string;
-  // }) => (
-  //   <div className="css-searchText">
-  //     <div className="label-option">{label}</div>
-  //     {scientificName && (
-  //       <div className="css-scientificName-option">
-  //         Sciencetific Name - ({scientificName})
-  //       </div>
-  //     )}
-  //   </div>
-  // );
 
   const handleSuggestionClick = (rowItem: {
     id: number | string;
@@ -137,29 +121,42 @@ const PlantReplacement = ({
     field: string
   ) => {
     const e = event.currentTarget;
-    const fieldObj = additiveSuggestionFilters && {
-      ...additiveSuggestionFilters[field],
-      [e.name]: +e.value,
-    };
-    const updateFilters = {
-      ...additiveSuggestionFilters,
-      [field]: fieldObj,
-    };
-    setAdditiveSuggestionFilters(updateFilters);
+    //validation to check the numeric field
+    const fieldValidate = validateProperty(e.value, 'decimalNegativePositive');
+    //
+    if (fieldValidate) {
+      const fieldObj = additiveSuggestionFilters && {
+        ...additiveSuggestionFilters[field],
+        [e.name]: e.value,
+      };
+      const updateFilters = {
+        ...additiveSuggestionFilters,
+        [field]: fieldObj,
+      };
+      setAdditiveSuggestionFilters(updateFilters);
+    }
   };
 
-  const searchPlantsReplacementSuggestions = () => {
-    (async () => {
-      dispatch(showOverlay());
-      dispatch(
-        searchPlantsReplacementSuggestion(
-          additiveId,
-          additiveSuggestionFilters,
-          () => dispatch(hideOverlay())
-        )
-      );
-      //dispatch(hideOverlay());
-    })();
+  const searchPlantsReplacementSuggestions = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const e = event.currentTarget;
+    const fieldValidate = validateProperty(e.value, 'decimalNegativePositive');
+    if (fieldValidate) {
+      (async () => {
+        dispatch(showOverlay());
+        dispatch(
+          searchPlantsReplacementSuggestion(
+            additiveId,
+            additiveSuggestionFilters,
+            () => dispatch(hideOverlay())
+          )
+        );
+        dispatch(hideOverlay());
+      })();
+    } else {
+      dispatch(toastNotifyError('Please enter the numeric or decimal digit'));
+    }
   };
   return (
     <div className="row">
@@ -236,14 +233,14 @@ const PlantReplacement = ({
                             <label htmlFor="min">Min</label>
                             <input
                               className="minInput"
-                              type="number"
+                              type="text"
                               name="min"
                               value={
                                 additiveSuggestionFilters[filter.ID]['min']
                               }
                               onChange={(e) => handleFilterChange(e, filter.ID)}
-                              onBlur={() =>
-                                searchPlantsReplacementSuggestions()
+                              onBlur={(e) =>
+                                searchPlantsReplacementSuggestions(e)
                               }
                             />
                           </span>
@@ -251,14 +248,14 @@ const PlantReplacement = ({
                             <label htmlFor="max">Max</label>
                             <input
                               className="minInput"
-                              type="number"
+                              type="text"
                               name="max"
                               value={
                                 additiveSuggestionFilters[filter.ID]['max']
                               }
                               onChange={(e) => handleFilterChange(e, filter.ID)}
-                              onBlur={() =>
-                                searchPlantsReplacementSuggestions()
+                              onBlur={(e) =>
+                                searchPlantsReplacementSuggestions(e)
                               }
                             />
                           </span>
