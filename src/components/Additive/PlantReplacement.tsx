@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import AsyncSelect from 'react-select/async';
-import { debounce } from 'underscore';
+import { debounce, filter } from 'underscore';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { getPlantReplacementSuggestions } from '../../services/additiveDetail';
 import SearchPlantReplacement from './SearchPlantReplacement';
@@ -138,22 +138,36 @@ const PlantReplacement = ({
   };
 
   const searchPlantsReplacementSuggestions = (
-    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    field: string
   ) => {
     const e = event.currentTarget;
     const fieldValidate = validateProperty(e.value, 'decimalNegativePositive');
+    const minValue =
+      additiveSuggestionFilters[field]['min'] != ''
+        ? +additiveSuggestionFilters[field]['min']
+        : '';
     if (fieldValidate) {
-      (async () => {
-        dispatch(showOverlay());
-        dispatch(
-          searchPlantsReplacementSuggestion(
-            additiveId,
-            additiveSuggestionFilters,
-            () => dispatch(hideOverlay())
-          )
-        );
-        dispatch(hideOverlay());
-      })();
+      const maxValue = +additiveSuggestionFilters[field]['max'];
+      if (
+        (minValue != '' && minValue <= maxValue) ||
+        minValue == '' ||
+        additiveSuggestionFilters[field]['max'] == ''
+      ) {
+        (async () => {
+          dispatch(showOverlay());
+          dispatch(
+            searchPlantsReplacementSuggestion(
+              additiveId,
+              additiveSuggestionFilters,
+              () => dispatch(hideOverlay())
+            )
+          );
+          dispatch(hideOverlay());
+        })();
+      } else {
+        dispatch(toastNotifyError('Min should be lesser than Max'));
+      }
     } else {
       dispatch(toastNotifyError('Please enter the numeric or decimal digit'));
     }
@@ -227,7 +241,9 @@ const PlantReplacement = ({
                   (filter: any, KEY: any) => {
                     return (
                       <li key={KEY}>
-                        <h3>{filter.Label}</h3>
+                        <h3>
+                          {filter.Label} ({filter.Unit})
+                        </h3>
                         <div className="range-Value">
                           <span className="halfSec">
                             <label htmlFor="min">Min</label>
@@ -240,7 +256,7 @@ const PlantReplacement = ({
                               }
                               onChange={(e) => handleFilterChange(e, filter.ID)}
                               onBlur={(e) =>
-                                searchPlantsReplacementSuggestions(e)
+                                searchPlantsReplacementSuggestions(e, filter.ID)
                               }
                             />
                           </span>
@@ -255,7 +271,7 @@ const PlantReplacement = ({
                               }
                               onChange={(e) => handleFilterChange(e, filter.ID)}
                               onBlur={(e) =>
-                                searchPlantsReplacementSuggestions(e)
+                                searchPlantsReplacementSuggestions(e, filter.ID)
                               }
                             />
                           </span>
