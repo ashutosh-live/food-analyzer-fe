@@ -1254,6 +1254,11 @@
 
                     &:first-child {
                         text-align: center;
+                    }
+                    &.header-additiveName-assignment{
+                        &:first-child {
+                            text-align:left;
+                        }
                     }                    
                     &.errorDanger{
                         position:relative;
@@ -2706,6 +2711,19 @@
                     &.plantReplacement{
                         width: 100px;
                     } 
+                    &.header-additiveName-assignment{
+                        text-align:left;
+                        width:250px;
+                        @media screen and (max-width:1440px){              
+                            width:200px;
+                        }
+                        @media screen and (max-width:1280px){              
+                            width:180px;
+                        }
+                    }
+                    &.header-enumber-assignment{                        
+                        width:100px;                        
+                    }
                 }
             }         
             tbody {

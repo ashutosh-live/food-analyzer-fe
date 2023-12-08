@@ -691,7 +691,7 @@ export const OTHER_PRIOR_ADDITIVES: GridSettings = {
     comment: {
       label: 'Comment',
       columnType: GRID_COLUMN_TYPE.TEXT,
-    },    
+    },
     status: {
       label: 'Status',
       columnType: GRID_COLUMN_TYPE.TEXT,
@@ -704,5 +704,149 @@ export const OTHER_PRIOR_ADDITIVES: GridSettings = {
     'formName',
     'comment',
     'status',
+  ],
+};
+// Additive Assignment DashboardSettings
+export const ADDITIVE_ASSIGNMENT_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'additive-assignment-dashboard-data-grid',
+  dataGridClass: 'additive-dashboard-data-grid-admin',
+  limit: LIMIT,
+  stylesMap: {
+    workStatus_completed: 'btn-complete',
+    workStatus_researchpending: 'research-pending',
+    workStatus_unassigned: 'btn-unassigned',
+    workStatus_researchcompleted: 'btn-complete',
+    workStatus_qualityreviewpending: 'btn-pending',
+    workStatus_qualityreviewcompleted: 'btn-complete',
+    workStatus_supervisorreviewpending: 'btn-pending',
+    workStatus_supervisorreviewcompleted: 'btn-complete',
+    workStatus_reworkpending: 'btn-rework-pending',
+    header_additiveName: 'header-additiveName-assignment',
+    header_enumber: 'header-enumber-assignment',
+    header_foodCategory: 'header-foodCategory',
+    header_assignedTo: 'header-assignedTo',
+    header_assignedBy: 'header-assignedBy',
+    header_currentComment: 'header-currentComment',
+    header_plantReplacement: 'header-plantReplacement',
+    plantReplacement: 'plantReplacement',
+  },
+  rowSelectSettingList: [
+    {
+      id: 'status',
+      label: 'Change Status',
+      type: GRID_FILTER_TYPE.SELECT,
+      iconMap: { unSelected: 'status.svg', selected: 'status-green.svg' },
+    },
+    {
+      id: 'assignedTo',
+      label: 'Assigned To',
+      type: GRID_FILTER_TYPE.SELECT,
+      iconMap: {
+        unSelected: 'assigned-to.svg',
+        selected: 'assigned-to-green.svg',
+      },
+    },
+    {
+      id: 'assignedBy',
+      label: 'Assigned By',
+      type: GRID_FILTER_TYPE.SELECT,
+      iconMap: {
+        unSelected: 'assigned-by.svg',
+        selected: 'assigned-by-green.svg',
+      },
+    },
+    {
+      id: 'comment',
+      label: 'Comment',
+      type: GRID_FILTER_TYPE.TEXT,
+      iconMap: { unSelected: 'comment.svg', selected: 'comment-green.svg' },
+    },
+  ],
+  filterList: [
+    {
+      id: 'additiveName',
+      label: 'Additive Name',
+      type: GRID_FILTER_TYPE.SEARCH,
+    },
+    {
+      id: 'enumber',
+      label: 'Enumber',
+      type: GRID_FILTER_TYPE.SEARCH,
+    },
+    {
+      id: 'workStatus',
+      label: 'Status',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'function',
+      label: 'Functionality',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'foodCategory',
+      label: 'Food Category',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'assignedTo',
+      label: 'Assigned To',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+    {
+      id: 'assignedBy',
+      label: 'Assigned By',
+      type: GRID_FILTER_TYPE.SELECT,
+    },
+  ],
+  gridHeaderMap: {
+    additiveName: {
+      label: 'Additive Name',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    enumber: {
+      label: 'Enumber',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    foodCategory: {
+      label: 'Food Category',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    function: {
+      label: 'Functionality',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    workStatus: {
+      label: 'Status',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    currentComment: {
+      label: 'Current Comment',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plantReplacement: {
+      label: '# Of Replacement',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    assignedTo: {
+      label: 'Assigned To',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+    },
+    lastUpdatedBy: {
+      label: 'Assigned By',
+      columnType: GRID_COLUMN_TYPE.CUSTOM,
+      role: [ROLES.admin, ROLES.supervisor],
+    },
+  },
+  headerKeyList: [
+    'additiveName',
+    'enumber',
+    'foodCategory',
+    'function',
+    'assignedTo',
+    'workStatus',
+    'lastUpdatedBy',
+    'currentComment',
+    'plantReplacement',
   ],
 };
