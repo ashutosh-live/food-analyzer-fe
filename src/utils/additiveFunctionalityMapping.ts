@@ -3,15 +3,15 @@ import { AdditiveFunctionalityMapping } from './types';
 export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
   emulsifier: [
     {
-      ID: 'emulsion_ability',
+      ID: 'emulsionAbility',
       Label: 'Emulsion ability',
       AbsoluteValue: 'max',
       Unit: '%',
-      Min: '',
-      Max: '',
+      Min: '40',
+      Max: '70',  
     },
     {
-      ID: 'emulsion_stability',
+      ID: 'emulsionStability',
       Label: 'Emulsion stability',
       AbsoluteValue: 'max',
       Unit: '%',
@@ -19,7 +19,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '90',
     },
     {
-      ID: 'ph_maximum_concentration',
+      ID: 'phMaximumConcentration',
       Label: 'pH',
       AbsoluteValue: 'Within Range',
       Unit: '-',
@@ -35,33 +35,33 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '18',
     },
     {
-      ID: 'melting_freezing_point',
+      ID: 'meltingFreezingPoint',
       Label: 'Melting Freezing Point',
       AbsoluteValue: 'Within Range',
       Unit: 'Degree C',
-      Min: '-25',
-      Max: '-40',
+      Min: '-40',
+      Max: '-25',
     },
     {
-      ID: 'zeta_potential',
+      ID: 'zetaPotential',
       Label: 'Zeta Potential',
       AbsoluteValue: 'Within Range',
       Unit: 'mV',
-      Min: '-12',
-      Max: '-50',
+      Min: '-50',
+      Max: '-12',
     },
   ],
   stabiliser: [
     {
-      ID: 'emulsion_stability',
+      ID: 'emulsionStability',
       Label: 'Emulsion stability',
       AbsoluteValue: 'max',
       Unit: 'Degree C',
       Min: '40',
-      Max: '70',
+      Max: '90',
     },
     {
-      ID: 'water_holding_capacity',
+      ID: 'waterHoldingCapacity',
       Label: 'Water Holding Capacity',
       AbsoluteValue: 'Within Range',
       Unit: '',
@@ -69,15 +69,15 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '1024',
     },
     {
-      ID: 'melting_freezing_point',
+      ID: 'meltingFreezingPoint',
       Label: 'Melting Freezing Point',
       AbsoluteValue: 'Within Range',
       Unit: '',
-      Min: '-25',
-      Max: '-40',
+      Min: '-40',
+      Max: '-25',
     },
     {
-      ID: 'ph_maximum_concentration',
+      ID: 'phMaximumConcentration',
       Label: 'pH',
       AbsoluteValue: 'Within Range',
       Unit: '',
@@ -87,15 +87,15 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
   ],
   antioxidant: [
     {
-      ID: 'melting_freezing_point',
+      ID: 'meltingFreezingPoint',
       Label: 'Melting Freezing Point',
       AbsoluteValue: 'Within Range',
       Unit: 'Degree C',
-      Min: '-25',
-      Max: '-40',
+      Min: '-40',
+      Max: '-25',
     },
     {
-      ID: 'ph_maximum_concentration',
+      ID: 'phMaximumConcentration',
       Label: 'pH',
       AbsoluteValue: 'Within Range',
       Unit: '',
@@ -103,7 +103,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '7',
     },
     {
-      ID: 'antioxidant_acitivity',
+      ID: 'antioxidantAcitivity',
       Label: 'Antioxidant Acitivity',
       AbsoluteValue: 'max',
       Unit: '',
@@ -113,7 +113,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
   ],
   acidityRegulator: [
     {
-      ID: 'titrable_acidity',
+      ID: 'titrableAcidity',
       Label: 'Titrable acidity',
       AbsoluteValue: 'Within Range',
       Unit: '',
@@ -121,15 +121,15 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '5.5',
     },
     {
-      ID: 'melting_freezing_point',
+      ID: 'meltingFreezingPoint',
       Label: 'Melting Freezing Point',
       AbsoluteValue: 'Within Range',
       Unit: '',
-      Min: '-25',
-      Max: '-40',
+      Min: '-40',
+      Max: '-25',
     },
     {
-      ID: 'ph_maximum_concentration',
+      ID: 'phMaximumConcentration',
       Label: 'pH',
       AbsoluteValue: 'Within Range',
       Unit: '',
@@ -147,15 +147,15 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '400',
     },
     {
-      ID: 'melting_freezing_point',
+      ID: 'meltingFreezingPoint',
       Label: 'Melting Freezing Point',
       AbsoluteValue: 'Within Range',
       Unit: 'Degree C',
-      Min: '-25',
-      Max: '-40',
+      Min: '-40',
+      Max: '-25',
     },
     {
-      ID: 'water_holding_capacity',
+      ID: 'waterHoldingCapacity',
       Label: 'Water Holding Capacity',
       AbsoluteValue: 'Within Range',
       Unit: '%',
@@ -163,7 +163,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '1024',
     },
     {
-      ID: 'oil_holding_capacity',
+      ID: 'oilHoldingCapacity',
       Label: 'Oil Holding Capacity (%)',
       AbsoluteValue: 'Within Range',
       Unit: '%',
@@ -181,7 +181,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '2',
     },
     {
-      ID: 'water_holding_capacity',
+      ID: 'waterHoldingCapacity',
       Label: 'Water Holding Capacity',
       AbsoluteValue: 'Within Range',
       Unit: '%',
@@ -189,15 +189,15 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '495',
     },
     {
-      ID: 'melting_freezing_point',
+      ID: 'meltingFreezingPoint',
       Label: 'Melting Freezing Point',
       AbsoluteValue: 'Within Range',
       Unit: 'Degree C',
-      Min: '-25',
-      Max: '-40',
+      Min: '-40',
+      Max: '-25',
     },
     {
-      ID: 'oil_holding_capacity',
+      ID: 'oilHoldingCapacity',
       Label: 'Oil Holding Capacity (%)',
       AbsoluteValue: 'Within Range',
       Unit: '%',
@@ -207,7 +207,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
   ],
   sweetener: [
     {
-      ID: 'relative_sweetness',
+      ID: 'relativeSweetness',
       Label: 'Relative Sweetness',
       AbsoluteValue: 'max',
       Unit: 'DE',
@@ -215,7 +215,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '173',
     },
     {
-      ID: 'glycemic_index',
+      ID: 'glycemicIndex',
       Label: 'Glycemic Index',
       AbsoluteValue: 'min',
       Unit: '',
@@ -223,15 +223,15 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '69',
     },
     {
-      ID: 'melting_freezing_point',
+      ID: 'meltingFreezingPoint',
       Label: 'Melting Freezing Point',
       AbsoluteValue: 'Within Range',
       Unit: 'Degree C',
-      Min: '-25',
-      Max: '-40',
+      Min: '-40',
+      Max: '-25',
     },
     {
-      ID: 'ph_maximum_concentration',
+      ID: 'phMaximumConcentration',
       Label: 'pH',
       AbsoluteValue: 'Within Range',
       Unit: '',
@@ -239,9 +239,19 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '7',
     },
   ],
+  // humectant: [
+  //   {
+  //     ID: 'phMaximumConcentration',
+  //     Label: 'pH',
+  //     AbsoluteValue: 'Within Range',
+  //     Unit: '',
+  //     Min: '3.5',
+  //     Max: '7',
+  //   },
+  // ],
   color: [
     {
-      ID: 'ph_maximum_concentration',
+      ID: 'phMaximumConcentration',
       Label: 'pH',
       AbsoluteValue: 'Within Range',
       Unit: '',
@@ -251,7 +261,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
   ],
   preservative: [
     {
-      ID: 'mic_mlc_microbial',
+      ID: 'micMlcMicrobial',
       Label: 'Mic Mlc Microbial',
       AbsoluteValue: 'max',
       Unit: '',
@@ -261,7 +271,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
   ],
   bleachingAgent: [
     {
-      ID: 'ph_maximum_concentration',
+      ID: 'phMaximumConcentration',
       Label: 'pH',
       AbsoluteValue: 'Within Range',
       Unit: '',
@@ -271,7 +281,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
   ],
   firmingAgent: [
     {
-      ID: 'ph_maximum_concentration',
+      ID: 'phMaximumConcentration',
       Label: 'pH',
       AbsoluteValue: 'Within Range',
       Unit: '',
@@ -281,7 +291,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
   ],
   gellingAgent: [
     {
-      ID: 'least_gelation_concentration',
+      ID: 'leastGelationConcentration',
       Label: 'Least Gelation Concentration',
       AbsoluteValue: 'Within Range',
       Unit: '',
