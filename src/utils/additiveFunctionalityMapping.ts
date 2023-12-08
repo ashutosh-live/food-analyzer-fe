@@ -51,7 +51,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '-12',
     },
   ],
-  stabiliser: [
+  stabilizer: [
     {
       ID: 'emulsionStability',
       Label: 'Emulsion stability',
