@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { useEffect, useState } from 'react';
-
+import _ from 'lodash';
 import {
   getTabPropsValues,
   getLanguagesLookUp,
@@ -153,7 +153,9 @@ const AdditiveWrapper = () => {
           additiveId={additiveId}
           functionality={additiveFunctionality}
           additivePlantReplacementTagging={additivePlantReplacementTagging}
-          functionalityName={additiveFunctionalityName.toLowerCase()}
+          functionalityName={_.camelCase(
+            additiveFunctionalityName.toLowerCase()
+          )}
         />
       );
     } else if (
