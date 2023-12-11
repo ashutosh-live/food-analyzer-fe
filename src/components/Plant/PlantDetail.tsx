@@ -7,7 +7,6 @@ import {
   savePlantImages,
   setDefaultPlantImage,
   deletePlantImage,
-  getPlantData,
 } from '../../slices/plantDetail';
 
 import ImageLoader from '../ImageLoader';

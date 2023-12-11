@@ -103,6 +103,11 @@ const PlantWrapper = () => {
     setShowConfirmModel(true);
   };
 
+  const handleIsOriginal = (value: string) => {
+    setCurrentIsOriginal(value);
+    dispatch(updateIsOriginal(plantId, value, plantsData.scientificName));
+  };
+
   const renderTab = () => {
     if (activeLeftMenu === 'plant-details') {
       return (
@@ -196,9 +201,9 @@ const PlantWrapper = () => {
               </div>
             </div>
           </div>
-        </div>
+        </div>            
         <div className="row">
-          <div className="full-left-panel-tabs">
+          <div className="full-left-panel-tabs">            
             <div className="fixed-left-panel">
               <nav>
                 <div className="nav nav-tabs" id="nav-tab" role="tablist">
@@ -227,6 +232,34 @@ const PlantWrapper = () => {
             </div>
             <div className="fixed-right-panel">
               <div className="tab-content" id="nav-tabContent">
+                <div className="radio-btn-container">
+                  <div className="radioBtn-Type">
+                    <div className="radio">
+                      <p>
+                        <input
+                          type="radio"
+                          name="isOriginal"
+                          id="isOriginal-1"
+                          value="1"
+                          onChange={() => handleIsOriginal('1')}
+                          checked={currentIsOriginal == '1'}
+                        />
+                        <label htmlFor="isOriginal-1">Original</label>
+                      </p>
+                      <p>
+                        <input
+                          type="radio"
+                          name="isOriginal"
+                          id="isOriginal-2"
+                          value="0"
+                          onChange={() => handleIsOriginal('0')}
+                          checked={currentIsOriginal == '0'}
+                        />
+                        <label htmlFor="isOriginal-2">Duplicate</label>
+                      </p>
+                    </div>
+                  </div>
+                </div>  
                 <div
                   className={
                     activeLeftMenu === 'plant-details'
