@@ -198,7 +198,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
     },
     {
       ID: 'oilHoldingCapacity',
-      Label: 'Oil Holding Capacity (%)',
+      Label: 'Oil Holding Capacity',
       AbsoluteValue: 'Within Range',
       Unit: '%',
       Min: '',
