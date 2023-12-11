@@ -103,7 +103,10 @@ const AdditiveAssignments = ({ additiveId }: AdditiveAssignmentsProp) => {
         workStatusData,
         () => {
           dispatch(
-            getAdditiveAssignmentData(additiveId, getGridFilterSelection(val))
+            getAdditiveAssignmentData(
+              additiveId,
+              getGridFilterSelection(dataGridSelections)
+            )
           );
           setShowAdditiveStatus(false);
         }

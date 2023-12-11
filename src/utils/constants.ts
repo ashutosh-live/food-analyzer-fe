@@ -5,7 +5,6 @@ import {
   TabPaneSettings,
   LookUp,
   LeftPaneSettings,
-  AdditiveTabPaneSettings,
 } from './types';
 import {
   PHYSICO_CHEMICAL_PROPERTIES,
@@ -15,16 +14,7 @@ import {
   AYURVEDAS_PROPERTIES,
   TOXICITY_PROPERTIES,
 } from './plantProperties';
-import {
-  ADDITIVE_DETAILS,
-  ANIMAL_INGREDIENT,
-  ANIMAL_USE_HEALTH,
-  ULTRA_INGREDIENT,
-  ULTRA_PROCESSED_HEALTH,
-  SUSTAINABILITY,
-} from './additiveProperties';
 import PlantPropertiesForm from '../components/Plant/PlantPropertiesForm';
-import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesForm';
 import PlantDetail from '../components/Plant/PlantDetail';
 
 // APP TEXT

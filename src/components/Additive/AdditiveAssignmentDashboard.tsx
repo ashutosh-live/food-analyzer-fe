@@ -1,22 +1,16 @@
-import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect } from 'react';
 
 import { useAppSelector, useAppDispatch } from '../../hooks';
 import {
   getAdditivesGridData,
   getAdditiveStages,
   getAssignedToLookUp,
-  assignAdditiveTasks,
   getAdditivesAssignmentFilters,
 } from '../../slices/additiveAssignment';
 import DataGrid, { computeFilters } from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
 
-import {
-  AdditiveTaskFormData,
-  GRID_FILTER_TYPE,
-  SORT_ORDER,
-} from '../../utils/types';
+import { GRID_FILTER_TYPE, SORT_ORDER } from '../../utils/types';
 import {
   getFoodCategoriesLookUp,
   getProductCategoriesLookUp,
@@ -120,9 +114,6 @@ const AdditivesDashboard = () => {
             }}
             filterOptionsMap={additivesGridFilterOptions}
             onAttrChange={handleGridAttrChange}
-            selectedRowList={selectedRowList}
-            selectionType="checkbox"
-            //onRowsSelect={handleSelectedRows}
             onRowClick={handleRowClick}
             customColumns={{
               assignedTo: UserDateCell,

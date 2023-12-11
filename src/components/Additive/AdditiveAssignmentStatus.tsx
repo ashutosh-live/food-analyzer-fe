@@ -2,9 +2,10 @@ import Select from 'react-select';
 import { Button, Modal } from 'react-bootstrap';
 import { WorkStatusData } from '../../utils/types';
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Overlay from '../Overlay';
 import { getAdditiveStages } from '../../slices/additive';
+import { TASK_STATUS } from '../../utils/constants';
 interface AdditiveAssignmentStatusProp {
   showAdditiveStatus: boolean;
   additiveId: number;
@@ -24,7 +25,7 @@ const AdditiveAssignmentStatus = ({
   workStatusData,
 }: AdditiveAssignmentStatusProp) => {
   const stagesLookUp = useAppSelector((state) => state.additive.stagesLookUp);
-
+  const [showComment, setShowComment] = useState(true);
   const dispatch = useAppDispatch();
   useEffect(() => {
     dispatch(getAdditiveStages());
@@ -39,6 +40,9 @@ const AdditiveAssignmentStatus = ({
       ...workStatusData,
       ['workStatus']: selectedOption.value,
     });
+    selectedOption.value == TASK_STATUS.Quality_Review_Completed
+      ? setShowComment(false)
+      : setShowComment(true);
   };
   const onChange = (comment: string) => {
     setWorkStatusData({
@@ -76,17 +80,19 @@ const AdditiveAssignmentStatus = ({
                   }
                 />
               </li>
-              <li>
-                <label htmlFor="comment">Comments</label>
-                <strong>
-                  <textarea
-                    name="comment"
-                    value={workStatusData.comment}
-                    onChange={(e) => onChange(e.currentTarget.value)}
-                    placeholder="Write your comment here"
-                  />
-                </strong>
-              </li>
+              {showComment && (
+                <li>
+                  <label htmlFor="comment">Comments</label>
+                  <strong>
+                    <textarea
+                      name="comment"
+                      value={workStatusData.comment}
+                      onChange={(e) => onChange(e.currentTarget.value)}
+                      placeholder="Write your comment here"
+                    />
+                  </strong>
+                </li>
+              )}
             </ul>
           </div>
         </Modal.Body>

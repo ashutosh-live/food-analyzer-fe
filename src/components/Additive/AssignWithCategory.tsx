@@ -4,7 +4,7 @@ import DatePicker from 'react-datepicker';
 import { AdditiveTaskFormData, LookUp } from '../../utils/types';
 
 import ImageLoader from '../ImageLoader';
-import { TASK_EDIT_PERMISSION } from '../../utils/constants';
+import { TASK_EDIT_PERMISSION, TASK_STATUS } from '../../utils/constants';
 import { useAppSelector } from '../../hooks';
 import format from 'date-fns/format';
 
@@ -19,7 +19,10 @@ const validateFormData = ({
   workStatus,
   dueDate,
 }: AdditiveTaskFormData) => {
-  if (assignedTo.value && foodCategory.value && workStatus.value && dueDate)
+  if (
+    (assignedTo.value && foodCategory.value && workStatus.value && dueDate) ||
+    workStatus.value == TASK_STATUS.Quality_Review_Completed
+  )
     return true;
 
   return false;
@@ -58,6 +61,8 @@ const AssignWithCategory = ({
   const [filterAssignedTo, setFilterAssignedTo] = useState<LookUp[]>([]);
   const [filterStages, setFilterStages] = useState<LookUp[]>([]);
   const [filterFoodCategory, setFilterFoodCategory] = useState<LookUp[]>([]);
+  const [showAssignedTo, setShowAssignedTo] = useState(true);
+  const [showComment, setShowComment] = useState(true);
   useEffect(() => {
     setFilterAssignedTo(assignedToLookUp);
     setFilterStages(stagesLookUp);
@@ -72,7 +77,17 @@ const AssignWithCategory = ({
     };
     setFormData(updatedFormData);
     setShowSaveButton(validateFormData(updatedFormData));
-    alert(updatedFormData);
+    // TLGC-292
+    if (
+      name == 'workStatus' &&
+      +updatedFormData.workStatus.value == TASK_STATUS.Quality_Review_Completed
+    ) {
+      setShowAssignedTo(false);
+      setShowComment(false);
+    } else {
+      setShowAssignedTo(true);
+      setShowComment(true);
+    }
   };
 
   const onClick = (name: string, value: string | LookUp | Date | null) => {
@@ -177,7 +192,7 @@ const AssignWithCategory = ({
             </div>
           </li>
         )}
-        {assignedToLookUp.length > 0 && (
+        {showAssignedTo && assignedToLookUp.length > 0 && (
           <li className={formData.assignedTo.value ? 'active' : ''}>
             <strong>
               <ImageLoader
@@ -322,42 +337,43 @@ const AssignWithCategory = ({
             </div>
           </div>
         </li>
-        {TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v)) && (
-          <>
-            <li className={formData.comment != '' ? 'active' : ''}>
-              <strong>
-                <ImageLoader
-                  className="imgFirst img-fluid"
-                  name="comment.svg"
-                />
-                <ImageLoader
-                  className="imghover img-fluid"
-                  name="comment-green.svg"
-                />
-              </strong>
-              <span>
-                <span className="statusHeading">Comment</span>
-                <span className="statusValue">
-                  {formData.comment ? formData.comment : 'Enter Here '}
+        {showComment &&
+          TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v)) && (
+            <>
+              <li className={formData.comment != '' ? 'active' : ''}>
+                <strong>
+                  <ImageLoader
+                    className="imgFirst img-fluid"
+                    name="comment.svg"
+                  />
+                  <ImageLoader
+                    className="imghover img-fluid"
+                    name="comment-green.svg"
+                  />
+                </strong>
+                <span>
+                  <span className="statusHeading">Comment</span>
+                  <span className="statusValue">
+                    {formData.comment ? formData.comment : 'Enter Here '}
+                  </span>
                 </span>
-              </span>
-              <div className="dropDown-Menu dropdownBig">
-                <div className="optionType">
-                  <div className="textBlock">
-                    <textarea
-                      name="comment"
-                      value={formData.comment}
-                      onChange={(e) =>
-                        onChange('comment', e.currentTarget.value)
-                      }
-                      placeholder="Write your comment here"
-                    />
+                <div className="dropDown-Menu dropdownBig">
+                  <div className="optionType">
+                    <div className="textBlock">
+                      <textarea
+                        name="comment"
+                        value={formData.comment}
+                        onChange={(e) =>
+                          onChange('comment', e.currentTarget.value)
+                        }
+                        placeholder="Write your comment here"
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
-            </li>
-          </>
-        )}
+              </li>
+            </>
+          )}
       </ul>
 
       <div className="btnSection-Fixed" aria-hidden="true">
