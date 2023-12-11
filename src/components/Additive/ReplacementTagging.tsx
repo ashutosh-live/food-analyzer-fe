@@ -406,17 +406,16 @@ const ReplacementTagging = ({
                       });
                       return (
                         <li key={key}>
-                          {key >= 0 && (
-                            <div className="close-header">
-                              <button
-                                type="button"
-                                className="btn-close"
-                                onClick={() =>
-                                  handleRemoveProductCategory(productCategory)
-                                }
-                              ></button>
-                            </div>
-                          )}
+                          <div className="close-header">
+                            <button
+                              type="button"
+                              className="btn-close"
+                              onClick={() =>
+                                handleRemoveProductCategory(productCategory)
+                              }
+                            ></button>
+                          </div>
+
                           <div className="main-block">
                             <div className="block-1">
                               <label htmlFor="productCategory">
@@ -523,17 +522,16 @@ const ReplacementTagging = ({
                       });
                       return (
                         <li key={key}>
-                          {key >= 0 && (
-                            <div className="close-header">
-                              <button
-                                type="button"
-                                className="btn-close"
-                                onClick={() =>
-                                  handleRemoveFoodCategory(foodCategory)
-                                }
-                              ></button>
-                            </div>
-                          )}
+                          <div className="close-header">
+                            <button
+                              type="button"
+                              className="btn-close"
+                              onClick={() =>
+                                handleRemoveFoodCategory(foodCategory)
+                              }
+                            ></button>
+                          </div>
+
                           <div className="main-block">
                             <div className="block-1">
                               <label htmlFor="foodCategory">
