@@ -6,6 +6,7 @@ import { AdditiveTaskFormData, LookUp } from '../../utils/types';
 import ImageLoader from '../ImageLoader';
 import { TASK_EDIT_PERMISSION } from '../../utils/constants';
 import { useAppSelector } from '../../hooks';
+import format from 'date-fns/format';
 
 const getDefaultLookUpObject = () => ({
   value: '',
@@ -28,7 +29,7 @@ interface AssignWithCategoryProp {
   selectedRowList: [];
   stagesLookUp: LookUp[];
   assignedToLookUp: LookUp[];
-  handleRecordSave: (formData: AdditiveTaskFormData) => VoidFunction;
+  handleRecordSave: (formData: AdditiveTaskFormData) => void;
   authRoles: string[];
   handleRecordCancel: VoidFunction;
 }
@@ -64,13 +65,14 @@ const AssignWithCategory = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const onChange = (name: string, value: LookUp) => {
+  const onChange = (name: string, value: LookUp | string) => {
     const updatedFormData = {
       ...formData,
       [name]: value,
     };
     setFormData(updatedFormData);
     setShowSaveButton(validateFormData(updatedFormData));
+    alert(updatedFormData);
   };
 
   const onClick = (name: string, value: string | LookUp | Date | null) => {
@@ -286,18 +288,40 @@ const AssignWithCategory = ({
             </div>
           </li>
         )}
-        <div className="dropDown-Menu flexWidth">
-          <div className="optionType">
-            <DatePicker
-              selected={formData.dueDate}
-              minDate={new Date()}
-              onChange={(date) => onChange('dueDate', date)}
-              placeholderText="Select date"
-              inline
-              isClearable={true}
+        <li className={formData.dueDate != 0 ? 'active' : ''}>
+          <strong>
+            <ImageLoader className="imgFirst img-fluid" name="calendar.svg" />
+            <ImageLoader
+              className="imghover img-fluid"
+              name="calendar-green.svg"
             />
+          </strong>
+          <span>
+            <span className="statusHeading">Due Date</span>
+            {formData.dueDate != 0 || '' ? (
+              <span className="statusValue dateClose">
+                {format(formData.dueDate, 'dd-MM-yyyy')}
+                <Link to="#" onClick={() => onChange('dueDate', '')}>
+                  <ImageLoader name="close-icon-green.png" />
+                </Link>
+              </span>
+            ) : (
+              <span className="statusValue dateClose">Select</span>
+            )}
+          </span>
+          <div className="dropDown-Menu flexWidth">
+            <div className="optionType">
+              <DatePicker
+                selected={formData.dueDate}
+                minDate={new Date()}
+                onChange={(date) => onChange('dueDate', date)}
+                placeholderText="Select date"
+                inline
+                isClearable={true}
+              />
+            </div>
           </div>
-        </div>
+        </li>
         {TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v)) && (
           <>
             <li className={formData.comment != '' ? 'active' : ''}>

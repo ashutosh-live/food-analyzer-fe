@@ -105,6 +105,8 @@ const AdditivesDashboard = () => {
   };
 
   const createTaskWithCategory = (formData: AdditiveTaskFormData) => {
+    console.log(formData);
+    alert(formData.dueDate);
     dispatch(assignAdditiveTasks(formData, selectedRowList));
   };
 
