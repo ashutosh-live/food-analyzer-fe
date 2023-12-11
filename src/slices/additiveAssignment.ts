@@ -208,6 +208,10 @@ export const assignAdditiveTasks =
       taskData.foodCategory = taskFormData['foodCategory'].value;
     }
 
+    if (taskFormData['dueDate']) {
+      taskData.dueDate = taskFormData['dueDate'];
+    }
+
     if (taskFormData.comment) {
       taskData.comment = taskFormData.comment;
     }

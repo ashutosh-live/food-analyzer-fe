@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-
+import DatePicker from 'react-datepicker';
 import { AdditiveTaskFormData, LookUp } from '../../utils/types';
 
 import ImageLoader from '../ImageLoader';
@@ -16,8 +16,10 @@ const validateFormData = ({
   assignedTo,
   foodCategory,
   workStatus,
+  dueDate,
 }: AdditiveTaskFormData) => {
-  if (assignedTo.value && foodCategory.value && workStatus.value) return true;
+  if (assignedTo.value && foodCategory.value && workStatus.value && dueDate)
+    return true;
 
   return false;
 };
@@ -26,7 +28,7 @@ interface AssignWithCategoryProp {
   selectedRowList: [];
   stagesLookUp: LookUp[];
   assignedToLookUp: LookUp[];
-  handleRecordSave: VoidFunction;
+  handleRecordSave: (formData: AdditiveTaskFormData) => VoidFunction;
   authRoles: string[];
   handleRecordCancel: VoidFunction;
 }
@@ -48,6 +50,7 @@ const AssignWithCategory = ({
     assignedTo: getDefaultLookUpObject(),
     selectedRows: [],
     comment: '',
+    dueDate: 0,
   });
 
   const [showSaveButton, setShowSaveButton] = useState(false);
@@ -283,6 +286,18 @@ const AssignWithCategory = ({
             </div>
           </li>
         )}
+        <div className="dropDown-Menu flexWidth">
+          <div className="optionType">
+            <DatePicker
+              selected={formData.dueDate}
+              minDate={new Date()}
+              onChange={(date) => onChange('dueDate', date)}
+              placeholderText="Select date"
+              inline
+              isClearable={true}
+            />
+          </div>
+        </div>
         {TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v)) && (
           <>
             <li className={formData.comment != '' ? 'active' : ''}>
