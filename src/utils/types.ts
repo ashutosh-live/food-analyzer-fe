@@ -236,6 +236,7 @@ export type TaskFormData = {
 };
 
 export type AdditiveTaskFormData = {
+  dueDate: Date | number;
   assignedTo: LookUp;
   foodCategory: LookUp;
   workStatus: LookUp;
@@ -276,6 +277,7 @@ export type CreateAdditiveTask = {
 };
 
 export type AssignAdditiveTask = {
+  dueDate?: Date | number;
   assignedTo: number | string;
   workStatus?: number | string;
   foodCategory?: number | string;

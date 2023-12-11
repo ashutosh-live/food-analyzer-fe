@@ -245,7 +245,7 @@ export const assignAdditiveTasks =
   ) =>
   async (dispatch: AppDispatch) => {
     taskFormData.selectedRows = selectedRowList;
-
+    taskFormData.dueDate = getTime(taskFormData.dueDate);
     const taskData: AssignAdditiveTask = {
       additiveId: 0,
       assignedTo: 0,
@@ -263,6 +263,9 @@ export const assignAdditiveTasks =
 
     if (taskFormData.comment) {
       taskData.comment = taskFormData.comment;
+    }
+    if (taskFormData['dueDate']) {
+      taskData.dueDate = taskFormData['dueDate'];
     }
 
     const taskDataArr: AssignAdditiveTask[] = [];

@@ -34,7 +34,7 @@ interface SelectedRowActionBarProp {
   selectedRowList: [];
   stagesLookUp: LookUp[];
   assignedToLookUp: LookUp[];
-  handleRecordSave: VoidFunction;
+  handleRecordSave: (formData: TaskFormData) => void;
   handleRecordCancel: VoidFunction;
   authRoles: string[];
 }
