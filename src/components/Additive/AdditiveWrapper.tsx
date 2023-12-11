@@ -1,9 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { useEffect, useState } from 'react';
-
+import _ from 'lodash';
 import {
-  getReplacementGridData,
   getTabPropsValues,
   getLanguagesLookUp,
   getProductCategoriesLookUp,
@@ -70,9 +69,8 @@ const AdditiveWrapper = () => {
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);
-  const { additiveFunctionality, projectSettings } = useAppSelector(
-    (state) => state.additiveDetail
-  );
+  const { additiveFunctionality, projectSettings, additiveFunctionalityName } =
+    useAppSelector((state) => state.additiveDetail);
   const additivePlantReplacementTagging = projectSettings.filter(
     (obj: any) =>
       obj.flag_name == 'additivePlantReplacementGrouping' && obj.flag_value == 1
@@ -155,6 +153,9 @@ const AdditiveWrapper = () => {
           additiveId={additiveId}
           functionality={additiveFunctionality}
           additivePlantReplacementTagging={additivePlantReplacementTagging}
+          functionalityName={_.camelCase(
+            additiveFunctionalityName.toLowerCase()
+          )}
         />
       );
     } else if (
