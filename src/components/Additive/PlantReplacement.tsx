@@ -40,7 +40,7 @@ const PlantReplacement = ({
   const { replacementSuggestions } = useAppSelector(
     (state) => state.additiveDetail
   );
-  const [showFilters, setShowFilters] = useState(true);
+  const [changeFilters, setChangeFilters] = useState(false);
   const [additiveSuggestionFilters, setAdditiveSuggestionFilters] =
     useState<AdditiveSuggestionFilters>([]);
   useEffect(() => {
@@ -61,10 +61,6 @@ const PlantReplacement = ({
     handleSearchReplacementSuggestions(additiveId, 0, updateFilters);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);
-
-  const handleFilterToggle = () => {
-    setShowFilters(!showFilters);
-  };
 
   const handleInputChange = (newValue: string) => {
     newValue.replace(/\W/g, '');
@@ -125,6 +121,7 @@ const PlantReplacement = ({
         [field]: fieldObj,
       };
       setAdditiveSuggestionFilters(updateFilters);
+      setChangeFilters(true);
     }
   };
 
@@ -191,6 +188,7 @@ const PlantReplacement = ({
         }
       );
     setAdditiveSuggestionFilters(updateFilters);
+    setChangeFilters(false);
   };
 
   const handleSearchReplacementSuggestions = (
@@ -239,7 +237,7 @@ const PlantReplacement = ({
                 </button>
               )}
             </div>
-            {ADDITIVE_SUGGESION_FILTERS[functionalityName] && (
+            {ADDITIVE_SUGGESION_FILTERS[functionalityName] && changeFilters && (
               <>
                 <div className="filterBtn">
                   <button id="filterToggle" onClick={handleDefaultFilters}>
@@ -311,7 +309,6 @@ const PlantReplacement = ({
             </ul>
           </div>
         )}
-
         <div className="subHeading">
           <h2>Replacements Suggestions</h2>
         </div>
