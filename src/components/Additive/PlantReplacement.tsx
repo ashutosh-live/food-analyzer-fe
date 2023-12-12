@@ -316,12 +316,12 @@ const PlantReplacement = ({
         <DataGrid
           dataGridSettings={{
             ...ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID_SETTINGS,
-            limit: 3,
+            limit: 20,
             showResult: false,
           }}
           gridData={{
             ...replacementSuggestions,
-            totalResultCount: 3,
+            totalResultCount: 20,
           }}
           onRowClick={handleSuggestionClick}
         />
