@@ -84,7 +84,10 @@ const AssignWithCategory = ({
     ) {
       setShowAssignedTo(false);
       setShowComment(false);
-    } else {
+    } else if (
+      name == 'workStatus' &&
+      +updatedFormData.workStatus.value != TASK_STATUS.Quality_Review_Completed
+    ) {
       setShowAssignedTo(true);
       setShowComment(true);
     }
