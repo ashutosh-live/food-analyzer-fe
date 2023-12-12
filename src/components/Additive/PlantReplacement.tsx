@@ -40,14 +40,9 @@ const PlantReplacement = ({
   const { replacementSuggestions } = useAppSelector(
     (state) => state.additiveDetail
   );
-  const [showFilters, setShowFilters] = useState(false);
+  const [showFilters, setShowFilters] = useState(true);
   const [additiveSuggestionFilters, setAdditiveSuggestionFilters] =
     useState<AdditiveSuggestionFilters>([]);
-  // useEffect(() => {
-  //   handleDefaultFilters();
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, []);
-
   useEffect(() => {
     let updateFilters = additiveSuggestionFilters;
     ADDITIVE_SUGGESION_FILTERS[functionalityName] &&
@@ -243,33 +238,9 @@ const PlantReplacement = ({
                   />
                 </button>
               )}
-              {/* <button>
-                <ImageLoader
-                  className="imgFirst img-fluid"
-                  name="search-icon.svg"
-                  alt=""
-                  title=""
-                />
-              </button> */}
             </div>
             {ADDITIVE_SUGGESION_FILTERS[functionalityName] && (
               <>
-                <div className="filterBtn">
-                  <button
-                    id="filterToggle"
-                    onClick={handleFilterToggle}
-                    className={showFilters ? 'active' : ''}
-                  >
-                    <span>
-                      <ImageLoader className="imgFirst" name="Filter.svg" />
-                      <ImageLoader
-                        className="imghover"
-                        name="Filter-green.svg"
-                      />
-                    </span>
-                    <label htmlFor="fileters">Filters</label>
-                  </button>
-                </div>
                 <div className="filterBtn">
                   <button id="filterToggle" onClick={handleDefaultFilters}>
                     <span>
@@ -286,7 +257,7 @@ const PlantReplacement = ({
             )}
           </div>
         </div>
-        {showFilters && (
+        {ADDITIVE_SUGGESION_FILTERS[functionalityName] && (
           <div className="additive-filter-listing MB0">
             <ul className="range-filter">
               {ADDITIVE_SUGGESION_FILTERS[functionalityName] &&
@@ -305,7 +276,9 @@ const PlantReplacement = ({
                               type="text"
                               name="min"
                               value={
-                                additiveSuggestionFilters[filter.ID]['min']
+                                additiveSuggestionFilters[filter.ID]
+                                  ? additiveSuggestionFilters[filter.ID]['min']
+                                  : ''
                               }
                               onChange={(e) => handleFilterChange(e, filter.ID)}
                               onBlur={(e) =>
@@ -320,7 +293,9 @@ const PlantReplacement = ({
                               type="text"
                               name="max"
                               value={
-                                additiveSuggestionFilters[filter.ID]['max']
+                                additiveSuggestionFilters[filter.ID]
+                                  ? additiveSuggestionFilters[filter.ID]['max']
+                                  : ''
                               }
                               onChange={(e) => handleFilterChange(e, filter.ID)}
                               onBlur={(e) =>
