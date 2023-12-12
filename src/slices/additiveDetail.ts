@@ -932,7 +932,7 @@ export const additiveFieldsLookup = (callback: VoidFunction) => async () => {
 };
 
 export const searchPlantsReplacementSuggestion =
-  (additiveId: number, payload: any, callback: VoidFunction) =>
+  (additiveId: number, plantId: number, payload: any, callback: VoidFunction) =>
   async (dispatch: AppDispatch) => {
     dispatch(inProgress());
     if (payload) {
@@ -947,6 +947,7 @@ export const searchPlantsReplacementSuggestion =
     const response =
       await AdditiveDetailService.searchPlantsReplacementSuggestions(
         additiveId,
+        plantId,
         payload
       );
     if (!response.status) {

@@ -43,6 +43,11 @@ const PlantReplacement = ({
   const [showFilters, setShowFilters] = useState(false);
   const [additiveSuggestionFilters, setAdditiveSuggestionFilters] =
     useState<AdditiveSuggestionFilters>([]);
+  // useEffect(() => {
+  //   handleDefaultFilters();
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, []);
+
   useEffect(() => {
     let updateFilters = additiveSuggestionFilters;
     ADDITIVE_SUGGESION_FILTERS[functionalityName] &&
@@ -58,21 +63,7 @@ const PlantReplacement = ({
         }
       );
     setAdditiveSuggestionFilters(updateFilters);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    (async () => {
-      dispatch(showOverlay());
-      dispatch(
-        searchPlantsReplacementSuggestion(
-          additiveId,
-          additiveSuggestionFilters,
-          () => dispatch(hideOverlay())
-        )
-      );
-      dispatch(hideOverlay());
-    })();
+    handleSearchReplacementSuggestions(additiveId, 0, updateFilters);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);
 
@@ -90,6 +81,11 @@ const PlantReplacement = ({
     setSelectedValue(selectedOption);
     setExtractionID(0);
     setPlantFunctionalityId(0);
+    handleSearchReplacementSuggestions(
+      additiveId,
+      +selectedOption.value,
+      additiveSuggestionFilters
+    );
   };
 
   const loadOptions = useCallback(
@@ -154,23 +150,71 @@ const PlantReplacement = ({
         minValue == '' ||
         additiveSuggestionFilters[field]['max'] == ''
       ) {
-        (async () => {
-          dispatch(showOverlay());
-          dispatch(
-            searchPlantsReplacementSuggestion(
-              additiveId,
-              additiveSuggestionFilters,
-              () => dispatch(hideOverlay())
-            )
-          );
-          dispatch(hideOverlay());
-        })();
+        handleSearchReplacementSuggestions(
+          additiveId,
+          0,
+          additiveSuggestionFilters
+        );
       } else {
         dispatch(toastNotifyError('Min should be lesser than Max'));
       }
     } else {
       dispatch(toastNotifyError('Please enter the numeric or decimal digit'));
     }
+  };
+
+  const handleSearchClose = () => {
+    setPlantId(0);
+    setPlantFunctionalityId(0);
+    setExtractionID(0);
+    setSelectedValue('');
+    (async () => {
+      dispatch(showOverlay());
+      dispatch(
+        searchPlantsReplacementSuggestion(
+          additiveId,
+          0,
+          additiveSuggestionFilters,
+          () => dispatch(hideOverlay())
+        )
+      );
+      //dispatch(hideOverlay());
+    })();
+  };
+  const handleDefaultFilters = () => {
+    let updateFilters = additiveSuggestionFilters;
+    ADDITIVE_SUGGESION_FILTERS[functionalityName] &&
+      ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
+        (filter: AdditiveFunctionalityField) => {
+          updateFilters = {
+            ...updateFilters,
+            [filter.ID]: {
+              min: filter.Min,
+              max: filter.Max,
+            },
+          };
+        }
+      );
+    setAdditiveSuggestionFilters(updateFilters);
+  };
+
+  const handleSearchReplacementSuggestions = (
+    additiveId: number,
+    plantId: number,
+    additiveSuggestionFilters: AdditiveSuggestionFilters
+  ) => {
+    (async () => {
+      dispatch(showOverlay());
+      dispatch(
+        searchPlantsReplacementSuggestion(
+          additiveId,
+          plantId,
+          additiveSuggestionFilters,
+          () => dispatch(hideOverlay())
+        )
+      );
+      //dispatch(hideOverlay());
+    })();
   };
   return (
     <div className="row">
@@ -190,15 +234,7 @@ const PlantReplacement = ({
                 value={selectedValue}
               />
               {selectedValue && (
-                <button
-                  className="closeBtn"
-                  onClick={() => {
-                    setPlantId(0);
-                    setPlantFunctionalityId(0);
-                    setExtractionID(0);
-                    setSelectedValue('');
-                  }}
-                >
+                <button className="closeBtn" onClick={handleSearchClose}>
                   <ImageLoader
                     className="img-fluid"
                     name="close-icon.png"
@@ -207,30 +243,47 @@ const PlantReplacement = ({
                   />
                 </button>
               )}
-              <button>
+              {/* <button>
                 <ImageLoader
                   className="imgFirst img-fluid"
                   name="search-icon.svg"
                   alt=""
                   title=""
                 />
-              </button>
+              </button> */}
             </div>
             {ADDITIVE_SUGGESION_FILTERS[functionalityName] && (
-              <div className="filterBtn">
-                <button id="filterToggle" onClick={handleFilterToggle}>
-                  <span>
-                    <ImageLoader className="imgFirst" name="Filter.svg" />
-                    <ImageLoader className="imghover" name="Filter-green.svg" />
-                  </span>
-                  <label htmlFor="fileters">Filters</label>
-                </button>
-              </div>
+              <>
+                <div className="filterBtn">
+                  <button
+                    id="filterToggle"
+                    onClick={handleFilterToggle}
+                    className={showFilters ? 'active' : ''}
+                  >
+                    <span>
+                      <ImageLoader className="imgFirst" name="Filter.svg" />
+                      <ImageLoader
+                        className="imghover"
+                        name="Filter-green.svg"
+                      />
+                    </span>
+                    <label htmlFor="fileters">Filters</label>
+                  </button>
+                </div>
+                <div className="filterBtn">
+                  <button id="filterToggle" onClick={handleDefaultFilters}>
+                    <span>
+                      <ImageLoader className="imgFirst" name="Filter.svg" />
+                      <ImageLoader
+                        className="imghover"
+                        name="Filter-green.svg"
+                      />
+                    </span>
+                    <label htmlFor="fileters">Set To Default Filters</label>
+                  </button>
+                </div>
+              </>
             )}
-
-            {/* <div className="totalResults">
-              <span>136112 Results</span>
-            </div> */}
           </div>
         </div>
         {showFilters && (
@@ -280,22 +333,6 @@ const PlantReplacement = ({
                     );
                   }
                 )}
-
-              {/* {ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
-                (filter: any, KEY: any) => {
-                  return (
-                    <li key={KEY}>
-                      <label>{filter.Label}</label>
-                      <input
-                        type="text"
-                        name={filter.ID}
-                        value={additiveSuggestionFilters[filter.ID] || ''}
-                        onChange={(e) => handleFilterChange(e)}
-                      />
-                    </li>
-                  );
-                }
-              )} */}
             </ul>
           </div>
         )}

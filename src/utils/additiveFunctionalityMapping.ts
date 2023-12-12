@@ -48,7 +48,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       AbsoluteValue: 'Within Range',
       Unit: 'mV',
       Min: '-50',
-      Max: '-12',
+      Max: '12',
     },
   ],
   stabilizer: [
