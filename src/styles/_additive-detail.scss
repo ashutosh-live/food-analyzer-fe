@@ -1069,9 +1069,121 @@
                     margin-bottom: 15px;
                 }
             }
-
-        }
+        }        
     } 
+    &.addtiveColumn-Bar{
+        display: flex;
+        flex-direction: column;
+        margin-top: 0px;
+        gap: 10px;
+        margin-bottom: 30px;
+        .filterBar-coloum{
+            display: flex;
+            flex-flow: wrap;
+            .filterBtn {
+                position: relative;
+                margin-left: 16px;
+                @media screen and (max-width:480px) {
+                    margin-left:0px;
+                }
+                button {
+                    background: #fff;
+                    line-height: 13px;
+                    height: 48px;
+                    width: auto;
+                    border: 2px solid #E9E9E9;
+                    border-radius: 8px;
+                    position: relative;
+                    padding: 0 25px;
+                    @media screen and (max-width:1440px) {
+                        height: 44px;
+                    }
+
+                    label {
+                        color: #6C7789;
+                        font-size: 1rem;
+                        font-weight: bold;
+                        letter-spacing: 0;
+                        line-height: 27px;
+                        cursor: pointer;
+
+                        @media screen and (max-width:1440px) {
+                            font-size: 0.938rem;
+                        }
+                    }
+
+                    span {
+                        display: inline-block;
+                        margin-right: 5px;
+
+                        img {
+                            &.imgFirst {
+                                display: inline-block;
+                                opacity: 1;
+                            }
+
+                            &.imghover {
+                                display: none;
+                                opacity: 0;
+                            }
+                        }
+                    }
+
+                    .clearFilter {
+                        position: absolute;
+                        top: -10px;
+                        right: -10px;
+                        z-index:0;
+                    }
+
+                    &:hover {
+                        border-color: #7FB541;
+
+                        label {
+                            color: #7FB541;
+                        }
+
+                        span {
+                            img {
+                                &.imgFirst {
+                                    display: none;
+                                    opacity: 0;
+                                }
+
+                                &.imghover {
+                                    display: inline-block;
+                                    opacity: 1;
+                                }
+                            }
+                        }
+                    }
+
+                    &.active {
+                        border-color: #7FB541;
+                        background-color: #F9F9F9;
+
+                        label {
+                            color: #7FB541;
+                        }
+
+                        span {
+                            img {
+                                &.imgFirst {
+                                    display: none;
+                                    opacity: 0;
+                                }
+
+                                &.imghover {
+                                    display: inline-block;
+                                    opacity: 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }    
+    }
 }
 .additive-filter-listing{
     float: left;
