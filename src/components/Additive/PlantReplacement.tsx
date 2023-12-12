@@ -214,7 +214,8 @@ const PlantReplacement = ({
       <div className="additivesContanier plantsParts-container">
         <div className="plantReplacement-Block addtiveFull-Bar">
           <div className="filterSection">
-            <h2>Search Plant</h2>
+            <h2>Replacements Suggestions</h2>
+
             <div className="main-search">
               <AsyncSelect
                 cacheOptions
@@ -223,7 +224,7 @@ const PlantReplacement = ({
                 onChange={(selectedOption) => handleOnChange(selectedOption)}
                 // defaultOptions
                 onInputChange={handleInputChange}
-                placeholder="Search By Common Name, Scientific Name ..."
+                placeholder="Search Plant By Common Name, Scientific Name ..."
                 value={selectedValue}
               />
               {selectedValue && (
@@ -309,9 +310,9 @@ const PlantReplacement = ({
             </ul>
           </div>
         )}
-        <div className="subHeading">
+        {/* <div className="subHeading">
           <h2>Replacements Suggestions</h2>
-        </div>
+        </div> */}
         <DataGrid
           dataGridSettings={{
             ...ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID_SETTINGS,
