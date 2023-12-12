@@ -212,10 +212,11 @@ const PlantReplacement = ({
   return (
     <div className="row">
       <div className="additivesContanier plantsParts-container">
-        <div className="plantReplacement-Block addtiveFull-Bar">
+        <div className="plantReplacement-Block addtiveColumn-Bar">
           <div className="filterSection">
-            <h2>Replacements Suggestions</h2>
-
+            <h2>Replacements Suggestions</h2>            
+          </div>
+          <div className="filterBar-coloum">
             <div className="main-search">
               <AsyncSelect
                 cacheOptions
@@ -249,7 +250,7 @@ const PlantReplacement = ({
                         name="Filter-green.svg"
                       />
                     </span>
-                    <label htmlFor="fileters">Set To Default Filters</label>
+                    <label htmlFor="fileters">Set To Default Filters</label>                    
                   </button>
                 </div>
               </>
