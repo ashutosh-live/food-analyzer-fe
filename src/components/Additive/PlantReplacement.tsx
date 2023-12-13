@@ -256,6 +256,14 @@ const PlantReplacement = ({
                   />
                 </button>
               )}
+              <button>
+                <ImageLoader
+                  className="imgFirst img-fluid"
+                  name="search-icon.svg"
+                  alt=""
+                  title=""
+                />
+              </button>
             </div>
             {ADDITIVE_SUGGESION_FILTERS[functionalityName] && changeFilters && (
               <>
