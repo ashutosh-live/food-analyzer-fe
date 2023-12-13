@@ -390,12 +390,27 @@ export const ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID_SETTINGS: GridSettings = {
       label: 'Plant Part',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    plantSubPart: {
+      label: 'Plant Sub Part',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    plantPartForm: {
+      label: 'Form',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
     preparation: {
       label: 'Preparation',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
   },
-  headerKeyList: ['plantId', 'plantName', 'functionalityName', 'plantPartName', 'preparation'],
+  headerKeyList: [
+    'plantId',
+    'plantName',
+    'plantPartName',
+    'plantSubPart',
+    'plantPartForm',
+    'preparation',
+  ],
 };
 export const ADDITIVE_SUGGESION_FILTERS = [
   {

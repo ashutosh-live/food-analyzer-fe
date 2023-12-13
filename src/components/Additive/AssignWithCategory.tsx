@@ -63,6 +63,7 @@ const AssignWithCategory = ({
   const [filterFoodCategory, setFilterFoodCategory] = useState<LookUp[]>([]);
   const [showAssignedTo, setShowAssignedTo] = useState(true);
   const [showComment, setShowComment] = useState(true);
+  const [showDueDate, setShowDueDate] = useState(true);
   useEffect(() => {
     setFilterAssignedTo(assignedToLookUp);
     setFilterStages(stagesLookUp);
@@ -84,12 +85,14 @@ const AssignWithCategory = ({
     ) {
       setShowAssignedTo(false);
       setShowComment(false);
+      setShowDueDate(false);
     } else if (
       name == 'workStatus' &&
       +updatedFormData.workStatus.value != TASK_STATUS.Quality_Review_Completed
     ) {
       setShowAssignedTo(true);
       setShowComment(true);
+      setShowDueDate(true);
     }
   };
 
@@ -306,40 +309,43 @@ const AssignWithCategory = ({
             </div>
           </li>
         )}
-        <li className={formData.dueDate != 0 ? 'active' : ''}>
-          <strong>
-            <ImageLoader className="imgFirst img-fluid" name="calendar.svg" />
-            <ImageLoader
-              className="imghover img-fluid"
-              name="calendar-green.svg"
-            />
-          </strong>
-          <span>
-            <span className="statusHeading">Due Date</span>
-            {formData.dueDate != 0 || '' ? (
-              <span className="statusValue dateClose">
-                {format(formData.dueDate, 'dd-MM-yyyy')}
-                <Link to="#" onClick={() => onChange('dueDate', '')}>
-                  <ImageLoader name="close-icon-green.png" />
-                </Link>
-              </span>
-            ) : (
-              <span className="statusValue dateClose">Select</span>
-            )}
-          </span>
-          <div className="dropDown-Menu flexWidth">
-            <div className="optionType">
-              <DatePicker
-                selected={formData.dueDate}
-                minDate={new Date()}
-                onChange={(date) => onChange('dueDate', date)}
-                placeholderText="Select date"
-                inline
-                isClearable={true}
+        {showDueDate && (
+          <li className={formData.dueDate != 0 ? 'active' : ''}>
+            <strong>
+              <ImageLoader className="imgFirst img-fluid" name="calendar.svg" />
+              <ImageLoader
+                className="imghover img-fluid"
+                name="calendar-green.svg"
               />
+            </strong>
+            <span>
+              <span className="statusHeading">Due Date</span>
+              {formData.dueDate != 0 || '' ? (
+                <span className="statusValue dateClose">
+                  {format(formData.dueDate, 'dd-MM-yyyy')}
+                  <Link to="#" onClick={() => onChange('dueDate', '')}>
+                    <ImageLoader name="close-icon-green.png" />
+                  </Link>
+                </span>
+              ) : (
+                <span className="statusValue dateClose">Select</span>
+              )}
+            </span>
+            <div className="dropDown-Menu flexWidth">
+              <div className="optionType">
+                <DatePicker
+                  selected={formData.dueDate}
+                  minDate={new Date()}
+                  onChange={(date) => onChange('dueDate', date)}
+                  placeholderText="Select date"
+                  inline
+                  isClearable={true}
+                />
+              </div>
             </div>
-          </div>
-        </li>
+          </li>
+        )}
+
         {showComment &&
           TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v)) && (
             <>
