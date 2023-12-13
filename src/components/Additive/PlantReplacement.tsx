@@ -148,9 +148,27 @@ const PlantReplacement = ({
           additiveSuggestionFilters
         );
       } else {
+        const fieldObj = additiveSuggestionFilters && {
+          ...additiveSuggestionFilters[field],
+          [e.name]: '',
+        };
+        const updateFilters = {
+          ...additiveSuggestionFilters,
+          [field]: fieldObj,
+        };
+        setAdditiveSuggestionFilters(updateFilters);
         dispatch(toastNotifyError('Min should be lesser than Max'));
       }
     } else {
+      const fieldObj = additiveSuggestionFilters && {
+        ...additiveSuggestionFilters[field],
+        [e.name]: '',
+      };
+      const updateFilters = {
+        ...additiveSuggestionFilters,
+        [field]: fieldObj,
+      };
+      setAdditiveSuggestionFilters(updateFilters);
       dispatch(toastNotifyError('Please enter the numeric or decimal digit'));
     }
   };
