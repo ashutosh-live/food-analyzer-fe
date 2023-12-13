@@ -212,11 +212,10 @@ const PlantReplacement = ({
   return (
     <div className="row">
       <div className="additivesContanier plantsParts-container">
-        <div className="plantReplacement-Block addtiveColumn-Bar">
+        <div className="plantReplacement-Block addtiveFull-Bar">
           <div className="filterSection">
-            <h2>Replacements Suggestions</h2>            
-          </div>
-          <div className="filterBar-coloum">
+            <h2>Replacements Suggestions</h2>
+
             <div className="main-search">
               <AsyncSelect
                 cacheOptions
@@ -250,7 +249,7 @@ const PlantReplacement = ({
                         name="Filter-green.svg"
                       />
                     </span>
-                    <label htmlFor="fileters">Set To Default Filters</label>                    
+                    <label htmlFor="fileters">Set To Default Filters</label>
                   </button>
                 </div>
               </>
@@ -317,12 +316,12 @@ const PlantReplacement = ({
         <DataGrid
           dataGridSettings={{
             ...ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID_SETTINGS,
-            limit: 20,
+            limit: 3,
             showResult: false,
           }}
           gridData={{
             ...replacementSuggestions,
-            totalResultCount: 20,
+            totalResultCount: 3,
           }}
           onRowClick={handleSuggestionClick}
         />
