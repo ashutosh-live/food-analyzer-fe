@@ -212,11 +212,12 @@ const PlantReplacement = ({
   return (
     <div className="row">
       <div className="additivesContanier plantsParts-container">
-        <div className="plantReplacement-Block addtiveFull-Bar">
+        <div className="plantReplacement-Block addtiveColumn-Bar">
           <div className="filterSection">
             <h2>Replacements Suggestions</h2>
-
-            <div className="main-search">
+          </div>  
+          <div className="filterBar-coloum">
+            <div className="main-search-1">
               <AsyncSelect
                 cacheOptions
                 //formatOptionLabel={formatOptionLabel}

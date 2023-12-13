@@ -1080,6 +1080,111 @@
         .filterBar-coloum{
             display: flex;
             flex-flow: wrap;
+            .main-search-1{                
+                position:relative;   
+                width:450px;
+                height:48px;   
+                @media screen and (max-width:1440px) {
+                    width:430px;
+                }
+                @media screen and (max-width:1366px) {
+                    width:410px;
+                }
+                input[type="text"]{
+                    width:450px;
+                    height:44px;  
+                    color: #6C7789;
+                    font-family: 'PT Sans';
+                    font-size: 1rem;
+                    letter-spacing: 0;
+                    line-height: 27px;       
+                    font-weight: 400;
+                    border-radius:8px;
+                    @media screen and (max-width:1440px) {
+                        width:430px;
+                    }
+                    @media screen and (max-width:1366px) {
+                        width:410px;
+                    }
+                }
+                .css-1s2u09g-control, .css-1pahdxg-control, .css-13cymwt-control{
+                    min-height: 48px !important;
+                    height: 48px !important; 
+                    color: #6C7789!important;
+                    background:#fff!important;
+                    border: 2px solid #E9E9E9!important;
+                    padding:0px 0px!important;
+                }
+                .css-6j8wv5-Input{
+                    height: 44px !important; 
+                }
+                .css-14el2xx-placeholder {
+                    margin: 0px !important;
+                    height: 42px;
+                    line-height: 43px;
+                }
+                .css-tj5bde-Svg{
+                    display:none;
+                }
+                .css-1pndypt-Input{
+                    margin:0px!important;
+                    padding:0px!important;
+                    height: 44px !important; 
+                    color: #6C7789!important;
+                }
+                .css-319lph-ValueContainer{
+                    height: 44px !important; 
+                    font-size: 1rem !important;
+                    font-weight: 400;
+                }
+                button{
+                    position: absolute;
+                    top:8px;
+                    right:8px;
+                    height: 32px;
+                    width: 32px;
+                    border-radius: 4px;
+                    background-color: #7FB541;
+                    border: none;
+                    line-height: 13px;
+                    svg{
+                        margin-top:0px;  
+                    }
+                    &.closeBtn{
+                        right:12px;
+                        background: none;
+                        width: 26px;
+                        top:7px;
+                        border-radius: 0px;       
+                    }
+                } 
+                .filterDropdown{
+                    position: absolute;
+                    width: 100%;
+                    padding: 10px 15px;
+                    background: #fff;
+                    border: 2px solid #E9E9E9;
+                    border-radius: 0 0 8px 8px;
+                    -webkit-border-radius: 0 0 8px 8px;
+                    -moz-border-radius: 0 0 8px 8px;
+                    border-top: none;
+                    z-index: 9999;
+                    top: 42px;   
+                    li{
+                        display:block;
+                        a{
+                            color: #6C7789;                          
+                            font-size: 16px;
+                            letter-spacing: 0;
+                            line-height: 37px;
+                            display:block;
+                            &:hover{
+                                color:#7FB541;
+                            }
+                        }
+                    }
+                }    
+            }
             .filterBtn {
                 position: relative;
                 margin-left: 16px;
