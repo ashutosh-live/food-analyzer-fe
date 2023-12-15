@@ -371,42 +371,33 @@ const PlantExtract = ({ plantId, data }: PlantExtractProp) => {
                       <strong>
                         <Select
                           name="plantPart"
-                          options={plantPartsLookUp}
-                          value={plantPartsLookUp.filter(
-                            (obj) => obj.value === data.plantPart.value
-                          )}
+                          options={data.plantPart}
+                          value={data.plantPart}
                           isDisabled
                         />
                       </strong>
                     </li>
 
-                    {/* <li>
+                    <li>
                       <label htmlFor="plantSubPart">Plant Sub Part</label>
                       <strong>
                         <Select
                           name="plantSubPart"
-                          options={plantSubPartsLookUp}
-                          value={plantSubPartsLookUp.filter(
-                            (obj) => obj.value === data.plantSubPart.value
-                          )}
+                          options={data.plantSubPart}
+                          value={data.plantSubPart}
                           isDisabled
                         />
                       </strong>
-                    </li> */}
+                    </li>
 
                     <li>
                       <label htmlFor="plantForm">Plant Form *</label>
                       <strong>
                         <Select
                           name="plantForm"
-                          options={plantFormsLookUp}
+                          options={data.plantForm}
                           isDisabled
-                          value={
-                            plantFormsLookUp &&
-                            plantFormsLookUp.filter(
-                              (obj) => obj.value === data.plantForm.value
-                            )
-                          }
+                          value={data.plantForm}
                         />
                       </strong>
                     </li>

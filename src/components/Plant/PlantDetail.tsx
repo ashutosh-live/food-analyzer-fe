@@ -51,7 +51,6 @@ const PlantDetail = ({ dataID, readonly }: PlantDetailProps) => {
 
   useEffect(() => {
     setPlantsFormData(getPlantFormData(plantsData));
-    console.log(plantsData);
   }, [plantsData]);
 
   const handleFormChange = (

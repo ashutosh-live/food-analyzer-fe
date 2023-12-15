@@ -162,7 +162,7 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
       })
     );
   };
-  console.log(data);
+
   return (
     <>
       <div ref={functionalityRef} className="row">
@@ -344,10 +344,9 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
                       <strong>
                         <Select
                           name="functionality"
-                          options={plantFunctionalitiesLookup}
-                          value={plantFunctionalitiesLookup.find(
-                            (obj) => obj.value === data.functionality.value
-                          )}
+                          options={data.functionality}
+                          defaultValue={data.functionality}
+                          value={data.functionality}
                           isDisabled
                         />
                       </strong>
@@ -399,10 +398,9 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
                       <strong>
                         <Select
                           name="plantPart"
-                          options={plantPartsLookUp}
-                          value={plantPartsLookUp.filter(
-                            (obj) => obj.value === data.plantPart.value
-                          )}
+                          options={data.plantPart}
+                          defaultValue={data.plantPart}
+                          value={data.plantPart}
                           isDisabled
                         />
                       </strong>
