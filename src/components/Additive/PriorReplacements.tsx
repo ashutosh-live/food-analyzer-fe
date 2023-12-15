@@ -19,6 +19,7 @@ import {
   SORT_ORDER,
 } from '../../utils/types';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
+import PlantPreview from './PlantPreview';
 
 interface PriorReplacementsProps {
   additiveId: number;
@@ -72,10 +73,14 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
   } = useAppSelector((state) => state.additiveDetail);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [additiveReplacementId, setAdditiveReplacementId] = useState(0);
+  const [plantId, setPlantId] = useState(0);
+  const [plantExtractionId, setPlantExtractionId] = useState(0);
+  const [selectedRowDetails, setSelectedRowDetails] = useState({});
   const [showReplacementTagging, setShowReplacementTagging] = useState(false);
   const [comment, setComment] = useState<string>('');
   const [status, setStatus] = useState<string | number>('');
   const [replacementType, setReplacementType] = useState<string | number>('');
+  const [showPlantDetail, setShowPlantDetail] = useState(false);
   const [selectedFoodCategory, setSelectedFoodCategory] = useState<
     FoodCategoryLookUp[]
   >([]);
@@ -99,9 +104,13 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
   }, [additiveId]);
   const handleReplacementView = (rowItem: {
     id: number | string;
-    data: { plantName: { value: number; label: string } };
+    data: object;
   }) => {
-    window.open(`/plants/${rowItem.data.plantName.value}`, '_blank');
+    setShowPlantDetail(true);
+    setPlantId(rowItem.data.plantName.value);
+    setPlantExtractionId(rowItem.data.preparation.value);
+    setSelectedRowDetails(rowItem.data);
+    //window.open(`/plants/${rowItem.data.plantName.value}`, '_blank');
   };
 
   const handleRowDelete = (rowItem: { id: number | string }) => {
@@ -128,6 +137,7 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
   const handleCancelModal = () => {
     setShowConfirmModel(false);
     setShowReplacementTagging(false);
+    setShowPlantDetail(false);
   };
 
   const handleRowEdit = (rowItem: GridRow) => {
@@ -227,6 +237,15 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
           replacementType={replacementType}
           setStatus={setStatus}
           status={status}
+        />
+      )}
+      {showPlantDetail && (
+        <PlantPreview
+          plantId={plantId}
+          plantExtractionId={plantExtractionId}
+          showPlantDetail={showPlantDetail}
+          selectedRowDetails={selectedRowDetails}
+          handleCancel={handleCancelModal}
         />
       )}
     </>

@@ -16,6 +16,8 @@ import {
 } from './plantProperties';
 import PlantPropertiesForm from '../components/Plant/PlantPropertiesForm';
 import PlantDetail from '../components/Plant/PlantDetail';
+import PlantFunctionalities from '../components/Plant/PlantFunctionalities';
+import PlantExtract from '../components/Plant/PlantExtract';
 
 // APP TEXT
 // PAGES TITLE
@@ -512,6 +514,36 @@ export const PLANT_DETAIL_TABS: TabPaneSettings = [
     LABELS: ['Ayurveda'],
     COMPONENT: PlantPropertiesForm,
     PROPERTIES: AYURVEDAS_PROPERTIES,
+  },
+];
+
+export const PLANT_PREVIEW_TABS: TabPaneSettings = [
+  {
+    ID: 'plantDetail',
+    LABELS: ['Plant Details'],
+    COMPONENT: PlantDetail,
+  },
+  {
+    ID: 'plantFunctionality',
+    LABELS: ['Functionality'],
+    COMPONENT: PlantFunctionalities,
+  },
+  {
+    ID: 'plantPreparations',
+    LABELS: ['Preparation'],
+    COMPONENT: PlantExtract,
+  },
+  {
+    ID: 'physicoChemical',
+    LABELS: ['Physico Chemical & ', 'Mechanical Properties'],
+    COMPONENT: PlantPropertiesForm,
+    PROPERTIES: PHYSICO_CHEMICAL_PROPERTIES,
+  },
+  {
+    ID: 'organoleptic',
+    LABELS: ['Organoleptic/', 'Sensory Properties'],
+    COMPONENT: PlantPropertiesForm,
+    PROPERTIES: ORGANOLETIC_SENSORY_PROPERTIES,
   },
 ];
 

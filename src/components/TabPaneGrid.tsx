@@ -9,6 +9,7 @@ interface TabPaneGridProps {
   plantExtractionId?: number;
   readOnly?: boolean;
   data?: any;
+  plantId?: number;
 }
 
 const TabPaneGrid = ({
