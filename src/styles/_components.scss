@@ -1217,6 +1217,58 @@
             }
         }
     }
+    &.plantPreview-Modal{  
+        .plantsParts-container .add-functionalities .formListing-block .formSection-New .formListing li strong textarea{
+            background:#fff;
+        }  
+        .middle-wrapper{
+            padding:0px;
+            margin:0px;
+        }   
+        .full-left-panel-tabs{
+            gap:0px;
+            padding:0px;
+            .fixed-right-panel{
+                .tab-content{
+                    box-shadow:none;
+                    padding:0px;
+                    .tab-pane{
+                        &.plantsTabs-inner{
+                            .plantsTabs{
+                                .nav{
+                                    /*justify-content: center;*/
+                                    .nav-link{
+                                        font-size: 16px;
+                                        line-height:18px;
+                                        padding: 10px 22px 10px;   
+                                        &.active{
+                                            font-size:16px;
+                                        }
+                                    }
+                                }
+                                .tab-content{
+                                    .dashboard-form-container{
+                                        padding:0px;
+                                    }
+                                }
+                            }    
+                        }
+                        .css-16xfy0z-control{
+                            background:#fff;
+                        }
+                        .css-1h01tm3-Input{
+                            margin:0px;
+                            padding-top:0px;
+                            padding-bottom:0px;
+                        }
+                        .noPointer{
+                            pointer-events: none;
+                        }
+                    }
+                }                                
+            }    
+        }         
+    }
 }
 
 .modal-95w {

@@ -60,7 +60,7 @@ const PlantPreview = ({
   return (
     <Modal
       show={showPlantDetail}
-      dialogClassName="confirmation-modal replacementTagging-modal"
+      dialogClassName="confirmation-modal replacementTagging-modal plantPreview-Modal"
       onHide={handleCancel}
       animation={false}
     >
