@@ -8,6 +8,7 @@ import { PLANT_PREVIEW_TABS } from '../../utils/constants';
 import NotFound from '../NotFound';
 import TabPaneGrid from '../TabPaneGrid';
 import { Modal } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 
 interface PlantPreviewProps {
   plantId: number;
@@ -55,7 +56,9 @@ const PlantPreview = ({
       />
     );
   };
-
+  const handlePlantNameClick = () => {
+    window.open(`/plants/${plantId}`, '_blank');
+  };
   if (errorMsg && errorMsg === 'GEN0012') return <NotFound homeUrl="/plants" />;
   return (
     <Modal
@@ -69,7 +72,11 @@ const PlantPreview = ({
           <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
             <div className="top-breadcrumb-header">
               <ul className="breadcrumb-div">
-                <li>{plantName}</li>
+                <li aria-hidden>
+                  <Link to="#" onClick={handlePlantNameClick}>
+                    {plantName}
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>
