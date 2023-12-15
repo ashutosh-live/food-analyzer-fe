@@ -64,18 +64,20 @@ const PlantPreview = ({
       onHide={handleCancel}
       animation={false}
     >
+      <Modal.Header closeButton>
+        <div className="row">
+          <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div className="top-breadcrumb-header">
+              <ul className="breadcrumb-div">
+                <li>{plantName}</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </Modal.Header>
       <Modal.Body>
         <section className="middle-wrapper">
           <div className="container-fluid">
-            <div className="row">
-              <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
-                <div className="top-breadcrumb-header">
-                  <ul className="breadcrumb-div">
-                    <li>{plantName}</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
             <div className="row">
               <div className="full-left-panel-tabs">
                 <div className="fixed-right-panel">
