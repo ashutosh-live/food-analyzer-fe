@@ -22,6 +22,7 @@ import PlantProperties from './PlantProperties';
 
 interface PlantExtractProp {
   plantId: number;
+  data?: object;
 }
 const getEditExtractionFormData = (
   plantFuncRow: Record<string, GridCell> | undefined = {}
@@ -35,7 +36,7 @@ const getEditExtractionFormData = (
     {}
   );
 
-const PlantExtract = ({ plantId }: PlantExtractProp) => {
+const PlantExtract = ({ plantId, data }: PlantExtractProp) => {
   const dispatch = useAppDispatch();
   const progressStatus = useAppSelector((state) => state.plantDetail.status);
   const extractRef = useRef<HTMLDivElement>(null);
@@ -60,7 +61,7 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
   const [selectedLabSamples, setSelectedLabSamples] = useState([]);
   const { plantExtractions } = useAppSelector((state) => state.plantDetail);
   useEffect(() => {
-    dispatch(getPlantExtractions(plantId));
+    plantId && dispatch(getPlantExtractions(plantId));
     setShowAddExtraction(false);
     setSelectedLabSamples(extractionFormData.labSamples);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -211,8 +212,8 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
         <div className="plantsParts-container">
           <div className="add-functionalities">
             <div className="small-title">
-              <h2>Preparations</h2>
-              {!showAddExtraction && (
+              {!data && <h2>Preparations</h2>}
+              {!showAddExtraction && !data && (
                 <Link to="#" className="addBtn" onClick={handleToggle}>
                   <span>
                     <ImageLoader
@@ -227,7 +228,7 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
                 </Link>
               )}
             </div>
-            {showAddExtraction && (
+            {!data && showAddExtraction && (
               <div className="formListing-block">
                 <div className="formSection-New">
                   <ul className="formListing">
@@ -346,20 +347,83 @@ const PlantExtract = ({ plantId }: PlantExtractProp) => {
                 </ul>
               </div>
             )}
+            {!data && (
+              <DataGrid
+                dataGridSettings={{
+                  ...PLANT_EXTRACTION_GRID_SETTINGS,
+                  limit: plantExtractions.totalResultCount,
+                  showResult: false,
+                }}
+                gridData={{
+                  ...plantExtractions,
+                  totalResultCount: plantExtractions.totalResultCount,
+                }}
+                //onRowEdit={handleEditClick}
+                onRowClick={handleEditClick}
+              />
+            )}
+            {data && (
+              <div className="formListing-block">
+                <div className="formSection-New">
+                  <ul className="formListing">
+                    <li>
+                      <label htmlFor="plantPart">Plant Part *</label>
+                      <strong>
+                        <Select
+                          name="plantPart"
+                          options={plantPartsLookUp}
+                          value={plantPartsLookUp.filter(
+                            (obj) => obj.value === data.plantPart.value
+                          )}
+                          isDisabled
+                        />
+                      </strong>
+                    </li>
 
-            <DataGrid
-              dataGridSettings={{
-                ...PLANT_EXTRACTION_GRID_SETTINGS,
-                limit: plantExtractions.totalResultCount,
-                showResult: false,
-              }}
-              gridData={{
-                ...plantExtractions,
-                totalResultCount: plantExtractions.totalResultCount,
-              }}
-              //onRowEdit={handleEditClick}
-              onRowClick={handleEditClick}
-            />
+                    {/* <li>
+                      <label htmlFor="plantSubPart">Plant Sub Part</label>
+                      <strong>
+                        <Select
+                          name="plantSubPart"
+                          options={plantSubPartsLookUp}
+                          value={plantSubPartsLookUp.filter(
+                            (obj) => obj.value === data.plantSubPart.value
+                          )}
+                          isDisabled
+                        />
+                      </strong>
+                    </li> */}
+
+                    <li>
+                      <label htmlFor="plantForm">Plant Form *</label>
+                      <strong>
+                        <Select
+                          name="plantForm"
+                          options={plantFormsLookUp}
+                          isDisabled
+                          value={
+                            plantFormsLookUp &&
+                            plantFormsLookUp.filter(
+                              (obj) => obj.value === data.plantForm.value
+                            )
+                          }
+                        />
+                      </strong>
+                    </li>
+                    <li className="fullCol topAlign">
+                      <label htmlFor="preparation">Preparation *</label>
+                      <strong>
+                        <textarea
+                          name="preparation"
+                          value={data?.preparation.label || ''}
+                          readOnly
+                        ></textarea>
+                      </strong>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -201,9 +201,9 @@ const PlantWrapper = () => {
               </div>
             </div>
           </div>
-        </div>            
+        </div>
         <div className="row">
-          <div className="full-left-panel-tabs">            
+          <div className="full-left-panel-tabs">
             <div className="fixed-left-panel">
               <nav>
                 <div className="nav nav-tabs" id="nav-tab" role="tablist">
@@ -259,7 +259,7 @@ const PlantWrapper = () => {
                       </p>
                     </div>
                   </div>
-                </div>  
+                </div>
                 <div
                   className={
                     activeLeftMenu === 'plant-details'

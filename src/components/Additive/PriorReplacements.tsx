@@ -74,6 +74,8 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [additiveReplacementId, setAdditiveReplacementId] = useState(0);
   const [plantId, setPlantId] = useState(0);
+  const [plantExtractionId, setPlantExtractionId] = useState(0);
+  const [selectedRowDetails, setSelectedRowDetails] = useState({});
   const [showReplacementTagging, setShowReplacementTagging] = useState(false);
   const [comment, setComment] = useState<string>('');
   const [status, setStatus] = useState<string | number>('');
@@ -102,10 +104,12 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
   }, [additiveId]);
   const handleReplacementView = (rowItem: {
     id: number | string;
-    data: { plantName: { value: number; label: string } };
+    data: object;
   }) => {
     setShowPlantDetail(true);
     setPlantId(rowItem.data.plantName.value);
+    setPlantExtractionId(rowItem.data.preparation.value);
+    setSelectedRowDetails(rowItem.data);
     //window.open(`/plants/${rowItem.data.plantName.value}`, '_blank');
   };
 
@@ -133,6 +137,7 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
   const handleCancelModal = () => {
     setShowConfirmModel(false);
     setShowReplacementTagging(false);
+    setShowPlantDetail(false);
   };
 
   const handleRowEdit = (rowItem: GridRow) => {
@@ -234,7 +239,15 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
           status={status}
         />
       )}
-      {showPlantDetail && <PlantPreview plantId={plantId} />}
+      {showPlantDetail && (
+        <PlantPreview
+          plantId={plantId}
+          plantExtractionId={plantExtractionId}
+          showPlantDetail={showPlantDetail}
+          selectedRowDetails={selectedRowDetails}
+          handleCancel={handleCancelModal}
+        />
+      )}
     </>
   );
 };

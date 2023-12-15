@@ -21,6 +21,7 @@ import { PLANT_MSG } from '../../utils/messages';
 
 interface FunctionlitiesProp {
   plantId: number;
+  data?: object;
 }
 
 const getEditFuncFormData = (
@@ -35,7 +36,7 @@ const getEditFuncFormData = (
     {}
   );
 
-const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
+const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
   const dispatch = useAppDispatch();
   const progressStatus = useAppSelector((state) => state.plantDetail.status);
   const functionalityRef = useRef<HTMLDivElement>(null);
@@ -55,7 +56,7 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
 
   useEffect(() => {
-    dispatch(getPlantFunctionalities(plantId));
+    plantId && dispatch(getPlantFunctionalities(plantId));
     setShowAddFunctionality(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plantId]);
@@ -161,15 +162,15 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
       })
     );
   };
-  console.log(showAddFunctionality, '-----');
+  console.log(data);
   return (
     <>
       <div ref={functionalityRef} className="row">
         <div className="plantsParts-container">
           <div className="add-functionalities">
             <div className="small-title">
-              <h2>Functionalities</h2>
-              {!showAddFunctionality && (
+              {!data && <h2>Functionalities</h2>}
+              {!showAddFunctionality && !data && (
                 <Link to="#" className="addBtn" onClick={handleToggle}>
                   <span>
                     <ImageLoader
@@ -320,19 +321,116 @@ const PlantFunctionalities = ({ plantId }: FunctionlitiesProp) => {
                 </ul>
               </div>
             )}
-
-            <DataGrid
-              dataGridSettings={{
-                ...PLANT_FUNCTIONALITY_GRID_SETTINGS,
-                limit: plantFunctionalities.totalResultCount,
-                showResult: false,
-              }}
-              gridData={{
-                ...plantFunctionalities,
-                totalResultCount: plantFunctionalities.totalResultCount,
-              }}
-              onRowClick={handleEditClick}
-            />
+            {!data && (
+              <DataGrid
+                dataGridSettings={{
+                  ...PLANT_FUNCTIONALITY_GRID_SETTINGS,
+                  limit: plantFunctionalities.totalResultCount,
+                  showResult: false,
+                }}
+                gridData={{
+                  ...plantFunctionalities,
+                  totalResultCount: plantFunctionalities.totalResultCount,
+                }}
+                onRowClick={handleEditClick}
+              />
+            )}
+            {data && (
+              <div className="formListing-block">
+                <div className="formSection-New form-Alignment">
+                  <ul className="formListing">
+                    <li>
+                      <label htmlFor="functionality">Functionality *</label>
+                      <strong>
+                        <Select
+                          name="functionality"
+                          options={plantFunctionalitiesLookup}
+                          value={plantFunctionalitiesLookup.find(
+                            (obj) => obj.value === data.functionality.value
+                          )}
+                          isDisabled
+                        />
+                      </strong>
+                    </li>
+                    <li className="topAlign">
+                      <label
+                        className="lineHeight"
+                        htmlFor="bioActiveCompounds"
+                      >
+                        Bio Active
+                        <br />
+                        Compounds
+                      </label>
+                      <strong>
+                        <textarea
+                          name="bioActiveCompounds"
+                          value={data?.bioActiveCompounds.label || ''}
+                          readOnly
+                        ></textarea>
+                      </strong>
+                    </li>
+                    <li>
+                      <label htmlFor="source">Source</label>
+                      <strong>
+                        <Select
+                          name="source"
+                          options={sourceLookup}
+                          value={sourceLookup.filter(
+                            (obj) => obj.value === data?.source.value
+                          )}
+                          isDisabled
+                        />
+                      </strong>
+                    </li>
+                    <li className="topAlign">
+                      <label htmlFor="sourceLink">Source link</label>
+                      <strong>
+                        <textarea
+                          name="sourceLink"
+                          value={data?.sourceLink.label || ''}
+                          readOnly
+                        ></textarea>
+                      </strong>
+                    </li>
+                  </ul>
+                  <ul className="formListing">
+                    <li>
+                      <label htmlFor="plantPart">Plant Part *</label>
+                      <strong>
+                        <Select
+                          name="plantPart"
+                          options={plantPartsLookUp}
+                          value={plantPartsLookUp.filter(
+                            (obj) => obj.value === data.plantPart.value
+                          )}
+                          isDisabled
+                        />
+                      </strong>
+                    </li>
+                    <li className="topAlign">
+                      <label htmlFor="explanation">Explanation</label>
+                      <strong>
+                        <textarea
+                          name="explanation"
+                          value={data?.explanation.label || ''}
+                          readOnly
+                        ></textarea>
+                      </strong>
+                    </li>
+                    <li className="topAlign">
+                      <label htmlFor="comment">Comment</label>
+                      <strong>
+                        <textarea
+                          name="comment"
+                          value={data?.comment.label || ''}
+                          readOnly
+                        ></textarea>
+                      </strong>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
