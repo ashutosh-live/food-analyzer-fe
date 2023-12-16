@@ -336,12 +336,16 @@ export const additiveFieldsLookup = () =>
 
 export const searchPlantsReplacementSuggestions = (
   additiveId: number,
+  plantId: number,
   payload: any
 ) =>
-  fetcher(`/plants/search-plant-replacement-suggestion/${additiveId}`, {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  })
+  fetcher(
+    `/plants/search-plant-replacement-suggestion/${plantId}/${additiveId}`,
+    {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }
+  )
     .then((response) => response.json())
     .then((data) => data)
     .catch((error) => {

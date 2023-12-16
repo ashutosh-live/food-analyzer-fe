@@ -192,7 +192,6 @@ export const assignAdditiveTasks =
   ) =>
   async (dispatch: AppDispatch) => {
     taskFormData.selectedRows = selectedRowList;
-
     const taskData: AssignAdditiveTask = {
       additiveId: 0,
       assignedTo: 0,
@@ -207,6 +206,12 @@ export const assignAdditiveTasks =
     if (taskFormData['foodCategory'].value) {
       taskData.foodCategory = taskFormData['foodCategory'].value;
     }
+
+    if (taskFormData['dueDate']) {
+      taskData.dueDate = taskFormData['dueDate'];
+    }
+ 
+    console.log('---->', taskFormData);
 
     if (taskFormData.comment) {
       taskData.comment = taskFormData.comment;

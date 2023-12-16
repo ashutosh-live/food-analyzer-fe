@@ -1,28 +1,35 @@
 import { useCallback, useEffect, useState } from 'react';
 import AsyncSelect from 'react-select/async';
-import { debounce } from 'underscore';
+import { debounce, filter } from 'underscore';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { getPlantReplacementSuggestions } from '../../services/additiveDetail';
 import SearchPlantReplacement from './SearchPlantReplacement';
-import { LookUp } from '../../utils/types';
+import {
+  AdditiveFunctionalityField,
+  AdditiveSuggestionFilters,
+  LookUp,
+} from '../../utils/types';
 import ImageLoader from '../ImageLoader';
 import DataGrid from '../DataGrid';
-import {
-  ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID_SETTINGS,
-  ADDITIVE_SUGGESION_FILTERS,
-} from '../../utils/additive';
+import { ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID_SETTINGS } from '../../utils/additive';
 import { searchPlantsReplacementSuggestion } from '../../slices/additiveDetail';
+import { ADDITIVE_SUGGESION_FILTERS } from '../../utils/additiveFunctionalityMapping';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
+import { validateProperty } from '../../utils/validation';
+import { toastNotifyError } from '../../slices/toast';
 
 interface PlantReplacementProps {
   additiveId: number;
   functionality: number;
   additivePlantReplacementTagging: number;
+  functionalityName: string;
 }
 
 const PlantReplacement = ({
   additiveId,
   functionality,
   additivePlantReplacementTagging,
+  functionalityName,
 }: PlantReplacementProps) => {
   const dispatch = useAppDispatch();
   const [plantId, setPlantId] = useState(0);
@@ -33,17 +40,27 @@ const PlantReplacement = ({
   const { replacementSuggestions } = useAppSelector(
     (state) => state.additiveDetail
   );
-  const [showFilters, setShowFilters] = useState(false);
-  const [additiveSuggestionFilters, setAdditiveSuggestionFilters] = useState(
-    []
-  );
+  const [changeFilters, setChangeFilters] = useState(false);
+  const [additiveSuggestionFilters, setAdditiveSuggestionFilters] =
+    useState<AdditiveSuggestionFilters>([]);
   useEffect(() => {
-    dispatch(searchPlantsReplacementSuggestion(additiveId, {}));
+    let updateFilters = additiveSuggestionFilters;
+    ADDITIVE_SUGGESION_FILTERS[functionalityName] &&
+      ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
+        (filter: AdditiveFunctionalityField) => {
+          updateFilters = {
+            ...updateFilters,
+            [filter.ID]: {
+              min: filter.Min,
+              max: filter.Max,
+            },
+          };
+        }
+      );
+    setAdditiveSuggestionFilters(updateFilters);
+    handleSearchReplacementSuggestions(additiveId, 0, updateFilters);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);
-  const handleFilterToggle = () => {
-    setShowFilters(!showFilters);
-  };
 
   const handleInputChange = (newValue: string) => {
     newValue.replace(/\W/g, '');
@@ -55,6 +72,11 @@ const PlantReplacement = ({
     setSelectedValue(selectedOption);
     setExtractionID(0);
     setPlantFunctionalityId(0);
+    handleSearchReplacementSuggestions(
+      additiveId,
+      +selectedOption.value,
+      additiveSuggestionFilters
+    );
   };
 
   const loadOptions = useCallback(
@@ -70,23 +92,6 @@ const PlantReplacement = ({
     getPlantReplacementSuggestions(inputValue, functionalityId).then(
       (response) => response.data
     );
-  // const formatOptionLabel = ({
-  //   label,
-  //   scientificName,
-  // }: {
-  //   value: string;
-  //   label: string;
-  //   scientificName: string;
-  // }) => (
-  //   <div className="css-searchText">
-  //     <div className="label-option">{label}</div>
-  //     {scientificName && (
-  //       <div className="css-scientificName-option">
-  //         Sciencetific Name - ({scientificName})
-  //       </div>
-  //     )}
-  //   </div>
-  // );
 
   const handleSuggestionClick = (rowItem: {
     id: number | string;
@@ -99,24 +104,138 @@ const PlantReplacement = ({
   };
 
   const handleFilterChange = (
-    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    field: string
   ) => {
     const e = event.currentTarget;
-    const updateFilters = {
-      ...additiveSuggestionFilters,
-      [e.name]: e.value,
-    };
-    setAdditiveSuggestionFilters(updateFilters);
-    dispatch(searchPlantsReplacementSuggestion(additiveId, updateFilters));
+    //validation to check the numeric field
+    const fieldValidate = validateProperty(e.value, 'decimalNegativePositive');
+    //
+    if (fieldValidate) {
+      const fieldObj = additiveSuggestionFilters && {
+        ...additiveSuggestionFilters[field],
+        [e.name]: e.value,
+      };
+      const updateFilters = {
+        ...additiveSuggestionFilters,
+        [field]: fieldObj,
+      };
+      setAdditiveSuggestionFilters(updateFilters);
+      setChangeFilters(true);
+    }
   };
 
+  const searchPlantsReplacementSuggestions = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    field: string
+  ) => {
+    const e = event.currentTarget;
+    const fieldValidate = validateProperty(e.value, 'decimalNegativePositive');
+    const minValue =
+      additiveSuggestionFilters[field]['min'] != ''
+        ? +additiveSuggestionFilters[field]['min']
+        : '';
+    if (fieldValidate) {
+      const maxValue = +additiveSuggestionFilters[field]['max'];
+      if (
+        (minValue != '' && minValue <= maxValue) ||
+        minValue == '' ||
+        additiveSuggestionFilters[field]['max'] == ''
+      ) {
+        handleSearchReplacementSuggestions(
+          additiveId,
+          0,
+          additiveSuggestionFilters
+        );
+      } else {
+        const fieldObj = additiveSuggestionFilters && {
+          ...additiveSuggestionFilters[field],
+          [e.name]: '',
+        };
+        const updateFilters = {
+          ...additiveSuggestionFilters,
+          [field]: fieldObj,
+        };
+        setAdditiveSuggestionFilters(updateFilters);
+        dispatch(toastNotifyError('Min should be lesser than Max'));
+      }
+    } else {
+      const fieldObj = additiveSuggestionFilters && {
+        ...additiveSuggestionFilters[field],
+        [e.name]: '',
+      };
+      const updateFilters = {
+        ...additiveSuggestionFilters,
+        [field]: fieldObj,
+      };
+      setAdditiveSuggestionFilters(updateFilters);
+      dispatch(toastNotifyError('Please enter the numeric or decimal digit'));
+    }
+  };
+
+  const handleSearchClose = () => {
+    setPlantId(0);
+    setPlantFunctionalityId(0);
+    setExtractionID(0);
+    setSelectedValue('');
+    (async () => {
+      dispatch(showOverlay());
+      dispatch(
+        searchPlantsReplacementSuggestion(
+          additiveId,
+          0,
+          additiveSuggestionFilters,
+          () => dispatch(hideOverlay())
+        )
+      );
+      //dispatch(hideOverlay());
+    })();
+  };
+  const handleDefaultFilters = () => {
+    let updateFilters = additiveSuggestionFilters;
+    ADDITIVE_SUGGESION_FILTERS[functionalityName] &&
+      ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
+        (filter: AdditiveFunctionalityField) => {
+          updateFilters = {
+            ...updateFilters,
+            [filter.ID]: {
+              min: filter.Min,
+              max: filter.Max,
+            },
+          };
+        }
+      );
+    setAdditiveSuggestionFilters(updateFilters);
+    setChangeFilters(false);
+  };
+
+  const handleSearchReplacementSuggestions = (
+    additiveId: number,
+    plantId: number,
+    additiveSuggestionFilters: AdditiveSuggestionFilters
+  ) => {
+    (async () => {
+      dispatch(showOverlay());
+      dispatch(
+        searchPlantsReplacementSuggestion(
+          additiveId,
+          plantId,
+          additiveSuggestionFilters,
+          () => dispatch(hideOverlay())
+        )
+      );
+      //dispatch(hideOverlay());
+    })();
+  };
   return (
     <div className="row">
       <div className="additivesContanier plantsParts-container">
-        <div className="plantReplacement-Block addtiveFull-Bar">
+        <div className="plantReplacement-Block addtiveColumn-Bar">
           <div className="filterSection">
-            <h2>Search Plant</h2>
-            <div className="main-search">
+            <h2>Replacements Suggestions</h2>
+          </div>  
+          <div className="filterBar-coloum">
+            <div className="main-search-1">
               <AsyncSelect
                 cacheOptions
                 //formatOptionLabel={formatOptionLabel}
@@ -124,19 +243,11 @@ const PlantReplacement = ({
                 onChange={(selectedOption) => handleOnChange(selectedOption)}
                 // defaultOptions
                 onInputChange={handleInputChange}
-                placeholder="Search By Common Name, Scientific Name ..."
+                placeholder="Search Plant By Common Name, Scientific Name ..."
                 value={selectedValue}
               />
               {selectedValue && (
-                <button
-                  className="closeBtn"
-                  onClick={() => {
-                    setPlantId(0);
-                    setPlantFunctionalityId(0);
-                    setExtractionID(0);
-                    setSelectedValue('');
-                  }}
-                >
+                <button className="closeBtn" onClick={handleSearchClose}>
                   <ImageLoader
                     className="img-fluid"
                     name="close-icon.png"
@@ -154,43 +265,81 @@ const PlantReplacement = ({
                 />
               </button>
             </div>
-            <div className="filterBtn">
-              <button id="filterToggle" onClick={handleFilterToggle}>
-                <span>
-                  <ImageLoader className="imgFirst" name="Filter.svg" />
-                  <ImageLoader className="imghover" name="Filter-green.svg" />
-                </span>
-                <label htmlFor="fileters">Filters</label>
-              </button>
-            </div>
-            {/* <div className="totalResults">
-              <span>136112 Results</span>
-            </div> */}
+            {ADDITIVE_SUGGESION_FILTERS[functionalityName] && changeFilters && (
+              <>
+                <div className="filterBtn">
+                  <button id="filterToggle" onClick={handleDefaultFilters}>
+                    <span>
+                      <ImageLoader className="imgFirst" name="Filter.svg" />
+                      <ImageLoader
+                        className="imghover"
+                        name="Filter-green.svg"
+                      />
+                    </span>
+                    <label htmlFor="fileters">Set To Default Filters</label>
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         </div>
-        {showFilters && (
-          <div className="additive-filter-listing">
-            <ul className="filterType">
-              {ADDITIVE_SUGGESION_FILTERS.map((filter, KEY) => {
-                return (
-                  <li key={KEY}>
-                    <label>{filter.label}</label>
-                    <input
-                      type="text"
-                      name={filter.id}
-                      value={additiveSuggestionFilters[filter.id] || ''}
-                      onChange={(e) => handleFilterChange(e)}
-                    />
-                  </li>
-                );
-              })}
+        {ADDITIVE_SUGGESION_FILTERS[functionalityName] && (
+          <div className="additive-filter-listing MB0">
+            <ul className="range-filter">
+              {ADDITIVE_SUGGESION_FILTERS[functionalityName] &&
+                ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
+                  (filter: any, KEY: any) => {
+                    return (
+                      <li key={KEY}>
+                        <h3>
+                          {filter.Label} ({filter.Unit})
+                        </h3>
+                        <div className="range-Value">
+                          <span className="halfSec">
+                            <label htmlFor="min">Min</label>
+                            <input
+                              className="minInput"
+                              type="text"
+                              name="min"
+                              value={
+                                additiveSuggestionFilters[filter.ID]
+                                  ? additiveSuggestionFilters[filter.ID]['min']
+                                  : ''
+                              }
+                              onChange={(e) => handleFilterChange(e, filter.ID)}
+                              onBlur={(e) =>
+                                searchPlantsReplacementSuggestions(e, filter.ID)
+                              }
+                            />
+                          </span>
+                          <span className="halfSec">
+                            <label htmlFor="max">Max</label>
+                            <input
+                              className="minInput"
+                              type="text"
+                              name="max"
+                              value={
+                                additiveSuggestionFilters[filter.ID]
+                                  ? additiveSuggestionFilters[filter.ID]['max']
+                                  : ''
+                              }
+                              onChange={(e) => handleFilterChange(e, filter.ID)}
+                              onBlur={(e) =>
+                                searchPlantsReplacementSuggestions(e, filter.ID)
+                              }
+                            />
+                          </span>
+                        </div>
+                      </li>
+                    );
+                  }
+                )}
             </ul>
           </div>
         )}
-
-        <div className="subHeading">
+        {/* <div className="subHeading">
           <h2>Replacements Suggestions</h2>
-        </div>
+        </div> */}
         <DataGrid
           dataGridSettings={{
             ...ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID_SETTINGS,

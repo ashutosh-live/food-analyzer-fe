@@ -302,7 +302,7 @@ const AnimalBasedAdditivesDashboard = () => {
           selectedRowList={selectedRowList}
           stagesLookUp={stagesLookUp}
           assignedToLookUp={assignedToLookUp}
-          handleRecordSave={(formData: TaskFormData) =>
+          handleRecordSave={(formData: AdditiveTaskFormData) =>
             createTaskWithCategory(formData)
           }
           handleRecordCancel={() => setShowAssignWithCategory(false)}

@@ -111,15 +111,6 @@ const ReplacementTagging = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveReplacementId]);
 
-  // useEffect(() => {
-  //   updatedFoodCategoryLookUp();
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [selectedFoodCategory]);
-  // useEffect(() => {
-  //   updatedProductCategoryLookUp();
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [selectedProductCategory]);
-
   const handleSelectChange = (selectID: string, selectedOption: any) => {
     selectID === 'status' && setStatus(selectedOption.value);
     selectID === 'replacementType' && setReplacementType(selectedOption.value);
@@ -129,48 +120,6 @@ const ReplacementTagging = ({
   };
   const handleLocalDoneModal = () => {
     handleDoneModal();
-    // if (
-    //   selectedFoodCategory &&
-    //   selectedFoodCategory?.length > 0 &&
-    //   selectedProductCategory &&
-    //   selectedProductCategory?.length > 0
-    // ) {
-    //   handleDoneModal();
-    // } else {
-    //   (!selectedFoodCategory ||
-    //     (selectedFoodCategory && selectedFoodCategory.length == 0)) &&
-    //     setFoodCategoryError('Please select the food category');
-    // }
-    // let erorrExist = 0;
-    // const filteredProductArray = [...selectedProductCategory];
-    // selectedProductCategory.map((pc, index) => {
-    //   const updateobj: ProductCategoryLookUp = { ...pc };
-    //   updateobj['categoryError'] =
-    //     updateobj.value == '' ? 'Please select the product category' : '';
-    //   updateobj['statusError'] =
-    //     updateobj.status == '' ? 'Please select the status' : '';
-    //   filteredProductArray[index] = updateobj;
-    //   setSelectedProductCategory(filteredProductArray);
-    //   if (updateobj.statusError || updateobj.categoryError) {
-    //     erorrExist = erorrExist + 1;
-    //   }
-    // });
-    // const filteredFoodArray = [...selectedFoodCategory];
-    // selectedFoodCategory.map((pc, index) => {
-    //   const updateobj: FoodCategoryLookUp = { ...pc };
-    //   updateobj['categoryError'] =
-    //     updateobj.value == '' ? 'Please select the food category' : '';
-    //   updateobj['statusError'] =
-    //     updateobj.status == '' ? 'Please select the status' : '';
-    //   filteredFoodArray[index] = updateobj;
-    //   setSelectedFoodCategory(filteredFoodArray);
-    //   if (updateobj.statusError || updateobj.categoryError) {
-    //     erorrExist = erorrExist + 1;
-    //   }
-    // });
-    // if (erorrExist == 0) {
-    //   handleDoneModal();
-    // }
   };
 
   const handleAddProductCategory = () => {
@@ -406,17 +355,16 @@ const ReplacementTagging = ({
                       });
                       return (
                         <li key={key}>
-                          {key >= 0 && (
-                            <div className="close-header">
-                              <button
-                                type="button"
-                                className="btn-close"
-                                onClick={() =>
-                                  handleRemoveProductCategory(productCategory)
-                                }
-                              ></button>
-                            </div>
-                          )}
+                          <div className="close-header">
+                            <button
+                              type="button"
+                              className="btn-close"
+                              onClick={() =>
+                                handleRemoveProductCategory(productCategory)
+                              }
+                            ></button>
+                          </div>
+
                           <div className="main-block">
                             <div className="block-1">
                               <label htmlFor="productCategory">
@@ -523,17 +471,16 @@ const ReplacementTagging = ({
                       });
                       return (
                         <li key={key}>
-                          {key >= 0 && (
-                            <div className="close-header">
-                              <button
-                                type="button"
-                                className="btn-close"
-                                onClick={() =>
-                                  handleRemoveFoodCategory(foodCategory)
-                                }
-                              ></button>
-                            </div>
-                          )}
+                          <div className="close-header">
+                            <button
+                              type="button"
+                              className="btn-close"
+                              onClick={() =>
+                                handleRemoveFoodCategory(foodCategory)
+                              }
+                            ></button>
+                          </div>
+
                           <div className="main-block">
                             <div className="block-1">
                               <label htmlFor="foodCategory">

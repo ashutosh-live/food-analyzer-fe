@@ -332,6 +332,11 @@ export const additiveDetailSlice = createSlice({
       state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    getReplacementSuggestionsInProgress: (state) => {
+      state.errorMsg = '';
+      state.successMsg = '';
+      state.status = SERVICE_STATUS.INPROGRESS;
+    },
     getReplacementSuggestionsSuccess: (state, action) => {
       state.errorMsg = '';
       state.status = SERVICE_STATUS.SUCCESS;
@@ -584,6 +589,7 @@ export const {
   updateReworkAdditiveStatusSucceeded,
   bulkUploadAdditiveFailed,
   bulkUploadAdditiveSucceeded,
+  getReplacementSuggestionsInProgress,
   getReplacementSuggestionsSuccess,
   getReplacementSuggestionsFailed,
   getReplacementGroupsInProgress,
@@ -926,7 +932,8 @@ export const additiveFieldsLookup = (callback: VoidFunction) => async () => {
 };
 
 export const searchPlantsReplacementSuggestion =
-  (additiveId: number, payload: any) => async (dispatch: AppDispatch) => {
+  (additiveId: number, plantId: number, payload: any, callback: VoidFunction) =>
+  async (dispatch: AppDispatch) => {
     dispatch(inProgress());
     if (payload) {
       for (const key in payload) {
@@ -940,6 +947,7 @@ export const searchPlantsReplacementSuggestion =
     const response =
       await AdditiveDetailService.searchPlantsReplacementSuggestions(
         additiveId,
+        plantId,
         payload
       );
     if (!response.status) {
@@ -947,6 +955,7 @@ export const searchPlantsReplacementSuggestion =
     } else {
       dispatch(getReplacementSuggestionsSuccess(response.data));
     }
+    callback && callback();
   };
 export const deleteAdditivePlantReplacement =
   (additiveReplacementId: number | string, callback: VoidFunction) =>

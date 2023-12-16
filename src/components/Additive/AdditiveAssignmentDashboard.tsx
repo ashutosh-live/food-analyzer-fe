@@ -1,24 +1,16 @@
-import { useEffect, useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useEffect } from 'react';
 
 import { useAppSelector, useAppDispatch } from '../../hooks';
 import {
   getAdditivesGridData,
   getAdditiveStages,
   getAssignedToLookUp,
-  assignAdditiveTasks,
   getAdditivesAssignmentFilters,
 } from '../../slices/additiveAssignment';
 import DataGrid, { computeFilters } from '../DataGrid';
 import UserDateCell from '../DataGrid/UserDataCell';
 
-import {
-  AdditiveTaskFormData,
-  GRID_FILTER_TYPE,
-  SORT_ORDER,
-  TaskFormData,
-} from '../../utils/types';
-import AssignWithCategory from './AssignWithCategory';
+import { GRID_FILTER_TYPE, SORT_ORDER } from '../../utils/types';
 import {
   getFoodCategoriesLookUp,
   getProductCategoriesLookUp,
@@ -65,8 +57,6 @@ const getGridFilterSelection = ({
 
 const AdditivesDashboard = () => {
   const dispatch = useAppDispatch();
-  const navigate = useNavigate();
-  const authRoles = useAppSelector((state) => state.auth?.authRolesLabel);
   const additivesGridFilterOptions = useAppSelector(
     (state) => state.additiveAssignment.additivesFilterOptions
   );
@@ -77,15 +67,6 @@ const AdditivesDashboard = () => {
     useAppSelector(
       (state) => state.dataGrid[ADDITIVE_ASSIGNMENT_GRID_SETTINGS.dataGridID]
     ) || {};
-  const stagesLookUp = useAppSelector(
-    (state) => state.additiveAssignment.stagesLookUp
-  );
-  const assignedToLookUp = useAppSelector(
-    (state) => state.additiveAssignment.assignedToLookUp
-  );
-  const [selectedRowList, setSelectedRowList] = useState([]);
-  const [showAssignWithCategory, setShowAssignWithCategory] = useState(false);
-
   useEffect(() => {
     // Update the document title using the browser API
     dispatch(getAdditivesAssignmentFilters());
@@ -102,14 +83,6 @@ const AdditivesDashboard = () => {
   };
   const handleRowClick = (rowItem: { id: number | string }) => {
     window.open(`/additives/${rowItem.id}/`, '_blank');
-  };
-
-  const createTaskWithCategory = (formData: AdditiveTaskFormData) => {
-    dispatch(assignAdditiveTasks(formData, selectedRowList));
-  };
-
-  const handleAssignmentWithCategory = () => {
-    setShowAssignWithCategory(true);
   };
 
   return (
@@ -141,9 +114,6 @@ const AdditivesDashboard = () => {
             }}
             filterOptionsMap={additivesGridFilterOptions}
             onAttrChange={handleGridAttrChange}
-            selectedRowList={selectedRowList}
-            selectionType="checkbox"
-            //onRowsSelect={handleSelectedRows}
             onRowClick={handleRowClick}
             customColumns={{
               assignedTo: UserDateCell,
@@ -152,38 +122,6 @@ const AdditivesDashboard = () => {
           />
         </div>
       </section>
-      {selectedRowList.length > 0 && (
-        <div className="fixedBottom-bar">
-          {selectedRowList.length && (
-            <h3>{selectedRowList.length} records selected</h3>
-          )}
-
-          <div className="btnSectionCenter" aria-hidden="true">
-            <Link
-              className="btn-center"
-              to="#"
-              onClick={handleAssignmentWithCategory}
-            >
-              Assignment With Product & Food Category
-            </Link>
-            <Link className="btn-center" to="#" onClick={handleAssignment}>
-              Default Assignment
-            </Link>
-          </div>
-        </div>
-      )}
-      {showAssignWithCategory && selectedRowList.length > 0 && (
-        <AssignWithCategory
-          selectedRowList={selectedRowList}
-          stagesLookUp={stagesLookUp}
-          assignedToLookUp={assignedToLookUp}
-          handleRecordSave={(formData: TaskFormData) =>
-            createTaskWithCategory(formData)
-          }
-          handleRecordCancel={() => setShowAssignWithCategory(false)}
-          authRoles={authRoles}
-        />
-      )}
     </>
   );
 };

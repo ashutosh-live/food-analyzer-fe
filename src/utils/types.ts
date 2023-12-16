@@ -236,6 +236,7 @@ export type TaskFormData = {
 };
 
 export type AdditiveTaskFormData = {
+  dueDate: Date | number;
   assignedTo: LookUp;
   foodCategory: LookUp;
   workStatus: LookUp;
@@ -276,6 +277,7 @@ export type CreateAdditiveTask = {
 };
 
 export type AssignAdditiveTask = {
+  dueDate?: Date | number;
   assignedTo: number | string;
   workStatus?: number | string;
   foodCategory?: number | string;
@@ -717,3 +719,22 @@ export type NutritionalType = {
   vitaminD: number | string;
   vitaminB12: number | string;
 };
+export type AdditiveFunctionalityMapping = Record<
+  string,
+  AdditiveFunctionalityField[]
+>;
+export type AdditiveFunctionalityField = {
+  ID: string;
+  Label: string;
+  AbsoluteValue: string;
+  Unit: string;
+  Min: string;
+  Max: string;
+};
+export type AdditiveSuggestionFilters = Record<
+  string,
+  {
+    min: string;
+    max: string;
+  }
+>;

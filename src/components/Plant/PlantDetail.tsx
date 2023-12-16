@@ -7,7 +7,6 @@ import {
   savePlantImages,
   setDefaultPlantImage,
   deletePlantImage,
-  getPlantData,
 } from '../../slices/plantDetail';
 
 import ImageLoader from '../ImageLoader';
@@ -20,6 +19,7 @@ import { PLANT_REQUIRED_IMAGES } from '../../utils/constants';
 
 interface PlantDetailProps {
   dataID: number;
+  readonly: boolean;
 }
 
 const getPlantFormData = (plantsData: Partial<PlantData>) => {
@@ -34,7 +34,7 @@ const getPlantFormData = (plantsData: Partial<PlantData>) => {
   };
 };
 
-const PlantDetail = ({ dataID }: PlantDetailProps) => {
+const PlantDetail = ({ dataID, readonly }: PlantDetailProps) => {
   const dispatch = useAppDispatch();
   const plantId: number = dataID;
   const progressStatus = useAppSelector((state) => state.plantDetail.status);
@@ -51,7 +51,6 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
 
   useEffect(() => {
     setPlantsFormData(getPlantFormData(plantsData));
-    console.log(plantsData);
   }, [plantsData]);
 
   const handleFormChange = (
@@ -147,9 +146,9 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
   return (
     <>
       <div className="row">
-        <div className="small-title-new">
+        {/* <div className="small-title-new">
           <h2>Plant Detail</h2>
-        </div>
+        </div> */}
         <div className="dashboard-form-container">
           <div className="sliderCustom">
             <label htmlFor="plus">Plant photo</label>
@@ -164,23 +163,24 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
                   max={5}
                   accept="image/*"
                 />
-                {plantsImages &&
-                  plantsImages.length < PLANT_REQUIRED_IMAGES && (
-                    <label className="addBtn" htmlFor="formFile">
-                      <ImageLoader
-                        className="imgFirst img-fluid"
-                        name="plus.svg"
-                        alt=""
-                        title=""
-                      />
-                      <ImageLoader
-                        className="imghover img-fluid"
-                        name="plus-green.svg"
-                        alt=""
-                        title=""
-                      />
-                    </label>
-                  )}
+                {!readonly ||
+                  (plantsImages &&
+                    plantsImages.length < PLANT_REQUIRED_IMAGES && (
+                      <label className="addBtn" htmlFor="formFile">
+                        <ImageLoader
+                          className="imgFirst img-fluid"
+                          name="plus.svg"
+                          alt=""
+                          title=""
+                        />
+                        <ImageLoader
+                          className="imghover img-fluid"
+                          name="plus-green.svg"
+                          alt=""
+                          title=""
+                        />
+                      </label>
+                    ))}
                 <div className="plants-bigPhoto">
                   {plantsImages && plantsImages?.length > 0 ? (
                     <Carousel
@@ -229,6 +229,7 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
                       handleFormChange(e, plantsFormData.commonName)
                     }
                     onBlur={handleBlur}
+                    readOnly
                   />
                   {commonNameError != '' && (
                     <p className="error-msz">{commonNameError}</p>
@@ -263,6 +264,7 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
                       handleFormChange(e, plantsFormData.scientificName)
                     }
                     onBlur={handleBlur}
+                    readOnly
                   />
                 </span>
                 {progressStatus === SERVICE_STATUS.INPROGRESS &&
@@ -292,6 +294,7 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
                     value={plantsFormData.family || ''}
                     onChange={(e) => handleFormChange(e, plantsFormData.family)}
                     onBlur={handleBlur}
+                    readOnly
                   />
                 </span>
                 {progressStatus === SERVICE_STATUS.INPROGRESS &&
@@ -325,6 +328,7 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
                       handleFormChange(e, plantsFormData.edibleUse)
                     }
                     onBlur={handleBlur}
+                    readOnly
                   />
                 </span>
                 {progressStatus === SERVICE_STATUS.INPROGRESS &&
@@ -356,6 +360,7 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
                       handleFormChange(e, plantsFormData.edibleParts)
                     }
                     onBlur={handleBlur}
+                    readOnly
                   />
                 </span>
                 {progressStatus === SERVICE_STATUS.INPROGRESS &&
@@ -386,6 +391,7 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
                       handleFormChange(e, plantsFormData.remarks)
                     }
                     onBlur={handleBlur}
+                    readOnly
                   ></textarea>
                 </span>
                 {progressStatus === SERVICE_STATUS.INPROGRESS &&
@@ -416,6 +422,7 @@ const PlantDetail = ({ dataID }: PlantDetailProps) => {
                       handleFormChange(e, plantsFormData.comment)
                     }
                     onBlur={handleBlur}
+                    readOnly
                   ></textarea>
                 </span>
                 {progressStatus === SERVICE_STATUS.INPROGRESS &&

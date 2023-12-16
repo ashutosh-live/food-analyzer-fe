@@ -5,7 +5,6 @@ import {
   TabPaneSettings,
   LookUp,
   LeftPaneSettings,
-  AdditiveTabPaneSettings,
 } from './types';
 import {
   PHYSICO_CHEMICAL_PROPERTIES,
@@ -15,17 +14,10 @@ import {
   AYURVEDAS_PROPERTIES,
   TOXICITY_PROPERTIES,
 } from './plantProperties';
-import {
-  ADDITIVE_DETAILS,
-  ANIMAL_INGREDIENT,
-  ANIMAL_USE_HEALTH,
-  ULTRA_INGREDIENT,
-  ULTRA_PROCESSED_HEALTH,
-  SUSTAINABILITY,
-} from './additiveProperties';
 import PlantPropertiesForm from '../components/Plant/PlantPropertiesForm';
-import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesForm';
 import PlantDetail from '../components/Plant/PlantDetail';
+import PlantFunctionalities from '../components/Plant/PlantFunctionalities';
+import PlantExtract from '../components/Plant/PlantExtract';
 
 // APP TEXT
 // PAGES TITLE
@@ -522,6 +514,36 @@ export const PLANT_DETAIL_TABS: TabPaneSettings = [
     LABELS: ['Ayurveda'],
     COMPONENT: PlantPropertiesForm,
     PROPERTIES: AYURVEDAS_PROPERTIES,
+  },
+];
+
+export const PLANT_PREVIEW_TABS: TabPaneSettings = [
+  {
+    ID: 'plantDetail',
+    LABELS: ['Plant Details'],
+    COMPONENT: PlantDetail,
+  },
+  {
+    ID: 'plantFunctionality',
+    LABELS: ['Functionality'],
+    COMPONENT: PlantFunctionalities,
+  },
+  {
+    ID: 'plantPreparations',
+    LABELS: ['Preparation'],
+    COMPONENT: PlantExtract,
+  },
+  {
+    ID: 'physicoChemical',
+    LABELS: ['Physico Chemical & ', 'Mechanical Properties'],
+    COMPONENT: PlantPropertiesForm,
+    PROPERTIES: PHYSICO_CHEMICAL_PROPERTIES,
+  },
+  {
+    ID: 'organoleptic',
+    LABELS: ['Organoleptic/', 'Sensory Properties'],
+    COMPONENT: PlantPropertiesForm,
+    PROPERTIES: ORGANOLETIC_SENSORY_PROPERTIES,
   },
 ];
 
