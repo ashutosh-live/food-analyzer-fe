@@ -163,7 +163,7 @@ const PlantDetail = ({ dataID, readonly }: PlantDetailProps) => {
                   max={5}
                   accept="image/*"
                 />
-                {!readonly ||
+                {
                   (plantsImages &&
                     plantsImages.length < PLANT_REQUIRED_IMAGES && (
                       <label className="addBtn" htmlFor="formFile">
@@ -229,7 +229,6 @@ const PlantDetail = ({ dataID, readonly }: PlantDetailProps) => {
                       handleFormChange(e, plantsFormData.commonName)
                     }
                     onBlur={handleBlur}
-                    readOnly
                   />
                   {commonNameError != '' && (
                     <p className="error-msz">{commonNameError}</p>
@@ -264,7 +263,6 @@ const PlantDetail = ({ dataID, readonly }: PlantDetailProps) => {
                       handleFormChange(e, plantsFormData.scientificName)
                     }
                     onBlur={handleBlur}
-                    readOnly
                   />
                 </span>
                 {progressStatus === SERVICE_STATUS.INPROGRESS &&
@@ -294,7 +292,6 @@ const PlantDetail = ({ dataID, readonly }: PlantDetailProps) => {
                     value={plantsFormData.family || ''}
                     onChange={(e) => handleFormChange(e, plantsFormData.family)}
                     onBlur={handleBlur}
-                    readOnly
                   />
                 </span>
                 {progressStatus === SERVICE_STATUS.INPROGRESS &&
@@ -328,7 +325,6 @@ const PlantDetail = ({ dataID, readonly }: PlantDetailProps) => {
                       handleFormChange(e, plantsFormData.edibleUse)
                     }
                     onBlur={handleBlur}
-                    readOnly
                   />
                 </span>
                 {progressStatus === SERVICE_STATUS.INPROGRESS &&
@@ -360,7 +356,6 @@ const PlantDetail = ({ dataID, readonly }: PlantDetailProps) => {
                       handleFormChange(e, plantsFormData.edibleParts)
                     }
                     onBlur={handleBlur}
-                    readOnly
                   />
                 </span>
                 {progressStatus === SERVICE_STATUS.INPROGRESS &&
@@ -391,7 +386,6 @@ const PlantDetail = ({ dataID, readonly }: PlantDetailProps) => {
                       handleFormChange(e, plantsFormData.remarks)
                     }
                     onBlur={handleBlur}
-                    readOnly
                   ></textarea>
                 </span>
                 {progressStatus === SERVICE_STATUS.INPROGRESS &&
@@ -422,7 +416,6 @@ const PlantDetail = ({ dataID, readonly }: PlantDetailProps) => {
                       handleFormChange(e, plantsFormData.comment)
                     }
                     onBlur={handleBlur}
-                    readOnly
                   ></textarea>
                 </span>
                 {progressStatus === SERVICE_STATUS.INPROGRESS &&
