@@ -116,6 +116,7 @@ const PlantWrapper = () => {
           activeTab="plantDetail"
           dataID={plantId}
           plantExtractionId={0}
+          readOnly={false}
         />
       );
     } else if (activeLeftMenu === 'plant-funcationalities') {
