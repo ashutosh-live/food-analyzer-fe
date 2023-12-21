@@ -25,7 +25,7 @@ const AdditiveAssignmentStatus = ({
   workStatusData,
 }: AdditiveAssignmentStatusProp) => {
   const stagesLookUp = useAppSelector((state) => state.additive.stagesLookUp);
-  const [showComment, setShowComment] = useState(true);
+  // const [showComment, setShowComment] = useState(true);
   const dispatch = useAppDispatch();
   useEffect(() => {
     dispatch(getAdditiveStages());
@@ -40,9 +40,6 @@ const AdditiveAssignmentStatus = ({
       ...workStatusData,
       ['workStatus']: selectedOption.value,
     });
-    selectedOption.value == TASK_STATUS.Quality_Review_Completed
-      ? setShowComment(false)
-      : setShowComment(true);
   };
   const onChange = (comment: string) => {
     setWorkStatusData({
@@ -80,7 +77,8 @@ const AdditiveAssignmentStatus = ({
                   }
                 />
               </li>
-              {showComment && (
+              {workStatusData.workStatus !=
+                TASK_STATUS.Quality_Review_Completed && (
                 <li>
                   <label htmlFor="comment">Comments</label>
                   <strong>
