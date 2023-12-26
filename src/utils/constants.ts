@@ -915,3 +915,13 @@ export const PRIOR_REPLACEMENT_TYPE_LIST: LookUp[] = [
     label: 'Secondary',
   },
 ];
+export const NUTRIONAL_SOURCE_LOOK_UP: LookUp[] = [
+  {
+    value: 1,
+    label: 'TEST',
+  },
+  {
+    value: 2,
+    label: 'TEST 2',
+  },
+];

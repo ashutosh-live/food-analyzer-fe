@@ -718,6 +718,7 @@ export type NutritionalType = {
   niacin: number | string;
   vitaminD: number | string;
   vitaminB12: number | string;
+  nutritionalSource: number | string;
 };
 export type AdditiveFunctionalityMapping = Record<
   string,

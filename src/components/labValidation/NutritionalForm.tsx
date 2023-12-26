@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import _ from 'underscore';
+import Select from 'react-select';
 import { NutritionalType } from '../../utils/types';
+import { NUTRIONAL_SOURCE_LOOK_UP } from '../../utils/constants';
 
 type NutritionalInfoProps = {
   nutritional: NutritionalType;
@@ -28,6 +30,7 @@ const NutritionalForm = (props: NutritionalInfoProps) => {
     niacin: -1,
     vitaminD: -1,
     vitaminB12: -1,
+    nutritionalSource: -1,
   };
 
   const [nutritionalObj, setNutritionalObj] = useState(emptyObj);
@@ -65,10 +68,34 @@ const NutritionalForm = (props: NutritionalInfoProps) => {
       [event.currentTarget.name]: value,
     });
   };
+  const handleSelectChange = (
+    field: string,
+    selectedOption: { value: number; label: string }
+  ) => {
+    setNutritionalObj({
+      ...nutritionalObj,
+      [field]: selectedOption.value,
+    });
+  };
   return (
     <div>
       <div className="tabsDetail-container">
         <ul className="tabsListing">
+          <li>
+            <label htmlFor="nutritionalSource">Source</label>
+            <strong>
+              <Select
+                name="nutritionalSource"
+                options={NUTRIONAL_SOURCE_LOOK_UP}
+                onChange={(selectedOption) =>
+                  handleSelectChange('nutritionalSource', selectedOption)
+                }
+                value={NUTRIONAL_SOURCE_LOOK_UP.filter(
+                  (obj) => obj.value === nutritionalObj?.nutritionalSource
+                )}
+              />
+            </strong>
+          </li>
           <li>
             <label htmlFor="calories">Calories (Kcal/100G)</label>
             <span>
@@ -93,7 +120,6 @@ const NutritionalForm = (props: NutritionalInfoProps) => {
                   +nutritionalObj.proteins > -1 ? nutritionalObj.proteins : ''
                 }
                 onChange={handleFormChange}
-                readOnly={false}
               ></input>
             </span>
           </li>
@@ -144,7 +170,6 @@ const NutritionalForm = (props: NutritionalInfoProps) => {
                 type="number"
                 value={+nutritionalObj.sodium > -1 ? nutritionalObj.sodium : ''}
                 onChange={handleFormChange}
-                readOnly={false}
               ></input>
             </span>
           </li>
@@ -160,7 +185,6 @@ const NutritionalForm = (props: NutritionalInfoProps) => {
                     : ''
                 }
                 onChange={handleFormChange}
-                readOnly={false}
               ></input>
             </span>
           </li>
