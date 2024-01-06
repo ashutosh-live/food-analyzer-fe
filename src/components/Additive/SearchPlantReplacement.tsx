@@ -3,7 +3,12 @@ import PlantProperties from '../Plant/PlantProperties';
 import { Link } from 'react-router-dom';
 
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import { FoodCategoryLookUp, GridRow, LookUp, ProductCategoryLookUp } from '../../utils/types';
+import {
+  FoodCategoryLookUp,
+  GridRow,
+  LookUp,
+  ProductCategoryLookUp,
+} from '../../utils/types';
 import DataGrid from '../DataGrid';
 import { PLANT_FUNCTIONALITY_GRID_SETTINGS } from '../../utils/constants';
 import {
@@ -15,6 +20,7 @@ import {
   searchPlantsReplacementSuggestion,
 } from '../../slices/additiveDetail';
 import ReplacementTagging from './ReplacementTagging';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
 
 interface SearchPlantReplacementProps {
   additiveId: number;
@@ -84,9 +90,13 @@ const SearchPlantReplacement = ({
   //   dispatch(getPlantExtractionsByPlantPart(plantId, +plantPart));
   // };
   const handleCancelModal = () => {
-    setShowReplacementTagging(false);
-    setSelectedProductCategory([]);
-    setSelectedFoodCategory([]);
+    (async () => {
+      dispatch(showOverlay());
+      await setShowReplacementTagging(false);
+      await setSelectedProductCategory([]);
+      await setSelectedFoodCategory([]);
+      await dispatch(hideOverlay());
+    })();
   };
   const handleDoneModal = () => {
     setShowReplacementTagging(false);
@@ -118,7 +128,9 @@ const SearchPlantReplacement = ({
           status,
           replacementType,
           () => {
-            dispatch(searchPlantsReplacementSuggestion(additiveId, {}));
+            dispatch(
+              searchPlantsReplacementSuggestion(additiveId, plantId, {})
+            );
             setPlantId(0);
             setSelectedValue('');
             setExtractionID(0);

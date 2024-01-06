@@ -932,7 +932,12 @@ export const additiveFieldsLookup = (callback: VoidFunction) => async () => {
 };
 
 export const searchPlantsReplacementSuggestion =
-  (additiveId: number, plantId: number, payload: any, callback: VoidFunction) =>
+  (
+    additiveId: number,
+    plantId: number,
+    payload: any,
+    callback?: VoidFunction
+  ) =>
   async (dispatch: AppDispatch) => {
     dispatch(inProgress());
     if (payload) {
