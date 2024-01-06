@@ -915,3 +915,25 @@ export const PRIOR_REPLACEMENT_TYPE_LIST: LookUp[] = [
     label: 'Secondary',
   },
 ];
+export const NUTRIONAL_SOURCE_LOOK_UP: LookUp[] = [
+  {
+    value: 1,
+    label: 'USDA',
+  },
+  {
+    value: 2,
+    label: 'Supplier Spec Sheet',
+  },
+  {
+    value: 3,
+    label: 'Product Label from Other Brand',
+  },
+  {
+    value: 4,
+    label: 'Research Article',
+  },
+  {
+    value: 5,
+    label: 'Others',
+  },
+];

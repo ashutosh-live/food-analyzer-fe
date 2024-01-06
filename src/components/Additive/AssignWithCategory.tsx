@@ -21,7 +21,8 @@ const validateFormData = ({
 }: AdditiveTaskFormData) => {
   if (
     (assignedTo.value && foodCategory.value && workStatus.value && dueDate) ||
-    workStatus.value == TASK_STATUS.Quality_Review_Completed
+    (workStatus.value == TASK_STATUS.Quality_Review_Completed &&
+      foodCategory.value)
   )
     return true;
 
