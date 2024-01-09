@@ -201,7 +201,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
                       </li>
 
                       <li>
-                        <label htmlFor="quantity">Quantity</label>
+                        <label htmlFor="quantity">Order Quantity</label>
                         <span>
                           <input
                             name="quantity"
@@ -234,7 +234,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
                         </span>
                       </li>
                       <li>
-                        <label htmlFor="orderDate">Order date</label>
+                        <label htmlFor="orderDate">Recieved date</label>
                         <span>
                           <DatePicker
                             maxDate={addDays(new Date(), 6)}
@@ -254,7 +254,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
                         </span>
                       </li>
                       <li>
-                        <label htmlFor="totaQuantity">Total Quantity</label>
+                        <label htmlFor="totaQuantity">Stock Quantity</label>
                         <span>
                           <input
                             className="disabledInput"
