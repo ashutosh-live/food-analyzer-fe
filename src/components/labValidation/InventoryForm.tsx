@@ -9,7 +9,6 @@ import { DEFAULT_DATE_FORMAT } from '../../utils/constants';
 import _ from 'underscore';
 import getTime from 'date-fns/getTime';
 import { validateProperty } from '../../utils/validation';
-import { toast } from 'react-toastify';
 import { toastNotifyError } from '../../slices/toast';
 import { useAppDispatch } from '../../hooks';
 type InventoryInfoProps = {
@@ -37,8 +36,10 @@ const InventoryForm = (props: InventoryInfoProps) => {
     { value: 'USD', label: 'USD' },
   ];
   const quantityUnitLookUp: LookUp[] = [
-    { value: 'ml/litre', label: 'ml/litre' },
-    { value: 'g/kg', label: 'g/kg' },
+    { value: 'ml', label: 'ml' },
+    { value: 'litre', label: 'litre' },
+    { value: 'g', label: 'g' },
+    { value: 'kg', label: 'kg' },
   ];
   useEffect(() => {
     if (!_.isEmpty(props.inventory)) {
