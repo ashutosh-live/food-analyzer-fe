@@ -126,6 +126,7 @@ const GeneralInfo = (props: GeneralInfoProps) => {
       //add default on first image upload
       formdata.append('document', file, `${file.name}`);
     });
+    console.log(formdata);
     (async () => {
       dispatch(showOverlay());
       await dispatch(uploadSampleSheet(+labSampleObj.labSampleId, formdata));

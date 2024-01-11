@@ -3,7 +3,7 @@ import ImageLoader from '../ImageLoader';
 import { Link } from 'react-router-dom';
 import Select from 'react-select';
 import DatePicker from 'react-datepicker';
-import { InventoryData, InventoryType, LookUp } from '../../utils/types';
+import { InventoryData, InventoryType } from '../../utils/types';
 import addDays from 'date-fns/addDays';
 import { DEFAULT_DATE_FORMAT } from '../../utils/constants';
 import _ from 'underscore';
@@ -11,9 +11,12 @@ import getTime from 'date-fns/getTime';
 import { validateProperty } from '../../utils/validation';
 import { toastNotifyError } from '../../slices/toast';
 import { useAppDispatch } from '../../hooks';
+import { priceUnitLookUp, quantityUnitLookUp } from '../../utils/labValidation';
 type InventoryInfoProps = {
   inventory: InventoryType;
   updateFunc: (inventoryObj: InventoryType) => void;
+  inventoryDocuments: FormData;
+  setInventoryDocuments: (formData: FormData) => void;
 };
 
 const InventoryForm = (props: InventoryInfoProps) => {
@@ -25,34 +28,21 @@ const InventoryForm = (props: InventoryInfoProps) => {
         price: '',
         priceUnit: 'INR',
         quantity: '',
-        quantityUnit: 'ml/litre',
+        quantityUnit: 'ml',
+        sampleOriginalDocument: '',
+        sampleDocument: '',
       },
     ],
     totalQuantity: 0,
   };
   const [inventoryObj, setInventoryObj] = useState<InventoryType>(emptyObj);
-  const priceUnitLookUp: LookUp[] = [
-    { value: 'INR', label: 'INR' },
-    { value: 'USD', label: 'USD' },
-  ];
-  const quantityUnitLookUp: LookUp[] = [
-    { value: 'ml', label: 'ml' },
-    { value: 'litre', label: 'litre' },
-    { value: 'g', label: 'g' },
-    { value: 'kg', label: 'kg' },
-  ];
+
   useEffect(() => {
     if (!_.isEmpty(props.inventory)) {
       setInventoryObj(props.inventory);
     }
-
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  // useEffect(() => {
-  //   if (_.isEqual(inventoryObj, emptyObj)) setInventoryObj(props.inventory);
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [props]);
 
   useEffect(() => {
     props.updateFunc(inventoryObj);
@@ -75,7 +65,9 @@ const InventoryForm = (props: InventoryInfoProps) => {
           price: '',
           priceUnit: 'INR',
           quantity: '',
-          quantityUnit: 'ml/litre',
+          quantityUnit: 'ml',
+          sampleOriginalDocument: '',
+          sampleDocument: '',
         },
       ],
     });
@@ -146,7 +138,33 @@ const InventoryForm = (props: InventoryInfoProps) => {
       ['inventoryData']: filteredArray,
     });
   };
-
+  //Function to upload sample sheet
+  const uploadInventoryDocument = (
+    event: React.ChangeEvent<HTMLInputElement>,
+    inventoryData: InventoryData
+  ) => {
+    [...event.currentTarget.files].forEach((file) => {
+      //add default on first image upload
+      props.inventoryDocuments.append(
+        inventoryData.dataId.toString(),
+        file,
+        file.name
+      );
+      const index = _.findIndex(inventoryObj.inventoryData, {
+        dataId: inventoryData.dataId,
+      });
+      const filteredArray = [...inventoryObj.inventoryData];
+      const updateobj: InventoryData = { ...inventoryData };
+      updateobj['sampleOriginalDocument'] = file.name;
+      updateobj['sampleDocument'] = '';
+      filteredArray[index] = updateobj;
+      setInventoryObj({
+        ...inventoryObj,
+        ['inventoryData']: filteredArray,
+      });
+    });
+    props.setInventoryDocuments(props.inventoryDocuments);
+  };
   return (
     <div className="tabsDetail-container inventory-full-section">
       <div className="inventory-container">
@@ -275,6 +293,45 @@ const InventoryForm = (props: InventoryInfoProps) => {
                             readOnly
                           />
                         </span>
+                      </li>
+                      <li>
+                        <label
+                          htmlFor={`sampleDocument_${inventoryDt.dataId}`}
+                          aria-hidden
+                        >
+                          Sample Document - ( Click To upload )
+                        </label>
+                        <strong className="download-btn">
+                          <input
+                            type="file"
+                            id={`sampleDocument_${inventoryDt.dataId}`}
+                            style={{ display: 'none' }}
+                            onChange={(e) =>
+                              uploadInventoryDocument(e, inventoryDt)
+                            }
+                            accept="application/pdf"
+                          />
+                        </strong>
+
+                        {/* {sampleSheet && sampleSheetPath && (
+                          <Link
+                            className="upload-item"
+                            to="#"
+                            onClick={saveFile}
+                          >
+                            {sampleSheet}
+                            <span>
+                              <ImageLoader
+                                className="imgFirst img-fluid"
+                                name="download-icon.png"
+                              />
+                              <ImageLoader
+                                className="imghover img-fluid"
+                                name="download-icon-hover.png"
+                              />
+                            </span>
+                          </Link>
+                        )} */}
                       </li>
                       <li>
                         <div
