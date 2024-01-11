@@ -1010,7 +1010,7 @@ export const createLabSample =
   };
 
 export const updateLabSample =
-  (labSampleFormData: UpdateLabSampleType, callback: VoidFunction) =>
+  (labSampleFormData: UpdateLabSampleType, callback?: VoidFunction) =>
   async (dispatch: AppDispatch) => {
     dispatch(inProgress());
     const response = await LabSampleValidationService.updateLabSample(
@@ -1021,7 +1021,7 @@ export const updateLabSample =
       dispatch(toastNotifyError(response.message));
     } else {
       dispatch(succeeded(response.message));
-      callback();
+      callback && callback();
       dispatch(toastNotifySucess(response.message));
     }
   };
@@ -1104,7 +1104,7 @@ export const setLabSampleSheet =
     );
   };
 export const updateInventoryDocuments =
-  (formData: FormData, labSampleId: number) =>
+  (formData: FormData, labSampleId: number, callback?: VoidFunction) =>
   async (dispatch: AppDispatch) => {
     dispatch(inProgress());
     const response = await LabSampleValidationService.updateInventoryFiles(
@@ -1113,10 +1113,11 @@ export const updateInventoryDocuments =
     );
     if (!response.status) {
       dispatch(failed(response.message));
-      dispatch(toastNotifyError(response.message));
+      //dispatch(toastNotifyError(response.message));
     } else {
       dispatch(succeeded(response.message));
-      dispatch(toastNotifySucess(response.message));
+      callback && callback();
+      //dispatch(toastNotifySucess(response.message));
     }
   };
 export default plantDetailSlice.reducer;

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import FileSaver from 'file-saver';
 import ImageLoader from '../ImageLoader';
 import { Link } from 'react-router-dom';
 import Select from 'react-select';
@@ -76,6 +77,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
   };
   //handle click on the delete icon
   const handleRemove = (inventoryData: InventoryData) => {
+    console.log(props.inventoryDocuments);
     const filteredArray = inventoryObj.inventoryData.filter(
       (item) => item.dataId !== inventoryData.dataId
     );
@@ -83,6 +85,11 @@ const InventoryForm = (props: InventoryInfoProps) => {
       ...inventoryObj,
       ['inventoryData']: filteredArray,
     });
+    if (inventoryData.sampleOriginalDocument) {
+      props.inventoryDocuments.delete(inventoryData.dataId.toString());
+      props.setInventoryDocuments(props.inventoryDocuments);
+      console.log('-->', props.inventoryDocuments);
+    }
   };
   const handleFormChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -167,7 +174,15 @@ const InventoryForm = (props: InventoryInfoProps) => {
     });
     props.setInventoryDocuments(props.inventoryDocuments);
   };
-  console.log(inventoryObj.inventoryData);
+  const saveInventoryDocument = (
+    sampleSheetPath: string,
+    sampleSheet: string
+  ) => {
+    FileSaver.saveAs(
+      `${process.env.S3_BASE_URL}/${sampleSheetPath}`,
+      sampleSheet
+    );
+  };
   return (
     <div className="tabsDetail-container inventory-full-section">
       <div className="inventory-container">
@@ -316,13 +331,18 @@ const InventoryForm = (props: InventoryInfoProps) => {
                           />
                         </strong>
 
-                        {/* {sampleSheet && sampleSheetPath && (
+                        {inventoryDt && inventoryDt.sampleDocument && (
                           <Link
                             className="upload-item"
                             to="#"
-                            onClick={saveFile}
+                            onClick={() =>
+                              saveInventoryDocument(
+                                inventoryDt.sampleDocument,
+                                inventoryDt.sampleOriginalDocument
+                              )
+                            }
                           >
-                            {sampleSheet}
+                            {inventoryDt.sampleOriginalDocument}
                             <span>
                               <ImageLoader
                                 className="imgFirst img-fluid"
@@ -334,7 +354,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
                               />
                             </span>
                           </Link>
-                        )} */}
+                        )}
                       </li>
                       {!inventoryDt.savedInDb && (
                         <li>

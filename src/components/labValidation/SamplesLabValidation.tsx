@@ -12,8 +12,6 @@ import {
   LabSampleValidationApiResponseType,
   UpdateLabSampleType,
   ValidationInfoModalDataType,
-  InventoryType,
-  InventoryData,
 } from '../../utils/types';
 import {
   createLabSample,
@@ -33,7 +31,7 @@ import Modal from 'react-bootstrap/Modal';
 import { Button } from 'react-bootstrap';
 import { getSuppliers } from '../../slices/suppliers';
 import SamplesLabValidationModalTabs from './SamplesLabValidationModalTabs';
-import { useAsync } from 'react-select/async';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
 
 interface SamplesLabValidationProp {
   plantId: number;
@@ -715,21 +713,23 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
         },
       },
     };
-
-    dispatch(
-      updateLabSample(updateLabSampleData, () => {
-        inventoryDocuments.toString().length > 0 &&
-          dispatch(
-            updateInventoryDocuments(
-              inventoryDocuments,
-              +updateLabSampleData.labSampleId
-            )
-          );
-        setShowSampleModel(false);
-        setInventoryDocuments(new FormData());
-        dispatch(getLabSamplesByPlantId(plantId));
-      })
-    );
+    (async () => {
+      dispatch(showOverlay());
+      await dispatch(updateLabSample(updateLabSampleData));
+      Object.keys(inventoryDocuments).length > 0 &&
+        (await dispatch(
+          updateInventoryDocuments(
+            inventoryDocuments,
+            +updateLabSampleData.labSampleId,
+            () => {
+              setInventoryDocuments(new FormData());
+            }
+          )
+        ));
+      await dispatch(getLabSamplesByPlantId(plantId));
+      await setShowSampleModel(false);
+      dispatch(hideOverlay());
+    })();
   };
 
   const saveLabSample = () => {
