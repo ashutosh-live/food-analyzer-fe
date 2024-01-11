@@ -12,6 +12,8 @@ import {
   LabSampleValidationApiResponseType,
   UpdateLabSampleType,
   ValidationInfoModalDataType,
+  InventoryType,
+  InventoryData,
 } from '../../utils/types';
 import {
   createLabSample,
@@ -720,10 +722,11 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
           dispatch(
             updateInventoryDocuments(
               inventoryDocuments,
-              +updateLabSampleData.labSampleId,
-              setInventoryDocuments(new FormData())
+              +updateLabSampleData.labSampleId
             )
           );
+        setShowSampleModel(false);
+        setInventoryDocuments(new FormData());
         dispatch(getLabSamplesByPlantId(plantId));
       })
     );

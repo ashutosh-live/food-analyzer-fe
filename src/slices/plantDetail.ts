@@ -22,6 +22,7 @@ import {
   PLANT_FORM_EXCLUDE_IDS,
   PLANT_PART_EXCLUDE_IDS,
 } from '../utils/constants';
+import { VoidFunctionComponent } from 'react';
 
 // Define a type for the slice state
 interface PlantDetail {
@@ -1103,11 +1104,7 @@ export const setLabSampleSheet =
     );
   };
 export const updateInventoryDocuments =
-  (
-    formData: FormData,
-    labSampleId: number,
-    callback?: (emptyFormData: FormData) => VoidFunction
-  ) =>
+  (formData: FormData, labSampleId: number) =>
   async (dispatch: AppDispatch) => {
     dispatch(inProgress());
     const response = await LabSampleValidationService.updateInventoryFiles(
@@ -1119,7 +1116,6 @@ export const updateInventoryDocuments =
       dispatch(toastNotifyError(response.message));
     } else {
       dispatch(succeeded(response.message));
-      callback && callback(new FormData());
       dispatch(toastNotifySucess(response.message));
     }
   };

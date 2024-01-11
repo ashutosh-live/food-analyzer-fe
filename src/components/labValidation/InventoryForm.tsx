@@ -31,6 +31,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
         quantityUnit: 'ml',
         sampleOriginalDocument: '',
         sampleDocument: '',
+        savedInDb: false,
       },
     ],
     totalQuantity: 0,
@@ -68,6 +69,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
           quantityUnit: 'ml',
           sampleOriginalDocument: '',
           sampleDocument: '',
+          savedInDb: false,
         },
       ],
     });
@@ -165,6 +167,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
     });
     props.setInventoryDocuments(props.inventoryDocuments);
   };
+  console.log(inventoryObj.inventoryData);
   return (
     <div className="tabsDetail-container inventory-full-section">
       <div className="inventory-container">
@@ -333,22 +336,24 @@ const InventoryForm = (props: InventoryInfoProps) => {
                           </Link>
                         )} */}
                       </li>
-                      <li>
-                        <div
-                          className="delIcon"
-                          aria-hidden
-                          onClick={() => handleRemove(inventoryDt)}
-                        >
-                          <ImageLoader
-                            name="del-icon.png"
-                            className="imgFirst img-fluid"
-                          />
-                          <ImageLoader
-                            name="del-icon-hover.png"
-                            className="imghover img-fluid"
-                          />
-                        </div>
-                      </li>
+                      {!inventoryDt.savedInDb && (
+                        <li>
+                          <div
+                            className="delIcon"
+                            aria-hidden
+                            onClick={() => handleRemove(inventoryDt)}
+                          >
+                            <ImageLoader
+                              name="del-icon.png"
+                              className="imgFirst img-fluid"
+                            />
+                            <ImageLoader
+                              name="del-icon-hover.png"
+                              className="imghover img-fluid"
+                            />
+                          </div>
+                        </li>
+                      )}
                     </ul>
                   </div>
                 </>
