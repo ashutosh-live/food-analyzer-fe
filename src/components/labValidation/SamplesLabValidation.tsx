@@ -716,7 +716,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
     (async () => {
       dispatch(showOverlay());
       await dispatch(updateLabSample(updateLabSampleData));
-      Object.keys(inventoryDocuments).length > 0 &&
+      inventoryDocuments.get('uploadedDocument') == 'yes' &&
         (await dispatch(
           updateInventoryDocuments(
             inventoryDocuments,

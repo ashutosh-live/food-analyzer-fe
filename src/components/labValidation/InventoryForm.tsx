@@ -154,6 +154,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
   ) => {
     [...event.currentTarget.files].forEach((file) => {
       //add default on first image upload
+      props.inventoryDocuments.append('uploadedDocument', 'yes');
       props.inventoryDocuments.append(
         inventoryData.dataId.toString(),
         file,
@@ -174,14 +175,19 @@ const InventoryForm = (props: InventoryInfoProps) => {
     });
     props.setInventoryDocuments(props.inventoryDocuments);
   };
-  const saveInventoryDocument = (
-    sampleSheetPath: string,
-    sampleSheet: string
-  ) => {
-    FileSaver.saveAs(
-      `${process.env.S3_BASE_URL}/${sampleSheetPath}`,
-      sampleSheet
-    );
+  const saveInventoryDocument = (inventoryData: InventoryData) => {
+    console.log(inventoryData);
+    if (inventoryData.sampleDocument) {
+      console.log(`${process.env.S3_BASE_URL}/${inventoryData.sampleDocument}`);
+      FileSaver.saveAs(
+        `${process.env.S3_BASE_URL}/${inventoryData.sampleDocument}`,
+        inventoryData.sampleOriginalDocument
+      );
+    } else {
+      const fieldName = inventoryData.dataId.toString();
+      const invtDoucment = props.inventoryDocuments.get(fieldName);
+      FileSaver.saveAs(`${invtDoucment}`, inventoryData.sampleOriginalDocument);
+    }
   };
   return (
     <div className="tabsDetail-container inventory-full-section">
@@ -280,7 +286,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
                             }
                             onChangeRaw={(e) => e.preventDefault()}
                             placeholderText="Select Order Date"
-                            isClearable={true}
+                            isClearable={false}
                             dateFormat={DEFAULT_DATE_FORMAT}
                             selected={
                               inventoryDt.orderDate
@@ -320,8 +326,25 @@ const InventoryForm = (props: InventoryInfoProps) => {
                           Sample Document - ( Click To upload )
                         </label>
                         <span>
-                          <strong>safd</strong>                          
-                          <div className="icons">
+                          <strong
+                            aria-hidden
+                            onClick={() => saveInventoryDocument(inventoryDt)}
+                          >
+                            {inventoryDt.sampleOriginalDocument}{' '}
+                          </strong>
+                          {inventoryDt.sampleDocument != '' && (
+                            <div className="icons">
+                              <ImageLoader
+                                className="imgFirst img-fluid"
+                                name="download-icon.png"
+                              />
+                              <ImageLoader
+                                className="imghover img-fluid"
+                                name="download-icon-hover.png"
+                              />
+                            </div>
+                          )}
+                          {/* <div className="icons">
                             <ImageLoader
                               className="imgFirst img-fluid"
                               name="close-icon.png"
@@ -330,7 +353,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
                               className="imghover img-fluid"
                               name="close-icon-green.png"
                             />
-                          </div>
+                          </div> */}
                         </span>
                         <strong className="download-btn">
                           <input
@@ -344,7 +367,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
                           />
                         </strong>
 
-                        {inventoryDt && inventoryDt.sampleDocument && (
+                        {/* {inventoryDt && inventoryDt.sampleDocument && (
                           <Link
                             className="upload-item"
                             to="#"
@@ -367,7 +390,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
                               />
                             </span>
                           </Link>
-                        )}
+                        )} */}
                       </li>
                       {!inventoryDt.savedInDb && (
                         <li className="delete-icon">
