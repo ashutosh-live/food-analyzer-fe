@@ -312,13 +312,26 @@ const InventoryForm = (props: InventoryInfoProps) => {
                           />
                         </span>
                       </li>
-                      <li>
+                      <li className="upload-doc">
                         <label
                           htmlFor={`sampleDocument_${inventoryDt.dataId}`}
                           aria-hidden
                         >
                           Sample Document - ( Click To upload )
                         </label>
+                        <span>
+                          <strong>safd</strong>                          
+                          <div className="icons">
+                            <ImageLoader
+                              className="imgFirst img-fluid"
+                              name="close-icon.png"
+                            />
+                            <ImageLoader
+                              className="imghover img-fluid"
+                              name="close-icon-green.png"
+                            />
+                          </div>
+                        </span>
                         <strong className="download-btn">
                           <input
                             type="file"
@@ -357,7 +370,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
                         )}
                       </li>
                       {!inventoryDt.savedInDb && (
-                        <li>
+                        <li className="delete-icon">
                           <div
                             className="delIcon"
                             aria-hidden
