@@ -327,7 +327,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
                           >
                             {inventoryDt.sampleOriginalDocument}{' '}
                           </strong>
-                          {inventoryDt.sampleDocument != '' && (
+                          {inventoryDt.sampleDocument && (
                             <div className="icons">
                               <ImageLoader
                                 className="imgFirst img-fluid"
