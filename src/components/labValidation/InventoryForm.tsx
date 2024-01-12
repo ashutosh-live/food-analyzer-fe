@@ -176,17 +176,12 @@ const InventoryForm = (props: InventoryInfoProps) => {
     props.setInventoryDocuments(props.inventoryDocuments);
   };
   const saveInventoryDocument = (inventoryData: InventoryData) => {
-    console.log(inventoryData);
-    if (inventoryData.sampleDocument) {
+    if (inventoryData.sampleDocument != '') {
       console.log(`${process.env.S3_BASE_URL}/${inventoryData.sampleDocument}`);
       FileSaver.saveAs(
         `${process.env.S3_BASE_URL}/${inventoryData.sampleDocument}`,
         inventoryData.sampleOriginalDocument
       );
-    } else {
-      const fieldName = inventoryData.dataId.toString();
-      const invtDoucment = props.inventoryDocuments.get(fieldName);
-      FileSaver.saveAs(`${invtDoucment}`, inventoryData.sampleOriginalDocument);
     }
   };
   return (
