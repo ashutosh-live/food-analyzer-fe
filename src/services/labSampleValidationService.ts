@@ -52,3 +52,21 @@ export const updateLabSample = (labSampleData: UpdateLabSampleType) =>
         message: error,
       };
     });
+export const updateInventoryFiles = (formData: FormData, labSampleId: number) =>
+  fetcher(`/plants/save-inventory-documents/${labSampleId}`, {
+    method: 'POST',
+    headers: {},
+    body: formData,
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
