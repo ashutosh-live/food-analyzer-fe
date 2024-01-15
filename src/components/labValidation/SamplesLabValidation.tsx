@@ -12,12 +12,12 @@ import {
   LabSampleValidationApiResponseType,
   UpdateLabSampleType,
   ValidationInfoModalDataType,
-  InventoryType,
 } from '../../utils/types';
 import {
   createLabSample,
   getLabSamplesByPlantId,
   getLatestSampleId,
+  updateInventoryDocuments,
   updateLabSample,
 } from '../../slices/plantDetail';
 import {
@@ -31,6 +31,7 @@ import Modal from 'react-bootstrap/Modal';
 import { Button } from 'react-bootstrap';
 import { getSuppliers } from '../../slices/suppliers';
 import SamplesLabValidationModalTabs from './SamplesLabValidationModalTabs';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
 
 interface SamplesLabValidationProp {
   plantId: number;
@@ -435,6 +436,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
     useState<ValidationInfoModalDataType>(emptyValidationObj);
 
   const { suppliers } = useAppSelector((state) => state.suppliers);
+  const [inventoryDocuments, setInventoryDocuments] = useState(new FormData());
 
   useEffect(() => {
     dispatch(getSuppliers());
@@ -598,6 +600,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
       extractRef.current.scrollIntoView({ behavior: 'smooth' });
 
     setShowSampleModel(true);
+    setInventoryDocuments(new FormData());
   };
 
   const handleSelectChange = (
@@ -656,7 +659,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
     setValueChange(true);
   };
 
-  // Save-Update Plant Functionality
+  // Save-lab validations
   const modifyLabSample = () => {
     const updateLabSampleData: UpdateLabSampleType = {
       labSampleId: validationInfoModalDataFinal?.labSample?.labSampleId,
@@ -710,12 +713,23 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
         },
       },
     };
-
-    dispatch(
-      updateLabSample(updateLabSampleData, () => {
-        dispatch(getLabSamplesByPlantId(plantId));
-      })
-    );
+    (async () => {
+      dispatch(showOverlay());
+      await dispatch(updateLabSample(updateLabSampleData));
+      inventoryDocuments.get('uploadedDocument') == 'yes' &&
+        (await dispatch(
+          updateInventoryDocuments(
+            inventoryDocuments,
+            +updateLabSampleData.labSampleId,
+            () => {
+              setInventoryDocuments(new FormData());
+            }
+          )
+        ));
+      await dispatch(getLabSamplesByPlantId(plantId));
+      await setShowSampleModel(false);
+      dispatch(hideOverlay());
+    })();
   };
 
   const saveLabSample = () => {
@@ -986,6 +1000,8 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
           <SamplesLabValidationModalTabs
             callback={updateValidationInfo}
             validationInfo={validationInfoModalData}
+            inventoryDocuments={inventoryDocuments}
+            setInventoryDocuments={setInventoryDocuments}
           />
         </Modal.Body>
         <Modal.Footer>

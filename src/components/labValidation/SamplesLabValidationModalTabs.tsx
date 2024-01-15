@@ -38,11 +38,15 @@ import { Link } from 'react-router-dom';
 interface SamplePropertiesProps {
   validationInfo: ValidationInfoModalDataType;
   callback: any;
+  inventoryDocuments: FormData;
+  setInventoryDocuments: (formData: FormData) => void;
 }
 
 const SamplesLabValidationModalTabs = ({
   validationInfo,
   callback,
+  inventoryDocuments,
+  setInventoryDocuments,
 }: SamplePropertiesProps) => {
   const [activeSubTab, setActiveSubTab] = useState('pH');
   const [validationInfoFinal, setValidationInfoFinal] =
@@ -163,13 +167,11 @@ const SamplesLabValidationModalTabs = ({
       total = total + Number(inv.quantity);
     });
     inventoryInfo.totalQuantity = parseFloat(total.toFixed(2));
-    console.log(inventoryInfo.totalQuantity);
     validationInfoFinal.observationInputs.inventory = { ...inventoryInfo };
     setValidationInfoFinal(validationInfoFinal);
     callback(validationInfoFinal);
   };
   const updateNutritionalInfo = (nutritionalInfo: NutritionalType) => {
-    console.log(nutritionalInfo);
     validationInfoFinal.observationInputs.nutritional = { ...nutritionalInfo };
     setValidationInfoFinal(validationInfoFinal);
     callback(validationInfoFinal);
@@ -339,6 +341,8 @@ const SamplesLabValidationModalTabs = ({
             <InventoryForm
               inventory={inventoryEntry}
               updateFunc={updateInventoryInfo}
+              inventoryDocuments={inventoryDocuments}
+              setInventoryDocuments={setInventoryDocuments}
             />
           </Tab>
           <Tab eventKey="nutritional" title="Nutritional">

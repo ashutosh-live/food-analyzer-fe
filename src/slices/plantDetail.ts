@@ -22,6 +22,7 @@ import {
   PLANT_FORM_EXCLUDE_IDS,
   PLANT_PART_EXCLUDE_IDS,
 } from '../utils/constants';
+import { VoidFunctionComponent } from 'react';
 
 // Define a type for the slice state
 interface PlantDetail {
@@ -1009,7 +1010,7 @@ export const createLabSample =
   };
 
 export const updateLabSample =
-  (labSampleFormData: UpdateLabSampleType, callback: VoidFunction) =>
+  (labSampleFormData: UpdateLabSampleType, callback?: VoidFunction) =>
   async (dispatch: AppDispatch) => {
     dispatch(inProgress());
     const response = await LabSampleValidationService.updateLabSample(
@@ -1020,7 +1021,7 @@ export const updateLabSample =
       dispatch(toastNotifyError(response.message));
     } else {
       dispatch(succeeded(response.message));
-      callback();
+      callback && callback();
       dispatch(toastNotifySucess(response.message));
     }
   };
@@ -1060,14 +1061,15 @@ export const getLatestSampleId =
     }
   };
 
-export const getLabVidationLookUp = (plantId: number) => async (dispatch: AppDispatch) => {
-  const response = await PlantDetailService.getLabVidationLookUp(plantId);
-  if (!response.status) {
-    dispatch(getLabSamplesLookUpFailed(response.message));
-  } else {
-    dispatch(getLabSamplesLookUpSucceeded(response.data));
-  }
-};
+export const getLabVidationLookUp =
+  (plantId: number) => async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.getLabVidationLookUp(plantId);
+    if (!response.status) {
+      dispatch(getLabSamplesLookUpFailed(response.message));
+    } else {
+      dispatch(getLabSamplesLookUpSucceeded(response.data));
+    }
+  };
 export const getGeoAreaLookUp = () => async (dispatch: AppDispatch) => {
   const response = await PlantDetailService.getGeoAreaLookUpValues();
   if (!response.status) {
@@ -1100,5 +1102,22 @@ export const setLabSampleSheet =
         sampleSheetPath: sampleSheetPath,
       })
     );
+  };
+export const updateInventoryDocuments =
+  (formData: FormData, labSampleId: number, callback?: VoidFunction) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(inProgress());
+    const response = await LabSampleValidationService.updateInventoryFiles(
+      formData,
+      labSampleId
+    );
+    if (!response.status) {
+      dispatch(failed(response.message));
+      //dispatch(toastNotifyError(response.message));
+    } else {
+      dispatch(succeeded(response.message));
+      callback && callback();
+      //dispatch(toastNotifySucess(response.message));
+    }
   };
 export default plantDetailSlice.reducer;
