@@ -88,7 +88,6 @@ const InventoryForm = (props: InventoryInfoProps) => {
     if (inventoryData.sampleOriginalDocument) {
       props.inventoryDocuments.delete(inventoryData.dataId.toString());
       props.setInventoryDocuments(props.inventoryDocuments);
-      console.log('-->', props.inventoryDocuments);
     }
   };
   const handleFormChange = (
@@ -217,7 +216,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
                       </li>
                       <li>
                         <label htmlFor="priceUnit">Price Unit</label>
-                        <span>
+                        <strong>
                           <Select
                             name="priceUnit"
                             options={priceUnitLookUp}
@@ -235,7 +234,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
                               )
                             }
                           />
-                        </span>
+                        </strong>
                       </li>
 
                       <li>
@@ -321,14 +320,13 @@ const InventoryForm = (props: InventoryInfoProps) => {
                           Sample Document - ( Click To upload )
                         </label>
                         <span>
-                          <strong
-                            aria-hidden
-                            onClick={() => saveInventoryDocument(inventoryDt)}
-                          >
-                            {inventoryDt.sampleOriginalDocument}{' '}
-                          </strong>
+                          <strong>{inventoryDt.sampleOriginalDocument} </strong>
                           {inventoryDt.sampleDocument && (
-                            <div className="icons">
+                            <div
+                              className="icons"
+                              aria-hidden
+                              onClick={() => saveInventoryDocument(inventoryDt)}
+                            >
                               <ImageLoader
                                 className="imgFirst img-fluid"
                                 name="download-icon.png"
@@ -339,16 +337,6 @@ const InventoryForm = (props: InventoryInfoProps) => {
                               />
                             </div>
                           )}
-                          {/* <div className="icons">
-                            <ImageLoader
-                              className="imgFirst img-fluid"
-                              name="close-icon.png"
-                            />
-                            <ImageLoader
-                              className="imghover img-fluid"
-                              name="close-icon-green.png"
-                            />
-                          </div> */}
                         </span>
                         <strong className="download-btn">
                           <input
@@ -361,31 +349,6 @@ const InventoryForm = (props: InventoryInfoProps) => {
                             accept="application/pdf"
                           />
                         </strong>
-
-                        {/* {inventoryDt && inventoryDt.sampleDocument && (
-                          <Link
-                            className="upload-item"
-                            to="#"
-                            onClick={() =>
-                              saveInventoryDocument(
-                                inventoryDt.sampleDocument,
-                                inventoryDt.sampleOriginalDocument
-                              )
-                            }
-                          >
-                            {inventoryDt.sampleOriginalDocument}
-                            <span>
-                              <ImageLoader
-                                className="imgFirst img-fluid"
-                                name="download-icon.png"
-                              />
-                              <ImageLoader
-                                className="imghover img-fluid"
-                                name="download-icon-hover.png"
-                              />
-                            </span>
-                          </Link>
-                        )} */}
                       </li>
                       {!inventoryDt.savedInDb && (
                         <li className="delete-icon">
