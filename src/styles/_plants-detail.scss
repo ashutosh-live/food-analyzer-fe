@@ -1213,7 +1213,8 @@
                                 margin: 0px;
                                 width:10%;
                                 float: left;
-                                margin-right: 1%;                             
+                                margin-right: 1%;     
+                                position:relative;                        
                                 &.upload-doc{
                                     width:28%;   
                                 }
@@ -1229,7 +1230,10 @@
                                     height:46px;  
                                 }
                                 span{
-                                    position:relative;
+                                    
+                                    .css-1f43avz-a11yText-A11yText{
+                                        display:none;
+                                    }
                                     strong{
                                         width: 100%;
                                         height: 46px;
@@ -1256,7 +1260,7 @@
                                         position: absolute;
                                         top: 43px;
                                         right: 17px;
-                                        width: 10px;
+                                        width: 20px;
                                         cursor:pointer;
                                         img {
                                             width:100%;
