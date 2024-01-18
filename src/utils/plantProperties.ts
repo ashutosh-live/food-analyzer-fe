@@ -144,6 +144,36 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'decimalNegativePositive',
   },
   {
+    ID: 'oil_holding_capacity',
+    DbName: 'oil_holding_capacity',
+    Label: 'Swelling Capacity(%)',
+    Type: 'number',
+  },
+  {
+    ID: 'titrable_acidity',
+    DbName: 'titrable_acidity',
+    Label: 'Titratable Acidity(%)',
+    Type: 'number',
+  },
+  {
+    ID: 'titrable_acidity',
+    DbName: 'titrable_acidity',
+    Label: 'Chelating Activity(%)',
+    Type: 'number',
+  },
+  {
+    ID: 'relative_sweetness',
+    DbName: 'relative_sweetness',
+    Label: 'Relative sweetness',
+    Type: 'number',
+  },
+  {
+    ID: 'glycemic_index',
+    DbName: 'glycemic_index',
+    Label: 'Glycemic Index',
+    Type: 'number',
+  },
+  {
     ID: 'least_gelation_concentration',
     DbName: 'least_gelation_concentration',
     Label: 'Least Gelation Concentration (%)',
