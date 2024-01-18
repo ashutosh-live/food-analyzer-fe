@@ -174,6 +174,12 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'number',
   },
   {
+    ID: 'zeta_potential',
+    DbName: 'zeta_potential',
+    Label: 'Zeta Potential',
+    Type: 'decimal',
+  },
+  {
     ID: 'least_gelation_concentration',
     DbName: 'least_gelation_concentration',
     Label: 'Least Gelation Concentration (%)',
@@ -184,12 +190,6 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     DbName: 'hlb',
     Label: 'HLB',
     Type: 'textarea',
-  },
-  {
-    ID: 'zeta_potential',
-    DbName: 'zeta_potential',
-    Label: 'Zeta Potential',
-    Type: 'decimal',
   },
   {
     ID: 'others',
