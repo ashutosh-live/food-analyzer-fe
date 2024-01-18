@@ -144,8 +144,8 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'decimalNegativePositive',
   },
   {
-    ID: 'oil_holding_capacity',
-    DbName: 'oil_holding_capacity',
+    ID: 'swelling_capacity',
+    DbName: 'swelling_capacity',
     Label: 'Swelling Capacity(%)',
     Type: 'number',
   },
@@ -156,8 +156,8 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'number',
   },
   {
-    ID: 'titrable_acidity',
-    DbName: 'titrable_acidity',
+    ID: 'chelating_activity',
+    DbName: 'chelating_activity',
     Label: 'Chelating Activity(%)',
     Type: 'number',
   },
