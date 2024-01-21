@@ -144,6 +144,42 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'decimalNegativePositive',
   },
   {
+    ID: 'swelling_capacity',
+    DbName: 'swelling_capacity',
+    Label: 'Swelling Capacity(%)',
+    Type: 'number',
+  },
+  {
+    ID: 'titrable_acidity',
+    DbName: 'titrable_acidity',
+    Label: 'Titratable Acidity(%)',
+    Type: 'number',
+  },
+  {
+    ID: 'chelating_activity',
+    DbName: 'chelating_activity',
+    Label: 'Chelating Activity(%)',
+    Type: 'number',
+  },
+  {
+    ID: 'relative_sweetness',
+    DbName: 'relative_sweetness',
+    Label: 'Relative sweetness',
+    Type: 'number',
+  },
+  {
+    ID: 'glycemic_index',
+    DbName: 'glycemic_index',
+    Label: 'Glycemic Index',
+    Type: 'number',
+  },
+  {
+    ID: 'zeta_potential',
+    DbName: 'zeta_potential',
+    Label: 'Zeta Potential',
+    Type: 'decimal',
+  },
+  {
     ID: 'least_gelation_concentration',
     DbName: 'least_gelation_concentration',
     Label: 'Least Gelation Concentration (%)',
@@ -154,12 +190,6 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     DbName: 'hlb',
     Label: 'HLB',
     Type: 'textarea',
-  },
-  {
-    ID: 'zeta_potential',
-    DbName: 'zeta_potential',
-    Label: 'Zeta Potential',
-    Type: 'decimal',
   },
   {
     ID: 'others',

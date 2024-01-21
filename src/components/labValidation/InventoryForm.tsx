@@ -346,7 +346,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
                             onChange={(e) =>
                               uploadInventoryDocument(e, inventoryDt)
                             }
-                            accept="application/pdf"
+                            accept="application/pdf, "
                           />
                         </strong>
                       </li>
