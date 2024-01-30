@@ -170,12 +170,13 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
           }
         )
       );
-      await dispatch(
+      dispatch(
         getReplacementGridData(
           additiveId,
           getGridFilterSelection(dataGridSelections)
         )
       );
+      dispatch(getReplacementsFilters());
       await dispatch(hideOverlay());
     })();
   };
