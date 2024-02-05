@@ -687,44 +687,44 @@ export const ADDITIVE_GRID_SETTINGS: GridSettings = {
     'plantReplacement',
   ],
 };
-export const OTHER_PRIOR_ADDITIVES: GridSettings = {
-  dataGridID: 'other-prior-additive-data-grid',
-  dataGridClass: 'other-prior-additive-data-grid',
-  gridHeaderMap: {
-    additiveName: {
-      label: 'Additive Name',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
-    plantName: {
-      label: 'Plant Name',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
-    plantPartName: {
-      label: 'Plant Part',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
-    formName: {
-      label: 'Plant Part',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
-    comment: {
-      label: 'Comment',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
-    status: {
-      label: 'Status',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
-  },
-  headerKeyList: [
-    'additiveName',
-    'plantName',
-    'plantPartName',
-    'formName',
-    'comment',
-    'status',
-  ],
-};
+// export const OTHER_PRIOR_ADDITIVES: GridSettings = {
+//   dataGridID: 'other-prior-additive-data-grid',
+//   dataGridClass: 'other-prior-additive-data-grid',
+//   gridHeaderMap: {
+//     additiveName: {
+//       label: 'Additive Name',
+//       columnType: GRID_COLUMN_TYPE.TEXT,
+//     },
+//     plantName: {
+//       label: 'Plant Name',
+//       columnType: GRID_COLUMN_TYPE.TEXT,
+//     },
+//     plantPartName: {
+//       label: 'Plant Part',
+//       columnType: GRID_COLUMN_TYPE.TEXT,
+//     },
+//     formName: {
+//       label: 'Plant Part',
+//       columnType: GRID_COLUMN_TYPE.TEXT,
+//     },
+//     comment: {
+//       label: 'Comment',
+//       columnType: GRID_COLUMN_TYPE.TEXT,
+//     },
+//     status: {
+//       label: 'Status',
+//       columnType: GRID_COLUMN_TYPE.TEXT,
+//     },
+//   },
+//   headerKeyList: [
+//     'additiveName',
+//     'plantName',
+//     'plantPartName',
+//     'formName',
+//     'comment',
+//     'status',
+//   ],
+// };
 // Additive Assignment DashboardSettings
 export const ADDITIVE_ASSIGNMENT_GRID_SETTINGS: GridSettings = {
   dataGridID: 'additive-assignment-dashboard-data-grid',

@@ -22,6 +22,7 @@ import DataGrid from '../DataGrid';
 import { OTHER_PRIOR_ADDITIVES } from '../../utils/additive';
 import { Link } from 'react-router-dom';
 import _ from 'underscore';
+import OtherReplacements from './OtherReplacements';
 interface ReplacementTaggingProp {
   showReplacementTagging: boolean;
   additiveId: number;
@@ -62,12 +63,7 @@ const ReplacementTagging = ({
   const { productCategoryLookUp, foodCategoryLookUp, otherPriorReplacements } =
     useAppSelector((state) => state.additiveDetail);
   const dispatch = useAppDispatch();
-  const handleAdditiveClick = (rowItem: {
-    id: number | string;
-    data: { additiveName: { value: number; label: string } };
-  }) => {
-    window.open(`/additives/${rowItem.data.additiveName.value}`, '_blank');
-  };
+
   useEffect(() => {
     additiveReplacementId > 0 &&
       dispatch(getOtherPriorAdditives(additiveReplacementId));
@@ -548,22 +544,7 @@ const ReplacementTagging = ({
                 </ul>
               </div>
             </div>
-            {additiveReplacementId > 0 && (
-              <div className="additiveTable-New">
-                <h3>Other Replacements</h3>
-                <DataGrid
-                  dataGridSettings={{
-                    ...OTHER_PRIOR_ADDITIVES,
-                    showResult: false,
-                  }}
-                  gridData={{
-                    ...otherPriorReplacements,
-                    totalResultCount: otherPriorReplacements.totalResultCount,
-                  }}
-                  onRowClick={handleAdditiveClick}
-                />
-              </div>
-            )}
+            {additiveReplacementId > 0 && <OtherReplacements />}
           </div>
         </Modal.Body>
         <Modal.Footer>
