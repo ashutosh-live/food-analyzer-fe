@@ -37,63 +37,65 @@ const OtherReplacements = () => {
                 </tr>
               </thead>
               <tbody>
-                {otherPriorReplacements.rowList.map(
-                  (otherPriorReplacement: any, index: number) => {
-                    return (
-                      <tr key={index} className="clickable ">
-                        <td
-                          className=""
-                          onClick={() =>
-                            handleAdditiveClick(otherPriorReplacement)
-                          }
-                        >
-                          <div>
-                            {otherPriorReplacement.data.additiveName.label
-                              ? otherPriorReplacement.data.additiveName.label
-                              : ''}
-                          </div>
-                        </td>
-                        <td className="">
-                          <div>
-                            {otherPriorReplacement.data.plantName.label
-                              ? otherPriorReplacement.data.plantName.label
-                              : ''}
-                          </div>
-                        </td>
-                        <td className="">
-                          <div>
-                            {otherPriorReplacement.data.plantPartName.label
-                              ? otherPriorReplacement.data.plantPartName.label
-                              : ''}
-                          </div>
-                        </td>
-                        <td className="">
-                          <div>
-                            {otherPriorReplacement.data.formName.label
-                              ? otherPriorReplacement.data.formName.label
-                              : ''}
-                          </div>
-                        </td>
-                        <td className="">
-                          <div>
-                            {' '}
-                            {otherPriorReplacement.data.comment.label
-                              ? otherPriorReplacement.data.comment.label
-                              : ''}
-                          </div>
-                        </td>
-                        <td className="">
-                          <div>
-                            {' '}
-                            {otherPriorReplacement.data.status.label
-                              ? otherPriorReplacement.data.status.label
-                              : ''}
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  }
-                )}
+                {otherPriorReplacements &&
+                  otherPriorReplacements.totalResultCount > 0 &&
+                  otherPriorReplacements.rowList.map(
+                    (otherPriorReplacement: any, index: number) => {
+                      return (
+                        <tr key={index} className="clickable ">
+                          <td
+                            className=""
+                            onClick={() =>
+                              handleAdditiveClick(otherPriorReplacement)
+                            }
+                          >
+                            <div>
+                              {otherPriorReplacement.data.additiveName.label
+                                ? otherPriorReplacement.data.additiveName.label
+                                : ''}
+                            </div>
+                          </td>
+                          <td className="">
+                            <div>
+                              {otherPriorReplacement.data.plantName.label
+                                ? otherPriorReplacement.data.plantName.label
+                                : ''}
+                            </div>
+                          </td>
+                          <td className="">
+                            <div>
+                              {otherPriorReplacement.data.plantPartName.label
+                                ? otherPriorReplacement.data.plantPartName.label
+                                : ''}
+                            </div>
+                          </td>
+                          <td className="">
+                            <div>
+                              {otherPriorReplacement.data.formName.label
+                                ? otherPriorReplacement.data.formName.label
+                                : ''}
+                            </div>
+                          </td>
+                          <td className="">
+                            <div>
+                              {' '}
+                              {otherPriorReplacement.data.comment.label
+                                ? otherPriorReplacement.data.comment.label
+                                : ''}
+                            </div>
+                          </td>
+                          <td className="">
+                            <div>
+                              {' '}
+                              {otherPriorReplacement.data.status.label
+                                ? otherPriorReplacement.data.status.label
+                                : ''}
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    }
+                  )}
               </tbody>
             </table>
           </div>
