@@ -82,6 +82,7 @@ export type GridCell = {
   date?: number;
   id?: string | number;
   value?: string | number;
+  toolTip?: LookUp[];
 };
 
 // BE MAPPING

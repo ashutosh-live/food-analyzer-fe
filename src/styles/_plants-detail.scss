@@ -1402,4 +1402,60 @@
         }
     }   
 }
-
+.company-name{	
+    display: inline-block;
+    width: auto;
+    float: none;
+    margin-left: 10px;
+    position:relative;	
+    a{
+        img{
+            width:32px; 	
+        }
+    }
+    .tooltip-Full-Name{
+        visibility: hidden;
+        width: 100%;
+        min-width:200px;
+        color: #fff;
+        text-align: left;
+        border-radius: 6px;
+        padding:4px 8px 5px;
+        position: absolute;
+        z-index: 1;
+        top:100%;
+        left:-10px;
+        margin-left: 0;
+        background: rgba(0,0,0,0.8);
+        pointer-events: none;
+        height: auto;
+        white-space: normal;
+        &:after {
+            content: "";
+            position: absolute;
+            bottom: 100%;
+            left:30px;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: transparent transparent black transparent;
+        }
+        label{
+            font-size: 12px;
+            font-weight: 400;
+            color: #fff;
+            position: relative;
+            margin: 0;
+            line-height: 15px;	
+            @media screen and (max-width:1440px){
+                font-size:10px;	
+            }	                                        
+        }								                    
+    }
+    &:hover{							                    
+        .tooltip-Full-Name{
+            visibility: visible;	
+        }
+    }			
+    
+}
