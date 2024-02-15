@@ -104,6 +104,13 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
           updated_at: undefined,
           updated_by: undefined,
           observation_inputs: {
+            general: {
+              solubility: -1,
+              grixValue: -1,
+              color: -1,
+              titratableAcidity: -1,
+              waterActivity: -1,
+            },
             ph: {
               concentration: -1,
               sampleWeight: -1,
@@ -239,6 +246,8 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
               niacin: -1,
               vitaminD: -1,
               vitaminB12: -1,
+              totalFat: -1,
+              nutritionalSource: -1,
             },
           },
         },

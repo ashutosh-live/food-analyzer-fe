@@ -101,6 +101,12 @@ const SamplesLabValidationModalTabs = ({
     callback(validationInfoFinal);
   };
 
+  const updateGeneralPhInfo = (generalInfo: GeneralType) => {
+    validationInfoFinal.observationInputs.general = { ...generalInfo };
+    setValidationInfoFinal(validationInfoFinal);
+    callback(validationInfoFinal);
+  };
+
   const updatePhInfo = (phInfo: PhType) => {
     validationInfoFinal.observationInputs.ph = { ...phInfo };
     setValidationInfoFinal(validationInfoFinal);
@@ -311,7 +317,7 @@ const SamplesLabValidationModalTabs = ({
               {activeSubTab == 'general' && (
                 <GeneralPhForm
                   general={generalEntry}
-                  updateFunc={updateGeneralInfo}
+                  updateFunc={updateGeneralPhInfo}
                 />
               )}
               {activeSubTab == 'pH' && phEntry && (

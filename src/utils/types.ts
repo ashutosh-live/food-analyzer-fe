@@ -382,8 +382,8 @@ export type InventoryData = {
   quantity: number | string;
   quantityUnit: string;
   orderDate?: number | string | Date;
-  sampleOriginalDocument: string;
-  sampleDocument: string;
+  sampleOriginalDocument?: string;
+  sampleDocument?: string;
   savedInDb?: boolean;
 };
 export type InventoryType = {

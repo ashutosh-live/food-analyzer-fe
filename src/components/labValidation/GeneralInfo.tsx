@@ -136,7 +136,7 @@ const GeneralInfo = (props: GeneralInfoProps) => {
   const saveFile = () => {
     FileSaver.saveAs(sampleSheetPath, sampleSheet);
   };
-
+  console.log(labSampleObj);
   return (
     <div>
       <div className="tabsDetail-container">
