@@ -1964,7 +1964,17 @@
         }
     }
 }
-
+.samples-data-grid{
+    .table-wrapper {
+        .table-formating {            
+            thead th, tbody td{                
+                &:nth-child(1){
+                    text-align: left;
+                }
+            }
+        }
+    }
+}
 .plant-functionality-data-grid {
     .table-wrapper {
         .table-formating {
