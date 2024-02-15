@@ -424,10 +424,10 @@ export const SAMPLES_GRID_SETTINGS: GridSettings = {
       label: 'Sub Part',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    plantForm: {
-      label: 'Form',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
+    // plantForm: {
+    //   label: 'Form',
+    //   columnType: GRID_COLUMN_TYPE.TEXT,
+    // },
     preparation: {
       label: 'Sample',
       columnType: GRID_COLUMN_TYPE.TEXT,
@@ -481,7 +481,6 @@ export const SAMPLES_GRID_SETTINGS: GridSettings = {
     'sampleNo',
     'plantPart',
     'plantSubPart',
-    'plantForm',
     'preparation',
     'ph',
     'ohc',
