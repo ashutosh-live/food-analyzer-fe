@@ -59,7 +59,10 @@ const DataGridCell = ({
               <div className="toolTip">
                 <div>
                   {toolTipContent.map((obj, index) => (
-                    <span key={index}>{obj}</span>
+                    <>
+                      <span key={index}>{obj}</span>
+                      <br />
+                    </>
                   ))}
                 </div>
               </div>
