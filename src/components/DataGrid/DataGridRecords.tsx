@@ -49,7 +49,7 @@ const DataGridCell = ({
           {toolTipContent && toolTipContent.length > 0 && (
             <>
               <div className="company-name">
-                <Link to="#">
+                <Link to="#" id={headerItem}>
                   <ImageLoader
                     className="imgFirst img-fluid"
                     name="view-icon.png"
@@ -57,11 +57,10 @@ const DataGridCell = ({
                     title=""
                   />
                 </Link>
-                <div id={headerItem} className="tooltip-Full-Name"></div>
                 <Tooltip
                   id={headerItem}
                   place="bottom"
-                  content={toolTipContent.join('\\\\n')}
+                  content={toolTipContent.join('<br/>')}
                 />
               </div>
             </>
