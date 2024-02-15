@@ -42,14 +42,14 @@ const DataGridCell = ({
       {SpecificStory ? (
         <SpecificStory cellData={cellData} dateFormat={dateFormat} />
       ) : (
-        <div className={className} data-tooltip-id={headerItem}>
+        <div className={className}>
           {cellData?.date
             ? format(+cellData.date, dateFormat || '')
             : cellData?.label || ''}
           {toolTipContent && toolTipContent.length > 0 && (
             <>
-              <div className="company-name">
-                <Link to="#" id={headerItem}>
+              <div className="company-name" data-tooltip-id={headerItem}>
+                <Link to="#">
                   <ImageLoader
                     className="imgFirst img-fluid"
                     name="view-icon.png"
