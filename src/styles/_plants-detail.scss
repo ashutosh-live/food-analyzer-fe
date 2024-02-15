@@ -1408,21 +1408,26 @@
     position:relative;	
     a{
         img{
-            width:18px; 	
+            width:24px; 	
         }
     }
     .toolTip{
         position: absolute;
-        background: rgba(0,0,0,0.7);
-        min-width: 200px;
-        left: -92px;
-        top: 21px;
+        background: rgba(127, 181, 65, 0.9);
+        min-width: auto;
+        left: 50%;
+        top: 25px;
         border-radius: 5px;
         padding: 11px;
-        z-index: 999;        
+        z-index: 999;
         color: #fff;
-        opacity:0;
-        visibility:hidden;   
+        opacity: 0;
+        text-align: left;
+        visibility: hidden;
+        transform: translate(-50%, 0%);
+        white-space: nowrap;
+        max-width: 250px;
+        min-width: 150px; 
         &:after {
             bottom: 100%;
             left: 50%;
@@ -1433,7 +1438,7 @@
             position: absolute;
             pointer-events: none;
             border-color: rgba(0, 0, 0, 0);
-            border-bottom-color:rgba(0,0,0,0.7);
+            border-bottom-color:rgba(127, 181, 65, 0.9);
             border-width: 10px;
             margin-left: -10px;
         }
@@ -1443,6 +1448,7 @@
             color: #fff;
             position: relative;
             margin: 0;
+            text-align:left;  
             line-height: 15px;	
             @media screen and (max-width:1440px){
                 font-size:10px;	

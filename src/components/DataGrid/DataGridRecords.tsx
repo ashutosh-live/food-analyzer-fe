@@ -58,8 +58,12 @@ const DataGridCell = ({
               </Link>
               <div className="toolTip">
                 <div>
-                  <span>{toolTipContent.join}</span>
-                  test
+                  {toolTipContent.map((obj, index) => (
+                    <>
+                      <span key={index}>{obj}</span>
+                      <br />
+                    </>
+                  ))}
                 </div>
               </div>
             </div>
