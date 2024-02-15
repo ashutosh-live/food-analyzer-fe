@@ -1404,8 +1404,6 @@
 }
 .company-name{	
     display: inline-block;
-    width: auto;
-    float: none;
     margin-left: 10px;
     position:relative;	
     a{
@@ -1413,32 +1411,31 @@
             width:32px; 	
         }
     }
-    .tooltip-Full-Name{
-        visibility: hidden;
-        width: 100%;
-        min-width:200px;
-        color: #fff;
-        text-align: left;
-        border-radius: 6px;
-        padding:4px 8px 5px;
+    .toolTip{
         position: absolute;
-        z-index: 1;
-        top:100%;
-        left:-10px;
-        margin-left: 0;
-        background: rgba(0,0,0,0.8);
-        pointer-events: none;
-        height: auto;
-        white-space: normal;
+        background: rgba(0,0,0,0.9);
+        min-width: 200px;
+        left: -84px;
+        top: 32px;
+        border-radius: 5px;
+        padding: 11px;
+        z-index: 999;        
+        color: #fff;
+        opacity:0;
+        visibility:hidden;   
         &:after {
-            content: "";
-            position: absolute;
             bottom: 100%;
-            left:30px;
-            margin-left: -5px;
-            border-width: 5px;
-            border-style: solid;
-            border-color: transparent transparent black transparent;
+            left: 50%;
+            border: solid transparent;
+            content: "";
+            height: 0;
+            width: 0;
+            position: absolute;
+            pointer-events: none;
+            border-color: rgba(0, 0, 0, 0);
+            border-bottom-color: #000;
+            border-width: 10px;
+            margin-left: -10px;
         }
         label{
             font-size: 12px;
@@ -1453,8 +1450,9 @@
         }								                    
     }
     &:hover{							                    
-        .tooltip-Full-Name{
-            visibility: visible;	
+        .toolTip{
+            visibility: visible;
+            opacity:1;
         }
     }			
     

@@ -47,7 +47,7 @@ const DataGridCell = ({
             ? format(+cellData.date, dateFormat || '')
             : cellData?.label || ''}
           {toolTipContent && toolTipContent.length > 0 && (
-            <>
+            <div className="company-name">
               <Link to="#">
                 <ImageLoader
                   className="imgFirst img-fluid"
@@ -58,11 +58,11 @@ const DataGridCell = ({
               </Link>
               <div className="toolTip">
                 <div>
-                  <span>{toolTipContent.join('<br/>')}</span>
+                  <span>{toolTipContent.join}</span>
                   test
                 </div>
               </div>
-            </>
+            </div>
           )}
         </div>
       )}
