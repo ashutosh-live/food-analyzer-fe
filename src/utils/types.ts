@@ -361,6 +361,13 @@ export type PhType = {
   pH: number;
   phMeter: string;
 };
+export type GeneralType = {
+  solubility: number;
+  grixValue: number;
+  color: number;
+  titratableAcidity: number;
+  waterActivity: number;
+};
 
 export type DsgType = {
   w0: number;
@@ -376,8 +383,8 @@ export type InventoryData = {
   quantity: number | string;
   quantityUnit: string;
   orderDate?: number | string | Date;
-  sampleOriginalDocument: string;
-  sampleDocument: string;
+  sampleOriginalDocument?: string;
+  sampleDocument?: string;
   savedInDb?: boolean;
 };
 export type InventoryType = {
@@ -487,6 +494,7 @@ export type ValidationInfoModalDataType = {
   labValidationId: number;
   labSample: LabSampleType;
   observationInputs: {
+    general: GeneralType;
     ph: PhType;
     ohc: OhcType;
     fc: FcType;
@@ -524,6 +532,7 @@ export type LabValidationResponseType = {
   updated_at: string | undefined;
   updated_by: number | undefined;
   observation_inputs: {
+    general: GeneralType;
     ph: PhType;
     ohc: OhcType;
     fc: FcType;
@@ -557,6 +566,7 @@ export type LabValidationUpdateType = {
   analysis_status: number;
   disposal_status: number;
   observation_inputs: {
+    general: GeneralType;
     ph: PhType;
     ohc: OhcType;
     fc: FcType;

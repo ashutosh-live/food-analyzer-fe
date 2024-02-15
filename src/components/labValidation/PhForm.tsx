@@ -39,7 +39,7 @@ const PhForm = (props: PhInfoProps) => {
       [event.currentTarget.name]: event.currentTarget.value,
     });
   };
-
+  console.log(phObject);
   return (
     <div>
       <div className="tabsDetail-container">
