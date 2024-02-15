@@ -48,20 +48,19 @@ const DataGridCell = ({
             : cellData?.label || ''}
           {toolTipContent && toolTipContent.length > 0 && (
             <>
-              <div className="company-name" data-tooltip-id={headerItem}>
-                <Link to="#">
-                  <ImageLoader
-                    className="imgFirst img-fluid"
-                    name="view-icon.png"
-                    alt=""
-                    title=""
-                  />
-                </Link>
-                <Tooltip
-                  id={headerItem}
-                  place="bottom"
-                  content={toolTipContent.join('<br/>')}
+              <Link to="#">
+                <ImageLoader
+                  className="imgFirst img-fluid"
+                  name="view-icon.png"
+                  alt=""
+                  title=""
                 />
+              </Link>
+              <div className="toolTip">
+                <div>
+                  <span>{toolTipContent.join('<br/>')}</span>
+                  test
+                </div>
               </div>
             </>
           )}
