@@ -301,6 +301,13 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
       sampleSheetPath: '',
     },
     observationInputs: {
+      general: {
+        solubility: -1,
+        grixValue: -1,
+        color: -1,
+        titratableAcidity: -1,
+        waterActivity: -1,
+      },
       ph: {
         concentration: -1,
         sampleWeight: -1,
@@ -436,6 +443,8 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
         niacin: -1,
         vitaminD: -1,
         vitaminB12: -1,
+        totalFat: -1,
+        nutritionalSource: -1,
       },
     },
   };
@@ -509,6 +518,10 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
         ?.nutritional,
     };
 
+    validationInfoModalDat.observationInputs.general = {
+      ...selectedLabSampleData?.data?.labValidation?.observation_inputs
+        ?.general,
+    };
     setValidationInfoModalData(validationInfoModalDat);
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -569,6 +582,9 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
 
     validationInfoModalData.observationInputs.nutritional = {
       ...labSampleData?.data?.labValidation?.observation_inputs?.nutritional,
+    };
+    validationInfoModalData.observationInputs.general = {
+      ...labSampleData?.data?.labValidation?.observation_inputs?.general,
     };
 
     setValidationInfoModalData(validationInfoModalData);
@@ -700,6 +716,9 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
         analysis_status: 1,
         disposal_status: 1,
         observation_inputs: {
+          general: {
+            ...validationInfoModalDataFinal?.observationInputs?.general,
+          },
           ph: { ...validationInfoModalDataFinal?.observationInputs?.ph },
           ohc: { ...validationInfoModalDataFinal?.observationInputs?.ohc },
           fc: { ...validationInfoModalDataFinal?.observationInputs?.fc },

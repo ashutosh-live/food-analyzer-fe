@@ -31,12 +31,7 @@ const DataGridCell = ({
   headerClass,
 }: DataGridCellProps) => {
   const SpecificStory: UserDateCellProps = customColumns[headerItem];
-  console.log(cellData.toolTip);
-  const toolTipContent: string[] = [];
-  cellData.toolTip &&
-    cellData.toolTip.map((dt: LookUp) => {
-      toolTipContent.push(dt.label);
-    });
+
   return (
     <td className={headerClass ? headerClass : ''}>
       {SpecificStory ? (
@@ -46,7 +41,7 @@ const DataGridCell = ({
           {cellData?.date
             ? format(+cellData.date, dateFormat || '')
             : cellData?.label || ''}
-          {toolTipContent && toolTipContent.length > 0 && (
+          {cellData.toolTip && cellData.toolTip.length > 0 && (
             <div className="company-name">
               <Link to="#">
                 <ImageLoader
@@ -58,12 +53,13 @@ const DataGridCell = ({
               </Link>
               <div className="toolTip">
                 <div>
-                  {toolTipContent.map((obj, index) => (
-                    <>
-                      <span key={index}>{obj}</span>
-                      <br />
-                    </>
-                  ))}
+                  {cellData.toolTip &&
+                    cellData.toolTip.map((obj, index) => (
+                      <>
+                        <span key={index}>{obj.label}</span>
+                        <br />
+                      </>
+                    ))}
                 </div>
               </div>
             </div>

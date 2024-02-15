@@ -50,7 +50,7 @@ const SamplesLabValidationModalTabs = ({
   inventoryDocuments,
   setInventoryDocuments,
 }: SamplePropertiesProps) => {
-  const [activeSubTab, setActiveSubTab] = useState('general');
+  const [activeSubTab, setActiveSubTab] = useState('pH');
   const [validationInfoFinal, setValidationInfoFinal] =
     useState(validationInfo);
   const [labSampleEntry, setlabSampleEntry] = useState<LabSampleType>();
@@ -74,6 +74,7 @@ const SamplesLabValidationModalTabs = ({
   const [generalEntry, setGeneralEntry] = useState<GeneralType>();
 
   useEffect(() => {
+    console.log(validationInfo);
     setlabSampleEntry(validationInfo?.labSample);
     setPhEntry(validationInfo?.observationInputs?.ph);
     setDsgEntry(validationInfo?.observationInputs?.dsg);
@@ -88,7 +89,7 @@ const SamplesLabValidationModalTabs = ({
     setECEntry(validationInfo?.observationInputs?.ec);
     setInventoryEntry(validationInfo?.observationInputs?.inventory);
     setNutritionalEntry(validationInfo?.observationInputs?.nutritional);
-    setGeneralEntry(validationInfo?.observationInputs?.general)
+    setGeneralEntry(validationInfo?.observationInputs?.general);
     setValidationInfoFinal(validationInfo);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [validationInfo]);
@@ -189,6 +190,7 @@ const SamplesLabValidationModalTabs = ({
   const handlePhsiyoChemical = (clickedTab: string) => {
     setActiveSubTab(clickedTab);
   };
+  console.log(activeSubTab);
   return (
     <div className="plantsTabs-container" style={{ margin: 0, padding: 0 }}>
       <div className="plantsTabs plantsModal-New">
@@ -205,15 +207,6 @@ const SamplesLabValidationModalTabs = ({
           <Tab eventKey="Physico Chemical" title="Physico Chemical">
             <div className="inner-Tabs-view">
               <ul className="tab-inner-list">
-                <li>
-                  <Link
-                    to="#"
-                    className={activeSubTab == 'general' ? 'active' : ''}
-                    onClick={() => handlePhsiyoChemical('general')}
-                  >
-                    General
-                  </Link>
-                </li>
                 <li>
                   <Link
                     to="#"
@@ -313,8 +306,17 @@ const SamplesLabValidationModalTabs = ({
                     EC
                   </Link>
                 </li>
+                <li>
+                  <Link
+                    to="#"
+                    className={activeSubTab == 'generalPh' ? 'active' : ''}
+                    onClick={() => handlePhsiyoChemical('generalPh')}
+                  >
+                    General
+                  </Link>
+                </li>
               </ul>
-              {activeSubTab == 'general' && (
+              {activeSubTab == 'generalPh' && (
                 <GeneralPhForm
                   general={generalEntry}
                   updateFunc={updateGeneralPhInfo}

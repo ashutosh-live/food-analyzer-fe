@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import _ from 'underscore';
 import { GeneralType } from '../../utils/types';
+import { validateProperty } from '../../utils/validation';
 
 type GeneralPhInfoProps = {
   general: GeneralType;
@@ -30,10 +31,11 @@ const GeneralPhForm = (props: GeneralPhInfoProps) => {
   const handleFormChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    setGeneralObject({
-      ...generalObject,
-      [event.currentTarget.name]: event.currentTarget.value,
-    });
+    validateProperty(event.currentTarget.value, 'decimal3') &&
+      setGeneralObject({
+        ...generalObject,
+        [event.currentTarget.name]: event.currentTarget.value,
+      });
   };
 
   return (
@@ -47,7 +49,9 @@ const GeneralPhForm = (props: GeneralPhInfoProps) => {
                 name="solubility"
                 type="number"
                 value={
-                  generalObject.solubility < 0 ? '' : generalObject.solubility
+                  generalObject.solubility == -1
+                    ? ''
+                    : +generalObject.solubility
                 }
                 onChange={handleFormChange}
               ></input>
@@ -60,7 +64,7 @@ const GeneralPhForm = (props: GeneralPhInfoProps) => {
                 name="grixValue"
                 type="number"
                 value={
-                  generalObject.grixValue < 0 ? '' : generalObject.grixValue
+                  generalObject.grixValue == -1 ? '' : generalObject.grixValue
                 }
                 onChange={handleFormChange}
               ></input>
@@ -72,7 +76,7 @@ const GeneralPhForm = (props: GeneralPhInfoProps) => {
               <input
                 name="color"
                 type="number"
-                value={generalObject.color < 0 ? '' : generalObject.color}
+                value={generalObject.color == -1 ? '' : generalObject.color}
                 onChange={handleFormChange}
               ></input>
             </span>
@@ -84,7 +88,7 @@ const GeneralPhForm = (props: GeneralPhInfoProps) => {
                 name="titratableAcidity"
                 type="number"
                 value={
-                  generalObject.titratableAcidity < 0
+                  generalObject.titratableAcidity == -1
                     ? ''
                     : generalObject.titratableAcidity
                 }
@@ -99,7 +103,7 @@ const GeneralPhForm = (props: GeneralPhInfoProps) => {
                 name="waterActivity"
                 type="number"
                 value={
-                  generalObject.waterActivity < 0
+                  generalObject.waterActivity == -1
                     ? ''
                     : generalObject.waterActivity
                 }
