@@ -1408,15 +1408,15 @@
     position:relative;	
     a{
         img{
-            width:32px; 	
+            width:18px; 	
         }
     }
     .toolTip{
         position: absolute;
-        background: rgba(0,0,0,0.9);
+        background: rgba(0,0,0,0.7);
         min-width: 200px;
-        left: -84px;
-        top: 32px;
+        left: -92px;
+        top: 21px;
         border-radius: 5px;
         padding: 11px;
         z-index: 999;        
@@ -1433,7 +1433,7 @@
             position: absolute;
             pointer-events: none;
             border-color: rgba(0, 0, 0, 0);
-            border-bottom-color: #000;
+            border-bottom-color:rgba(0,0,0,0.7);
             border-width: 10px;
             margin-left: -10px;
         }

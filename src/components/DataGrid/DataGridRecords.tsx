@@ -51,7 +51,7 @@ const DataGridCell = ({
               <Link to="#">
                 <ImageLoader
                   className="imgFirst img-fluid"
-                  name="view-icon.png"
+                  name="view-icon-new.png"
                   alt=""
                   title=""
                 />
