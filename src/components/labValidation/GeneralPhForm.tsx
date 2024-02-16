@@ -111,7 +111,13 @@ const GeneralPhForm = (props: GeneralPhInfoProps) => {
               ></input>
             </span>
           </li>
-          <li>Need to implement checkbox</li>
+          <li>
+            <label htmlFor="waterActivity"> Need to implement checkbox</label>
+            <div className="checkbox">
+              <input id="Needimplementcheckbox" type="checkbox" />
+              <label for="Needimplementcheckbox"></label>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
