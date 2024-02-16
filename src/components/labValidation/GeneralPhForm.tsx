@@ -14,6 +14,7 @@ const GeneralPhForm = (props: GeneralPhInfoProps) => {
     color: -1,
     titratableAcidity: -1,
     waterActivity: -1,
+    COA: false,
   };
   const [generalObject, setGeneralObject] = useState<GeneralType>(emptyObj);
 
@@ -38,6 +39,12 @@ const GeneralPhForm = (props: GeneralPhInfoProps) => {
       });
   };
 
+  const onChange = () => {
+    setGeneralObject({
+      ...generalObject,
+      ['COA']: !generalObject['COA'],
+    });
+  };
   return (
     <div>
       <div className="tabsDetail-container">
@@ -112,10 +119,15 @@ const GeneralPhForm = (props: GeneralPhInfoProps) => {
             </span>
           </li>
           <li>
-            <label htmlFor="waterActivity"> Need to implement checkbox</label>
+            <label htmlFor="COA">COA</label>
             <div className="checkbox">
-              <input id="Needimplementcheckbox" type="checkbox" />
-              <label for="Needimplementcheckbox"></label>
+              <input
+                id="COAcheckbox"
+                type="checkbox"
+                checked={generalObject.COA}
+                onChange={() => onChange()}
+              />
+              <label htmlFor="COAcheckbox"></label>
             </div>
           </li>
         </ul>

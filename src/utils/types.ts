@@ -367,6 +367,7 @@ export type GeneralType = {
   color: number;
   titratableAcidity: number;
   waterActivity: number;
+  COA: boolean;
 };
 
 export type DsgType = {
