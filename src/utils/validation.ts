@@ -130,6 +130,7 @@ export const validateProperty = (value: string, type: string) => {
   const rangeRegex = /^\d*(\.(\d{1,2})?)?-?\d*(\.(\d{1,2})?)?$/;
   const numberRegex = /^\d+$/;
   const decimalRegex = /^\d*(\.(\d{1,2})?)?$/;
+  const decimalUpTo3Places = /^\d*(\.(\d{1,3})?)?$/;
   value = value && value.trim();
   if (type === 'number') {
     return numberRegex.test(value);
@@ -139,6 +140,8 @@ export const validateProperty = (value: string, type: string) => {
     return rangeRegex.test(value);
   } else if (type === 'decimal') {
     return decimalRegex.test(value);
+  } else if (type === 'decimal3') {
+    return decimalUpTo3Places.test(value);
   }
   return true;
 };

@@ -28,12 +28,14 @@ import {
   ECType,
   InventoryType,
   NutritionalType,
+  GeneralType,
 } from '../../utils/types';
 import EsForm from './EsForm';
 import EcForm from './EcForm';
 import Overlay from '../Overlay';
 import NutritionalForm from './NutritionalForm';
 import { Link } from 'react-router-dom';
+import GeneralPhForm from './GeneralPhForm';
 
 interface SamplePropertiesProps {
   validationInfo: ValidationInfoModalDataType;
@@ -69,8 +71,10 @@ const SamplesLabValidationModalTabs = ({
   const [nutritionalEntry, setNutritionalEntry] = useState<NutritionalType>(
     validationInfo?.observationInputs?.nutritional
   );
+  const [generalEntry, setGeneralEntry] = useState<GeneralType>();
 
   useEffect(() => {
+    console.log(validationInfo);
     setlabSampleEntry(validationInfo?.labSample);
     setPhEntry(validationInfo?.observationInputs?.ph);
     setDsgEntry(validationInfo?.observationInputs?.dsg);
@@ -85,6 +89,7 @@ const SamplesLabValidationModalTabs = ({
     setECEntry(validationInfo?.observationInputs?.ec);
     setInventoryEntry(validationInfo?.observationInputs?.inventory);
     setNutritionalEntry(validationInfo?.observationInputs?.nutritional);
+    setGeneralEntry(validationInfo?.observationInputs?.general);
     setValidationInfoFinal(validationInfo);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [validationInfo]);
@@ -93,6 +98,12 @@ const SamplesLabValidationModalTabs = ({
 
   const updateGeneralInfo = (labSample: LabSampleType) => {
     validationInfoFinal.labSample = { ...labSample };
+    setValidationInfoFinal(validationInfoFinal);
+    callback(validationInfoFinal);
+  };
+
+  const updateGeneralPhInfo = (generalInfo: GeneralType) => {
+    validationInfoFinal.observationInputs.general = { ...generalInfo };
     setValidationInfoFinal(validationInfoFinal);
     callback(validationInfoFinal);
   };
@@ -179,6 +190,7 @@ const SamplesLabValidationModalTabs = ({
   const handlePhsiyoChemical = (clickedTab: string) => {
     setActiveSubTab(clickedTab);
   };
+  console.log(activeSubTab);
   return (
     <div className="plantsTabs-container" style={{ margin: 0, padding: 0 }}>
       <div className="plantsTabs plantsModal-New">
@@ -294,7 +306,22 @@ const SamplesLabValidationModalTabs = ({
                     EC
                   </Link>
                 </li>
+                <li>
+                  <Link
+                    to="#"
+                    className={activeSubTab == 'generalPh' ? 'active' : ''}
+                    onClick={() => handlePhsiyoChemical('generalPh')}
+                  >
+                    General
+                  </Link>
+                </li>
               </ul>
+              {activeSubTab == 'generalPh' && (
+                <GeneralPhForm
+                  general={generalEntry}
+                  updateFunc={updateGeneralPhInfo}
+                />
+              )}
               {activeSubTab == 'pH' && phEntry && (
                 <PhForm ph={phEntry} updateFunc={updatePhInfo} />
               )}

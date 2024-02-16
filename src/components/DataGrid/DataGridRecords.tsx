@@ -2,12 +2,13 @@ import { Link } from 'react-router-dom';
 import format from 'date-fns/format';
 
 import ImageLoader from '../ImageLoader';
-
+import { Tooltip } from 'react-tooltip';
 import type {
   GridSettings,
   GridData,
   GridCell,
   UserDateCellProps,
+  LookUp,
 } from '../../utils/types';
 
 import { SORT_ORDER } from '../../utils/types';
@@ -30,6 +31,7 @@ const DataGridCell = ({
   headerClass,
 }: DataGridCellProps) => {
   const SpecificStory: UserDateCellProps = customColumns[headerItem];
+
   return (
     <td className={headerClass ? headerClass : ''}>
       {SpecificStory ? (
@@ -39,6 +41,29 @@ const DataGridCell = ({
           {cellData?.date
             ? format(+cellData.date, dateFormat || '')
             : cellData?.label || ''}
+          {cellData.toolTip && cellData.toolTip.length > 0 && (
+            <div className="company-name">
+              <Link to="#">
+                <ImageLoader
+                  className="imgFirst img-fluid"
+                  name="view-icon-new.png"
+                  alt=""
+                  title=""
+                />
+              </Link>
+              <div className="toolTip">
+                <div>
+                  {cellData.toolTip &&
+                    cellData.toolTip.map((obj, index) => (
+                      <>
+                        <span key={index}>{obj.label}</span>
+                        <br />
+                      </>
+                    ))}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       )}
     </td>
@@ -72,6 +97,8 @@ interface DataGridRecordsProps {
   sortOrder?: string;
   sortKey?: string;
   handlePageChange?: (pageNum: number) => void;
+  selectionType: string;
+  selectedRowList: string;
 }
 const DataGridRecords = ({
   headerMap,
@@ -189,7 +216,7 @@ const DataGridRecords = ({
                         <td onClick={(e) => e.stopPropagation()} aria-hidden>
                           <div className="checkbox">
                             <input
-                              id={rowItem.id}
+                              id={rowItem.id.toString()}
                               type="checkbox"
                               checked={
                                 !!selectedRowList.find(
@@ -206,7 +233,7 @@ const DataGridRecords = ({
                         <td onClick={(e) => e.stopPropagation()} aria-hidden>
                           <div className="radio">
                             <input
-                              id={rowItem.id}
+                              id={rowItem.id.toString()}
                               type="radio"
                               name="radio_gp"
                               onChange={() =>
@@ -221,18 +248,22 @@ const DataGridRecords = ({
                         <DataGridCell
                           key={headerItem}
                           className={
-                            stylesMap[
-                              `${headerItem}_${rowItem.data[headerItem]?.label
-                                ?.replace(/ /g, '')
-                                .toLowerCase()}`
-                            ]
+                            stylesMap
+                              ? stylesMap[
+                                  `${headerItem}_${rowItem.data[
+                                    headerItem
+                                  ]?.label
+                                    ?.replace(/ /g, '')
+                                    .toLowerCase()}`
+                                ]
+                              : ''
                           }
                           customColumns={customColumns}
                           cellData={rowItem.data[headerItem]}
                           headerItem={headerItem}
                           dateFormat={dateFormat}
                           headerClass={
-                            stylesMap[`header_${headerItem}`]
+                            stylesMap && stylesMap[`header_${headerItem}`]
                               ? stylesMap[`header_${headerItem}`]
                               : ''
                           }
