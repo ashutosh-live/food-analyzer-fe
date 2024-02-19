@@ -110,6 +110,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
               color: -1,
               titratableAcidity: -1,
               waterActivity: -1,
+              COA: false,
             },
             ph: {
               concentration: -1,
@@ -307,6 +308,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
         color: -1,
         titratableAcidity: -1,
         waterActivity: -1,
+        COA: false,
       },
       ph: {
         concentration: -1,
