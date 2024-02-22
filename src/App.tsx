@@ -36,6 +36,15 @@ const App = () => (
         <Route path="/plants" element={<PlantsDashboard />} />
         <Route path="/additives/:additiveId" element={<AdditiveWrapper />} />
         <Route
+          path="/ultra-processed/:additiveId"
+          element={<AdditiveWrapper />}
+        />
+        <Route path="/animal-based/:additiveId" element={<AdditiveWrapper />} />
+        <Route
+          path="/additive-assignment/:additiveId"
+          element={<AdditiveWrapper />}
+        />
+        <Route
           path="/additives/:additiveId/:tab"
           element={<AdditiveWrapper />}
         />
