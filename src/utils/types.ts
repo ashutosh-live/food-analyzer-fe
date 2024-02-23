@@ -188,7 +188,7 @@ export type TabPaneSettings = {
 export type AdditiveTabPaneSettings = {
   ID: string;
   LABELS: string[];
-  PROPERTIES: ComponentProps[];
+  PROPERTIES?: ComponentProps[];
   IS_ANIMAL_BASED?: number;
   IS_ULTRA_BASED?: number;
   COMPONENT: Record<
