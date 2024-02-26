@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import ImageLoader from '../ImageLoader';
 import { Modal } from 'react-bootstrap';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import Overlay from '../Overlay';
+
 import DataGrid, { computeFilters } from '../DataGrid';
 import ConfirmModal from '../ConfirmModal';
 import {
@@ -114,8 +116,8 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
     setShowConfirmModel(false);
   };
   return (
-    <section className="middle-wrapper">
-      <div className="container-fluid">
+    <section className="middle-wrapper pad0">
+      <div className="container-fluid1">
         <div className="row">
           <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
             <div className="main-title">
@@ -141,17 +143,26 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
             onRowsSelect={handleRowClick}
           />
         ) : (
-          <div>
-            Plant Name : {selectedPlant.plantName}
-            <br />
-            Plant Part : {selectedPlant.plantPart}
-            <br />
-            Sub Part : {selectedPlant.plantSubPart}
-            <br />
-            Form : {selectedPlant.plantForm}
-            <br />
-            Preparation : {selectedPlant.preparation}
-          </div>
+          <div className="productInfoDiv">           
+            <div className="smallBox-inner">
+               <div className="product-Image">
+                  <ImageLoader name="image-not-available.jpg" />
+                </div>
+               <div className="product-desc">
+                  <h6>Wild Bergamot
+                      <a href="#" className="unlinkSet">Unlink</a>
+                  </h6>
+                  <span>
+                    <strong>Part of Plant: </strong>
+                    Generic Part
+                  </span>
+                  <span>
+                    <strong>Form: </strong>
+                    Generic Form
+                  </span>                    
+               </div>
+            </div>                
+        </div>
         )}
       </div>
       {isShowConfirmModel && (
