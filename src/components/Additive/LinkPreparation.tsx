@@ -4,9 +4,17 @@ import { useAppDispatch, useAppSelector } from '../../hooks';
 import Overlay from '../Overlay';
 import DataGrid, { computeFilters } from '../DataGrid';
 import ConfirmModal from '../ConfirmModal';
-import { getFilters, getGridData } from '../../slices/linkPreparation';
-import { PLANT_MSG } from '../../utils/messages';
-import { GRID_FILTER_TYPE, SORT_ORDER } from '../../utils/types';
+import {
+  getFilters,
+  getGridData,
+  savePreparationLink,
+} from '../../slices/linkPreparation';
+import { ADDITIVE_MSG, PLANT_MSG } from '../../utils/messages';
+import {
+  GRID_FILTER_TYPE,
+  LinkedPreparation,
+  SORT_ORDER,
+} from '../../utils/types';
 import { EXTRACTIONS_GRID_SETTINGS } from '../../utils/linkPreparations';
 import { Link } from 'react-router-dom';
 
@@ -46,12 +54,11 @@ const getGridFilterSelection = ({
   };
   return filters;
 };
-interface PlantExtractProp {
-  plantId: number;
-  data?: object;
+interface LinkPreparationProp {
+  dataID: number;
 }
 
-const LinkPreparation = ({ data }: PlantExtractProp) => {
+const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
   const dispatch = useAppDispatch();
   const dataGridSelections =
     useAppSelector(
@@ -63,74 +70,99 @@ const LinkPreparation = ({ data }: PlantExtractProp) => {
   const preparationsFilterOptions = useAppSelector(
     (state) => state.linkPreparation.preparationsFilterOptions
   );
-  //const [isShowConfirmModel, setShowConfirmModel] = useState(false);
-  const [showPreparations, setShowPreparations] = useState(false);
+  const linkPreparationId = useAppSelector(
+    (state) => state.additiveDetail.linkPreparationId
+  );
+  const [isShowConfirmModel, setShowConfirmModel] = useState(false);
+  const [selectedPlant, setSelectedPlant] = useState<LinkedPreparation>({
+    preparationId: linkPreparationId,
+    plantName: '',
+    plantPart: '',
+    plantSubPart: '',
+    plantForm: '',
+    preparation: '',
+  });
   useEffect(() => {
     dispatch(getGridData(getGridFilterSelection(dataGridSelections)));
     dispatch(getFilters());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
+  const handleGridAttrChange = (val) => {
+    dispatch(getGridData(getGridFilterSelection(val)));
+  };
+  const handlePlantView = (rowItem: { id: number | string; data: object }) => {
+    window.open(`/plants/${rowItem.data.commonName.value}`, '_blank');
+  };
+  const handleRowClick = (rowItem: { id: number | string; data: object }) => {
+    setShowConfirmModel(true);
+    console.log(rowItem.data);
+    setSelectedPlant({
+      ...selectedPlant,
+      preparationId: +rowItem.id,
+      plantName: rowItem.data.commonName.label,
+      plantPart: rowItem.data.plantPart.label,
+      plantSubPart: rowItem.data.plantSubPart.label,
+      plantForm: rowItem.data.plantForm.label,
+      preparation: rowItem.data.preparation.label,
+    });
+  };
+  const handleConfirmModal = () => {
+    setShowConfirmModel(false);
+    selectedPlant && dispatch(savePreparationLink(+dataID, selectedPlant));
+  };
+  const handleCancelModal = () => {
+    setShowConfirmModel(false);
+  };
   return (
-    <>
-      <div className="row">
-        <div className="plantsParts-container">
-          <div className="add-functionalities">
-            <div className="small-title">
-              <h2>
-                <Link to="#" onClick={() => setShowPreparations(true)}>
-                  Link To Preparation
-                </Link>
-              </h2>
+    <section className="middle-wrapper">
+      <div className="container-fluid">
+        <div className="row">
+          <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div className="main-title">
+              <h1>Preparations</h1>
             </div>
           </div>
         </div>
+        {!selectedPlant.preparationId ? (
+          <DataGrid
+            dataGridSettings={{
+              ...EXTRACTIONS_GRID_SETTINGS,
+              limit: preparationsGridData.totalResultCount,
+              showResult: true,
+            }}
+            gridData={{
+              ...preparationsGridData,
+              totalResultCount: preparationsGridData.totalResultCount,
+            }}
+            filterOptionsMap={preparationsFilterOptions}
+            onAttrChange={handleGridAttrChange}
+            onIconView={handlePlantView}
+            selectionType="radio"
+            onRowsSelect={handleRowClick}
+          />
+        ) : (
+          <div>
+            Plant Name : {selectedPlant.plantName}
+            <br />
+            Plant Part : {selectedPlant.plantPart}
+            <br />
+            Sub Part : {selectedPlant.plantSubPart}
+            <br />
+            Form : {selectedPlant.plantForm}
+            <br />
+            Preparation : {selectedPlant.preparation}
+          </div>
+        )}
       </div>
-      <Modal
-        show={showPreparations}
-        dialogClassName="confirmation-modal replacementTagging-modal"
-        onHide={() => {
-          setShowPreparations(false);
-        }}
-        animation={false}
-      >
-        <Modal.Header closeButton></Modal.Header>
-        <Modal.Body>
-          <section className="middle-wrapper">
-            <div className="container-fluid">
-              <div className="row">
-                <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
-                  <div className="main-title">
-                    <h1>Plants Preparations</h1>
-                  </div>
-                </div>
-              </div>
-              <DataGrid
-                dataGridSettings={{
-                  ...EXTRACTIONS_GRID_SETTINGS,
-                  limit: preparationsGridData.totalResultCount,
-                  showResult: true,
-                }}
-                gridData={{
-                  ...preparationsGridData,
-                  totalResultCount: preparationsGridData.totalResultCount,
-                }}
-                filterOptionsMap={preparationsFilterOptions}
-              />
-            </div>
-          </section>
-          {/* {isShowConfirmModel && (
-            <ConfirmModal
-              isShowModal={true}
-              handleCancel={handleCancelModal}
-              handleConfirm={handleConfirmModal}
-              message={PLANT_MSG.LEAVE_UNSAVED}
-            />
-          )} */}
-        </Modal.Body>
-        <Overlay />
-      </Modal>
-    </>
+      {isShowConfirmModel && (
+        <ConfirmModal
+          isShowModal={true}
+          handleCancel={handleCancelModal}
+          handleConfirm={handleConfirmModal}
+          message={ADDITIVE_MSG.LINK_PREPARTION}
+        />
+      )}
+    </section>
   );
 };
 export default LinkPreparation;

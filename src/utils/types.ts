@@ -754,3 +754,11 @@ export type AdditiveSuggestionFilters = Record<
     max: string;
   }
 >;
+export type LinkedPreparation = {
+  preparationId: number;
+  plantName: string;
+  plantPart: string;
+  plantSubPart: string;
+  plantForm: string;
+  preparation: string;
+};

@@ -30,6 +30,7 @@ interface AdditiveDetail {
   additiveFunctionalityName: string;
   isAnimalBased: number;
   isUltraprocessed: number;
+  linkPreparationId: number;
   additiveStatus: number;
   additiveProps: {
     additiveDetail: AdditiveData;
@@ -83,6 +84,7 @@ const initialState: AdditiveDetail = {
   additiveFunctionalityName: '',
   additiveStatus: 0,
   isAnimalBased: 0,
+  linkPreparationId: 0,
   isUltraprocessed: 0,
   additiveProps: {
     additiveDetail: <AdditiveData>{},
@@ -177,6 +179,7 @@ export const additiveDetailSlice = createSlice({
         action.payload.data.additiveFunctionalityName;
       state.isAnimalBased = action.payload.data.isAnimalBased;
       state.isUltraprocessed = action.payload.data.isUltraprocessed;
+      state.linkPreparationId = action.payload.data.linkPreparationId;
       state.additiveProps = action.payload.data;
       state.additiveStatus = action.payload.data.additiveStatus;
       state.status = SERVICE_STATUS.SUCCESS;

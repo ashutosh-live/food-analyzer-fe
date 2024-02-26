@@ -2,7 +2,7 @@ import { GRID_COLUMN_TYPE, GRID_FILTER_TYPE, GridSettings } from './types';
 
 export const EXTRACTIONS_GRID_SETTINGS: GridSettings = {
   dataGridID: 'extractions-data-grid',
-  dataGridClass: 'plant-extraction-data-grid',
+  dataGridClass: 'extractions-data-grid',
   stylesMap: {
     currentStatus_Completed: 'btn-complete',
     currentStatus_Pending: 'btn-pending',
@@ -26,6 +26,10 @@ export const EXTRACTIONS_GRID_SETTINGS: GridSettings = {
     },
   ],
   gridHeaderMap: {
+    commonName: {
+      label: 'Plant Name',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
     plantPart: {
       label: 'Plant Part',
       columnType: GRID_COLUMN_TYPE.TEXT,
@@ -42,10 +46,12 @@ export const EXTRACTIONS_GRID_SETTINGS: GridSettings = {
       label: 'Preparation',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    plantExtractionLabSampleStr: {
-      label: 'Lab Samples',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
   },
-  headerKeyList: ['plantPart', 'plantSubPart', 'plantForm', 'preparation'],
+  headerKeyList: [
+    'commonName',
+    'plantPart',
+    'plantSubPart',
+    'plantForm',
+    'preparation',
+  ],
 };

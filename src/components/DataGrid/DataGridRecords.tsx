@@ -31,7 +31,6 @@ const DataGridCell = ({
   headerClass,
 }: DataGridCellProps) => {
   const SpecificStory: UserDateCellProps = customColumns[headerItem];
-
   return (
     <td className={headerClass ? headerClass : ''}>
       {SpecificStory ? (
@@ -41,7 +40,7 @@ const DataGridCell = ({
           {cellData?.date
             ? format(+cellData.date, dateFormat || '')
             : cellData?.label || ''}
-          {cellData.toolTip && cellData.toolTip.length > 0 && (
+          {cellData?.toolTip && cellData.toolTip.length > 0 && (
             <div className="company-name">
               <Link to="#">
                 <ImageLoader

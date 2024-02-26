@@ -3,8 +3,14 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AppDispatch } from '../store';
 import * as LinkPreparationService from '../services/linkPreparation';
 
-import { GridData, GridFilterOptionsMap, SERVICE_STATUS } from '../utils/types';
+import {
+  GridData,
+  GridFilterOptionsMap,
+  LinkedPreparation,
+  SERVICE_STATUS,
+} from '../utils/types';
 import { setLeftMenu } from './additiveDetail';
+import { toastNotifyError, toastNotifySucess } from './toast';
 
 // Define a type for the slice state
 interface LinkPreparation {
@@ -13,6 +19,7 @@ interface LinkPreparation {
   successMsg: string;
   preparationsFilterOptions: GridFilterOptionsMap;
   preparationsGridData: GridData;
+  linkedPreparation: LinkedPreparation;
 }
 
 // Define the initial state using that type
@@ -22,6 +29,14 @@ const initialState: LinkPreparation = {
   successMsg: '',
   preparationsFilterOptions: {},
   preparationsGridData: {},
+  linkedPreparation: {
+    preparationId: 0,
+    plantName: '',
+    plantPart: '',
+    plantSubPart: '',
+    plantForm: '',
+    preparation: '',
+  },
 };
 
 export const linkPreparationSlice = createSlice({
@@ -62,6 +77,19 @@ export const linkPreparationSlice = createSlice({
       state.successMsg = '';
       state.status = SERVICE_STATUS.INPROGRESS;
     },
+    saveLinkPreparationFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.status = SERVICE_STATUS.FAILED;
+    },
+    saveLinkPreparationSucceeded: (
+      state,
+      action: PayloadAction<LinkedPreparation>
+    ) => {
+      state.errorMsg = '';
+      state.linkedPreparation = action.payload;
+      console.log(state.linkedPreparation);
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
   },
 });
 
@@ -73,6 +101,8 @@ export const {
   preparationsGridDataFailed,
   preparationsGridDataSucceeded,
   preparationsGridDataInProgress,
+  saveLinkPreparationSucceeded,
+  saveLinkPreparationFailed,
 } = linkPreparationSlice.actions;
 
 export const getFilters = () => async (dispatch: AppDispatch) => {
@@ -93,10 +123,31 @@ export const getGridData = (filters) => async (dispatch: AppDispatch) => {
   if (!response.status) {
     dispatch(preparationsGridDataFailed(response.message));
   } else {
-    console.log(response.data);
     dispatch(preparationsGridDataSucceeded(response.data));
     dispatch(setLeftMenu('additive-details'));
   }
 };
+
+export const savePreparationLink =
+  (
+    additiveId: number | string,
+    selectedPreparation: LinkedPreparation,
+    callback?: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(preparationsGridDataInProgress());
+    const response = await LinkPreparationService.saveLinkPreparation(
+      +additiveId,
+      +selectedPreparation.preparationId
+    );
+    if (!response.status) {
+      dispatch(saveLinkPreparationFailed(response.message));
+      dispatch(toastNotifyError(response.message, response.data));
+    } else {
+      dispatch(saveLinkPreparationSucceeded(selectedPreparation));
+      dispatch(toastNotifySucess(response.message));
+      callback && callback();
+    }
+  };
 
 export default linkPreparationSlice.reducer;
