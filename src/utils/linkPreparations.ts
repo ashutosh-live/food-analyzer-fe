@@ -10,7 +10,7 @@ export const EXTRACTIONS_GRID_SETTINGS: GridSettings = {
   },
   filterList: [
     {
-      id: 'commonName',
+      id: 'plantName',
       label: 'Common Name',
       type: GRID_FILTER_TYPE.SEARCH,
     },
@@ -26,7 +26,7 @@ export const EXTRACTIONS_GRID_SETTINGS: GridSettings = {
     },
   ],
   gridHeaderMap: {
-    commonName: {
+    plantName: {
       label: 'Plant Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
@@ -48,7 +48,7 @@ export const EXTRACTIONS_GRID_SETTINGS: GridSettings = {
     },
   },
   headerKeyList: [
-    'commonName',
+    'plantName',
     'plantPart',
     'plantSubPart',
     'plantForm',

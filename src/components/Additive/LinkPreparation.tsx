@@ -99,7 +99,7 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
     setSelectedPlant({
       ...selectedPlant,
       preparationId: +rowItem.id,
-      plantName: rowItem.data.commonName.label,
+      plantName: rowItem.data.plantName.label,
       plantPart: rowItem.data.plantPart.label,
       plantSubPart: rowItem.data.plantSubPart.label,
       plantForm: rowItem.data.plantForm.label,
