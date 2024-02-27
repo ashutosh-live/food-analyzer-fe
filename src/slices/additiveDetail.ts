@@ -549,6 +549,9 @@ export const additiveDetailSlice = createSlice({
       state.otherPriorReplacements = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    setLinkPreparationIdSucceeded: (state, action) => {
+      state.linkPreparationId = action.payload;
+    },
   },
 });
 export const {
@@ -627,6 +630,7 @@ export const {
   deleteSampleSheetFailed,
   otherPriorReplacementsFailed,
   otherPriorReplacementsSucceeded,
+  setLinkPreparationIdSucceeded,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -1418,6 +1422,10 @@ export const getOtherPriorAdditives =
     } else {
       dispatch(otherPriorReplacementsSucceeded(response.data));
     }
+  };
+export const setLinkPreparationId =
+  (linkPreparationId: number) => async (dispatch: AppDispatch) => {
+    dispatch(setLinkPreparationIdSucceeded(linkPreparationId));
   };
 
 export default additiveDetailSlice.reducer;

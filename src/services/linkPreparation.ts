@@ -53,3 +53,39 @@ export const saveLinkPreparation = (
         message: error,
       };
     });
+export const unlinkPreparation = (
+  additiveId: number,
+  plantExtractionId: number
+) =>
+  fetcher(`/additives/link-extraction-to-additive`, {
+    method: 'POST',
+    body: JSON.stringify({
+      additiveId: additiveId,
+      plantExtractionId: plantExtractionId,
+      unlink: true,
+    }),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
+export const getLinkPrepartionData = (plantExtractionId: number) =>
+  fetcher(`/additives/link-preparation-details/${plantExtractionId}`, {
+    method: 'GET',
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });

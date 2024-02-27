@@ -9,7 +9,7 @@ import {
   LinkedPreparation,
   SERVICE_STATUS,
 } from '../utils/types';
-import { setLeftMenu } from './additiveDetail';
+import { setLeftMenu, setLinkPreparationId } from './additiveDetail';
 import { toastNotifyError, toastNotifySucess } from './toast';
 
 // Define a type for the slice state
@@ -87,7 +87,18 @@ export const linkPreparationSlice = createSlice({
     ) => {
       state.errorMsg = '';
       state.linkedPreparation = action.payload;
-      console.log(state.linkedPreparation);
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    unlinkPreparationSucceeded: (state) => {
+      state.errorMsg = '';
+      state.linkedPreparation = {
+        preparationId: 0,
+        plantName: '',
+        plantPart: '',
+        plantSubPart: '',
+        plantForm: '',
+        preparation: '',
+      };
       state.status = SERVICE_STATUS.SUCCESS;
     },
   },
@@ -103,6 +114,7 @@ export const {
   preparationsGridDataInProgress,
   saveLinkPreparationSucceeded,
   saveLinkPreparationFailed,
+  unlinkPreparationSucceeded,
 } = linkPreparationSlice.actions;
 
 export const getFilters = () => async (dispatch: AppDispatch) => {
@@ -145,9 +157,41 @@ export const savePreparationLink =
       dispatch(toastNotifyError(response.message, response.data));
     } else {
       dispatch(saveLinkPreparationSucceeded(selectedPreparation));
+      dispatch(setLinkPreparationId(+selectedPreparation.preparationId));
       dispatch(toastNotifySucess(response.message));
       callback && callback();
     }
   };
 
+export const unlinkAdditivePreparation =
+  (
+    additiveId: number | string,
+    linkPreparationId: number,
+    callback?: VoidFunction
+  ) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(preparationsGridDataInProgress());
+    const response = await LinkPreparationService.unlinkPreparation(
+      +additiveId,
+      +linkPreparationId
+    );
+    if (response.status) {
+      dispatch(unlinkPreparationSucceeded());
+      dispatch(setLinkPreparationId(0));
+      dispatch(toastNotifySucess(response.message));
+      callback && callback();
+    }
+  };
+export const getLinkPrepartionDetails =
+  (linkPreparationId: number) => async (dispatch: AppDispatch) => {
+    dispatch(preparationsGridDataInProgress());
+    const response = await LinkPreparationService.getLinkPrepartionData(
+      +linkPreparationId
+    );
+    if (!response.status) {
+      dispatch(saveLinkPreparationFailed(response.message));
+    } else {
+      dispatch(saveLinkPreparationSucceeded(response.data));
+    }
+  };
 export default linkPreparationSlice.reducer;

@@ -1,15 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
-import { Modal } from 'react-bootstrap';
+import { useEffect, useState } from 'react';
+import ImageLoader from '../ImageLoader';
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import Overlay from '../Overlay';
+
 import DataGrid, { computeFilters } from '../DataGrid';
 import ConfirmModal from '../ConfirmModal';
 import {
   getFilters,
   getGridData,
+  getLinkPrepartionDetails,
   savePreparationLink,
+  unlinkAdditivePreparation,
 } from '../../slices/linkPreparation';
-import { ADDITIVE_MSG, PLANT_MSG } from '../../utils/messages';
+import { ADDITIVE_MSG } from '../../utils/messages';
 import {
   GRID_FILTER_TYPE,
   LinkedPreparation,
@@ -73,9 +75,12 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
   const linkPreparationId = useAppSelector(
     (state) => state.additiveDetail.linkPreparationId
   );
+  const linkedPreparation = useAppSelector(
+    (state) => state.linkPreparation.linkedPreparation
+  );
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [selectedPlant, setSelectedPlant] = useState<LinkedPreparation>({
-    preparationId: linkPreparationId,
+    preparationId: 0,
     plantName: '',
     plantPart: '',
     plantSubPart: '',
@@ -83,8 +88,10 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
     preparation: '',
   });
   useEffect(() => {
-    dispatch(getGridData(getGridFilterSelection(dataGridSelections)));
-    dispatch(getFilters());
+    linkPreparationId && dispatch(getLinkPrepartionDetails(linkPreparationId));
+    !linkPreparationId &&
+      dispatch(getGridData(getGridFilterSelection(dataGridSelections)));
+    !linkPreparationId && dispatch(getFilters());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const handleGridAttrChange = (val) => {
@@ -95,7 +102,6 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
   };
   const handleRowClick = (rowItem: { id: number | string; data: object }) => {
     setShowConfirmModel(true);
-    console.log(rowItem.data);
     setSelectedPlant({
       ...selectedPlant,
       preparationId: +rowItem.id,
@@ -113,17 +119,25 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
   const handleCancelModal = () => {
     setShowConfirmModel(false);
   };
+  const handleUnlink = () => {
+    dispatch(unlinkAdditivePreparation(+dataID, linkPreparationId));
+  };
+  console.log(linkPreparationId);
   return (
-    <section className="middle-wrapper">
-      <div className="container-fluid">
+    <section className="middle-wrapper pad0">
+      <div className="container-fluid1">
         <div className="row">
           <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
             <div className="main-title">
-              <h1>Preparations</h1>
+              <h1>
+                {!linkPreparationId
+                  ? 'Preparations'
+                  : 'Linked Preparation Details'}
+              </h1>
             </div>
           </div>
         </div>
-        {!selectedPlant.preparationId ? (
+        {!linkPreparationId ? (
           <DataGrid
             dataGridSettings={{
               ...EXTRACTIONS_GRID_SETTINGS,
@@ -141,16 +155,40 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
             onRowsSelect={handleRowClick}
           />
         ) : (
-          <div>
-            Plant Name : {selectedPlant.plantName}
-            <br />
-            Plant Part : {selectedPlant.plantPart}
-            <br />
-            Sub Part : {selectedPlant.plantSubPart}
-            <br />
-            Form : {selectedPlant.plantForm}
-            <br />
-            Preparation : {selectedPlant.preparation}
+          <div className="productInfoDiv">
+            <div className="smallBox-inner">
+              <div className="product-Image">
+                <ImageLoader name="image-not-available.jpg" />
+              </div>
+              <div className="product-desc">
+                <h6>
+                  {linkedPreparation.plantName}
+                  <Link
+                    to="#"
+                    className="unlinkSet"
+                    onClick={() => handleUnlink()}
+                  >
+                    Unlink
+                  </Link>
+                </h6>
+                <span>
+                  <strong>Part of Plant: </strong>
+                  {linkedPreparation.plantPart}
+                </span>
+                <span>
+                  <strong>Sub part: </strong>
+                  {linkedPreparation.plantSubPart}
+                </span>
+                <span>
+                  <strong>Form: </strong>
+                  {linkedPreparation.plantForm}
+                </span>
+                <span>
+                  <strong>Preparation: </strong>
+                  {linkedPreparation.preparation}
+                </span>
+              </div>
+            </div>
           </div>
         )}
       </div>
