@@ -2535,6 +2535,206 @@
         }
     }
 }
+.admin-report-data-grid{
+    .table-wrapper {
+        .table-formating {
+            table-layout: fixed;
+            thead th, tbody td{                
+                &:nth-child(1) {
+                    width: 50px;
+                    text-align: left;
+
+                    @media screen and (max-width:160px) {
+                        width: 140px;
+                    }
+
+                    @media screen and (max-width:144px) {
+                        width: 120px;
+                    }
+
+                    @media screen and (max-width:128px) {
+                        width: 109px;
+                    }
+
+                }
+                &:nth-child(2) {
+                    width: 80px;
+                    text-align: left;
+
+                    @media screen and (max-width:1600px) {
+                        width: 80px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width: 120px;
+                    }
+
+                    @media screen and (max-width:1280px) {
+                        width: 109px;
+                    }
+
+                }
+                &:nth-child(3) {
+                    width: 80px;
+                    text-align: left;
+
+                    @media screen and (max-width:1600px) {
+                        width: 80px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width: 120px;
+                    }
+
+                    @media screen and (max-width:1280px) {
+                        width: 109px;
+                    }
+
+                }
+                
+                &:nth-child(4) {
+                    width:80px;                    
+
+                    @media screen and (max-width:1600px) {
+                        width:80px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width:170px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width:160px;
+                    }                    
+                }
+                &:nth-child(5) {
+                    width:80px;                    
+
+                    @media screen and (max-width:1600px) {
+                        width:80px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width:170px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width:160px;
+                    }                    
+                }
+                &:nth-child(6) {
+                    width:80px;                    
+
+                    @media screen and (max-width:1600px) {
+                        width:80px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width:170px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width:160px;
+                    }                    
+                }
+                &:nth-child(7) {
+                    width:80px;                    
+
+                    @media screen and (max-width:1600px) {
+                        width:80px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width:170px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width:160px;
+                    }                    
+                }
+                &:nth-child(8) {
+                    width:80px;                    
+
+                    @media screen and (max-width:1600px) {
+                        width:80px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width:170px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width:160px;
+                    }                    
+                }   
+                &:nth-child(9) {
+                    width:80px;                    
+
+                    @media screen and (max-width:1600px) {
+                        width:80px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width:170px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width:160px;
+                    }                    
+                } 
+                &:nth-child(10) {
+                    width:80px;                    
+
+                    @media screen and (max-width:1600px) {
+                        width:80px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width:170px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width:160px;
+                    }                    
+                }                                                 
+                &:last-child {
+                    width:400px;
+
+                    @media screen and (max-width:1680px) {
+                        width:350px;
+                    }
+
+                    @media screen and (max-width:1600px) {
+                        width:330px;
+                    }
+
+                    @media screen and (max-width:1440px) {
+                        width:320px;
+                    }
+
+                    @media screen and (max-width:1366px) {
+                        width:300px;
+                    }
+
+                    @media screen and (max-width:1280px) {
+                        width:280px;
+                    }
+                }                
+            }
+
+            tbody {
+                td {
+                    div {
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        padding-right: 15px;
+                    }                    
+                }
+            }
+        }
+    }
+}
 .daily-formulation-report-data-grid{
     .table-wrapper {
         .table-formating {
