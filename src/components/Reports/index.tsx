@@ -290,8 +290,9 @@ const ReportsDashboard = () => {
           <div className="subHeading download-Item">
             <h2>
               {_.startCase(reportGridData.reportSlug)} ({' '}
-              {reportGridData.startDate && reportGridData.startDate} -{' '}
-              {reportGridData.endDate && reportGridData.endDate})
+              
+              {reportGridData.startDate && reportGridData.reportSlug !== ADMIN_REPORT && reportGridData.startDate} -{' '}
+              {reportGridData.endDate && reportGridData.reportSlug !== ADMIN_REPORT && reportGridData.endDate})
             </h2>
             {reportGridData &&
               reportGridData.rowList &&

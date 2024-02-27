@@ -247,8 +247,8 @@ export const WEEKLY_ENERGY_DRINK_GRID_SETTINGS: GridSettings = {
 };
 
 export const ADMIN_REPORT_GRID_SETTINGS: GridSettings = {
-  dataGridID: 'weekly-energy-drink-report-data-grid',
-  dataGridClass: 'weekly-energy-drink-report-data-grid',
+  dataGridID: 'admin-report-data-grid',
+  dataGridClass: 'admin-report-data-grid',
   gridHeaderMap: {
     total_no_of_plants: {
       label: 'Total no. of plants',
