@@ -98,7 +98,8 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
     dispatch(getGridData(getGridFilterSelection(val)));
   };
   const handlePlantView = (rowItem: { id: number | string; data: object }) => {
-    window.open(`/plants/${rowItem.data.commonName.value}`, '_blank');
+    //alert(rowItem.data.plantName.value);
+    window.open(`/plants/${rowItem.data.plantName.value}`, '_blank');
   };
   const handleRowClick = (rowItem: { id: number | string; data: object }) => {
     setShowConfirmModel(true);
@@ -110,6 +111,7 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
       plantSubPart: rowItem.data.plantSubPart.label,
       plantForm: rowItem.data.plantForm.label,
       preparation: rowItem.data.preparation.label,
+      plantId: rowItem.data.plantName.value,
     });
   };
   const handleConfirmModal = () => {
@@ -120,9 +122,10 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
     setShowConfirmModel(false);
   };
   const handleUnlink = () => {
+    setShowConfirmModel(false);
     dispatch(unlinkAdditivePreparation(+dataID, linkPreparationId));
   };
-  console.log(linkPreparationId);
+
   return (
     <section className="middle-wrapper pad0">
       <div className="container-fluid1">
@@ -130,9 +133,7 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
           <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
             <div className="main-title">
               <h1>
-                {!linkPreparationId
-                  ? 'Preparations'
-                  : 'Linked Preparation Details'}
+                {!linkPreparationId ? 'Preparations' : 'Preparation Details'}
               </h1>
             </div>
           </div>
@@ -151,14 +152,22 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
             filterOptionsMap={preparationsFilterOptions}
             onAttrChange={handleGridAttrChange}
             onIconView={handlePlantView}
+            onIconLink={handleRowClick}
             selectionType="radio"
-            onRowsSelect={handleRowClick}
+            //onRowsSelect={handleRowClick}
           />
         ) : (
           <div className="productInfoDiv">
             <div className="smallBox-inner">
               <div className="product-Image">
-                <ImageLoader name="image-not-available.jpg" />
+                {linkedPreparation.plantImage != '' ? (
+                  <img
+                    src={`${process.env.IMAGE_PATH}${linkedPreparation.plantId}/${linkedPreparation.plantImage}`}
+                    alt={linkedPreparation.plantName}
+                  />
+                ) : (
+                  <ImageLoader name="image-not-available.jpg" />
+                )}
               </div>
               <div className="product-desc">
                 <h6>

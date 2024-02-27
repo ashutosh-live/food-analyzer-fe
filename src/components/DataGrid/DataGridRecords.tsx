@@ -86,6 +86,7 @@ interface DataGridRecordsProps {
   onIconDelete?: (rowID: any) => void;
   onIconPlus?: (rowID: any) => void;
   onIconView?: (rowID: any) => void;
+  onIconLink?: (rowID: any) => void;
   onIconEdit?: (rowID: any) => void;
   dateFormat: string;
   customColumns: Record<string, UserDateCellProps>;
@@ -112,6 +113,7 @@ const DataGridRecords = ({
   onIconDelete,
   onIconPlus,
   onIconView,
+  onIconLink,
   onIconEdit,
   dateFormat,
   customColumns,
@@ -195,6 +197,7 @@ const DataGridRecords = ({
               {(onRowEdit ||
                 onIconDelete ||
                 onIconView ||
+                onIconLink ||
                 onIconEdit ||
                 onIconPlus) && <th />}
             </tr>
@@ -282,6 +285,7 @@ const DataGridRecords = ({
                       {(onIconEdit ||
                         onIconView ||
                         onIconDelete ||
+                        onIconLink ||
                         onIconPlus) && (
                         <td>
                           <ul className="action-Icon">
@@ -300,12 +304,38 @@ const DataGridRecords = ({
                                 </Link>
                               </li>
                             )}
+                            {onIconLink && (
+                              <li>
+                                <Link
+                                  to=""
+                                  className="tableBtnNew"
+                                  onClick={() => onIconLink(rowItem)}
+                                  data-tooltip-id="onIconLink"
+                                  data-tooltip-content="Link To Additive"
+                                >
+                                  <ImageLoader
+                                    name="link-icon.png"
+                                    alt="link-icon.png"
+                                    className="small-icon bigIcon"
+                                  />
+                                </Link>
+                                <Tooltip
+                                  id="onIconLink"
+                                  style={{
+                                    backgroundColor: 'rgb(127, 181, 64)',
+                                    color: '#222',
+                                  }}
+                                ></Tooltip>
+                              </li>
+                            )}
                             {onIconView && (
                               <li>
                                 <Link
                                   to=""
                                   className="tableBtnNew"
                                   onClick={() => onIconView(rowItem)}
+                                  data-tooltip-id="onIconView"
+                                  data-tooltip-content="View"
                                 >
                                   <ImageLoader
                                     name="view-icon.png"
@@ -313,6 +343,13 @@ const DataGridRecords = ({
                                     className="small-icon bigIcon"
                                   />
                                 </Link>
+                                <Tooltip
+                                  id="onIconView"
+                                  style={{
+                                    backgroundColor: 'rgb(127, 181, 64)',
+                                    color: '#222',
+                                  }}
+                                ></Tooltip>
                               </li>
                             )}
                             {onIconEdit && (
@@ -321,6 +358,8 @@ const DataGridRecords = ({
                                   to=""
                                   className="tableBtnNew"
                                   onClick={() => onIconEdit(rowItem)}
+                                  data-tooltip-id="onIconEdit"
+                                  data-tooltip-content="Edit"
                                 >
                                   <ImageLoader
                                     name="edit.svg"
@@ -328,6 +367,13 @@ const DataGridRecords = ({
                                     className="small-icon"
                                   />
                                 </Link>
+                                <Tooltip
+                                  id="onIconEdit"
+                                  style={{
+                                    backgroundColor: 'rgb(127, 181, 64)',
+                                    color: '#222',
+                                  }}
+                                ></Tooltip>
                               </li>
                             )}
                             {onIconDelete && (
@@ -336,6 +382,8 @@ const DataGridRecords = ({
                                   to=""
                                   className="tableBtnNew"
                                   onClick={() => onIconDelete(rowItem)}
+                                  data-tooltip-id="onIconDelete"
+                                  data-tooltip-content="Delete"
                                 >
                                   <ImageLoader
                                     name="dlt.svg"
@@ -343,6 +391,13 @@ const DataGridRecords = ({
                                     className="small-icon"
                                   />
                                 </Link>
+                                <Tooltip
+                                  id="onIconDelete"
+                                  style={{
+                                    backgroundColor: 'rgb(127, 181, 64)',
+                                    color: '#222',
+                                  }}
+                                ></Tooltip>
                               </li>
                             )}
                           </ul>
@@ -358,6 +413,7 @@ const DataGridRecords = ({
                         (onRowsSelect ? 1 : 0) +
                         (onRowEdit ? 1 : 0) +
                         (onIconView ? 1 : 0) +
+                        (onIconLink ? 1 : 0) +
                         (onIconEdit ? 1 : 0) +
                         (onIconPlus ? 1 : 0) +
                         (onIconDelete ? 1 : 0)
