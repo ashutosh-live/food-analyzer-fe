@@ -120,9 +120,10 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
     setShowConfirmModel(false);
   };
   const handleUnlink = () => {
+    setShowConfirmModel(false);
     dispatch(unlinkAdditivePreparation(+dataID, linkPreparationId));
   };
-  console.log(linkPreparationId);
+
   return (
     <section className="middle-wrapper pad0">
       <div className="container-fluid1">
@@ -152,7 +153,7 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
             onAttrChange={handleGridAttrChange}
             onIconView={handlePlantView}
             selectionType="radio"
-            onRowsSelect={handleRowClick}
+            //onRowsSelect={handleRowClick}
           />
         ) : (
           <div className="productInfoDiv">
