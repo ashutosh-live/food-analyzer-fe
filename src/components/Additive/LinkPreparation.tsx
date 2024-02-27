@@ -111,6 +111,7 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
       plantSubPart: rowItem.data.plantSubPart.label,
       plantForm: rowItem.data.plantForm.label,
       preparation: rowItem.data.preparation.label,
+      plantId: rowItem.data.plantName.value,
     });
   };
   const handleConfirmModal = () => {
@@ -132,9 +133,7 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
           <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
             <div className="main-title">
               <h1>
-                {!linkPreparationId
-                  ? 'Preparations'
-                  : 'Linked Preparation Details'}
+                {!linkPreparationId ? 'Preparations' : 'Preparation Details'}
               </h1>
             </div>
           </div>
@@ -161,7 +160,14 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
           <div className="productInfoDiv">
             <div className="smallBox-inner">
               <div className="product-Image">
-                <ImageLoader name="image-not-available.jpg" />
+                {linkedPreparation.plantImage != '' ? (
+                  <img
+                    src={`${process.env.IMAGE_PATH}${linkedPreparation.plantId}/${linkedPreparation.plantImage}`}
+                    alt={linkedPreparation.plantName}
+                  />
+                ) : (
+                  <ImageLoader name="image-not-available.jpg" />
+                )}
               </div>
               <div className="product-desc">
                 <h6>

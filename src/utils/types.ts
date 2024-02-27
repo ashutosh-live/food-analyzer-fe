@@ -761,4 +761,6 @@ export type LinkedPreparation = {
   plantSubPart: string;
   plantForm: string;
   preparation: string;
+  plantImage?: string;
+  plantId?: number | string;
 };
