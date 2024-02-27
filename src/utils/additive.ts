@@ -48,7 +48,6 @@ export const ADDITIVE_ULTRA_TABS: AdditiveTabPaneSettings = [
     ID: 'linkPreparation',
     LABELS: ['Link Preparation'],
     COMPONENT: LinkPreparation,
-    IS_ULTRA_BASED: 1,
   },
 ];
 export const ADDITIVE_ANIMAL_TABS: AdditiveTabPaneSettings = [
@@ -139,6 +138,11 @@ export const ADDITIVE_ALL_TABS: AdditiveTabPaneSettings = [
     LABELS: ['Subtainability'],
     COMPONENT: AdditivePropertiesForm,
     PROPERTIES: SUSTAINABILITY,
+  },
+  {
+    ID: 'linkPreparation',
+    LABELS: ['Link Preparation'],
+    COMPONENT: LinkPreparation,
   },
 ];
 export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {

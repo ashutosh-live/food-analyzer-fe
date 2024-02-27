@@ -310,6 +310,8 @@ const DataGridRecords = ({
                                   to=""
                                   className="tableBtnNew"
                                   onClick={() => onIconLink(rowItem)}
+                                  data-tooltip-id="onIconLink"
+                                  data-tooltip-content="Link To Additive"
                                 >
                                   <ImageLoader
                                     name="link-icon.png"
@@ -317,6 +319,13 @@ const DataGridRecords = ({
                                     className="small-icon bigIcon"
                                   />
                                 </Link>
+                                <Tooltip
+                                  id="onIconLink"
+                                  style={{
+                                    backgroundColor: 'rgb(127, 181, 64)',
+                                    color: '#222',
+                                  }}
+                                ></Tooltip>
                               </li>
                             )}
                             {onIconView && (
@@ -325,6 +334,8 @@ const DataGridRecords = ({
                                   to=""
                                   className="tableBtnNew"
                                   onClick={() => onIconView(rowItem)}
+                                  data-tooltip-id="onIconView"
+                                  data-tooltip-content="View"
                                 >
                                   <ImageLoader
                                     name="view-icon.png"
@@ -332,6 +343,13 @@ const DataGridRecords = ({
                                     className="small-icon bigIcon"
                                   />
                                 </Link>
+                                <Tooltip
+                                  id="onIconView"
+                                  style={{
+                                    backgroundColor: 'rgb(127, 181, 64)',
+                                    color: '#222',
+                                  }}
+                                ></Tooltip>
                               </li>
                             )}
                             {onIconEdit && (
@@ -340,6 +358,8 @@ const DataGridRecords = ({
                                   to=""
                                   className="tableBtnNew"
                                   onClick={() => onIconEdit(rowItem)}
+                                  data-tooltip-id="onIconEdit"
+                                  data-tooltip-content="Edit"
                                 >
                                   <ImageLoader
                                     name="edit.svg"
@@ -347,6 +367,13 @@ const DataGridRecords = ({
                                     className="small-icon"
                                   />
                                 </Link>
+                                <Tooltip
+                                  id="onIconEdit"
+                                  style={{
+                                    backgroundColor: 'rgb(127, 181, 64)',
+                                    color: '#222',
+                                  }}
+                                ></Tooltip>
                               </li>
                             )}
                             {onIconDelete && (
@@ -355,6 +382,8 @@ const DataGridRecords = ({
                                   to=""
                                   className="tableBtnNew"
                                   onClick={() => onIconDelete(rowItem)}
+                                  data-tooltip-id="onIconDelete"
+                                  data-tooltip-content="Delete"
                                 >
                                   <ImageLoader
                                     name="dlt.svg"
@@ -362,6 +391,13 @@ const DataGridRecords = ({
                                     className="small-icon"
                                   />
                                 </Link>
+                                <Tooltip
+                                  id="onIconDelete"
+                                  style={{
+                                    backgroundColor: 'rgb(127, 181, 64)',
+                                    color: '#222',
+                                  }}
+                                ></Tooltip>
                               </li>
                             )}
                           </ul>
