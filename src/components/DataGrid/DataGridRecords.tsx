@@ -86,6 +86,7 @@ interface DataGridRecordsProps {
   onIconDelete?: (rowID: any) => void;
   onIconPlus?: (rowID: any) => void;
   onIconView?: (rowID: any) => void;
+  onIconLink?: (rowID: any) => void;
   onIconEdit?: (rowID: any) => void;
   dateFormat: string;
   customColumns: Record<string, UserDateCellProps>;
@@ -112,6 +113,7 @@ const DataGridRecords = ({
   onIconDelete,
   onIconPlus,
   onIconView,
+  onIconLink,
   onIconEdit,
   dateFormat,
   customColumns,
@@ -195,6 +197,7 @@ const DataGridRecords = ({
               {(onRowEdit ||
                 onIconDelete ||
                 onIconView ||
+                onIconLink ||
                 onIconEdit ||
                 onIconPlus) && <th />}
             </tr>
@@ -282,6 +285,7 @@ const DataGridRecords = ({
                       {(onIconEdit ||
                         onIconView ||
                         onIconDelete ||
+                        onIconLink ||
                         onIconPlus) && (
                         <td>
                           <ul className="action-Icon">
@@ -296,6 +300,21 @@ const DataGridRecords = ({
                                     name="plus-icon.svg"
                                     alt="plus-icon.svg"
                                     className="small-icon"
+                                  />
+                                </Link>
+                              </li>
+                            )}
+                            {onIconLink && (
+                              <li>
+                                <Link
+                                  to=""
+                                  className="tableBtnNew"
+                                  onClick={() => onIconLink(rowItem)}
+                                >
+                                  <ImageLoader
+                                    name="link-icon.png"
+                                    alt="link-icon.png"
+                                    className="small-icon bigIcon"
                                   />
                                 </Link>
                               </li>
@@ -358,6 +377,7 @@ const DataGridRecords = ({
                         (onRowsSelect ? 1 : 0) +
                         (onRowEdit ? 1 : 0) +
                         (onIconView ? 1 : 0) +
+                        (onIconLink ? 1 : 0) +
                         (onIconEdit ? 1 : 0) +
                         (onIconPlus ? 1 : 0) +
                         (onIconDelete ? 1 : 0)

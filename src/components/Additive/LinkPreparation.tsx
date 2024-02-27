@@ -98,7 +98,8 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
     dispatch(getGridData(getGridFilterSelection(val)));
   };
   const handlePlantView = (rowItem: { id: number | string; data: object }) => {
-    window.open(`/plants/${rowItem.data.commonName.value}`, '_blank');
+    //alert(rowItem.data.plantName.value);
+    window.open(`/plants/${rowItem.data.plantName.value}`, '_blank');
   };
   const handleRowClick = (rowItem: { id: number | string; data: object }) => {
     setShowConfirmModel(true);
@@ -152,6 +153,7 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
             filterOptionsMap={preparationsFilterOptions}
             onAttrChange={handleGridAttrChange}
             onIconView={handlePlantView}
+            onIconLink={handleRowClick}
             selectionType="radio"
             //onRowsSelect={handleRowClick}
           />
