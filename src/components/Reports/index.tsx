@@ -25,6 +25,7 @@ import {
   DAILY_FORMULATION_GRID_SETTINGS,
   DAILY_REPORT_GRID_SETTINGS,
   ENERGY_DRINK_REPORT,
+  ADMIN_REPORT,
   FORMULATION_REPORT,
   LOG_REPORT,
   QUALITY_REVIEW_TO_REWORK_PENDING,
@@ -34,6 +35,7 @@ import {
   REWORK_PENDING_TO_QUALITY_REVIEW,
   REWORK_PENDING_TO_QUALITY_REVIEW_GRID_SETTINGS,
   WEEKLY_ENERGY_DRINK_GRID_SETTINGS,
+  ADMIN_REPORT_GRID_SETTINGS,
 } from '../../utils/reportConstant';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import { getAdditiveStages } from '../../slices/additive';
@@ -348,6 +350,20 @@ const ReportsDashboard = () => {
             onRowClick={handleRowClick}
           />
         )}
+        {reportGridData && reportGridData.reportSlug == ADMIN_REPORT && (
+          <DataGrid
+            dataGridSettings={{
+              ...ADMIN_REPORT_GRID_SETTINGS,
+              limit: reportGridData.totalResultCount,
+              showResult: false,
+            }}
+            gridData={{
+              ...reportGridData,
+              totalResultCount: reportGridData.totalResultCount,
+            }}
+            onRowClick={handleRowClick}
+          />
+        )}        
         {reportGridData && reportGridData.reportSlug == FORMULATION_REPORT && (
           <DataGrid
             dataGridSettings={{
