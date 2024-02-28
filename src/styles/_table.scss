@@ -1399,7 +1399,28 @@
                         gap:2px;
                         justify-content: end;
                         li{
-                            padding:0px;                            
+                            padding:0px;                              
+                            .tooltip{ 
+                                position:relative;                                                                
+                                &:after{                                    
+                                    top: 100%;
+                                    left: 50%;
+                                    border: solid transparent;
+                                    content: "";
+                                    height: 0;
+                                    width: 0;
+                                    position: absolute;
+                                    pointer-events: none;
+                                    border-color: rgba(0, 0, 0, 0);
+                                    border-top-color: #000;
+                                    border-width: 7px;
+                                    margin-left: -7px;                                    
+                                }
+                                span{
+                                    font-size:11px;   
+                                    color:#fff;   
+                                }
+                            }
                         }
                     }
                     .btn-complete {
