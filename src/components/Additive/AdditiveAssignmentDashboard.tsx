@@ -82,7 +82,7 @@ const AdditivesDashboard = () => {
     dispatch(getAdditivesGridData(getGridFilterSelection(val)));
   };
   const handleRowClick = (rowItem: { id: number | string }) => {
-    window.open(`/additives/${rowItem.id}/`, '_blank');
+    window.open(`/additive-assignment/${rowItem.id}/`, '_blank');
   };
 
   return (

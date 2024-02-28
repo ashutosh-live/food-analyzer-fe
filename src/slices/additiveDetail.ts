@@ -30,6 +30,7 @@ interface AdditiveDetail {
   additiveFunctionalityName: string;
   isAnimalBased: number;
   isUltraprocessed: number;
+  linkPreparationId: number;
   additiveStatus: number;
   additiveProps: {
     additiveDetail: AdditiveData;
@@ -83,6 +84,7 @@ const initialState: AdditiveDetail = {
   additiveFunctionalityName: '',
   additiveStatus: 0,
   isAnimalBased: 0,
+  linkPreparationId: 0,
   isUltraprocessed: 0,
   additiveProps: {
     additiveDetail: <AdditiveData>{},
@@ -177,6 +179,7 @@ export const additiveDetailSlice = createSlice({
         action.payload.data.additiveFunctionalityName;
       state.isAnimalBased = action.payload.data.isAnimalBased;
       state.isUltraprocessed = action.payload.data.isUltraprocessed;
+      state.linkPreparationId = action.payload.data.linkPreparationId;
       state.additiveProps = action.payload.data;
       state.additiveStatus = action.payload.data.additiveStatus;
       state.status = SERVICE_STATUS.SUCCESS;
@@ -546,6 +549,9 @@ export const additiveDetailSlice = createSlice({
       state.otherPriorReplacements = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
     },
+    setLinkPreparationIdSucceeded: (state, action) => {
+      state.linkPreparationId = action.payload;
+    },
   },
 });
 export const {
@@ -624,6 +630,7 @@ export const {
   deleteSampleSheetFailed,
   otherPriorReplacementsFailed,
   otherPriorReplacementsSucceeded,
+  setLinkPreparationIdSucceeded,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -1415,6 +1422,10 @@ export const getOtherPriorAdditives =
     } else {
       dispatch(otherPriorReplacementsSucceeded(response.data));
     }
+  };
+export const setLinkPreparationId =
+  (linkPreparationId: number) => async (dispatch: AppDispatch) => {
+    dispatch(setLinkPreparationIdSucceeded(linkPreparationId));
   };
 
 export default additiveDetailSlice.reducer;

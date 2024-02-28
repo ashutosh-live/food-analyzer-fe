@@ -188,7 +188,7 @@ export type TabPaneSettings = {
 export type AdditiveTabPaneSettings = {
   ID: string;
   LABELS: string[];
-  PROPERTIES: ComponentProps[];
+  PROPERTIES?: ComponentProps[];
   IS_ANIMAL_BASED?: number;
   IS_ULTRA_BASED?: number;
   COMPONENT: Record<
@@ -754,3 +754,13 @@ export type AdditiveSuggestionFilters = Record<
     max: string;
   }
 >;
+export type LinkedPreparation = {
+  preparationId: number;
+  plantName: string;
+  plantPart: string;
+  plantSubPart: string;
+  plantForm: string;
+  preparation: string;
+  plantImage?: string;
+  plantId?: number | string;
+};

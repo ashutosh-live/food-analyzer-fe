@@ -55,6 +55,7 @@ export const ADDITIVE_MSG = {
   ADDITIVE_NOT_START_WITH_NUMBER: 'Synonym should not start with number',
   ADDITIVE_NOT_CONTAIN_SPECIAL_CHAR:
     'Synonym should not contain special character',
+  LINK_PREPARTION: 'Are you sure you want to Link Preparation ?',
 };
 
 export const PROP_MSG = {

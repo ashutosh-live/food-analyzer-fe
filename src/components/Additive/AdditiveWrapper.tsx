@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { useEffect, useState } from 'react';
 import _ from 'lodash';
@@ -40,6 +40,7 @@ import {
 
 const AdditiveWrapper = () => {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const additiveId = +(useParams().additiveId || 0);
   const leftTab = useParams().tab || '';
   const progressStatus = useAppSelector((state) => state.additiveDetail.status);
@@ -190,6 +191,10 @@ const AdditiveWrapper = () => {
       return <AdditiveAssignments additiveId={additiveId} />;
     }
   };
+  const handleBreadcrum = () => {
+    dispatch(setLeftMenu('additive-details'));
+    navigate(-1);
+  };
   return (
     <section className="middle-wrapper">
       <div className="container-fluid">
@@ -198,10 +203,7 @@ const AdditiveWrapper = () => {
             <div className="top-breadcrumb-header">
               <ul className="breadcrumb-div">
                 <li>
-                  <Link
-                    to="/additives"
-                    onClick={() => dispatch(setLeftMenu('additive-details'))}
-                  >
+                  <Link to="#" onClick={() => handleBreadcrum()}>
                     <ImageLoader
                       className="imgFirst img-fluid"
                       name="home.svg"

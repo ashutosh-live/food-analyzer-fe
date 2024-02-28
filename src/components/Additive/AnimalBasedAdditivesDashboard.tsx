@@ -114,7 +114,7 @@ const AnimalBasedAdditivesDashboard = () => {
     dispatch(getAdditivesGridData(getGridFilterSelection(val)));
   };
   const handleRowClick = (rowItem: { id: number | string }) => {
-    navigate(`/additives/${rowItem.id}/`);
+    navigate(`/animal-based/${rowItem.id}/`);
   };
   const handleScoreClick = ({
     statusId: value,
