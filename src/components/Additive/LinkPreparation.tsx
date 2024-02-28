@@ -112,6 +112,7 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
       plantForm: rowItem.data.plantForm.label,
       preparation: rowItem.data.preparation.label,
       plantId: rowItem.data.plantName.value,
+      plantImage: rowItem.data.plantImage.label,
     });
   };
   const handleConfirmModal = () => {
@@ -125,7 +126,7 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
     setShowConfirmModel(false);
     dispatch(unlinkAdditivePreparation(+dataID, linkPreparationId));
   };
-
+  console.log(linkedPreparation);
   return (
     <section className="middle-wrapper pad0">
       <div className="container-fluid1">
@@ -154,7 +155,6 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
             onIconView={handlePlantView}
             onIconLink={handleRowClick}
             selectionType="radio"
-            //onRowsSelect={handleRowClick}
           />
         ) : (
           <div className="productInfoDiv">

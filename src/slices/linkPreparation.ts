@@ -36,6 +36,8 @@ const initialState: LinkPreparation = {
     plantSubPart: '',
     plantForm: '',
     preparation: '',
+    plantId: 0,
+    plantImage: '',
   },
 };
 
@@ -88,6 +90,7 @@ export const linkPreparationSlice = createSlice({
       state.errorMsg = '';
       state.linkedPreparation = action.payload;
       state.status = SERVICE_STATUS.SUCCESS;
+      console.log(state.linkedPreparation);
     },
     unlinkPreparationSucceeded: (state) => {
       state.errorMsg = '';
@@ -98,6 +101,7 @@ export const linkPreparationSlice = createSlice({
         plantSubPart: '',
         plantForm: '',
         preparation: '',
+        plantImage: '',
       };
       state.status = SERVICE_STATUS.SUCCESS;
     },
