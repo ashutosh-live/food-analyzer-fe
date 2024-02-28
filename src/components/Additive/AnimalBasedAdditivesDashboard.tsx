@@ -32,7 +32,7 @@ import {
   getFoodCategoriesLookUp,
   getProductCategoriesLookUp,
 } from '../../slices/additiveDetail';
-import { ADDITIVE_GRID_SETTINGS } from '../../utils/additive';
+import { ANIMAL_BASED_GRID_SETTINGS } from '../../utils/animalBased';
 
 const getGridFilterSelection = ({
   page = 1,
@@ -40,13 +40,13 @@ const getGridFilterSelection = ({
   sortOrder = SORT_ORDER.NONE,
   searchString = '',
   selectedFilters = {},
-  searchColumnList = computeFilters(ADDITIVE_GRID_SETTINGS.filterList)
+  searchColumnList = computeFilters(ANIMAL_BASED_GRID_SETTINGS.filterList)
     .searchColumnList,
 }) => {
   const filters = {
     page,
-    ...(ADDITIVE_GRID_SETTINGS.limit
-      ? { limit: ADDITIVE_GRID_SETTINGS.limit }
+    ...(ANIMAL_BASED_GRID_SETTINGS.limit
+      ? { limit: ANIMAL_BASED_GRID_SETTINGS.limit }
       : {}),
     ...(sortKey ? { sortKey, sortOrder } : {}),
     ...(searchString !== ''
@@ -84,7 +84,7 @@ const AnimalBasedAdditivesDashboard = () => {
   );
   const dataGridSelections =
     useAppSelector(
-      (state) => state.dataGrid[ADDITIVE_GRID_SETTINGS.dataGridID]
+      (state) => state.dataGrid[ANIMAL_BASED_GRID_SETTINGS.dataGridID]
     ) || {};
   const stagesLookUp = useAppSelector((state) => state.additive.stagesLookUp);
   const assignedToLookUp = useAppSelector(
@@ -124,7 +124,7 @@ const AnimalBasedAdditivesDashboard = () => {
       dataGridID,
       paginationLimit = 5,
       limit = 10,
-    } = ADDITIVE_GRID_SETTINGS;
+    } = ANIMAL_BASED_GRID_SETTINGS;
     const updatedSelections = {
       ...dataGridSelections,
       page: 1,
@@ -234,15 +234,8 @@ const AnimalBasedAdditivesDashboard = () => {
           </div>
           <DataGrid
             dataGridSettings={{
-              ...ADDITIVE_GRID_SETTINGS,
+              ...ANIMAL_BASED_GRID_SETTINGS,
               dataGridID: 'animal-based-dashboard-data-grid',
-              // headerKeyList: computeHeaders(ADDITIVE_GRID_SETTINGS, authRoles),
-              // filterList: computeFilters(ADDITIVE_GRID_SETTINGS, authRoles),
-              // dataGridClass: TASK_EDIT_PERMISSION.some((v) =>
-              //   authRoles?.includes(v)
-              // )
-              //   ? 'additive-dashboard-data-grid-admin'
-              //   : 'additive-dashboard-data-grid',
             }}
             gridData={{
               ...additivesGridData,
@@ -253,11 +246,6 @@ const AnimalBasedAdditivesDashboard = () => {
             onAttrChange={handleGridAttrChange}
             selectedRowList={selectedRowList}
             selectionType="checkbox"
-            // onRowsSelect={
-            //   TASK_EDIT_PERMISSION.some((v) => authRoles?.includes(v))
-            //     ? handleSelectedRows
-            //     : ''
-            // }
             onRowsSelect={handleSelectedRows}
             onRowClick={handleRowClick}
             customColumns={{

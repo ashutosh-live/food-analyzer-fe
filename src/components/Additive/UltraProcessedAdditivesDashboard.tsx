@@ -32,7 +32,7 @@ import {
   getFoodCategoriesLookUp,
   getProductCategoriesLookUp,
 } from '../../slices/additiveDetail';
-import { ADDITIVE_GRID_SETTINGS } from '../../utils/additive';
+import { ULTRA_PROCESSSED_GRID_SETTINGS } from '../../utils/ultraProcessed';
 
 const getGridFilterSelection = ({
   page = 1,
@@ -40,13 +40,13 @@ const getGridFilterSelection = ({
   sortOrder = SORT_ORDER.NONE,
   searchString = '',
   selectedFilters = {},
-  searchColumnList = computeFilters(ADDITIVE_GRID_SETTINGS.filterList)
+  searchColumnList = computeFilters(ULTRA_PROCESSSED_GRID_SETTINGS.filterList)
     .searchColumnList,
 }) => {
   const filters = {
     page,
-    ...(ADDITIVE_GRID_SETTINGS.limit
-      ? { limit: ADDITIVE_GRID_SETTINGS.limit }
+    ...(ULTRA_PROCESSSED_GRID_SETTINGS.limit
+      ? { limit: ULTRA_PROCESSSED_GRID_SETTINGS.limit }
       : {}),
     ...(sortKey ? { sortKey, sortOrder } : {}),
     ...(searchString !== ''
@@ -84,7 +84,7 @@ const UltraProcessedAdditivesDashboard = () => {
   );
   const dataGridSelections =
     useAppSelector(
-      (state) => state.dataGrid[ADDITIVE_GRID_SETTINGS.dataGridID]
+      (state) => state.dataGrid[ULTRA_PROCESSSED_GRID_SETTINGS.dataGridID]
     ) || {};
   const stagesLookUp = useAppSelector(
     (state) => state.ultraProcessed.stagesLookUp
@@ -126,7 +126,7 @@ const UltraProcessedAdditivesDashboard = () => {
       dataGridID,
       paginationLimit = 5,
       limit = 10,
-    } = ADDITIVE_GRID_SETTINGS;
+    } = ULTRA_PROCESSSED_GRID_SETTINGS;
     const updatedSelections = {
       ...dataGridSelections,
       page: 1,
@@ -236,10 +236,10 @@ const UltraProcessedAdditivesDashboard = () => {
           </div>
           <DataGrid
             dataGridSettings={{
-              ...ADDITIVE_GRID_SETTINGS,
+              ...ULTRA_PROCESSSED_GRID_SETTINGS,
               dataGridID: 'ultra-processed-dashboard-data-grid',
-              // headerKeyList: computeHeaders(ADDITIVE_GRID_SETTINGS, authRoles),
-              // filterList: computeFilters(ADDITIVE_GRID_SETTINGS, authRoles),
+              // headerKeyList: computeHeaders(ULTRA_PROCESSSED_GRID_SETTINGS, authRoles),
+              // filterList: computeFilters(ULTRA_PROCESSSED_GRID_SETTINGS, authRoles),
               // dataGridClass: TASK_EDIT_PERMISSION.some((v) =>
               //   authRoles?.includes(v)
               // )
