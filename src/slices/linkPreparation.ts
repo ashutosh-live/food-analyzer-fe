@@ -152,6 +152,7 @@ export const savePreparationLink =
   ) =>
   async (dispatch: AppDispatch) => {
     dispatch(preparationsGridDataInProgress());
+    console.log('--->', selectedPreparation);
     const response = await LinkPreparationService.saveLinkPreparation(
       +additiveId,
       +selectedPreparation.preparationId
