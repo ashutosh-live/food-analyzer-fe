@@ -19,6 +19,7 @@ import {
 } from '../../utils/types';
 import { EXTRACTIONS_GRID_SETTINGS } from '../../utils/linkPreparations';
 import { Link } from 'react-router-dom';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
 
 const getGridFilterSelection = ({
   page = 1,
@@ -88,10 +89,17 @@ const LinkPreparation = ({ dataID }: LinkPreparationProp) => {
     preparation: '',
   });
   useEffect(() => {
-    linkPreparationId && dispatch(getLinkPrepartionDetails(linkPreparationId));
-    !linkPreparationId &&
-      dispatch(getGridData(getGridFilterSelection(dataGridSelections)));
-    !linkPreparationId && dispatch(getFilters());
+    (async () => {
+      dispatch(showOverlay());
+      if (linkPreparationId) {
+        await dispatch(getLinkPrepartionDetails(linkPreparationId));
+      } else {
+        await dispatch(getGridData(getGridFilterSelection(dataGridSelections)));
+        await dispatch(getFilters());
+      }
+      await dispatch(hideOverlay());
+    })();
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const handleGridAttrChange = (val) => {
