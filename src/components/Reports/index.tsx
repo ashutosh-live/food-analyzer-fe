@@ -216,22 +216,24 @@ const ReportsDashboard = () => {
                   )} */}
                 </strong>
               </li>
-
-              <li className="wdSmall">
-                <label htmlFor="dateRange">Date Range</label>
-                <DatePicker
-                  maxDate={addDays(new Date(), 6)}
-                  startDate={datepickerDate.startDate}
-                  endDate={datepickerDate.endDate}
-                  onChange={(dates) => handleDateChange(dates)}
-                  onCalendarClose={() => handleDateChange(null)}
-                  onChangeRaw={(e) => e.preventDefault()}
-                  placeholderText="Select date range"
-                  selectsRange
-                  isClearable={true}
-                  dateFormat={DEFAULT_DATE_FORMAT}
-                />
-              </li>
+              {reportTypeFilters.reportType != ADMIN_REPORT && (
+                    <li className="wdSmall">
+                    <label htmlFor="dateRange">Date Range</label>
+                    <DatePicker
+                      maxDate={addDays(new Date(), 6)}
+                      startDate={datepickerDate.startDate}
+                      endDate={datepickerDate.endDate}
+                      onChange={(dates) => handleDateChange(dates)}
+                      onCalendarClose={() => handleDateChange(null)}
+                      onChangeRaw={(e) => e.preventDefault()}
+                      placeholderText="Select date range"
+                      selectsRange
+                      isClearable={true}
+                      dateFormat={DEFAULT_DATE_FORMAT}
+                    />
+                  </li>
+              )}
+            
               <li className="wdRight">
                 <button className="btn-run" onClick={handleRunReport}>
                   Run Report
@@ -286,7 +288,7 @@ const ReportsDashboard = () => {
           </div>
         </div>
 
-        {reportGridData.reportSlug && (
+        {reportGridData.reportSlug && reportGridData.reportSlug!=ADMIN_REPORT && (
           <div className="subHeading download-Item">
             <h2>
               {_.startCase(reportGridData.reportSlug)} ({' '}
@@ -352,18 +354,109 @@ const ReportsDashboard = () => {
           />
         )}
         {reportGridData && reportGridData.reportSlug == ADMIN_REPORT && (
-          <DataGrid
-            dataGridSettings={{
-              ...ADMIN_REPORT_GRID_SETTINGS,
-              limit: reportGridData.totalResultCount,
-              showResult: false,
-            }}
-            gridData={{
-              ...reportGridData,
-              totalResultCount: reportGridData.totalResultCount,
-            }}
-            onRowClick={handleRowClick}
-          />
+          
+          <div className="results-left-side">
+            
+              <div className="subHeading">
+                <h2>Plant Data Points</h2>
+              </div>
+              <table className="table table-formating">
+                <tbody>
+                    <tr>
+                      <td className="">Total no. of plants</td>
+                      <td className=" ">{reportGridData.dataSet.total_no_of_plants?reportGridData.dataSet.total_no_of_plants:"-"}</td>
+                    </tr>
+                    <tr className=" ">
+                      <td className=" ">Total no of data points across all plants</td>
+                      <td className=" ">{reportGridData.dataSet.total_no_of_data_points_in_all_plants?reportGridData.dataSet.total_no_of_data_points_in_all_plants:"-"}</td>
+                    </tr>
+                    <tr className=" ">
+                      <td className=" ">No. of plants with 10 Basic data points </td>
+                      <td className=" ">{reportGridData.dataSet.total_no_of_plants_with_10_basic_data_points?reportGridData.dataSet.total_no_of_plants_with_10_basic_data_points:"-"}</td>
+                    </tr>
+                    <tr className=" ">
+                      <td className=" ">Total no of functionality across all plants</td>
+                      <td className=" ">{reportGridData.dataSet.total_no_of_functionality?reportGridData.dataSet.total_no_of_functionality:"-"}</td>
+                    </tr>
+                    <tr className=" ">
+                      <td className=" ">Total no of preparation across all plants</td>
+                      <td className=" ">{reportGridData.dataSet.total_no_of_preparation?reportGridData.dataSet.total_no_of_preparation:"-"}</td>
+                    </tr>
+                    <tr className=" ">
+                      <td className=" ">Total no on lab validated samples</td>
+                      <td className=" ">{reportGridData.dataSet.total_no_of_lab_validated_samples?reportGridData.dataSet.total_no_of_lab_validated_samples:"-"}</td>
+                    </tr>
+                    <tr className=" ">
+                      <td className=" ">Total no of data points under lab-validated samples</td>
+                      <td className=" ">{reportGridData.dataSet.total_no_of_data_points_lab_validated_sample?reportGridData.dataSet.total_no_of_data_points_lab_validated_sample:"-"}</td>
+                    </tr>
+
+                  </tbody>
+                </table>
+                <div className="subHeading">
+                <h2>Additives Data Points</h2>
+              </div>
+              <table className="table table-formating">
+                <thead>
+                    <tr>
+                      <td className="">Total no. of additives</td>
+                      <td className=" ">{reportGridData.dataSet.total_no_of_additives?reportGridData.dataSet.total_no_of_additives:"-"}</td>
+                    </tr>
+                    <tr className="">
+                      <td className=" ">Total no of data points across all additive</td>
+                      <td className=" ">{reportGridData.dataSet.total_no_of_data_points_in_all_additives?reportGridData.dataSet.total_no_of_data_points_in_all_additives:"-"}</td>
+                    </tr>
+                    <tr className="">
+                      <td className=" ">Total no of replacement mapped across all additives</td>
+                      <td className=" ">{reportGridData.dataSet.total_no_of_replacement?reportGridData.dataSet.total_no_of_replacement:"-"}</td>
+                    </tr>
+                  </thead>
+                </table>
+             <div className="subHeading">
+                <h2>Charaka Data Points</h2>
+              </div>
+              <table className="table table-formating">
+                <thead>
+                    <tr>
+                      <td className="">No. of Products Created</td>
+                      <td className=" ">{reportGridData.dataSet.total_no_of_products?reportGridData.dataSet.total_no_of_products:"-"}</td>
+                    </tr>
+                    <tr className="">
+                      <td className="">No. of Formulations</td>
+                      <td className=" ">{reportGridData.dataSet.total_no_of_formulations?reportGridData.dataSet.total_no_of_formulations:"-"}</td>
+                    </tr>
+                    <tr className="">
+                      <td className="">Total. no. of linked ingredients</td>
+                      <td className=" ">{reportGridData.dataSet.total_no_of_ingredients?reportGridData.dataSet.total_no_of_ingredients:"-"}</td>
+                    </tr>
+                    <tr className="">
+                      <td className=" ">Total no. of replacements</td>
+                      <td className=" ">{reportGridData.dataSet.total_no_of_product_replacements?reportGridData.dataSet.total_no_of_product_replacements:"-"}</td>
+                    </tr>
+                  </thead>
+                </table>  
+              <div className="subHeading">
+                <h2>UPI Data Points</h2>
+              </div>
+              <table className="table table-formating">
+                <thead>
+                    <tr>
+                      <td className="">Total no. of animal based / UPI</td>
+                      <td className=" ">{reportGridData.dataSet.total_no_of_animal_base_upi?reportGridData.dataSet.total_no_of_animal_base_upi:"-"}</td>
+                    </tr>
+                    <tr className="">
+                      <td className="">Total no of data points across all animal based / UPI</td>
+                      <td className=" ">{reportGridData.dataSet.total_no_of_data_points_animal_base_upi?reportGridData.dataSet.total_no_of_data_points_animal_base_upi:"-"}</td>
+                    </tr>
+                    <tr className="">
+                      <td className="">Total no. of animal based / UPI with replacements</td>
+                      <td className=" ">{reportGridData.dataSet.total_no_of_animal_base_replacements_upi?reportGridData.dataSet.total_no_of_animal_base_replacements_upi:"-"}</td>
+                    </tr>
+                  </thead>
+                </table>
+            </div>
+            
+            
         )}        
         {reportGridData && reportGridData.reportSlug == FORMULATION_REPORT && (
           <DataGrid
