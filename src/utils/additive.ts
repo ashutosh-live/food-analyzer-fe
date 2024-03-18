@@ -105,7 +105,7 @@ export const ADDITIVE_DETAIL_TABS: AdditiveTabPaneSettings = [
 export const ADDITIVE_ALL_TABS: AdditiveTabPaneSettings = [
   {
     ID: 'additiveDetail',
-    LABELS: ['Additive Details'],
+    LABELS: ['Ingredient Details'],
     COMPONENT: AdditivePropertiesForm,
     PROPERTIES: ADDITIVE_DETAILS,
   },
@@ -465,6 +465,40 @@ export const ADDITIVE_REPLACEMENT_GROUPS_SETTING: GridSettings = {
     'replacementGroupProductCategoryStr',
   ],
 };
+export const INGREDIENT_LEFT_MENU: LeftPaneSettings = [
+  {
+    ID: 'additive-details',
+    LABEL: 'Ingredient Details',
+  },
+  {
+    ID: 'additive-synonyms',
+    LABEL: 'Synonyms',
+  },
+  {
+    ID: 'replacements-suggestions',
+    LABEL: 'Replacements Suggestions',
+  },
+  {
+    ID: 'prior-replacements',
+    LABEL: 'Prior Replacements',
+  },
+  {
+    ID: 'replacement-groups',
+    LABEL: 'Replacement Groups',
+  },
+  {
+    ID: 'internet',
+    LABEL: 'Secondary Research',
+  },
+  {
+    ID: 'additive-assignments',
+    LABEL: 'Additive Assignments',
+  },
+  {
+    ID: 'activity-log',
+    LABEL: 'Activity Logs',
+  },
+];
 export const ADDITIVE_LEFT_MENU: LeftPaneSettings = [
   {
     ID: 'additive-details',

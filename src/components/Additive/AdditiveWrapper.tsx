@@ -35,6 +35,7 @@ import {
   ADDITIVE_ANIMAL_TABS,
   ADDITIVE_DETAIL_TABS,
   ADDITIVE_LEFT_MENU,
+  INGREDIENT_LEFT_MENU,
   ADDITIVE_ULTRA_TABS,
 } from '../../utils/additive';
 
@@ -55,6 +56,10 @@ const AdditiveWrapper = () => {
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [isSaveBtnClick, setSaveBtnClick] = useState(false);
   const [currentModal, setCurrentModal] = useState('');
+  
+  let LEFT_MENU = ADDITIVE_LEFT_MENU;
+
+
   useEffect(() => {
     (async () => {
       leftTab
@@ -96,12 +101,14 @@ const AdditiveWrapper = () => {
   const handleReworkPending = () => {
     dispatch(updateReworkAdditiveStatus(additiveId));
   };
-
+  if(!(isUltraprocessed == 0 && isAnimalBased == 0)){
+     LEFT_MENU = INGREDIENT_LEFT_MENU;
+  }
+  
   const renderTab = () => {
     if (
       activeLeftMenu === 'additive-details' &&
-      isAnimalBased == 1 &&
-      isUltraprocessed == 0
+      isAnimalBased == 1
     ) {
       return (
         <TabPaneGrid
@@ -112,8 +119,7 @@ const AdditiveWrapper = () => {
       );
     } else if (
       activeLeftMenu === 'additive-details' &&
-      isUltraprocessed == 1 &&
-      isAnimalBased == 0
+      isUltraprocessed == 1 
     ) {
       return (
         <TabPaneGrid
@@ -264,7 +270,7 @@ const AdditiveWrapper = () => {
             <div className="fixed-left-panel">
               <nav>
                 <div className="nav nav-tabs" id="nav-tab" role="tablist">
-                  {ADDITIVE_LEFT_MENU.map(({ ID, LABEL }) => {
+                  {LEFT_MENU.map(({ ID, LABEL }) => {
                     return (
                       <button
                         key={ID}
