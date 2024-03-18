@@ -22,7 +22,7 @@ import {
 export const ADDITIVE_ULTRA_TABS: AdditiveTabPaneSettings = [
   {
     ID: 'additiveDetail',
-    LABELS: ['Additive Details'],
+    LABELS: ['Ingredient Details'],
     COMPONENT: AdditivePropertiesForm,
     PROPERTIES: ADDITIVE_DETAILS,
   },
@@ -53,7 +53,7 @@ export const ADDITIVE_ULTRA_TABS: AdditiveTabPaneSettings = [
 export const ADDITIVE_ANIMAL_TABS: AdditiveTabPaneSettings = [
   {
     ID: 'additiveDetail',
-    LABELS: ['Additive Details'],
+    LABELS: ['Ingredient Details'],
     COMPONENT: AdditivePropertiesForm,
     PROPERTIES: ADDITIVE_DETAILS,
   },
