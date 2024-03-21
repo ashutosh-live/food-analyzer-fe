@@ -6,6 +6,13 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'decimalNegativePositive',
   },
   {
+    ID: 'meltingFreezingPointSourceLink',
+    DbName: 'melting_freezing_point',
+    Label: 'Melting Freezing Point Source Link',
+    Type: 'text',
+    SourceLink: true,
+  },
+  {
     ID: 'boilingPoint',
     DbName: 'boiling_point',
     Label: 'Boiling Point (degree C)',
