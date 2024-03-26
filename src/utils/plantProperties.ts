@@ -384,6 +384,18 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'text',
   },
   {
+    ID: 'waterActivity',
+    DbName: 'water_activity',
+    Label: 'Water Activity (%)',
+    Type: 'decimalNegativePositive',
+  },
+  {
+    ID: 'waterActivitySourceLink',
+    DbName: 'water_activity-sourceLink',
+    Label: 'Water Activity (%) Source Link',
+    Type: 'text',
+  },
+  {
     ID: 'others',
     DbName: 'others',
     Label: 'Others',
