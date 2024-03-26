@@ -27,13 +27,13 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     ID: 'phMaximumConcentration',
     DbName: 'ph_maximum_concentration',
     Label: 'Ph Maximum Concentration',
-    Type: 'text',
+    Type: 'range',
   },
   {
     ID: 'phMaximumConcentrationSourceLink',
     DbName: 'ph_maximum_concentration-sourceLink',
     Label: 'Ph Maximum Concentration Source Link',
-    Type: 'range',
+    Type: 'text',
   },
   {
     ID: 'moisture',
