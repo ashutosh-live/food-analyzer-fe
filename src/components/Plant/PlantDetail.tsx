@@ -142,7 +142,6 @@ const PlantDetail = ({ dataID, readOnly }: PlantDetailProps) => {
       }
     }
   };
-  console.log(readOnly);
   if (!plantsData || !plantsData.commonName) return <div />;
   return (
     <>

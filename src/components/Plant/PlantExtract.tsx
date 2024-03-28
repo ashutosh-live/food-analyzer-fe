@@ -90,7 +90,6 @@ const PlantExtract = ({ plantId, data }: PlantExtractProp) => {
     setShowAddExtraction(true);
     setSelectedLabSamples([]);
     setExtractionFormData(getEditExtractionFormData(rowItem.data));
-    console.log(rowItem.data);
     setSelectedLabSamples(rowItem.data.labSample ? rowItem.data.labSample : []);
     //Need to optimise the code
     setPlantFormError(false);
@@ -308,6 +307,17 @@ const PlantExtract = ({ plantId, data }: PlantExtractProp) => {
                       </strong>
                     </li>
                     <li className="fullCol topAlign">
+                      <label htmlFor="sourceLink">Source Link</label>
+                      <strong>
+                        <input
+                          type="text"
+                          name="sourceLink"
+                          value={extractionFormData?.sourceLink || ''}
+                          onChange={handleFormChange}
+                        ></input>
+                      </strong>
+                    </li>
+                    <li className="fullCol topAlign">
                       <label htmlFor="preparation">Preparation *</label>
                       <strong>
                         <textarea
@@ -399,6 +409,16 @@ const PlantExtract = ({ plantId, data }: PlantExtractProp) => {
                           isDisabled
                           value={data.plantForm}
                         />
+                      </strong>
+                    </li>
+                    <li className="fullCol topAlign">
+                      <label htmlFor="sourceLink">Source Link</label>
+                      <strong>
+                        <input
+                          type="text"
+                          name="sourceLink"
+                          value={data?.sourceLink.label || ''}
+                        ></input>
                       </strong>
                     </li>
                     <li className="fullCol topAlign">
