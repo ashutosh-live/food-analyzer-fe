@@ -160,9 +160,7 @@ const AdditiveWrapper = () => {
           additiveId={additiveId}
           functionality={additiveFunctionality}
           additivePlantReplacementTagging={additivePlantReplacementTagging}
-          functionalityName={_.camelCase(
-            additiveFunctionalityName.toLowerCase()
-          )}
+          functionalityName={_.camelCase(additiveFunctionalityName?additiveFunctionalityName.toLowerCase():"")}
         />
       );
     } else if (
