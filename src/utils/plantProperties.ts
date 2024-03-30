@@ -6,10 +6,22 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'decimalNegativePositive',
   },
   {
+    ID: 'meltingFreezingPointSourceLink',
+    DbName: 'melting_freezing_point-sourceLink',
+    Label: 'Melting Freezing Point Source Link',
+    Type: 'text',
+  },
+  {
     ID: 'boilingPoint',
     DbName: 'boiling_point',
     Label: 'Boiling Point (degree C)',
     Type: 'decimalNegativePositive',
+  },
+  {
+    ID: 'boilingPointSourceLink',
+    DbName: 'boiling_point-sourceLink',
+    Label: 'Boiling Point (degree C) Source Link',
+    Type: 'text',
   },
   {
     ID: 'phMaximumConcentration',
@@ -18,10 +30,22 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'range',
   },
   {
+    ID: 'phMaximumConcentrationSourceLink',
+    DbName: 'ph_maximum_concentration-sourceLink',
+    Label: 'Ph Maximum Concentration Source Link',
+    Type: 'text',
+  },
+  {
     ID: 'moisture',
     DbName: 'moisture',
     Label: 'Moisture (%)',
     Type: 'decimalNegativePositive',
+  },
+  {
+    ID: 'moistureSourceLink',
+    DbName: 'moisture-sourceLink',
+    Label: 'Moisture (%) Source Link',
+    Type: 'text',
   },
   {
     ID: 'porosity',
@@ -30,10 +54,22 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'textarea',
   },
   {
+    ID: 'porositySourceLink',
+    DbName: 'porosity-sourceLink',
+    Label: 'Porosity (%) Source Link',
+    Type: 'text',
+  },
+  {
     ID: 'density',
     DbName: 'density',
     Label: 'Density (g/L)',
     Type: 'decimalNegativePositive',
+  },
+  {
+    ID: 'densitySourceLink',
+    DbName: 'density-sourceLink',
+    Label: 'Density (g/L) Source Link',
+    Type: 'text',
   },
   {
     ID: 'flammability',
@@ -42,10 +78,22 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'decimalNegativePositive',
   },
   {
+    ID: 'flammabilitySourceLink',
+    DbName: 'flammability-sourceLink',
+    Label: 'Flammability Source Link',
+    Type: 'text',
+  },
+  {
     ID: 'thermalStability',
     DbName: 'thermal_stability',
     Label: 'Thermal Stability',
     Type: 'decimalNegativePositive',
+  },
+  {
+    ID: 'thermalStabilitySourceLink',
+    DbName: 'thermal_stability-sourceLink',
+    Label: 'Thermal Stability Source Link',
+    Type: 'text',
   },
   {
     ID: 'viscosity',
@@ -54,10 +102,22 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'textarea',
   },
   {
+    ID: 'viscositySourceLink',
+    DbName: 'viscosity-sourceLink',
+    Label: 'Viscosity (cp) Source Link',
+    Type: 'text',
+  },
+  {
     ID: 'crystallization',
     DbName: 'crystallization',
     Label: 'Crystallization',
     Type: 'decimalNegativePositive',
+  },
+  {
+    ID: 'crystallizationSourceLink',
+    DbName: 'crystallization-sourceLink',
+    Label: 'Crystallization Source Link',
+    Type: 'text',
   },
   {
     ID: 'adhesiveStrength',
@@ -66,10 +126,22 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'decimalNegativePositive',
   },
   {
+    ID: 'adhesiveStrengthSourceLink',
+    DbName: 'adhesive_strength-sourceLink',
+    Label: 'Adhesive Strength Source Link',
+    Type: 'text',
+  },
+  {
     ID: 'cohesiveStrength',
     DbName: 'cohesive_strength',
     Label: 'Cohesive Strength',
     Type: 'decimalNegativePositive',
+  },
+  {
+    ID: 'cohesiveStrengthSourceLink',
+    DbName: 'cohesive_strength-sourceLink',
+    Label: 'Cohesive Strength Source Link',
+    Type: 'text',
   },
   {
     ID: 'micMlcMicrobial',
@@ -78,10 +150,22 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'textarea',
   },
   {
+    ID: 'micMlcMicrobialSourceLink',
+    DbName: 'mic_mlc_microbial-sourceLink',
+    Label: 'Mic Mlc Microbial Source Link',
+    Type: 'text',
+  },
+  {
     ID: 'compressiveStrength',
     DbName: 'compressive_strength',
     Label: 'Compressive Strength',
     Type: 'decimalNegativePositive',
+  },
+  {
+    ID: 'compressiveStrengthSourceLink',
+    DbName: 'compressive_strength-sourceLink',
+    Label: 'Compressive Strength Source Link',
+    Type: 'text',
   },
   {
     ID: 'tensileStrength',
@@ -90,10 +174,22 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'decimalNegativePositive',
   },
   {
+    ID: 'tensileStrengthSourceLink',
+    DbName: 'tensile_strength-sourceLink',
+    Label: 'Tensile Strength Source Link',
+    Type: 'text',
+  },
+  {
     ID: 'shearResistance',
     DbName: 'shear_resistance',
     Label: 'Shear Resistance',
     Type: 'decimalNegativePositive',
+  },
+  {
+    ID: 'shearResistanceSourceLink',
+    DbName: 'shear_resistance-sourceLink',
+    Label: 'Shear Resistance Source Link',
+    Type: 'text',
   },
   {
     ID: 'impact',
@@ -102,10 +198,22 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'decimalNegativePositive',
   },
   {
+    ID: 'impactSourceLink',
+    DbName: 'impact-sourceLink',
+    Label: 'Impact Source Link',
+    Type: 'text',
+  },
+  {
     ID: 'antioxidant_acitivity',
     DbName: 'antioxidant_acitivity',
     Label: 'Antioxidant Acitivity',
     Type: 'decimalNegativePositive',
+  },
+  {
+    ID: 'antioxidant_acitivitySourceLink',
+    DbName: 'antioxidant_acitivity-sourceLink',
+    Label: 'Antioxidant Acitivity Source Link',
+    Type: 'text',
   },
   {
     ID: 'emulsion_stability',
@@ -114,10 +222,22 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'decimalNegativePositive',
   },
   {
+    ID: 'emulsion_stabilitySourceLink',
+    DbName: 'emulsion_stability-sourceLink',
+    Label: 'Emulsion Stability (%) Source Link',
+    Type: 'text',
+  },
+  {
     ID: 'emulsion_ability',
     DbName: 'emulsion_ability',
     Label: 'Emulsion ability (%)',
     Type: 'textarea',
+  },
+  {
+    ID: 'emulsion_abilitySourceLink',
+    DbName: 'emulsion_ability-sourceLink',
+    Label: 'Emulsion ability (%) Source Link',
+    Type: 'text',
   },
   {
     ID: 'foam_ability',
@@ -126,10 +246,22 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'decimalNegativePositive',
   },
   {
+    ID: 'foam_abilitySourceLink',
+    DbName: 'foam_ability-sourceLink',
+    Label: 'Foam Stability (%) Source Link',
+    Type: 'text',
+  },
+  {
     ID: 'foam_capacity',
     DbName: 'foam_capacity',
     Label: 'Foam Capacity (%)',
     Type: 'decimalNegativePositive',
+  },
+  {
+    ID: 'foam_capacitySourceLink',
+    DbName: 'foam_capacity-sourceLink',
+    Label: 'Foam Capacity (%) Source Link',
+    Type: 'text',
   },
   {
     ID: 'water_holding_capacity',
@@ -138,10 +270,22 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'decimalNegativePositive',
   },
   {
+    ID: 'water_holding_capacitySourceLink',
+    DbName: 'water_holding_capacity-sourceLink',
+    Label: 'Water Holding Capacity (%) Source Link',
+    Type: 'text',
+  },
+  {
     ID: 'oil_holding_capacity',
     DbName: 'oil_holding_capacity',
     Label: 'Oil Holding Capacity (%)',
     Type: 'decimalNegativePositive',
+  },
+  {
+    ID: 'oil_holding_capacitySourceLink',
+    DbName: 'oil_holding_capacity-sourceLink',
+    Label: 'Oil Holding Capacity (%) Source Link',
+    Type: 'text',
   },
   {
     ID: 'swelling_capacity',
@@ -150,10 +294,22 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'number',
   },
   {
+    ID: 'swelling_capacitySourceLink',
+    DbName: 'swelling_capacity-sourceLink',
+    Label: 'Swelling Capacity(%) Source Link',
+    Type: 'text',
+  },
+  {
     ID: 'titrable_acidity',
     DbName: 'titrable_acidity',
     Label: 'Titratable Acidity(%)',
     Type: 'number',
+  },
+  {
+    ID: 'titrable_aciditySourceLink',
+    DbName: 'titrable_acidity-sourceLink',
+    Label: 'Titratable Acidity(%) Source Link',
+    Type: 'text',
   },
   {
     ID: 'chelating_activity',
@@ -162,10 +318,22 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'number',
   },
   {
+    ID: 'chelating_activitySourceLink',
+    DbName: 'chelating_activity-sourceLink',
+    Label: 'Chelating Activity(%) Source Link',
+    Type: 'text',
+  },
+  {
     ID: 'relative_sweetness',
     DbName: 'relative_sweetness',
     Label: 'Relative sweetness',
     Type: 'number',
+  },
+  {
+    ID: 'relative_sweetnessSourceLink',
+    DbName: 'relative_sweetness-sourceLink',
+    Label: 'Relative sweetness Source Link',
+    Type: 'text',
   },
   {
     ID: 'glycemic_index',
@@ -174,10 +342,22 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'number',
   },
   {
+    ID: 'glycemic_indexSourceLink',
+    DbName: 'glycemic_index-sourceLink',
+    Label: 'Glycemic Index Source Link',
+    Type: 'text',
+  },
+  {
     ID: 'zeta_potential',
     DbName: 'zeta_potential',
     Label: 'Zeta Potential',
     Type: 'decimal',
+  },
+  {
+    ID: 'zeta_potentialSourceLink',
+    DbName: 'zeta_potential-sourceLink',
+    Label: 'Zeta Potential Source Link',
+    Type: 'text',
   },
   {
     ID: 'least_gelation_concentration',
@@ -186,16 +366,46 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Type: 'textarea',
   },
   {
+    ID: 'least_gelation_concentrationSourceLink',
+    DbName: 'least_gelation_concentration-sourceLink',
+    Label: 'Least Gelation Concentration (%) Source Link',
+    Type: 'text',
+  },
+  {
     ID: 'hlb',
     DbName: 'hlb',
     Label: 'HLB',
     Type: 'textarea',
   },
   {
+    ID: 'hlbSourceLink',
+    DbName: 'hlb-sourceLink',
+    Label: 'HLB Source Link',
+    Type: 'text',
+  },
+  {
+    ID: 'waterActivity',
+    DbName: 'water_activity',
+    Label: 'Water Activity (%)',
+    Type: 'decimalNegativePositive',
+  },
+  {
+    ID: 'waterActivitySourceLink',
+    DbName: 'water_activity-sourceLink',
+    Label: 'Water Activity (%) Source Link',
+    Type: 'text',
+  },
+  {
     ID: 'others',
     DbName: 'others',
     Label: 'Others',
     Type: 'textarea',
+  },
+  {
+    ID: 'othersSourceLink',
+    DbName: 'others-sourceLink',
+    Label: 'Others Source Link',
+    Type: 'text',
   },
 ];
 export const ORGANOLETIC_SENSORY_PROPERTIES = [

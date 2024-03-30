@@ -144,6 +144,25 @@ const PlantPropertiesForm = ({
                   readOnly={readOnly}
                 ></textarea>
               )}
+              {Type === 'text' && (
+                <span>
+                  <input
+                    type="text"
+                    key={ID}
+                    name={DbName}
+                    value={tabPropsValues[ID] || ''}
+                    onChange={(e) => handleChange(e, ID, Type)}
+                    onBlur={() => handleBlur(ID, DbName)}
+                    readOnly={readOnly}
+                  ></input>
+                  {activeTabPropId === ID && !isFieldValidate && (
+                    <p className="number-error-msz">
+                      {Label}
+                      {PROP_MSG.TEXT}
+                    </p>
+                  )}
+                </span>
+              )}
               {(Type === 'number' ||
                 Type === 'decimalNegativePositive' ||
                 Type === 'range' ||
