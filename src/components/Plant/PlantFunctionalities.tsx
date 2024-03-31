@@ -52,6 +52,9 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
 
   const [functionalityError, setFunctionalityError] = useState(false);
   const [plantPartError, setPlantPartError] = useState(false);
+  const [bioActiveCompoundsError, setBioActiveCompoundsError] = useState(false);
+  const [sourceLinkError, setSourceLinkError] = useState(false);
+  const [explanationError, setExplanationPartError] = useState(false);      
   const [isFunctionalityButton, setFunctionalityButton] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
 
@@ -66,6 +69,9 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
     setFunctionalityFormData({});
     setPlantFunctionlityId(0);
     setFunctionalityError(false);
+    setBioActiveCompoundsError(false);
+    setSourceLinkError(false);
+    setExplanationPartError(false);
     setPlantPartError(false);
     setFunctionalityButton(false);
     setShowConfirmModel(false);
@@ -77,6 +83,9 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
     setShowAddFunctionality(true);
     setFunctionalityFormData(getEditFuncFormData(rowItem.data));
     setFunctionalityError(false);
+    setBioActiveCompoundsError(false);
+    setSourceLinkError(false);
+    setExplanationPartError(false);
     setPlantPartError(false);
     setValueChange(false);
     functionalityRef.current !== null &&
@@ -101,6 +110,9 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
   const handleFormChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
+    setBioActiveCompoundsError(!functionalityFormData || !functionalityFormData.bioActiveCompounds);
+    setSourceLinkError(!functionalityFormData || !functionalityFormData.sourceLink);
+    setExplanationPartError(!functionalityFormData || !functionalityFormData.explanation);
     setFunctionalityFormData({
       ...functionalityFormData,
       [event.currentTarget.name]: event.currentTarget.value,
@@ -127,10 +139,11 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
       !functionalityFormData ||
       !functionalityFormData.plantPart ||
       PLANT_PART_EXCLUDE_IDS.includes(functionalityFormData.plantPart);
-
     setFunctionalityError(updatedPlantFunctionalityStatus);
     setPlantPartError(updatedPlantPartStatus);
-
+    setBioActiveCompoundsError(!functionalityFormData || !functionalityFormData.bioActiveCompounds);
+    setSourceLinkError(!functionalityFormData || !functionalityFormData.sourceLink);
+    setExplanationPartError(!functionalityFormData || !functionalityFormData.explanation);
     if (!updatedPlantFunctionalityStatus && !updatedPlantPartStatus) {
       setFunctionalityButton(true);
       plantFunctionlityId ? updateFunctionality() : savePlantFunctionality();
@@ -148,6 +161,9 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
           handleToggle();
           setFunctionalityError(false);
           setPlantPartError(false);
+          setBioActiveCompoundsError(false);
+          setSourceLinkError(false);
+          setExplanationPartError(false);
         }
       )
     );
@@ -159,6 +175,9 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
         handleToggle();
         setFunctionalityError(false);
         setPlantPartError(false);
+        setBioActiveCompoundsError(false);
+        setSourceLinkError(false);
+        setExplanationPartError(false);
       })
     );
   };
@@ -217,7 +236,7 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
                       >
                         Bio Active
                         <br />
-                        Compounds
+                        Compounds *
                       </label>
                       <strong>
                         <textarea
@@ -227,6 +246,7 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
                           }
                           onChange={handleFormChange}
                         ></textarea>
+                        {bioActiveCompoundsError && (<p className="error-msz">{PLANT_MSG.ENTER_BIO_ACTIVE_COMPOUNDS} </p>)}
                       </strong>
                     </li>
                     <li>
@@ -245,13 +265,14 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
                       </strong>
                     </li>
                     <li className="topAlign">
-                      <label htmlFor="sourceLink">Source link</label>
+                      <label htmlFor="sourceLink">Source link *</label>
                       <strong>
                         <textarea
                           name="sourceLink"
                           defaultValue={functionalityFormData?.sourceLink || ''}
                           onChange={handleFormChange}
                         ></textarea>
+                        {sourceLinkError && (<p className="error-msz">{PLANT_MSG.ENTER_SOURCE_LINK} </p>)}
                       </strong>
                     </li>
                   </ul>
@@ -277,14 +298,15 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
                     </li>
 
                     <li className="topAlign">
-                      <label htmlFor="explanation">Explanation</label>
+                      <label htmlFor="explanation">Explanation *</label>
                       <strong>
                         <textarea
                           name="explanation"
                           value={functionalityFormData?.explanation || ''}
                           onChange={handleFormChange}
                         ></textarea>
-                      </strong>
+                        {explanationError && (<p className="error-msz">{PLANT_MSG.ENTER_EXPLAINATION} </p>)}
+                      </strong>                      
                     </li>
                     <li className="topAlign">
                       <label htmlFor="comment">Comment</label>

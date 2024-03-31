@@ -46,6 +46,10 @@ const PlantDetail = ({ dataID, readOnly }: PlantDetailProps) => {
     getPlantFormData(plantsData)
   );
   const [commonNameError, setCommonNameError] = useState('');
+  const [scientificNameError, setScientificNameError] = useState('');
+  const [familyError, setFamilyError] = useState('');
+  const [edibleUseError, setEdibleUseError] = useState('');
+  const [ediblePartsError, setEdiblePartsError] = useState('');
   const [changeField, setChangeField] = useState('');
   const [valueChange, setValueChange] = useState(false);
 
@@ -58,6 +62,10 @@ const PlantDetail = ({ dataID, readOnly }: PlantDetailProps) => {
     oldValue: string | undefined
   ) => {
     event.target.name === 'commonName' && validateFormField(event);
+    event.target.name === 'scientificName' && validateFormField(event);
+    event.target.name === 'family' && validateFormField(event);
+    event.target.name === 'edibleUse' && validateFormField(event);
+    event.target.name === 'edibleParts' && validateFormField(event);
     if (oldValue != event.currentTarget.value) {
       setValueChange(true);
       setPlantsFormData({
@@ -71,12 +79,25 @@ const PlantDetail = ({ dataID, readOnly }: PlantDetailProps) => {
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     setCommonNameError('');
-    if (
-      event.target.name === 'commonName' &&
-      event.currentTarget.value === ''
-    ) {
+    setScientificNameError('');
+    setFamilyError('');
+    setEdibleUseError('');
+    setEdiblePartsError('');
+    if ( event.target.name === 'commonName' && event.currentTarget.value === '' ) {
       setCommonNameError(PLANT_MSG.ENTER_COMMAN_NAME);
     }
+    if ( event.target.name === 'scientificName' && event.currentTarget.value === '' ) {
+      setScientificNameError(PLANT_MSG.ENTER_SCIENTIFIC_NAME);
+    }
+    if ( event.target.name === 'family' && event.currentTarget.value === '' ) {
+      setFamilyError(PLANT_MSG.ENTER_FAMILY_NAME);
+    }
+    if ( event.target.name === 'edibleUse' && event.currentTarget.value === '' ) {
+      setEdibleUseError(PLANT_MSG.ENTER_EDIBLE_PARTS);
+    }
+    if ( event.target.name === 'edibleParts' && event.currentTarget.value === '' ) {
+      setEdiblePartsError(PLANT_MSG.ENTER_EDIBLE_USES);
+    }                
   };
 
   //Function to upload plant images
@@ -136,7 +157,7 @@ const PlantDetail = ({ dataID, readOnly }: PlantDetailProps) => {
   ) => {
     if (valueChange) {
       setChangeField(event.target.name);
-      if (commonNameError === '') {
+      if (commonNameError === '' && scientificNameError === '' && familyError === '' && edibleUseError === '' && ediblePartsError === '') {
         dispatch(savePlantData(plantsFormData, plantId));
         setValueChange(false);
       }
@@ -254,9 +275,10 @@ const PlantDetail = ({ dataID, readOnly }: PlantDetailProps) => {
                   )}
               </li>
               <li>
-                <label htmlFor="scientificName">Scientific name</label>
+                <label htmlFor="scientificName">Scientific name *</label>
                 <span>
                   <input
+                  className={scientificNameError ? 'error-Danger' : ''}
                     type="text"
                     name="scientificName"
                     value={plantsFormData.scientificName || ''}
@@ -266,6 +288,9 @@ const PlantDetail = ({ dataID, readOnly }: PlantDetailProps) => {
                     onBlur={handleBlur}
                     readOnly={readOnly}
                   />
+                  {scientificNameError != '' && (
+                    <p className="error-msz">{scientificNameError}</p>
+                  )}
                 </span>
                 {progressStatus === SERVICE_STATUS.INPROGRESS &&
                   changeField === 'scientificName' && (
@@ -286,9 +311,10 @@ const PlantDetail = ({ dataID, readOnly }: PlantDetailProps) => {
                   )}
               </li>
               <li>
-                <label htmlFor="family">Family</label>
+                <label htmlFor="family">Family *</label>
                 <span>
                   <input
+                  className={familyError ? 'error-Danger' : ''}
                     type="text"
                     name="family"
                     value={plantsFormData.family || ''}
@@ -296,6 +322,9 @@ const PlantDetail = ({ dataID, readOnly }: PlantDetailProps) => {
                     onBlur={handleBlur}
                     readOnly={readOnly}
                   />
+                  {familyError != '' && (
+                    <p className="error-msz">{familyError}</p>
+                  )}
                 </span>
                 {progressStatus === SERVICE_STATUS.INPROGRESS &&
                   changeField === 'family' && (
@@ -318,9 +347,10 @@ const PlantDetail = ({ dataID, readOnly }: PlantDetailProps) => {
             </ul>
             <ul className="plantsSection colBig">
               <li>
-                <label htmlFor="edibleUse">Edible uses</label>
+                <label htmlFor="edibleUse">Edible uses *</label>
                 <span>
                   <input
+                  className={edibleUseError ? 'error-Danger' : ''}
                     type="text"
                     name="edibleUse"
                     value={plantsFormData.edibleUse || ''}
@@ -330,6 +360,9 @@ const PlantDetail = ({ dataID, readOnly }: PlantDetailProps) => {
                     onBlur={handleBlur}
                     readOnly={readOnly}
                   />
+                  {edibleUseError != '' && (
+                    <p className="error-msz">{edibleUseError}</p>
+                  )}
                 </span>
                 {progressStatus === SERVICE_STATUS.INPROGRESS &&
                   changeField === 'edibleUse' && (
@@ -350,9 +383,10 @@ const PlantDetail = ({ dataID, readOnly }: PlantDetailProps) => {
                   )}
               </li>
               <li>
-                <label htmlFor="edibleParts">Edible parts</label>
+                <label htmlFor="edibleParts">Edible parts *</label>
                 <span>
                   <input
+                  className={ediblePartsError ? 'error-Danger' : ''}
                     type="text"
                     name="edibleParts"
                     value={plantsFormData.edibleParts || ''}
@@ -362,6 +396,9 @@ const PlantDetail = ({ dataID, readOnly }: PlantDetailProps) => {
                     onBlur={handleBlur}
                     readOnly={readOnly}
                   />
+                  {ediblePartsError != '' && (
+                    <p className="error-msz">{ediblePartsError}</p>
+                  )}
                 </span>
                 {progressStatus === SERVICE_STATUS.INPROGRESS &&
                   changeField === 'edibleParts' && (
