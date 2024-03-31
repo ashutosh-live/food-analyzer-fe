@@ -34,6 +34,10 @@ export const USER_MSG = {
 
 export const PLANT_MSG = {
   ENTER_COMMAN_NAME: 'Please enter the common name',
+  ENTER_SCIENTIFIC_NAME: 'Please enter the Scientific name',
+  ENTER_FAMILY_NAME: 'Please enter the Family name',
+  ENTER_EDIBLE_PARTS: 'Please enter the Edible parts',
+  ENTER_EDIBLE_USES: 'Please enter the Edible uses',
   MARK_COMPLETE: 'Are you sure you want to Mark Complete ?',
   MARK_REWORK_PENDING: 'Are you sure you want to Mark Rework Pending ?',
   SELECT_PART: 'Please select plant part',
@@ -41,6 +45,9 @@ export const PLANT_MSG = {
   ENTER_PREPARATION: 'Please enter preparation',
   LEAVE_UNSAVED: 'Are you sure you want to leave? Unsaved changes may be lost.',
   SELECT_FUNCTIONALITY: 'Please select functionality',
+  ENTER_BIO_ACTIVE_COMPOUNDS: 'Please enter Bio Active Compounds',
+  ENTER_SOURCE_LINK: 'Please select Source link',
+  ENTER_EXPLAINATION: 'Please select Explanation',
 };
 
 export const ADDITIVE_MSG = {
