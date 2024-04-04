@@ -108,7 +108,7 @@ const AdditiveWrapper = () => {
   const renderTab = () => {
     if (
       activeLeftMenu === 'additive-details' &&
-      isAnimalBased == 1
+      isAnimalBased == 1 && isUltraprocessed != 1
     ) {
       return (
         <TabPaneGrid
@@ -119,7 +119,7 @@ const AdditiveWrapper = () => {
       );
     } else if (
       activeLeftMenu === 'additive-details' &&
-      isUltraprocessed == 1 
+      isUltraprocessed == 1 && isAnimalBased != 1
     ) {
       return (
         <TabPaneGrid
