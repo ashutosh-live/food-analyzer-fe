@@ -364,7 +364,7 @@ const ReportsDashboard = () => {
                 <tbody>
                     <tr>
                       <td className="">Total no. of plants</td>
-                      <td className=" ">{reportGridData.dataSet.total_no_of_plants?reportGridData.dataSet.total_no_of_plants:"-"}</td>
+                      <td className=" ">{reportGridData.dataSet?.total_no_of_plants?reportGridData.dataSet?.total_no_of_plants:"-"}</td>
                     </tr>
                     <tr className=" ">
                       <td className=" ">Total no of data points across all plants</td>
