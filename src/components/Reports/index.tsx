@@ -452,6 +452,14 @@ const ReportsDashboard = () => {
                       <td className="">Total no. of animal based / UPI with replacements</td>
                       <td className=" ">{reportGridData.dataSet.total_no_of_animal_base_replacements_upi?reportGridData.dataSet.total_no_of_animal_base_replacements_upi:"-"}</td>
                     </tr>
+                    <tr className="">
+                      <td className="">Total no. of ATCC data points</td>
+                      <td className=" ">{reportGridData.dataSet.total_no_of_addgene_data?reportGridData.dataSet.total_no_of_addgene_data:"-"}</td>
+                    </tr>
+                    <tr className="">
+                      <td className="">Total no. of AddGene data points</td>
+                      <td className=" ">{reportGridData.dataSet.total_no_of_snapgene_data?reportGridData.dataSet.total_no_of_snapgene_data:"-"}</td>
+                    </tr>                                        
                   </thead>
                 </table>
             </div>
