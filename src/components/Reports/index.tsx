@@ -22,6 +22,7 @@ import DataGrid from '../DataGrid';
 
 import {
   ADDITIVE_ASSIGNMENT_STATUS_CHANGE,
+  ADDITIVE_STATUS_CHANGE,
   DAILY_FORMULATION_GRID_SETTINGS,
   DAILY_REPORT_GRID_SETTINGS,
   ENERGY_DRINK_REPORT,
@@ -34,6 +35,7 @@ import {
   RESEARCH_PENDING_TO_QUALITY_REVIEW_PENDING_GRID_SETTINGS,
   REWORK_PENDING_TO_QUALITY_REVIEW,
   REWORK_PENDING_TO_QUALITY_REVIEW_GRID_SETTINGS,
+  ADDITIVE_ASSIGNMENT_GRID_SETTINGS,
   WEEKLY_ENERGY_DRINK_GRID_SETTINGS,
   ADMIN_REPORT_GRID_SETTINGS,
 } from '../../utils/reportConstant';
@@ -122,6 +124,7 @@ const ReportsDashboard = () => {
     if (
       reportTypeFilters.reportType &&
       reportTypeFilters.reportType != ADDITIVE_ASSIGNMENT_STATUS_CHANGE &&
+      reportTypeFilters.reportType != ADDITIVE_STATUS_CHANGE &&
       reportTypeFilters.startDate &&
       reportTypeFilters.endDate
     ) {
@@ -132,7 +135,7 @@ const ReportsDashboard = () => {
       })();
     } else if (
       reportTypeFilters.reportType &&
-      reportTypeFilters.reportType === ADDITIVE_ASSIGNMENT_STATUS_CHANGE &&
+      (reportTypeFilters.reportType === ADDITIVE_ASSIGNMENT_STATUS_CHANGE || reportTypeFilters.reportType === ADDITIVE_STATUS_CHANGE) &&
       reportTypeFilters.startDate &&
       reportTypeFilters.endDate &&
       reportTypeFilters.fromResearchStage &&
@@ -242,8 +245,7 @@ const ReportsDashboard = () => {
             </ul>
           </div>
           <div className="report-filter-list">
-            {reportTypeFilters.reportType ===
-              ADDITIVE_ASSIGNMENT_STATUS_CHANGE && (
+            {(reportTypeFilters.reportType === ADDITIVE_ASSIGNMENT_STATUS_CHANGE || reportTypeFilters.reportType === ADDITIVE_STATUS_CHANGE) && (
               <>
                 <ul className="filterType">
                   <li>
@@ -512,6 +514,21 @@ const ReportsDashboard = () => {
               onRowClick={handleRowClick}
             />
           )}
+          {reportGridData &&
+          (reportGridData.reportSlug == ADDITIVE_STATUS_CHANGE) && (
+            <DataGrid
+              dataGridSettings={{
+                ...ADDITIVE_ASSIGNMENT_GRID_SETTINGS,
+                limit: reportGridData.totalResultCount,
+                showResult: false,
+              }}
+              gridData={{
+                ...reportGridData,
+                totalResultCount: reportGridData.totalResultCount,
+              }}
+              onRowClick={handleRowClick}
+            />
+          )}          
         {reportGridData &&
           reportGridData.reportSlug == QUALITY_REVIEW_TO_REWORK_PENDING && (
             <DataGrid
