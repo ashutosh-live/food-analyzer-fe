@@ -86,9 +86,9 @@ const AnimalBasedAdditivesDashboard = () => {
     useAppSelector(
       (state) => state.dataGrid[ANIMAL_BASED_GRID_SETTINGS.dataGridID]
     ) || {};
-  const stagesLookUp = useAppSelector((state) => state.additive.stagesLookUp);
+  const stagesLookUp = useAppSelector((state) => state.animalBased.stagesLookUp);
   const assignedToLookUp = useAppSelector(
-    (state) => state.additive.assignedToLookUp
+    (state) => state.animalBased.assignedToLookUp
   );
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
