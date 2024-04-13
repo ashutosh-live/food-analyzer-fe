@@ -15,9 +15,11 @@ import {
   getPlantFunctionalities,
   savePlantFuncationlity,
   updatePlantFuncationlity,
+  uploadFunctionalitySheet
 } from '../../slices/plantDetail';
 import ConfirmModal from '../ConfirmModal';
 import { PLANT_MSG } from '../../utils/messages';
+import { hideOverlay, showOverlay } from '../../slices/Overlay';
 
 interface FunctionlitiesProp {
   plantId: number;
@@ -181,7 +183,19 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
       })
     );
   };
-
+  //Function to upload sample sheet
+  const uploadFile = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const formdata = new FormData();
+    [...event.currentTarget.files].forEach((file) => {
+      //add default on first image upload
+      formdata.append('document', file, `${file.name}`);
+    });
+    (async () => {
+      dispatch(showOverlay());
+      await dispatch(uploadFunctionalitySheet(+plantFunctionlityId, formdata));
+      dispatch(hideOverlay());
+    })();
+  };
   return (
     <>
       <div ref={functionalityRef} className="row">
@@ -318,6 +332,32 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
                         ></textarea>
                       </strong>
                     </li>
+        {plantFunctionlityId && (
+                    <li>
+                      <label htmlFor="sampleSheet" aria-hidden>
+                        Sample Sheet - ( Click To upload )
+                      </label>
+                      <strong className="download-btn">
+                        <input
+                          type="file"
+                          id="sampleSheet"
+                          onChange={uploadFile}
+                          accept="application/pdf"
+                        />
+                      </strong>
+                      <Link className="upload-item" to="#" >
+                      <span>
+                            <ImageLoader
+                              className="imgFirst img-fluid"
+                              name="download-icon.png"
+                            />
+                            <ImageLoader
+                              className="imghover img-fluid"
+                              name="download-icon-hover.png"
+                            />
+                          </span>
+                          </Link>
+          </li>)}
                   </ul>
                 </div>
                 <ul className="action-btn">
