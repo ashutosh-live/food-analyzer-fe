@@ -20,6 +20,7 @@ import {
 import ConfirmModal from '../ConfirmModal';
 import { PLANT_MSG } from '../../utils/messages';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
+import FileSaver from 'file-saver';
 
 interface FunctionlitiesProp {
   plantId: number;
@@ -170,6 +171,9 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
       )
     );
   };
+  const saveFile = () => {
+    FileSaver.saveAs(functionalityFormData.functionality_sheet_path, functionalityFormData.functionality_sheet);
+  };  
   const savePlantFunctionality = () => {
     dispatch(
       savePlantFuncationlity(functionalityFormData, plantId, () => {
@@ -345,7 +349,9 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
                           accept="application/pdf"
                         />
                       </strong>
-                      <Link className="upload-item" to="#" >
+                      {functionalityFormData?.functionality_sheet && functionalityFormData?.functionality_sheet_path && (
+                      <Link className="upload-item" to="#"  onClick={saveFile}>
+                        {functionalityFormData?.functionality_sheet}
                       <span>
                             <ImageLoader
                               className="imgFirst img-fluid"
@@ -357,6 +363,7 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
                             />
                           </span>
                           </Link>
+                      )}  
           </li>)}
                   </ul>
                 </div>
