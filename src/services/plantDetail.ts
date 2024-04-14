@@ -573,3 +573,22 @@ export const saveSampleSheet = (sampleSheet: FormData, labSampleId: number) =>
         message: error,
       };
     });
+
+    export const saveFunctionalitySheet = (sampleSheet: FormData, functionalityId: number) =>
+    fetcher(`/plants/save-functionality-sheet/${functionalityId}`, {
+      method: 'POST',
+      headers: {},
+      body: sampleSheet,
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        return data;
+      })
+      .catch((error) => {
+        console.error('Error:', error);
+        return {
+          status: false,
+          data: [],
+          message: error,
+        };
+      });  
