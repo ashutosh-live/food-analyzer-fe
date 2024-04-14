@@ -1093,6 +1093,21 @@ export const uploadSampleSheet =
     }
     callback && callback();
   };
+  export const uploadFunctionalitySheet =
+  (labSampleId: number, formData: FormData, callback?: VoidFunction) =>
+  async (dispatch: AppDispatch) => {
+    const response = await PlantDetailService.saveFunctionalitySheet(
+      formData,
+      labSampleId
+    );
+    if (!response.status) {
+      dispatch(uploadSampleSheetFailed(response.message));
+    } else {
+      dispatch(uploadSampleSheetSucceeded(response.data));
+      dispatch(toastNotifySucess(response.message));
+    }
+    callback && callback();
+  };  
 export const setLabSampleSheet =
   (sampleSheet: string, sampleSheetPath: string) =>
   async (dispatch: AppDispatch) => {
