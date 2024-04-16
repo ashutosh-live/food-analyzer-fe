@@ -417,7 +417,7 @@ const PlantExtract = ({ plantId, data }: PlantExtractProp) => {
                         <input
                           type="text"
                           name="sourceLink"
-                          value={data?.sourceLink.label || ''}
+                          value={data?.preparation.sourceLink || ''}
                         ></input>
                       </strong>
                     </li>
