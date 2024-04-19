@@ -338,7 +338,7 @@ export const ADMIN_REPORT_GRID_SETTINGS: GridSettings = {
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     total_no_of_lab_validated_samples: {
-      label: 'Total no on lab validated samples',
+      label: 'Total no of lab validated samples',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     total_no_of_data_points_lab_validated_sample: {
