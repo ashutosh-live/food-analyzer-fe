@@ -369,7 +369,7 @@ const ReportsDashboard = () => {
                       <td className=" ">{reportGridData.dataSet?.total_no_of_plants?reportGridData.dataSet?.total_no_of_plants:"-"}</td>
                     </tr>
                     <tr className=" ">
-                      <td className=" ">Total no of data points across all plants</td>
+                      <td className=" ">Total no. of data points across all plants</td>
                       <td className=" ">{reportGridData.dataSet.total_no_of_data_points_in_all_plants?reportGridData.dataSet.total_no_of_data_points_in_all_plants:"-"}</td>
                     </tr>
                     <tr className=" ">
@@ -377,19 +377,19 @@ const ReportsDashboard = () => {
                       <td className=" ">{reportGridData.dataSet.total_no_of_plants_with_10_basic_data_points?reportGridData.dataSet.total_no_of_plants_with_10_basic_data_points:"-"}</td>
                     </tr>
                     <tr className=" ">
-                      <td className=" ">Total no of functionality across all plants</td>
+                      <td className=" ">Total no. of unique functionality across all plants</td>
                       <td className=" ">{reportGridData.dataSet.total_no_of_functionality?reportGridData.dataSet.total_no_of_functionality:"-"}</td>
                     </tr>
                     <tr className=" ">
-                      <td className=" ">Total no of preparation across all plants</td>
+                      <td className=" ">Total no. of preparation across all plants</td>
                       <td className=" ">{reportGridData.dataSet.total_no_of_preparation?reportGridData.dataSet.total_no_of_preparation:"-"}</td>
                     </tr>
                     <tr className=" ">
-                      <td className=" ">Total no of lab validated samples</td>
+                      <td className=" ">Total no. of lab validated samples</td>
                       <td className=" ">{reportGridData.dataSet.total_no_of_lab_validated_samples?reportGridData.dataSet.total_no_of_lab_validated_samples:"-"}</td>
                     </tr>
                     <tr className=" ">
-                      <td className=" ">Total no of data points under lab-validated samples</td>
+                      <td className=" ">Total no. of data points under lab-validated samples</td>
                       <td className=" ">{reportGridData.dataSet.total_no_of_data_points_lab_validated_sample?reportGridData.dataSet.total_no_of_data_points_lab_validated_sample:"-"}</td>
                     </tr>
 
@@ -405,11 +405,11 @@ const ReportsDashboard = () => {
                       <td className=" ">{reportGridData.dataSet.total_no_of_additives?reportGridData.dataSet.total_no_of_additives:"-"}</td>
                     </tr>
                     <tr className="">
-                      <td className=" ">Total no of data points across all additive</td>
+                      <td className=" ">Total no. of data points across all additive</td>
                       <td className=" ">{reportGridData.dataSet.total_no_of_data_points_in_all_additives?reportGridData.dataSet.total_no_of_data_points_in_all_additives:"-"}</td>
                     </tr>
                     <tr className="">
-                      <td className=" ">Total no of replacement mapped across all additives</td>
+                      <td className=" ">Total no. of replacement mapped across all additives</td>
                       <td className=" ">{reportGridData.dataSet.total_no_of_replacement?reportGridData.dataSet.total_no_of_replacement:"-"}</td>
                     </tr>
                   </thead>
@@ -428,42 +428,112 @@ const ReportsDashboard = () => {
                       <td className=" ">{reportGridData.dataSet.total_no_of_formulations?reportGridData.dataSet.total_no_of_formulations:"-"}</td>
                     </tr>
                     <tr className="">
-                      <td className="">Total. no. of linked ingredients</td>
+                      <td className="">Total. no. of lab validated ingredients linked to formulations</td>
                       <td className=" ">{reportGridData.dataSet.total_no_of_ingredients?reportGridData.dataSet.total_no_of_ingredients:"-"}</td>
                     </tr>
                     <tr className="">
-                      <td className=" ">Total no. of replacements</td>
+                      <td className=" ">Total no. of replacements used in formulations</td>
                       <td className=" ">{reportGridData.dataSet.total_no_of_product_replacements?reportGridData.dataSet.total_no_of_product_replacements:"-"}</td>
                     </tr>
                   </thead>
                 </table>  
               <div className="subHeading">
-                <h2>UPI Data Points</h2>
+                <h2>Ultraprocessed Ingredients Data Points</h2>
               </div>
               <table className="table table-formating">
                 <thead>
                     <tr>
-                      <td className="">Total no. of animal based / UPI</td>
-                      <td className=" ">{reportGridData.dataSet.total_no_of_animal_base_upi?reportGridData.dataSet.total_no_of_animal_base_upi:"-"}</td>
+                      <td className="">Total no. of ultraprocessed ingredients</td>
+                      <td className=" ">{//reportGridData.dataSet.total_no_of_animal_base_upi?reportGridData.dataSet.total_no_of_animal_base_upi:"-"
+                      }</td>
                     </tr>
                     <tr className="">
-                      <td className="">Total no of data points across all animal based / UPI</td>
-                      <td className=" ">{reportGridData.dataSet.total_no_of_data_points_animal_base_upi?reportGridData.dataSet.total_no_of_data_points_animal_base_upi:"-"}</td>
+                      <td className="">Total no of data points across all ultraprocessed ingredients</td>
+                      <td className=" ">{//reportGridData.dataSet.total_no_of_data_points_animal_base_upi?reportGridData.dataSet.total_no_of_data_points_animal_base_upi:"-"
+                      }</td>
                     </tr>
                     <tr className="">
-                      <td className="">Total no. of animal based / UPI with replacements</td>
-                      <td className=" ">{reportGridData.dataSet.total_no_of_animal_base_replacements_upi?reportGridData.dataSet.total_no_of_animal_base_replacements_upi:"-"}</td>
+                      <td className="">Total no. of ultraprocessed ingredients with replacements</td>
+                      <td className=" ">{//reportGridData.dataSet.total_no_of_animal_base_replacements_upi?reportGridData.dataSet.total_no_of_animal_base_replacements_upi:"-"
+                      }</td>
                     </tr>
-                    <tr className="">
-                      <td className="">Total no. of ATCC data points</td>
-                      <td className=" ">{reportGridData.dataSet.total_no_of_addgene_data?reportGridData.dataSet.total_no_of_addgene_data:"-"}</td>
-                    </tr>
-                    <tr className="">
-                      <td className="">Total no. of AddGene data points</td>
-                      <td className=" ">{reportGridData.dataSet.total_no_of_addgene_data?reportGridData.dataSet.total_no_of_addgene_data:"-"}</td>
-                    </tr>                                        
+                                  
                   </thead>
                 </table>
+                <div className="subHeading">
+                <h2>Animal based Ingredients Data Points</h2>
+              </div>
+              <table className="table table-formating">
+                <thead>
+                   <tr className="">
+                      <td className="">Total no. of animal based ingredients</td>
+                      <td className=" ">{//reportGridData.dataSet.total_no_of_addgene_data?reportGridData.dataSet.total_no_of_addgene_data:"-"
+                      }</td>
+                    </tr>
+                    <tr className="">
+                      <td className="">Total no of data points across all animal based ingredients</td>
+                      <td className=" ">{//reportGridData.dataSet.total_no_of_addgene_data?reportGridData.dataSet.total_no_of_addgene_data:"-"
+                      }</td>
+                    </tr>  
+                    <tr className="">
+                      <td className="">Total no. of animal based ingredients with replacements</td>
+                      <td className=" ">{//reportGridData.dataSet.total_no_of_addgene_data?reportGridData.dataSet.total_no_of_addgene_data:"-"
+                      }</td>
+                    </tr>   
+                    </thead>
+                </table> 
+              <div className="subHeading">
+                <h2>Gene and Protein Data Points</h2>
+                <table className="table table-formating">
+                <thead>
+                   <tr className="">
+                      <td className="">Total number of nucleic acid sequences (Genes)</td>
+                      <td className=" ">{//reportGridData.dataSet.total_no_of_addgene_data?reportGridData.dataSet.total_no_of_addgene_data:"-"
+                      }</td>
+                    </tr>
+                    <tr className="">
+                      <td className="">Total number of amino acid sequences (Proteins)</td>
+                      <td className=" ">{//reportGridData.dataSet.total_no_of_addgene_data?reportGridData.dataSet.total_no_of_addgene_data:"-"
+                      }</td>
+                    </tr>  
+                    </thead>
+                </table>                     
+              </div>
+
+              <div className="subHeading">
+                <h2>Microbial Strains Data Points</h2>
+              </div>
+              <table className="table table-formating">
+                <thead>
+                   <tr className="">
+                      <td className="">Total no. of microbial strains</td>
+                      <td className=" ">{//reportGridData.dataSet.total_no_of_addgene_data?reportGridData.dataSet.total_no_of_addgene_data:"-"
+                      }</td>
+                    </tr>
+                    <tr className="">
+                      <td className="">Total no. of data points across all microbial strains</td>
+                      <td className=" ">{//reportGridData.dataSet.total_no_of_addgene_data?reportGridData.dataSet.total_no_of_addgene_data:"-"
+                      }</td>
+                    </tr>  
+                    </thead>
+                </table>     
+              <div className="subHeading">
+                <h2>Microbial Strains Data Points</h2>
+              </div>
+              <table className="table table-formating">
+                <thead>
+                   <tr className="">
+                      <td className="">Total no. of Vectors</td>
+                      <td className=" ">{//reportGridData.dataSet.total_no_of_addgene_data?reportGridData.dataSet.total_no_of_addgene_data:"-"
+                      }</td>
+                    </tr>
+                    <tr className="">
+                      <td className="">Total no. of data points across all vectors</td>
+                      <td className=" ">{//reportGridData.dataSet.total_no_of_addgene_data?reportGridData.dataSet.total_no_of_addgene_data:"-"
+                      }</td>
+                    </tr>  
+                    </thead>
+                </table>                   
             </div>
             
             
