@@ -1,7 +1,7 @@
 import { fetcherPython } from '.';
 
 export const getGeneIds = (geneId: number | string) =>
-  fetcherPython(`?term=${geneId}`, {
+  fetcherPython(`gene?term=${geneId}`, {
     method: 'GET',
   })
     .then((response) => response.json())

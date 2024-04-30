@@ -5,12 +5,24 @@ export const GENE_IDS_GRID_SETTINGS: GridSettings = {
   dataGridClass: 'gene-data-grid',
   limit: 5000000,
   gridHeaderMap: {
-    geneId: {
+    id: {
       label: 'Gene Ids',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    description: {
+      label: 'Description',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    location: {
+      label: 'Location',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    aliases: {
+      label: 'Aliases',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },            
   },
-  headerKeyList: ['geneId'],
+  headerKeyList: ['id','description','location','aliases'],
 };
 
 export type GeneDetails =
