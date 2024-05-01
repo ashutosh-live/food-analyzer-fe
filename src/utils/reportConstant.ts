@@ -322,7 +322,7 @@ export const ADMIN_REPORT_GRID_SETTINGS: GridSettings = {
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     total_no_of_data_points_in_all_plants: {
-      label: 'Total no of data points across all plants',
+      label: 'Total no. of data points across all plants',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     total_no_of_plants_with_10_basic_data_points: {
@@ -330,19 +330,19 @@ export const ADMIN_REPORT_GRID_SETTINGS: GridSettings = {
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     total_no_of_functionality: {
-      label: 'Total no of functionality across all plants',
+      label: 'Total no. of unique functionality across all plants',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     total_no_of_preparation: {
-      label: 'Total no of preparation across all plants',
+      label: 'Total no. of preparation across all plants',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     total_no_of_lab_validated_samples: {
-      label: 'Total no of lab validated samples',
+      label: 'Total. no. of lab validated ingredients linked to formulations',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     total_no_of_data_points_lab_validated_sample: {
-      label: 'Total no of data points under lab-validated samples',
+      label: 'Total no. of data points under lab-validated samples',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     total_no_of_additives: {
@@ -350,11 +350,11 @@ export const ADMIN_REPORT_GRID_SETTINGS: GridSettings = {
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     total_no_of_data_points_in_all_additives: {
-      label: 'Total no of data points across all additive',
+      label: 'Total no. of data points across all additive',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     total_no_of_replacement: {
-      label: 'Total no of replacement mapped across all additives',
+      label: 'Total no. of replacement mapped across all additives',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     created_at: {

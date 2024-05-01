@@ -118,19 +118,7 @@ export const getGeneIdsData =
     tempData.totalResultCount = response.data.count;
     tempData.rowList = [];
     if (response.status && response.data && response.data) {
-      response.data.count > 0 &&
-        response.data.rows.forEach(async (geneId: number) => {
-          const data: { [k: string]: any } = {};
-          data.geneId = {
-            label: geneId.toString(),
-            value: geneId,
-          };
-
-          tempData.rowList.push({
-            id: geneId,
-            data: data,
-          });
-        });
+      tempData.rowList = response.data.rows;        
       dispatch(geneIdsGridDataSucceeded(tempData));
     } else {
       dispatch(geneIdsGridDataFailed(response.error));
