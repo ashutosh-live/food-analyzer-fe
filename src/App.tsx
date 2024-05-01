@@ -22,6 +22,7 @@ import ImportedData from './components/ImportedData';
 import Internet from './components/Internet';
 import ReportsDashboard from './components/Reports';
 import GeneDashboard from './components/Gene';
+import ProteinDashboard from './components/Protein';
 import AdditiveAssignmentDashboard from './components/Additive/AdditiveAssignmentDashboard';
 
 const App = () => (
@@ -63,6 +64,7 @@ const App = () => (
         />
         <Route path="/reports" element={<ReportsDashboard />} />
         <Route path="/gene" element={<GeneDashboard />} />
+        <Route path="/protein" element={<ProteinDashboard />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/change-password" element={<ChangeProfilePassword />} />
         <Route path="/internet" element={<Internet />} />
