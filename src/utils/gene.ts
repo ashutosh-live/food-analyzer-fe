@@ -6,7 +6,7 @@ export const GENE_IDS_GRID_SETTINGS: GridSettings = {
   limit: 5000000,
   gridHeaderMap: {
     id: {
-      label: 'Gene Ids',
+      label: 'Gene Id',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     description: {
@@ -24,7 +24,30 @@ export const GENE_IDS_GRID_SETTINGS: GridSettings = {
   },
   headerKeyList: ['id','description','location','aliases'],
 };
-
+export const PROTEIN_IDS_GRID_SETTINGS: GridSettings = {
+  dataGridID: 'gene-data-grid',
+  dataGridClass: 'gene-data-grid',
+  limit: 50000,
+  gridHeaderMap: {
+    id: {
+      label: 'Protien Id',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    title: {
+      label: 'Title',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    gi: {
+      label: 'GI',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },
+    accessionVersion: {
+      label: 'Accession',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },            
+  },
+  headerKeyList: ['id','title','gi','accessionVersion'],
+};
 export type GeneDetails =
   | {
       geneCommonName: string;

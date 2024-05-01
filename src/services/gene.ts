@@ -13,7 +13,7 @@ export const getGeneIds = (geneId: number | string) =>
         data: [],
         message: error,
       };
-    });
+    });   
 export const getGeneDetails = (geneId: number | string) =>
   fetcherPython(`gene?geneId=${geneId}`, {
     method: 'POST',

@@ -25,6 +25,7 @@ import userReducer from './slices/user';
 import supplierReducer from './slices/suppliers';
 import reportReducer from './slices/report';
 import gene from './slices/gene';
+import protein from './slices/protein';
 import animalBasedReducer from './slices/animalBased';
 import ultraProcessedReducer from './slices/ultraProcessed';
 import additiveAssignmentReducer from './slices/additiveAssignment';
@@ -49,6 +50,7 @@ const appReducer = combineReducers({
   suppliers: supplierReducer,
   report: reportReducer,
   gene: gene,
+  protein:protein,
   animalBased: animalBasedReducer,
   ultraProcessed: ultraProcessedReducer,
   additiveAssignment: additiveAssignmentReducer,

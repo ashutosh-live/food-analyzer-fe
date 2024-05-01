@@ -128,6 +128,22 @@ export type GeneGridRow = {
     location: string;
     aliases: string;
   };
+  export type ProteinGridData =
+  |{
+      page: number;
+      totalResultCount: number;
+      rowList: ProteinGridRow[];
+      reportSlug?: string;
+      startDate?: number;
+      endDate?: number;
+    }
+    | Record<string, never>;;  
+  export type ProteinGridRow = {
+    id: string;
+    gi: string;
+    accessionVersion: string;
+    title: string;
+  };  
 export type ImageData = {
   imageId: number;
   default: number;

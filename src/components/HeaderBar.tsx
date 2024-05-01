@@ -107,7 +107,17 @@ const HeaderBar = () => {
                     >
                       <Link to="/Gene">Gene</Link>
                     </li>
+                    
                   )}
+                  {checkPermission(GENE_ROUTE_PERMISSION, authRoles) && (
+                    <li
+                      className={`list-item ${
+                        location.pathname.includes('/Protein') ? 'active' : ''
+                      }`}
+                    >
+                      <Link to="/Protein">Protein</Link>
+                    </li>
+                  )}                  
                 </ul>
               </div>
             </div>
