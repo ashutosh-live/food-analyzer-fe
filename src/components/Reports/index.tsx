@@ -366,7 +366,11 @@ const ReportsDashboard = () => {
                 <tbody>
                     <tr>
                       <td className="">Total no. of plants</td>
-                      <td className=" ">{reportGridData.dataSet?.total_no_of_plants?reportGridData.dataSet?.total_no_of_plants:"-"}</td>
+                      <td className=" ">
+                      <Link to="/plants" >
+                        {reportGridData.dataSet?.total_no_of_plants?reportGridData.dataSet?.total_no_of_plants:"-"}
+                        </Link>
+                      </td>
                     </tr>
                     <tr className=" ">
                       <td className=" ">Total no. of data points across all plants</td>
@@ -401,8 +405,8 @@ const ReportsDashboard = () => {
               <table className="table table-formating">
                 <thead>
                     <tr>
-                      <td className="">Total no. of additives</td>
-                      <td className=" ">{reportGridData.dataSet.total_no_of_additives?reportGridData.dataSet.total_no_of_additives:"-"}</td>
+                      <td className="">Total no. of additives </td>
+                      <td className=" "><Link to="/additives" >{reportGridData.dataSet.total_no_of_additives?reportGridData.dataSet.total_no_of_additives:"-"}</Link></td>
                     </tr>
                     <tr className="">
                       <td className=" ">Total no. of data points across all additive</td>
@@ -444,17 +448,17 @@ const ReportsDashboard = () => {
                 <thead>
                     <tr>
                       <td className="">Total no. of ultraprocessed ingredients</td>
-                      <td className=" ">{//reportGridData.dataSet.total_no_of_animal_base_upi?reportGridData.dataSet.total_no_of_animal_base_upi:"-"
-                      }</td>
+                      <td className=" "><Link to="/ultra-processed" >{reportGridData.dataSet.total_no_of_ultraprocessed_ingredients?reportGridData.dataSet.total_no_of_ultraprocessed_ingredients:"-"
+                      }</Link></td>
                     </tr>
                     <tr className="">
                       <td className="">Total no of data points across all ultraprocessed ingredients</td>
-                      <td className=" ">{//reportGridData.dataSet.total_no_of_data_points_animal_base_upi?reportGridData.dataSet.total_no_of_data_points_animal_base_upi:"-"
+                      <td className=" ">{reportGridData.dataSet.total_no_of_data_points_ultraprocessed_ingredients?reportGridData.dataSet.total_no_of_data_points_ultraprocessed_ingredients:"-"
                       }</td>
                     </tr>
                     <tr className="">
                       <td className="">Total no. of ultraprocessed ingredients with replacements</td>
-                      <td className=" ">{//reportGridData.dataSet.total_no_of_animal_base_replacements_upi?reportGridData.dataSet.total_no_of_animal_base_replacements_upi:"-"
+                      <td className=" ">{reportGridData.dataSet.total_no_of_ultraprocessed_with_replacements?reportGridData.dataSet.total_no_of_ultraprocessed_with_replacements:"-"
                       }</td>
                     </tr>
                                   
@@ -467,17 +471,17 @@ const ReportsDashboard = () => {
                 <thead>
                    <tr className="">
                       <td className="">Total no. of animal based ingredients</td>
-                      <td className=" ">{//reportGridData.dataSet.total_no_of_addgene_data?reportGridData.dataSet.total_no_of_addgene_data:"-"
-                      }</td>
+                      <td className=" "><Link to="/animal-based" >{reportGridData.dataSet.total_no_of_animal_based_ingredients?reportGridData.dataSet.total_no_of_animal_based_ingredients:"-"
+                      }</Link></td>
                     </tr>
                     <tr className="">
                       <td className="">Total no of data points across all animal based ingredients</td>
-                      <td className=" ">{//reportGridData.dataSet.total_no_of_addgene_data?reportGridData.dataSet.total_no_of_addgene_data:"-"
+                      <td className=" ">{reportGridData.dataSet.total_no_of_data_points_animal_based_ingredients?reportGridData.dataSet.total_no_of_data_points_animal_based_ingredients:"-"
                       }</td>
                     </tr>  
                     <tr className="">
                       <td className="">Total no. of animal based ingredients with replacements</td>
-                      <td className=" ">{//reportGridData.dataSet.total_no_of_addgene_data?reportGridData.dataSet.total_no_of_addgene_data:"-"
+                      <td className=" ">{reportGridData.dataSet.total_no_of_animal_based_with_replacements?reportGridData.dataSet.total_no_of_animal_based_with_replacements:"-"
                       }</td>
                     </tr>   
                     </thead>
@@ -488,13 +492,13 @@ const ReportsDashboard = () => {
                 <thead>
                    <tr className="">
                       <td className="">Total number of nucleic acid sequences (Genes)</td>
-                      <td className=" ">{//reportGridData.dataSet.total_no_of_addgene_data?reportGridData.dataSet.total_no_of_addgene_data:"-"
-                      }</td>
+                      <td className=" "><Link to="/Gene" >{reportGridData.dataSet.total_no_of_genes?reportGridData.dataSet.total_no_of_genes:"-"
+                      }</Link></td>
                     </tr>
                     <tr className="">
                       <td className="">Total number of amino acid sequences (Proteins)</td>
-                      <td className=" ">{//reportGridData.dataSet.total_no_of_addgene_data?reportGridData.dataSet.total_no_of_addgene_data:"-"
-                      }</td>
+                      <td className=" "><Link to="/Protein" >{reportGridData.dataSet.total_no_of_proteins?reportGridData.dataSet.total_no_of_proteins:"-"
+                      }</Link></td>
                     </tr>  
                     </thead>
                 </table>                     
@@ -507,29 +511,29 @@ const ReportsDashboard = () => {
                 <thead>
                    <tr className="">
                       <td className="">Total no. of microbial strains</td>
-                      <td className=" ">{//reportGridData.dataSet.total_no_of_addgene_data?reportGridData.dataSet.total_no_of_addgene_data:"-"
-                      }</td>
+                      <td className=" "><Link to="/microbial-strains" >{reportGridData.dataSet.total_no_of_atcc_data?reportGridData.dataSet.total_no_of_atcc_data:"-"
+                      }</Link></td>
                     </tr>
                     <tr className="">
                       <td className="">Total no. of data points across all microbial strains</td>
-                      <td className=" ">{//reportGridData.dataSet.total_no_of_addgene_data?reportGridData.dataSet.total_no_of_addgene_data:"-"
+                      <td className=" ">{reportGridData.dataSet.total_no_of_data_points_atcc?reportGridData.dataSet.total_no_of_data_points_atcc:"-"
                       }</td>
                     </tr>  
                     </thead>
                 </table>     
               <div className="subHeading">
-                <h2>Microbial Strains Data Points</h2>
+                <h2>Vectors Data Points</h2>
               </div>
               <table className="table table-formating">
                 <thead>
                    <tr className="">
                       <td className="">Total no. of Vectors</td>
-                      <td className=" ">{//reportGridData.dataSet.total_no_of_addgene_data?reportGridData.dataSet.total_no_of_addgene_data:"-"
-                      }</td>
+                      <td className=" "><Link to="/vector" >{reportGridData.dataSet.total_no_of_addgene_data?reportGridData.dataSet.total_no_of_addgene_data:"-"
+                      }</Link></td>
                     </tr>
                     <tr className="">
                       <td className="">Total no. of data points across all vectors</td>
-                      <td className=" ">{//reportGridData.dataSet.total_no_of_addgene_data?reportGridData.dataSet.total_no_of_addgene_data:"-"
+                      <td className=" ">{reportGridData.dataSet.total_no_of_data_points_addgene?reportGridData.dataSet.total_no_of_data_points_addgene:"-"
                       }</td>
                     </tr>  
                     </thead>
