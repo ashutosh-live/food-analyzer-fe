@@ -29,6 +29,7 @@ import protein from './slices/protein';
 import animalBasedReducer from './slices/animalBased';
 import ultraProcessedReducer from './slices/ultraProcessed';
 import additiveAssignmentReducer from './slices/additiveAssignment';
+import dashboardReducer from './slices/dashboard';
 import linkPreparationReducer from './slices/linkPreparation';
 
 const persistConfig = {
@@ -54,6 +55,7 @@ const appReducer = combineReducers({
   animalBased: animalBasedReducer,
   ultraProcessed: ultraProcessedReducer,
   additiveAssignment: additiveAssignmentReducer,
+  dashboard: dashboardReducer,
   linkPreparation: linkPreparationReducer,
 });
 
