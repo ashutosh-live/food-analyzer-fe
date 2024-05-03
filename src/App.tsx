@@ -24,6 +24,9 @@ import ReportsDashboard from './components/Reports';
 import GeneDashboard from './components/Gene';
 import ProteinDashboard from './components/Protein';
 import AdditiveAssignmentDashboard from './components/Additive/AdditiveAssignmentDashboard';
+import VectorDashboard from './components/Vector/VectorDashboard';
+import MicrobialStrainsDashboard from './components/Vector/microbialStrainsDashboard';
+
 
 const App = () => (
   <Routes>
@@ -76,6 +79,8 @@ const App = () => (
           <Route path="/plants/import" element={<ImportedData />} />
           <Route path="/additives/import" element={<ImportedData />} />
         </Route>
+        <Route path="/vector"  element={<VectorDashboard />} />
+        <Route path="/microbial-strains"  element={<MicrobialStrainsDashboard />} />
       </Route>
     </Route>
   </Routes>
