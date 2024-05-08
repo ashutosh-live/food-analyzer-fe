@@ -63,7 +63,9 @@ const VectorDashboard = () => {
     dispatch(getVectorGridData(getGridFilterSelection(dataGridSelections)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
+  const handleGridAttrChange = (val) => {
+    dispatch(getVectorGridData(getGridFilterSelection(val)));
+  };
   return (
     <>
       <section className="middle-wrapper">
@@ -84,6 +86,7 @@ const VectorDashboard = () => {
               totalResultCount: vectorGridData.totalResultCount,
               page: vectorGridData.page - 1,
             }}
+           onAttrChange={handleGridAttrChange}
           />
         </div>
       </section>
