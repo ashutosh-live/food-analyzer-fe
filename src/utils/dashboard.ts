@@ -67,22 +67,18 @@ export const VECTOR_GRID_SETTINGS: GridSettings = {
 
 export const MICROB_STRAIN_GRID_SETTINGS: GridSettings = {
   dataGridID: 'additive-assignment-dashboard-data-grid',
-  dataGridClass: 'additive-dashboard-data-grid-admin',
+  dataGridClass: 'dashboard-data-grid-admin',
   limit: LIMIT,
   filterList: [
 
   ],
   gridHeaderMap: {
     title: {
-      label: 'Title',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
-    tissue: {
-      label: 'Tissue',
+      label: 'Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     diseases: {
-      label: 'Diseases',
+      label: 'Product Format',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     deposited: {
@@ -93,10 +89,6 @@ export const MICROB_STRAIN_GRID_SETTINGS: GridSettings = {
       label: 'Type Strain',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    description: {
-      label: 'Description',
-      columnType: GRID_COLUMN_TYPE.TEXT,
-    },
     Applications: {
       label: 'Applications',
       columnType: GRID_COLUMN_TYPE.TEXT,
@@ -104,11 +96,9 @@ export const MICROB_STRAIN_GRID_SETTINGS: GridSettings = {
   },
   headerKeyList: [
     'title',
-    'tissue',
     'diseases',
     'deposited',
     'typeStrain',
-    'description',
     'Applications'
   ],
 };

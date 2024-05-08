@@ -63,7 +63,9 @@ const MicrobialStrainsDashboard = () => {
     dispatch(getMicrobialStrainsData(getGridFilterSelection(dataGridSelections)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
+  const handleGridAttrChange = (val) => {
+    dispatch(getMicrobialStrainsData(getGridFilterSelection(val)));
+  };
   return (
     <>
       <section className="middle-wrapper">
@@ -84,6 +86,7 @@ const MicrobialStrainsDashboard = () => {
               totalResultCount: microbStrainGridData.totalResultCount,
               page: microbStrainGridData.page - 1,
             }}
+          onAttrChange={handleGridAttrChange}
           />
         </div>
       </section>
