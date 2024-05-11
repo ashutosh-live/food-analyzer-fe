@@ -1,0 +1,188 @@
+import { useEffect, useState } from 'react';
+import Overlay from '../Overlay';
+import { Modal, Button } from 'react-bootstrap';
+import Select from '../Select';
+import { queryWeb } from '../../services/faraService';
+import Card from 'react-bootstrap/Card';
+import { sum } from 'lodash';
+import ImageLoader from '../ImageLoader';
+import { Link } from 'react-router-dom';
+
+const InternetResearch = () => {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuerySuffix, setSearchQuerySuffix] = useState("");
+  const [searchQuerySummaryMode, setSearchQuerySummaryMode] = useState("snippet");
+  const [summaryPrompt, setSummaryPrompt] = useState<string | undefined>(undefined);
+  const [maxResults, setMaxResults] = useState<number>(5);
+  const [showModal, setShowModal] = useState(false);
+  const [queryResult, setQueryResult] = useState<{ n_results: number, query: string, results: { title: string, snippet: string, summary: string, link: string }[] }>({ n_results: 0, query: "", results: [] });
+  const [isWaiting, setIsWaiting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+
+  useEffect(() => {
+    console.log(errorMessage);
+  }, [errorMessage])
+
+  useEffect(() => {
+    const pref = localStorage.getItem("pref") ?? null;
+    console.log(pref);
+
+    if (pref) {
+      const obj = JSON.parse(pref);
+      setSummaryPrompt(obj?.summaryPrompt);
+      setMaxResults(obj?.maxResults);
+      setSearchQuerySuffix(obj?.searchQuerySuffix);
+      setSearchQuerySummaryMode(obj?.searchQuerySummaryMode);
+    }
+
+  }, [])
+
+  const onGoClick = async () => {
+    setIsWaiting(true);
+    setErrorMessage("")
+    try {
+      let response = await queryWeb(searchQuery, "", searchQuerySuffix, maxResults, searchQuerySummaryMode, summaryPrompt);
+      if (response?.status === false) {
+        setErrorMessage("Oops! Something happened! Please try again..");
+      }
+      setQueryResult(response);
+    } catch (error) {
+      console.log(error);
+      setErrorMessage("Oops! Something happened! Please try again..");
+    } finally {
+      setIsWaiting(false);
+    }
+  }
+
+  const savePreferences = async () => {
+    localStorage.setItem("pref", JSON.stringify({ summaryPrompt, maxResults, searchQuerySuffix, searchQuerySummaryMode }))
+    setShowModal(false);
+  }
+
+  return (
+    <>
+      <div className="internet-container">
+        <div className="internet-input">
+          <input
+            type="text"
+            name="userURL"
+            placeholder='Enter your query here'
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.currentTarget.value)}
+          />
+          <button className="btn-custom" disabled={isWaiting} onClick={onGoClick}>
+            {
+              isWaiting ? '...' : "GO"
+            }
+          </button>
+          <br />
+          <div style={{ display: 'flex' }}>
+            <button className='btn-advanced-options' style={{ marginLeft: "auto" }} onClick={() => { setShowModal(true) }}>
+              Advanced Options
+            </button>
+          </div>
+          <br /><br />
+          {
+            (errorMessage == "") ? (queryResult?.results?.length > 0) &&
+              <div><h3>Search Results</h3>
+                {
+                  queryResult?.results && queryResult?.results.map((r, i) => {
+                    return (
+                      <Card key={`card${i}`} >
+                        <Card.Body>
+                          <Card.Title><Link to={r?.link}>{r?.title}</Link></Card.Title>
+                          <Card.Text>
+                            {r?.snippet} <br /><br />
+                            <h6 style={{ color: 'blueviolet' }}>[AI]: {r?.summary}</h6>
+                          </Card.Text>
+                        </Card.Body>
+                        <Card.Body>
+                          <div style={{ display: 'flex' }}>
+                            <Card.Link href={r?.link}>{r?.link}</Card.Link>
+                            {/**
+                           <button style={{ marginLeft:'auto'}} onClick={() => { }}>
+                              <ImageLoader className="eye-icon" name="eye.svg" title="Query from result from the whole page with AI" />
+                            </button>
+                           */}
+
+                          </div>
+                        </Card.Body>
+                      </Card>
+                    )
+                  })}
+              </div>
+              :
+              <center><h4 style={{ color: 'red' }}>{errorMessage}</h4></center>
+          }
+        </div>
+      </div >
+      <Modal
+        show={showModal}
+        onHide={() => { setShowModal(false) }}
+        animation={false}
+      >
+        <Modal.Header closeButton>
+          <h3>Advanced Query Options</h3>
+        </Modal.Header>
+        <Modal.Body>
+          <div className="replacementTagging-container">
+            <ul className="replacementTagging-list">
+              <li>
+                <label htmlFor="max_results">Max Results</label>
+                <input name='max_results' type='number' min={1} max={20} value={maxResults} onChange={(e: any) => { setMaxResults(Number(e.target.value)) }} />
+              </li>
+              <li>
+                <label htmlFor="query_suffix">Preferred websites</label>
+                <textarea
+                  name="prompt"
+                  value={searchQuerySuffix ?? ""}
+                  onChange={(e: any) => { setSearchQuerySuffix(e.target.value) }}
+                  placeholder={"Enter your prefered sites here.\nExample : mdpi, sciencedirect, researchgate"}
+                  rows={2}
+                />
+              </li>
+              <li>
+                <label htmlFor="summaryMode">Summarise Mode</label>
+                <Select options={[
+                  { value: 'none', label: 'None' },
+                  { value: 'snippet', label: 'Snippet' },
+                  { value: 'page_text', label: 'Page Text (Expensive and longer time)' }
+                ]}
+                  name={'summaryMode'}
+                  value={searchQuerySummaryMode}
+                  className={''}
+                  onChange={(event: any) => {
+                    setSearchQuerySummaryMode(event?.target?.value)
+                  }} />
+              </li>
+              <li>
+                <label htmlFor="prompt">Prompt to summarise the results</label>
+                <textarea
+                  name="prompt"
+                  value={summaryPrompt ?? ""}
+                  onChange={(e: any) => { setSummaryPrompt(e.target.value) }}
+                  placeholder="Write your prompt here"
+                  rows={5}
+                />
+              </li>
+            </ul>
+          </div>
+        </Modal.Body>
+        <Modal.Footer>
+          <Button bsPrefix="btn btnSmall" variant="" onClick={() => { setShowModal(false) }}>
+            Cancel
+          </Button>
+          <Button
+            bsPrefix="btn btnSmall active"
+            variant=""
+            onClick={() => { savePreferences() }}
+          >
+            Done
+          </Button>
+        </Modal.Footer>
+        <Overlay />
+      </Modal>
+    </>
+  );
+};
+export default InternetResearch;
