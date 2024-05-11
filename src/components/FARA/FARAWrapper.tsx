@@ -1,10 +1,6 @@
 import { Link } from 'react-router-dom';
-
-
 import ImageLoader from '../ImageLoader';
 import InternetResearch from './InternetResearch';
-
-
 
 const FARA = () => {
  

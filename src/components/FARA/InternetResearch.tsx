@@ -4,8 +4,6 @@ import { Modal, Button } from 'react-bootstrap';
 import Select from '../Select';
 import { queryWeb } from '../../services/faraService';
 import Card from 'react-bootstrap/Card';
-import { sum } from 'lodash';
-import ImageLoader from '../ImageLoader';
 import { Link } from 'react-router-dom';
 
 const InternetResearch = () => {
@@ -18,6 +16,7 @@ const InternetResearch = () => {
   const [queryResult, setQueryResult] = useState<{ n_results: number, query: string, results: { title: string, snippet: string, summary: string, link: string }[] }>({ n_results: 0, query: "", results: [] });
   const [isWaiting, setIsWaiting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [timeTaken, setTimeTaken] = useState("");
 
   useEffect(() => {
     console.log(errorMessage);
@@ -38,6 +37,8 @@ const InternetResearch = () => {
   }, [])
 
   const onGoClick = async () => {
+    let time1 = Date.now();
+    let time2 = Date.now();
     setIsWaiting(true);
     setErrorMessage("")
     try {
@@ -46,6 +47,8 @@ const InternetResearch = () => {
         setErrorMessage("Oops! Something happened! Please try again..");
       }
       setQueryResult(response);
+      time2 = Date.now();
+      setTimeTaken(`${(time2 - time1) / 1000}s`)
     } catch (error) {
       console.log(error);
       setErrorMessage("Oops! Something happened! Please try again..");
@@ -84,7 +87,11 @@ const InternetResearch = () => {
           <br /><br />
           {
             (errorMessage == "") ? (queryResult?.results?.length > 0) &&
-              <div><h3>Search Results</h3>
+              <div>
+                <div style={{ display: 'flex'}}>
+                  <h3>Search Results</h3>
+                  <h6 style={{ marginLeft: 'auto' }}>Time Taken:{timeTaken} </h6>
+                </div>
                 {
                   queryResult?.results && queryResult?.results.map((r, i) => {
                     return (
@@ -93,7 +100,7 @@ const InternetResearch = () => {
                           <Card.Title><Link to={r?.link}>{r?.title}</Link></Card.Title>
                           <Card.Text>
                             {r?.snippet} <br /><br />
-                            <h6 style={{ color: 'blueviolet' }}>[AI]: {r?.summary}</h6>
+                            {r?.summary != "" && <h6 style={{ color: '#7FB541' }}>[FARA]: {r?.summary}</h6>}
                           </Card.Text>
                         </Card.Body>
                         <Card.Body>
