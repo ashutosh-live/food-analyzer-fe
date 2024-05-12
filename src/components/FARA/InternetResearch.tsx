@@ -5,6 +5,7 @@ import Select from '../Select';
 import { queryWeb } from '../../services/faraService';
 import Card from 'react-bootstrap/Card';
 import { Link } from 'react-router-dom';
+import ImageLoader from '../ImageLoader';
 
 const InternetResearch = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -88,19 +89,32 @@ const InternetResearch = () => {
           {
             (errorMessage == "") ? (queryResult?.results?.length > 0) &&
               <div>
-                <div style={{ display: 'flex'}}>
+                <div style={{ display: 'flex' }}>
                   <h3>Search Results</h3>
-                  <h6 style={{ marginLeft: 'auto' }}>Time Taken:{timeTaken} </h6>
+                  <h6 style={{ marginLeft: 'auto' }}>Time Elapsed: {timeTaken} </h6>
                 </div>
                 {
                   queryResult?.results && queryResult?.results.map((r, i) => {
                     return (
                       <Card key={`card${i}`} >
                         <Card.Body>
-                          <Card.Title><Link to={r?.link}>{r?.title}</Link></Card.Title>
+                          <Card.Title>
+                            <div style={{ display: 'flex' }}>
+                            <Link to={r?.link}>{r?.title}</Link>
+                              <Link to="#" className="addBtn" style={{ marginLeft: 'auto' }} onClick={()=>{alert("Adding result directly to food analyser is not available yet.")}}>
+                                <span>
+                                  <ImageLoader
+                                    className="imghover img-fluid"
+                                    name="plus-green.svg"
+                                    title='Add result to Food Analyzer'
+                                  />
+                                </span>
+                              </Link>
+                            </div>
+                          </Card.Title>
                           <Card.Text>
                             {r?.snippet} <br /><br />
-                            {r?.summary != "" && <h6 style={{ color: '#7FB541' }}>[FARA]: {r?.summary}</h6>}
+                            {r?.summary != "" && <h5 style={{ color: '#7FB541' }}>[FARA]: {r?.summary}</h5>}
                           </Card.Text>
                         </Card.Body>
                         <Card.Body>
