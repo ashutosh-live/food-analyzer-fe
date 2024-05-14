@@ -1,4 +1,4 @@
-const FARA_ENDPOINT = "http://localhost:8000";
+const FARA_ENDPOINT = "https://aiqonline-hubupload.onrender.com";
 
 const faraFetcher = async (endpoint: string, params: RequestInit) => {
   const response = await fetch(`${FARA_ENDPOINT}/${endpoint}`, {
@@ -7,7 +7,6 @@ const faraFetcher = async (endpoint: string, params: RequestInit) => {
       'session-id': 'fara20240511'
     },
     mode: 'cors',
-    credentials: 'include',
     ...params,
   });
 

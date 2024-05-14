@@ -100,16 +100,19 @@ const InternetResearch = () => {
                         <Card.Body>
                           <Card.Title>
                             <div style={{ display: 'flex' }}>
-                            <Link to={r?.link}>{r?.title}</Link>
-                              <Link to="#" className="addBtn" style={{ marginLeft: 'auto' }} onClick={()=>{alert("Adding result directly to food analyser is not available yet.")}}>
-                                <span>
-                                  <ImageLoader
-                                    className="imghover img-fluid"
-                                    name="plus-green.svg"
-                                    title='Add result to Food Analyzer'
-                                  />
-                                </span>
-                              </Link>
+                              <Link to={r?.link}>{r?.title}</Link>
+                              {
+                                r?.summary != "" &&
+                                <Link to="#" className="addBtn" style={{ marginLeft: 'auto' }} onClick={() => { alert("Adding result directly to food analyser is not available yet.") }}>
+                                  <span>
+                                    <ImageLoader
+                                      className="imghover img-fluid"
+                                      name="plus-green.svg"
+                                      title='Add result to Food Analyzer'
+                                    />
+                                  </span>
+                                </Link>
+                              }
                             </div>
                           </Card.Title>
                           <Card.Text>
