@@ -238,6 +238,11 @@ export const PLANT_GRID_SETTINGS: GridSettings = {
       label: 'Source',
       type: GRID_FILTER_TYPE.SELECT,
     },
+    {
+      id: 'isLabValidated',
+      label: 'Is Lab validated',
+      type: GRID_FILTER_TYPE.SELECT,
+    },    
   ],
   gridHeaderMap: {
     commonName: {

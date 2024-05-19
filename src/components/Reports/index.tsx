@@ -390,7 +390,7 @@ const ReportsDashboard = () => {
                     </tr>
                     <tr className=" ">
                       <td className=" ">Total no. of lab validated samples</td>
-                      <td className=" ">{reportGridData.dataSet.total_no_of_lab_validated_samples?reportGridData.dataSet.total_no_of_lab_validated_samples:"-"}</td>
+                      <td className=" "><Link to="/plants" >{reportGridData.dataSet.total_no_of_lab_validated_samples?reportGridData.dataSet.total_no_of_lab_validated_samples:"-"}</Link></td>
                     </tr>
                     <tr className=" ">
                       <td className=" ">Total no. of data points under lab-validated samples</td>
