@@ -100,7 +100,7 @@ const InternetResearch = () => {
                         <Card.Body>
                           <Card.Title>
                             <div style={{ display: 'flex' }}>
-                              <Link to={r?.link}>{r?.title}</Link>
+                              <Link to={r?.link} target='_blank'>{r?.title}</Link>
                               {
                                 r?.summary != "" &&
                                 <Link to="#" className="addBtn" style={{ marginLeft: 'auto' }} onClick={() => { alert("Adding result directly to food analyser is not available yet.") }}>
@@ -122,7 +122,7 @@ const InternetResearch = () => {
                         </Card.Body>
                         <Card.Body>
                           <div style={{ display: 'flex' }}>
-                            <Card.Link href={r?.link}>{r?.link}</Card.Link>
+                            <Card.Link href={r?.link} target='_blank'>{r?.link}</Card.Link>
                             {/**
                            <button style={{ marginLeft:'auto'}} onClick={() => { }}>
                               <ImageLoader className="eye-icon" name="eye.svg" title="Query from result from the whole page with AI" />
