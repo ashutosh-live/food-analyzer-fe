@@ -6,6 +6,7 @@ import { queryWeb } from '../../services/faraService';
 import Card from 'react-bootstrap/Card';
 import { Link } from 'react-router-dom';
 import ImageLoader from '../ImageLoader';
+import MultipleSelect from '../MultipleSelect';
 
 const InternetResearch = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -157,13 +158,24 @@ const InternetResearch = () => {
               </li>
               <li>
                 <label htmlFor="query_suffix">Preferred websites</label>
-                <textarea
-                  name="prompt"
-                  value={searchQuerySuffix ?? ""}
-                  onChange={(e: any) => { setSearchQuerySuffix(e.target.value) }}
-                  placeholder={"Enter your prefered sites here.\nExample : mdpi, sciencedirect, researchgate"}
-                  rows={2}
+
+                <MultipleSelect
+                  name="preferredWebsites"
+                  selected={searchQuerySuffix.split(', ')}
+                  options={[
+                    { value: 'researchgate', label: 'Research Gate' },
+                    { value: 'mdpi', label: 'MDPI' },
+                    { value: 'ncbi', label: 'NCBI' },
+                    { value: 'icar.org.in', label: 'Indian Council of Agricultural Research' },
+                    { value: 'sciencedirect', label: 'Science Direct' },
+                    { value: 'academia.edu', label: 'Academia.edu' },
+                    { value: 'ijfsab.com', label: 'Food Science and Applied Biotechnology' },
+                    { value: 'cabidigitallibrary', label: 'CABI Digital Library' },
+                  ]}
+                  className=""
+                  onChange={(e) => { setSearchQuerySuffix(e.target.value) }}
                 />
+
               </li>
               <li>
                 <label htmlFor="summaryMode">Summarise Mode</label>
