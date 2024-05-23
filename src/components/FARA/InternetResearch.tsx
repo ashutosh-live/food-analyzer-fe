@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import Overlay from '../Overlay';
-import { Modal, Button } from 'react-bootstrap';
+import { Modal, Button, Card } from 'react-bootstrap';
 import Select from '../Select';
 import { queryWeb } from '../../services/faraService';
-import Card from 'react-bootstrap/Card';
 import { Link } from 'react-router-dom';
 import ImageLoader from '../ImageLoader';
 import MultipleSelect from '../MultipleSelect';
+import Skeleton,{SkeletonTheme} from 'react-loading-skeleton';
+import 'react-loading-skeleton/dist/skeleton.css';
+import '../../styles/_skeleton.scss';
 
 const InternetResearch = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -87,58 +89,58 @@ const InternetResearch = () => {
             </button>
           </div>
           <br /><br />
-          {
-            (errorMessage == "") ? (queryResult?.results?.length > 0) &&
+              {isWaiting ? (
+            <div className="skeleton-container">
+            <Skeleton className="skeleton-title" />
+            <Skeleton className="skeleton-text" count={4} />
+          </div>
+          ) : (
+            errorMessage === "" && queryResult?.results?.length > 0 && (
               <div>
                 <div style={{ display: 'flex' }}>
                   <h3>Search Results</h3>
                   <h6 style={{ marginLeft: 'auto' }}>Time Elapsed: {timeTaken} </h6>
                 </div>
-                {
-                  queryResult?.results && queryResult?.results.map((r, i) => {
-                    return (
-                      <Card key={`card${i}`} >
-                        <Card.Body>
-                          <Card.Title>
-                            <div style={{ display: 'flex' }}>
-                              <Link to={r?.link} target='_blank'>{r?.title}</Link>
-                              {
-                                r?.summary != "" &&
-                                <Link to="#" className="addBtn" style={{ marginLeft: 'auto' }} onClick={() => { alert("Adding result directly to food analyser is not available yet.") }}>
-                                  <span>
-                                    <ImageLoader
-                                      className="imghover img-fluid"
-                                      name="plus-green.svg"
-                                      title='Add result to Food Analyzer'
-                                    />
-                                  </span>
-                                </Link>
-                              }
-                            </div>
-                          </Card.Title>
-                          <Card.Text>
-                            {r?.snippet} <br /><br />
-                            {r?.summary != "" && <h5 style={{ color: '#7FB541' }}>[FARA]: {r?.summary}</h5>}
-                          </Card.Text>
-                        </Card.Body>
-                        <Card.Body>
-                          <div style={{ display: 'flex' }}>
-                            <Card.Link href={r?.link} target='_blank'>{r?.link}</Card.Link>
+                {queryResult?.results.map((r, i) => (
+                  <Card key={`card${i}`}>
+                    <Card.Body>
+                      <Card.Title>
+                        <div style={{ display: 'flex' }}>
+                          <Link to={r?.link} target='_blank'>{r?.title}</Link>
+                          {r?.summary != "" &&(
+                            <Link to="#" className="addBtn" style={{ marginLeft: 'auto' }} onClick={() => { alert("Adding result directly to food analyser is not available yet.") }}>
+                              <span>
+                                <ImageLoader
+                                  className="imghover img-fluid"
+                                  name="plus-green.svg"
+                                  title="Add result to Food Analyzer"
+                                />
+                              </span>
+                            </Link>
+                          )}
+                        </div>
+                      </Card.Title>
+                      <Card.Text>
+                        {r?.snippet} <br /><br />
+                        {r?.summary !== "" && <h5 style={{ color: '#7FB541' }}>[FARA]: {r?.summary}</h5>}
+                      </Card.Text>
+                    </Card.Body>
+                    <Card.Body>
+                      <div style={{ display: 'flex' }}>
+                        <Card.Link href={r?.link} target='_blank'>{r?.link}</Card.Link>
                             {/**
                            <button style={{ marginLeft:'auto'}} onClick={() => { }}>
                               <ImageLoader className="eye-icon" name="eye.svg" title="Query from result from the whole page with AI" />
                             </button>
                            */}
 
-                          </div>
-                        </Card.Body>
-                      </Card>
-                    )
-                  })}
+                      </div>
+                    </Card.Body>
+                  </Card>
+                ))}
               </div>
-              :
-              <center><h4 style={{ color: 'red' }}>{errorMessage}</h4></center>
-          }
+            ) || <center><h4 style={{ color: 'red' }}>{errorMessage}</h4></center>
+          )}
         </div>
       </div >
       <Modal
