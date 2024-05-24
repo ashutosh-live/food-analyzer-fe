@@ -6,9 +6,8 @@ import { queryWeb } from '../../services/faraService';
 import { Link } from 'react-router-dom';
 import ImageLoader from '../ImageLoader';
 import MultipleSelect from '../MultipleSelect';
-import Skeleton,{SkeletonTheme} from 'react-loading-skeleton';
+import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 import 'react-loading-skeleton/dist/skeleton.css';
-import '../../styles/_skeleton.scss';
 
 const InternetResearch = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -21,6 +20,7 @@ const InternetResearch = () => {
   const [isWaiting, setIsWaiting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [timeTaken, setTimeTaken] = useState("");
+  const [searchSummary, setSearchSummary] = useState<{ title: string, text: string, link: string } | null>(null);
 
   useEffect(() => {
     console.log(errorMessage);
@@ -42,17 +42,23 @@ const InternetResearch = () => {
 
   const onGoClick = async () => {
     let time1 = Date.now();
-    let time2 = Date.now();
     setIsWaiting(true);
     setErrorMessage("")
+    setSearchSummary(null); // Reset search summary
     try {
       let response = await queryWeb(searchQuery, "", searchQuerySuffix, maxResults, searchQuerySummaryMode, summaryPrompt);
       if (response?.status === false) {
         setErrorMessage("Oops! Something happened! Please try again..");
+      } else {
+        setQueryResult(response);
+        setSearchSummary({
+          title: "Search Summary",
+          text: "This is a dummy summary text for the search query. It provides a brief overview of the results.",
+          link: "#"
+        });
       }
-      setQueryResult(response);
-      time2 = Date.now();
-      setTimeTaken(`${(time2 - time1) / 1000}s`)
+      let time2 = Date.now();
+      setTimeTaken(`${(time2 - time1) / 1000}s`);
     } catch (error) {
       console.log(error);
       setErrorMessage("Oops! Something happened! Please try again..");
@@ -89,26 +95,77 @@ const InternetResearch = () => {
             </button>
           </div>
           <br /><br />
-              {isWaiting ? (
-            <div className="skeleton-container">
-            <Skeleton className="skeleton-title" />
-            <Skeleton className="skeleton-text" count={4} />
+        </div>
+      </div>
+      {isWaiting ? (
+        <SkeletonTheme baseColor="#DCDCDC" highlightColor="#444">
+          {/* Skeleton loading for search summary */}
+          <div style={{ marginBottom: '20px' }}>
+            <Card style={{ maxWidth: '700px' }}>
+              <Card.Body>
+                <Card.Title>
+                  <Skeleton height={20} />
+                </Card.Title>
+                <Card.Text>
+                  <Skeleton count={4} />
+                </Card.Text>
+              </Card.Body>
+            </Card>
           </div>
-          ) : (
-            errorMessage === "" && queryResult?.results?.length > 0 && (
-              <div>
-                <div style={{ display: 'flex' }}>
-                  <h3>Search Results</h3>
-                  <h6 style={{ marginLeft: 'auto' }}>Time Elapsed: {timeTaken} </h6>
-                </div>
-                {queryResult?.results.map((r, i) => (
-                  <Card key={`card${i}`}>
+          {/* Skeleton loading for search results heading and time elapsed */}
+          
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+            <Skeleton height={20} width={200} />
+            <Skeleton width={50} />
+          </div>
+          {/* Skeleton loading for each card */}
+          {[...Array(5)].map((_, i) => (
+            <Card key={i}>
+              <Card.Body>
+                <Card.Title>
+                  <Skeleton height={20} />
+                </Card.Title>
+                <Card.Text>
+                  <Skeleton count={4} />
+                </Card.Text>
+              </Card.Body>
+            </Card>
+          ))}
+        </SkeletonTheme>
+      ) : (
+        <div>
+          {searchSummary && (
+            <div style={{ marginBottom: '20px' }}>
+              <Card style={{ maxWidth: '700px' }}>
+                <Card.Body>
+                  <Card.Title>{searchSummary.title}</Card.Title>
+                  <Card.Text>{searchSummary.text}</Card.Text>
+                  <Card.Link href={searchSummary.link} target="_blank">Read more</Card.Link>
+                </Card.Body>
+              </Card>
+            </div>
+          )}
+          {queryResult?.n_results > 0 && (
+            <>
+              <div style={{ display: 'flex' }}>
+                <h3>Search Results</h3>
+                <h6 style={{ marginLeft: 'auto' }}>Time Elapsed: {timeTaken}</h6>
+              </div>
+              {queryResult.results.map((r, i) => (
+                <Card key={`card${i}`}>
+                  {isWaiting ? (
+                    <SkeletonTheme baseColor="gray" highlightColor="#444">
+                      <Skeleton height={100} count={1} />
+                      <Skeleton height={80} count={1} />
+                      <Skeleton height={30} count={1} />
+                    </SkeletonTheme>
+                  ) : (
                     <Card.Body>
                       <Card.Title>
                         <div style={{ display: 'flex' }}>
                           <Link to={r?.link} target='_blank'>{r?.title}</Link>
-                          {r?.summary != "" &&(
-                            <Link to="#" className="addBtn" style={{ marginLeft: 'auto' }} onClick={() => { alert("Adding result directly to food analyser is not available yet.") }}>
+                          {r?.summary !== "" && (
+                            <Link to="#" className="addBtn" style={{ marginLeft: 'auto' }} onClick={() => { alert("Adding result directly to food analyzer is not available yet.") }}>
                               <span>
                                 <ImageLoader
                                   className="imghover img-fluid"
@@ -125,24 +182,25 @@ const InternetResearch = () => {
                         {r?.summary !== "" && <h5 style={{ color: '#7FB541' }}>[FARA]: {r?.summary}</h5>}
                       </Card.Text>
                     </Card.Body>
-                    <Card.Body>
-                      <div style={{ display: 'flex' }}>
-                        <Card.Link href={r?.link} target='_blank'>{r?.link}</Card.Link>
-                            {/**
+                  )}
+                  <Card.Body>
+                    <div style={{ display: 'flex' }}>
+                      <Card.Link href={r?.link} target='_blank'>{r?.link}</Card.Link>
+                      {/**
                            <button style={{ marginLeft:'auto'}} onClick={() => { }}>
                               <ImageLoader className="eye-icon" name="eye.svg" title="Query from result from the whole page with AI" />
                             </button>
                            */}
 
-                      </div>
-                    </Card.Body>
-                  </Card>
-                ))}
-              </div>
-            ) || <center><h4 style={{ color: 'red' }}>{errorMessage}</h4></center>
+                    </div>
+                  </Card.Body>
+                </Card>
+              ))}
+            </>
           )}
+          {errorMessage !== "" && <center><h4 style={{ color: 'red' }}>{errorMessage}</h4></center>}
         </div>
-      </div >
+      )}
       <Modal
         show={showModal}
         onHide={() => { setShowModal(false) }}
@@ -163,7 +221,7 @@ const InternetResearch = () => {
 
                 <MultipleSelect
                   name="preferredWebsites"
-                  selected={searchQuerySuffix.split(', ')}
+                  selected={searchQuerySuffix?.length>0 ? searchQuerySuffix?.split(' '):[]}
                   options={[
                     { value: 'researchgate', label: 'Research Gate' },
                     { value: 'mdpi', label: 'MDPI' },

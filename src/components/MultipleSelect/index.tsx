@@ -41,7 +41,7 @@ export const MultipleSelect = (props: MultiSelectProps) => {
 
   const onChangeFunction = (event: any) => {
     let value = (event && event.map((option) => option.value)) ?? [];
-    onChange({ target: { name: name, value: value.join(', ') } });
+    onChange({ target: { name: name, value: (value?.length>0)? value.join(' ') : []} });
   };
 
   return (
