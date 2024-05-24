@@ -45,8 +45,9 @@ const InternetResearch = () => {
     setIsWaiting(true);
     setErrorMessage("")
     setSearchSummary(null); // Reset search summary
+    const suffixValue = Array.isArray(searchQuerySuffix) && searchQuerySuffix.length === 0 ? "" : searchQuerySuffix;
     try {
-      let response = await queryWeb(searchQuery, "", searchQuerySuffix, maxResults, searchQuerySummaryMode, summaryPrompt);
+      let response = await queryWeb(searchQuery, "", suffixValue, maxResults, searchQuerySummaryMode, summaryPrompt);
       if (response?.status === false) {
         setErrorMessage("Oops! Something happened! Please try again..");
       } else {
@@ -233,7 +234,10 @@ const InternetResearch = () => {
                     { value: 'cabidigitallibrary', label: 'CABI Digital Library' },
                   ]}
                   className=""
-                  onChange={(e) => { setSearchQuerySuffix(e.target.value) }}
+                  onChange={(e) => {
+                    const selectedValues = Array.isArray(e.target.value) ? e.target.value.join(' ') : e.target.value;
+                    setSearchQuerySuffix(selectedValues);
+                  }}
                 />
 
               </li>
