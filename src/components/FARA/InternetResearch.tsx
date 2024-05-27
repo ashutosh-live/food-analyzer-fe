@@ -5,13 +5,14 @@ import Select from '../Select';
 import { queryWeb } from '../../services/faraService';
 import { Link } from 'react-router-dom';
 import ImageLoader from '../ImageLoader';
-import MultipleSelect from '../MultipleSelect';
+import MultipleSelect, { OptionType, ReactMultiSelectInterface } from '../MultipleSelect';
 import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 import 'react-loading-skeleton/dist/skeleton.css';
 
 const InternetResearch = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [searchQuerySuffix, setSearchQuerySuffix] = useState("");
+  const [selectedPreferredWebsites, setSelectedPreferredWebsites] = useState<OptionType[]>([]);
   const [searchQuerySummaryMode, setSearchQuerySummaryMode] = useState("snippet");
   const [summaryPrompt, setSummaryPrompt] = useState<string | undefined>(undefined);
   const [maxResults, setMaxResults] = useState<number>(5);
@@ -36,18 +37,22 @@ const InternetResearch = () => {
       setMaxResults(obj?.maxResults);
       setSearchQuerySuffix(obj?.searchQuerySuffix);
       setSearchQuerySummaryMode(obj?.searchQuerySummaryMode);
+      setSelectedPreferredWebsites(obj?.selectedPreferredWebsites || []);
     }
 
   }, [])
+  useEffect(() => {
+    const suffix = selectedPreferredWebsites.map(option => option.value).join(' ');
+    setSearchQuerySuffix(suffix);
+  }, [selectedPreferredWebsites]);
 
   const onGoClick = async () => {
     let time1 = Date.now();
     setIsWaiting(true);
     setErrorMessage("")
-    setSearchSummary(null); // Reset search summary
-    const suffixValue = Array.isArray(searchQuerySuffix) && searchQuerySuffix.length === 0 ? "" : searchQuerySuffix;
+    setSearchSummary(null); // Reset search summary 
     try {
-      let response = await queryWeb(searchQuery, "", suffixValue, maxResults, searchQuerySummaryMode, summaryPrompt);
+      let response = await queryWeb(searchQuery, "", searchQuerySuffix, maxResults, searchQuerySummaryMode, summaryPrompt);
       if (response?.status === false) {
         setErrorMessage("Oops! Something happened! Please try again..");
       } else {
@@ -68,10 +73,10 @@ const InternetResearch = () => {
     }
   }
 
-  const savePreferences = async () => {
-    localStorage.setItem("pref", JSON.stringify({ summaryPrompt, maxResults, searchQuerySuffix, searchQuerySummaryMode }))
+  const savePreferences = () => {
+    localStorage.setItem("pref", JSON.stringify({ summaryPrompt, maxResults, selectedPreferredWebsites, searchQuerySummaryMode, searchQuerySuffix }));
     setShowModal(false);
-  }
+  };
 
   return (
     <>
@@ -222,7 +227,7 @@ const InternetResearch = () => {
 
                 <MultipleSelect
                   name="preferredWebsites"
-                  selected={searchQuerySuffix?.length>0 ? searchQuerySuffix?.split(' '):[]}
+                  selected={selectedPreferredWebsites}
                   options={[
                     { value: 'researchgate', label: 'Research Gate' },
                     { value: 'mdpi', label: 'MDPI' },
@@ -234,9 +239,8 @@ const InternetResearch = () => {
                     { value: 'cabidigitallibrary', label: 'CABI Digital Library' },
                   ]}
                   className=""
-                  onChange={(e) => {
-                    const selectedValues = Array.isArray(e.target.value) ? e.target.value.join(' ') : e.target.value;
-                    setSearchQuerySuffix(selectedValues);
+                  onChange={(event: ReactMultiSelectInterface) => {
+                    setSelectedPreferredWebsites(event.target.value);
                   }}
                 />
 

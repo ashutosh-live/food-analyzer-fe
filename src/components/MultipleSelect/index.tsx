@@ -2,7 +2,7 @@ import React, { useCallback, useState } from 'react';
 import ReactSelect from 'react-select';
 import CreatableSelect from 'react-select/creatable';
 
-type OptionType = {
+export type OptionType = {
   label: string;
   value: string | number;
 };
@@ -10,13 +10,13 @@ type OptionType = {
 export interface ReactMultiSelectInterface {
   target: {
     name: string | null;
-    value: string;
+    value: OptionType[];
   };
 }
 
 type MultiSelectProps = {
   name: string;
-  selected: string[];
+  selected: OptionType[];
   options: OptionType[];
   placeholder?: string;
   className?: string;
@@ -27,7 +27,7 @@ type MultiSelectProps = {
 
 type MultiSelectTagProps = {
   name: string;
-  value: string[];
+  value: OptionType[];
   options: OptionType[];
   placeholder?: string;
   className?: string;
@@ -39,9 +39,9 @@ type MultiSelectTagProps = {
 export const MultipleSelect = (props: MultiSelectProps) => {
   const { options, name, selected, onChange, ...otherProps } = props;
 
-  const onChangeFunction = (event: any) => {
-    let value = (event && event.map((option) => option.value)) ?? [];
-    onChange({ target: { name: name, value: (value?.length>0)? value.join(' ') : []} });
+  const onChangeFunction = (selectedOptions: any) => {
+    let value = (selectedOptions && selectedOptions.map((option: OptionType) => option)) ?? [];
+    onChange({ target: { name: name, value: value } });
   };
 
   return (
@@ -50,7 +50,7 @@ export const MultipleSelect = (props: MultiSelectProps) => {
         {...otherProps}
         isMulti={true}
         name={name}
-        value={selected.map((option) => ({ label: option, value: option }))}
+        value={selected}
         options={options}
         onChange={onChangeFunction}
       />
@@ -61,9 +61,9 @@ export const MultipleSelect = (props: MultiSelectProps) => {
 export const MultipleSelectTag = (props: MultiSelectTagProps) => {
   const { options, name, value, onChange, className, ...otherProps } = props;
 
-  const onChangeFunction = (event: any) => {
-    let value = (event && event.map((option) => option.value)) ?? [];
-    onChange({ target: { name: name, value: value.join(', ') } });
+  const onChangeFunction = (selectedOptions: any) => {
+    let value = (selectedOptions && selectedOptions.map((option: OptionType) => option)) ?? [];
+    onChange({ target: { name: name, value: value } });
   };
 
   const [searchKeyword, setSearchKeyword] = useState<string>('');
@@ -85,9 +85,7 @@ export const MultipleSelectTag = (props: MultiSelectTagProps) => {
         }`}
         isMulti={true}
         onInputChange={handleInputChange}
-        value={
-          value && value.map((option) => ({ label: option, value: option }))
-        }
+        value={value}
         options={GetSortedValue(options, searchKeyword)}
         onChange={onChangeFunction}
       />
@@ -101,21 +99,21 @@ function GetSortedValue(options: any, keyword: string): any[] {
     const searched: any[] = [],
       notSearched: any[] = [];
     try {
-      options = options.slice().sort((a, b) => a.length - b.length);
+      options = options.slice().sort((a, b) => a.label.length - b.label.length);
     } catch (e) {}
     options.map((option) => {
       if (
-        option.slice(0, keywordLength).toLowerCase() === keyword.toLowerCase()
+        option.label.slice(0, keywordLength).toLowerCase() === keyword.toLowerCase()
       ) {
-        searched.push({ label: option, value: option });
+        searched.push(option);
       } else {
-        notSearched.push({ label: option, value: option });
+        notSearched.push(option);
       }
     });
 
     return [...searched, ...notSearched];
   }
-  return [];
+  return options;
 }
 
 export default MultipleSelect;
