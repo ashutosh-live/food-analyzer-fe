@@ -123,7 +123,10 @@ const HeaderBar = () => {
                     <li className={`list-item ${location.pathname.includes('/microbial-strains') ? 'active' : '' }`}>
                       <Link to="/microbial-strains">Microbial Strains</Link>
                     </li>
-                  )}                                                
+                  )} 
+                  <li className={`list-item ${location.pathname.includes('/microbial-strains') ? 'active' : '' }`}>
+                      <Link to="/fara">FARA</Link>
+                    </li>                                               
                 </ul>
               </div>
             </div>
