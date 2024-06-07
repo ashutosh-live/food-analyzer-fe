@@ -4,14 +4,18 @@ import { useAppSelector, useAppDispatch } from '../../hooks';
 
 import DataGrid from '../DataGrid';
 
-import { getProteinIdsData, initialiseProteinIdsGridData } from '../../slices/protein';
+import {
+  getProteinIdsData,
+  initialiseProteinIdsGridData,
+} from '../../slices/protein';
 import { PROTEIN_IDS_GRID_SETTINGS } from '../../utils/gene';
-import ProteinDetails from './ProteinDetails';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import { toastNotifyError } from '../../slices/toast';
 
 const ProteinDashboard = () => {
-  const proteinIdsGridData = useAppSelector((state) => state.protein.proteinIdsGridData);
+  const proteinIdsGridData = useAppSelector(
+    (state) => state.protein.proteinIdsGridData
+  );
   const dispatch = useAppDispatch();
   const [searchString, setSearchString] = useState<string>('');
 
@@ -61,7 +65,7 @@ const ProteinDashboard = () => {
                     Search
                   </button>
                 </div>
-                { proteinIdsGridData.totalResultCount > 0 && (
+                {proteinIdsGridData.totalResultCount > 0 && (
                   <div className="totalResults">
                     <span>{proteinIdsGridData.totalResultCount} Results</span>
                   </div>
