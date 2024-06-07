@@ -6,7 +6,6 @@ import { useAppDispatch, useAppSelector } from '../../hooks';
 import {
   FoodCategoryLookUp,
   GridRow,
-  LookUp,
   ProductCategoryLookUp,
 } from '../../utils/types';
 import DataGrid from '../DataGrid';

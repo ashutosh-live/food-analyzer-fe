@@ -18,8 +18,6 @@ import {
   PRIOR_REPLACEMENT_STATUS_LIST,
   PRIOR_REPLACEMENT_TYPE_LIST,
 } from '../../utils/constants';
-import DataGrid from '../DataGrid';
-import { OTHER_PRIOR_ADDITIVES } from '../../utils/additive';
 import { Link } from 'react-router-dom';
 import _ from 'underscore';
 import OtherReplacements from './OtherReplacements';
@@ -60,8 +58,9 @@ const ReplacementTagging = ({
   replacementType,
   status,
 }: ReplacementTaggingProp) => {
-  const { productCategoryLookUp, foodCategoryLookUp, otherPriorReplacements } =
-    useAppSelector((state) => state.additiveDetail);
+  const { productCategoryLookUp, foodCategoryLookUp } = useAppSelector(
+    (state) => state.additiveDetail
+  );
   const dispatch = useAppDispatch();
 
   useEffect(() => {

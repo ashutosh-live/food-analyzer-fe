@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 import { useAppSelector, useAppDispatch } from '../../hooks';
-import {getVectorGridData} from '../../slices/dashboard';
+import { getVectorGridData } from '../../slices/dashboard';
 import DataGrid, { computeFilters } from '../DataGrid';
 
 import { GRID_FILTER_TYPE, SORT_ORDER } from '../../utils/types';
@@ -14,9 +14,8 @@ const getGridFilterSelection = ({
   sortOrder = SORT_ORDER.NONE,
   searchString = '',
   selectedFilters = {},
-  searchColumnList = computeFilters(
-    VECTOR_GRID_SETTINGS.filterList
-  ).searchColumnList,
+  searchColumnList = computeFilters(VECTOR_GRID_SETTINGS.filterList)
+    .searchColumnList,
 }) => {
   const filters = {
     page,
@@ -57,7 +56,7 @@ const VectorDashboard = () => {
   const dataGridSelections =
     useAppSelector(
       (state) => state.dataGrid[VECTOR_GRID_SETTINGS.dataGridID]
-    ) || {};  
+    ) || {};
   useEffect(() => {
     // Update the document title using the browser API
     dispatch(getVectorGridData(getGridFilterSelection(dataGridSelections)));
@@ -86,7 +85,7 @@ const VectorDashboard = () => {
               totalResultCount: vectorGridData.totalResultCount,
               page: vectorGridData.page - 1,
             }}
-           onAttrChange={handleGridAttrChange}
+            onAttrChange={handleGridAttrChange}
           />
         </div>
       </section>

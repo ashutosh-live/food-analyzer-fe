@@ -1,18 +1,16 @@
-
-import { LIMIT, ROLES } from './constants';
-import {
-  GRID_COLUMN_TYPE,
-  GRID_FILTER_TYPE,
-  GridSettings,
-} from './types';
-
+import { LIMIT } from './constants';
+import { GRID_COLUMN_TYPE, GRID_FILTER_TYPE, GridSettings } from './types';
 
 export const VECTOR_GRID_SETTINGS: GridSettings = {
   dataGridID: 'additive-assignment-dashboard-data-grid',
   dataGridClass: 'additive-dashboard-data-grid-admin',
   limit: LIMIT,
   filterList: [
-
+    {
+      id: 'name',
+      label: 'Name',
+      type: GRID_FILTER_TYPE.SEARCH,
+    },
   ],
   gridHeaderMap: {
     name: {
@@ -69,9 +67,7 @@ export const MICROB_STRAIN_GRID_SETTINGS: GridSettings = {
   dataGridID: 'additive-assignment-dashboard-data-grid',
   dataGridClass: 'dashboard-data-grid-admin',
   limit: LIMIT,
-  filterList: [
-
-  ],
+  filterList: [],
   gridHeaderMap: {
     title: {
       label: 'Name',
@@ -99,6 +95,6 @@ export const MICROB_STRAIN_GRID_SETTINGS: GridSettings = {
     'diseases',
     'deposited',
     'typeStrain',
-    'Applications'
+    'Applications',
   ],
 };
