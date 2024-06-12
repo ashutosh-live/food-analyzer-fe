@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 import { useAppSelector, useAppDispatch } from '../../hooks';
-import {getMicrobialStrainsData} from '../../slices/dashboard';
+import { getMicrobialStrainsData } from '../../slices/dashboard';
 import DataGrid, { computeFilters } from '../DataGrid';
 
 import { GRID_FILTER_TYPE, SORT_ORDER } from '../../utils/types';
@@ -14,9 +14,8 @@ const getGridFilterSelection = ({
   sortOrder = SORT_ORDER.NONE,
   searchString = '',
   selectedFilters = {},
-  searchColumnList = computeFilters(
-    MICROB_STRAIN_GRID_SETTINGS.filterList
-  ).searchColumnList,
+  searchColumnList = computeFilters(MICROB_STRAIN_GRID_SETTINGS.filterList)
+    .searchColumnList,
 }) => {
   const filters = {
     page,
@@ -57,10 +56,12 @@ const MicrobialStrainsDashboard = () => {
   const dataGridSelections =
     useAppSelector(
       (state) => state.dataGrid[MICROB_STRAIN_GRID_SETTINGS.dataGridID]
-    ) || {};  
+    ) || {};
   useEffect(() => {
     // Update the document title using the browser API
-    dispatch(getMicrobialStrainsData(getGridFilterSelection(dataGridSelections)));
+    dispatch(
+      getMicrobialStrainsData(getGridFilterSelection(dataGridSelections))
+    );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const handleGridAttrChange = (val) => {
@@ -86,7 +87,7 @@ const MicrobialStrainsDashboard = () => {
               totalResultCount: microbStrainGridData.totalResultCount,
               page: microbStrainGridData.page - 1,
             }}
-          onAttrChange={handleGridAttrChange}
+            onAttrChange={handleGridAttrChange}
           />
         </div>
       </section>
