@@ -266,7 +266,7 @@ const InternetResearch = () => {
             <ul className="replacementTagging-list">
               <li>
                 <label htmlFor="max_results">Max Results</label>
-                <input name='max_results' type='number' min={1} max={20} value={maxResults} onChange={(e: any) => { setMaxResults(Number(e.target.value)) }} />
+                <input id='max_results' name='max_results' type='number' min={1} max={20} value={maxResults} onChange={(e: any) => { setMaxResults(Number(e.target.value)) }} />
               </li>
               <li>
                 <label htmlFor="query_suffix">Preferred websites</label>

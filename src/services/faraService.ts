@@ -1,5 +1,5 @@
-//const FARA_ENDPOINT = "https://aiqonline-hubupload.onrender.com";
-const FARA_ENDPOINT = "http://localhost:8000";
+const FARA_ENDPOINT = "http://65.1.226.207";
+//const FARA_ENDPOINT = "http://localhost:8000";
 
 const SUMMARISE_PROMPT_TEXT = `You are a food scientist trying to extract information based on a query from SEARCH ENGINE RESULTS.
 The SEARCH ENGINE RESULTS for a query are provided in a JSON array of objects with keys 'snippet', 'title' and 'link'.
