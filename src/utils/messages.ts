@@ -43,6 +43,7 @@ export const PLANT_MSG = {
   SELECT_PART: 'Please select plant part',
   SELECT_FORM: 'Please select form',
   ENTER_PREPARATION: 'Please enter preparation',
+  PREPARATION_COUNT: 'preparation should be more than 20 character',
   LEAVE_UNSAVED: 'Are you sure you want to leave? Unsaved changes may be lost.',
   SELECT_FUNCTIONALITY: 'Please select functionality',
   ENTER_BIO_ACTIVE_COMPOUNDS: 'Please enter Bio Active Compounds',
