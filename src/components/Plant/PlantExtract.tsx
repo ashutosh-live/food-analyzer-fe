@@ -55,6 +55,7 @@ const PlantExtract = ({ plantId, data }: PlantExtractProp) => {
   const [plantFormError, setPlantFormError] = useState(false);
   const [plantPartError, setPlantPartError] = useState(false);
   const [preparationError, setPreparationError] = useState(false);
+  const [preparationCountError, setPreparationCountError] = useState(false);
   const [isExtractButton, setExtractButton] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [valueChange, setValueChange] = useState(false);
@@ -187,14 +188,19 @@ const PlantExtract = ({ plantId, data }: PlantExtractProp) => {
     const updatedPreparationStatus = !!(
       !extractionFormData || !extractionFormData.preparation
     );
+    let countPreparationStatus = false;
+    if(extractionFormData && extractionFormData.preparation && extractionFormData.preparation.length<=20){
+      countPreparationStatus = true;
+    }
     setPlantFormError(updatedPlantFormStatus);
     setPlantPartError(updatedPlantPartStatus);
     setPreparationError(updatedPreparationStatus);
-
+    setPreparationCountError(countPreparationStatus);
     if (
       !updatedPlantFormStatus &&
       !updatedPlantPartStatus &&
-      !updatedPreparationStatus
+      !updatedPreparationStatus &&
+      !countPreparationStatus
     ) {
       setExtractButton(true);
       plantExtractionId ? updateExtraction() : saveExtraction();
@@ -328,6 +334,11 @@ const PlantExtract = ({ plantId, data }: PlantExtractProp) => {
                         {preparationError && (
                           <p className="error-msz">
                             {PLANT_MSG.ENTER_PREPARATION}
+                          </p>
+                        )}
+                        {preparationCountError && (
+                          <p className="error-msz">
+                            {PLANT_MSG.PREPARATION_COUNT}
                           </p>
                         )}
                       </strong>
