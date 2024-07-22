@@ -34,7 +34,7 @@ export const ADDITIVE_SUGGESION_FILTERS_ALL: AdditiveFunctionalityMappingAll = [
     Max: '14',
   },
   {
-    ID: 'titratabeAcidity',
+    ID: 'titrableAcidity',
     Label: 'Titratabe Acidity',
     AbsoluteValue: 'Within Range',
     Unit: '-',
@@ -50,7 +50,7 @@ export const ADDITIVE_SUGGESION_FILTERS_ALL: AdditiveFunctionalityMappingAll = [
     Max: '3000',
   },  
   {
-    ID: 'whc',
+    ID: 'waterHoldingCapacity',
     Label: 'WHC',
     AbsoluteValue: 'Within Range',
     Unit: '-',
@@ -58,7 +58,7 @@ export const ADDITIVE_SUGGESION_FILTERS_ALL: AdditiveFunctionalityMappingAll = [
     Max: '300',
   },   
   {
-    ID: 'ohc',
+    ID: 'oilHoldingCapacity',
     Label: 'OHC',
     AbsoluteValue: 'Within Range',
     Unit: '-',
@@ -90,7 +90,7 @@ export const ADDITIVE_SUGGESION_FILTERS_ALL: AdditiveFunctionalityMappingAll = [
     Max: '100',
   },
   {
-    ID: 'foamingCapacity',
+    ID: 'foam_capacity',
     Label: 'Foaming Capacity',
     AbsoluteValue: 'Within Range',
     Unit: '-',
@@ -98,7 +98,7 @@ export const ADDITIVE_SUGGESION_FILTERS_ALL: AdditiveFunctionalityMappingAll = [
     Max: '100',
   },     
   {
-    ID: 'foamingStability',
+    ID: 'foam_ability',
     Label: 'Foaming Stability',
     AbsoluteValue: 'Within Range',
     Unit: '-',
@@ -106,7 +106,7 @@ export const ADDITIVE_SUGGESION_FILTERS_ALL: AdditiveFunctionalityMappingAll = [
     Max: '100',
   },      
   {
-    ID: 'chelatingActivity ',
+    ID: 'chelatingActivity',
     Label: 'Chelating Activity',
     AbsoluteValue: 'Within Range',
     Unit: '-',
@@ -114,7 +114,7 @@ export const ADDITIVE_SUGGESION_FILTERS_ALL: AdditiveFunctionalityMappingAll = [
     Max: '100',
   },      
   {
-    ID: 'waterActivity ',
+    ID: 'waterActivity',
     Label: 'Water Activity',
     AbsoluteValue: 'Within Range',
     Unit: '-',
