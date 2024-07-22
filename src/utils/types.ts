@@ -761,6 +761,7 @@ export type AdditiveFunctionalityMapping = Record<
   string,
   AdditiveFunctionalityField[]
 >;
+export type AdditiveFunctionalityMappingAll = AdditiveFunctionalityField[];
 export type AdditiveFunctionalityField = {
   ID: string;
   Label: string;

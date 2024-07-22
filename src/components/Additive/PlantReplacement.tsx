@@ -13,7 +13,7 @@ import ImageLoader from '../ImageLoader';
 import DataGrid from '../DataGrid';
 import { ADDITIVE_REPLACEMENT_SUGGESTIONS_GRID_SETTINGS } from '../../utils/additive';
 import { searchPlantsReplacementSuggestion } from '../../slices/additiveDetail';
-import { ADDITIVE_SUGGESION_FILTERS } from '../../utils/additiveFunctionalityMapping';
+import { ADDITIVE_SUGGESION_FILTERS_ALL } from '../../utils/additiveFunctionalityMapping';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
 import { validateProperty } from '../../utils/validation';
 import { toastNotifyError } from '../../slices/toast';
@@ -45,8 +45,8 @@ const PlantReplacement = ({
     useState<AdditiveSuggestionFilters>([]);
   useEffect(() => {
     let updateFilters = additiveSuggestionFilters;
-    ADDITIVE_SUGGESION_FILTERS[functionalityName] &&
-      ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
+    ADDITIVE_SUGGESION_FILTERS_ALL &&
+    ADDITIVE_SUGGESION_FILTERS_ALL.map(
         (filter: AdditiveFunctionalityField) => {
           updateFilters = {
             ...updateFilters,
@@ -193,8 +193,8 @@ const PlantReplacement = ({
   };
   const handleDefaultFilters = () => {
     let updateFilters = additiveSuggestionFilters;
-    ADDITIVE_SUGGESION_FILTERS[functionalityName] &&
-      ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
+    ADDITIVE_SUGGESION_FILTERS_ALL &&
+    ADDITIVE_SUGGESION_FILTERS_ALL.map(
         (filter: AdditiveFunctionalityField) => {
           updateFilters = {
             ...updateFilters,
@@ -265,7 +265,7 @@ const PlantReplacement = ({
                 />
               </button>
             </div>
-            {ADDITIVE_SUGGESION_FILTERS[functionalityName] && changeFilters && (
+            {ADDITIVE_SUGGESION_FILTERS_ALL && changeFilters && (
               <>
                 <div className="filterBtn">
                   <button id="filterToggle" onClick={handleDefaultFilters}>
@@ -283,11 +283,11 @@ const PlantReplacement = ({
             )}
           </div>
         </div>
-        {ADDITIVE_SUGGESION_FILTERS[functionalityName] && (
+        {ADDITIVE_SUGGESION_FILTERS_ALL && (
           <div className="additive-filter-listing MB0">
             <ul className="range-filter">
-              {ADDITIVE_SUGGESION_FILTERS[functionalityName] &&
-                ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
+              {ADDITIVE_SUGGESION_FILTERS_ALL &&
+                ADDITIVE_SUGGESION_FILTERS_ALL.map(
                   (filter: any, KEY: any) => {
                     return (
                       <li key={KEY}>
