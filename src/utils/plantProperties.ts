@@ -303,7 +303,7 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     ID: 'titrable_acidity',
     DbName: 'titrable_acidity',
     Label: 'Titratable Acidity(%)',
-    Type: 'number',
+    Type: 'decimalNegativePositive',
   },
   {
     ID: 'titrable_aciditySourceLink',
@@ -315,7 +315,7 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     ID: 'chelating_activity',
     DbName: 'chelating_activity',
     Label: 'Chelating Activity(%)',
-    Type: 'number',
+    Type: 'decimalNegativePositive',
   },
   {
     ID: 'chelating_activitySourceLink',

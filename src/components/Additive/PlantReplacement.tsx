@@ -46,7 +46,7 @@ const PlantReplacement = ({
   useEffect(() => {
     let updateFilters = additiveSuggestionFilters;
     ADDITIVE_SUGGESION_FILTERS[functionalityName] &&
-      ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
+    ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
         (filter: AdditiveFunctionalityField) => {
           updateFilters = {
             ...updateFilters,
@@ -194,7 +194,7 @@ const PlantReplacement = ({
   const handleDefaultFilters = () => {
     let updateFilters = additiveSuggestionFilters;
     ADDITIVE_SUGGESION_FILTERS[functionalityName] &&
-      ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
+    ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
         (filter: AdditiveFunctionalityField) => {
           updateFilters = {
             ...updateFilters,

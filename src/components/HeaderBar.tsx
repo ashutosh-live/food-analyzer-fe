@@ -107,23 +107,45 @@ const HeaderBar = () => {
                     >
                       <Link to="/Gene">Gene</Link>
                     </li>
-                    
                   )}
                   {checkPermission(GENE_ROUTE_PERMISSION, authRoles) && (
-                    <li className={`list-item ${location.pathname.includes('/Protein') ? 'active' : '' }`}>
+                    <li
+                      className={`list-item ${
+                        location.pathname.includes('/Protein') ? 'active' : ''
+                      }`}
+                    >
                       <Link to="/Protein">Protein</Link>
                     </li>
-                  )}    
+                  )}
                   {checkPermission(GENE_ROUTE_PERMISSION, authRoles) && (
-                    <li className={`list-item ${location.pathname.includes('/vector') ? 'active' : '' }`}>
+                    <li
+                      className={`list-item ${
+                        location.pathname.includes('/vector') ? 'active' : ''
+                      }`}
+                    >
                       <Link to="/vector">Vector</Link>
                     </li>
-                  )}     
+                  )}
                   {checkPermission(GENE_ROUTE_PERMISSION, authRoles) && (
-                    <li className={`list-item ${location.pathname.includes('/microbial-strains') ? 'active' : '' }`}>
+                    <li
+                      className={`list-item ${
+                        location.pathname.includes('/microbial-strains')
+                          ? 'active'
+                          : ''
+                      }`}
+                    >
                       <Link to="/microbial-strains">Microbial Strains</Link>
                     </li>
-                  )}                                                
+                  )}
+                  <li
+                    className={`list-item ${
+                      location.pathname.includes('/microbial-strains')
+                        ? 'active'
+                        : ''
+                    }`}
+                  >
+                    <Link to="/fara">FARA</Link>
+                  </li>
                 </ul>
               </div>
             </div>
