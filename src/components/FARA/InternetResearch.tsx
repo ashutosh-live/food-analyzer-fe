@@ -22,7 +22,6 @@ const InternetResearch = () => {
   const [errorMessage, setErrorMessage] = useState("");
   const [timeTaken, setTimeTaken] = useState("");
   const [searchSummary, setSearchSummary] = useState<{ title: string, text: string, link: string } | null>(null);
-  const [iframeSrc, setIframeSrc] = useState("");
 
   useEffect(() => {
     console.log(errorMessage);
@@ -51,7 +50,7 @@ const InternetResearch = () => {
     let time1 = Date.now();
     setIsWaiting(true);
     setErrorMessage("")
-    setSearchSummary(null); // Reset search summary
+    setSearchSummary(null); // Reset search summary 
     try {
       let response = await queryWeb(searchQuery, "", searchQuerySuffix, maxResults, searchQuerySummaryMode);
       console.log(response);
@@ -120,12 +119,10 @@ const InternetResearch = () => {
   //let startIndex = -30; // Start 30 characters from the end
   // let result = extractSubstring(text, n, startIndex);
   //console.log(result);  // Output: "example text to"
-  const closeIframe = () => {
-    setIframeSrc(""); // Clear iframe src to hide it
-  };
+
   return (
     <>
-      <div className="internet-container" style={{ float: 'none' }}>
+      <div className="internet-container">
         <div className="internet-input">
           <input
             type="text"
@@ -185,87 +182,77 @@ const InternetResearch = () => {
           ))}
         </SkeletonTheme>
       )}
-      <div style={{ display: 'flex' }}>
-        {!isWaiting && (
-          errorMessage !== "" ? (<center><h4 style={{ color: 'red' }}>{errorMessage}</h4></center>) :
-            (<div>
-              {searchSummary && (
-                <div style={{ marginBottom: '20px' }}>
-                  <Card style={{ maxWidth: '50%', minHeight: '150px' }}>
+      {!isWaiting && (
+        errorMessage !== "" ? (<center><h4 style={{ color: 'red' }}>{errorMessage}</h4></center>) :
+          (<div>
+            {searchSummary && (
+              <div style={{ marginBottom: '20px' }}>
+                <Card style={{ maxWidth: '50%', minHeight: '150px' }}>
+                  <Card.Body>
+                    <Card.Title><h3>{searchSummary.title}</h3></Card.Title>
+                    <Card.Text><h5><br />{searchSummary.text}</h5></Card.Text>
+                    {
+                      //<Card.Link href={searchSummary.link} target="_blank">Read more</Card.Link>
+                    }
+                  </Card.Body>
+                </Card>
+              </div>
+            )}
+            {queryResult?.result_array?.length > 0 && (
+              <>
+                <div style={{ display: 'flex' }}>
+                  <h3>Search Results</h3>
+                  <h6 style={{ marginLeft: 'auto' }}>Time Elapsed: {timeTaken}</h6>
+                </div>
+                {queryResult?.result_array?.map((r, i) => (
+                  <Card key={`card${i}`}>
+                    {isWaiting ? (
+                      <SkeletonTheme baseColor="gray" highlightColor="#444">
+                        <Skeleton height={100} count={1} />
+                        <Skeleton height={80} count={1} />
+                        <Skeleton height={30} count={1} />
+                      </SkeletonTheme>
+                    ) : (
+                      <Card.Body>
+                        <Card.Title>
+                          <div style={{ display: 'flex' }}>
+                            <Link to={encodeURI(r?.link + "#:~:text=" + extractSubstring(r?.snippet, 50, 0))} target='_blank'>{r?.title}</Link>
+                            {r?.summary !== "" && (
+                              <Link to="#" className="addBtn" style={{ marginLeft: 'auto' }} onClick={() => { alert("Adding result directly to food analyzer is not available yet.") }}>
+                                <span>
+                                  <ImageLoader
+                                    className="imghover img-fluid"
+                                    name="plus-green.svg"
+                                    title="Add result to Food Analyzer"
+                                  />
+                                </span>
+                              </Link>
+                            )}
+                          </div>
+                        </Card.Title>
+                        <Card.Text>
+                          {r?.snippet} <br /><br />
+                          {r?.summary !== "" && <h5 style={{ color: '#7FB541' }}>[FARA]: {r?.summary}</h5>}
+                        </Card.Text>
+                      </Card.Body>
+                    )}
                     <Card.Body>
-                      <Card.Title><h3>{searchSummary.title}</h3></Card.Title>
-                      <Card.Text><h5><br />{searchSummary.text}</h5></Card.Text>
-                      {
-                        //<Card.Link href={searchSummary.link} target="_blank">Read more</Card.Link>
-                      }
+                      <div style={{ display: 'flex' }}>
+                        <Card.Link href={encodeURI(r?.link + "#:~:text=" + r?.snippet?.split(".")[0])} target='_blank'>{r?.link}</Card.Link>
+                        {/**
+                           <button style={{ marginLeft:'auto'}} onClick={() => { }}>
+                              <ImageLoader className="eye-icon" name="eye.svg" title="Query from result from the whole page with AI" />
+                            </button>
+                           */}
+
+                      </div>
                     </Card.Body>
                   </Card>
-                </div>
-              )}
-              {queryResult?.result_array?.length > 0 && (
-                <>
-                  <div style={{ display: 'flex' }}>
-                    <h3>Search Results</h3>
-                    <h6 style={{ marginLeft: 'auto' }}>Time Elapsed: {timeTaken}</h6>
-                  </div>
-                  {queryResult?.result_array?.map((r, i) => (
-                    <Card key={`card${i}`}>
-                      {isWaiting ? (
-                        <SkeletonTheme baseColor="gray" highlightColor="#444">
-                          <Skeleton height={100} count={1} />
-                          <Skeleton height={80} count={1} />
-                          <Skeleton height={30} count={1} />
-                        </SkeletonTheme>
-                      ) : (
-                        <Card.Body>
-                          <Card.Title>
-                            <div style={{ display: 'flex' }}>
-                              <Link to="#" onClick={() => setIframeSrc(encodeURI(r?.link + "#:~:text=" + extractSubstring(r?.snippet, 50, 0)))}>{r?.title}</Link>
-                              {r?.summary !== "" && (
-                                <Link to="#" className="addBtn" style={{ marginLeft: 'auto' }} onClick={() => { alert("Adding result directly to food analyzer is not available yet.") }}>
-                                  <span>
-                                    <ImageLoader
-                                      className="imghover img-fluid"
-                                      name="plus-green.svg"
-                                      title="Add result to Food Analyzer"
-                                    />
-                                  </span>
-                                </Link>
-                              )}
-                            </div>
-                          </Card.Title>
-                          <Card.Text>
-                            {r?.snippet} <br /><br />
-                            {r?.summary !== "" && <h5 style={{ color: '#7FB541' }}>[FARA]: {r?.summary}</h5>}
-                          </Card.Text>
-                        </Card.Body>
-                      )}
-                      <Card.Body>
-                        <div style={{ display: 'flex' }}>
-                          <Card.Link href="#" onClick={() => setIframeSrc(encodeURI(r?.link + "#:~:text=" + r?.snippet?.split(".")[0]))}>{r?.link}</Card.Link>
-                        </div>
-                      </Card.Body>
-                    </Card>
-                  ))}
-                </>
-              )}
-            </div>)
-        )}
-        {iframeSrc && (
-          <div style={{ marginTop: '20px', position: 'relative', width: '100%' }}>
-            <div style={{ position: 'absolute', top: '-15px', left: '0', right: '0', backgroundColor: '#f0f0f0', padding: '8px 16px', borderBottom: '1px solid #ccc', zIndex: 1 }}>
-              <span style={{ float: 'right' }}>
-                <button onClick={closeIframe} className="btn" style={{ background: 'red', color: 'white', padding: '4px 8px', border: 'none', fontSize: '14px' }}>X</button>
-              </span>
-            </div>
-            <iframe
-              src={iframeSrc}
-              style={{ width: '100%', height: 'calc(100% - 40px)', borderLeft: '2px solid gray', marginTop: '30px' }}
-              title="Content Frame"
-            />
-          </div>
-        )}
-      </div>
+                ))}
+              </>
+            )}
+          </div>)
+      )}
       <Modal
         show={showModal}
         onHide={() => { setShowModal(false) }}
@@ -329,7 +316,7 @@ const InternetResearch = () => {
                     placeholder="Write your prompt here"
                     rows={5}
                   />
-              </li>
+                </li>
                 */
               }
             </ul>
