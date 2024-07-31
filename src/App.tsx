@@ -26,6 +26,7 @@ import ProteinDashboard from './components/Protein';
 import AdditiveAssignmentDashboard from './components/Additive/AdditiveAssignmentDashboard';
 import VectorDashboard from './components/Vector/VectorDashboard';
 import MicrobialStrainsDashboard from './components/Vector/microbialStrainsDashboard';
+import FARAWrapper from './components/FARA/FARAWrapper';
 
 
 const App = () => (
@@ -34,6 +35,7 @@ const App = () => (
       <Route path="/login" element={<LogIn />} />
       <Route path="/forgotPassword" element={<ForgotPassword />} />
       <Route path="/verifyotp" element={<VerifyOtp />} />
+      <Route path="/fara" element={<FARAWrapper />} />
       <Route element={<PrivateLayout />}>
         <Route path="/" element={<Navigate to="/plants" replace />} />
         <Route path="/plants/:plantId" element={<PlantWrapper />} />

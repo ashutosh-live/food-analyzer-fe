@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import Overlay from '../Overlay';
 
-
 interface ProteinDetailsProp {
   showGeneDetails: boolean;
   proteinId?: number;
@@ -17,7 +16,6 @@ const ProteinDetails = ({
 }: ProteinDetailsProp) => {
   const dispatch = useAppDispatch();
   const { geneDetails, fastaDetails } = useAppSelector((state) => state.gene);
-
 
   return (
     <>
@@ -44,7 +42,7 @@ const ProteinDetails = ({
                 </div>
                 <div className="mergeCol">
                   <label htmlFor="geneScientificName">
-                  Protein Scientific Name
+                    Protein Scientific Name
                   </label>
                   <span>{geneDetails?.geneScientificName || ''}</span>
                 </div>
@@ -68,9 +66,7 @@ const ProteinDetails = ({
                 <span>{fastaDetails?.fasta_length || ''}</span>
               </li>
               <li>
-                <label htmlFor="fasta">
-
-                </label>
+                <label htmlFor="fasta"></label>
                 <span>{fastaDetails?.fasta || ''}</span>
               </li>
             </ul>
