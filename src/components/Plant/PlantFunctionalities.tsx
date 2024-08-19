@@ -15,7 +15,7 @@ import {
   getPlantFunctionalities,
   savePlantFuncationlity,
   updatePlantFuncationlity,
-  uploadFunctionalitySheet
+  uploadFunctionalitySheet,
 } from '../../slices/plantDetail';
 import ConfirmModal from '../ConfirmModal';
 import { PLANT_MSG } from '../../utils/messages';
@@ -57,7 +57,7 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
   const [plantPartError, setPlantPartError] = useState(false);
   const [bioActiveCompoundsError, setBioActiveCompoundsError] = useState(false);
   const [sourceLinkError, setSourceLinkError] = useState(false);
-  const [explanationError, setExplanationPartError] = useState(false);      
+  const [explanationError, setExplanationPartError] = useState(false);
   const [isFunctionalityButton, setFunctionalityButton] = useState(false);
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
 
@@ -113,9 +113,15 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
   const handleFormChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    setBioActiveCompoundsError(!functionalityFormData || !functionalityFormData.bioActiveCompounds);
-    setSourceLinkError(!functionalityFormData || !functionalityFormData.sourceLink);
-    setExplanationPartError(!functionalityFormData || !functionalityFormData.explanation);
+    setBioActiveCompoundsError(
+      !functionalityFormData || !functionalityFormData.bioActiveCompounds
+    );
+    setSourceLinkError(
+      !functionalityFormData || !functionalityFormData.sourceLink
+    );
+    setExplanationPartError(
+      !functionalityFormData || !functionalityFormData.explanation
+    );
     setFunctionalityFormData({
       ...functionalityFormData,
       [event.currentTarget.name]: event.currentTarget.value,
@@ -144,9 +150,15 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
       PLANT_PART_EXCLUDE_IDS.includes(functionalityFormData.plantPart);
     setFunctionalityError(updatedPlantFunctionalityStatus);
     setPlantPartError(updatedPlantPartStatus);
-    setBioActiveCompoundsError(!functionalityFormData || !functionalityFormData.bioActiveCompounds);
-    setSourceLinkError(!functionalityFormData || !functionalityFormData.sourceLink);
-    setExplanationPartError(!functionalityFormData || !functionalityFormData.explanation);
+    setBioActiveCompoundsError(
+      !functionalityFormData || !functionalityFormData.bioActiveCompounds
+    );
+    setSourceLinkError(
+      !functionalityFormData || !functionalityFormData.sourceLink
+    );
+    setExplanationPartError(
+      !functionalityFormData || !functionalityFormData.explanation
+    );
     if (!updatedPlantFunctionalityStatus && !updatedPlantPartStatus) {
       setFunctionalityButton(true);
       plantFunctionlityId ? updateFunctionality() : savePlantFunctionality();
@@ -172,8 +184,11 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
     );
   };
   const saveFile = () => {
-    FileSaver.saveAs(functionalityFormData.functionality_sheet_path, functionalityFormData.functionality_sheet);
-  };  
+    FileSaver.saveAs(
+      functionalityFormData.functionality_sheet_path,
+      functionalityFormData.functionality_sheet
+    );
+  };
   const savePlantFunctionality = () => {
     dispatch(
       savePlantFuncationlity(functionalityFormData, plantId, () => {
@@ -264,7 +279,11 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
                           }
                           onChange={handleFormChange}
                         ></textarea>
-                        {bioActiveCompoundsError && (<p className="error-msz">{PLANT_MSG.ENTER_BIO_ACTIVE_COMPOUNDS} </p>)}
+                        {bioActiveCompoundsError && (
+                          <p className="error-msz">
+                            {PLANT_MSG.ENTER_BIO_ACTIVE_COMPOUNDS}{' '}
+                          </p>
+                        )}
                       </strong>
                     </li>
                     <li>
@@ -290,7 +309,11 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
                           defaultValue={functionalityFormData?.sourceLink || ''}
                           onChange={handleFormChange}
                         ></textarea>
-                        {sourceLinkError && (<p className="error-msz">{PLANT_MSG.ENTER_SOURCE_LINK} </p>)}
+                        {sourceLinkError && (
+                          <p className="error-msz">
+                            {PLANT_MSG.ENTER_SOURCE_LINK}{' '}
+                          </p>
+                        )}
                       </strong>
                     </li>
                   </ul>
@@ -323,8 +346,12 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
                           value={functionalityFormData?.explanation || ''}
                           onChange={handleFormChange}
                         ></textarea>
-                        {explanationError && (<p className="error-msz">{PLANT_MSG.ENTER_EXPLAINATION} </p>)}
-                      </strong>                      
+                        {explanationError && (
+                          <p className="error-msz">
+                            {PLANT_MSG.ENTER_EXPLAINATION}{' '}
+                          </p>
+                        )}
+                      </strong>
                     </li>
                     <li className="topAlign">
                       <label htmlFor="comment">Comment</label>
@@ -336,35 +363,41 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
                         ></textarea>
                       </strong>
                     </li>
-        {plantFunctionlityId && (
-                    <li>
-                      <label htmlFor="sampleSheet" aria-hidden>
-                        Sample Sheet - ( Click To upload )
-                      </label>
-                      <strong className="download-btn">
-                        <input
-                          type="file"
-                          id="sampleSheet"
-                          onChange={uploadFile}
-                          accept="application/pdf"
-                        />
-                      </strong>
-                      {functionalityFormData?.functionality_sheet && functionalityFormData?.functionality_sheet_path && (
-                      <Link className="upload-item" to="#"  onClick={saveFile}>
-                        {functionalityFormData?.functionality_sheet}
-                      <span>
-                            <ImageLoader
-                              className="imgFirst img-fluid"
-                              name="download-icon.png"
-                            />
-                            <ImageLoader
-                              className="imghover img-fluid"
-                              name="download-icon-hover.png"
-                            />
-                          </span>
-                          </Link>
-                      )}  
-          </li>)}
+                    {plantFunctionlityId && (
+                      <li>
+                        <label htmlFor="sampleSheet" aria-hidden>
+                          Sample Sheet - ( Click To upload )
+                        </label>
+                        <strong className="download-btn">
+                          <input
+                            type="file"
+                            id="sampleSheet"
+                            onChange={uploadFile}
+                            accept="application/pdf"
+                          />
+                        </strong>
+                        {functionalityFormData?.functionality_sheet &&
+                          functionalityFormData?.functionality_sheet_path && (
+                            <Link
+                              className="upload-item"
+                              to="#"
+                              onClick={saveFile}
+                            >
+                              {functionalityFormData?.functionality_sheet}
+                              <span>
+                                <ImageLoader
+                                  className="imgFirst img-fluid"
+                                  name="download-icon.png"
+                                />
+                                <ImageLoader
+                                  className="imghover img-fluid"
+                                  name="download-icon-hover.png"
+                                />
+                              </span>
+                            </Link>
+                          )}
+                      </li>
+                    )}
                   </ul>
                 </div>
                 <ul className="action-btn">

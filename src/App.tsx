@@ -25,7 +25,7 @@ import GeneDashboard from './components/Gene';
 import ProteinDashboard from './components/Protein';
 import AdditiveAssignmentDashboard from './components/Additive/AdditiveAssignmentDashboard';
 import VectorDashboard from './components/Vector/VectorDashboard';
-import MicrobialStrainsDashboard from './components/Vector/microbialStrainsDashboard';
+import MicrobialStrainsDashboard from './components/Vector/MicrobialStrainsDashboard';
 import FARAWrapper from './components/FARA/FARAWrapper';
 
 

@@ -1,6 +1,5 @@
 import { Modal } from 'react-bootstrap';
-import { useEffect, useState } from 'react';
-import { useAppDispatch, useAppSelector } from '../../hooks';
+import { useAppSelector } from '../../hooks';
 import Overlay from '../Overlay';
 
 interface ProteinDetailsProp {
@@ -14,7 +13,6 @@ const ProteinDetails = ({
   proteinId,
   handleCancel,
 }: ProteinDetailsProp) => {
-  const dispatch = useAppDispatch();
   const { geneDetails, fastaDetails } = useAppSelector((state) => state.gene);
 
   return (

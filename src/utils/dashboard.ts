@@ -85,7 +85,7 @@ export const MICROB_STRAIN_GRID_SETTINGS: GridSettings = {
       label: 'Type Strain',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
-    Applications: {
+    applications: {
       label: 'Applications',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
@@ -95,6 +95,6 @@ export const MICROB_STRAIN_GRID_SETTINGS: GridSettings = {
     'diseases',
     'deposited',
     'typeStrain',
-    'Applications',
+    'applications',
   ],
 };
