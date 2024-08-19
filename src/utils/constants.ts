@@ -908,6 +908,10 @@ export const PRIOR_REPLACEMENT_STATUS_LIST: LookUp[] = [
     value: TASK_STATUS.Rework_Pending,
     label: 'Rework',
   },
+  {
+    value: TASK_STATUS.Rework_Completed,
+    label: 'Rework Completed',
+  },
 ];
 export const PRIOR_REPLACEMENT_TYPE_LIST: LookUp[] = [
   {
