@@ -104,6 +104,42 @@
                         float:left;
                         width:100%;
                         margin-top:20px;
+                        .replacementTagging-main-block{
+                            position:relative; 
+                            .historyBlock-listing{
+                                float: left;
+                                width: 100%;
+                                margin: 10px 0;  
+                                position:relative;    
+                                .closeIcon{
+                                    width: 22px;
+                                    position: absolute;
+                                    right: -5px;
+                                    top: -4px;
+                                    img{
+                                        width:100%;   
+                                    }
+                                }                              
+                                table{
+                                    border-collapse: collapse;
+                                    width: 100%;
+                                    th{
+                                        &:first-child{
+                                            width:80%;   
+                                        }
+                                        &:last-child{
+                                            width:20%;   
+                                        }
+                                    }
+                                    td, th {
+                                      border: 1px solid #dddddd;
+                                      text-align: left;
+                                      padding: 8px;
+                                    }
+                                    
+                                }    
+                            }   
+                        }
                         .replacementTagging-list{
                             float:left;
                             width:100%;
@@ -158,6 +194,18 @@
                                     input{
                                         height:auto;
                                     }
+                                }
+                                .historylink{
+                                    position: absolute;
+                                    right: 5px;
+                                    font-size: 13px;
+                                    bottom: -20px;
+                                    font-weight: 600;  
+                                    cursor:pointer;
+                                    text-decoration: underline;
+                                    &:hover{
+                                        color:#7FB541;   
+                                    }   
                                 } 
                                 .error{
                                         margin: 0;
@@ -980,7 +1028,11 @@
                                                 opacity: 0;
                                             }
                                         }
-                                    }           
+                                    } 
+                                    &.current{
+                                        color:#ff4000;   
+                                        font-weight: 600;
+                                    }          
                                 }                                           
                                 input[type="text"], 
                                 input[type="email"],  

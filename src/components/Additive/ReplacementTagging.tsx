@@ -270,45 +270,78 @@ const ReplacementTagging = ({
         </Modal.Header>
         <Modal.Body>
           <div className="replacementTagging-container">
-            <ul className="replacementTagging-list">
-              <li>
-                <div className="mergeCol">
-                  <label htmlFor="status">Status</label>
-                  <Select
-                    name="status"
-                    options={PRIOR_REPLACEMENT_STATUS_LIST}
-                    onChange={(selectedOption) =>
-                      handleSelectChange('status', selectedOption)
-                    }
-                    value={PRIOR_REPLACEMENT_STATUS_LIST.find(
-                      (obj) => obj.value == status
-                    )}
+            <div className="replacementTagging-main-block">
+              <ul className="replacementTagging-list">
+                <li>
+                  <div className="mergeCol">
+                    <label htmlFor="status">Status</label>
+                    <Select
+                      name="status"
+                      options={PRIOR_REPLACEMENT_STATUS_LIST}
+                      onChange={(selectedOption) =>
+                        handleSelectChange('status', selectedOption)
+                      }
+                      value={PRIOR_REPLACEMENT_STATUS_LIST.find(
+                        (obj) => obj.value == status
+                      )}
+                    />
+                  </div>
+                  <div className="mergeCol">
+                    <label htmlFor="replacementType">Replacement Type</label>
+                    <Select
+                      name="replacementType"
+                      options={PRIOR_REPLACEMENT_TYPE_LIST}
+                      onChange={(selectedOption) =>
+                        handleSelectChange('replacementType', selectedOption)
+                      }
+                      value={PRIOR_REPLACEMENT_TYPE_LIST.find(
+                        (obj) => obj.value == replacementType
+                      )}
+                    />
+                  </div>
+                </li>
+                <li>
+                  <label htmlFor="comment">Comments</label>
+                  <textarea
+                    name="comment"
+                    value={comment}
+                    onChange={(e) => onChange(e.currentTarget.value)}
+                    placeholder="Write your comments here"
+                  />
+                  <span class="historylink">History</span>
+                </li>
+              </ul>
+              <div className="historyBlock-listing">
+                <div className="closeIcon">
+                  <ImageLoader
+                    className="imgFirst img-fluid"
+                    name="close-green.png"
                   />
                 </div>
-                <div className="mergeCol">
-                  <label htmlFor="replacementType">Replacement Type</label>
-                  <Select
-                    name="replacementType"
-                    options={PRIOR_REPLACEMENT_TYPE_LIST}
-                    onChange={(selectedOption) =>
-                      handleSelectChange('replacementType', selectedOption)
-                    }
-                    value={PRIOR_REPLACEMENT_TYPE_LIST.find(
-                      (obj) => obj.value == replacementType
-                    )}
-                  />
-                </div>
-              </li>
-              <li>
-                <label htmlFor="comment">Comments</label>
-                <textarea
-                  name="comment"
-                  value={comment}
-                  onChange={(e) => onChange(e.currentTarget.value)}
-                  placeholder="Write your comments here"
-                />
-              </li>
-            </ul>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Comments</th>
+                      <th>Added By, Added on</th>                    
+                    </tr>
+                  </thead>
+                  <tbody>  
+                    <tr>
+                      <td>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</td>
+                      <td>James Smith, Alex Rob</td>                    
+                   </tr>
+                    <tr>
+                      <td>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</td>
+                      <td>James Smith, Alex Rob</td>                    
+                   </tr>
+                    <tr>
+                      <td>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</td>
+                      <td>James Smith, Alex Rob</td>                    
+                   </tr>
+                  </tbody> 
+                </table>
+              </div>
+            </div>   
             <div className="additive-Full-sec">
               <div className="additive-col-new">
                 <div className="product-title-header">
