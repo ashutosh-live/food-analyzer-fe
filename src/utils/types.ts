@@ -123,13 +123,13 @@ export type GridData =
   | Record<string, never>;
 
 export type GeneGridRow = {
-    id: number;
-    description: string;
-    location: string;
-    aliases: string;
-  };
-  export type ProteinGridData =
-  |{
+  id: number;
+  description: string;
+  location: string;
+  aliases: string;
+};
+export type ProteinGridData =
+  | {
       page: number;
       totalResultCount: number;
       rowList: ProteinGridRow[];
@@ -137,13 +137,13 @@ export type GeneGridRow = {
       startDate?: number;
       endDate?: number;
     }
-    | Record<string, never>;;  
-  export type ProteinGridRow = {
-    id: string;
-    gi: string;
-    accessionVersion: string;
-    title: string;
-  };  
+  | Record<string, never>;
+export type ProteinGridRow = {
+  id: string;
+  gi: string;
+  accessionVersion: string;
+  title: string;
+};
 export type ImageData = {
   imageId: number;
   default: number;
@@ -204,6 +204,9 @@ export type TabPaneSettings = {
       tabProps: ComponentProps[];
       dataId: number;
       plantExtractionId: number;
+      readOnly?: boolean;
+      functionality?: number;
+      data?: any;
     }>
   >;
 }[];

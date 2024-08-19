@@ -13,6 +13,7 @@ interface TabPaneProps {
   dataID: number;
   plantExtractionId: number;
   readOnly: boolean;
+  functionality: number;
 }
 
 const PlantPropertiesForm = ({
@@ -21,6 +22,7 @@ const PlantPropertiesForm = ({
   dataID,
   plantExtractionId,
   readOnly,
+  functionality,
 }: TabPaneProps) => {
   const dispatch = useAppDispatch();
   const { plantProps } = useAppSelector((state) => state.plantDetail);
