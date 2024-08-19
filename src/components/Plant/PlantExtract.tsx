@@ -138,9 +138,15 @@ const PlantExtract = ({ plantId, data }: PlantExtractProp) => {
   const handleFormChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
+    event.currentTarget.name == 'preparation' &&
     event.currentTarget.value === ''
       ? setPreparationError(true)
       : setPreparationError(false);
+
+    event.currentTarget.value.trim().length < 20
+      ? setPreparationCountError(true)
+      : setPreparationCountError(false);
+
     setExtractionFormData({
       ...extractionFormData,
       [event.currentTarget.name]: event.currentTarget.value,
@@ -189,7 +195,11 @@ const PlantExtract = ({ plantId, data }: PlantExtractProp) => {
       !extractionFormData || !extractionFormData.preparation
     );
     let countPreparationStatus = false;
-    if(extractionFormData && extractionFormData.preparation && extractionFormData.preparation.length<=20){
+    if (
+      extractionFormData &&
+      extractionFormData.preparation &&
+      extractionFormData.preparation.length <= 20
+    ) {
       countPreparationStatus = true;
     }
     setPlantFormError(updatedPlantFormStatus);
