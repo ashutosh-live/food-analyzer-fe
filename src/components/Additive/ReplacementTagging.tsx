@@ -308,16 +308,22 @@ const ReplacementTagging = ({
                     onChange={(e) => onChange(e.currentTarget.value)}
                     placeholder="Write your comments here"
                   />
-                  <span class="historylink">History</span>
+                  <span class="historylink">History 
+                    <div className="closeIcon">
+                      <ImageLoader
+                        className="imgFirst img-fluid"
+                        name="down-arrow.png"
+                      />
+                      <ImageLoader
+                        className="imghover img-fluid"
+                        name="down-arrow-green.png"
+                      />                      
+                    </div>
+                  </span>
                 </li>
               </ul>
               <div className="historyBlock-listing">
-                <div className="closeIcon">
-                  <ImageLoader
-                    className="imgFirst img-fluid"
-                    name="close-green.png"
-                  />
-                </div>
+                
                 <table>
                   <thead>
                     <tr>
@@ -328,7 +334,12 @@ const ReplacementTagging = ({
                   <tbody>  
                     <tr>
                       <td>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</td>
-                      <td>James Smith, Alex Rob</td>                    
+                      <td>
+                        <label>
+                          <h3>Test Tulika Software</h3>
+                          <p>08-09-2023</p>
+                        </label>
+                      </td>                    
                    </tr>
                     <tr>
                       <td>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</td>

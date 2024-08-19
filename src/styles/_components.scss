@@ -111,32 +111,77 @@
                                 width: 100%;
                                 margin: 10px 0;  
                                 position:relative;    
-                                .closeIcon{
-                                    width: 22px;
-                                    position: absolute;
-                                    right: -5px;
-                                    top: -4px;
-                                    img{
-                                        width:100%;   
-                                    }
-                                }                              
+                                                              
                                 table{
                                     border-collapse: collapse;
                                     width: 100%;
-                                    th{
+                                    box-shadow: rgba(17, 17, 26, 0.05) 0px 1px 0px, rgba(17, 17, 26, 0.1) 0px 0px 8px;
+                                    border-radius: 10px;
+                                    padding: 15px;
+                                    tr{
                                         &:first-child{
-                                            width:80%;   
+                                            td{
+                                                padding-top:0px;
+                                            }
                                         }
                                         &:last-child{
-                                            width:20%;   
+                                            td{
+                                                padding-bottom:15px;    
+                                            }    
                                         }
-                                    }
-                                    td, th {
-                                      border: 1px solid #dddddd;
-                                      text-align: left;
-                                      padding: 8px;
-                                    }
-                                    
+                                        th{
+                                            text-align: left;
+                                            padding:14px 15px 8px 15px;
+                                            vertical-align: top; 
+                                            &:first-child{
+                                                width:80%;   
+                                            }
+                                            &:last-child{
+                                                width:20%;   
+                                            }
+                                        }
+                                        td{                                      
+                                            text-align: left;
+                                            padding: 10px 15px;
+                                            vertical-align: top; 
+                                                                                    
+                                            label {    
+                                                display:block;                         
+                                                h3{
+                                                    font-size: 12px;
+                                                    font-weight:bold;
+                                                    margin:0px;                            
+                                                    line-height:15px;                                                                                       
+                                                    white-space: nowrap;
+                                                    overflow: hidden;
+                                                    text-overflow: ellipsis;
+                                                    padding-right: 15px;
+                                                    width:180px;                                
+                                                    @media screen and (max-width:1600px) {
+                                                        width:165px;   
+                                                    }
+                                                    @media screen and (max-width:1440px) {
+                                                        width:155px;   
+                                                    }
+                                                    @media screen and (max-width:1366px) {
+                                                        width:145px;   
+                                                    }
+                                                    @media screen and (max-width:1280px) {
+                                                        width:135px;   
+                                                    }                                
+                                                }
+                                                p{
+                                                    font-size: 12px;
+                                                    font-weight: 400;
+                                                    margin:0px;
+                                                    @media screen and (max-width:1366px) {
+                                                        font-size: 11px;
+                                                        line-height: 14px;
+                                                    }
+                                                }
+                                            }    
+                                        }
+                                    }                                        
                                 }    
                             }   
                         }
@@ -202,10 +247,53 @@
                                     bottom: -20px;
                                     font-weight: 600;  
                                     cursor:pointer;
-                                    text-decoration: underline;
+                                    .closeIcon{
+                                        width:13px;
+                                        display: inline-block;
+                                        margin-left:5px;
+                                        img{
+                                            width:100%;   
+                                            &.imgFirst {
+                                                display: inline-block;
+                                                opacity: 1;
+                                            }
+                                            &.imghover {
+                                                display: none;
+                                                opacity: 0;
+                                            }
+                                        }
+                                    }
                                     &:hover{
-                                        color:#7FB541;   
-                                    }   
+                                        color:#7FB541;  
+                                        .closeIcon{
+                                            img{
+                                                &.imgFirst {
+                                                    display: none;
+                                                    opacity: 0;
+                                                }
+                                                &.imghover {
+                                                    display: inline-block;
+                                                    opacity: 1;
+                                                }
+                                            }
+                                        } 
+                                    } 
+                                    &.active{
+                                        color:#7FB541;  
+                                        .closeIcon{
+                                            transform: rotate(180deg);
+                                            img{
+                                                &.imgFirst {
+                                                    display: none;
+                                                    opacity: 0;
+                                                }
+                                                &.imghover {
+                                                    display: inline-block;
+                                                    opacity: 1;
+                                                }
+                                            }
+                                        }    
+                                    }
                                 } 
                                 .error{
                                         margin: 0;
@@ -1030,8 +1118,10 @@
                                         }
                                     } 
                                     &.current{
-                                        color:#ff4000;   
-                                        font-weight: 600;
+                                        font-weight: 800;
+                                        background: #FFFF00;
+                                        width: auto;
+                                        padding: 0 9px;
                                     }          
                                 }                                           
                                 input[type="text"], 
