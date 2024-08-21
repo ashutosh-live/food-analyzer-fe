@@ -29,9 +29,9 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Label: 'Ph Maximum Concentration',
     Type: 'range',
     Functionality: [
-      223, 215, 213, 217, 212, 230, 214, 223, 226, 219, 225, 222, 218, 236, 210,
-      237, 216, 240, 239, 232, 229, 228, 238, 224, 623, 624, 625, 626, 627, 628,
-      629,
+      223, 215, 213, 217, 212, 230, 211, 214, 223, 226, 219, 225, 222, 218, 236,
+      210, 237, 216, 240, 239, 232, 229, 228, 238, 224, 623, 624, 625, 626, 627,
+      628, 629, 233,
     ],
   },
   {
@@ -46,8 +46,8 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     Label: 'Moisture (%)',
     Type: 'decimalNegativePositive',
     Functionality: [
-      223, 215, 217, 230, 214, 223, 226, 219, 225, 222, 218, 236, 210, 237, 216,
-      240, 239, 232, 229, 228, 238, 224, 623, 624, 625, 626, 627, 628,
+      223, 215, 217, 230, 211, 214, 223, 226, 219, 225, 222, 218, 236, 210, 237,
+      216, 240, 239, 232, 229, 228, 238, 224, 623, 624, 625, 626, 627, 628, 233,
     ],
   },
   {
@@ -233,7 +233,7 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     DbName: 'emulsion_stability',
     Label: 'Emulsion Stability (%)',
     Type: 'decimalNegativePositive',
-    Functionality: [230, 214, 223, 623, 627, 629],
+    Functionality: [230, 211, 214, 223, 623, 627, 629, 233],
   },
   {
     ID: 'emulsion_stabilitySourceLink',
@@ -246,7 +246,7 @@ export const PHYSICO_CHEMICAL_PROPERTIES = [
     DbName: 'emulsion_ability',
     Label: 'Emulsion ability (%)',
     Type: 'textarea',
-    Functionality: [230, 223],
+    Functionality: [230, 211, 223, 233],
   },
   {
     ID: 'emulsion_abilitySourceLink',
