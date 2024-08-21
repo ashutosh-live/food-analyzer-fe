@@ -789,3 +789,8 @@ export type LinkedPreparation = {
   plantImage?: string;
   plantId?: number | string;
 };
+export type ReplacementComments = {
+  comment: string;
+  addedBy: string;
+  addedOn: string;
+}[];

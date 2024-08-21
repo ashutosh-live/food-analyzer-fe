@@ -891,3 +891,24 @@ export const otherPriorAdditives = (additiveReplacementId: number) =>
         message: error,
       };
     });
+export const getCommentsHistoryByReplacementId = (
+  additiveReplacementId: number
+) =>
+  fetcher(
+    `/additiveReplacements/get-replacements-comment-history/${additiveReplacementId}`,
+    {
+      method: 'GET',
+    }
+  )
+    .then((response) => response.json())
+    .then((data) => {
+      return data;
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });
