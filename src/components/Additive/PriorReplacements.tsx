@@ -14,7 +14,6 @@ import {
   FoodCategoryLookUp,
   GRID_FILTER_TYPE,
   GridRow,
-  LookUp,
   ProductCategoryLookUp,
   SORT_ORDER,
 } from '../../utils/types';
@@ -24,6 +23,7 @@ import PlantPreview from './PlantPreview';
 interface PriorReplacementsProps {
   additiveId: number;
   additivePlantReplacementTagging: number;
+  functionality: number;
 }
 const getGridFilterSelection = ({
   page = 1,
@@ -62,7 +62,7 @@ const getGridFilterSelection = ({
   };
   return filters;
 };
-const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
+const PriorReplacements = ({ additiveId, functionality }: PriorReplacementsProps) => {
   const dispatch = useAppDispatch();
   const {
     replacementGridData,
@@ -247,6 +247,7 @@ const PriorReplacements = ({ additiveId }: PriorReplacementsProps) => {
           showPlantDetail={showPlantDetail}
           selectedRowDetails={selectedRowDetails}
           handleCancel={handleCancelModal}
+          functionality={functionality}
         />
       )}
     </>

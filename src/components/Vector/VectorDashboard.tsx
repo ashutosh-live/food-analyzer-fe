@@ -1,12 +1,13 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 import { useAppSelector, useAppDispatch } from '../../hooks';
 import { getVectorGridData } from '../../slices/dashboard';
 import DataGrid, { computeFilters } from '../DataGrid';
 
-import { GRID_FILTER_TYPE, SORT_ORDER } from '../../utils/types';
+import { GRID_FILTER_TYPE, GridRow, SORT_ORDER } from '../../utils/types';
 
 import { VECTOR_GRID_SETTINGS } from '../../utils/dashboard';
+import VectorDetails from './VectorDetails';
 
 const getGridFilterSelection = ({
   page = 1,
@@ -47,9 +48,9 @@ const getGridFilterSelection = ({
 
 const VectorDashboard = () => {
   const dispatch = useAppDispatch();
-  const additivesGridFilterOptions = useAppSelector(
-    (state) => state.dashboard.additivesFilterOptions
-  );
+  const [showVectorDetails, setShowVectorDetails] = useState(false);
+  const [vectorId, setVectorId] = useState(0);
+  const [vectorDataObj, setVectorDataObj] = useState({});
   const vectorGridData = useAppSelector(
     (state) => state.dashboard.vectorGridData
   );
@@ -65,6 +66,15 @@ const VectorDashboard = () => {
   const handleGridAttrChange = (val) => {
     dispatch(getVectorGridData(getGridFilterSelection(val)));
   };
+  const handleRowClick = (rowItem: GridRow) => {
+    setShowVectorDetails(true);
+    setVectorId(+rowItem.id);
+    setVectorDataObj(rowItem.data);
+  };
+  const handleCancel = () => {
+    setShowVectorDetails(false);
+  };
+
   return (
     <>
       <section className="middle-wrapper">
@@ -86,9 +96,18 @@ const VectorDashboard = () => {
               page: vectorGridData.page - 1,
             }}
             onAttrChange={handleGridAttrChange}
+            onRowClick={handleRowClick}
           />
         </div>
       </section>
+      {showVectorDetails && (
+        <VectorDetails
+          showVectorDetails={showVectorDetails}
+          vectorId={vectorId}
+          vectorDataObj={vectorDataObj}
+          handleCancel={handleCancel}
+        />
+      )}
     </>
   );
 };

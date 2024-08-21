@@ -104,6 +104,87 @@
                         float:left;
                         width:100%;
                         margin-top:20px;
+                        .replacementTagging-main-block{
+                            position:relative; 
+                            .historyBlock-listing{
+                                float: left;
+                                width: 100%;
+                                margin: 10px 0;  
+                                position:relative;    
+                                                              
+                                table{
+                                    border-collapse: collapse;
+                                    width: 100%;
+                                    box-shadow: rgba(17, 17, 26, 0.05) 0px 1px 0px, rgba(17, 17, 26, 0.1) 0px 0px 8px;
+                                    border-radius: 10px;
+                                    padding: 15px;
+                                    tr{
+                                        &:first-child{
+                                            td{
+                                                padding-top:0px;
+                                            }
+                                        }
+                                        &:last-child{
+                                            td{
+                                                padding-bottom:15px;    
+                                            }    
+                                        }
+                                        th{
+                                            text-align: left;
+                                            padding:14px 15px 8px 15px;
+                                            vertical-align: top; 
+                                            &:first-child{
+                                                width:80%;   
+                                            }
+                                            &:last-child{
+                                                width:20%;   
+                                            }
+                                        }
+                                        td{                                      
+                                            text-align: left;
+                                            padding: 10px 15px;
+                                            vertical-align: top; 
+                                                                                    
+                                            label {    
+                                                display:block;                         
+                                                h3{
+                                                    font-size: 12px;
+                                                    font-weight:bold;
+                                                    margin:0px;                            
+                                                    line-height:15px;                                                                                       
+                                                    white-space: nowrap;
+                                                    overflow: hidden;
+                                                    text-overflow: ellipsis;
+                                                    padding-right: 15px;
+                                                    width:180px;                                
+                                                    @media screen and (max-width:1600px) {
+                                                        width:165px;   
+                                                    }
+                                                    @media screen and (max-width:1440px) {
+                                                        width:155px;   
+                                                    }
+                                                    @media screen and (max-width:1366px) {
+                                                        width:145px;   
+                                                    }
+                                                    @media screen and (max-width:1280px) {
+                                                        width:135px;   
+                                                    }                                
+                                                }
+                                                p{
+                                                    font-size: 12px;
+                                                    font-weight: 400;
+                                                    margin:0px;
+                                                    @media screen and (max-width:1366px) {
+                                                        font-size: 11px;
+                                                        line-height: 14px;
+                                                    }
+                                                }
+                                            }    
+                                        }
+                                    }                                        
+                                }    
+                            }   
+                        }
                         .replacementTagging-list{
                             float:left;
                             width:100%;
@@ -157,6 +238,61 @@
                                 .css-6j8wv5-Input{ 
                                     input{
                                         height:auto;
+                                    }
+                                }
+                                .historylink{
+                                    position: absolute;
+                                    right: 5px;
+                                    font-size: 13px;
+                                    bottom: -20px;
+                                    font-weight: 600;  
+                                    cursor:pointer;
+                                    .closeIcon{
+                                        width:13px;
+                                        display: inline-block;
+                                        margin-left:5px;
+                                        img{
+                                            width:100%;   
+                                            &.imgFirst {
+                                                display: inline-block;
+                                                opacity: 1;
+                                            }
+                                            &.imghover {
+                                                display: none;
+                                                opacity: 0;
+                                            }
+                                        }
+                                    }
+                                    &:hover{
+                                        color:#7FB541;  
+                                        .closeIcon{
+                                            img{
+                                                &.imgFirst {
+                                                    display: none;
+                                                    opacity: 0;
+                                                }
+                                                &.imghover {
+                                                    display: inline-block;
+                                                    opacity: 1;
+                                                }
+                                            }
+                                        } 
+                                    } 
+                                    &.active{
+                                        color:#7FB541;  
+                                        .closeIcon{
+                                            transform: rotate(180deg);
+                                            img{
+                                                &.imgFirst {
+                                                    display: none;
+                                                    opacity: 0;
+                                                }
+                                                &.imghover {
+                                                    display: inline-block;
+                                                    opacity: 1;
+                                                }
+                                            }
+                                        }    
                                     }
                                 } 
                                 .error{
@@ -980,7 +1116,13 @@
                                                 opacity: 0;
                                             }
                                         }
-                                    }           
+                                    } 
+                                    &.current{
+                                        font-weight: 800;
+                                        background: #FFFF00;
+                                        width: auto;
+                                        padding: 0 9px;
+                                    }          
                                 }                                           
                                 input[type="text"], 
                                 input[type="email"],  

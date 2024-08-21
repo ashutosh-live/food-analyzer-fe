@@ -1,12 +1,13 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 import { useAppSelector, useAppDispatch } from '../../hooks';
 import { getMicrobialStrainsData } from '../../slices/dashboard';
 import DataGrid, { computeFilters } from '../DataGrid';
 
-import { GRID_FILTER_TYPE, SORT_ORDER } from '../../utils/types';
+import { GRID_FILTER_TYPE, GridRow, SORT_ORDER } from '../../utils/types';
 
 import { MICROB_STRAIN_GRID_SETTINGS } from '../../utils/dashboard';
+import MicrobialStrainDetails from './MicrobialStrainDetails';
 
 const getGridFilterSelection = ({
   page = 1,
@@ -47,9 +48,9 @@ const getGridFilterSelection = ({
 
 const MicrobialStrainsDashboard = () => {
   const dispatch = useAppDispatch();
-  const additivesGridFilterOptions = useAppSelector(
-    (state) => state.dashboard.additivesFilterOptions
-  );
+  const [showDetails, setShowDetails] = useState(false);
+  const [microbialStrainId, setMicrobialStrainId] = useState(0);
+  const [microbialStrainDataObj, setMicrobialStrainDataObjj] = useState({});
   const microbStrainGridData = useAppSelector(
     (state) => state.dashboard.microbStrainGridData
   );
@@ -66,6 +67,14 @@ const MicrobialStrainsDashboard = () => {
   }, []);
   const handleGridAttrChange = (val) => {
     dispatch(getMicrobialStrainsData(getGridFilterSelection(val)));
+  };
+  const handleRowClick = (rowItem: GridRow) => {
+    setShowDetails(true);
+    setMicrobialStrainId(+rowItem.id);
+    setMicrobialStrainDataObjj(rowItem.data);
+  };
+  const handleCancel = () => {
+    setShowDetails(false);
   };
   return (
     <>
@@ -88,9 +97,18 @@ const MicrobialStrainsDashboard = () => {
               page: microbStrainGridData.page - 1,
             }}
             onAttrChange={handleGridAttrChange}
+            onRowClick={handleRowClick}
           />
         </div>
       </section>
+      {showDetails && (
+        <MicrobialStrainDetails
+          showDetails={showDetails}
+          microbialStrainId={microbialStrainId}
+          microbialStrainDataObj={microbialStrainDataObj}
+          handleCancel={handleCancel}
+        />
+      )}
     </>
   );
 };
