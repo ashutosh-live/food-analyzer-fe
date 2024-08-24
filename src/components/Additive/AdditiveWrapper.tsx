@@ -56,9 +56,8 @@ const AdditiveWrapper = () => {
   const [isShowConfirmModel, setShowConfirmModel] = useState(false);
   const [isSaveBtnClick, setSaveBtnClick] = useState(false);
   const [currentModal, setCurrentModal] = useState('');
-  
-  let LEFT_MENU = ADDITIVE_LEFT_MENU;
 
+  let LEFT_MENU = ADDITIVE_LEFT_MENU;
 
   useEffect(() => {
     (async () => {
@@ -101,14 +100,15 @@ const AdditiveWrapper = () => {
   const handleReworkPending = () => {
     dispatch(updateReworkAdditiveStatus(additiveId));
   };
-  if(!(isUltraprocessed == 0 && isAnimalBased == 0)){
-     LEFT_MENU = INGREDIENT_LEFT_MENU;
+  if (!(isUltraprocessed == 0 && isAnimalBased == 0)) {
+    LEFT_MENU = INGREDIENT_LEFT_MENU;
   }
-  
+
   const renderTab = () => {
     if (
       activeLeftMenu === 'additive-details' &&
-      isAnimalBased == 1 && isUltraprocessed != 1
+      isAnimalBased == 1 &&
+      isUltraprocessed != 1
     ) {
       return (
         <TabPaneGrid
@@ -119,7 +119,8 @@ const AdditiveWrapper = () => {
       );
     } else if (
       activeLeftMenu === 'additive-details' &&
-      isUltraprocessed == 1 && isAnimalBased != 1
+      isUltraprocessed == 1 &&
+      isAnimalBased != 1
     ) {
       return (
         <TabPaneGrid
@@ -160,7 +161,11 @@ const AdditiveWrapper = () => {
           additiveId={additiveId}
           functionality={additiveFunctionality}
           additivePlantReplacementTagging={additivePlantReplacementTagging}
-          functionalityName={_.camelCase(additiveFunctionalityName?additiveFunctionalityName.toLowerCase():"")}
+          functionalityName={_.camelCase(
+            additiveFunctionalityName
+              ? additiveFunctionalityName.toLowerCase()
+              : ''
+          )}
         />
       );
     } else if (
@@ -182,6 +187,7 @@ const AdditiveWrapper = () => {
         <PriorReplacements
           additiveId={additiveId}
           additivePlantReplacementTagging={additivePlantReplacementTagging}
+          functionality={additiveFunctionality}
         />
       );
     } else if (activeLeftMenu === 'internet') {

@@ -139,9 +139,7 @@ const HeaderBar = () => {
                   )}
                   <li
                     className={`list-item ${
-                      location.pathname.includes('/microbial-strains')
-                        ? 'active'
-                        : ''
+                      location.pathname.includes('/fara') ? 'active' : ''
                     }`}
                   >
                     <Link to="/fara">FARA</Link>

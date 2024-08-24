@@ -9,6 +9,7 @@ import {
   GridData,
   GridFilterOptionsMap,
   LookUp,
+  ReplacementComments,
   ReplacementData,
   ReplacementGroupLog,
   ReplacementTagData,
@@ -72,6 +73,7 @@ interface AdditiveDetail {
   replacementFilterOptions: GridFilterOptionsMap;
   additiveAssignmentFilterOptions: GridFilterOptionsMap;
   otherPriorReplacements: GridData;
+  replacementCommentsData: ReplacementComments;
 }
 
 // Define the initial state using that type
@@ -127,6 +129,7 @@ const initialState: AdditiveDetail = {
   replacementFilterOptions: {},
   additiveAssignmentFilterOptions: {},
   otherPriorReplacements: {},
+  replacementCommentsData: <ReplacementComments>[],
 };
 
 export const additiveDetailSlice = createSlice({
@@ -552,6 +555,19 @@ export const additiveDetailSlice = createSlice({
     setLinkPreparationIdSucceeded: (state, action) => {
       state.linkPreparationId = action.payload;
     },
+    //comments history
+    getReplacementCommentsSucceeded: (
+      state,
+      action: PayloadAction<ReplacementComments>
+    ) => {
+      state.replacementCommentsData = action.payload;
+      state.status = SERVICE_STATUS.SUCCESS;
+    },
+    getReplacementCommentsFailed: (state, action: PayloadAction<string>) => {
+      state.errorMsg = action.payload;
+      state.replacementCommentsData = <ReplacementComments>[];
+      state.status = SERVICE_STATUS.FAILED;
+    },
   },
 });
 export const {
@@ -631,6 +647,8 @@ export const {
   otherPriorReplacementsFailed,
   otherPriorReplacementsSucceeded,
   setLinkPreparationIdSucceeded,
+  getReplacementCommentsFailed,
+  getReplacementCommentsSucceeded,
 } = additiveDetailSlice.actions;
 
 export const getProductCategoriesLookUp =
@@ -1426,6 +1444,19 @@ export const getOtherPriorAdditives =
 export const setLinkPreparationId =
   (linkPreparationId: number) => async (dispatch: AppDispatch) => {
     dispatch(setLinkPreparationIdSucceeded(linkPreparationId));
+  };
+export const getCommentsHistoryByreplacementId =
+  (additiveReplacementId: number) => async (dispatch: AppDispatch) => {
+    dispatch(getReplacementTagInProgress());
+    const response =
+      await AdditiveDetailService.getCommentsHistoryByReplacementId(
+        additiveReplacementId
+      );
+    if (!response.status) {
+      dispatch(getReplacementCommentsFailed(response.message));
+    } else {
+      dispatch(getReplacementCommentsSucceeded(response.data));
+    }
   };
 
 export default additiveDetailSlice.reducer;

@@ -7,9 +7,10 @@ import {
   ProductCategoryLookUp,
 } from '../../utils/types';
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
   getAdditiveReplacementTags,
+  getCommentsHistoryByreplacementId,
   getOtherPriorAdditives,
 } from '../../slices/additiveDetail';
 import Overlay from '../Overlay';
@@ -58,14 +59,15 @@ const ReplacementTagging = ({
   replacementType,
   status,
 }: ReplacementTaggingProp) => {
-  const { productCategoryLookUp, foodCategoryLookUp } = useAppSelector(
-    (state) => state.additiveDetail
-  );
+  const { productCategoryLookUp, foodCategoryLookUp, replacementCommentsData } =
+    useAppSelector((state) => state.additiveDetail);
   const dispatch = useAppDispatch();
-
+  const [showCommentsHistory, setShowCommentsHistory] = useState(false);
   useEffect(() => {
     additiveReplacementId > 0 &&
       dispatch(getOtherPriorAdditives(additiveReplacementId));
+    additiveReplacementId > 0 &&
+      dispatch(getCommentsHistoryByreplacementId(additiveReplacementId));
     (async () => {
       dispatch(showOverlay());
       if (additiveId > 0 && additiveReplacementId > 0) {
@@ -254,7 +256,12 @@ const ReplacementTagging = ({
     updateobj['comment'] = comment;
     filteredArray[index] = updateobj;
     setSelectedFoodCategory(filteredArray);
-    console.log(updateobj);
+  };
+
+  const handleArrowClick = () => {
+    setShowCommentsHistory(!showCommentsHistory);
+    additiveReplacementId > 0 &&
+      dispatch(getCommentsHistoryByreplacementId(additiveReplacementId));
   };
 
   return (
@@ -270,45 +277,99 @@ const ReplacementTagging = ({
         </Modal.Header>
         <Modal.Body>
           <div className="replacementTagging-container">
-            <ul className="replacementTagging-list">
-              <li>
-                <div className="mergeCol">
-                  <label htmlFor="status">Status</label>
-                  <Select
-                    name="status"
-                    options={PRIOR_REPLACEMENT_STATUS_LIST}
-                    onChange={(selectedOption) =>
-                      handleSelectChange('status', selectedOption)
-                    }
-                    value={PRIOR_REPLACEMENT_STATUS_LIST.find(
-                      (obj) => obj.value == status
-                    )}
+            <div className="replacementTagging-main-block">
+              <ul className="replacementTagging-list">
+                <li>
+                  <div className="mergeCol">
+                    <label htmlFor="status">Status</label>
+                    <Select
+                      name="status"
+                      options={PRIOR_REPLACEMENT_STATUS_LIST}
+                      onChange={(selectedOption) =>
+                        handleSelectChange('status', selectedOption)
+                      }
+                      value={PRIOR_REPLACEMENT_STATUS_LIST.find(
+                        (obj) => obj.value == status
+                      )}
+                    />
+                  </div>
+                  <div className="mergeCol">
+                    <label htmlFor="replacementType">Replacement Type</label>
+                    <Select
+                      name="replacementType"
+                      options={PRIOR_REPLACEMENT_TYPE_LIST}
+                      onChange={(selectedOption) =>
+                        handleSelectChange('replacementType', selectedOption)
+                      }
+                      value={PRIOR_REPLACEMENT_TYPE_LIST.find(
+                        (obj) => obj.value == replacementType
+                      )}
+                    />
+                  </div>
+                </li>
+                <li>
+                  <label htmlFor="comment">Comments</label>
+                  <textarea
+                    name="comment"
+                    value={comment}
+                    onChange={(e) => onChange(e.currentTarget.value)}
+                    placeholder="Write your comments here"
                   />
-                </div>
-                <div className="mergeCol">
-                  <label htmlFor="replacementType">Replacement Type</label>
-                  <Select
-                    name="replacementType"
-                    options={PRIOR_REPLACEMENT_TYPE_LIST}
-                    onChange={(selectedOption) =>
-                      handleSelectChange('replacementType', selectedOption)
-                    }
-                    value={PRIOR_REPLACEMENT_TYPE_LIST.find(
-                      (obj) => obj.value == replacementType
+                  {replacementCommentsData &&
+                    replacementCommentsData.length > 0 && (
+                      <span
+                        className={
+                          showCommentsHistory
+                            ? 'active historylink'
+                            : 'historylink'
+                        }
+                        aria-hidden
+                        onClick={handleArrowClick}
+                      >
+                        Click To See History
+                        <div className="closeIcon">
+                          <ImageLoader
+                            className="imgFirst img-fluid"
+                            name="down-arrow.png"
+                          />
+                          <ImageLoader
+                            className="imghover img-fluid"
+                            name="down-arrow-green.png"
+                          />
+                        </div>
+                      </span>
                     )}
-                  />
-                </div>
-              </li>
-              <li>
-                <label htmlFor="comment">Comments</label>
-                <textarea
-                  name="comment"
-                  value={comment}
-                  onChange={(e) => onChange(e.currentTarget.value)}
-                  placeholder="Write your comments here"
-                />
-              </li>
-            </ul>
+                </li>
+              </ul>
+              {showCommentsHistory &&
+                replacementCommentsData &&
+                replacementCommentsData.length > 0 && (
+                  <div className="historyBlock-listing">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Comments</th>
+                          <th>Added By, Added on</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {replacementCommentsData &&
+                          replacementCommentsData.map((commentsObj, index) => (
+                            <tr key={index}>
+                              <td>{commentsObj.comment}</td>
+                              <td>
+                                <label htmlFor="commentAddedBy">
+                                  <h3>{commentsObj.addedBy}</h3>
+                                  <p>{commentsObj.addedOn}</p>
+                                </label>
+                              </td>
+                            </tr>
+                          ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+            </div>
             <div className="additive-Full-sec">
               <div className="additive-col-new">
                 <div className="product-title-header">

@@ -83,21 +83,30 @@ const PlantDetail = ({ dataID, readOnly }: PlantDetailProps) => {
     setFamilyError('');
     setEdibleUseError('');
     setEdiblePartsError('');
-    if ( event.target.name === 'commonName' && event.currentTarget.value === '' ) {
+    if (
+      event.target.name === 'commonName' &&
+      event.currentTarget.value === ''
+    ) {
       setCommonNameError(PLANT_MSG.ENTER_COMMAN_NAME);
     }
-    if ( event.target.name === 'scientificName' && event.currentTarget.value === '' ) {
+    if (
+      event.target.name === 'scientificName' &&
+      event.currentTarget.value === ''
+    ) {
       setScientificNameError(PLANT_MSG.ENTER_SCIENTIFIC_NAME);
     }
-    if ( event.target.name === 'family' && event.currentTarget.value === '' ) {
+    if (event.target.name === 'family' && event.currentTarget.value === '') {
       setFamilyError(PLANT_MSG.ENTER_FAMILY_NAME);
     }
-    if ( event.target.name === 'edibleUse' && event.currentTarget.value === '' ) {
+    if (event.target.name === 'edibleUse' && event.currentTarget.value === '') {
       setEdibleUseError(PLANT_MSG.ENTER_EDIBLE_PARTS);
     }
-    if ( event.target.name === 'edibleParts' && event.currentTarget.value === '' ) {
+    if (
+      event.target.name === 'edibleParts' &&
+      event.currentTarget.value === ''
+    ) {
       setEdiblePartsError(PLANT_MSG.ENTER_EDIBLE_USES);
-    }                
+    }
   };
 
   //Function to upload plant images
@@ -157,7 +166,13 @@ const PlantDetail = ({ dataID, readOnly }: PlantDetailProps) => {
   ) => {
     if (valueChange) {
       setChangeField(event.target.name);
-      if (commonNameError === '' && scientificNameError === '' && familyError === '' && edibleUseError === '' && ediblePartsError === '') {
+      if (
+        commonNameError === '' &&
+        scientificNameError === '' &&
+        familyError === '' &&
+        edibleUseError === '' &&
+        ediblePartsError === ''
+      ) {
         dispatch(savePlantData(plantsFormData, plantId));
         setValueChange(false);
       }
@@ -278,7 +293,7 @@ const PlantDetail = ({ dataID, readOnly }: PlantDetailProps) => {
                 <label htmlFor="scientificName">Scientific name *</label>
                 <span>
                   <input
-                  className={scientificNameError ? 'error-Danger' : ''}
+                    className={scientificNameError ? 'error-Danger' : ''}
                     type="text"
                     name="scientificName"
                     value={plantsFormData.scientificName || ''}
@@ -314,7 +329,7 @@ const PlantDetail = ({ dataID, readOnly }: PlantDetailProps) => {
                 <label htmlFor="family">Family *</label>
                 <span>
                   <input
-                  className={familyError ? 'error-Danger' : ''}
+                    className={familyError ? 'error-Danger' : ''}
                     type="text"
                     name="family"
                     value={plantsFormData.family || ''}
@@ -350,7 +365,7 @@ const PlantDetail = ({ dataID, readOnly }: PlantDetailProps) => {
                 <label htmlFor="edibleUse">Edible uses *</label>
                 <span>
                   <input
-                  className={edibleUseError ? 'error-Danger' : ''}
+                    className={edibleUseError ? 'error-Danger' : ''}
                     type="text"
                     name="edibleUse"
                     value={plantsFormData.edibleUse || ''}
@@ -386,7 +401,7 @@ const PlantDetail = ({ dataID, readOnly }: PlantDetailProps) => {
                 <label htmlFor="edibleParts">Edible parts *</label>
                 <span>
                   <input
-                  className={ediblePartsError ? 'error-Danger' : ''}
+                    className={ediblePartsError ? 'error-Danger' : ''}
                     type="text"
                     name="edibleParts"
                     value={plantsFormData.edibleParts || ''}

@@ -9,10 +9,11 @@ import { validateProperty } from '../../utils/validation';
 import ImageLoader from './../ImageLoader';
 interface TabPaneProps {
   tabID: string;
-  tabProps: Record<string, string>[];
+  tabProps: Record<string, any>[];
   dataID: number;
   plantExtractionId: number;
   readOnly: boolean;
+  functionality: number;
 }
 
 const PlantPropertiesForm = ({
@@ -21,6 +22,7 @@ const PlantPropertiesForm = ({
   dataID,
   plantExtractionId,
   readOnly,
+  functionality,
 }: TabPaneProps) => {
   const dispatch = useAppDispatch();
   const { plantProps } = useAppSelector((state) => state.plantDetail);
@@ -111,10 +113,22 @@ const PlantPropertiesForm = ({
   return (
     <div className="tabsDetail-container">
       <ul className="tabsListing">
-        {tabProps.map(({ ID, DbName, Label, Type }) => {
+        {tabProps.map((tabObj) => {
+          const ID = tabObj.ID;
+          const DbName = tabObj.DbName;
+          const Label = tabObj.Label;
+          const Type = tabObj.Type;
+          const FunctionalityArr: number[] = tabObj.Functionality
+            ? tabObj.Functionality
+            : [];
+          console.log(FunctionalityArr.includes(functionality), functionality);
           return (
             <li key={ID}>
-              <label>
+              <label
+                className={
+                  FunctionalityArr.includes(functionality) ? 'current' : ''
+                }
+              >
                 {Label}
                 {progressStatus === SERVICE_STATUS.INPROGRESS &&
                   activeTabPropId === ID && (

@@ -16,6 +16,7 @@ interface PlantPreviewProps {
   selectedRowDetails: object;
   showPlantDetail: boolean;
   handleCancel: VoidFunction;
+  functionality: number;
 }
 
 const PlantPreview = ({
@@ -24,6 +25,7 @@ const PlantPreview = ({
   selectedRowDetails,
   showPlantDetail,
   handleCancel,
+  functionality,
 }: PlantPreviewProps) => {
   const dispatch = useAppDispatch();
 
@@ -53,6 +55,7 @@ const PlantPreview = ({
         plantExtractionId={plantExtractionId}
         readOnly={true}
         data={selectedRowDetails}
+        functionality={functionality}
       />
     );
   };

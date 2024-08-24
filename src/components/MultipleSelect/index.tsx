@@ -40,7 +40,10 @@ export const MultipleSelect = (props: MultiSelectProps) => {
   const { options, name, selected, onChange, ...otherProps } = props;
 
   const onChangeFunction = (selectedOptions: any) => {
-    let value = (selectedOptions && selectedOptions.map((option: OptionType) => option)) ?? [];
+    let value =
+      (selectedOptions &&
+        selectedOptions.map((option: OptionType) => option)) ??
+      [];
     onChange({ target: { name: name, value: value } });
   };
 
@@ -62,7 +65,10 @@ export const MultipleSelectTag = (props: MultiSelectTagProps) => {
   const { options, name, value, onChange, className, ...otherProps } = props;
 
   const onChangeFunction = (selectedOptions: any) => {
-    let value = (selectedOptions && selectedOptions.map((option: OptionType) => option)) ?? [];
+    let value =
+      (selectedOptions &&
+        selectedOptions.map((option: OptionType) => option)) ??
+      [];
     onChange({ target: { name: name, value: value } });
   };
 
@@ -103,7 +109,8 @@ function GetSortedValue(options: any, keyword: string): any[] {
     } catch (e) {}
     options.map((option) => {
       if (
-        option.label.slice(0, keywordLength).toLowerCase() === keyword.toLowerCase()
+        option.label.slice(0, keywordLength).toLowerCase() ===
+        keyword.toLowerCase()
       ) {
         searched.push(option);
       } else {
