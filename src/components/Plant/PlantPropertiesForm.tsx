@@ -121,6 +121,7 @@ const PlantPropertiesForm = ({
           const FunctionalityArr: number[] = tabObj.Functionality
             ? tabObj.Functionality
             : [];
+          console.log(FunctionalityArr);
           console.log(FunctionalityArr.includes(functionality), functionality);
           return (
             <li key={ID}>
