@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PLANT_DETAIL_TABS, PLANT_TABS } from '../../utils/constants';
+import { PLANT_TABS } from '../../utils/constants';
 import { GridData } from '../../utils/types';
 import TabPaneGrid from '../TabPaneGrid';
 

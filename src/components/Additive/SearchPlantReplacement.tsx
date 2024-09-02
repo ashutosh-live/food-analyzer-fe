@@ -205,6 +205,7 @@ const SearchPlantReplacement = ({
           plantExtractions={plantExtractions}
           setExtractionID={setExtractionID}
           readOnly={true}
+          functionality={functionality}
         />
       )}
       {plantExtractions && plantExtractions.totalResultCount == 0 && (
