@@ -122,10 +122,9 @@ const PlantPropertiesForm = ({
           const Label = tabObj.Label;
           const Type = tabObj.Type;
           //
-          const additiveFunctionalityArr: [] =
+          const additiveFunctionalityArr: AdditiveFunctionalityField[] =
             ADDITIVE_SUGGESION_FILTERS[functionalityName] &&
             ADDITIVE_SUGGESION_FILTERS[functionalityName];
-          console.log(additiveFunctionalityArr);
           const newadditiveFunctionalityArr =
             additiveFunctionalityArr &&
             additiveFunctionalityArr.length > 0 &&
