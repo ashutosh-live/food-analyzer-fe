@@ -4,9 +4,10 @@ import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { getTabPropsValues, updatePlantProp } from '../../slices/plantDetail';
 import { PROP_MSG } from '../../utils/messages';
-import { SERVICE_STATUS } from '../../utils/types';
+import { AdditiveFunctionalityField, SERVICE_STATUS } from '../../utils/types';
 import { validateProperty } from '../../utils/validation';
 import ImageLoader from './../ImageLoader';
+import { ADDITIVE_SUGGESION_FILTERS } from '../../utils/additiveFunctionalityMapping';
 interface TabPaneProps {
   tabID: string;
   tabProps: Record<string, any>[];
@@ -14,6 +15,7 @@ interface TabPaneProps {
   plantExtractionId: number;
   readOnly: boolean;
   functionality: number;
+  functionalityName: string;
 }
 
 const PlantPropertiesForm = ({
@@ -23,6 +25,7 @@ const PlantPropertiesForm = ({
   plantExtractionId,
   readOnly,
   functionality,
+  functionalityName,
 }: TabPaneProps) => {
   const dispatch = useAppDispatch();
   const { plantProps } = useAppSelector((state) => state.plantDetail);
@@ -118,16 +121,36 @@ const PlantPropertiesForm = ({
           const DbName = tabObj.DbName;
           const Label = tabObj.Label;
           const Type = tabObj.Type;
-          const FunctionalityArr: number[] = tabObj.Functionality
-            ? tabObj.Functionality
-            : [];
-          console.log(FunctionalityArr);
-          console.log(FunctionalityArr.includes(functionality), functionality);
+          //
+          const additiveFunctionalityArr: [] =
+            ADDITIVE_SUGGESION_FILTERS[functionalityName] &&
+            ADDITIVE_SUGGESION_FILTERS[functionalityName];
+          console.log(additiveFunctionalityArr);
+          const newadditiveFunctionalityArr =
+            additiveFunctionalityArr &&
+            additiveFunctionalityArr.length > 0 &&
+            additiveFunctionalityArr.filter(
+              (additiveObjField: AdditiveFunctionalityField) =>
+                additiveObjField.ID == ID
+            );
+          //
+          // const FunctionalityArr: number[] = tabObj.Functionality
+          //   ? tabObj.Functionality
+          //   : [];
+          // console.log(functionalityName);
+          // console.log(newadditiveFunctionalityArr);
+          // console.log(FunctionalityArr.includes(functionality), functionality);
           return (
             <li key={ID}>
               <label
+                // className={
+                //   FunctionalityArr.includes(functionality) ? 'current' : ''
+                // }
                 className={
-                  FunctionalityArr.includes(functionality) ? 'current' : ''
+                  newadditiveFunctionalityArr &&
+                  newadditiveFunctionalityArr.length > 0
+                    ? 'current'
+                    : ''
                 }
               >
                 {Label}
