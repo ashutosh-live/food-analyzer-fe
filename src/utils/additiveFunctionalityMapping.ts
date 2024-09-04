@@ -139,7 +139,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '100',
     },
     {
-      ID: 'moistureContent',
+      ID: 'moisture',
       Label: 'Moisture Content',
       AbsoluteValue: 'Within Range',
       Unit: '°C',
@@ -217,7 +217,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '8',
     },
     {
-      ID: 'moistureContent',
+      ID: 'moisture',
       Label: 'Moisture Content',
       AbsoluteValue: 'Within Range',
       Unit: '°C',
@@ -259,7 +259,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '8',
     },
     {
-      ID: 'moistureContent',
+      ID: 'moisture',
       Label: 'Moisture Content',
       AbsoluteValue: 'Within Range',
       Unit: '°C',
@@ -293,7 +293,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '8',
     },
     {
-      ID: 'moistureContent',
+      ID: 'moisture',
       Label: 'Moisture Content',
       AbsoluteValue: 'Within Range',
       Unit: '°C',
