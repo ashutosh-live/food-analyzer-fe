@@ -365,6 +365,7 @@ const PlantReplacement = ({
             plantFunctionalityId={plantFunctionalityId}
             setPlantFunctionalityId={setPlantFunctionalityId}
             additivePlantReplacementTagging={additivePlantReplacementTagging}
+            functionalityName={functionalityName}
           />
         )}
       </div>
