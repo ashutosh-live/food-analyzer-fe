@@ -421,6 +421,32 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '3000',
     },
   ],
+  flavourEnhancer: [
+    {
+      ID: 'phMaximumConcentration',
+      Label: 'pH',
+      AbsoluteValue: 'Within Range',
+      Unit: '-',
+      Min: '2',
+      Max: '8',
+    },
+    {
+      ID: 'moisture',
+      Label: 'Moisture',
+      AbsoluteValue: 'Within Range',
+      Unit: '',
+      Min: '0.1',
+      Max: '100',
+    },
+    {
+      ID: 'density',
+      Label: 'Density',
+      AbsoluteValue: 'Within Range',
+      Unit: '°C',
+      Min: '-111',
+      Max: '589',
+    },
+  ],
   flavorEnhancer: [
     {
       ID: 'phMaximumConcentration',
