@@ -363,7 +363,7 @@ const PlantFunctionalities = ({ plantId, data }: FunctionlitiesProp) => {
                         ></textarea>
                       </strong>
                     </li>
-                    {plantFunctionlityId && (
+                    {plantFunctionlityId > 0 && (
                       <li>
                         <label htmlFor="sampleSheet" aria-hidden>
                           Sample Sheet - ( Click To upload )
