@@ -353,7 +353,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '100',
     },
     {
-      ID: 'foam_capacity',
+      ID: 'foamCapacity',
       Label: 'Foaming Capacity',
       AbsoluteValue: 'Within Range',
       Unit: '-',
@@ -361,7 +361,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '100',
     },
     {
-      ID: 'foam_ability',
+      ID: 'foamAbility',
       Label: 'Foaming Stability',
       AbsoluteValue: 'Within Range',
       Unit: '-',
