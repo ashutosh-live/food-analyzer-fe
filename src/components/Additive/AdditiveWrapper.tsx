@@ -188,6 +188,11 @@ const AdditiveWrapper = () => {
           additiveId={additiveId}
           additivePlantReplacementTagging={additivePlantReplacementTagging}
           functionality={additiveFunctionality}
+          functionalityName={_.camelCase(
+            additiveFunctionalityName
+              ? additiveFunctionalityName.toLowerCase()
+              : ''
+          )}
         />
       );
     } else if (activeLeftMenu === 'internet') {

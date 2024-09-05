@@ -1,6 +1,5 @@
 import { AdditiveFunctionalityMapping } from './types';
 
-
 export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
   acidityRegulator: [
     {
@@ -27,7 +26,6 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Min: '0.1',
       Max: '3',
     },
-
   ],
   antioxidant: [
     {
@@ -141,7 +139,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '100',
     },
     {
-      ID: 'moistureContent',
+      ID: 'moisture',
       Label: 'Moisture Content',
       AbsoluteValue: 'Within Range',
       Unit: '°C',
@@ -192,7 +190,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Min: '0.1',
       Max: '100',
     },
-  ],          
+  ],
   emulsifier: [
     {
       ID: 'emulsionAbility',
@@ -219,7 +217,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '8',
     },
     {
-      ID: 'moistureContent',
+      ID: 'moisture',
       Label: 'Moisture Content',
       AbsoluteValue: 'Within Range',
       Unit: '°C',
@@ -261,14 +259,13 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '8',
     },
     {
-      ID: 'moistureContent',
+      ID: 'moisture',
       Label: 'Moisture Content',
       AbsoluteValue: 'Within Range',
       Unit: '°C',
       Min: '0',
       Max: '100',
     },
-
   ],
   emulsifyingSalt: [
     {
@@ -296,14 +293,14 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '8',
     },
     {
-      ID: 'moistureContent',
+      ID: 'moisture',
       Label: 'Moisture Content',
       AbsoluteValue: 'Within Range',
       Unit: '°C',
       Min: '0',
       Max: '100',
     },
-  ],  
+  ],
   glazingAgent: [
     {
       ID: 'phMaximumConcentration',
@@ -328,7 +325,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Unit: '°C',
       Min: '-111',
       Max: '589',
-    },       
+    },
     {
       ID: 'viscosity',
       Label: 'Viscosity',
@@ -356,21 +353,21 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '100',
     },
     {
-      ID: 'foam_capacity',
+      ID: 'foamCapacity',
       Label: 'Foaming Capacity',
       AbsoluteValue: 'Within Range',
       Unit: '-',
       Min: '0',
       Max: '100',
-    },     
+    },
     {
-      ID: 'foam_ability',
+      ID: 'foamAbility',
       Label: 'Foaming Stability',
       AbsoluteValue: 'Within Range',
       Unit: '-',
       Min: '0',
       Max: '100',
-    }, 
+    },
   ],
   antifoamingAgent: [
     {
@@ -389,7 +386,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Min: '0.1',
       Max: '100',
     },
-  ],    
+  ],
   raisingAgent: [
     {
       ID: 'phMaximumConcentration',
@@ -414,7 +411,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Unit: '°C',
       Min: '-111',
       Max: '589',
-    },       
+    },
     {
       ID: 'viscosity',
       Label: 'Viscosity',
@@ -423,6 +420,32 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Min: '0',
       Max: '3000',
     },
+  ],
+  flavourEnhancer: [
+    {
+      ID: 'phMaximumConcentration',
+      Label: 'pH',
+      AbsoluteValue: 'Within Range',
+      Unit: '-',
+      Min: '2',
+      Max: '8',
+    },
+    {
+      ID: 'moisture',
+      Label: 'Moisture',
+      AbsoluteValue: 'Within Range',
+      Unit: '',
+      Min: '0.1',
+      Max: '100',
+    },
+    // {
+    //   ID: 'density',
+    //   Label: 'Density',
+    //   AbsoluteValue: 'Within Range',
+    //   Unit: '°C',
+    //   Min: '-111',
+    //   Max: '589',
+    // },
   ],
   flavorEnhancer: [
     {
@@ -448,8 +471,8 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Unit: '°C',
       Min: '-111',
       Max: '589',
-    }
-  ],  
+    },
+  ],
   colour: [
     {
       ID: 'phMaximumConcentration',
@@ -466,7 +489,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Unit: '',
       Min: '0.1',
       Max: '100',
-    }
+    },
   ],
   carrier: [
     {
@@ -492,7 +515,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Unit: '°C',
       Min: '-111',
       Max: '589',
-    }
+    },
   ],
   colorRetentionAgent: [
     {
@@ -518,7 +541,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Unit: '-',
       Min: '0.1',
       Max: '3',
-    }, 
+    },
   ],
   sequestrant: [
     {
@@ -544,7 +567,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Unit: '-',
       Min: '0.1',
       Max: '3',
-    }, 
+    },
     {
       ID: 'chelatingActivity',
       Label: 'Chelating Activity',
@@ -552,7 +575,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Unit: '-',
       Min: '0',
       Max: '100',
-    }, 
+    },
   ],
   propellent: [
     {
@@ -578,8 +601,8 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Unit: '°C',
       Min: '-111',
       Max: '589',
-    }
-  ],  
+    },
+  ],
   carbonatingAgent: [
     {
       ID: 'phMaximumConcentration',
@@ -604,8 +627,8 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Unit: '°C',
       Min: '-111',
       Max: '589',
-    }
-  ],  
+    },
+  ],
   firmingAgent: [
     {
       ID: 'phMaximumConcentration',
@@ -622,7 +645,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Unit: '',
       Min: '0.1',
       Max: '100',
-    }
+    },
   ],
   gellingAgent: [
     {
@@ -634,7 +657,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '8',
     },
     {
-      ID: 'moistureContent',
+      ID: 'moisture',
       Label: 'Moisture Content',
       AbsoluteValue: 'Within Range',
       Unit: '°C',
@@ -648,7 +671,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Unit: '-',
       Min: '2',
       Max: '14',
-    },        
+    },
     {
       ID: 'waterHoldingCapacity',
       Label: 'WHC',
@@ -656,7 +679,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Unit: '-',
       Min: '1',
       Max: '300',
-    },   
+    },
     {
       ID: 'oilHoldingCapacity',
       Label: 'OHC',
@@ -664,7 +687,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Unit: '-',
       Min: '0',
       Max: '100',
-    },  
+    },
   ],
   humectant: [
     {
@@ -698,7 +721,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Unit: 'Cp/mPa.s',
       Min: '0',
       Max: '3000',
-    }, 
+    },
     {
       ID: 'waterActivity',
       Label: 'Water Activity',
@@ -706,8 +729,8 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Unit: '-',
       Min: '0',
       Max: '10',
-    },      
-    ],  
+    },
+  ],
   packagingGas: [
     {
       ID: 'phMaximumConcentration',
@@ -726,7 +749,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '100',
     },
   ],
-  anticaking: [
+  anticakingAgent: [
     {
       ID: 'phMaximumConcentration',
       Label: 'pH',
@@ -758,7 +781,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Unit: '-',
       Min: '0',
       Max: '10',
-    },      
+    },
   ],
   clarifyingAgent: [
     {
@@ -784,7 +807,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Unit: '%',
       Min: '0',
       Max: '100',
-    },    
+    },
   ],
   textureEnhancer: [
     {
@@ -810,15 +833,15 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Unit: '-',
       Min: '1',
       Max: '300',
-    },   
-    {   
+    },
+    {
       ID: 'viscosity',
       Label: 'Viscosity',
       AbsoluteValue: 'Within Range',
       Unit: 'Cp/mPa.s',
       Min: '0',
       Max: '3000',
-    },         
+    },
   ],
   meatTenderizer: [
     {
@@ -844,7 +867,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Unit: '-',
       Min: '0.1',
       Max: '3',
-    },     
+    },
   ],
   curingAgent: [
     {
@@ -874,13 +897,13 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '8',
     },
     {
-      ID: 'moistureContent',
+      ID: 'moisture',
       Label: 'Moisture Content',
       AbsoluteValue: 'Within Range',
       Unit: '°C',
       Min: '0',
       Max: '100',
-    },    
+    },
     {
       ID: 'emulsionStability',
       Label: 'Emulsion stability',
@@ -888,7 +911,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Unit: '%',
       Min: '0',
       Max: '100',
-    },    
+    },
     {
       ID: 'waterHoldingCapacity',
       Label: 'Water Holding Capacity',
@@ -905,7 +928,6 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Min: '0',
       Max: '100',
     },
-
   ],
   coatingAgent: [
     {
@@ -931,7 +953,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Unit: '°C',
       Min: '-111',
       Max: '589',
-    },       
+    },
     {
       ID: 'viscosity',
       Label: 'Viscosity',
@@ -958,5 +980,15 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Min: '2',
       Max: '8',
     },
-  ]            
+  ],
+  flourTreatmentAgent: [
+    {
+      ID: 'phMaximumConcentration',
+      Label: 'pH',
+      AbsoluteValue: 'Within Range',
+      Unit: '',
+      Min: '2',
+      Max: '8',
+    },
+  ],
 };

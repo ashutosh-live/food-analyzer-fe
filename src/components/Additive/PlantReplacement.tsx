@@ -46,7 +46,7 @@ const PlantReplacement = ({
   useEffect(() => {
     let updateFilters = additiveSuggestionFilters;
     ADDITIVE_SUGGESION_FILTERS[functionalityName] &&
-    ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
+      ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
         (filter: AdditiveFunctionalityField) => {
           updateFilters = {
             ...updateFilters,
@@ -194,7 +194,7 @@ const PlantReplacement = ({
   const handleDefaultFilters = () => {
     let updateFilters = additiveSuggestionFilters;
     ADDITIVE_SUGGESION_FILTERS[functionalityName] &&
-    ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
+      ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
         (filter: AdditiveFunctionalityField) => {
           updateFilters = {
             ...updateFilters,
@@ -233,7 +233,7 @@ const PlantReplacement = ({
         <div className="plantReplacement-Block addtiveColumn-Bar">
           <div className="filterSection">
             <h2>Replacements Suggestions</h2>
-          </div>  
+          </div>
           <div className="filterBar-coloum">
             <div className="main-search-1">
               <AsyncSelect
@@ -365,6 +365,7 @@ const PlantReplacement = ({
             plantFunctionalityId={plantFunctionalityId}
             setPlantFunctionalityId={setPlantFunctionalityId}
             additivePlantReplacementTagging={additivePlantReplacementTagging}
+            functionalityName={functionalityName}
           />
         )}
       </div>

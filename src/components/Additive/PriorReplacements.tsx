@@ -24,6 +24,7 @@ interface PriorReplacementsProps {
   additiveId: number;
   additivePlantReplacementTagging: number;
   functionality: number;
+  functionalityName: string;
 }
 const getGridFilterSelection = ({
   page = 1,
@@ -62,7 +63,11 @@ const getGridFilterSelection = ({
   };
   return filters;
 };
-const PriorReplacements = ({ additiveId, functionality }: PriorReplacementsProps) => {
+const PriorReplacements = ({
+  additiveId,
+  functionality,
+  functionalityName,
+}: PriorReplacementsProps) => {
   const dispatch = useAppDispatch();
   const {
     replacementGridData,
@@ -248,6 +253,7 @@ const PriorReplacements = ({ additiveId, functionality }: PriorReplacementsProps
           selectedRowDetails={selectedRowDetails}
           handleCancel={handleCancelModal}
           functionality={functionality}
+          functionalityName={functionalityName}
         />
       )}
     </>

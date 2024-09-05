@@ -27,6 +27,7 @@ interface PlantPropertiesProps {
   setExtractionID?: (extractionID: number) => void;
   readOnly?: boolean;
   functionality?: number;
+  functionalityName?: string;
 }
 
 const PlantProperties = ({
@@ -35,6 +36,7 @@ const PlantProperties = ({
   setExtractionID,
   readOnly,
   functionality,
+  functionalityName,
 }: PlantPropertiesProps) => {
   const {
     primaryBubbleList: initialPrimaryBubbleList,
@@ -144,6 +146,7 @@ const PlantProperties = ({
           plantExtractionId={secondaryBubble}
           readOnly={readOnly}
           functionality={functionality}
+          functionalityName={functionalityName}
         />
       </div>
     </div>
