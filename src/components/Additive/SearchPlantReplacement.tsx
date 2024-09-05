@@ -33,6 +33,7 @@ interface SearchPlantReplacementProps {
   setExtractionID: (extractionID: number) => void;
   setPlantFunctionalityId: (plantFunctionalityId: number) => void;
   additivePlantReplacementTagging: number;
+  functionalityName: string;
 }
 const SearchPlantReplacement = ({
   additiveId,
@@ -46,6 +47,7 @@ const SearchPlantReplacement = ({
   setExtractionID,
   setPlantFunctionalityId,
   additivePlantReplacementTagging,
+  functionalityName,
 }: SearchPlantReplacementProps) => {
   const dispatch = useAppDispatch();
   const [activeRowId, setActiveRowId] = useState('');
@@ -206,6 +208,7 @@ const SearchPlantReplacement = ({
           setExtractionID={setExtractionID}
           readOnly={true}
           functionality={functionality}
+          functionalityName={functionalityName}
         />
       )}
       {plantExtractions && plantExtractions.totalResultCount == 0 && (
