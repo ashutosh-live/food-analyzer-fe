@@ -771,6 +771,8 @@ export type AdditiveFunctionalityField = {
   Unit: string;
   Min: string;
   Max: string;
+  highlight: boolean;
+  filter: boolean;
 };
 export type AdditiveSuggestionFilters = Record<
   string,

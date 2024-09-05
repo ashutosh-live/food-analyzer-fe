@@ -130,7 +130,7 @@ const PlantPropertiesForm = ({
             additiveFunctionalityArr.length > 0 &&
             additiveFunctionalityArr.filter(
               (additiveObjField: AdditiveFunctionalityField) =>
-                additiveObjField.ID == ID
+                additiveObjField.ID == ID && additiveObjField.highlight == true
             );
           //
           // const FunctionalityArr: number[] = tabObj.Functionality
