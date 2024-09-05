@@ -438,14 +438,14 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Min: '0.1',
       Max: '100',
     },
-    {
-      ID: 'density',
-      Label: 'Density',
-      AbsoluteValue: 'Within Range',
-      Unit: '°C',
-      Min: '-111',
-      Max: '589',
-    },
+    // {
+    //   ID: 'density',
+    //   Label: 'Density',
+    //   AbsoluteValue: 'Within Range',
+    //   Unit: '°C',
+    //   Min: '-111',
+    //   Max: '589',
+    // },
   ],
   flavorEnhancer: [
     {
@@ -749,7 +749,7 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Max: '100',
     },
   ],
-  anticaking: [
+  anticakingAgent: [
     {
       ID: 'phMaximumConcentration',
       Label: 'pH',
@@ -977,6 +977,16 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       Label: 'pH',
       AbsoluteValue: 'Within Range',
       Unit: '-',
+      Min: '2',
+      Max: '8',
+    },
+  ],
+  flourTreatmentAgent: [
+    {
+      ID: 'phMaximumConcentration',
+      Label: 'pH',
+      AbsoluteValue: 'Within Range',
+      Unit: '',
       Min: '2',
       Max: '8',
     },
