@@ -288,50 +288,66 @@ const PlantReplacement = ({
             <ul className="range-filter">
               {ADDITIVE_SUGGESION_FILTERS[functionalityName] &&
                 ADDITIVE_SUGGESION_FILTERS[functionalityName].map(
-                  (filter: any, KEY: any) => {
-                    return (
-                      <li key={KEY}>
-                        <h3>
-                          {filter.Label} ({filter.Unit})
-                        </h3>
-                        <div className="range-Value">
-                          <span className="halfSec">
-                            <label htmlFor="min">Min</label>
-                            <input
-                              className="minInput"
-                              type="text"
-                              name="min"
-                              value={
-                                additiveSuggestionFilters[filter.ID]
-                                  ? additiveSuggestionFilters[filter.ID]['min']
-                                  : ''
-                              }
-                              onChange={(e) => handleFilterChange(e, filter.ID)}
-                              onBlur={(e) =>
-                                searchPlantsReplacementSuggestions(e, filter.ID)
-                              }
-                            />
-                          </span>
-                          <span className="halfSec">
-                            <label htmlFor="max">Max</label>
-                            <input
-                              className="minInput"
-                              type="text"
-                              name="max"
-                              value={
-                                additiveSuggestionFilters[filter.ID]
-                                  ? additiveSuggestionFilters[filter.ID]['max']
-                                  : ''
-                              }
-                              onChange={(e) => handleFilterChange(e, filter.ID)}
-                              onBlur={(e) =>
-                                searchPlantsReplacementSuggestions(e, filter.ID)
-                              }
-                            />
-                          </span>
-                        </div>
-                      </li>
-                    );
+                  (filter: AdditiveFunctionalityField, KEY: any) => {
+                    if (filter.filter) {
+                      return (
+                        <li key={KEY}>
+                          <h3>
+                            {filter.Label} ({filter.Unit})
+                          </h3>
+                          <div className="range-Value">
+                            <span className="halfSec">
+                              <label htmlFor="min">Min</label>
+                              <input
+                                className="minInput"
+                                type="text"
+                                name="min"
+                                value={
+                                  additiveSuggestionFilters[filter.ID]
+                                    ? additiveSuggestionFilters[filter.ID][
+                                        'min'
+                                      ]
+                                    : ''
+                                }
+                                onChange={(e) =>
+                                  handleFilterChange(e, filter.ID)
+                                }
+                                onBlur={(e) =>
+                                  searchPlantsReplacementSuggestions(
+                                    e,
+                                    filter.ID
+                                  )
+                                }
+                              />
+                            </span>
+                            <span className="halfSec">
+                              <label htmlFor="max">Max</label>
+                              <input
+                                className="minInput"
+                                type="text"
+                                name="max"
+                                value={
+                                  additiveSuggestionFilters[filter.ID]
+                                    ? additiveSuggestionFilters[filter.ID][
+                                        'max'
+                                      ]
+                                    : ''
+                                }
+                                onChange={(e) =>
+                                  handleFilterChange(e, filter.ID)
+                                }
+                                onBlur={(e) =>
+                                  searchPlantsReplacementSuggestions(
+                                    e,
+                                    filter.ID
+                                  )
+                                }
+                              />
+                            </span>
+                          </div>
+                        </li>
+                      );
+                    }
                   }
                 )}
             </ul>
