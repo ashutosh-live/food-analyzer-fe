@@ -100,10 +100,6 @@ const PlantReplacement = ({
       preparation: { label: string };
     };
   }) => {
-    console.log(rowItem.data.preparation.label.length);
-    rowItem.data.preparation.label
-      ? setPreparationLength(rowItem.data.preparation.label.length)
-      : setPreparationLength(0);
     setPlantId(+rowItem.data.plantName.value);
     setPlantName(rowItem.data.plantName.label);
     setExtractionID(0);
