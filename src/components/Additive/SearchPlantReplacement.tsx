@@ -20,7 +20,6 @@ import {
 } from '../../slices/additiveDetail';
 import ReplacementTagging from './ReplacementTagging';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
-import { toastNotifyError } from '../../slices/toast';
 
 interface SearchPlantReplacementProps {
   additiveId: number;
@@ -35,7 +34,6 @@ interface SearchPlantReplacementProps {
   setPlantFunctionalityId: (plantFunctionalityId: number) => void;
   additivePlantReplacementTagging: number;
   functionalityName: string;
-  preparationLength: number;
 }
 const SearchPlantReplacement = ({
   additiveId,
@@ -50,7 +48,6 @@ const SearchPlantReplacement = ({
   setPlantFunctionalityId,
   additivePlantReplacementTagging,
   functionalityName,
-  preparationLength,
 }: SearchPlantReplacementProps) => {
   const dispatch = useAppDispatch();
   const [activeRowId, setActiveRowId] = useState('');
@@ -80,7 +77,6 @@ const SearchPlantReplacement = ({
   } = useAppSelector((state) => state.additiveDetail);
 
   const handleSelectedRows = (rowItem: GridRow) => {
-    console.log(rowItem);
     const plantPart: any = rowItem.data?.plantPart?.value;
     setActiveRowId(rowItem.id.toString());
     setExtractionID(0);
@@ -115,25 +111,7 @@ const SearchPlantReplacement = ({
     }
   };
   const saveAdditivePlantReplacement = () => {
-    console.log(preparationLength);
-    if (
-      additiveId &&
-      plantFunctionalityId &&
-      extractionID &&
-      preparationLength > 0 &&
-      preparationLength < 20
-    ) {
-      dispatch(
-        toastNotifyError(
-          'Preparation is less than 20 characters or may be Generic Preparation'
-        )
-      );
-    } else if (
-      additiveId &&
-      plantFunctionalityId &&
-      extractionID &&
-      (preparationLength >= 20 || preparationLength == -1)
-    ) {
+    if (additiveId && plantFunctionalityId && extractionID) {
       (async () => {
         dispatch(showOverlay());
         await dispatch(

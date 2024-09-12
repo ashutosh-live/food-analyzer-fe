@@ -43,7 +43,6 @@ const PlantReplacement = ({
   const [changeFilters, setChangeFilters] = useState(false);
   const [additiveSuggestionFilters, setAdditiveSuggestionFilters] =
     useState<AdditiveSuggestionFilters>([]);
-  const [preparationLength, setPreparationLength] = useState(-1);
   useEffect(() => {
     let updateFilters = additiveSuggestionFilters;
     ADDITIVE_SUGGESION_FILTERS[functionalityName] &&
@@ -390,7 +389,6 @@ const PlantReplacement = ({
             setPlantFunctionalityId={setPlantFunctionalityId}
             additivePlantReplacementTagging={additivePlantReplacementTagging}
             functionalityName={functionalityName}
-            preparationLength={preparationLength}
           />
         )}
       </div>
