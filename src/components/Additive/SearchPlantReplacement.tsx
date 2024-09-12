@@ -114,10 +114,12 @@ const SearchPlantReplacement = ({
     }
   };
   const saveAdditivePlantReplacement = () => {
+    console.log(preparationLength);
     if (
       additiveId &&
       plantFunctionalityId &&
       extractionID &&
+      preparationLength > 0 &&
       preparationLength < 20
     ) {
       dispatch(
@@ -129,7 +131,7 @@ const SearchPlantReplacement = ({
       additiveId &&
       plantFunctionalityId &&
       extractionID &&
-      preparationLength >= 20
+      (preparationLength >= 20 || preparationLength == -1)
     ) {
       dispatch(
         addReplacement(
