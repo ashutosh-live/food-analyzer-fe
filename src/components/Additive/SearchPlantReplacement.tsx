@@ -80,6 +80,7 @@ const SearchPlantReplacement = ({
   } = useAppSelector((state) => state.additiveDetail);
 
   const handleSelectedRows = (rowItem: GridRow) => {
+    console.log(rowItem);
     const plantPart: any = rowItem.data?.plantPart?.value;
     setActiveRowId(rowItem.id.toString());
     setExtractionID(0);
@@ -133,27 +134,31 @@ const SearchPlantReplacement = ({
       extractionID &&
       (preparationLength >= 20 || preparationLength == -1)
     ) {
-      dispatch(
-        addReplacement(
-          additiveId,
-          plantFunctionalityId,
-          extractionID,
-          selectedFoodCategory,
-          selectedProductCategory,
-          comment,
-          status,
-          replacementType,
-          () => {
-            dispatch(
-              searchPlantsReplacementSuggestion(additiveId, plantId, {})
-            );
-            setPlantId(0);
-            setSelectedValue('');
-            setExtractionID(0);
-            setPlantFunctionalityId(0);
-          }
-        )
-      );
+      (async () => {
+        dispatch(showOverlay());
+        await dispatch(
+          addReplacement(
+            additiveId,
+            plantFunctionalityId,
+            extractionID,
+            selectedFoodCategory,
+            selectedProductCategory,
+            comment,
+            status,
+            replacementType,
+            () => {
+              dispatch(
+                searchPlantsReplacementSuggestion(additiveId, plantId, {})
+              );
+              setPlantId(0);
+              setSelectedValue('');
+              setExtractionID(0);
+              setPlantFunctionalityId(0);
+            }
+          )
+        );
+        dispatch(hideOverlay());
+      })();
     }
   };
   return (
