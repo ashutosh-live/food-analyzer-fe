@@ -20,6 +20,7 @@ import {
 } from '../../slices/additiveDetail';
 import ReplacementTagging from './ReplacementTagging';
 import { hideOverlay, showOverlay } from '../../slices/Overlay';
+import { toastNotifyError } from '../../slices/toast';
 
 interface SearchPlantReplacementProps {
   additiveId: number;
@@ -34,6 +35,7 @@ interface SearchPlantReplacementProps {
   setPlantFunctionalityId: (plantFunctionalityId: number) => void;
   additivePlantReplacementTagging: number;
   functionalityName: string;
+  preparationLength: number;
 }
 const SearchPlantReplacement = ({
   additiveId,
@@ -48,6 +50,7 @@ const SearchPlantReplacement = ({
   setPlantFunctionalityId,
   additivePlantReplacementTagging,
   functionalityName,
+  preparationLength,
 }: SearchPlantReplacementProps) => {
   const dispatch = useAppDispatch();
   const [activeRowId, setActiveRowId] = useState('');
@@ -78,7 +81,7 @@ const SearchPlantReplacement = ({
 
   const handleSelectedRows = (rowItem: GridRow) => {
     const plantPart: any = rowItem.data?.plantPart?.value;
-    setActiveRowId(rowItem.id);
+    setActiveRowId(rowItem.id.toString());
     setExtractionID(0);
     setPlantFunctionalityId(+rowItem.id);
     dispatch(getPlantExtractionsByPlantPart(plantId, +plantPart));
@@ -111,7 +114,23 @@ const SearchPlantReplacement = ({
     }
   };
   const saveAdditivePlantReplacement = () => {
-    if (additiveId && plantFunctionalityId && extractionID) {
+    if (
+      additiveId &&
+      plantFunctionalityId &&
+      extractionID &&
+      preparationLength < 20
+    ) {
+      dispatch(
+        toastNotifyError(
+          'Preparation is less than 20 charachters or may be Generic Preparation'
+        )
+      );
+    } else if (
+      additiveId &&
+      plantFunctionalityId &&
+      extractionID &&
+      preparationLength >= 20
+    ) {
       dispatch(
         addReplacement(
           additiveId,
@@ -192,7 +211,7 @@ const SearchPlantReplacement = ({
                 ...plantFunctionalities,
                 rowList: (plantFunctionalities.rowList || []).map((row) => ({
                   ...row,
-                  ...(row.id === activeRowId ? { active: true } : {}),
+                  ...(+row.id === +activeRowId ? { active: true } : {}),
                 })),
               }}
               selectionType="radio"

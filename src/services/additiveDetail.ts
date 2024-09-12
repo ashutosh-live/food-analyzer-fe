@@ -97,7 +97,7 @@ export const getPlantReplacementSuggestions = (
       };
     });
 
-export const getReplacements = (additiveId: number, filters: object) =>
+export const getReplacements = (additiveId: number, filters?: object) =>
   fetcher(`/additives/get-replacements-list/${additiveId}`, {
     method: 'POST',
     body: JSON.stringify(filters),
