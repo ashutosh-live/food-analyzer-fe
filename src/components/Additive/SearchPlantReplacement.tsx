@@ -122,7 +122,7 @@ const SearchPlantReplacement = ({
     ) {
       dispatch(
         toastNotifyError(
-          'Preparation is less than 20 charachters or may be Generic Preparation'
+          'Preparation is less than 20 characters or may be Generic Preparation'
         )
       );
     } else if (
