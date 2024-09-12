@@ -1,5 +1,5 @@
 import { fetcher } from '.';
-import { LookUp, ReplacementData, WorkStatusData } from '../utils/types';
+import { FoodCategoryLookUp, LookUp, ProductCategoryLookUp, ReplacementData, WorkStatusData } from '../utils/types';
 
 export const getAdditiveDetail = (additiveId: number) =>
   fetcher(`/additive/detail/${additiveId}`, {
@@ -116,8 +116,8 @@ export const addReplacements = (
   additiveId: number,
   plantFunctionalityId: number,
   plantExtractionId: number,
-  foodCategory: LookUp[],
-  productCategory: LookUp[],
+  foodCategory: FoodCategoryLookUp[],
+  productCategory: ProductCategoryLookUp[],
   comment: string,
   status: string | number,
   replacementType: number | string
