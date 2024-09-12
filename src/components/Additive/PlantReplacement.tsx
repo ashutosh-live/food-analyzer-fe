@@ -43,6 +43,7 @@ const PlantReplacement = ({
   const [changeFilters, setChangeFilters] = useState(false);
   const [additiveSuggestionFilters, setAdditiveSuggestionFilters] =
     useState<AdditiveSuggestionFilters>([]);
+  const [preparationLength, setPreparationLength] = useState(0);
   useEffect(() => {
     let updateFilters = additiveSuggestionFilters;
     ADDITIVE_SUGGESION_FILTERS[functionalityName] &&
@@ -95,8 +96,14 @@ const PlantReplacement = ({
 
   const handleSuggestionClick = (rowItem: {
     id: number | string;
-    data: { plantName: { value: number; label: string } };
+    data: {
+      plantName: { value: number; label: string };
+      preparation: { label: string };
+    };
   }) => {
+    rowItem.data.preparation.label
+      ? setPreparationLength(rowItem.data.preparation.label.length)
+      : setPreparationLength(0);
     setPlantId(+rowItem.data.plantName.value);
     setPlantName(rowItem.data.plantName.label);
     setExtractionID(0);
@@ -366,6 +373,7 @@ const PlantReplacement = ({
             setPlantFunctionalityId={setPlantFunctionalityId}
             additivePlantReplacementTagging={additivePlantReplacementTagging}
             functionalityName={functionalityName}
+            preparationLength={preparationLength}
           />
         )}
       </div>
