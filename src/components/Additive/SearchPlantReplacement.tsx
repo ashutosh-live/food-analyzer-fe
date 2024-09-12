@@ -78,10 +78,14 @@ const SearchPlantReplacement = ({
 
   const handleSelectedRows = (rowItem: GridRow) => {
     const plantPart: any = rowItem.data?.plantPart?.value;
-    setActiveRowId(rowItem.id.toString());
-    setExtractionID(0);
-    setPlantFunctionalityId(+rowItem.id);
-    dispatch(getPlantExtractionsByPlantPart(plantId, +plantPart));
+    (async () => {
+      dispatch(showOverlay());
+      setActiveRowId(rowItem.id.toString());
+      setExtractionID(0);
+      setPlantFunctionalityId(+rowItem.id);
+      await dispatch(getPlantExtractionsByPlantPart(plantId, +plantPart));
+      dispatch(hideOverlay());
+    })();
   };
   // const handleRowClick = (rowItem: GridRow) => {
   //   const plantPart: any = rowItem.data?.plantPart?.value;
