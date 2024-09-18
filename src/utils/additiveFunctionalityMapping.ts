@@ -711,6 +711,38 @@ export const ADDITIVE_SUGGESION_FILTERS: AdditiveFunctionalityMapping = {
       filter: true,
     },
   ],
+  colourRetentionAgent: [
+    {
+      ID: 'phMaximumConcentration',
+      Label: 'pH',
+      AbsoluteValue: 'Within Range',
+      Unit: '-',
+      Min: '2',
+      Max: '8',
+      highlight: true,
+      filter: true,
+    },
+    {
+      ID: 'moisture',
+      Label: 'Moisture',
+      AbsoluteValue: 'Within Range',
+      Unit: '',
+      Min: '0.1',
+      Max: '100',
+      highlight: true,
+      filter: true,
+    },
+    {
+      ID: 'titrableAcidity',
+      Label: 'Titratabe Acidity',
+      AbsoluteValue: 'Within Range',
+      Unit: '-',
+      Min: '0.1',
+      Max: '3',
+      highlight: true,
+      filter: true,
+    },
+  ],
   sequestrant: [
     {
       ID: 'phMaximumConcentration',
