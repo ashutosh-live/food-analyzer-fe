@@ -25,7 +25,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
   const emptyObj: InventoryType = {
     inventoryData: [
       {
-        dataId: 1,
+        dataId: 'dt-1',
         price: '',
         priceUnit: 'INR',
         quantity: '',
@@ -33,6 +33,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
         sampleOriginalDocument: '',
         sampleDocument: '',
         savedInDb: false,
+        orderDate: new Date().getTime(),
       },
     ],
     totalQuantity: 0,
@@ -53,11 +54,20 @@ const InventoryForm = (props: InventoryInfoProps) => {
 
   //click on the Add plus
   const handleAdd = () => {
-    const dataId =
+    let previousDataId =
       inventoryObj.inventoryData.length > 0
         ? inventoryObj.inventoryData[inventoryObj.inventoryData.length - 1]
-            .dataId + 1
+            .dataId
         : 1;
+
+    if (previousDataId && previousDataId.toString().indexOf('dt-') > -1) {
+      const previousDataIdArr = previousDataId.toString().split('-');
+      previousDataId = +previousDataIdArr[1] + 1;
+    } else {
+      previousDataId = 1;
+    }
+    const dataId = 'dt-' + previousDataId;
+    console.log(dataId);
     setInventoryObj({
       ...inventoryObj,
       ['inventoryData']: [
@@ -71,6 +81,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
           sampleOriginalDocument: '',
           sampleDocument: '',
           savedInDb: false,
+          orderDate: new Date().getTime(),
         },
       ],
     });
