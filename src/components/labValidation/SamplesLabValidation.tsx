@@ -749,7 +749,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
         updateLabSample(updateLabSampleData, (resp) => {
           resp.inventory &&
             inventoryDocuments.append(
-              'inventoryObj',
+              'inventory',
               JSON.stringify(resp.inventory)
             );
           // inventoryDocuments.forEach((file: any, key: string) => {
