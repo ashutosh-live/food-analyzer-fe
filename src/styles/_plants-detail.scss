@@ -1311,12 +1311,16 @@
                                 margin-right: 1%;     
                                 position:relative;                        
                                 &.upload-doc{
-                                    width:28%;   
+                                    width:19%; 
+                                    margin-right: 0;  
                                 }
                                 &.delete-icon{
                                     margin-right:0px;                                                                       
                                     width:40px;  
-                                    float:right;    
+                                    float:right; 
+                                    @media screen and (max-width:1440px) {
+                                        width:30px;  
+                                    }   
                                 }
                                 input[type="text"],
                                 input[type="email"],
@@ -1354,7 +1358,7 @@
                                     .icons{
                                         position: absolute;
                                         top: 43px;
-                                        right: 17px;
+                                        right: 10px;
                                         width: 20px;
                                         cursor:pointer;
                                         img {
