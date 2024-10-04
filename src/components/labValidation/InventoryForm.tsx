@@ -34,6 +34,9 @@ const InventoryForm = (props: InventoryInfoProps) => {
         sampleDocument: '',
         savedInDb: false,
         orderDate: new Date().getTime(),
+        forumationId: '',
+        description: '',
+        inventoryFlag: 'credit',
       },
     ],
     totalQuantity: 0,
@@ -67,7 +70,6 @@ const InventoryForm = (props: InventoryInfoProps) => {
       previousDataId = 1;
     }
     const dataId = 'dt-' + previousDataId;
-    console.log(dataId);
     setInventoryObj({
       ...inventoryObj,
       ['inventoryData']: [
@@ -82,6 +84,9 @@ const InventoryForm = (props: InventoryInfoProps) => {
           sampleDocument: '',
           savedInDb: false,
           orderDate: new Date().getTime(),
+          forumationId: '',
+          description: '',
+          inventoryFlag: 'credit',
         },
       ],
     });
@@ -119,8 +124,11 @@ const InventoryForm = (props: InventoryInfoProps) => {
       // if (event.currentTarget.name == 'quantity') {
       //   const stockQuantity = filteredArray.reduce(
       //     (sum, item, currentIndex) => {
-      //       if (currentIndex <= index) {
+      //       if (currentIndex <= index && item.inventoryFlag == 'credit') {
       //         return parseFloat((sum + +item.quantity).toFixed(2));
+      //       }
+      //       if (currentIndex <= index && item.inventoryFlag == 'debit') {
+      //         return parseFloat((sum - +item.quantity).toFixed(2));
       //       }
       //       return parseFloat(sum.toFixed(2));
       //     },
@@ -295,7 +303,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
                         </span>
                       </li>
                       <li>
-                        <label htmlFor="orderDate">Recieved date</label>
+                        <label htmlFor="orderDate">Date</label>
                         <span>
                           <DatePicker
                             maxDate={addDays(new Date(), 6)}
@@ -323,15 +331,38 @@ const InventoryForm = (props: InventoryInfoProps) => {
                             type="text"
                             value={inventoryObj.inventoryData.reduce(
                               (sum, item, currentIndex) => {
-                                if (currentIndex <= index) {
+                                if (
+                                  currentIndex <= index &&
+                                  item.inventoryFlag == 'credit'
+                                ) {
                                   return parseFloat(
                                     (sum + +item.quantity).toFixed(2)
+                                  );
+                                }
+                                if (
+                                  currentIndex <= index &&
+                                  item.inventoryFlag == 'debit'
+                                ) {
+                                  return parseFloat(
+                                    (sum - +item.quantity).toFixed(2)
                                   );
                                 }
                                 return parseFloat(sum.toFixed(2));
                               },
                               0
                             )}
+                            readOnly
+                          />
+                        </span>
+                      </li>
+                      <li>
+                        <label htmlFor="inventoryFlag">Inventory Flag</label>
+                        <span>
+                          <input
+                            className="disabledInput"
+                            name="inventoryFlag"
+                            type="text"
+                            value={inventoryDt.inventoryFlag}
                             readOnly
                           />
                         </span>
