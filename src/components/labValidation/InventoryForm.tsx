@@ -112,9 +112,24 @@ const InventoryForm = (props: InventoryInfoProps) => {
       const index = _.findIndex(filteredArray, {
         dataId: updatedInventoryRow.dataId,
       });
+
       const updateobj: InventoryData = { ...updatedInventoryRow };
       updateobj[event.currentTarget.name] = event.currentTarget.value;
       filteredArray[index] = updateobj;
+      // if (event.currentTarget.name == 'quantity') {
+      //   const stockQuantity = filteredArray.reduce(
+      //     (sum, item, currentIndex) => {
+      //       if (currentIndex <= index) {
+      //         return parseFloat((sum + +item.quantity).toFixed(2));
+      //       }
+      //       return parseFloat(sum.toFixed(2));
+      //     },
+      //     0
+      //   );
+      //   console.log(stockQuantity);
+      //   updateobj['stockQuantity'] = stockQuantity;
+      //   filteredArray[index] = updateobj;
+      // }
       setInventoryObj({
         ...inventoryObj,
         ['inventoryData']: filteredArray,

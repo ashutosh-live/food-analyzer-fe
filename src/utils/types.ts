@@ -412,6 +412,7 @@ export type InventoryData = {
   sampleOriginalDocument?: string;
   sampleDocument?: string;
   savedInDb?: boolean;
+  stockQuantity?: number;
 };
 export type InventoryType = {
   inventoryData: InventoryData[];
