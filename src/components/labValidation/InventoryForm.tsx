@@ -77,7 +77,6 @@ const InventoryForm = (props: InventoryInfoProps) => {
   };
   //handle click on the delete icon
   const handleRemove = (inventoryData: InventoryData) => {
-    console.log(props.inventoryDocuments);
     const filteredArray = inventoryObj.inventoryData.filter(
       (item) => item.dataId !== inventoryData.dataId
     );
@@ -176,7 +175,6 @@ const InventoryForm = (props: InventoryInfoProps) => {
   };
   const saveInventoryDocument = (inventoryData: InventoryData) => {
     if (inventoryData.sampleDocument != '') {
-      console.log(`${process.env.S3_BASE_URL}/${inventoryData.sampleDocument}`);
       FileSaver.saveAs(
         `${process.env.S3_BASE_URL}/${inventoryData.sampleDocument}`,
         inventoryData.sampleOriginalDocument

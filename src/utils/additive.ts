@@ -208,6 +208,10 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
       label: 'Comment',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
+    createdBy: {
+      label: 'Created By',
+      columnType: GRID_COLUMN_TYPE.TEXT,
+    },    
   },
   headerKeyList: [
     'replacementType',
@@ -217,6 +221,7 @@ export const ADDITIVE_REPLACEMENT_GRID_SETTINGS: GridSettings = {
     'preparation',
     'status',
     'comment',
+    'createdBy',
   ],
 };
 export const ADDITIVE_SYNONYMS_GRID_SETTING: GridSettings = {
