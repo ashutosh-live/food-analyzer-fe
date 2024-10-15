@@ -74,7 +74,6 @@ const SamplesLabValidationModalTabs = ({
   const [generalEntry, setGeneralEntry] = useState<GeneralType>();
 
   useEffect(() => {
-    console.log(validationInfo);
     setlabSampleEntry(validationInfo?.labSample);
     setPhEntry(validationInfo?.observationInputs?.ph);
     setDsgEntry(validationInfo?.observationInputs?.dsg);
@@ -190,7 +189,6 @@ const SamplesLabValidationModalTabs = ({
   const handlePhsiyoChemical = (clickedTab: string) => {
     setActiveSubTab(clickedTab);
   };
-  console.log(activeSubTab);
   return (
     <div className="plantsTabs-container" style={{ margin: 0, padding: 0 }}>
       <div className="plantsTabs plantsModal-New">

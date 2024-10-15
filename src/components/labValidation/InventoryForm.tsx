@@ -25,7 +25,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
   const emptyObj: InventoryType = {
     inventoryData: [
       {
-        dataId: 1,
+        dataId: 'dt-1',
         price: '',
         priceUnit: 'INR',
         quantity: '',
@@ -33,6 +33,10 @@ const InventoryForm = (props: InventoryInfoProps) => {
         sampleOriginalDocument: '',
         sampleDocument: '',
         savedInDb: false,
+        orderDate: new Date().getTime(),
+        forumationId: '',
+        description: '',
+        inventoryFlag: 'credit',
       },
     ],
     totalQuantity: 0,
@@ -53,11 +57,19 @@ const InventoryForm = (props: InventoryInfoProps) => {
 
   //click on the Add plus
   const handleAdd = () => {
-    const dataId =
+    let previousDataId =
       inventoryObj.inventoryData.length > 0
         ? inventoryObj.inventoryData[inventoryObj.inventoryData.length - 1]
-            .dataId + 1
+            .dataId
         : 1;
+
+    if (previousDataId && previousDataId.toString().indexOf('dt-') > -1) {
+      const previousDataIdArr = previousDataId.toString().split('-');
+      previousDataId = +previousDataIdArr[1] + 1;
+    } else {
+      previousDataId = 1;
+    }
+    const dataId = 'dt-' + previousDataId;
     setInventoryObj({
       ...inventoryObj,
       ['inventoryData']: [
@@ -71,6 +83,10 @@ const InventoryForm = (props: InventoryInfoProps) => {
           sampleOriginalDocument: '',
           sampleDocument: '',
           savedInDb: false,
+          orderDate: new Date().getTime(),
+          forumationId: '',
+          description: '',
+          inventoryFlag: 'credit',
         },
       ],
     });
@@ -101,9 +117,27 @@ const InventoryForm = (props: InventoryInfoProps) => {
       const index = _.findIndex(filteredArray, {
         dataId: updatedInventoryRow.dataId,
       });
+
       const updateobj: InventoryData = { ...updatedInventoryRow };
       updateobj[event.currentTarget.name] = event.currentTarget.value;
       filteredArray[index] = updateobj;
+      // if (event.currentTarget.name == 'quantity') {
+      //   const stockQuantity = filteredArray.reduce(
+      //     (sum, item, currentIndex) => {
+      //       if (currentIndex <= index && item.inventoryFlag == 'credit') {
+      //         return parseFloat((sum + +item.quantity).toFixed(2));
+      //       }
+      //       if (currentIndex <= index && item.inventoryFlag == 'debit') {
+      //         return parseFloat((sum - +item.quantity).toFixed(2));
+      //       }
+      //       return parseFloat(sum.toFixed(2));
+      //     },
+      //     0
+      //   );
+      //   console.log(stockQuantity);
+      //   updateobj['stockQuantity'] = stockQuantity;
+      //   filteredArray[index] = updateobj;
+      // }
       setInventoryObj({
         ...inventoryObj,
         ['inventoryData']: filteredArray,
@@ -269,7 +303,7 @@ const InventoryForm = (props: InventoryInfoProps) => {
                         </span>
                       </li>
                       <li>
-                        <label htmlFor="orderDate">Recieved date</label>
+                        <label htmlFor="orderDate">Date</label>
                         <span>
                           <DatePicker
                             maxDate={addDays(new Date(), 6)}
@@ -297,15 +331,38 @@ const InventoryForm = (props: InventoryInfoProps) => {
                             type="text"
                             value={inventoryObj.inventoryData.reduce(
                               (sum, item, currentIndex) => {
-                                if (currentIndex <= index) {
+                                if (
+                                  currentIndex <= index &&
+                                  item.inventoryFlag == 'credit'
+                                ) {
                                   return parseFloat(
                                     (sum + +item.quantity).toFixed(2)
+                                  );
+                                }
+                                if (
+                                  currentIndex <= index &&
+                                  item.inventoryFlag == 'debit'
+                                ) {
+                                  return parseFloat(
+                                    (sum - +item.quantity).toFixed(2)
                                   );
                                 }
                                 return parseFloat(sum.toFixed(2));
                               },
                               0
                             )}
+                            readOnly
+                          />
+                        </span>
+                      </li>
+                      <li>
+                        <label htmlFor="inventoryFlag">Inventory Flag</label>
+                        <span>
+                          <input
+                            className="disabledInput"
+                            name="inventoryFlag"
+                            type="text"
+                            value={inventoryDt.inventoryFlag}
                             readOnly
                           />
                         </span>

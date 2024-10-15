@@ -745,7 +745,25 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
     };
     (async () => {
       dispatch(showOverlay());
-      await dispatch(updateLabSample(updateLabSampleData));
+      await dispatch(
+        updateLabSample(updateLabSampleData, (resp) => {
+          resp.inventory &&
+            inventoryDocuments.append(
+              'inventory',
+              JSON.stringify(resp.inventory)
+            );
+          // inventoryDocuments.forEach((file: any, key: string) => {
+          //   const searchFile =
+          //     resp.inventory &&
+          //     resp.inventory.filter(
+          //       (res: { dataId: string; dbId: number }) => res.dataId == key
+          //     );
+          //   searchFile &&
+          //     searchFile.length > 0 &&
+          //     inventoryDocuments.append(searchFile[0].dbId, file, file.name);
+          // });
+        })
+      );
       inventoryDocuments.get('uploadedDocument') == 'yes' &&
         (await dispatch(
           updateInventoryDocuments(

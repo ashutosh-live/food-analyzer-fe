@@ -1010,7 +1010,10 @@ export const createLabSample =
   };
 
 export const updateLabSample =
-  (labSampleFormData: UpdateLabSampleType, callback?: VoidFunction) =>
+  (
+    labSampleFormData: UpdateLabSampleType,
+    callback?: (response: any) => void
+  ) =>
   async (dispatch: AppDispatch) => {
     dispatch(inProgress());
     const response = await LabSampleValidationService.updateLabSample(
@@ -1021,7 +1024,7 @@ export const updateLabSample =
       dispatch(toastNotifyError(response.message));
     } else {
       dispatch(succeeded(response.message));
-      callback && callback();
+      callback && callback(response.data);
       dispatch(toastNotifySucess(response.message));
     }
   };
