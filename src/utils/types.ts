@@ -403,7 +403,7 @@ export type DsgType = {
   balance: string;
 };
 export type InventoryData = {
-  dataId: number;
+  dataId: string;
   price: number | string;
   priceUnit: string;
   quantity: number | string;
@@ -412,6 +412,10 @@ export type InventoryData = {
   sampleOriginalDocument?: string;
   sampleDocument?: string;
   savedInDb?: boolean;
+  stockQuantity?: number;
+  forumationId?: number | string;
+  description?: string;
+  inventoryFlag: string;
 };
 export type InventoryType = {
   inventoryData: InventoryData[];
