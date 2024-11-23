@@ -31,6 +31,12 @@ const NutritionalForm = (props: NutritionalInfoProps) => {
     vitaminD: -1,
     vitaminB12: -1,
     nutritionalSource: -1,
+    monounsaturatedFats: -1,
+    polyunsaturatedFats: -1,
+    cholesterol: -1,
+    sugarAlcohols: -1,
+    netCarbohydrates: -1,
+    addedSugars: -1,
   };
 
   const [nutritionalObj, setNutritionalObj] = useState(emptyObj);
@@ -344,6 +350,96 @@ const NutritionalForm = (props: NutritionalInfoProps) => {
               ></input>
             </span>
           </li>
+          <li>
+            <label htmlFor="monounsaturatedFats">Monounsaturated Fats(g) Per 100g</label>
+            <span>
+              <input
+                name="monounsaturatedFats"
+                type="number"
+                value={
+                  +nutritionalObj.monounsaturatedFats > -1
+                    ? nutritionalObj.monounsaturatedFats
+                    : ''
+                }
+                onChange={handleFormChange}
+              ></input>
+            </span>
+          </li>
+          <li>
+            <label htmlFor="polyunsaturatedFats">Polyunsaturated Fats(g) Per 100g</label>
+            <span>
+              <input
+                name="polyunsaturatedFats"
+                type="number"
+                value={
+                  +nutritionalObj.polyunsaturatedFats > -1
+                    ? nutritionalObj.polyunsaturatedFats
+                    : ''
+                }
+                onChange={handleFormChange}
+              ></input>
+            </span>
+          </li>
+          <li>
+            <label htmlFor="cholesterol">Cholesterol(mg) Per 100g</label>
+            <span>
+              <input
+                name="cholesterol"
+                type="number"
+                value={
+                  +nutritionalObj.cholesterol > -1
+                    ? nutritionalObj.cholesterol
+                    : ''
+                }
+                onChange={handleFormChange}
+              ></input>
+            </span>
+          </li>
+          <li>
+            <label htmlFor="sugarAlcohols">Sugar Alcohols (Polyols)(g) Per 100g</label>
+            <span>
+              <input
+                name="sugarAlcohols"
+                type="number"
+                value={
+                  +nutritionalObj.sugarAlcohols > -1
+                    ? nutritionalObj.sugarAlcohols
+                    : ''
+                }
+                onChange={handleFormChange}
+              ></input>
+            </span>
+          </li>
+          <li>
+            <label htmlFor="netCarbohydrates">Net Carbohydrates(g) Per 100g</label>
+            <span>
+              <input
+                name="netCarbohydrates"
+                type="number"
+                value={
+                  +nutritionalObj.netCarbohydrates > -1
+                    ? nutritionalObj.netCarbohydrates
+                    : ''
+                }
+                onChange={handleFormChange}
+              ></input>
+            </span>
+          </li>
+          <li>
+            <label htmlFor="addedSugars">Added Sugars (g) per 100g</label>
+            <span>
+              <input
+                name="addedSugars"
+                type="number"
+                value={
+                  +nutritionalObj.addedSugars > -1
+                    ? nutritionalObj.addedSugars
+                    : ''
+                }
+                onChange={handleFormChange}
+              ></input>
+            </span>
+          </li>                                                            
         </ul>
       </div>
     </div>
