@@ -763,6 +763,12 @@ export type NutritionalType = {
   vitaminD: number | string;
   vitaminB12: number | string;
   nutritionalSource: number | string;
+  monounsaturatedFats: number | string;
+  polyunsaturatedFats: number | string;
+  cholesterol: number | string;
+  sugarAlcohols: number | string;
+  netCarbohydrates: number | string;
+  addedSugars: number | string;
 };
 export type AdditiveFunctionalityMapping = Record<
   string,
