@@ -6,7 +6,5 @@ export const priceUnitLookUp: LookUp[] = [
 ];
 export const quantityUnitLookUp: LookUp[] = [
   { value: 'ml', label: 'ml' },
-  { value: 'litre', label: 'litre' },
   { value: 'g', label: 'g' },
-  { value: 'kg', label: 'kg' },
 ];
