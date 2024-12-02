@@ -174,7 +174,9 @@ const SamplesLabValidationModalTabs = ({
   const updateInventoryInfo = (inventoryInfo: InventoryType) => {
     let total = 0;
     inventoryInfo.inventoryData.map((inv) => {
-      total = total + Number(inv.quantity);
+      if(inv.inventoryFlag=="credit"){total = total + Number(inv.quantity);}
+      else if(inv.inventoryFlag=="debit"){total = total - Number(inv.quantity);}
+      
     });
     inventoryInfo.totalQuantity = parseFloat(total.toFixed(2));
     validationInfoFinal.observationInputs.inventory = { ...inventoryInfo };
