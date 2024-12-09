@@ -20,9 +20,9 @@ const validateFormData = ({
   dueDate,
 }: AdditiveTaskFormData) => {
   if (
-    (assignedTo.value && foodCategory.value && workStatus.value && dueDate) ||
+    (assignedTo.value && foodCategory.length && workStatus.value && dueDate) ||
     (workStatus.value == TASK_STATUS.Quality_Review_Completed &&
-      foodCategory.value)
+      foodCategory.length)
   )
     return true;
 
@@ -50,7 +50,7 @@ const AssignWithCategory = ({
     (state) => state.additiveDetail
   );
   const [formData, setFormData] = useState<AdditiveTaskFormData>({
-    foodCategory: getDefaultLookUpObject(),
+    foodCategory: [],
     workStatus: getDefaultLookUpObject(),
     assignedTo: getDefaultLookUpObject(),
     selectedRows: [],
@@ -105,7 +105,14 @@ const AssignWithCategory = ({
     setFormData(updatedFormData);
     setShowSaveButton(validateFormData(updatedFormData));
   };
-
+  const handleFoodCategoryToggle = (category: LookUp) => {
+    setFormData((formData) => {
+      //const isSelected = formData.foodCategory.some( (item: LookUp) => item.value === category.value );
+      const updatedCategories = [...formData.foodCategory, category];
+      setShowSaveButton(validateFormData(formData));
+      return { ...formData, foodCategory: updatedCategories };
+    });
+  };
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const searchString = event.currentTarget.value;
     const filtered = assignedToLookUp.filter((entry) =>
@@ -285,23 +292,22 @@ const AssignWithCategory = ({
                 {filterFoodCategory.map(
                   (foodCategory: LookUp, index: number) => (
                     <div className="optionType" key={index}>
-                      <div className="radio-panel">
+                      <div className="checkbox-panel">
                         <input
-                          type="radio"
+                          type="checkbox"
                           name="foodCategory"
-                          id={`foodCategory-radio-${index}`}
+                          id={`foodCategory-checkbox-${index}`}
                           value={foodCategory.value}
-                          checked={
-                            formData.foodCategory.value === foodCategory.value
-                          }
+                          //checked={formData.foodCategory.value === foodCategory.value}
+                          checked={formData.foodCategory.some(
+                            (item: LookUp) => item.value === foodCategory.value)}
                           onChange={() =>
-                            onChange('foodCategory', foodCategory)
+                            //onChange('foodCategory', foodCategory)
+                            handleFoodCategoryToggle(foodCategory)
                           }
-                          onClick={() => onClick('foodCategory', '')}
+                          //onClick={() => onClick('foodCategory', '')}
                         />
-                        <label htmlFor={`foodCategory-radio-${index}`}>
-                          {foodCategory.label}
-                        </label>
+                        <label htmlFor={`foodCategory-checkbox-${index}`}> {foodCategory.label}</label>
                       </div>
                     </div>
                   )
