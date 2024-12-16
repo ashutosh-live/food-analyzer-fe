@@ -769,6 +769,7 @@ export type NutritionalType = {
   sugarAlcohols: number | string;
   netCarbohydrates: number | string;
   addedSugars: number | string;
+  nutriSourceLink: string;
 };
 export type AdditiveFunctionalityMapping = Record<
   string,
