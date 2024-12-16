@@ -255,6 +255,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
               sugarAlcohols: -1,
               netCarbohydrates: -1,
               addedSugars: -1,
+              nutriSourceLink: '',
             },
           },
         },
@@ -459,6 +460,7 @@ const SamplesLabValidation = ({ plantId }: SamplesLabValidationProp) => {
         sugarAlcohols: -1,
         netCarbohydrates: -1,
         addedSugars: -1,        
+        nutriSourceLink: '',
       },
     },
   };

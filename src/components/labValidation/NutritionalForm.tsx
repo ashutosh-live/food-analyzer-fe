@@ -37,6 +37,7 @@ const NutritionalForm = (props: NutritionalInfoProps) => {
     sugarAlcohols: -1,
     netCarbohydrates: -1,
     addedSugars: -1,
+    nutriSourceLink: '',
   };
 
   const [nutritionalObj, setNutritionalObj] = useState(emptyObj);
@@ -72,6 +73,14 @@ const NutritionalForm = (props: NutritionalInfoProps) => {
     setNutritionalObj({
       ...nutritionalObj,
       [event.currentTarget.name]: value,
+    });
+  };
+  const handleStringChange = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setNutritionalObj({
+      ...nutritionalObj,
+      [event.currentTarget.name]: event.currentTarget.value,
     });
   };
   const handleSelectChange = (
@@ -439,7 +448,18 @@ const NutritionalForm = (props: NutritionalInfoProps) => {
                 onChange={handleFormChange}
               ></input>
             </span>
-          </li>                                                            
+          </li>    
+          <li>
+            <label htmlFor="nutriSourceLink">Source link</label>
+            <span>
+              <input
+                name="nutriSourceLink"
+                type="text"
+                value={nutritionalObj.nutriSourceLink? nutritionalObj.nutriSourceLink : '' }
+                onChange = {handleStringChange}
+              ></input>
+            </span>
+          </li>                                                                      
         </ul>
       </div>
     </div>
