@@ -567,6 +567,12 @@ export const NUTRIONAL_PROPERTIES = [
     Label: 'Minerals',
     Type: 'textarea',
   },
+  {
+    ID: 'sourceLink',
+    DbName: 'sourceLink',
+    Label: 'SourceLink',
+    Type: 'text',
+  },  
 ];
 export const SUSTAINABILITIES_PROPERTIES = [
   {
