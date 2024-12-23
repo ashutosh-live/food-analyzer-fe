@@ -549,6 +549,12 @@ export const PLANT_PREVIEW_TABS: TabPaneSettings = [
     COMPONENT: PlantPropertiesForm,
     PROPERTIES: ORGANOLETIC_SENSORY_PROPERTIES,
   },
+  {
+    ID: 'nutrional',
+    LABELS: ['Nutritional', 'Information'],
+    COMPONENT: PlantPropertiesForm,
+    PROPERTIES: NUTRIONAL_PROPERTIES,
+  },  
 ];
 
 export const USER_GRID_SETTINGS: GridSettings = {
