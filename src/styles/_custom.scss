@@ -894,7 +894,16 @@ select {
             }
         }
     }
-
+    .internet-list {
+        list-style-type: decimal; /* Ensures ordered numbering */
+        padding-left: 20px; /* Adds indentation for numbering */
+      }
+      
+    .question-item {
+        cursor: pointer;
+        margin-bottom: 5px;
+      }
+      
     .fixed-right-panel {
         width: 100%;
 
