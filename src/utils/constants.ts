@@ -878,6 +878,10 @@ export const PLANT_LEFT_MENU: LeftPaneSettings = [
     LABEL: 'Secondary Research',
   },
   {
+    ID: 'smartSearch',
+    LABEL: 'Smart search',
+  }, 
+  {
     ID: 'activity-log',
     LABEL: 'Activity Logs',
   },

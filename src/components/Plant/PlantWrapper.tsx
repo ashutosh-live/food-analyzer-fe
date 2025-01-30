@@ -37,6 +37,7 @@ import ConfirmModal from '../ConfirmModal';
 import { PLANT_MSG } from '../../utils/messages';
 import SamplesLabValidation from '../labValidation/SamplesLabValidation';
 import Internet from '../Internet';
+import SmartSearch from '../SmartSearch';
 import { hotjar } from 'react-hotjar';
 
 const PlantWrapper = () => {
@@ -127,6 +128,8 @@ const PlantWrapper = () => {
       return <SamplesLabValidation plantId={plantId} />;
     } else if (activeLeftMenu === 'internet') {
       return <Internet />;
+    } else if (activeLeftMenu === 'smartSearch') {
+      return <SmartSearch />;      
     } else if (
       PLANT_LOG_PERMISSION.some((v) => authRoles?.includes(v)) &&
       activeLeftMenu === 'activity-log'

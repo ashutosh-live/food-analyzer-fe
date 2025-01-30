@@ -20,6 +20,7 @@ import Profile from './components/User/Profile';
 import ChangeProfilePassword from './components/User/ChangeProfilePassword';
 import ImportedData from './components/ImportedData';
 import Internet from './components/Internet';
+import SmartSearch from './components/SmartSearch';
 import ReportsDashboard from './components/Reports';
 import GeneDashboard from './components/Gene';
 import ProteinDashboard from './components/Protein';
@@ -73,6 +74,7 @@ const App = () => (
         <Route path="/profile" element={<Profile />} />
         <Route path="/change-password" element={<ChangeProfilePassword />} />
         <Route path="/internet" element={<Internet />} />
+        <Route path="/smartSearch" element={<SmartSearch />} />
         <Route path="*" element={<NotFound />} />
         <Route element={<AdminLayout />}>
           <Route path="/users" element={<UsersList />} />
