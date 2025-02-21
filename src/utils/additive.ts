@@ -497,7 +497,7 @@ export const INGREDIENT_LEFT_MENU: LeftPaneSettings = [
   },
   {
     ID: 'additive-assignments',
-    LABEL: 'Additive Assignments',
+    LABEL: 'Ingredient Assignments',
   },
   {
     ID: 'activity-log',
