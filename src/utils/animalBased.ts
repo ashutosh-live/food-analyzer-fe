@@ -56,7 +56,7 @@ export const ANIMAL_BASED_GRID_SETTINGS: GridSettings = {
   filterList: [
     {
       id: 'additiveName',
-      label: 'Additive Name',
+      label: 'Ingredient Name',
       type: GRID_FILTER_TYPE.SEARCH,
     },
     {
@@ -143,7 +143,7 @@ export const ANIMAL_BASED_GRID_SETTINGS: GridSettings = {
   ],
   gridHeaderMap: {
     additiveName: {
-      label: 'Additive Name',
+      label: 'Ingredient Name',
       columnType: GRID_COLUMN_TYPE.TEXT,
     },
     enumber: {
