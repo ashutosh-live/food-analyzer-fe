@@ -1,5 +1,7 @@
 import { useState } from "react";
 import * as SmartSearchService from "../services/smartSearch";
+import { hideOverlay, showOverlay } from '../slices/Overlay';
+import { useAppDispatch } from '../hooks';
 
 const categoryOptions: { [key: string]: string[] } = {
   Business: [
@@ -94,6 +96,7 @@ const SmartSearch = () => {
   const [apiResponse, setApiResponse] = useState<string | null>(null);
   // This state stores the concatenated company names extracted from the table
   const [competitorNames, setCompetitorNames] = useState<string | null>(null);
+  const dispatch = useAppDispatch();
 
   const handleCategoryChange = (value: string) => {
     setSelectedCategory(value);
@@ -188,6 +191,7 @@ const SmartSearch = () => {
         const prompt = question + " provide result in tabular form";
         console.log("Calling API for first question:", prompt);
         try {
+          dispatch(showOverlay());
           let data = await fetchAnswer(prompt);
           setApiResponse(data);
           // Extract competitor names from the table in the response.
@@ -202,7 +206,9 @@ const SmartSearch = () => {
             return q.replace(/Competitors/gi, names).replace(/\[specific compound\]/g, inputValue);
           });
           setSuggestedQuestions(updatedQuestions);
+          dispatch(hideOverlay());
         } catch (error) {
+          dispatch(hideOverlay());
           console.error("Error calling API for first question:", error);
         }
       } else {
@@ -214,9 +220,12 @@ const SmartSearch = () => {
         const prompt = question + " provide result in tabular form";
         console.log("Calling API for modified question:", prompt);
         try {
+          dispatch(showOverlay());
           let data = await fetchAnswer(prompt);
           setApiResponse(data);
+          dispatch(hideOverlay());
         } catch (error) {
+          dispatch(hideOverlay());
           console.error("Error calling API for modified question:", error);
         }
       }
@@ -225,9 +234,12 @@ const SmartSearch = () => {
       const prompt = question + " provide result in tabular form";
       console.log("Calling API for question:", prompt);
       try {
+        dispatch(showOverlay());
         let data = await fetchAnswer(prompt);
         setApiResponse(data);
+        dispatch(hideOverlay());
       } catch (error) {
+        dispatch(hideOverlay());
         console.error("Error calling API:", error);
       }
     }
