@@ -48,7 +48,7 @@ const questionData: { [key: string]: string[] } = {
     "How can the production system be adapted to produce multiple other compounds"
   ],
   "Competitors": [
-    "Who are the main competitors in the field of [specific compound]?",
+    "Who are the main competitor in the field of [specific compound]?",
     "What are the strengths and weaknesses of Competitors in the market of [specific compound]?",
     "How does Competitors differentiate its biotechnology product from others in the industry?",
     "What is the market share of Competitors in the [specific compound] category?",
@@ -176,15 +176,15 @@ const SmartSearch = () => {
   };
   const shouldShowAnswerAll = () => {
     if (suggestedQuestions.length <= 1) return false;
-    
-    const isCompetitorsScenario = 
-      selectedCategory === "Business" && 
+
+    const isCompetitorsScenario =
+      selectedCategory === "Business" &&
       selectedSubCategory === "Competitors";
-      
+
     if (isCompetitorsScenario) {
       return !!competitorNames;
     }
-    
+
     return true;
   };
   // Helper function to call the API and return the response data.
@@ -317,15 +317,87 @@ const SmartSearch = () => {
     }
   };
 
+  const parseAnswerToHTML = (text: string): string => {
+    const lines = text.split('\n');
+    let html = '';
+    let inTable = false;
+    let tableRows: string[] = [];
+
+    for (const line of lines) {
+      const trimmedLine = line.trim();
+      if (trimmedLine.startsWith('|')) {
+        if (!inTable) {
+          inTable = true;
+          tableRows = [];
+        }
+        tableRows.push(line);
+      } else {
+        if (inTable) {
+          html += convertTableToHTML(tableRows);
+          tableRows = [];
+          inTable = false;
+        }
+        html += `${line}<br/>`;
+      }
+    }
+
+    if (inTable) {
+      html += convertTableToHTML(tableRows);
+    }
+
+    return html;
+  };
+
+  const convertTableToHTML = (rows: string[]): string => {
+    let tableHtml = '<table style="border-collapse: collapse; width: 100%; margin: 20px 0;">';
+    rows.forEach((row, index) => {
+      const cells = row.split('|').map(cell => cell.trim().replace(/\*\*/g, '')).filter(cell => cell !== '');
+
+      if (index === 0) {
+        // Header row
+        tableHtml += '<thead><tr>';
+        cells.forEach(cell => {
+          tableHtml += `<th style="border: 1px solid #ddd; padding: 8px; background-color: #f2f2f2;">${cell}</th>`;
+        });
+        tableHtml += '</tr></thead><tbody>';
+      } else if (index === 1 && cells.every(cell => cell.replace(/[-\s]/g, '') === '')) {
+        // Skip separator row
+        return;
+      } else {
+        // Data row
+        tableHtml += '<tr>';
+        cells.forEach(cell => {
+          tableHtml += `<td style="border: 1px solid #ddd; padding: 8px;">${cell}</td>`;
+        });
+        tableHtml += '</tr>';
+      }
+    });
+    tableHtml += '</tbody></table>';
+    return tableHtml;
+  };
   const handlePrint = () => {
     const printWindow = window.open("", "_blank");
     if (printWindow) {
-      printWindow.document.write(`<pre>${apiResponse}</pre>`);
+      const content = `
+        <html>
+          <head>
+            <style>
+              table { border-collapse: collapse; width: 100%; }
+              th, td { border: 1px solid black; padding: 8px; text-align: left; }
+              th { background-color: #f2f2f2; }
+            </style>
+          </head>
+          <body>
+            <div>${parseAnswerToHTML(apiResponse || '')}</div>
+          </body>
+        </html>
+      `;
+      printWindow.document.write(content);
       printWindow.document.close();
       printWindow.print();
     }
   };
-  const handlePrintAll = () => {
+  /*const handlePrintAll = () => {
     const printWindow = window.open("", "_blank");
     if (printWindow) {
       let content = allAnswers.map((item, index) => `
@@ -338,6 +410,56 @@ const SmartSearch = () => {
       printWindow.document.close();
       printWindow.print();
     }
+  };*/
+
+  const handlePrintAll = () => {
+    const content = `
+      <html>
+        <head>
+          <meta charset="UTF-8">
+          <title>Smart Search Export</title>
+          <style>
+            body { font-family: Arial, sans-serif; margin: 40px; }
+            h3 { color: #2c3e50; }
+            table { 
+              border-collapse: collapse; 
+              width: 100%; 
+              margin: 20px 0; 
+            }
+            th, td { 
+              border: 1px solid #ddd; 
+              padding: 8px; 
+              text-align: left; 
+            }
+            th { 
+              background-color: #f2f2f2; 
+            }
+            hr { margin: 30px 0; border: 0; border-top: 1px solid #eee; }
+          </style>
+        </head>
+        <body>
+          <h1>Smart Search Export</h1>
+          ${allAnswers.map((item, index) => `
+            <div class="answer-section">
+              <h3>Question ${index + 1}:</h3>
+              <p><strong>${item.question}</strong></p>
+              <div>${parseAnswerToHTML(item.answer)}</div>
+            </div>
+            ${index < allAnswers.length - 1 ? '<hr>' : ''}
+          `).join('')}
+        </body>
+      </html>
+    `;
+
+    const blob = new Blob([content], { type: 'application/msword' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `smart-search-export-${new Date().toISOString().slice(0, 10)}.doc`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
   };
 
   return (
@@ -398,52 +520,52 @@ const SmartSearch = () => {
           <div className="internet-block">
             {suggestedQuestions.length > 0 && (
               <div>
-              <ol>
-                {suggestedQuestions.map((question, index) => {
-                  const isCompetitorsFirstQ = 
-                    selectedCategory === "Business" && 
-                    selectedSubCategory === "Competitors" && 
-                    index === 0;
-                    
-                  const isDisabled = (
-                    selectedCategory === "Business" && 
-                    selectedSubCategory === "Competitors" && 
-                    !competitorNames && 
-                    index !== 0
-                  );
+                <ol>
+                  {suggestedQuestions.map((question, index) => {
+                    const isCompetitorsFirstQ =
+                      selectedCategory === "Business" &&
+                      selectedSubCategory === "Competitors" &&
+                      index === 0;
 
-                  return (
-                    <li
-                      key={index}
-                      onClick={() => !isDisabled && handleQuestionClick(question, index)}
-                      className="question-item"
-                      style={{
-                        color: isDisabled ? "grey" : "inherit",
-                        cursor: isDisabled ? "not-allowed" : "pointer",
-                      }}
-                    >
-                      {isCompetitorsFirstQ ? question : (
-                        selectedCategory === "Business" && 
-                        selectedSubCategory === "Competitors" ? 
-                        question.replace(/Competitors/gi, competitorNames || "Competitors") : 
-                        question
-                      )}
-                    </li>
-                  );
-                })}
-              </ol>
-              {shouldShowAnswerAll() && (
-                <button 
-                  className="btn-custom"
-                  onClick={handleAnswerAll}
-                  disabled={isAnsweringAll}
-                >
-                  {isAnsweringAll ? 'Processing...' : 'Answer All'}
-                </button>
-              )}
-            </div>
-          )}
-        </div>
+                    const isDisabled = (
+                      selectedCategory === "Business" &&
+                      selectedSubCategory === "Competitors" &&
+                      !competitorNames &&
+                      index !== 0
+                    );
+
+                    return (
+                      <li
+                        key={index}
+                        onClick={() => !isDisabled && handleQuestionClick(question, index)}
+                        className="question-item"
+                        style={{
+                          color: isDisabled ? "grey" : "inherit",
+                          cursor: isDisabled ? "not-allowed" : "pointer",
+                        }}
+                      >
+                        {isCompetitorsFirstQ ? question : (
+                          selectedCategory === "Business" &&
+                            selectedSubCategory === "Competitors" ?
+                            question.replace(/Competitors/gi, competitorNames || "Competitors") :
+                            question
+                        )}
+                      </li>
+                    );
+                  })}
+                </ol>
+                {shouldShowAnswerAll() && (
+                  <button
+                    className="btn-custom"
+                    onClick={handleAnswerAll}
+                    disabled={isAnsweringAll}
+                  >
+                    {isAnsweringAll ? 'Processing...' : 'Answer All'}
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
 
           {allAnswers.length > 0 ? (
             <div className="api-response">
@@ -452,25 +574,23 @@ const SmartSearch = () => {
                 <div key={index} style={{ marginBottom: '20px' }}>
                   <h7>Question {index + 1}:</h7>
                   <p>{item.question}</p>
-                  <textarea
-                    className="response-textarea"
-                    value={item.answer}
-                    readOnly
+                  <div
+                    className="response-content"
+                    dangerouslySetInnerHTML={{ __html: parseAnswerToHTML(item.answer) }}
                   />
                 </div>
               ))}
               <button className="btn-custom" onClick={handlePrintAll}>
-                Print All
+                Export as DOC
               </button>
             </div>
           ) : apiResponse && (
             <div className="api-response">
               <h6>API Response:</h6>
-              <textarea
-                className="response-textarea"
-                value={apiResponse}
-                readOnly
-              ></textarea>
+              <div
+                className="response-content"
+                dangerouslySetInnerHTML={{ __html: parseAnswerToHTML(apiResponse) }}
+              />
               <div style={{ marginTop: "10px" }}>
                 <button className="btn-custom" onClick={handlePrint} style={{ marginRight: "10px" }}>
                   Print
