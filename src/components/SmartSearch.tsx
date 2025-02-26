@@ -60,11 +60,11 @@ const questionData: { [key: string]: string[] } = {
     "Which emerging industries are adopting [specific compound]",
     "List the primary application of [specific compound] along with its niche application for [specific compound] that competitors are not addressing and its application in healthcare, beauty and cosmetics and agriculture"
   ],
-  "risk and challenges": [
+  "Risk and challenges": [
     "What are the key risks associated with the [specific compound] market, how do economic trends impact its adoption and what factors might limit the adoption of [specific compound] produced via precision fermentation in biotech industry?",
     "Are there supply chain risks for materials used in [specific compound] and how will new competition impact its market dynamics "
   ],
-  "regulatory and compliance": [
+  "Regulatory and compliance": [
     "What are the primary regulatory requirements for producing and selling [specific compound] and typical timeline for regulatory approval in different countries?",
     "How do FDA, EMA, or other regulatory bodies oversee [specific compound] ?",
     "What are the common regulatory challenges in bringing [specific compound] to market?",
@@ -78,7 +78,7 @@ const questionData: { [key: string]: string[] } = {
     "Can this [specific compound] be the most viable bioactive compound for precision fermentation based on market trends and technical feasibility?",
     "What strategies ensure long-term competitiveness in the evolving biotechnology market for this [specific compound]?"
   ],
-  "Collaboraions": [
+  "Collaborations": [
     "Who are the leading academic or industry partners in precision fermentation R&D of [specific compound]?",
     "What grants or funding opportunities are available for precision fermentation projects on [specific compound]?",
     "What partnerships are needed for reliable sourcing of feedstocks and distribution of [specific compound] ?"
@@ -94,8 +94,9 @@ const SmartSearch = () => {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedSubCategory, setSelectedSubCategory] = useState<string | null>(null);
   const [apiResponse, setApiResponse] = useState<string | null>(null);
-  // This state stores the concatenated company names extracted from the table
   const [competitorNames, setCompetitorNames] = useState<string | null>(null);
+  const [allAnswers, setAllAnswers] = useState<Array<{ question: string; answer: string }>>([]);
+  const [isAnsweringAll, setIsAnsweringAll] = useState(false);
   const dispatch = useAppDispatch();
 
   const handleCategoryChange = (value: string) => {
@@ -114,8 +115,9 @@ const SmartSearch = () => {
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setInputValue(value);
+    setAllAnswers([]);
+    setApiResponse(null);
 
-    // Only process replacement if a subcategory is selected and the input has 3 or fewer words
     if (selectedSubCategory && value.trim().split(/\s+/).length <= 3) {
       const questions = questionData[selectedSubCategory] || [];
       const replacedQuestions = questions.map((q) =>
@@ -127,6 +129,64 @@ const SmartSearch = () => {
     }
   };
 
+  const handleAnswerAll = async () => {
+    dispatch(showOverlay());
+    setIsAnsweringAll(true);
+    try {
+      const answers: Array<{ question: string; answer: string }> = [];
+      let questionsToProcess = [...suggestedQuestions];
+      let currentCompetitorNames = competitorNames;
+
+      let startIndex = 0;
+      if (selectedCategory === "Business" && selectedSubCategory === "Competitors" && !currentCompetitorNames) {
+        // Process first question to get competitor names
+        const firstQuestion = questionsToProcess[0];
+        const firstAnswer = await fetchAnswer(firstQuestion + " provide result in tabular form");
+        const names = parseCompetitorNames(firstAnswer);
+        currentCompetitorNames = names;
+        setCompetitorNames(names);
+        answers.push({ question: firstQuestion, answer: firstAnswer });
+
+        // Update remaining questions
+        questionsToProcess = questionsToProcess.map((q, i) =>
+          i === 0 ? q : q.replace(/Competitors/gi, names).replace(/\[specific compound\]/g, inputValue)
+        );
+        startIndex = 1;
+      }
+
+      // Process questions sequentially
+      for (let i = startIndex; i < questionsToProcess.length; i++) {
+        let question = questionsToProcess[i];
+        // Replace Competitors in prompt if needed
+        if (selectedCategory === "Business" && selectedSubCategory === "Competitors" && currentCompetitorNames) {
+          question = question.replace(/Competitors/gi, currentCompetitorNames);
+        }
+        const answer = await fetchAnswer(question + " provide result in tabular form");
+        answers.push({ question, answer });
+      }
+
+      setAllAnswers([...answers]);
+      setApiResponse(null);
+    } catch (error) {
+      console.error("Error answering all questions:", error);
+    } finally {
+      dispatch(hideOverlay());
+      setIsAnsweringAll(false);
+    }
+  };
+  const shouldShowAnswerAll = () => {
+    if (suggestedQuestions.length <= 1) return false;
+    
+    const isCompetitorsScenario = 
+      selectedCategory === "Business" && 
+      selectedSubCategory === "Competitors";
+      
+    if (isCompetitorsScenario) {
+      return !!competitorNames;
+    }
+    
+    return true;
+  };
   // Helper function to call the API and return the response data.
   const fetchAnswer = async (prompt: string): Promise<string> => {
     let params = { prompt };
@@ -244,7 +304,6 @@ const SmartSearch = () => {
       }
     }
   };
-
   const searchQuery = async () => {
     console.log("Calling API for searchQuery:", inputValue);
     try {
@@ -266,110 +325,162 @@ const SmartSearch = () => {
       printWindow.print();
     }
   };
+  const handlePrintAll = () => {
+    const printWindow = window.open("", "_blank");
+    if (printWindow) {
+      let content = allAnswers.map((item, index) => `
+        <h3>Question ${index + 1}:</h3>
+        <p>${item.question}</p>
+        <pre>${item.answer}</pre>
+        <hr />
+      `).join('');
+      printWindow.document.write(content);
+      printWindow.document.close();
+      printWindow.print();
+    }
+  };
 
   return (
     <section className="middle-wrapper">
-    <div className="internet-container">
-      <div className="internet-input">
-        {/* Main Dropdown */}
-        <label>
-          Category:
-          <select
-            value={selectedCategory || ""}
-            onChange={(e) => handleCategoryChange(e.target.value)}
-            className="dropdown-custom"
-          >
-            <option value="">Select</option>
-            {Object.keys(categoryOptions).map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        {/* Subcategory Dropdown */}
-        {selectedCategory && categoryOptions[selectedCategory] && (
+      <div className="internet-container">
+        <div className="internet-input">
+          {/* Main Dropdown */}
           <label>
-            Subcategory:
+            Category:
             <select
-              value={selectedSubCategory || ""}
-              onChange={(e) => handleSubCategoryChange(e.target.value)}
+              value={selectedCategory || ""}
+              onChange={(e) => handleCategoryChange(e.target.value)}
               className="dropdown-custom"
             >
               <option value="">Select</option>
-              {categoryOptions[selectedCategory].map((option) => (
+              {Object.keys(categoryOptions).map((option) => (
                 <option key={option} value={option}>
                   {option}
                 </option>
               ))}
             </select>
           </label>
-        )}
-<div>
-        <input
-          type="text"
-          value={inputValue}
-          onChange={handleInputChange}
-          placeholder="Enter a search term"
-        /></div>
-        <button
-          className="btn-custom"
-          onClick={searchQuery}
-          disabled={inputValue.trim().split(/\s+/).length <= 3}
-        >
-          Search
-        </button>
-        
-      </div>
 
-      <div className="internet-block">
-        {suggestedQuestions.length > 0 && (
-          <ol>
-            {suggestedQuestions.map((question, index) => {
-              // For Business/Competitors:
-              // Before competitorNames are extracted, only index 0 is clickable.
-              // Once competitorNames is available, all questions become clickable.
-              const isDisabled =
-                selectedCategory === "Business" &&
-                selectedSubCategory === "Competitors" &&
-                !competitorNames &&
-                index !== 0;
-              return (
-                <li
-                  key={index}
-                  onClick={() => !isDisabled && handleQuestionClick(question, index)}
-                  className="question-item"
-                  style={{
-                    color: isDisabled ? "grey" : "inherit",
-                    cursor: isDisabled ? "not-allowed" : "pointer",
-                  }}
+          {/* Subcategory Dropdown */}
+          {selectedCategory && categoryOptions[selectedCategory] && (
+            <label>
+              Subcategory:
+              <select
+                value={selectedSubCategory || ""}
+                onChange={(e) => handleSubCategoryChange(e.target.value)}
+                className="dropdown-custom"
+              >
+                <option value="">Select</option>
+                {categoryOptions[selectedCategory].map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          <div>
+            <input
+              type="text"
+              value={inputValue}
+              onChange={handleInputChange}
+              placeholder="Enter a search term"
+            /></div>
+          <button
+            className="btn-custom"
+            onClick={searchQuery}
+            disabled={inputValue.trim().split(/\s+/).length <= 3}
+          >
+            Search
+          </button>
+
+
+          <div className="internet-block">
+            {suggestedQuestions.length > 0 && (
+              <div>
+              <ol>
+                {suggestedQuestions.map((question, index) => {
+                  const isCompetitorsFirstQ = 
+                    selectedCategory === "Business" && 
+                    selectedSubCategory === "Competitors" && 
+                    index === 0;
+                    
+                  const isDisabled = (
+                    selectedCategory === "Business" && 
+                    selectedSubCategory === "Competitors" && 
+                    !competitorNames && 
+                    index !== 0
+                  );
+
+                  return (
+                    <li
+                      key={index}
+                      onClick={() => !isDisabled && handleQuestionClick(question, index)}
+                      className="question-item"
+                      style={{
+                        color: isDisabled ? "grey" : "inherit",
+                        cursor: isDisabled ? "not-allowed" : "pointer",
+                      }}
+                    >
+                      {isCompetitorsFirstQ ? question : (
+                        selectedCategory === "Business" && 
+                        selectedSubCategory === "Competitors" ? 
+                        question.replace(/Competitors/gi, competitorNames || "Competitors") : 
+                        question
+                      )}
+                    </li>
+                  );
+                })}
+              </ol>
+              {shouldShowAnswerAll() && (
+                <button 
+                  className="btn-custom"
+                  onClick={handleAnswerAll}
+                  disabled={isAnsweringAll}
                 >
-                  {question}
-                </li>
-              );
-            })}
-          </ol>
-        )}
-      </div>
-
-      {apiResponse && (
-        <div className="api-response">
-          <h6>API Response:</h6>
-          <textarea
-            className="response-textarea"
-            value={apiResponse}
-            readOnly
-          ></textarea>
-          <div style={{ marginTop: "10px" }}>
-            <button className="btn-custom" onClick={handlePrint} style={{ marginRight: "10px" }}>
-              Print
-            </button>
-          </div>
+                  {isAnsweringAll ? 'Processing...' : 'Answer All'}
+                </button>
+              )}
+            </div>
+          )}
         </div>
-      )}
-    </div>
-    </section>
+
+          {allAnswers.length > 0 ? (
+            <div className="api-response">
+              <h6>All Answers:</h6>
+              {allAnswers.map((item, index) => (
+                <div key={index} style={{ marginBottom: '20px' }}>
+                  <h7>Question {index + 1}:</h7>
+                  <p>{item.question}</p>
+                  <textarea
+                    className="response-textarea"
+                    value={item.answer}
+                    readOnly
+                  />
+                </div>
+              ))}
+              <button className="btn-custom" onClick={handlePrintAll}>
+                Print All
+              </button>
+            </div>
+          ) : apiResponse && (
+            <div className="api-response">
+              <h6>API Response:</h6>
+              <textarea
+                className="response-textarea"
+                value={apiResponse}
+                readOnly
+              ></textarea>
+              <div style={{ marginTop: "10px" }}>
+                <button className="btn-custom" onClick={handlePrint} style={{ marginRight: "10px" }}>
+                  Print
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </section >
   );
 };
 
