@@ -1,10 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from 'react';
 import * as SmartSearchService from "../services/smartSearch";
 import { hideOverlay, showOverlay } from '../slices/Overlay';
 import { useAppDispatch } from '../hooks';
-
 const categoryOptions: { [key: string]: string[] } = {
-  Business: [
+  "Business": [
     "Competitors",
     "Field of applications",
     "Revenue",
@@ -12,6 +11,7 @@ const categoryOptions: { [key: string]: string[] } = {
     "Regulatory and compliance",
     "Market Demand",
     "Collaborations",
+    "All-Business"
   ],
   "Precision Fermentation": [
     "Basics",
@@ -20,7 +20,9 @@ const categoryOptions: { [key: string]: string[] } = {
     "Downstream processing",
     "Costing",
     "Value-added",
+    "All-Precision Fermentation"
   ],
+  "All": []
 };
 
 const questionData: { [key: string]: string[] } = {
@@ -48,13 +50,13 @@ const questionData: { [key: string]: string[] } = {
     "How can the production system be adapted to produce multiple other compounds"
   ],
   "Competitors": [
-    "Who are the main competitor in the field of [specific compound]?",
-    "What are the strengths and weaknesses of Competitors in the market of [specific compound]?",
-    "How does Competitors differentiate its biotechnology product from others in the industry?",
-    "What is the market share of Competitors in the [specific compound] category?",
-    "What are recent innovations or launches by Competitors?",
-    "What strategic partnerships or collaborations has Competitors entered into?",
-    "How does Competitors price its products compared to its competitors?"
+    "Who are the main competitors in the field of [specific compound]?",
+    "What are the strengths and weaknesses of [Competitors] in the market of [specific compound]?",
+    "How does [Competitors] differentiate its biotechnology product from others in the industry?",
+    "What is the market share of [Competitors] in the [specific compound] category?",
+    "What are recent innovations or launches by [Competitors]?",
+    "What strategic partnerships or collaborations has [Competitors] entered into?",
+    "How does [Competitors] price its products compared to its Competitors?"
   ],
   "Field of applications": [
     "Which emerging industries are adopting [specific compound]",
@@ -98,6 +100,8 @@ const SmartSearch = () => {
   const [allAnswers, setAllAnswers] = useState<Array<{ question: string; answer: string }>>([]);
   const [isAnsweringAll, setIsAnsweringAll] = useState(false);
   const dispatch = useAppDispatch();
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [startTime, setStartTime] = useState<number | null>(null);
 
   const handleCategoryChange = (value: string) => {
     setSelectedCategory(value);
@@ -117,21 +121,74 @@ const SmartSearch = () => {
     setInputValue(value);
     setAllAnswers([]);
     setApiResponse(null);
+    setSuggestedQuestions([]);
+    if (value.trim().split(/\s+/).length <= 3) {
+      let questions = Array();
 
-    if (selectedSubCategory && value.trim().split(/\s+/).length <= 3) {
-      const questions = questionData[selectedSubCategory] || [];
-      const replacedQuestions = questions.map((q) =>
-        q.replace(/\[specific compound\]/g, value)
-      );
-      setSuggestedQuestions(replacedQuestions);
-    } else {
-      setSuggestedQuestions([]);
+      if (selectedCategory == "All") {
+        for (let category in questionData) {
+          if (category?.toString() == "Competitors") {
+            console.log(questionData[category][0])
+            let quest = questionData[category][0];
+            questions.push(quest);
+            continue
+          } else {
+            questions.push(...questionData[category]);
+          }
+        }
+      } else if (selectedSubCategory && selectedSubCategory?.toString().indexOf("ll-") > 0) {
+        // categoryOptions
+        let selectedCategory = selectedSubCategory?.toString().replace('All-', '')
+        let allSubCategory = categoryOptions[selectedCategory];
+        const allSubCategoryArr = Object.values(allSubCategory);
+        for (let category in questionData) {
+          if (allSubCategoryArr.includes(category)) {
+            if (category?.toString() == "Competitors") {
+              console.log(questionData[category][0])
+              let quest = questionData[category][0];
+              questions.push(quest);
+              continue
+            } else {
+              questions.push(...questionData[category]);
+            }
+
+          }
+        }
+      } else if (selectedSubCategory) {
+        questions = questionData[selectedSubCategory] || [];
+      }
+      if (questions && questions.length > 0) {
+        const replacedQuestions = questions.map((q) =>
+          q.replace(/\[specific compound\]/g, value)
+        );
+        setSuggestedQuestions(replacedQuestions);
+      }
     }
+  };
+
+  useEffect(() => {
+    let interval: NodeJS.Timeout;
+    if (isAnsweringAll && startTime !== null) {
+      interval = setInterval(() => {
+        const seconds = Math.floor((Date.now() - startTime) / 1000);
+        setElapsedSeconds(seconds);
+      }, 1000);
+    }
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [isAnsweringAll, startTime]);
+  const formatElapsedTime = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}m ${secs.toString().padStart(2, '0')}s`;
   };
 
   const handleAnswerAll = async () => {
     dispatch(showOverlay());
     setIsAnsweringAll(true);
+    setStartTime(Date.now());
+    setElapsedSeconds(0);
     try {
       const answers: Array<{ question: string; answer: string }> = [];
       let questionsToProcess = [...suggestedQuestions];
@@ -149,7 +206,7 @@ const SmartSearch = () => {
 
         // Update remaining questions
         questionsToProcess = questionsToProcess.map((q, i) =>
-          i === 0 ? q : q.replace(/Competitors/gi, names).replace(/\[specific compound\]/g, inputValue)
+          i === 0 ? q : q.replace(/\[Competitors\]/gi, names).replace(/\[specific compound\]/g, inputValue)
         );
         startIndex = 1;
       }
@@ -158,9 +215,10 @@ const SmartSearch = () => {
       for (let i = startIndex; i < questionsToProcess.length; i++) {
         let question = questionsToProcess[i];
         // Replace Competitors in prompt if needed
-        if (selectedCategory === "Business" && selectedSubCategory === "Competitors" && currentCompetitorNames) {
-          question = question.replace(/Competitors/gi, currentCompetitorNames);
+        if (currentCompetitorNames) {
+          question = question.replace(/\[Competitors\]/gi, currentCompetitorNames);
         }
+        console.log(question);
         const answer = await fetchAnswer(question + " provide result in tabular form");
         answers.push({ question, answer });
       }
@@ -172,6 +230,7 @@ const SmartSearch = () => {
     } finally {
       dispatch(hideOverlay());
       setIsAnsweringAll(false);
+      setStartTime(null);
     }
   };
   const shouldShowAnswerAll = () => {
@@ -263,7 +322,7 @@ const SmartSearch = () => {
             if (i === 0) {
               return q.replace(/\[specific compound\]/g, inputValue);
             }
-            return q.replace(/Competitors/gi, names).replace(/\[specific compound\]/g, inputValue);
+            return q.replace(/\[Competitors\]/gi, names).replace(/\[specific compound\]/g, inputValue);
           });
           setSuggestedQuestions(updatedQuestions);
           dispatch(hideOverlay());
@@ -547,7 +606,7 @@ const SmartSearch = () => {
                         {isCompetitorsFirstQ ? question : (
                           selectedCategory === "Business" &&
                             selectedSubCategory === "Competitors" ?
-                            question.replace(/Competitors/gi, competitorNames || "Competitors") :
+                            question.replace(/\[Competitors\]/gi, competitorNames || "Competitors") :
                             question
                         )}
                       </li>
@@ -560,7 +619,7 @@ const SmartSearch = () => {
                     onClick={handleAnswerAll}
                     disabled={isAnsweringAll}
                   >
-                    {isAnsweringAll ? 'Processing...' : 'Answer All'}
+                    {isAnsweringAll ? (`Processing... (${formatElapsedTime(elapsedSeconds)})`) : ( 'Answer All' )}
                   </button>
                 )}
               </div>
@@ -569,7 +628,7 @@ const SmartSearch = () => {
 
           {allAnswers.length > 0 ? (
             <div className="api-response">
-              <h6>All Answers:</h6>
+              <h6>All Answers:  - Processed in {formatElapsedTime(elapsedSeconds)}</h6> All Answer may take 3-5 min.
               {allAnswers.map((item, index) => (
                 <div key={index} style={{ marginBottom: '20px' }}>
                   <h7>Question {index + 1}:</h7>
