@@ -26,29 +26,6 @@ const categoryOptions: { [key: string]: string[] } = {
 };
 
 const questionData: { [key: string]: string[] } = {
-  "Basics": [
-    "What is [specific compound] chemically and list the best native producers, native producers with genetic modification and engineered host for the production of [specific compound]?",
-  ],
-  "Genetic engineering": [
-    "List all the CRISPR or other genome editing tools used for genetic engineering for optimized and enhanced production of [specific compound]"
-  ],
-  "Fermentation": [
-    "What are the cost-effective, sustainable feedstocks, alternative carbon sources and optimal fermentation parameters for high yeild of [specific compound]?",
-    "What are the key considerations for scaling up production of [specific compound] from lab to industrial scale? "
-  ],
-  "Downstream processing": [
-    "What are the most efficient purification techniques for isolating [specific compound] to reduce costs and energy consumption of the downstrem processing."
-  ],
-  "Costing": [
-    "List all the key cost drivers in precision fermentation for high quality [specific compound] production with maximum yield and provide the ways to minimize the cost",
-    "How does the cost of producing [specific compound] via precision fermentation compare to traditional methods?",
-    "What waste management strategies and circular economy principles can be integrated into the large-scale production of [specific compound]?"
-  ],
-  "Value-added": [
-    "What emerging technologies (e.g., AI, synthetic biology) can enhance the production process?",
-    "What are the common technical challenges and contamination risks in precision fermentation of [specific compound]?",
-    "How can the production system be adapted to produce multiple other compounds"
-  ],
   "Competitors": [
     "Who are the main competitors in the field of [specific compound]?",
     "What are the strengths and weaknesses of [Competitors] in the market of [specific compound]?",
@@ -87,6 +64,29 @@ const questionData: { [key: string]: string[] } = {
   ],
   "Revenue": [
     "What is the estimated annual revenue of the [specific compound] when compared to the broader biotech sector, and what is the most contributing factor for the revenue growth in the [specific compound] segment?"
+  ],
+  "Basics": [
+    "What is [specific compound] chemically and list the best native producers, native producers with genetic modification and engineered host for the production of [specific compound]?",
+  ],
+  "Genetic engineering": [
+    "List all the CRISPR or other genome editing tools used for genetic engineering for optimized and enhanced production of [specific compound]"
+  ],
+  "Fermentation": [
+    "What are the cost-effective, sustainable feedstocks, alternative carbon sources and optimal fermentation parameters for high yeild of [specific compound]?",
+    "What are the key considerations for scaling up production of [specific compound] from lab to industrial scale? "
+  ],
+  "Downstream processing": [
+    "What are the most efficient purification techniques for isolating [specific compound] to reduce costs and energy consumption of the downstrem processing."
+  ],
+  "Costing": [
+    "List all the key cost drivers in precision fermentation for high quality [specific compound] production with maximum yield and provide the ways to minimize the cost",
+    "How does the cost of producing [specific compound] via precision fermentation compare to traditional methods?",
+    "What waste management strategies and circular economy principles can be integrated into the large-scale production of [specific compound]?"
+  ],
+  "Value-added": [
+    "What emerging technologies (e.g., AI, synthetic biology) can enhance the production process?",
+    "What are the common technical challenges and contamination risks in precision fermentation of [specific compound]?",
+    "How can the production system be adapted to produce multiple other compounds"
   ],
 };
 
@@ -478,7 +478,7 @@ const SmartSearch = () => {
           <meta charset="UTF-8">
           <title>Smart Search Export</title>
           <style>
-            body { font-family: Arial, sans-serif; margin: 40px; }
+            body { font-family: Arial, sans-serif; margin: 40px; text-align: justify; line-height: 1.5;}
             h3 { color: #2c3e50; }
             table { 
               border-collapse: collapse; 
@@ -514,7 +514,7 @@ const SmartSearch = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `smart-search-export-${new Date().toISOString().slice(0, 10)}.doc`;
+    a.download = inputValue+`-${new Date().toISOString().slice(0, 10)}.doc`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
