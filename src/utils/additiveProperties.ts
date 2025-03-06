@@ -7,22 +7,6 @@ export const ADDITIVE_DETAILS = [
     ReadOnly: false,
     Required: true,
   },
-  // {
-  //   ID: 'productCategoryName',
-  //   DbName: 'productCategoryName',
-  //   Label: 'Product Category',
-  //   Type: 'text',
-  //   ReadOnly: true,
-  //   ClassName: 'disabledField',
-  // },
-  // {
-  //   ID: 'foodCategoryName',
-  //   DbName: 'foodCategoryName',
-  //   Label: 'Food Category',
-  //   Type: 'text',
-  //   ReadOnly: true,
-  //   ClassName: 'disabledField',
-  // },
   {
     ID: 'functionalityName',
     DbName: 'functionalityName',
@@ -60,7 +44,98 @@ export const ADDITIVE_DETAILS = [
     ReadOnly: false,
   },
 ];
-
+export const ANIMAL_DETAILS = [
+  {
+    ID: 'additiveName',
+    DbName: 'name',
+    Label: 'Ingredient Name',
+    Type: 'text',
+    ReadOnly: false,
+    Required: true,
+  },
+  {
+    ID: 'functionalityName',
+    DbName: 'functionalityName',
+    Label: 'Function',
+    Type: 'text',
+    ReadOnly: true,
+    ClassName: 'disabledField',
+  },
+  {
+    ID: 'maxLevel',
+    DbName: 'max_level',
+    Label: 'Max Level',
+    Type: 'text',
+    ReadOnly: false,
+  },
+  {
+    ID: 'eNumber',
+    DbName: 'enumber',
+    Label: 'E Number',
+    Type: 'text',
+    ReadOnly: false,
+  },
+  {
+    ID: 'remarks',
+    DbName: 'remarks',
+    Label: 'Remark',
+    Type: 'textarea',
+    ReadOnly: false,
+  },
+  {
+    ID: 'comments',
+    DbName: 'comments',
+    Label: 'Comments',
+    Type: 'textarea',
+    ReadOnly: false,
+  },
+];
+export const ADDITIVE_ULTRA_DETAILS = [
+  {
+    ID: 'additiveName',
+    DbName: 'name',
+    Label: 'Ingredient Name',
+    Type: 'text',
+    ReadOnly: false,
+    Required: true,
+  },
+  {
+    ID: 'functionalityName',
+    DbName: 'functionalityName',
+    Label: 'Function',
+    Type: 'text',
+    ReadOnly: true,
+    ClassName: 'disabledField',
+  },
+  {
+    ID: 'maxLevel',
+    DbName: 'max_level',
+    Label: 'Max Level',
+    Type: 'text',
+    ReadOnly: false,
+  },
+  {
+    ID: 'eNumber',
+    DbName: 'enumber',
+    Label: 'E Number',
+    Type: 'text',
+    ReadOnly: false,
+  },
+  {
+    ID: 'remarks',
+    DbName: 'remarks',
+    Label: 'Remark',
+    Type: 'textarea',
+    ReadOnly: false,
+  },
+  {
+    ID: 'comments',
+    DbName: 'comments',
+    Label: 'Comments',
+    Type: 'textarea',
+    ReadOnly: false,
+  },
+];
 export const ADDITIVE_PHYSICO_CHEMICAL_PROPERTIES = [
   {
     ID: 'meltingFreezingPoint',

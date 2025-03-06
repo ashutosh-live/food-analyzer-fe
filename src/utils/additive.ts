@@ -2,6 +2,8 @@ import AdditivePropertiesForm from '../components/Additive/AdditivePropertiesFor
 import LinkPreparation from '../components/Additive/LinkPreparation';
 import {
   ADDITIVE_DETAILS,
+  ANIMAL_DETAILS,
+  ADDITIVE_ULTRA_DETAILS,
   ADDITIVE_ORGANOLETIC_SENSORY_PROPERTIES,
   ADDITIVE_PHYSICO_CHEMICAL_PROPERTIES,
   ANIMAL_INGREDIENT,
@@ -24,7 +26,7 @@ export const ADDITIVE_ULTRA_TABS: AdditiveTabPaneSettings = [
     ID: 'additiveDetail',
     LABELS: ['Ingredient Details'],
     COMPONENT: AdditivePropertiesForm,
-    PROPERTIES: ADDITIVE_DETAILS,
+    PROPERTIES: ADDITIVE_ULTRA_DETAILS,
   },
   {
     ID: 'ultraIngredient',
@@ -55,7 +57,7 @@ export const ADDITIVE_ANIMAL_TABS: AdditiveTabPaneSettings = [
     ID: 'additiveDetail',
     LABELS: ['Ingredient Details'],
     COMPONENT: AdditivePropertiesForm,
-    PROPERTIES: ADDITIVE_DETAILS,
+    PROPERTIES: ANIMAL_DETAILS,
   },
   {
     ID: 'animalIngredient',
