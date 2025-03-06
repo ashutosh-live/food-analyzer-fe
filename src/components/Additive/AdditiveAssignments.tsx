@@ -75,7 +75,10 @@ const AdditiveAssignments = ({ additiveId }: AdditiveAssignmentsProp) => {
     dispatch(getAdditivesAssignmentFilters());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [additiveId]);
-
+  const {
+    isAnimalBased,
+    isUltraprocessed,
+  } = useAppSelector((state) => state.additiveDetail);
   const handleRowClick = (rowItem: GridRow) => {
     if (rowItem.data.userStatus.value && rowItem.data.userStatus.value == 1) {
       setShowAdditiveStatus(true);
@@ -131,7 +134,7 @@ const AdditiveAssignments = ({ additiveId }: AdditiveAssignmentsProp) => {
           ...ADDITIVE_ASSIGNMENTS,
           showResult: true,
           showTitle: true,
-          title: `Additive Assignments`,
+          title: (!(isUltraprocessed == 1 || isAnimalBased == 1))?`Additive Assignments`:"Ingredient Assignments",
         }}
         gridData={{
           ...additiveAssignments,
