@@ -27,66 +27,60 @@ const categoryOptions: { [key: string]: string[] } = {
 
 const questionData: { [key: string]: string[] } = {
   "Competitors": [
-    "Who are the main competitors in the field of [specific compound]?",
-    "What are the strengths and weaknesses of [Competitors] in the market of [specific compound]?",
-    "How does [Competitors] differentiate its biotechnology product from others in the industry?",
-    "What is the market share of [Competitors] in the [specific compound] category?",
-    "What are recent innovations or launches by [Competitors]?",
-    "What strategic partnerships or collaborations has [Competitors] entered into?",
-    "How does [Competitors] price its products compared to its Competitors?"
+    "Who are the main [Competitors] in the field of [specific ingredient] with their strength and weakness, market share for [specific ingredient], strategic partnerships, price of [specifc ingredient] and their recent innovations or launches. How does they differentiate its [specific ingredient] product from others in the industry?"
   ],
   "Field of applications": [
-    "Which emerging industries are adopting [specific compound]",
-    "List the primary application of [specific compound] along with its niche application for [specific compound] that competitors are not addressing and its application in healthcare, beauty and cosmetics and agriculture"
+    "Which emerging industries are adopting [specific ingredient]",
+    "List the primary application of [specific ingredient] along with its  niche application  that competitors are not addressing on healthcare, beauty and cosmetics and agriculture"
   ],
   "Risk and challenges": [
-    "What are the key risks associated with the [specific compound] market, how do economic trends impact its adoption and what factors might limit the adoption of [specific compound] produced via precision fermentation in biotech industry?",
-    "Are there supply chain risks for materials used in [specific compound] and how will new competition impact its market dynamics "
+   "What are the key risks associated with the [specific ingredient] market, how do economic trends impact its adoption and what factors might limit the adoption of [specific ingredient] produced via precision fermentation in biotech industry? Are there supply chain risks for materials used in [specific ingredient] and how will new competition impact its market dynamics"
   ],
   "Regulatory and compliance": [
-    "What are the primary regulatory requirements for producing and selling [specific compound] and typical timeline for regulatory approval in different countries?",
-    "How do FDA, EMA, or other regulatory bodies oversee [specific compound] ?",
-    "What are the common regulatory challenges in bringing [specific compound] to market?",
-    "How do evolving regulations impact the commercialization of [specific compound] ?",
-    "Are there any fast-track approval pathways for [specific compound] and how to ensure compliance with food safety, pharmaceutical, or industrial standards?",
-    "What certifications (e.g., organic, non-GMO) are critical for marketing [specific compound] ?"
+    "What are the primary regulatory requirements for producing ans selling [specific ingredient] and typical timeline for regulatory approval in different countries?",
+    "How do FDA, EMA, or other regulatory bodies oversee [specific ingredient] ?",
+    "What are the common regulatory challenges in bringing [specific ingredient]  to market?",
+    "How do evolving regulations impact the commercialization of [specific ingredient] ?",
+    "Are there any fast-track approval pathways for [specific ingredient] and how to ensure compliance with food safety, pharmaceutical, or industrial standards?",
+    "What certifications (e.g., organic, non-GMO) are critical for marketing  [specific ingredient] ?"
   ],
   "Market Demand": [
-    "Which industry (eg: pharmaceutical, food, beauty and cosmetics) has high demand for [specific compound]?",
-    "Is the [specific compound] difficult or expensive to extract conventionally but feasible through precision fermentation?",
-    "Can this [specific compound] be the most viable bioactive compound for precision fermentation based on market trends and technical feasibility?",
-    "What strategies ensure long-term competitiveness in the evolving biotechnology market for this [specific compound]?"
+    "Which industry (eg: pharmaceutical, food, beauty and cosmetics) has high demand for [specific ingredient]?",
+    "Is the [specific ingredient] difficult or expensive to extract conventionally but feasible through precision fermentation?",
+    "Can this [Specific ingredient] be the most viable bioactive ingredient for precision fermentation based on market trends and technical feasibility?",
+    "What strategies ensure long-term competitiveness in the evolving biotechnology market for this [Specific ingredient]?"
   ],
   "Collaborations": [
-    "Who are the leading academic or industry partners in precision fermentation R&D of [specific compound]?",
-    "What grants or funding opportunities are available for precision fermentation projects on [specific compound]?",
-    "What partnerships are needed for reliable sourcing of feedstocks and distribution of [specific compound] ?"
+    "Who are the leading academic or industry partners in precision fermentation R&D of [specific ingredient]?",
+  "What grants or funding opportunities are available for precision fermentation projects on [specific ingredient]?",
+  "What partnerships are needed for reliable sourcing of feedstocks and distribution of [specific ingredient] ?"
   ],
   "Revenue": [
-    "What is the estimated annual revenue of the [specific compound] when compared to the broader biotech sector, and what is the most contributing factor for the revenue growth in the [specific compound] segment?"
+    "What is the estimated annual revenue of the [specific ingredient] iwhen compared to the broader biotech sector and what is the most contributing factor for the revenue growth in the [specific ingredient] segment?"
   ],
   "Basics": [
-    "What is [specific compound] chemically and list the best native producers, native producers with genetic modification and engineered host for the production of [specific compound]?",
+    "What is [specific ingredient] chemically and list the best native producers, native producers with genetic modification and engineered host for the production of [specific ingredient]?",
   ],
   "Genetic engineering": [
-    "List all the CRISPR or other genome editing tools used for genetic engineering for optimized and enhanced production of [specific compound]"
+    "List all the CRISPR or other genome editing tools used for genetic engineering for optimized and enhanced production of [specific ingredient]",
+    "What are targeted genes and microorganisms used for the enhanced production of [specific ingredient]"
   ],
   "Fermentation": [
-    "What are the cost-effective, sustainable feedstocks, alternative carbon sources and optimal fermentation parameters for high yeild of [specific compound]?",
-    "What are the key considerations for scaling up production of [specific compound] from lab to industrial scale? "
+    "What is the media composition for the production of [specific ingredient] and the cost-effective, sustainable alternative carbon sources and optimal fermentation parameters for high yeild of [specific ingredient]?",
+    "What is the commercial production method for [specific ingredient] and the key considerations for scaling up production of [specific ingredient] from lab to industrial scale? "
   ],
   "Downstream processing": [
-    "What are the most efficient purification techniques for isolating [specific compound] to reduce costs and energy consumption of the downstrem processing."
+    "What are the most efficient purification techniques for isolating [specific ingredient] to reduce costs and energy consumption of the downstrem processing."
   ],
   "Costing": [
-    "List all the key cost drivers in precision fermentation for high quality [specific compound] production with maximum yield and provide the ways to minimize the cost",
-    "How does the cost of producing [specific compound] via precision fermentation compare to traditional methods?",
-    "What waste management strategies and circular economy principles can be integrated into the large-scale production of [specific compound]?"
+      "List all the key cost drivers in precision fermentation for high quality [specific ingredient] production with maximum yield and provide the ways to minimize the cost",
+      "How does the cost of producing [specific ingredient] via precision fermentation compare to traditional methods?",
+      "What waste management strategies and circular economy principles can be integrated into the large-scale production of [specific ingredient]?"
   ],
   "Value-added": [
-    "What emerging technologies (e.g., AI, synthetic biology) can enhance the production process?",
-    "What are the common technical challenges and contamination risks in precision fermentation of [specific compound]?",
-    "How can the production system be adapted to produce multiple other compounds"
+    "What emerging technologies (e.g., AI, synthetic biology,enyzme engineering) can enhance the production process of [specific ingredient]?",
+    "What are the technical challenges and  contamination risks in precision fermentation of [specific ingredient]?",
+    "How can the production system of [specific ingredient] be adapted to produce multiple other ingredients"
   ],
 };
 
