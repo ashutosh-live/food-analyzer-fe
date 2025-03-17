@@ -27,7 +27,7 @@ const categoryOptions: { [key: string]: string[] } = {
 
 const questionData: { [key: string]: string[] } = {
   "Competitors": [
-    "Who are the main [Competitors] in the field of [specific ingredient] with their strength and weakness, market share for [specific ingredient], strategic partnerships, price of [specifc ingredient] and their recent innovations or launches. How does they differentiate its [specific ingredient] product from others in the industry?"
+    "Who are the main [Competitors] in the field of [specific ingredient] with their strength and weakness, market share for [specific ingredient], strategic partnerships, price of [specific ingredient] and their recent innovations or launches. How does they differentiate its [specific ingredient] product from others in the industry?"
   ],
   "Field of applications": [
     "Which emerging industries are adopting [specific ingredient]",
@@ -47,8 +47,8 @@ const questionData: { [key: string]: string[] } = {
   "Market Demand": [
     "Which industry (eg: pharmaceutical, food, beauty and cosmetics) has high demand for [specific ingredient]?",
     "Is the [specific ingredient] difficult or expensive to extract conventionally but feasible through precision fermentation?",
-    "Can this [Specific ingredient] be the most viable bioactive ingredient for precision fermentation based on market trends and technical feasibility?",
-    "What strategies ensure long-term competitiveness in the evolving biotechnology market for this [Specific ingredient]?"
+    "Can this [specific ingredient] be the most viable bioactive ingredient for precision fermentation based on market trends and technical feasibility?",
+    "What strategies ensure long-term competitiveness in the evolving biotechnology market for this [specific ingredient]?"
   ],
   "Collaborations": [
     "Who are the leading academic or industry partners in precision fermentation R&D of [specific ingredient]?",
@@ -92,6 +92,7 @@ const SmartSearch = () => {
   const [apiResponse, setApiResponse] = useState<string | null>(null);
   const [competitorNames, setCompetitorNames] = useState<string | null>(null);
   const [allAnswers, setAllAnswers] = useState<Array<{ question: string; answer: string }>>([]);
+  const [answerSummary,setAnswerSummary] = useState<string | null>(null);
   const [isAnsweringAll, setIsAnsweringAll] = useState(false);
   const dispatch = useAppDispatch();
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
@@ -114,6 +115,7 @@ const SmartSearch = () => {
     const value = e.target.value;
     setInputValue(value);
     setAllAnswers([]);
+    setAnswerSummary('');
     setApiResponse(null);
     setSuggestedQuestions([]);
     if (value.trim().split(/\s+/).length <= 3) {
@@ -153,7 +155,7 @@ const SmartSearch = () => {
       }
       if (questions && questions.length > 0) {
         const replacedQuestions = questions.map((q) =>
-          q.replace(/\[specific compound\]/g, value)
+          q.replace(/\[specific ingredient\]/g, value)
         );
         setSuggestedQuestions(replacedQuestions);
       }
@@ -189,9 +191,11 @@ const SmartSearch = () => {
       let currentCompetitorNames = competitorNames;
 
       let startIndex = 0;
+      let allQuestion= ' '
       if (selectedCategory === "Business" && selectedSubCategory === "Competitors" && !currentCompetitorNames) {
         // Process first question to get competitor names
         const firstQuestion = questionsToProcess[0];
+        allQuestion = firstQuestion + allQuestion;
         const firstAnswer = await fetchAnswer(firstQuestion + " provide result in tabular form");
         const names = parseCompetitorNames(firstAnswer);
         currentCompetitorNames = names;
@@ -208,6 +212,7 @@ const SmartSearch = () => {
       // Process questions sequentially
       for (let i = startIndex; i < questionsToProcess.length; i++) {
         let question = questionsToProcess[i];
+        allQuestion = question+ '; '+ allQuestion;
         // Replace Competitors in prompt if needed
         if (currentCompetitorNames) {
           question = question.replace(/\[Competitors\]/gi, currentCompetitorNames);
@@ -216,7 +221,9 @@ const SmartSearch = () => {
         const answer = await fetchAnswer(question + " provide result in tabular form");
         answers.push({ question, answer });
       }
-
+      const sumamryOfAns = await fetchAnswer( "Provide summary of answers of given questions:   "+allQuestion);
+      //console.log(sumamryOfans);
+      setAnswerSummary(sumamryOfAns);
       setAllAnswers([...answers]);
       setApiResponse(null);
     } catch (error) {
@@ -492,6 +499,11 @@ const SmartSearch = () => {
         </head>
         <body>
           <h1>Smart Search Export</h1>
+          <div class="answer-section">
+            <h2>Summary</h2>
+            <div>${parseAnswerToHTML(answerSummary)}</div>
+          </div>
+
           ${allAnswers.map((item, index) => `
             <div class="answer-section">
               <h3>Question ${index + 1}:</h3>
