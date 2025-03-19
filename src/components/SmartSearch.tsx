@@ -83,7 +83,7 @@ const questionData: { [key: string]: string[] } = {
     "How can the production system of [specific ingredient] be adapted to produce multiple other ingredients"
   ],
 };
-
+const summaryQuestion = "Define [specific ingredient] and provide a summary extracting key insights, including key competitors, emerging industries, niche applications, and market dynamics. Additionally, analyze potential risks associated with [specific ingredient] and explore microbial strains, targeted gene names, genetic modifications, media compositions, fermentation parameters, purification and analytical techniques, cost drivers, regulatory challenges, and emerging technologies relevant to its precision fermentation-based production and commercialization."; 
 const SmartSearch = () => {
   const [inputValue, setInputValue] = useState("");
   const [suggestedQuestions, setSuggestedQuestions] = useState<string[]>([]);
@@ -204,7 +204,7 @@ const SmartSearch = () => {
 
         // Update remaining questions
         questionsToProcess = questionsToProcess.map((q, i) =>
-          i === 0 ? q : q.replace(/\[Competitors\]/gi, names).replace(/\[specific compound\]/g, inputValue)
+          i === 0 ? q : q.replace(/\[Competitors\]/gi, names).replace(/\[specific ingredient\]/g, inputValue)
         );
         startIndex = 1;
       }
@@ -221,9 +221,9 @@ const SmartSearch = () => {
         const answer = await fetchAnswer(question + " provide result in tabular form");
         answers.push({ question, answer });
       }
-      const sumamryOfAns = await fetchAnswer( "Provide summary of answers of given questions:   "+allQuestion);
       //console.log(sumamryOfans);
-      setAnswerSummary(sumamryOfAns);
+      let summaryAnswer = await fetchAnswer(summaryQuestion.replace(/\[specific ingredient\]/g, inputValue));
+      setAnswerSummary(summaryAnswer);
       setAllAnswers([...answers]);
       setApiResponse(null);
     } catch (error) {
@@ -321,9 +321,9 @@ const SmartSearch = () => {
           const questions = questionData["Competitors"] || [];
           const updatedQuestions = questions.map((q, i) => {
             if (i === 0) {
-              return q.replace(/\[specific compound\]/g, inputValue);
+              return q.replace(/\[specific ingredient\]/g, inputValue);
             }
-            return q.replace(/\[Competitors\]/gi, names).replace(/\[specific compound\]/g, inputValue);
+            return q.replace(/\[Competitors\]/gi, names).replace(/\[specific ingredient\]/g, inputValue);
           });
           setSuggestedQuestions(updatedQuestions);
           dispatch(hideOverlay());
@@ -457,27 +457,81 @@ const SmartSearch = () => {
       printWindow.print();
     }
   };
-  /*const handlePrintAll = () => {
-    const printWindow = window.open("", "_blank");
-    if (printWindow) {
-      let content = allAnswers.map((item, index) => `
-        <h3>Question ${index + 1}:</h3>
-        <p>${item.question}</p>
-        <pre>${item.answer}</pre>
-        <hr />
-      `).join('');
-      printWindow.document.write(content);
-      printWindow.document.close();
-      printWindow.print();
-    }
-  };*/
+  const parseSummaryToHTML = (text: string): string => {
+    const lines = text.split('\n');
+    let html = '';
+    let currentList: 'ul' | 'ol' | null = null;
+    
+    const closeCurrentList = () => {
+      if (currentList) {
+        html += `</${currentList}>`;
+        currentList = null;
+      }
+    };
+  
+    lines.forEach(line => {
+      const trimmed = line.trim();
+      if (!trimmed) return;
+  
+      // Handle headers
+      if (trimmed.startsWith('### ')) {
+        closeCurrentList();
+        const content = trimmed.replace('### ', '').replace(/\*\*/g, '');
+        html += `<h3 style="color: #2c3e50; margin: 25px 0 15px;">${content}</h3>`;
+      }
+      // Handle subheaders
+      else if (trimmed.startsWith('#### ')) {
+        closeCurrentList();
+        const content = trimmed.replace('#### ', '').replace(/\*\*/g, '');
+        html += `<h4 style="color: #34495e; margin: 15px 0 10px;">${content}</h4>`;
+      }
+      // Handle bullet points
+      else if (trimmed.startsWith('- ')) {
+        const content = trimmed.replace('- ', '')
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*(.*?)\*/g, '<em>$1</em>');
+        
+        if (!currentList || currentList !== 'ul') {
+          closeCurrentList();
+          currentList = 'ul';
+          html += '<ul style="margin: 10px 0 15px 25px;">';
+        }
+        html += `<li style="margin-bottom: 8px;">${content}</li>`;
+      }
+      // Handle numbered lists
+      else if (/^\d+\.\s/.test(trimmed)) {
+        const content = trimmed.replace(/^\d+\.\s/, '')
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*(.*?)\*/g, '<em>$1</em>');
+        
+        if (!currentList || currentList !== 'ol') {
+          closeCurrentList();
+          currentList = 'ol';
+          html += '<ol style="margin: 10px 0 15px 25px;">';
+        }
+        html += `<li style="margin-bottom: 8px;">${content}</li>`;
+      }
+      // Handle regular paragraphs
+      else {
+        closeCurrentList();
+        const content = trimmed
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*(.*?)\*/g, '<em>$1</em>')
+          .replace(/\\n/g, '<br/>');
+        html += `<p style="margin: 0 0 15px; line-height: 1.5;">${content}</p>`;
+      }
+    });
+  
+    closeCurrentList();
+    return html;
+  };
 
   const handlePrintAll = () => {
     const content = `
       <html>
         <head>
           <meta charset="UTF-8">
-          <title>Smart Search Export</title>
+          <title>${inputValue} Report</title>
           <style>
             body { font-family: Arial, sans-serif; margin: 40px; text-align: justify; line-height: 1.5;}
             h3 { color: #2c3e50; }
@@ -498,10 +552,10 @@ const SmartSearch = () => {
           </style>
         </head>
         <body>
-          <h1>Smart Search Export</h1>
+          <h1>${inputValue} Report</h1>
           <div class="answer-section">
             <h2>Summary</h2>
-            <div>${parseAnswerToHTML(answerSummary)}</div>
+            <div>${parseSummaryToHTML(answerSummary)}</div>
           </div>
 
           ${allAnswers.map((item, index) => `
