@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import * as SmartSearchService from "../services/smartSearch";
 import { hideOverlay, showOverlay } from '../slices/Overlay';
 import { useAppDispatch } from '../hooks';
+import { Link } from 'react-router-dom';
+import ImageLoader from './ImageLoader';
 const categoryOptions: { [key: string]: string[] } = {
   "Business": [
     "Competitors",
@@ -582,7 +584,35 @@ const SmartSearch = () => {
   };
 
   return (
-    <section className="middle-wrapper">
+    <div className="container-fluid">
+    <div className="row">
+    <div className="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+      <div className="top-breadcrumb-header">
+        <ul className="breadcrumb-div">
+        <li>
+              <Link to={'/plants'}>
+                <ImageLoader
+                  className="imgFirst img-fluid"
+                  name="home.svg"
+                  alt=""
+                  title=""
+                />
+              </Link>
+            </li>
+          <li>Smart Search</li>
+        </ul>
+
+      </div>
+    </div>
+  </div>
+  <div >
+        <div className="full-left-panel-tabs">
+          <div className="fixed-right-panel">
+            <div className="tab-content" >
+                  <div className="row">
+                    <div className="plantsParts-container">
+                      <div className="add-functionalities plantsParts-container">
+                        <div className="formListing-block">
       <div className="internet-container">
         <div className="internet-input">
           {/* Main Dropdown */}
@@ -601,7 +631,7 @@ const SmartSearch = () => {
               ))}
             </select>
           </label>
-
+         <span>     </span>
           {/* Subcategory Dropdown */}
           {selectedCategory && categoryOptions[selectedCategory] && (
             <label>
@@ -719,7 +749,15 @@ const SmartSearch = () => {
           )}
         </div>
       </div>
-    </section >
+    </div>
+                      </div>
+                    </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 };
 
