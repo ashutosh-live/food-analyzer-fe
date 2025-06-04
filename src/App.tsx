@@ -22,6 +22,7 @@ import ImportedData from './components/ImportedData';
 import Internet from './components/Internet';
 import SmartSearch from './components/SmartSearch';
 import SecondarySearch from './components/SecondarySearch';
+import Strains from './components/Strains';
 import ReportsDashboard from './components/Reports';
 import GeneDashboard from './components/Gene';
 import ProteinDashboard from './components/Protein';
@@ -77,6 +78,7 @@ const App = () => (
         <Route path="/internet" element={<Internet />} />
         <Route path="/smartSearch" element={<SmartSearch />} />
         <Route path="/SecondarySearch" element={<SecondarySearch />} />
+        <Route path="/Strains" element={<Strains />} />
         <Route path="*" element={<NotFound />} />
         <Route element={<AdminLayout />}>
           <Route path="/users" element={<UsersList />} />
