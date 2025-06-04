@@ -157,7 +157,14 @@ const HeaderBar = () => {
                     }`}
                   >
                     <Link to="/secondarySearch">Secondary Search</Link>
-                  </li>                  
+                  </li>       
+                   <li
+                    className={`list-item ${
+                      location.pathname.includes('/strains') ? 'active' : ''
+                    }`}
+                  >
+                    <Link to="/strains">Strains</Link>
+                  </li>             
                 </ul>
               </div>
             </div>
