@@ -1,7 +1,7 @@
 import { fetcher } from '.';
 
 export const getGNPShData = (params: object) =>
-  fetcher(`/gnps/find-strains-by-formula`, {
+  fetcher(`/gnps/find-strains-by-smiles`, {
     method: 'POST',
     body: JSON.stringify(params),
   })
