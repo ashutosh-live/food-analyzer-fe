@@ -97,7 +97,7 @@ const Strains = () => {
                               type="text"
                               value={inputValue}
                               onChange={handleInputChange}
-                              placeholder="Enter chemical formula"
+                              placeholder="Enter chemical smiles"
                             /></li>
                         </ul>
                         <ul className="formListing action-btn">
