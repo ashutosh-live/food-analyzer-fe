@@ -20,7 +20,7 @@ const Strains = () => {
      dispatch(showOverlay());
     console.log("Calling API for strains:", inputValue);
     try {
-      let params = { formula: inputValue };
+      let params = { smiles: inputValue };
       let response = await gnps.getGNPShData(params);
       console.log("API response:", response);
       if (response.status) {
