@@ -124,33 +124,22 @@ const Strains = () => {
                             </thead>
                             <tbody>
                               <tr>
-                                <td><b>Formula</b></td>
+                                <td><b>Smile</b></td>
                                 <td>{inputValue}</td>
                               </tr>
                               <tr>
                                 <td><b>Number of Strains Found</b></td>
-                                <td>{apiResponse.strains ? apiResponse.strains.length : 0}</td>
+                                <td>{apiResponse.compounds ? apiResponse.compounds.length : 0}</td>
                               </tr>
-                              <tr>
-                                <td><b>monoisotopicMass</b></td>
-                                <td>
-                                  {apiResponse.massData && apiResponse.massData.monoisotopicMass  ? (
-                                    <p>{apiResponse.massData.monoisotopicMass}</p>
-                                  ) : (
-                                    <p>No massData found.</p>
-                                  )}
-                                </td>
-                              </tr>
+
                               <tr>
                                 <td><b>Strains</b></td>
                                 <td>
-                                  {apiResponse.strains && apiResponse.strains.length > 0 ? (
+                                  {apiResponse.compounds && apiResponse.compounds.length > 0 ? (
                                     <ul>
-                                      {apiResponse.strains.map((strain: any, index: number) => (
+                                      {apiResponse.compounds.map((compound: any, index: number) => (
                                         <li key={index}>
-                                          <Link to={`/plants/strain/${strain.id}`}>
-                                            {strain}
-                                          </Link>
+                                          <b>Compound:</b>  {compound.compoundName} <b>Strain:</b> <span>{compound.strain}</span>
                                         </li>
                                       ))}
                                     </ul>
