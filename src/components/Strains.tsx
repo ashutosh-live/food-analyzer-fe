@@ -8,6 +8,21 @@ import { hideOverlay, showOverlay } from '../slices/Overlay';
 
 const Strains = () => {
   const [inputValue, setInputValue] = useState("");
+  const [form, setForm] = useState({
+  smiles: "",
+  method: "",
+  threshold: "",
+  origin_type: "",
+  mw_min: "",
+  mw_max: "",
+});
+ const [originTypeform, setOriginTypeform] = useState({
+  smiles: "",
+  method: "",
+  similarity_threshold: "", 
+  origin_type: "",
+});
+
   const [apiResponse, setApiResponse] = useState<string | null>(null);
   const dispatch = useAppDispatch();
 
@@ -16,7 +31,15 @@ const Strains = () => {
     setInputValue(value);
     setApiResponse(null);
   };
-  const searchQuery = async () => {
+  const handleFormChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const { name, value } = e.target;
+  setForm(prev => ({ ...prev, [name]: value }));
+};
+const handleOriginYypeFormChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const { name, value } = e.target;
+  setOriginTypeform(prev => ({ ...prev, [name]: value }));
+};
+const searchQuery = async () => {
      dispatch(showOverlay());
     console.log("Calling API for strains:", inputValue);
     try {
@@ -34,29 +57,42 @@ const Strains = () => {
       dispatch(hideOverlay());
     }
   };
-  const parseAnswerToHTML = (text: string): string => {
-    const lines = text.split('\n');
-    let html = '';
-    let inTable = false;
-    let tableRows: string[] = [];
 
-    for (const line of lines) {
-      const trimmedLine = line.trim();
-      if (trimmedLine.startsWith('|')) {
-        if (!inTable) {
-          inTable = true;
-          tableRows = [];
-        }
-        tableRows.push(line);
-      } else {
-       
-        html += `${line}<br/>`;
+  const searchCompound = async () => {
+     dispatch(showOverlay());
+    console.log("Calling API for with form:", form);
+    try {
+      let params = { smiles: inputValue };
+      let response = await gnps.getCompoundData(form);
+      console.log("API response:", response);
+      if (response.status) {
+        console.log("API response:", response.data);
+        setApiResponse(response.data);
       }
+    } catch (error) {
+      console.error("Error calling API:", error);
+    }finally {
+  
+      dispatch(hideOverlay());
     }
-
-    return html;
   };
-
+  const searchCompoundByOrigin = async () => {
+     dispatch(showOverlay());
+    console.log("Calling API for with form:", originTypeform);
+    try {
+      let response = await gnps.getMicrobialData(originTypeform);
+      console.log("API response:", response);
+      if (response.status) {
+        console.log("API response:", response.data);
+        setApiResponse(response.data);
+      }
+    } catch (error) {
+      console.error("Error calling API:", error);
+    }finally {
+  
+      dispatch(hideOverlay());
+    }
+  };
   return (
 
 
@@ -139,7 +175,7 @@ const Strains = () => {
                                     <ul>
                                       {apiResponse.compounds.map((compound: any, index: number) => (
                                         <li key={index}>
-                                          <b>Compound:</b>  {compound.compoundName} <b>Strain:</b> <span>{compound.strain}</span>
+                                          <b>Compound:</b> {compound.compoundName} <b>Strain:</b><span>{compound.strain}</span>
                                         </li>
                                       ))}
                                     </ul>
@@ -152,10 +188,132 @@ const Strains = () => {
                             </tbody>
                           </table>
                         ) : (
-                          <p>No strains found.</p>
+                          <p></p>
                         )}
                       </div>
                     </div>
+                    <div className="formSection-New form-Alignment">
+  <form
+    onSubmit={e => {
+      e.preventDefault();
+      searchCompound();
+    }}
+   
+  >
+    <div><b>Search Command by smiles and method</b></div>
+    <ul className="formListing">
+      <li className="topAlign">
+        <input
+          type="text"
+          name="smiles"
+          onChange={handleFormChange}
+          placeholder="Enter chemical smiles"
+          size={10} // Adjust maxLength as needed  
+        />
+      </li>
+      <li>
+        <input
+          type="text"
+          name="method"
+         onChange={handleFormChange}
+          placeholder="Method"
+        />
+      </li>
+      <li>
+        <input
+          type="text"
+          name="threshold"
+          onChange={handleFormChange}
+          placeholder="Threshold"
+        />
+      </li>
+      <li>
+        <input
+          type="text"
+          name="origin_type"
+          onChange={handleFormChange}
+          placeholder="Origin Type"
+        />
+      </li>
+      <li>
+        <input
+          type="text"
+          name="mw_min"
+          onChange={handleFormChange}
+          placeholder="MW Min"
+        />
+      </li>
+      <li>
+        <input
+          type="text"
+          name="mw_max"
+          onChange={handleFormChange}
+          placeholder="MW Max"
+        />
+      </li>
+    </ul>
+    <ul className="formListing action-btn">
+      <li>
+        <button className="btn-custom" type="submit">
+          Find Strains
+        </button>
+      </li>
+    </ul>
+  </form>
+</div>
+<div className="formSection-New form-Alignment">
+  <form
+    onSubmit={e => {
+      e.preventDefault();
+      searchCompoundByOrigin();
+    }}
+   
+  >
+    <div><b>Search Command by smiles and Origin Type</b></div>
+    <ul className="formListing">
+      <li className="topAlign">
+        <input
+          type="text"
+          name="smiles"
+          onChange={handleOriginYypeFormChange}
+          placeholder="Enter chemical smiles"
+          size={10} // Adjust maxLength as needed  
+        />
+      </li>
+      <li>
+        <input
+          type="text"
+          name="method"
+         onChange={handleOriginYypeFormChange}
+          placeholder="Method"
+        />
+      </li>
+      <li>
+        <input
+          type="text"
+          name="origin_type"
+          onChange={handleOriginYypeFormChange}
+          placeholder="Origin Type"
+        />
+      </li>
+      <li>
+        <input
+          type="text"
+          name="origin_type"
+          onChange={handleOriginYypeFormChange}
+          placeholder="Origin Type"
+        />
+      </li>
+    </ul>
+    <ul className="formListing action-btn">
+      <li>
+        <button className="btn-custom" type="submit">
+          Find Strains by only Origin Type
+        </button>
+      </li>
+    </ul>
+  </form>
+</div>
                   </div>
                 </div>
               </div>
