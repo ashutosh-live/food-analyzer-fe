@@ -19,7 +19,7 @@ export const fetcherPython = (endpoint: string, params: RequestInit) => {
 };
 
 export const fetcherMl = (endpoint: string, params: RequestInit) => {
-  return fetch(`https://dev.ml.charaka.tech/${endpoint}`, {
+  return fetch(`https://dev.ml.charaka.tech${endpoint}`, {
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
     },
