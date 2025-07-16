@@ -198,7 +198,8 @@ const SmartSearch = () => {
         // Process first question to get competitor names
         const firstQuestion = questionsToProcess[0];
         allQuestion = firstQuestion + allQuestion;
-        const firstAnswer = await fetchAnswer(firstQuestion + " provide result in tabular form");
+        //const firstAnswer = await fetchAnswer(firstQuestion + " provide result in tabular form");
+        const firstAnswer = await fetchAnswer(firstQuestion + " include tabular format as well while answering");
         const names = parseCompetitorNames(firstAnswer);
         currentCompetitorNames = names;
         setCompetitorNames(names);
@@ -220,7 +221,8 @@ const SmartSearch = () => {
           question = question.replace(/\[Competitors\]/gi, currentCompetitorNames);
         }
         console.log(question);
-        const answer = await fetchAnswer(question + " provide result in tabular form");
+        //const answer = await fetchAnswer(question + " provide result in tabular form");
+        const answer = await fetchAnswer(question + " include tabular format as well while answering");
         answers.push({ question, answer });
       }
       //console.log(sumamryOfans);
@@ -310,7 +312,8 @@ const SmartSearch = () => {
     if (selectedCategory === "Business" && selectedSubCategory === "Competitors") {
       if (index === 0) {
         // First question: call API, then extract company names from the table.
-        const prompt = question + " provide result in tabular form";
+        // const prompt = question + " provide result in tabular form";
+        const prompt = question + " include tabular format as well while answering";
         console.log("Calling API for first question:", prompt);
         try {
           dispatch(showOverlay());
@@ -339,7 +342,8 @@ const SmartSearch = () => {
           console.warn("Competitor names have not been extracted yet.");
           return;
         }
-        const prompt = question + " provide result in tabular form";
+        //const prompt = question + " provide result in tabular form";
+        const prompt = question + " include tabular format as well while answering";
         console.log("Calling API for modified question:", prompt);
         try {
           dispatch(showOverlay());
@@ -353,7 +357,8 @@ const SmartSearch = () => {
       }
     } else {
       // For all other cases, proceed with a normal API call.
-      const prompt = question + " provide result in tabular form";
+      //const prompt = question + " provide result in tabular form";
+      const prompt = question + " include tabular format as well while answering";
       console.log("Calling API for question:", prompt);
       try {
         dispatch(showOverlay());
