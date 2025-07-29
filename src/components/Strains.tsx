@@ -23,6 +23,20 @@ const Strains = () => {
     origin_type: "",
   });
 
+  // State for lipid form
+  const [lipidForm, setLipidForm] = useState({
+    lipidName: '',
+    chemicalFormula: '',
+    application: '',
+  });
+
+  const handleLipidFormChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setLipidForm(prev => ({ ...prev, [name]: value }));
+  };
+
+
+
   const [apiResponse, setApiResponse] = useState<string | null>(null);
   const [apiResponse2, setApiResponse2] = useState<string | null>(null);
   const dispatch = useAppDispatch();
@@ -65,6 +79,24 @@ const Strains = () => {
     try {
       let params = { smiles: inputValue };
       let response = await gnps.getCompoundData(form);
+      console.log("API response:", response);
+      if (response) {
+        console.log("API response:", response);
+        setApiResponse2(response);
+      }
+    } catch (error) {
+      console.error("Error calling API:", error);
+    } finally {
+
+      dispatch(hideOverlay());
+    }
+  };
+    const handleLipidFormSubmit = async () => {
+    dispatch(showOverlay());
+    console.log("Calling API for with form:", lipidForm);
+    try {
+      let params = { smiles: inputValue };
+      let response = await gnps.getCompoundData(lipidForm);
       console.log("API response:", response);
       if (response) {
         console.log("API response:", response);
@@ -192,6 +224,55 @@ const Strains = () => {
                           <p></p>
                         )}
                       </div>
+                    </div>
+                    <div className="formSection-New form-Alignment">
+                      <form
+                        onSubmit={e => {
+                          e.preventDefault();
+                          handleLipidFormSubmit();
+                        }}
+
+                      >
+                    
+                        <div><b>Enter Lipid Information</b></div>
+                        <ul className="formListing">
+                          <li>
+                            <input
+                              type="text"
+                              name="lipidName"
+                              value={lipidForm.lipidName}
+                              onChange={handleLipidFormChange}
+                              placeholder="Lipid Name"
+                            />
+                          </li>
+                          <li>
+                            <input
+                              type="text"
+                              name="chemicalFormula"
+                              value={lipidForm.chemicalFormula}
+                              onChange={handleLipidFormChange}
+                              placeholder="Chemical Formula"
+                            />
+                          </li>
+                          <li>
+                            <input
+                              type="text"
+                              name="application"
+                              value="industrial"
+                              readOnly={true}
+                              onChange={handleLipidFormChange}
+                              placeholder="Application"
+                            />
+                          </li>
+                        </ul>
+                        <ul className="formListing action-btn">
+                          <li>
+                            <button className="btn-custom" type="submit">
+                              Submit Lipid Info
+                            </button>
+                          </li>
+                        </ul>
+                      </form>
                     </div>
                     <div className="formSection-New form-Alignment">
                       <form

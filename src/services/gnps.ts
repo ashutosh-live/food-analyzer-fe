@@ -17,7 +17,7 @@ export const getGNPShData = (params: object) =>
     });
 
  export const getCompoundData = (params: object) =>
-  fetcherMl(`/search_compounds`, {
+  fetcher(`/strain-search/find-matching-strains`, {
     method: 'POST',
     body: JSON.stringify(params),
   })
