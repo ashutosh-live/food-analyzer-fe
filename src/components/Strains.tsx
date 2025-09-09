@@ -7,6 +7,38 @@ import { hideOverlay, showOverlay } from '../slices/Overlay';
 
 
 const Strains = () => {
+  // State for metabolite form
+  const [metaboliteForm, setMetaboliteForm] = useState({
+    metabolites_name: '',
+    SMILES: '',
+    INCHIKEY: '',
+    CHEMICAL_FORMULA: '',
+    AVERAGE_MASS: '',
+    MONO_MASS: '',
+  });
+
+  const handleMetaboliteFormChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setMetaboliteForm(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleMetaboliteFormSubmit = async () => {
+    dispatch(showOverlay());
+    console.log("Calling ML API for with form:", metaboliteForm);
+    try {
+      let response = await gnps.predictMicrobialData(metaboliteForm);
+      console.log("API response:", response);
+      if (response) {
+        console.log("API response:", response);
+        setPredictApiResponse(response);
+      }
+    } catch (error) {
+      console.error("Error calling API:", error);
+    } finally {
+
+      dispatch(hideOverlay());
+    }
+  };
   const [inputValue, setInputValue] = useState("");
   const [form, setForm] = useState({
     smiles: "",
@@ -39,6 +71,8 @@ const Strains = () => {
 
   const [apiResponse, setApiResponse] = useState<string | null>(null);
   const [apiResponse2, setApiResponse2] = useState<string | null>(null);
+  const [predictApiResponse, setPredictApiResponse] = useState<string | null>(null);
+
   const dispatch = useAppDispatch();
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -157,6 +191,7 @@ const Strains = () => {
                 <div className="plantsParts-container">
                   <div className="add-functionalities plantsParts-container">
                     <div className="formListing-block">
+                      {/* 
                       <div className="formSection-New form-Alignment">
 
                         <ul className="formListing">
@@ -182,6 +217,8 @@ const Strains = () => {
                           </li>
                         </ul>
                       </div>
+                      */}
+                      
                       <div className="">
                         {apiResponse ? (
                           <table className="table table-striped">
@@ -233,8 +270,8 @@ const Strains = () => {
                         }}
 
                       >
-                    
-                        <div><b>Enter Lipid Information</b></div>
+
+                       {/*  <div><b>Enter Lipid Information</b></div> */}
                         <ul className="formListing">
                           <li>
                             <input
@@ -274,7 +311,310 @@ const Strains = () => {
                         </ul>
                       </form>
                     </div>
+                    {/* New form for Metabolite input */}
                     <div className="formSection-New form-Alignment">
+                      <form onSubmit={e => {
+                          e.preventDefault();
+                          handleMetaboliteFormSubmit();
+                        }}>
+                        <div><b>Enter Metabolite Information</b></div>
+                        <ul className="formListing">
+                          <li>
+                            <input
+                              type="text"
+                              name="metabolites_name"
+                              value={metaboliteForm.metabolites_name}
+                              onChange={handleMetaboliteFormChange}
+                              placeholder="Metabolite Name"
+                            />
+                          </li>
+                          <li>
+                            <input
+                              type="text"
+                              name="SMILES"
+                              value={metaboliteForm.SMILES}
+                              onChange={handleMetaboliteFormChange}
+                              placeholder="SMILES"
+                            />
+                          </li>
+                          <li>
+                            <input
+                              type="text"
+                              name="INCHIKEY"
+                              value={metaboliteForm.INCHIKEY}
+                              onChange={handleMetaboliteFormChange}
+                              placeholder="INCHIKEY"
+                            />
+                          </li>
+                          <li>
+                            <input
+                              type="text"
+                              name="CHEMICAL_FORMULA"
+                              value={metaboliteForm.CHEMICAL_FORMULA}
+                              onChange={handleMetaboliteFormChange}
+                              placeholder="Chemical Formula"
+                            />
+                          </li>
+                          <li>
+                            <input
+                              type="text"
+                              name="AVERAGE_MASS"
+                              value={metaboliteForm.AVERAGE_MASS}
+                              onChange={handleMetaboliteFormChange}
+                              placeholder="Average Mass"
+                            />
+                          </li>
+                          <li>
+                            <input
+                              type="text"
+                              name="MONO_MASS"
+                              value={metaboliteForm.MONO_MASS}
+                              onChange={handleMetaboliteFormChange}
+                              placeholder="Mono Mass"
+                            />
+                          </li>
+                        </ul>
+                        <ul className="formListing action-btn">
+                          <li>
+                            <button className="btn-custom" type="submit" >
+                              Submit Metabolite Info
+                            </button>
+                          </li>
+                        </ul>
+                      </form>
+                    </div>
+                    <div className="formSection-New form-Alignment">
+                      <div className="">
+                        {predictApiResponse ? (
+                          (() => {
+                            let resp = predictApiResponse;
+                            if (typeof resp === 'string') {
+                              try { resp = JSON.parse(resp); } catch { return <pre>{predictApiResponse}</pre>; }
+                            }
+                            if (!resp || typeof resp !== 'object') return <pre>{JSON.stringify(predictApiResponse, null, 2)}</pre>;
+                            const { predictions, probabilities, sample_count, success } = resp;
+                            return (
+                              <div style={{ padding: 10, border: '1px solid #ccc', borderRadius: 5 }}>
+                                <div>Prediction Success: {success ? 'Yes' : 'No'}</div>
+                                <hr />
+                                <div><b>Predictions:</b></div>
+                                <ul>
+                                  <li><b>Organism:</b> {Array.isArray(predictions?.organism) ? predictions.organism.join(', ') : ''}</li>
+                                  <li><b>Kingdom:</b> {Array.isArray(predictions?.kingdom) ? predictions.kingdom.join(', ') : ''}</li>
+                                  <li><b>Phylum:</b> {Array.isArray(predictions?.phylum) ? predictions.phylum.join(', ') : ''}</li>
+                                </ul>
+                                <hr />
+                                <div><b>Probabilities:</b></div>
+                                {probabilities && (
+                                  <div>
+                                    {/* Organism Probabilities */}
+                                    {Array.isArray(probabilities.organism) && probabilities.organism.length > 0 && (
+                                      <div style={{marginBottom: 100}}>
+                                        <b>Organism Probabilities (Top 100):</b>
+                                        <table style={{width: '100%', fontSize: '0.95em', marginTop: 4, marginBottom: 8}}>
+                                          <thead><tr><th style={{textAlign:'left'}}>Organism</th></tr></thead>
+                                          <tbody>
+                                            {Object.entries(probabilities.organism[0])
+                                              .sort((a, b) => b[1] - a[1])
+                                              .slice(0, 100)
+                                              .map(([org, prob]) => (
+                                                <tr key={org}>
+                                                  <td>{org}</td>
+                                              
+                                                </tr>
+                                              ))}
+                                          </tbody>
+                                        </table>
+                                      </div>
+                                    )}
+                                    {/* Kingdom Probabilities 
+                                    {Array.isArray(probabilities.kingdom) && probabilities.kingdom.length > 0 && (
+                                      <div style={{marginBottom: 100}}>
+                                        <b>Kingdom Probabilities (Top 100):</b>
+                                        <table style={{width: '100%', fontSize: '0.95em', marginTop: 4, marginBottom: 8}}>
+                                          <thead><tr><th style={{textAlign:'left'}}>Kingdom</th></tr></thead>
+                                          <tbody>
+                                            {Object.entries(probabilities.kingdom[0])
+                                              .sort((a, b) => b[1] - a[1])
+                                              .slice(0, 100)
+                                              .map(([king, prob]) => (
+                                                <tr key={king}>
+                                                  <td>{king}</td>
+                                                </tr>
+                                              ))}
+                                          </tbody>
+                                        </table>
+                                      </div>
+                                    )}*/}
+                                    {/* Phylum Probabilities 
+                                    {Array.isArray(probabilities.phylum) && probabilities.phylum.length > 0 && (
+                                      <div style={{marginBottom: 100}}>
+                                        <b>Phylum Probabilities (Top 100):</b>
+                                        <table style={{width: '100%', fontSize: '0.95em', marginTop: 4, marginBottom: 8}}>
+                                          <thead><tr><th style={{textAlign:'left'}}>Phylum</th><th style={{textAlign:'right'}}>Probability</th></tr></thead>
+                                          <tbody>
+                                            {Object.entries(probabilities.phylum[0])
+                                              .sort((a, b) => b[1] - a[1])
+                                              .slice(0, 100)
+                                              .map(([phy, prob]) => (
+                                                <tr key={phy}>
+                                                  <td>{phy}</td>
+                                                  <td style={{textAlign:'right'}}>{Number(prob).toExponential(3)}</td>
+                                                </tr>
+                                              ))}
+                                          </tbody>
+                                        </table>
+                                      </div>
+                                    )}*/}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })()
+                        ) : (
+                          <p>No API Response</p>
+                        )}
+                        {apiResponse2 ? (
+                            <div style={{ padding: 10, border: '1px solid #ccc', borderRadius: 5,fontWeight: 'bold' }}>
+                              <b style={{ fontWeight: 'bold' }}>API Response Found:</b>
+                              {(() => {
+                                const resp = apiResponse2;
+                                if (!resp || typeof resp !== 'object') return <pre>{JSON.stringify(apiResponse2, null, 2)}</pre>;
+                                const data = resp.data || {};
+                                return (
+                                  <div style={{marginTop: 10}}>
+                                    <div>Lipid Name:<b> {data.lipidName}</b></div>
+                                    <div>Search Parameters:
+                                      <ul>
+                                        <li>Application:<b> {data.searchParameters?.application}</b></li>
+                                        <li>Chemical Formula:<b> {data.searchParameters?.chemicalFormula}</b></li>
+                                      </ul>
+                                    </div>
+                                    <hr></hr>
+                                    <div>Molecular Data:
+                                      <ul>
+                                        <li>Source:<b> {data.molecularData?.source}</b></li>
+                                        <li>Lipid Name:<b> {data.molecularData?.lipidName}</b></li>
+                                        <li>Molecular Formula:<b> {data.molecularData?.molecularFormula}</b></li>
+                                        <li>Molecular Weight:<b> {data.molecularData?.molecularWeight}</b></li>
+                                        <li>InChI:<b> {data.molecularData?.inchi}</b></li>
+                                        <li>PubChem CID:<b> {data.molecularData?.pubchemCID}</b></li>
+                                        <li><b>Retrieved At:</b> {data.molecularData?.retrievedAt}</li>
+                                      </ul>
+                                    </div>
+                                    <hr></hr>
+                                    <div>Biological Data:
+                                      <ul>
+                                        <li>Source:<b> {data.biologicalData?.source}</b></li>
+                                        <li>Lipid Name:<b> {data.biologicalData?.lipidName}</b></li>
+                                        <li>Total Results:<b> {data.biologicalData?.totalResults}</b></li>
+                                        <li>Retrieved At:<b> {data.biologicalData?.retrievedAt}</b></li>
+                                        <li>Related Proteins:
+                                          {Array.isArray(data.biologicalData?.relatedProteins) && data.biologicalData.relatedProteins.length > 0 ? (
+                                            <ul>
+                                              {data.biologicalData.relatedProteins.map((protein, idx) => (
+                                                <li key={idx}>
+                                                  ID:<b> {protein.id}</b>, Name:<b> {protein.name}</b>, Organism:<b> {protein.organism}</b>, Function:<b> {protein.function}</b>
+                                                </li>
+                                              ))}
+                                            </ul>
+                                          ) : ' None'}
+                                        </li>
+                                      </ul>
+                                    </div>
+                                    <hr></hr>
+                                    <div>Literature Data:
+                                      <ul>
+                                        <li>Source:<b> {data.literatureData?.source}</b></li>
+                                        <li>Lipid Name:<b> {data.literatureData?.lipidName}</b></li>
+                                        <li>Total Results:<b> {data.literatureData?.totalResults}</b></li>
+                                        <li>Retrieved At:<b> {data.literatureData?.retrievedAt}</b></li>
+                                        <li>Recent Papers:
+                                          {Array.isArray(data.literatureData?.recentPapers) && data.literatureData.recentPapers.length > 0 ? (
+                                            <ul>
+                                              {data.literatureData.recentPapers.map((paper, idx) => (
+                                                <li key={idx} style={{marginBottom: 8}}>
+                                                  <div>Title:<b> {paper.title}</b></div>
+                                                  <div>Authors:<b> {paper.authors}</b></div>
+                                                  <div>Journal:<b> {paper.journal}</b></div>
+                                                  <div>Year:<b> {paper.year}</b></div>
+                                                  <div>DOI:<b> <a href={paper.url} target="_blank" rel="noopener noreferrer">{paper.doi}</a></b></div>
+                                                  <div>Citations:<b> {paper.citationCount}</b></div>
+                                                </li>
+                                              ))}
+                                            </ul>
+                                          ) : ' None'}
+                                        </li>
+                                      </ul>
+                                    </div>
+                                    <hr></hr>
+                                    <div>Production Organisms:
+                                      {Array.isArray(data.productionOrganisms) && data.productionOrganisms.length > 0 ? (
+                                        <ul>
+                                          {data.productionOrganisms.map((org, idx) => (
+                                            <li key={idx} style={{marginBottom: 8}}>
+                                              <div>Organism:<b> {org.organism}</b></div>
+                                              <div>Lipid Name:<b> {org.lipidName}</b></div>
+                                              <div>Production Capacity:<b> {org.productionCapacity}</b></div>
+                                              <div>Purity Achievable:<b> {org.purityAchievable}</b></div>
+                                              <div>Applications:<b> {Array.isArray(org.applications) ? org.applications.join(', ') : ''}</b></div>
+                                              <div>Optimal Conditions:<b> Temp: {org.optimalConditions?.temperature}°C, pH: {org.optimalConditions?.pH}, Fermentation Time: {org.optimalConditions?.fermentationTime}h</b></div>
+                                              <div>Yield:<b> {org.yield}</b></div>
+                                              <div>References:<b> {Array.isArray(org.references) ? org.references.join(', ') : ''}</b></div>
+                                              <div>Data Source:<b> {org.dataSource}</b></div>
+                                            </li>
+                                          ))}
+                                        </ul>
+                                      ) : ' None'}
+                                    </div>
+                                    <hr></hr>
+                                    <div>Matching Strains:
+                                      {Array.isArray(data.matchingStrains) && data.matchingStrains.length > 0 ? (
+                                        <ul>
+                                          {data.matchingStrains.map((strain, idx) => (
+                                            <li key={idx} style={{marginBottom: 8}}>
+                                              <div>Organism:<b> {strain.organism}</b></div>
+                                              <div>Lipid Name:<b> {strain.lipidName}</b></div>
+                                              <div>Production Capacity:<b> {strain.productionCapacity}</b></div>
+                                              <div>Purity Achievable:<b> {strain.purityAchievable}</b></div>
+                                              <div>Applications:<b> {Array.isArray(strain.applications) ? strain.applications.join(', ') : ''}</b></div>
+                                              <div>Optimal Conditions:<b> Temp: {strain.optimalConditions?.temperature}°C, pH: {strain.optimalConditions?.pH}, Fermentation Time: {strain.optimalConditions?.fermentationTime}h</b></div>
+                                              <div>Yield:<b> {strain.yield}</b></div>
+                                              <div>References:<b> {Array.isArray(strain.references) ? strain.references.join(', ') : ''}</b></div>
+                                              <div>Data Source:<b> {strain.dataSource}</b></div>
+                                              <div>Recommendation:<b> {strain.recommendation}</b></div>
+                                            </li>
+                                          ))}
+                                        </ul>
+                                      ) : ' None'}
+                                    </div>
+                                    <hr></hr>
+                                    <div>Recommendations:
+                                      {Array.isArray(data.recommendations) && data.recommendations.length > 0 ? (
+                                        <ul>
+                                          {data.recommendations.map((rec, idx) => (
+                                            <li key={idx} style={{marginBottom: 8}}>
+                                              <div>Type:<b> {rec.type}</b></div>
+                                              <div>Title:<b> {rec.title}</b></div>
+                                              <div>Description:<b> {rec.description}</b></div>
+                                              <div>Confidence:<b> {rec.confidence}</b></div>
+                                              <div>Action Items:<b> {Array.isArray(rec.actionItems) ? rec.actionItems.join(', ') : ''}</b></div>
+                                            </li>
+                                          ))}
+                                        </ul>
+                                      ) : ' None'}
+                                    </div>
+        
+                                   
+                                  </div>
+                                );
+                              })()}
+                            </div>
+                          ) : (
+                            <p>No API Response</p>
+                          )}
+                        </div>
+                      {/* 
                       <form
                         onSubmit={e => {
                           e.preventDefault();
@@ -283,13 +623,7 @@ const Strains = () => {
 
                       >
                         <div><b>Search Command by smiles and method</b></div>
-                        <div className="">
-                          {apiResponse2 ? (
-                            <div>API Response Found: <pre>{JSON.stringify(apiResponse2, null, 2) }</pre></div>
-                          ) : (
-                            <p>No API Response</p>
-                          )}
-                        </div>
+                        
                         <ul className="formListing">
                           <li className="topAlign">
                             <input
@@ -349,7 +683,9 @@ const Strains = () => {
                           </li>
                         </ul>
                       </form>
+                      */}
                     </div>
+                     {/* 
                     <div className="formSection-New form-Alignment">
                       <form
                         onSubmit={e => {
@@ -403,6 +739,7 @@ const Strains = () => {
                         </ul>
                       </form>
                     </div>
+                    */}
                   </div>
                 </div>
               </div>
