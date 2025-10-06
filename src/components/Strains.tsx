@@ -420,7 +420,7 @@ const Strains = () => {
                                               .map(([org, prob]) => (
                                                 <tr key={org}>
                                                   <td>{org}</td>
-                                              
+                                                  <td style={{textAlign:'right'}}>{Number(prob).toExponential(3)}</td>
                                                 </tr>
                                               ))}
                                           </tbody>
