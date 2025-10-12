@@ -19,6 +19,8 @@ type ImageLoaderProps = {
   className?: string;
   alt?: string;
   title?: string;
+  height?: string | number;
+  width?: string | number;
 };
 const ImageLoader = ({
   name,
@@ -26,8 +28,14 @@ const ImageLoader = ({
   className = '',
   alt = '',
   title = '',
+  height,
+  width,
 }: ImageLoaderProps) => {
   if (!name || name === '') return <div />;
+  if(height || width){
+    const src = require(`../assets/images${getImageEndpoint(category)}/${name}`);
+    return <img src={src} className={className} alt={alt} title={title} height={height} width={width} />;
+  }
 
   const src = require(`../assets/images${getImageEndpoint(category)}/${name}`);
   return <img src={src} className={className} alt={alt} title={title} />;

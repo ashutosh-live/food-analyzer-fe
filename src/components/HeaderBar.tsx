@@ -36,7 +36,7 @@ const HeaderBar = () => {
               <div className="header-left">
                 <div className="logo-wrapper">
                   <Link to="/" title="">
-                    <ImageLoader name="logo.png" />
+                    <ImageLoader name="deepBio2.png" height="100%" width="100%"/>
                   </Link>
                 </div>
 
@@ -75,6 +75,7 @@ const HeaderBar = () => {
                    <li className={`list-item ${location.pathname.includes('/plants') ? 'active' : ''}`}  >
                     <Link to="/plants">PF Lab</Link>
                     <ul className="subDropdown-Menu">
+                       <li><Link to="/PfToolRepository">PF Tool Repository</Link></li>
                       <li><Link to="/strains">Strain Identification</Link></li>
                       <li><Link to="#">Genetic Engineering</Link></li>
                       <li><Link to="#">Process Optimization</Link></li>

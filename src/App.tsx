@@ -22,6 +22,7 @@ import ImportedData from './components/ImportedData';
 import Internet from './components/Internet';
 import SmartSearch from './components/SmartSearch';
 import SecondarySearch from './components/SecondarySearch';
+import PfToolRepository from './components/PfToolRepository';
 import Strains from './components/Strains';
 import ReportsDashboard from './components/Reports';
 import GeneDashboard from './components/Gene';
@@ -44,27 +45,18 @@ const App = () => (
         <Route path="/plants/:plantId" element={<PlantWrapper />} />
         <Route path="/plants" element={<PlantsDashboard />} />
         <Route path="/additives/:additiveId" element={<AdditiveWrapper />} />
-        <Route
-          path="/ultra-processed/:additiveId"
-          element={<AdditiveWrapper />}
+        <Route path="/ultra-processed/:additiveId" element={<AdditiveWrapper />}
         />
         <Route path="/animal-based/:additiveId" element={<AdditiveWrapper />} />
-        <Route
-          path="/additive-assignment/:additiveId"
-          element={<AdditiveWrapper />}
+        <Route path="/additive-assignment/:additiveId" element={<AdditiveWrapper />}
         />
-        <Route
-          path="/additives/:additiveId/:tab"
-          element={<AdditiveWrapper />}
+        <Route  path="/additives/:additiveId/:tab" element={<AdditiveWrapper />}
         />
         <Route path="/additives" element={<AdditivesDashboard />} />
-        <Route
-          path="/additive-assignment"
-          element={<AdditiveAssignmentDashboard />}
+        <Route  path="/additive-assignment" element={<AdditiveAssignmentDashboard />}
         />
         <Route
-          path="/ultra-processed"
-          element={<UltraProcessedAdditivesDashboard />}
+          path="/ultra-processed" element={<UltraProcessedAdditivesDashboard />}
         />
         <Route
           path="/animal-based"
@@ -78,6 +70,7 @@ const App = () => (
         <Route path="/internet" element={<Internet />} />
         <Route path="/smartSearch" element={<SmartSearch />} />
         <Route path="/SecondarySearch" element={<SecondarySearch />} />
+        <Route path="/PfToolRepository" element={<PfToolRepository />} />
         <Route path="/Strains" element={<Strains />} />
         <Route path="*" element={<NotFound />} />
         <Route element={<AdminLayout />}>
