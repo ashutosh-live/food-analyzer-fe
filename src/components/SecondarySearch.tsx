@@ -28,10 +28,36 @@ const factorQuestions = [
   "What simple media components are cost-effective and widely available for [specific ingredient]?",
   "What are the simplest purification and analysis methods for [specific ingredient]?"
 ];
+const showRawQuestions = "Generate a comprehensive technical profile for [specific ingredient], organized into four structured tables as described below:" +
 
+"Basic Properties Table (Vertical Format):" +
+
+"Rows: Source | Composition (list components with % or ranges) | Molecular Weight | Classification" +
+
+"Manufacturer Comparison Table (Horizontal Format):" +
+
+  "Columns: Company Name | Website Link | Purity (%) | Application | Cost (₹/kg) | Manufacturing Method | Extraction Method | Purification Method | Yield | Limitations" +
+
+  "Include details for 4–5 major manufacturers." +
+
+  "Applications Table (Horizontal Format):" +
+
+  "Columns: Industrial Application Sector | Required Purity | Cost Range (₹/kg) | Technical Limitations | Market Adoption Status" +
+
+  "Include 5–6 key industrial applications." +
+
+"Challenges Table (Two Columns):" +
+
+"Left Column: Manufacturing Limitations" +
+
+"Right Column: Marketing Limitations" +
+
+"List 5 key points under each column" +
+"One table with only one column with all the source link used to get above information."
 const SecondarySearch = () => {
   const [inputValue, setInputValue] = useState("");
   const [suggestedQuestion, setSuggestedQuestion] = useState('');
+  const [showQuestion, setShowQuestion] = useState('');
   const [apiResponse, setApiResponse] = useState<string | null>(null);
   const [initialAnswer, setInitialAnswer] = useState<string | null>(null);
   const [answerSummary, setAnswerSummary] = useState<string | null>(null);
@@ -88,8 +114,11 @@ const SecondarySearch = () => {
     setAnswerSummary('');
     setApiResponse(null);
     setSuggestedQuestion('');
-    const replacedQuestion = questionData.replace(/\[specific ingredient\]/g, value)
+    setShowQuestion('');
+    const replacedQuestion = questionData.replace(/\[specific ingredient\]/g, value);
+    const replacedShowQuestion = showRawQuestions.replace(/\[specific ingredient\]/g, value);
     setSuggestedQuestion(replacedQuestion);
+    setShowQuestion(replacedShowQuestion);
   };
 
   useEffect(() => {
@@ -497,6 +526,7 @@ const SecondarySearch = () => {
                             </li>
                           </ul>
                         </div>
+                        <div> {suggestedQuestion.length > 0 && (suggestedQuestion)}</div>
                         <div>&nbsp;</div>
                         {initialAnswer ? (
 
@@ -591,7 +621,7 @@ const SecondarySearch = () => {
                                 </button>
                               </form>
                               <ul className="formListing action-btn">
-                                <li>
+                                <li id='determine-factors-btn'>
                                   {(initialAnswer || apiResponse) && (
                                     <a
 
