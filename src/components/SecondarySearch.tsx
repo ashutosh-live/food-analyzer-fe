@@ -4,6 +4,7 @@ import { hideOverlay, showOverlay } from '../slices/Overlay';
 import { useAppDispatch } from '../hooks';
 import { Link } from 'react-router-dom';
 import ImageLoader from './ImageLoader';
+import { tr } from 'date-fns/locale';
 
 
 const questionData: string =
@@ -28,36 +29,25 @@ const factorQuestions = [
   "What simple media components are cost-effective and widely available for [specific ingredient]?",
   "What are the simplest purification and analysis methods for [specific ingredient]?"
 ];
-const showRawQuestions = "Generate a comprehensive technical profile for [specific ingredient], organized into four structured tables as described below:" +
+const questions = [ "Generate a comprehensive technical profile for [specific ingredient], organized into five structured tables as described below:",
+  "** Basic Properties Table (Vertical Format):",
+ "            Columns: Source | Composition (list components with % or ranges) | Molecular Weight | Classification",
+ "** Manufacturer Comparison Table:" ,
+  "            Columns: Company Name | Website Link | Purity (%) | Application | Cost (₹/kg) | Manufacturing Method | Extraction Method | Purification Method | Yield | Limitations" ,
+  "Include details for 4–5 major manufacturers." ,
+  "** Applications Table:" ,
+  "            Columns: Industrial Application Sector | Required Purity | Cost Range (₹/kg) | Technical Limitations | Market Adoption Status" ,
+  "Include 5–6 key industrial applications." ,
+"** Challenges Table (Two Columns):" ,
+"            Left Column: Manufacturing Limitations, Right Column: Marketing Limitations" ,
+"List 5 key points under each column" ,
+"**  Source Links Table with only one column with all the source link used to get above information."]
 
-"Basic Properties Table (Vertical Format):" +
-
-"Rows: Source | Composition (list components with % or ranges) | Molecular Weight | Classification" +
-
-"Manufacturer Comparison Table (Horizontal Format):" +
-
-  "Columns: Company Name | Website Link | Purity (%) | Application | Cost (₹/kg) | Manufacturing Method | Extraction Method | Purification Method | Yield | Limitations" +
-
-  "Include details for 4–5 major manufacturers." +
-
-  "Applications Table (Horizontal Format):" +
-
-  "Columns: Industrial Application Sector | Required Purity | Cost Range (₹/kg) | Technical Limitations | Market Adoption Status" +
-
-  "Include 5–6 key industrial applications." +
-
-"Challenges Table (Two Columns):" +
-
-"Left Column: Manufacturing Limitations" +
-
-"Right Column: Marketing Limitations" +
-
-"List 5 key points under each column" +
-"One table with only one column with all the source link used to get above information."
 const SecondarySearch = () => {
   const [inputValue, setInputValue] = useState("");
   const [suggestedQuestion, setSuggestedQuestion] = useState('');
-  const [showQuestion, setShowQuestion] = useState('');
+  const [showQuestion, setShowQuestion] = useState<string[]>([]);
+  const [showFactorQuestion, setShowFactorQuestion] = useState<string[]>([]);
   const [apiResponse, setApiResponse] = useState<string | null>(null);
   const [initialAnswer, setInitialAnswer] = useState<string | null>(null);
   const [answerSummary, setAnswerSummary] = useState<string | null>(null);
@@ -114,9 +104,11 @@ const SecondarySearch = () => {
     setAnswerSummary('');
     setApiResponse(null);
     setSuggestedQuestion('');
-    setShowQuestion('');
+    setShowQuestion([]);
     const replacedQuestion = questionData.replace(/\[specific ingredient\]/g, value);
-    const replacedShowQuestion = showRawQuestions.replace(/\[specific ingredient\]/g, value);
+    const replacedShowQuestion =  questions.map((q) =>
+          q.replace(/\[specific ingredient\]/g, value)
+        );
     setSuggestedQuestion(replacedQuestion);
     setShowQuestion(replacedShowQuestion);
   };
@@ -197,6 +189,10 @@ const SecondarySearch = () => {
 
     setIsProcessingFactors(true);
     try {
+      const replacedShowQuestion =  questions.map((q) =>
+          q.replace(/\[specific ingredient\]/g, value)
+        );
+    setShowFactorQuestion(replacedShowQuestion);
       const answers = [];
       for (const question of factorQuestions) {
         const formattedQuestion = question.replace(/\[specific ingredient\]/g, inputValue);
@@ -207,7 +203,7 @@ const SecondarySearch = () => {
     } catch (error) {
       console.error("Error determining factors:", error);
     } finally {
-      setIsProcessingFactors(false);
+      //setIsProcessingFactors(false);
     }
   }
   const searchQuery = async () => {
@@ -254,33 +250,96 @@ const SecondarySearch = () => {
     return html;
   };
 
-  const convertTableToHTML = (rows: string[]): string => {
-    let tableHtml = '<table style="border-collapse: collapse; width: 100%; margin: 20px 0;">';
-    rows.forEach((row, index) => {
-      const cells = row.split('|').map(cell => cell.trim().replace(/\*\*/g, '')).filter(cell => cell !== '');
+const convertTableToHTML = (rows: string[]): string => {
+  let tableHtml = '';
+  let inTable = false;
+  let tableLength = 0;
+  rows.forEach((row, index) => {
+    const trimmedRow = row.trim();
 
-      if (index === 0) {
-        // Header row
-        tableHtml += '<thead><tr>';
-        cells.forEach(cell => {
-          tableHtml += `<th style="border: 1px solid #ddd; padding: 8px; background-color: #f2f2f2;">${cell}</th>`;
-        });
-        tableHtml += '</tr></thead><tbody>';
-      } else if (index === 1 && cells.every(cell => cell.replace(/[-\s]/g, '') === '')) {
-        // Skip separator row
-        return;
-      } else {
-        // Data row
-        tableHtml += '<tr>';
-        cells.forEach(cell => {
-          tableHtml += `<td style="border: 1px solid #ddd; padding: 8px;">${cell}</td>`;
-        });
-        tableHtml += '</tr>';
+    // Rule: rows surrounded by ** denote table name
+    const tableNameMatch = trimmedRow.match(/^\*\*(.+)\*\*$/);
+    if (tableNameMatch) {
+      // Close previous table if open
+      if (inTable) {
+        tableHtml += '</tbody></table>';
+        inTable = false;
       }
-    });
+      const tableName = tableNameMatch[1].trim();
+      console.log("Detected table name:", tableName);
+      tableHtml += `<h3 style="margin-top: 20px;">${tableName}</h3>`;
+      return;
+    }
+
+    // Start new table if not already inside one
+    if (!inTable) {
+      tableLength = 0;
+      tableHtml += '<table style="border-collapse: collapse; width: 100%; margin: 10px 0;">';
+      inTable = true;
+      
+    }
+
+    const cells = trimmedRow
+      .split('|')
+      .map(cell => cell.trim())
+      .filter(cell => cell !== '');
+
+    if (index === 0) {
+      tableLength = trimmedRow.split('|').length -1;
+      // Header row
+      //tableHtml += '<thead><tr>';
+      let isTableStarted=true;
+      let addCell='';
+      cells.forEach(cell => {
+        
+        
+        if(cell.match(/^\*\*(.+)\*\*$/)){
+          tableHtml += '<h3 style="margin-top: 10px;border: 1px solid #ddd; padding: 8px; background-color: #f2f2f2;">' + cell.replaceAll("**","") + '</h3>';
+          addCell='<th style="border: 1px solid #ddd; padding: 8px; background-color: #f2f2f2;">--</th>';
+        }else{
+          
+          if(isTableStarted){
+            tableHtml +='<thead><tr>';
+            isTableStarted=false;
+          }
+          if(addCell!==''){
+            tableHtml += addCell+'<th style="border: 1px solid #ddd; padding: 8px; background-color: #f2f2f2;">' + cell + '</th>'; 
+            addCell='';
+          }else{
+            tableHtml += '<th style="border: 1px solid #ddd; padding: 8px; background-color: #f2f2f2;">' + cell + '</th>'; 
+          }
+         
+        }
+      });
+      tableHtml += '</tr></thead><tbody>';
+    } else if (index === 1 && cells.every(cell => cell.replace(/[-\s]/g, '') === '')) {
+      // Skip markdown separator row
+      return;
+    } else {
+      // Data rows
+      tableHtml += '<tr>';
+       if(tableLength != trimmedRow.split('|').length -1){
+        tableHtml += '<td style="border: 1px solid #ddd; padding: 8px;">--</td>';
+       }
+      cells.forEach(cell => {
+         if(cell.match(/^\*\*(.+)\*\*$/)){
+          tableHtml += `<td style="border: 1px solid #ddd; padding: 8px; background-color: #f2f2f2;">${cell.replaceAll("**","")}</td>`;
+         }else{
+          tableHtml += `<td style="border: 1px solid #ddd; padding: 8px;">${cell}</td>`;
+         }
+        
+      });
+      tableHtml += '</tr>';
+    }
+  });
+
+  if (inTable) {
     tableHtml += '</tbody></table>';
-    return tableHtml;
-  };
+  }
+
+  return tableHtml;
+};
+
 
   // Add this function to collect all questions
   const getAllQuestions = () => {
@@ -526,7 +585,21 @@ const SecondarySearch = () => {
                             </li>
                           </ul>
                         </div>
-                        <div> {suggestedQuestion.length > 0 && (suggestedQuestion)}</div>
+                        <div> 
+                          {showQuestion.length > 0 && (
+                            <ol>
+                              {showQuestion.map((question, index) => {
+                                return (
+                                  <li
+                                      key={index}
+                                      className="question-item">
+                                      {question}
+                                    </li>
+                                );
+                                })}
+
+                              </ol> )}
+                        </div>
                         <div>&nbsp;</div>
                         {initialAnswer ? (
 
@@ -540,8 +613,21 @@ const SecondarySearch = () => {
                             <div className="response-content" dangerouslySetInnerHTML={{ __html: parseAnswerToHTML(apiResponse) }} />
                           </div>
                         )}
-                        <div className="conversation-container">
-                          {/* Existing question/answer section */}
+                        <div>
+                          {/* Existing question/answer section class =. conversation-container*/}
+                          {showFactorQuestion.length > 0 && (
+                            <ol>
+                              {showFactorQuestion.map((question, index) => {
+                                return (
+                                  <li
+                                      key={index}
+                                      className="question-item">
+                                      {question}
+                                    </li>
+                                );
+                                })}
+
+                              </ol> )}
                           {conversationHistory.map((entry, index) => (
                             <div key={index} className={`conversation-bubble ${entry.type}`}>
                               {entry.type === 'user' ? (
@@ -591,7 +677,8 @@ const SecondarySearch = () => {
                           ))}
                           {/* Add factor answers display */}
                           {factorAnswers.length > 0 && (
-                            <div className="factor-analysis">
+                            <div className="api-response">
+                              
                               <h5>Key Factor Analysis</h5>
                               {factorAnswers.map((answer, index) => (
                                 <div key={index} className="response-content">
@@ -623,13 +710,10 @@ const SecondarySearch = () => {
                               <ul className="formListing action-btn">
                                 <li id='determine-factors-btn'>
                                   {(initialAnswer || apiResponse) && (
-                                    <a
-
-                                      onClick={handleDetermineFactors}
-                                      disabled={isProcessingFactors}
-                                    >
-                                      {isProcessingFactors ? 'Analyzing...' : 'Determine Factors'}
-                                    </a>
+                                    <button onClick={handleDetermineFactors} disabled={isProcessingFactors}>
+                                      { 'Determine Factors' //isProcessingFactors ? 'Analyzing...' : 'Determine Factors'
+                                      }
+                                    </button>
                                   )}
                                 </li>
                               </ul>
