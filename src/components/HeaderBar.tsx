@@ -41,6 +41,7 @@ const HeaderBar = () => {
                 </div>
 
                 <ul className="nav-list">
+                   {/*
                   <li className={`list-item ${location.pathname.includes('/plants') ? 'active' : ''}`}  >
                     <Link to="/plants">Big Database</Link>
                     <ul className="subDropdown-Menu">
@@ -83,42 +84,21 @@ const HeaderBar = () => {
                       <li><Link to="#">IP & Compliance</Link></li>
                     </ul>
                   </li>
-
-                  {/*
-                  <li
-                    className={`list-item ${location.pathname.includes('/plants') ? 'active' : ''
-                      }`}
-                  >
+                 */}
+                 
+                  <li className={`list-item ${location.pathname.includes('/plants') ? 'active' : ''  }`}  >
                     <Link to="/plants">Plants</Link>
                   </li>
-                  <li
-                    className={`list-item ${location.pathname.includes('/additives') ? 'active' : ''
-                      }`}
-                  >
+                  <li className={`list-item ${location.pathname.includes('/additives') ? 'active' : '' }`} >
                     <Link to="/additives">Additives</Link>
                   </li>
-                  <li
-                    className={`list-item ${location.pathname.includes('/additive-assignment')
-                        ? 'active'
-                        : ''
-                      }`}
-                  >
+                  <li className={`list-item ${location.pathname.includes('/additive-assignment')? 'active': ''  }`} >
                     <Link to="/additive-assignment">Additives Assignment</Link>
                   </li>
-                  <li
-                    className={`list-item ${location.pathname.includes('/animal-based')
-                        ? 'active'
-                        : ''
-                      }`}
-                  >
+                  <li className={`list-item ${location.pathname.includes('/animal-based')? 'active' : ''  }`}  >
                     <Link to="/animal-based">Animal Based</Link>
                   </li>
-                  <li
-                    className={`list-item ${location.pathname.includes('/ultra-processed')
-                        ? 'active'
-                        : ''
-                      }`}
-                  >
+                  <li className={`list-item ${location.pathname.includes('/ultra-processed')? 'active': '' }`}>
                     <Link to="/ultra-processed">Ultra Processed</Link>
                   </li>
                   {checkPermission(REPORT_ROUTE_PERMISSION, authRoles) && (
@@ -171,31 +151,24 @@ const HeaderBar = () => {
                       <Link to="/microbial-strains">Microbial Strains</Link>
                     </li>
                   )}
+                   {/*
                   <li
                     className={`list-item ${location.pathname.includes('/fara') ? 'active' : ''
                       }`}
                   >
                     <Link to="/fara">FARA</Link>
                   </li>
-                  <li
-                    className={`list-item ${location.pathname.includes('/smartSearch') ? 'active' : ''
-                      }`}
-                  >
+                   */}
+                  <li className={`list-item ${location.pathname.includes('/smartSearch') ? 'active' : ''  }`}  >
                     <Link to="/smartSearch">Smart Search</Link>
                   </li>
-                  <li
-                    className={`list-item ${location.pathname.includes('/secondarySearch') ? 'active' : ''
-                      }`}
-                  >
+                  <li className={`list-item ${location.pathname.includes('/secondarySearch') ? 'active' : ''  }`}  >
                     <Link to="/secondarySearch">Secondary Search</Link>
                   </li>
-                  <li
-                    className={`list-item ${location.pathname.includes('/strains') ? 'active' : ''
-                      }`}
-                  >
+                  <li className={`list-item ${location.pathname.includes('/strains') ? 'active' : '' }`} >
                     <Link to="/strains">Strains</Link>
                   </li>
-                  */}
+                 
                 </ul>
               </div>
             </div>
