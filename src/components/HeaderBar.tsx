@@ -158,13 +158,13 @@ const HeaderBar = () => {
                   >
                     <Link to="/fara">FARA</Link>
                   </li>
-                   */}
+                  
                   <li className={`list-item ${location.pathname.includes('/smartSearch') ? 'active' : ''  }`}  >
                     <Link to="/smartSearch">Smart Search</Link>
                   </li>
                   <li className={`list-item ${location.pathname.includes('/secondarySearch') ? 'active' : ''  }`}  >
                     <Link to="/secondarySearch">Secondary Search</Link>
-                  </li>
+                  </li> */}
                   <li className={`list-item ${location.pathname.includes('/strains') ? 'active' : '' }`} >
                     <Link to="/strains">Strains</Link>
                   </li>
