@@ -15,3 +15,35 @@ export const getSmartSearchData = (params: object) =>
         message: error,
       };
     });
+
+  export const getSmartSearchDataByAgent = (params: object, aiAgentString: string) =>
+  fetcher(`/versionCode/get-smart-search/`+aiAgentString, {
+    method: 'POST',
+    body: JSON.stringify(params),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });  
+
+export const getSummarize = (params: object) =>
+  fetcher(`/versionCode/summarize/`, {
+    method: 'POST',
+    body: JSON.stringify(params),
+  })
+    .then((response) => response.json())
+    .then((data) => data)
+    .catch((error) => {
+      console.error('Error:', error);
+      return {
+        status: false,
+        data: [],
+        message: error,
+      };
+    });    
