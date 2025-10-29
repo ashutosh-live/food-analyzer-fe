@@ -4,7 +4,7 @@ import { hideOverlay, showOverlay } from '../slices/Overlay';
 import { useAppDispatch } from '../hooks';
 import { Link } from 'react-router-dom';
 import ImageLoader from './ImageLoader';
-import { tr } from 'date-fns/locale';
+import { fi, tr } from 'date-fns/locale';
 
 
 const questionData: string =
@@ -61,6 +61,9 @@ const SecondarySearch = () => {
   const [summaryContent, setSummaryContent] = useState<string | null>(null);
   const [isGeneratingSummary, setIsGeneratingSummary] = useState(false);
 
+  // Progress messages for background API calls
+  const [progressMessages, setProgressMessages] = useState<string[]>([]);
+
   // Add new state variables
   const [followUpInput, setFollowUpInput] = useState('');
   const [conversationHistory, setConversationHistory] = useState<Array<{
@@ -81,6 +84,8 @@ const SecondarySearch = () => {
         { type: 'user', content: followUpInput, timestamp: Date.now() }
       ]);
 
+      // clear previous progress messages
+      setProgressMessages([]);
       dispatch(showOverlay());
       const response = await fetchAnswer(followUpInput + " in term of " + inputValue);
 
@@ -137,6 +142,7 @@ const SecondarySearch = () => {
     setStartTime(Date.now());
     setElapsedSeconds(0);
     setSources([]); // Reset sources on new request
+    setProgressMessages([]);
     try {
       const answer = await fetchAnswer(suggestedQuestion);
       // Extract sources from each answer
@@ -172,14 +178,88 @@ const SecondarySearch = () => {
     }
     return Array.from(new Set(matches));
   };
-  // Helper function to call the API and return the response data.
+  // Helper function to call three parallel APIs, then a final aggregator API with combined results.
   const fetchAnswer = async (prompt: string): Promise<string> => {
+    // Prepare params for three parallel calls. We add a small modifier so backend can route differently if needed.
     let params = { prompt };
-    let response = await SmartSearchService.getSmartSearchData(params);
-    if (response.success) {
-      return response.data;
-    } else {
-      throw new Error("API call failed");
+    
+    // Clear previous progress and start fresh
+    setProgressMessages(prev => [...prev, `Starting three calls to get answers`]);
+
+    try {
+      // Start three calls and attach progress updates when each resolves/fails
+      const pA = SmartSearchService.getSmartSearchDataByAgent(params, 'chatGpt'  )
+        .then((r) => {
+          setProgressMessages(prev => [...prev, 'chatGpt api completed']);
+          return r;
+        })
+        .catch((e) => {
+          setProgressMessages(prev => [...prev, 'chatGpt api failed']);
+          throw e;
+        });
+
+      const pB = SmartSearchService.getSmartSearchDataByAgent(params, 'deepSeek')
+        .then((r) => {
+          setProgressMessages(prev => [...prev, 'deepSeek api completed']);
+          return r;
+        })
+        .catch((e) => {
+          setProgressMessages(prev => [...prev, 'deepSeek api failed']);
+          throw e;
+        });
+
+      const pC = SmartSearchService.getSmartSearchDataByAgent(params, 'claude')
+        .then((r) => {
+          setProgressMessages(prev => [...prev, 'claude api completed']);
+          return r;
+        })
+        .catch((e) => {
+          setProgressMessages(prev => [...prev, 'claude api failed']);
+          throw e;
+        });
+
+      // Wait for all three
+      const [resA, resB, resC] = await Promise.all([pA, pB, pC]);
+
+      // Basic validation
+      if (!resA || !resB || !resC) {
+        setProgressMessages(prev => [...prev, 'One of the parallel API calls returned an empty response']);
+        throw new Error('One of the parallel API calls failed or returned no response');
+      }
+      if (!resA.success || !resB.success || !resC.success) {
+        const errs = [resA, resB, resC].map(r => (r && r.message) || 'unknown').join(' | ');
+        setProgressMessages(prev => [...prev, `Parallel API error(s): ${errs}`]);
+        throw new Error('Parallel API errors: ' + errs);
+      }
+
+      setProgressMessages(prev => [...prev, 'All parallel calls completed. Calling final aggregator...']);
+
+      // Combine results (keep original data shape). Backend can accept this aggregated payload.
+      const finalParams = {
+        prompt,
+        gptAnswer: resA.data,
+        deepSeekAnswer: resB.data,
+        claudeAnswer: resC.data
+      };
+
+      // Call final/aggregator API. We reuse getSmartSearchData with a `final` flag so existing service layer can route it.  JSON.stringify(
+      const finalResp = await SmartSearchService.getSummarize(finalParams);
+
+      if (finalResp && finalResp.success) {
+        setProgressMessages(prev => [...prev, 'Final aggregation successful']);
+        return finalResp.data;
+      } else {
+        setProgressMessages(prev => [...prev, 'Final aggregation failed']);
+        throw new Error('Final aggregation API failed');
+      }
+    } catch (err: any) {
+      console.error('fetchAnswer error:', err);
+      setProgressMessages(prev => [...prev, `Error: ${err?.message || err}`]);
+      throw err;
+    }
+    finally {
+      setIsProcessingFactors(false);
+      setProgressMessages([]);
     }
   };
 
@@ -189,8 +269,10 @@ const SecondarySearch = () => {
 
     setIsProcessingFactors(true);
     try {
+      // clear previous progress messages
+      setProgressMessages([]);
       const replacedShowQuestion =  questions.map((q) =>
-          q.replace(/\[specific ingredient\]/g, value)
+          q.replace(/\[specific ingredient\]/g, inputValue)
         );
     setShowFactorQuestion(replacedShowQuestion);
       const answers = [];
@@ -584,7 +666,22 @@ const convertTableToHTML = (rows: string[]): string => {
                               }
                             </li>
                           </ul>
+                          
                         </div>
+                        <div>{/* Progress messages for background API work */}
+                          {//                                  <li key={i} style={{fontSize: '0.95rem'}}>{m}</li>
+
+                          progressMessages.length > 0 && (
+                            
+                            <div style={{marginTop: 10, padding: 10, border: '1px dashed #ccc', borderRadius: 6, background: '#fafafa'}}>
+                              <strong>Background progress:</strong>
+                              <ul style={{margin: '8px 0 0 16px'}}>
+                                {progressMessages.map((m, i) => (
+                                  <h3 style={{marginTop: 20}}>{m}</h3>
+                                ))}
+                              </ul>
+                            </div>
+                          )}  </div>
                         <div> 
                           {showQuestion.length > 0 && (
                             <ol>
