@@ -5,6 +5,7 @@ import { useAppDispatch } from '../hooks';
 import { Link } from 'react-router-dom';
 import ImageLoader from './ImageLoader';
 import { fi, tr } from 'date-fns/locale';
+import { getSearchTerms, getSummarizeResults } from '../services/smartSearch';
 
 
 const questionData: string =
@@ -63,6 +64,42 @@ const SecondarySearch = () => {
 
   // Progress messages for background API calls
   const [progressMessages, setProgressMessages] = useState<string[]>([]);
+  // Search terms loaded on component mount (objects with id and search_term)
+  const [searchTermsList, setSearchTermsList] = useState<Array<{ id: number | string; search_term: string }>>([]);
+
+  // Load search terms on mount
+  useEffect(() => {
+    const loadSearchTerms = async () => {
+      try {
+        dispatch(showOverlay());
+        // call getSearchTerms with empty params; some service implementations expect (params, config)
+        const resp = await SmartSearchService.getSearchTerms({}, '');
+        if (resp && resp.success) {
+          // resp.data may be an array of objects like { id, search_term }
+          console.log("Loaded search terms:", resp.data);
+          if (Array.isArray(resp.data)) {
+            const terms = resp.data.map((item: any, idx: number) => {
+              console.log("Processing search term item:", item);
+              return {
+                id: item?.id ,
+                search_term: item?.search_term
+              };
+            });
+            setSearchTermsList(terms);
+          } else {
+            setSearchTermsList([]); 
+          }
+        } else {
+          console.warn('getSearchTerms returned unexpected response', resp);
+        }
+      } catch (err) {
+        console.error('Error loading search terms:', err);
+      } finally {
+        dispatch(hideOverlay());
+      }
+    };
+    loadSearchTerms();
+  }, [dispatch]);
 
   // Add new state variables
   const [followUpInput, setFollowUpInput] = useState('');
@@ -117,7 +154,7 @@ const SecondarySearch = () => {
     setSuggestedQuestion(replacedQuestion);
     setShowQuestion(replacedShowQuestion);
   };
-
+ 
   useEffect(() => {
     let interval: NodeJS.Timeout;
     if (isAnsweringAll && startTime !== null) {
@@ -148,15 +185,7 @@ const SecondarySearch = () => {
       // Extract sources from each answer
       const foundSources = extractSources(answer);
       setSources(prev => Array.from(new Set([...prev, ...foundSources])));
-      /* Process questions sequentially
-       for (let i = startIndex; i < questionsToProcess.length; i++) {
-         let question = questionsToProcess[i];
-         allQuestion = question + '; ' + allQuestion;
-         // Replace Competitors in prompt if needed
-         console.log(question);
-         const answer = await fetchAnswer(question);
-         answers.push({ question, answer });
-       }*/
+
       setInitialAnswer(answer);
       setApiResponse(null);
     } catch (error) {
@@ -239,7 +268,8 @@ const SecondarySearch = () => {
         prompt,
         gptAnswer: resA.data,
         deepSeekAnswer: resB.data,
-        claudeAnswer: resC.data
+        claudeAnswer: resC.data,
+        searchTerm: inputValue
       };
 
       // Call final/aggregator API. We reuse getSmartSearchData with a `final` flag so existing service layer can route it.  JSON.stringify(
@@ -298,6 +328,29 @@ const SecondarySearch = () => {
       }
     } catch (error) {
       console.error("Error calling API:", error);
+    }
+  };
+
+  // When a saved search term is clicked: populate input and fetch summarized results
+  const handleSelectSearchTerm = async (searchId: Number | string) => {
+    // clear previous data
+    setInitialAnswer(null);
+    setApiResponse(null);
+    setProgressMessages(prev => [...prev, `Fetching summary for search id "${searchId}"`]);
+    try {
+      dispatch(showOverlay());
+      const resp = await SmartSearchService.getSummarizeResults({ searchId: searchId });
+      if (resp && resp.success) {
+        console.log("Received summarize results for searchId", searchId, ":", resp.data[0].answer);
+        setInitialAnswer(resp.data[0].answer);
+      } else {
+        console.warn('getSummarizeResults returned unexpected response', resp);
+      }
+    } catch (err) {
+      console.error('Error fetching summarize results:', err);
+    } finally {
+      dispatch(hideOverlay());
+      setProgressMessages([]);
     }
   };
 
@@ -613,12 +666,36 @@ const convertTableToHTML = (rows: string[]): string => {
         </div>
         <div >
           <div className="full-left-panel-tabs">
+            <div className="fixed-left-panel">
+              <nav>
+                <div className="nav nav-tabs" id="nav-tab" role="tablist">
+                  {/* Left panel: recent/search terms fetched on mount */}
+                        <div className="left-search-terms" style={{marginBottom: 12}}>
+                          <h6 style={{margin: '0 0 8px 0'}}>Saved search terms</h6>
+                          {searchTermsList && searchTermsList.length > 0 ? (
+                            <ul style={{margin: 0, paddingLeft: 18}}>
+                              {searchTermsList.map((Searchterm, idx) => (
+                                <li key={Searchterm.id } style={{marginBottom: 6}}>
+                                  <button type="button" className="btn-link" onClick={() => handleSelectSearchTerm(Searchterm.id)} >
+                                    {Searchterm.search_term}
+                                  </button>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <div style={{color: '#888'}}>No saved search terms</div>
+                          )}
+                        </div>
+                </div>
+              </nav>
+            </div>
             <div className="fixed-right-panel">
               <div className="tab-content" >
                 <div className="row">
                   <div className="plantsParts-container">
                     <div className="add-functionalities plantsParts-container">
                       <div className="formListing-block">
+                       
                         <div className="formSection-New form-Alignment">
 
                           <ul className="formListing">
