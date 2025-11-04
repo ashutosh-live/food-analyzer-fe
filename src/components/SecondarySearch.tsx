@@ -23,7 +23,10 @@ const questionData: string =
   "Right Column: Marketing Limitations" +
   "List 5 key points in each column" +
   "Present everything in one table without any additional text or explanations." +
-  "One more table, one and only one table with only one column with all the source link used to get above information.";
+  "One more table, one and only one table with only one column with all the source link used to get above information."+
+  "One table to identify the organism with highest yield of [specific ingredient]." +
+  "One table to identify simple media components which are cost effective and widely available for [specific ingredient]." +
+  "One table to identify simplest purification and analysis methods for [specific ingredient].";
 // Add factor questions array
 const factorQuestions = [
   "Identify the organism with the highest yield of [specific ingredient]?",
@@ -42,7 +45,11 @@ const questions = [ "Generate a comprehensive technical profile for [specific in
 "** Challenges Table (Two Columns):" ,
 "            Left Column: Manufacturing Limitations, Right Column: Marketing Limitations" ,
 "List 5 key points under each column" ,
-"**  Source Links Table with only one column with all the source link used to get above information."]
+"**  Source Links Table with only one column with all the source link used to get above information.",
+"** Organism Yield Table to identify the organism with the highest yield of [specific ingredient].",
+"** Simple Media Components Table to identify simple media components which are cost effective and widely available for [specific ingredient].",
+"** Purification and Analysis Methods Table to identify simplest purification and analysis methods for [specific ingredient]."
+];
 
 const SecondarySearch = () => {
   const [inputValue, setInputValue] = useState("");
@@ -883,12 +890,12 @@ const convertTableToHTML = (rows: string[]): string => {
                               </form>
                               <ul className="formListing action-btn">
                                 <li id='determine-factors-btn'>
-                                  {(initialAnswer || apiResponse) && (
+                                  {/*(initialAnswer || apiResponse) && (
                                     <button onClick={handleDetermineFactors} disabled={isProcessingFactors}>
                                       { 'Determine Factors' //isProcessingFactors ? 'Analyzing...' : 'Determine Factors'
                                       }
                                     </button>
-                                  )}
+                                  )*/ }
                                 </li>
                               </ul>
                             </span>
